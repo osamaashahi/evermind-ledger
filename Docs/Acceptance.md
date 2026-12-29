@@ -157,3 +157,18 @@ Use one row per history, with a separate row for a retry. Record synthetic ident
 Earlier [Xcode 16.4](https://github.com/osamaashahi/evermind-ledger/actions/runs/52522297471) and [Xcode 26.3](https://github.com/osamaashahi/evermind-ledger/actions/runs/52524615786) UI attempts stopped during Simulator accessibility startup. Neither reached a walkthrough. The passing run used a macOS 26 host and the newest installed stable Xcode. The exact simulated OS version and time zone were absent from the run summary.
 
 The same checkpoint passed 24 Python tests, 62 Swift package tests, 46 iOS unit tests and the unsigned iPhone SDK build. The package and iOS suites overlap. Both skipped the opt-in live model trial. Physical lock and file protection, visual inspection of the screenshots and hands-on accessibility checks remain open.
+
+### Step 1C run record
+
+[Checkpoint 2b549a2 and the full run](https://github.com/osamaashahi/evermind-ledger/actions/runs/52584572016) used a macOS 26 host, Xcode 26.6 and an iPhone 17 Pro Simulator with the UI tests set to English and the en_US test locale. The exact simulated OS version and time zone were absent from the run summary. The three walkthroughs took 387.6 seconds in total. Individual timings and extra taps were unmeasured.
+
+| History | Observed result |
+| --- | --- |
+| Interrupted conversation | Passed. After the currency choice, Milk was saved and Bread needed a price. Both states survived restart. Tea’s action showed USD 150.00. Today reached 350 with one pending price. |
+| Linked answer and two questions | Passed in the same walkthrough. Entering 100 on Bread cleared the pending count. The named answer was 300 with milk and bread, excluding tea. The bread source showed the first message and the separate 100 reply. The day answer reached 450 and included tea. |
+| Manual recovery and editing | Passed. The original purchase, first currency, relaunch, edit and undo walkthrough still works through the book button. |
+| Spending filters and source corrections | Passed. Onions and carrots still yielded 620 without flour, then 590 after correction. The source retained both prices. |
+
+The same build passed 25 Python tests, 95 Swift package tests and 79 iOS unit tests. The package and iOS suites overlap and each skipped the optional live probe. The unsigned physical-device target and tests compiled with Xcode 26.3. The [Simulator screenshots](https://github.com/osamaashahi/evermind-ledger/actions/runs/52584572016/artifacts/18170964921) have seven-day retention. Their download was unavailable in the build workspace, so visual inspection remains open.
+
+The natural sentence succeeded with supplied, verified proposals in the native store test. Model accuracy and latency are unmeasured. The [live adapter trial](InterpretationProbe.md), physical lock and file protection checks, hands-on VoiceOver and Dynamic Type review, and an uncoached interaction review remain open. Continue using synthetic data.
