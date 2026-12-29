@@ -15,8 +15,16 @@ final class LedgerSession {
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
     private var generation = 0
+    @ObservationIgnored private let interpreter: any ExpenseInterpreter
+    @ObservationIgnored private let timeout: Duration
+    @ObservationIgnored private var attempts: [UUID: [Task<Void, Never>]] = [:]
+    private(set) var backgroundFailure: String?
 
-    init(openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
+    init(interpreter: any ExpenseInterpreter = SystemExpenseInterpreter(),
+         timeout: Duration = .seconds(15),
+         openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
+        self.interpreter = interpreter
+        self.timeout = timeout
         self.openStore = openStore
     }
 
@@ -29,13 +37,14 @@ final class LedgerSession {
         do {
             let open = openStore
             let opened = try await Task.detached(priority: .userInitiated) { try open() }.value
-            let current = try await opened.snapshot()
+            let current = try await opened.recoverConversation()
             guard generation == token else {
                 await opened.close()
                 return
             }
             store = opened
             snapshot = current
+            reconcileAttempts(current)
         } catch {
             if generation == token { unavailable = error.localizedDescription }
         }
@@ -43,6 +52,9 @@ final class LedgerSession {
 
     func lock() {
         generation += 1
+        for tasks in attempts.values { tasks.forEach { $0.cancel() } }
+        attempts.removeAll()
+        backgroundFailure = nil
         snapshot = nil
         isBusy = false
         unavailable = "Unlock your iPhone to open your ledger."
@@ -52,6 +64,13 @@ final class LedgerSession {
     }
 
     enum Change {
+        case send(ChatInput)
+        case price(PriceReply)
+        case review(UUID, [PurchaseDraft])
+        case discardCard(ChatPart)
+        case discardChat(UUID)
+        case retryChat(UUID)
+        case finishChat(UUID, UUID, [ChatEntry]?)
         case add(PurchaseDraft)
         case confirm(LedgerCurrency, prices: [UUID: String] = [:])
         case setDefault(LedgerCurrency)
@@ -67,6 +86,14 @@ final class LedgerSession {
         defer { if generation == token { isBusy = false } }
         let next: LedgerSnapshot
         switch change {
+        case .send(let input): next = try await store.send(input)
+        case .price(let reply): next = try await store.answer(reply)
+        case .review(let id, let drafts): next = try await store.review(id, drafts: drafts)
+        case .discardCard(let part): next = try await store.discardCard(part)
+        case .discardChat(let id): next = try await store.discardMessage(id)
+        case .retryChat(let id): next = try await store.retryInterpretation(id)
+        case .finishChat(let id, let attempt, let entries):
+            next = try await store.finishInterpretation(id, attempt: attempt, entries: entries)
         case .add(let draft): next = try await store.submit(draft)
         case .confirm(let currency, let prices): next = try await store.confirmCurrency(currency, prices: prices)
         case .setDefault(let currency): next = try await store.setDefaultCurrency(currency)
@@ -76,6 +103,44 @@ final class LedgerSession {
         }
         guard generation == token else { throw LedgerError.unavailable }
         snapshot = next
+        backgroundFailure = nil
+        reconcileAttempts(next)
+    }
+
+    /// Keep timers independent of the interpreter. A task group would wait
+    /// for even a non-cooperative interpreter before the user could recover.
+    private func reconcileAttempts(_ current: LedgerSnapshot) {
+        let live = Set(current.messages.compactMap(\.attempt))
+        for id in Array(attempts.keys) where !live.contains(id) {
+            attempts.removeValue(forKey: id)?.forEach { $0.cancel() }
+        }
+        for message in current.messages {
+            guard let attempt = message.attempt, attempts[attempt] == nil else { continue }
+            let work = Task { [weak self, interpreter, input = message.input] in
+                let proposals = try? await interpreter.interpret(input)
+                guard !Task.isCancelled else { return }
+                await self?.complete(input.id, attempt, proposals)
+            }
+            let timer = Task { [weak self, timeout, id = message.id] in
+                do { try await Task.sleep(for: timeout) } catch { return }
+                await self?.complete(id, attempt, nil)
+            }
+            attempts[attempt] = [work, timer]
+        }
+    }
+
+    private func complete(_ id: UUID, _ attempt: UUID, _ entries: [ChatEntry]?) async {
+        // Short database commits share this gate. Model work never holds it.
+        while isBusy {
+            do { try await Task.sleep(for: .milliseconds(10)) } catch { return }
+        }
+        guard !Task.isCancelled, attempts[attempt] != nil else { return }
+        do {
+            try await apply(.finishChat(id, attempt, entries))
+        } catch {
+            guard !Task.isCancelled else { return }
+            backgroundFailure = error.localizedDescription
+        }
     }
 
     func spending(_ query: SpendingQuery) async throws -> SpendingReport {

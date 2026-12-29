@@ -1,0 +1,240 @@
+#if canImport(SQLite3)
+import Foundation
+import XCTest
+@testable import Evermind
+
+final class ConversationStoreTests: XCTestCase {
+    private let day = "2026-02-01"
+    private let format = AmountFormat(locale: Locale(identifier: "en_US"))
+    private let usd = LedgerCurrency(code: "USD", scale: 2)
+    private let jpy = LedgerCurrency(code: "JPY", scale: 0)
+
+    private func location() -> URL {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
+        return folder.appendingPathComponent("chat.sqlite")
+    }
+
+    private func input(_ text: String, _ currency: LedgerCurrency? = nil) -> ChatInput {
+        ChatInput(text: text, day: day, format: format, currency: currency)
+    }
+
+    func testInterruptedPurchaseAndLiveAnswersThroughRelaunch() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        let first = input("Milk 200, Bread ?")
+        let waiting = try await store.send(first)
+        XCTAssertNil(waiting.currency)
+        XCTAssertTrue(waiting.purchases.isEmpty)
+        XCTAssertEqual(waiting.pending.map(\.item), ["Milk"])
+        let bread = try XCTUnwrap(waiting.waitingForPrice.first)
+        XCTAssertEqual(bread.item, "Bread")
+        let saved = try await store.confirmCurrency(usd)
+        XCTAssertEqual(saved.purchases.map(\.amountMinor), [20_000])
+        await store.close()
+
+        let reopened = try LedgerStore(url: file)
+        let resumed = try await reopened.recoverConversation()
+        XCTAssertEqual(resumed, saved)
+        let tea = try await reopened.send(input("Tea 150", usd))
+        XCTAssertEqual(try tea.totals(on: day), [usd: 35_000])
+        XCTAssertEqual(tea.waitingForPrice, [bread])
+        let milkOnly = try await reopened.spending(SpendingQuery(items: .named(["milk"])))
+        XCTAssertTrue(milkOnly.isComplete)
+        let partial = try await reopened.spending(SpendingQuery(items: .named(["milk", "bread", "coffee"])))
+        XCTAssertEqual(partial.totals, [usd: 20_000])
+        XCTAssertEqual(partial.priceCards, ["Bread"])
+        XCTAssertEqual(partial.missing, ["coffee"])
+        XCTAssertFalse(partial.isComplete)
+
+        let reply = PriceReply(part: bread, amount: "100", format: format)
+        let done = try await reopened.answer(reply)
+        let repeated = try await reopened.answer(reply)
+        XCTAssertEqual(repeated, done)
+        XCTAssertEqual(done.pendingCount, 0)
+        let named = try await reopened.send(input("/spent milk, bread", usd))
+        let namedQuery = try XCTUnwrap(named.messages.last?.query)
+        let pair = try await reopened.spending(namedQuery)
+        XCTAssertEqual(pair.totals, [usd: 30_000])
+        XCTAssertEqual(Set(pair.purchases.map(\.item)), ["Milk", "Bread"])
+        XCTAssertTrue(pair.isComplete)
+        for row in pair.purchases {
+            let history = try await reopened.source(for: row)
+            XCTAssertEqual(history.first?.originalText, first.text)
+            XCTAssertEqual(history.first?.replyText, row.item == "Bread" ? "100" : nil)
+        }
+        let final = try await reopened.send(input("/today", usd))
+        XCTAssertEqual(final.purchases, done.purchases)
+        await reopened.close()
+
+        let reader = try LedgerStore(url: file)
+        let recovered = try await reader.recoverConversation()
+        XCTAssertEqual(recovered.messages.compactMap(\.query).first, namedQuery)
+        let today = try XCTUnwrap(recovered.messages.last?.query)
+        XCTAssertEqual(today, SpendingQuery(items: .all, from: day, until: "2026-02-02"))
+        let report = try await reader.spending(today)
+        XCTAssertTrue(report.isComplete)
+        XCTAssertEqual(report.totals, [usd: 45_000])
+        XCTAssertEqual(report.purchases.count, 3)
+    }
+
+    func testLatePriceUsesOriginalDayAndCurrencyAfterPreferenceChange() async throws {
+        let store = try LedgerStore(url: location())
+        _ = try await store.send(input("Milk 200, Bread ?"))
+        let saved = try await store.confirmCurrency(usd)
+        let card = try XCTUnwrap(saved.waitingForPrice.first)
+        let question = try await store.send(input("/today", usd))
+        let dayQuery = try XCTUnwrap(question.messages.last?.query)
+        _ = try await store.setDefaultCurrency(jpy)
+        let tomorrow = "2026-02-02"
+        _ = try await store.send(ChatInput(text: "Tea 150", day: tomorrow, format: format, currency: jpy))
+        let number = ChatInput(text: "100.50", day: tomorrow, format: format, currency: jpy)
+        let held = try await store.send(number)
+        XCTAssertEqual(held.messages.last?.state, .number)
+        XCTAssertEqual(held.waitingForPrice, [card])
+        let next = try await store.answer(PriceReply(part: card, amount: number.text, format: format,
+                                                     numberMessage: number.id))
+        XCTAssertEqual(next.messages.last?.state, .linked)
+        XCTAssertEqual(try next.totals(on: tomorrow), [jpy: 150])
+        let prior = try await store.spending(dayQuery)
+        XCTAssertEqual(prior.totals, [usd: 30_050])
+        XCTAssertTrue(prior.isComplete)
+    }
+
+    func testBareNumberRequiresAnExplicitTargetAndCannotBeReusedOrReviveADiscard() async throws {
+        let store = try LedgerStore(url: location())
+        let first = try await store.send(input("Milk ?, Bread ?"))
+        XCTAssertTrue(first.pending.isEmpty)
+        let milk = try XCTUnwrap(first.waitingForPrice.first)
+        let bread = try XCTUnwrap(first.waitingForPrice.last)
+        let number = input("100")
+        let held = try await store.send(number)
+        XCTAssertTrue(held.purchases.isEmpty && held.pending.isEmpty)
+        XCTAssertEqual(held.waitingForPrice, [milk, bread])
+        let forMilk = PriceReply(part: milk, amount: number.text, format: format, numberMessage: number.id)
+        let forBread = PriceReply(part: bread, amount: number.text, format: format, numberMessage: number.id)
+        let priced = try await store.answer(forBread)
+        XCTAssertEqual(priced.pending.map(\.item), ["Bread"])
+        do {
+            _ = try await store.answer(forMilk)
+            XCTFail("One numeric message cannot close two cards")
+        } catch LedgerError.conflict {}
+        let confirmed = try await store.confirmCurrency(usd)
+        XCTAssertEqual(confirmed.waitingForPrice, [milk])
+        let delayed = PriceReply(part: milk, amount: "10", format: format)
+        _ = try await store.discardCard(milk)
+        let closed = try await store.discardCard(milk)
+        do {
+            _ = try await store.answer(delayed)
+            XCTFail("A late reply must not reopen a discarded card")
+        } catch LedgerError.conflict {}
+        let latest = try await store.snapshot()
+        XCTAssertEqual(latest, closed)
+        XCTAssertEqual(latest.pendingCount, 0)
+        XCTAssertEqual(latest.purchases.map(\.item), ["Bread"])
+    }
+
+    func testFirstCurrencyPriceRepairRetainsBothInputsAndRejectsChangedReplay() async throws {
+        let store = try LedgerStore(url: location())
+        let first = input("Bread ?")
+        let waiting = try await store.send(first)
+        let card = try XCTUnwrap(waiting.waitingForPrice.first)
+        let reply = PriceReply(part: card, amount: "1.234", format: format)
+        let pending = try await store.answer(reply)
+        XCTAssertNil(pending.currency)
+        XCTAssertEqual(pending.pending.first?.id, reply.id)
+        let confirmed = try await store.confirmCurrency(usd, prices: [reply.id: "1.23"])
+        let purchase = try XCTUnwrap(confirmed.purchases.first)
+        XCTAssertEqual(purchase.amountMinor, 123)
+        let history = try await store.source(for: purchase)
+        XCTAssertEqual(history.first?.originalText, first.text)
+        XCTAssertEqual(history.first?.replyText, reply.amount)
+        XCTAssertEqual(history.first?.priorDraft?.amount, reply.amount)
+        let again = try await store.answer(reply)
+        XCTAssertEqual(again, confirmed)
+        let different = AmountFormat(locale: Locale(identifier: "de_DE"))
+        do {
+            _ = try await store.answer(PriceReply(id: reply.id, part: card, amount: reply.amount, format: different))
+            XCTFail("A replay cannot reinterpret the separators of the original reply")
+        } catch LedgerError.conflict {}
+    }
+
+    func testEditingAndUndoingOnePartKeepsItsSiblingOpen() async throws {
+        let store = try LedgerStore(url: location())
+        let first = input("Milk 200, Bread ?")
+        _ = try await store.send(first)
+        let confirmed = try await store.confirmCurrency(usd)
+        let milk = try XCTUnwrap(confirmed.purchases.first)
+        let bread = try XCTUnwrap(confirmed.waitingForPrice.first)
+        let edit = PurchaseDraft(id: UUID(), item: "Milk", amount: "230", format: format, paidDay: day)
+        let edited = try await store.edit(edit, replacing: milk)
+        let newMilk = try XCTUnwrap(edited.purchases.first)
+        let history = try await store.source(for: newMilk)
+        XCTAssertEqual(history.map(\.purchase.amountMinor), [23_000, 20_000])
+        XCTAssertEqual(history.last?.originalText, first.text)
+        let undone = try await store.undo(newMilk, operationID: UUID())
+        XCTAssertEqual(undone.waitingForPrice, [bread])
+        let result = try await store.answer(PriceReply(part: bread, amount: "100", format: format))
+        XCTAssertEqual(result.purchases.map(\.item), ["Bread"])
+        XCTAssertEqual(try result.totals(on: day), [usd: 10_000])
+    }
+
+    func testOnlyConfirmedMultiwordLabelsCanSkipReviewAfterReopen() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        let first = input("Milk powder 500")
+        let review = try await store.send(first)
+        XCTAssertEqual(review.messages.first?.state, .review)
+        XCTAssertTrue(review.pending.isEmpty && review.knownNames.isEmpty)
+        let draft = PurchaseDraft(id: UUID(), item: "Milk powder", amount: "500", format: format, paidDay: day)
+        _ = try await store.review(first.id, drafts: [draft])
+        _ = try await store.confirmCurrency(usd)
+        await store.close()
+        let reopened = try LedgerStore(url: file)
+        let saved = try await reopened.send(input("Milk 220, MILK POWDER 400", usd))
+        XCTAssertEqual(saved.pendingCount, 0)
+        let powder = try await reopened.spending(SpendingQuery(items: .named(["Milk powder"])))
+        XCTAssertEqual(powder.totals, [usd: 90_000])
+        let milk = try await reopened.spending(SpendingQuery(items: .named(["Milk"])))
+        XCTAssertEqual(milk.totals, [usd: 22_000])
+    }
+
+    func testFailedSecondLineRollsBackEveryPartAndReceivedInputResumesExactlyOnce() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        _ = try await store.send(input("Tea 150"))
+        _ = try await store.confirmCurrency(usd)
+        let observer = try SQLiteDatabase.open(at: file)
+        try observer.script("""
+            CREATE TRIGGER fail_second BEFORE INSERT ON lines WHEN NEW.raw_label='Flour'
+            BEGIN SELECT RAISE(ABORT,'synthetic second line failure'); END;
+            """)
+        let list = input("Onions 340, Flour 280, Bread ?", usd)
+        do {
+            _ = try await store.send(list)
+            XCTFail("The synthetic failure must interrupt this list")
+        } catch LedgerError.storage(_) {}
+        let held = try await store.snapshot()
+        XCTAssertEqual(held.messages.last?.state, .received)
+        XCTAssertEqual(held.messages.last?.parts, [])
+        XCTAssertEqual(held.purchases.map(\.item), ["Tea"])
+        XCTAssertEqual(try observer.integer("SELECT count(*) FROM receipts"), 1)
+        try observer.script("DROP TRIGGER fail_second")
+        observer.close()
+        await store.close()
+
+        let reopened = try LedgerStore(url: file)
+        let recovered = try await reopened.recoverConversation()
+        let replay = try await reopened.send(list)
+        XCTAssertEqual(replay, recovered)
+        XCTAssertEqual(replay.purchases.count, 3)
+        XCTAssertEqual(replay.waitingForPrice.map(\.item), ["Bread"])
+        XCTAssertEqual(replay.messages.count, 2)
+        do {
+            _ = try await reopened.send(ChatInput(id: list.id, text: "Milk 200", day: day,
+                                                  format: format, currency: usd))
+            XCTFail("An existing send ID must keep its original text")
+        } catch LedgerError.conflict {}
+    }
+}
+#endif
