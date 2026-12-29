@@ -5,11 +5,17 @@ extension Color {
     static let lagoon = Color(red: 0.028, green: 0.408, blue: 0.365)
     static let nectar = Color(red: 1.0, green: 0.809, blue: 0.536)
     static let mist = Color(red: 0.72, green: 0.906, blue: 0.848)
+    static let conversation = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark ? .systemGroupedBackground
+            : UIColor(red: 0.957, green: 0.973, blue: 0.967, alpha: 1)
+    })
     static let page = Color(uiColor: .systemGroupedBackground)
     static let paper = Color(uiColor: .secondarySystemGroupedBackground)
 }
 
 struct Wordmark: View {
+    var inConversation = false
+
     var body: some View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
@@ -18,11 +24,11 @@ struct Wordmark: View {
                         .offset(x: length == 16 ? 3 : 0)
                 }
             }
-            .foregroundStyle(Color.mist)
+            .foregroundStyle(inConversation ? Color.accentColor : Color.mist)
             .accessibilityHidden(true)
             Text("Evermind")
                 .font(.system(.title3, design: .rounded, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(inConversation ? Color.primary : Color.white)
         }
     }
 }
@@ -30,12 +36,14 @@ struct Wordmark: View {
 /// A sunset over water. Use the right edge as the anchor so the amount has
 /// room to grow on the leading side of the header.
 struct Landscape: View {
+    var vignette = false
+
     var body: some View {
         Canvas { context, size in
             let w = size.width
             let h = size.height
-            let unit = min(w / 390, h / 205)
-            let x = w - 78 * unit
+            let unit = min(w / (vignette ? 190 : 390), h / 205)
+            let x = w - (vignette ? 86 : 78) * unit
             let horizon = h - 70 * unit
 
             func disk(radius: CGFloat, opacity: Double) {
@@ -76,11 +84,16 @@ struct Landscape: View {
                 context.fill(Path(roundedRect: rect, cornerRadius: 1), with: .color(.nectar.opacity(0.75)))
             }
             ridge([(0,-29),(16,-24),(37,-8),(57,0),(33,3),(63,13),(90,36),(170,65)], color: .pine)
-            ridge([(0,45),(98,32),(152,10),(199,2),(231,-9),(310,-8),(400,-30)], color: .pine)
+            if vignette {
+                ridge([(0,62),(42,49),(92,44),(121,27),(155,18),(210,-20)], color: .pine)
+            } else {
+                ridge([(0,45),(98,32),(152,10),(199,2),(231,-9),(310,-8),(400,-30)], color: .pine)
+            }
         }
         .background(LinearGradient(colors: [.pine, .lagoon], startPoint: .topLeading, endPoint: .bottomTrailing))
         .overlay(LinearGradient(colors: [.pine, .pine.opacity(0.85), .clear],
-                                startPoint: .leading, endPoint: UnitPoint(x: 0.77, y: 0.5)))
+                                startPoint: .leading, endPoint: UnitPoint(x: 0.77, y: 0.5))
+            .opacity(vignette ? 0 : 1))
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

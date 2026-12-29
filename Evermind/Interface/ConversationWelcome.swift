@@ -1,0 +1,63 @@
+import SwiftUI
+
+/// Starters fill the composer. Only its explicit action can send a message.
+struct ConversationWelcome: View {
+    let showExamples: Bool
+    let fill: (String) -> Void
+
+    var body: some View {
+        VStack(spacing: 24) {
+            VStack(spacing: 10) {
+                if showExamples {
+                    Landscape(vignette: true)
+                        .frame(width: 128, height: 128)
+                        .clipShape(Circle())
+                        .padding(.bottom, 10)
+                }
+                Text("What did you buy?")
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                Text("Tell me the item and price. You can use ? to add a price later.")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 310)
+            }
+            .multilineTextAlignment(.center)
+
+            if showExamples {
+                VStack(spacing: 10) {
+                    example("Coffee 4", symbol: "cup.and.saucer", id: "starterPurchase")
+                    example("Milk 200, Bread ?", symbol: "basket", id: "starterMixed")
+                    example("How much did I spend today?", symbol: "calendar", id: "starterToday")
+                }
+                .frame(maxWidth: 380)
+            }
+        }
+        .padding(.vertical, 28)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func example(_ value: String, symbol: String, id: String) -> some View {
+        Button { fill(value) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .frame(minWidth: 24)
+                    .foregroundStyle(Color.accentColor)
+                Text(value)
+                    .font(.body.weight(.medium))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.left").font(.footnote.bold()).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 16).padding(.vertical, 14)
+            .frame(minHeight: 52)
+            .background(Color.paper, in: RoundedRectangle(cornerRadius: 20))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(value)
+        .accessibilityHint("Copy to the message field")
+        .accessibilityIdentifier(id)
+    }
+}

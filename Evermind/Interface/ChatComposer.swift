@@ -10,57 +10,79 @@ struct ChatComposer: View {
     let manual: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if text.isEmpty && !focus.wrappedValue {
-                HStack {
-                    Text("New message").font(.footnote.weight(.medium)).foregroundStyle(.secondary)
-                    Spacer()
-                    if let currency = snapshot.currency {
-                        Text(currency.code).font(.footnote.bold()).foregroundStyle(.secondary)
-                    }
-                }
-            }
+        VStack(spacing: 9) {
             HStack(alignment: .bottom, spacing: 10) {
                 Button(action: manual) {
                     Image(systemName: "plus")
                         .font(.body.weight(.semibold))
-                        .frame(width: 44, height: 44)
-                        .background(Color.lagoon.opacity(0.12), in: Circle())
+                        .frame(width: 46, height: 46)
+                        .background(Color.accentColor.opacity(0.12), in: Circle())
                 }
                 .accessibilityLabel("Enter an expense manually")
-                TextField("Expense or question", text: $text, axis: .vertical)
-                    .lineLimit(1...4)
-                    .focused(focus)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.sentences)
-                    .submitLabel(.send)
-                    .onSubmit { if ready { submit() } }
-                    .padding(.horizontal, 15).padding(.vertical, 11)
-                    .frame(minHeight: 44)
-                    .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 22))
-                    .accessibilityIdentifier("chatInput")
+
+                HStack(spacing: 8) {
+                    TextField("Expense or question", text: $text, axis: .vertical)
+                        .lineLimit(1...4)
+                        .focused(focus)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.sentences)
+                        .submitLabel(.send)
+                        .onSubmit { if ready { submit() } }
+                        .padding(.vertical, 11)
+                        .accessibilityIdentifier("chatInput")
+                    if focus.wrappedValue {
+                        Button { focus.wrappedValue = false } label: {
+                            Image(systemName: "keyboard.chevron.compact.down")
+                                .frame(width: 44, height: 44)
+                        }
+                        .accessibilityLabel("Dismiss keyboard")
+                    } else if text.isEmpty, let currency = snapshot.currency {
+                        Text(currency.code)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                            .padding(.trailing, 10)
+                    }
+                }
+                .padding(.leading, 16).padding(.trailing, 6)
+                .frame(minHeight: 46)
+                .background(Color.paper, in: RoundedRectangle(cornerRadius: 23))
+                .overlay { RoundedRectangle(cornerRadius: 23).stroke(.secondary.opacity(0.24), lineWidth: 1) }
             }
             if ready || sending {
-                Button(action: submit) {
-                    HStack(spacing: 10) {
-                        Text(action).font(.subheadline.bold()).multilineTextAlignment(.leading)
-                        Spacer(minLength: 6)
-                        if sending { ProgressView().tint(.white) }
-                        else { Image(systemName: "arrow.up").fontWeight(.semibold) }
-                    }
-                    .padding(.horizontal, 16).padding(.vertical, 10)
-                    .frame(minHeight: 46)
-                    .foregroundStyle(.white)
-                    .background(Color.lagoon, in: RoundedRectangle(cornerRadius: 17))
+                // Keep the entire purchase preview available even for a long
+                // list or an accessibility font size, without pushing out the field.
+                let label = action
+                ViewThatFits(in: .vertical) {
+                    sendButton(label).fixedSize(horizontal: false, vertical: true)
+                    ScrollView { sendButton(label) }.frame(height: 132)
                 }
-                .disabled(sending)
-                .accessibilityLabel(action)
-                .accessibilityIdentifier("sendMessage")
+                .frame(maxHeight: 132)
             }
         }
-        .padding(.horizontal, 18).padding(.vertical, 12)
-        .background(Color.paper)
-        .overlay(alignment: .top) { Divider() }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        .background(Color.conversation)
+    }
+
+    private func sendButton(_ label: String) -> some View {
+        Button(action: submit) {
+            HStack(spacing: 10) {
+                Text(label)
+                    .font(.subheadline.bold())
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 6)
+                if sending { ProgressView().tint(.white) }
+                else { Image(systemName: "arrow.up").fontWeight(.semibold) }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .frame(minHeight: 46)
+            .foregroundStyle(.white)
+            .background(Color.lagoon, in: RoundedRectangle(cornerRadius: 20))
+        }
+        .disabled(sending)
+        .accessibilityLabel(label)
+        .accessibilityIdentifier("sendMessage")
     }
 
     private var ready: Bool {

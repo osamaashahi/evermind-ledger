@@ -52,7 +52,7 @@ struct ConversationScreen: View {
                 switch destination {
                 case .currency: CurrencySheet(ledger: ledger)
                 case .about: AboutSheet(ledger: ledger)
-                case .spending: SpendingSheet(ledger: ledger)
+                case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
                 case .edit(let purchase): EditSheet(ledger: ledger, purchase: purchase)
                 case .source(let purchase): SourceSheet(ledger: ledger, purchase: purchase)
                 case .price(let original, let part, let number):
@@ -83,10 +83,14 @@ struct ConversationScreen: View {
         let input = failed ?? ChatInput(text: text, day: today, currency: current.currency)
         return ScrollViewReader { proxy in
             VStack(spacing: 0) {
-                header(current, proxy: proxy)
+                ConversationHeader(snapshot: current, today: today, typing: typing, openLedger: openLedger,
+                                   about: { present(.about) }, spending: { present(.spending) },
+                                   pending: { goToPending(current, proxy: proxy) })
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 19) {
-                        if current.messages.isEmpty { welcome }
+                        if current.messages.isEmpty {
+                            ConversationWelcome(showExamples: text.isEmpty && !sending, fill: fill)
+                        }
                         ForEach(current.messages) { message in
                             ChatTurn(ledger: ledger, snapshot: current, message: message,
                                      payments: payments, today: today, present: present, change: change,
@@ -115,7 +119,7 @@ struct ConversationScreen: View {
                         if failed?.text != updated { failed = nil }
                     }
             }
-            .background(Color.page.ignoresSafeArea())
+            .background(Color.conversation.ignoresSafeArea())
         }
     }
 
@@ -125,93 +129,16 @@ struct ConversationScreen: View {
         }
     }
 
-    private func header(_ snapshot: LedgerSnapshot, proxy: ScrollViewProxy) -> some View {
-        let totals = try? snapshot.totals(on: today)
-        let amounts = totals.map { sums -> [String] in
-            if sums.isEmpty {
-                return [snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0"]
-            }
-            return sums.sorted { $0.key.code < $1.key.code }.map { currency, amount in
-                "\(currency.code) \(currency.formatted(amount))"
-            }
-        } ?? ["Total unavailable"]
-        return VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 4) {
-                Wordmark()
-                Spacer()
-                Button(action: openLedger) {
-                    Image(systemName: "book.closed").frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("Open manual ledger")
-                .accessibilityIdentifier("openLedger")
-                Button { present(.about) } label: {
-                    Image(systemName: "info.circle").frame(width: 44, height: 44)
-                }
-                .accessibilityLabel("About this ledger")
-            }
-            .font(.title3)
-            HStack(alignment: .bottom) {
-                Button { present(.spending) } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Label("Spent today", systemImage: "chart.bar.fill")
-                            .font(.subheadline.weight(.medium)).foregroundStyle(Color.mist)
-                        ForEach(amounts, id: \.self) { amount in Text(amount) }
-                    }
-                    .font(.system(.title2, design: .rounded, weight: .bold))
-                    .monospacedDigit().multilineTextAlignment(.leading)
-                }
-                .accessibilityLabel("Spent today, \(amounts.joined(separator: ", "))")
-                .accessibilityHint("Check spending by item and date")
-                .accessibilityIdentifier("chatToday")
-                Spacer()
-                if snapshot.pendingCount > 0 {
-                    Button { goToPending(snapshot, proxy: proxy) } label: {
-                        Text("\(snapshot.pendingCount) pending")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(Color.pine)
-                            .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(Color.nectar, in: Capsule())
-                            .frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("chatPendingCount")
-                }
-            }
-            .padding(.trailing, 6)
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(.white)
-        .padding(.leading, 20).padding(.trailing, 12).padding(.bottom, 17)
-        .background { Landscape().ignoresSafeArea(edges: .top) }
+    private var todayFilter: SpendingFilter {
+        var filter = SpendingFilter(today: today)
+        filter.period = .day
+        return filter
     }
 
-    private var welcome: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("What did you buy?")
-                .font(.system(.title2, design: .rounded, weight: .bold))
-            Text("Type an item and its price. Use a question mark if you need to add the price later.")
-                .foregroundStyle(.secondary)
-            example("Milk 200, Bread ?", symbol: "basket")
-            Divider()
-            example("How much did I spend today?", symbol: "calendar")
-        }
-        .padding(20)
-        .background(Color.paper, in: RoundedRectangle(cornerRadius: 24))
-    }
-
-    private func example(_ value: String, symbol: String) -> some View {
-        Button {
-            text = value
-            typing = true
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: symbol).frame(width: 24)
-                Text(value).multilineTextAlignment(.leading)
-                Spacer()
-                Image(systemName: "arrow.up.left").font(.footnote.bold())
-            }
-            .frame(minHeight: 44)
-        }
-        .accessibilityHint("Copy to the message field")
+    private func fill(_ example: String) {
+        guard text.isEmpty, !sending else { return }
+        text = example
+        typing = true
     }
 
     private func goToPending(_ snapshot: LedgerSnapshot, proxy: ScrollViewProxy) {
