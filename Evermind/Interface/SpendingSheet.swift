@@ -3,54 +3,58 @@ import SwiftUI
 struct SpendingSheet: View {
     let ledger: LedgerSession
     @Environment(\.dismiss) private var dismiss
-    @State private var filter = SpendingFilter()
+    @State private var filter: SpendingFilter
+    private let apply: ((SpendingFilter) -> Void)?
     @State private var choosingItems = false
     @State private var inspecting: Purchase?
-    @State private var result: Result<SpendingReport, Error>?
-    @State private var loaded: Request?
-    @State private var retry = 0
 
-    private struct Request: Equatable {
-        let filter: SpendingFilter
-        let version: Int
-        let retry: Int
+    init(ledger: LedgerSession, filter: SpendingFilter = SpendingFilter(),
+         apply: ((SpendingFilter) -> Void)? = nil) {
+        self.ledger = ledger
+        _filter = State(initialValue: filter)
+        self.apply = apply
     }
 
     var body: some View {
-        let request = Request(filter: filter, version: ledger.version, retry: retry)
         NavigationStack {
             List {
                 controls
-                if loaded == request, let result {
-                    switch result {
-                    case .success(let report):
-                        summary(report)
-                        sources(report.purchases)
-                    case .failure(let error):
-                        Section {
-                            Text(error.localizedDescription)
-                            Button("Try again") { retry += 1 }
+                LiveSpending(ledger: ledger, filter: filter) { report in
+                    Section {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Text("Current").font(.subheadline.bold())
+                                Spacer()
+                                Text(filter.periodLabel).font(.subheadline).multilineTextAlignment(.trailing)
+                            }
+                            .foregroundStyle(Color.mist)
+                            SpendingBalance(report: report, identifier: "spending")
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.vertical, 8)
+                        .listRowBackground(Color.pine)
+                        SpendingGaps(report: report, inChat: false)
+                    }
+                    if !report.purchases.isEmpty {
+                        Section("Included expenses · \(report.purchases.count)") {
+                            ForEach(report.purchases) { purchase in
+                                SpendingSourceLink(purchase: purchase, identifier: "source") {
+                                    inspecting = purchase
+                                }
+                            }
                         }
                     }
-                } else {
-                    ProgressView("Checking expenses…")
                 }
             }
             .navigationTitle("Spending")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
-            .task(id: request) {
-                do {
-                    let report = try await ledger.spending(request.filter.query())
-                    guard !Task.isCancelled else { return }
-                    result = .success(report)
-                } catch {
-                    guard !Task.isCancelled else { return }
-                    result = .failure(error)
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") {
+                        apply?(filter)
+                        dismiss()
+                    }
                 }
-                loaded = request
             }
             .sheet(isPresented: $choosingItems) {
                 ItemPicker(filter: $filter, snapshot: ledger.snapshot).modifier(PrivacyCover())
@@ -99,82 +103,16 @@ struct SpendingSheet: View {
         Binding(get: { PurchaseDay.date(key.wrappedValue) ?? .now },
                 set: { key.wrappedValue = PurchaseDay.key($0) })
     }
+}
 
-    private func summary(_ report: SpendingReport) -> some View {
-        Section {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("Current").font(.subheadline.bold())
-                    Spacer()
-                    Text(periodLabel).font(.subheadline).multilineTextAlignment(.trailing)
-                }
-                .foregroundStyle(Color.mist)
-                if report.purchases.isEmpty {
-                    Text(report.isComplete ? "No recorded purchases" : "No confirmed matches")
-                        .font(.title3.bold())
-                } else {
-                    ForEach(report.totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
-                        if let amount = report.totals[currency] {
-                            Text("\(currency.code) \(currency.formatted(amount))")
-                                .font(.system(.title, design: .rounded, weight: .bold))
-                                .monospacedDigit().minimumScaleFactor(0.6)
-                                .accessibilityIdentifier("spending-\(currency.code)")
-                        }
-                    }
-                    Text(report.isComplete ? "Confirmed spending" : "Confirmed spending so far")
-                        .font(.subheadline).foregroundStyle(Color.mist)
-                }
-            }
-            .foregroundStyle(.white)
-            .padding(.vertical, 8)
-            .listRowBackground(Color.pine)
-            if !report.missing.isEmpty {
-                Label("No match for \(report.missing.joined(separator: ", ")) in these dates.",
-                      systemImage: "magnifyingglass").accessibilityIdentifier("missingItems")
-            }
-            ForEach(report.pending) { draft in
-                Label("\(draft.item) is pending. Finish saving it in your ledger.", systemImage: "clock")
-                    .accessibilityIdentifier("pendingExpense")
-            }
-            if report.unfinishedCount > 0 {
-                Label("Some changes are unfinished. These totals may change.", systemImage: "clock")
-            }
-        }
-    }
-
-    private var periodLabel: String {
-        switch filter.period {
+extension SpendingFilter {
+    var periodLabel: String {
+        switch period {
         case .all: return "All dates"
-        case .day: return dayLabel(filter.day, today: "")
-        case .range: return "\(dayLabel(filter.first, today: "")) – \(dayLabel(filter.last, today: ""))"
-        }
-    }
-
-    @ViewBuilder private func sources(_ purchases: [Purchase]) -> some View {
-        if !purchases.isEmpty {
-            Section("Included expenses · \(purchases.count)") {
-                ForEach(purchases) { purchase in
-                    Button {
-                        inspecting = purchase
-                    } label: {
-                        HStack(spacing: 10) {
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(purchase.item).font(.headline).multilineTextAlignment(.leading)
-                                Text(dayLabel(purchase.paidDay, today: ""))
-                                    .font(.subheadline).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Text(purchase.price).fontWeight(.medium).monospacedDigit()
-                            Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
-                        }
-                        .foregroundStyle(.primary)
-                        .padding(.vertical, 4).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("View the saved entry and its history")
-                    .accessibilityIdentifier("source-\(purchase.item)")
-                }
-            }
+        case .day: return dayLabel(day, today: "")
+        case .range:
+            if first == last { return dayLabel(first, today: "") }
+            return "\(dayLabel(first, today: "")) – \(dayLabel(last, today: ""))"
         }
     }
 }
@@ -190,7 +128,8 @@ private struct ItemPicker: View {
         _filter = filter
         _draft = State(initialValue: filter.wrappedValue)
         let names = (snapshot?.purchases.map(\.item) ?? []) + (snapshot?.pending.map(\.item) ?? [])
-        available = ItemName.unique(filter.wrappedValue.labels + names).sorted {
+        let unpriced = snapshot?.waitingForPrice.map(\.item) ?? []
+        available = ItemName.unique(filter.wrappedValue.labels + names + unpriced).sorted {
             $0.localizedCaseInsensitiveCompare($1) == .orderedAscending
         }
     }

@@ -13,7 +13,9 @@ struct SourceSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                if let failure {
+                if ledger.snapshot == nil {
+                    Text("Unlock your iPhone to see this entry.")
+                } else if let failure {
                     Text(failure)
                 } else if history.isEmpty {
                     ProgressView("Checking entry…")
@@ -32,6 +34,12 @@ struct SourceSheet: View {
                                 LabeledContent("Before price correction", value: earlier.amount)
                             }
                             LabeledContent("Recorded", value: recordedTime(source))
+                            if let message = source.originalText {
+                                evidence("Original message", message, identifier: "sourceMessage")
+                            }
+                            if let reply = source.replyText {
+                                evidence("Price reply", reply, identifier: "sourceReply")
+                            }
                         } header: {
                             if source.purchase == purchase {
                                 Text("Included in spending")
@@ -53,9 +61,11 @@ struct SourceSheet: View {
                     Button("Done") { dismiss() }.accessibilityIdentifier("closeSource")
                 }
             }
-            .task {
+            .task(id: ledger.version) {
+                guard ledger.snapshot != nil else { return }
                 do {
                     history = try await ledger.source(for: purchase)
+                    failure = nil
                 } catch {
                     if !Task.isCancelled { failure = error.localizedDescription }
                 }
@@ -66,6 +76,14 @@ struct SourceSheet: View {
                 EditSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
             }
         }
+    }
+
+    private func evidence(_ title: String, _ text: String, identifier: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.subheadline).foregroundStyle(.secondary)
+            Text(verbatim: text).accessibilityIdentifier(identifier)
+        }
+        .padding(.vertical, 4)
     }
 
     private func recordedTime(_ entry: PurchaseSource) -> String {

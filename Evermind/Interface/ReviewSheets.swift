@@ -10,7 +10,16 @@ struct CurrencySheet: View {
     @State private var search = ""
     @State private var prices: [UUID: String] = [:]
     @State private var failure: String?
-    private let suggested = LedgerCurrency.suggested
+    private var suggested: LedgerCurrency? {
+        let waiting = Set(ledger.snapshot?.pending.map(\.id) ?? [])
+        let hints = ledger.snapshot?.messages.compactMap { message -> LedgerCurrency? in
+            guard message.parts.contains(where: { $0.operationID.map(waiting.contains) == true })
+            else { return nil }
+            return ConversationParser.suggestedCurrency(message.input)
+        } ?? []
+        if Set(hints).count > 1 { return nil }
+        return hints.first ?? LedgerCurrency.suggested
+    }
     private let currencies = LedgerCurrency.availableCodes.compactMap { LedgerCurrency.lookup($0) }
 
     init(ledger: LedgerSession, mode: Mode = .firstChoice) {

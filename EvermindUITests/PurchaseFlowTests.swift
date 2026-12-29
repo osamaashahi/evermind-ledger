@@ -10,6 +10,7 @@ final class PurchaseFlowTests: XCTestCase {
         app.launchEnvironment["EVERMIND_UI_TEST_ID"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+        tap(app.buttons["openLedger"])
     }
 
     private func capture(_ name: String) {
@@ -64,6 +65,7 @@ final class PurchaseFlowTests: XCTestCase {
         capture("02 Currency choice")
         app.terminate()
         app.launch()
+        tap(app.buttons["openLedger"])
         checkTotal("0")
         tap(app.buttons["resumeSave"])
         tap(app.buttons["currencySuggestion"])
@@ -73,6 +75,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("6.00")
         app.terminate()
         app.launch()
+        tap(app.buttons["openLedger"])
         checkTotal("6.00")
         capture("03 Saved expenses")
         tap(app.buttons.matching(identifier: "editExpense").firstMatch)
@@ -84,6 +87,7 @@ final class PurchaseFlowTests: XCTestCase {
 
         app.terminate()
         app.launch()
+        tap(app.buttons["openLedger"])
         checkTotal("4.00")
         XCTAssertEqual(app.buttons.matching(identifier: "undoExpense").count, 1)
     }

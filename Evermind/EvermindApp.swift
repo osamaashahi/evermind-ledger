@@ -7,7 +7,7 @@ struct EvermindApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LedgerScreen(ledger: ledger)
+            ConversationScreen(ledger: ledger)
                 .tint(.accentColor)
                 .modifier(PrivacyCover())
                 .task { await ledger.load() }
