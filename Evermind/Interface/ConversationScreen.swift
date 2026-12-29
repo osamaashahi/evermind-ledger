@@ -35,8 +35,10 @@ struct ConversationScreen: View {
                 LedgerScreen(ledger: ledger)
             }
         }
-        .onChange(of: ledger.snapshot == nil) { _, empty in
-            if empty {
+        .onChange(of: ledger.snapshot) { previous, current in
+            if let previous, let current {
+                announceChanges(from: previous, to: current)
+            } else if current == nil {
                 awaitingAnswer = nil
                 sheet = nil
                 undoTarget = nil
@@ -214,6 +216,27 @@ struct ConversationScreen: View {
         }
     }
 
+    // A message can complete after Send, in a sheet or in the background.
+    // Announce new committed IDs only. Opening the ledger never replays history.
+    private func announceChanges(from old: LedgerSnapshot, to new: LedgerSnapshot) {
+        guard UIAccessibility.isVoiceOverRunning, phase == .active else { return }
+        let known = Set(old.purchases.map(\.id))
+        let waiting = Set(old.waitingForPrice.map(\.id))
+        var notes: [String] = []
+        if old.currency == nil, let currency = new.currency {
+            notes.append("Currency set to \(currency.code).")
+        }
+        for purchase in new.purchases where !known.contains(purchase.id) {
+            notes.append("Saved \(purchase.item) for \(purchase.price).")
+        }
+        for part in new.waitingForPrice where !waiting.contains(part.id) {
+            notes.append("\(part.item) still needs a price.")
+        }
+        if !notes.isEmpty {
+            UIAccessibility.post(notification: .announcement, argument: notes.joined(separator: " "))
+        }
+    }
+
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         typing = false
@@ -224,18 +247,6 @@ struct ConversationScreen: View {
                 try await ledger.apply(.send(input))
                 if text == input.text { text = "" }
                 failed = nil
-                if let current = ledger.snapshot, let response = current.messages.last(where: { $0.id == input.id }) {
-                    let notes = response.parts.compactMap { part -> String? in
-                        if part.needsPrice { return "\(part.item) still needs a price." }
-                        if let purchase = current.purchases.first(where: { $0.id == part.operationID }) {
-                            return "Saved \(purchase.item) for \(purchase.price)."
-                        }
-                        return nil
-                    }
-                    if !notes.isEmpty {
-                        UIAccessibility.post(notification: .announcement, argument: notes.joined(separator: " "))
-                    }
-                }
             } catch {
                 if text == input.text { failed = input }
                 notice = error.localizedDescription

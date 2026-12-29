@@ -43,7 +43,8 @@ struct ConversationHeader: View {
 
     private var summary: some View {
         let count = snapshot.pendingCount
-        let amounts = todayAmounts
+        let totals = todayAmounts
+        let amounts = totals.joined(separator: " · ")
         return HStack(spacing: 10) {
             Button(action: spending) {
                 HStack(spacing: 7) {
@@ -53,6 +54,14 @@ struct ConversationHeader: View {
                             Text(amounts).fontWeight(.semibold).monospacedDigit()
                         }.fixedSize()
                         Text("Today · \(amounts)").fontWeight(.semibold).monospacedDigit().fixedSize()
+                        if totals.count <= 2 {
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Spent today").font(.caption).foregroundStyle(.secondary)
+                                Text(totals.joined(separator: "\n")).fontWeight(.semibold).monospacedDigit()
+                            }.fixedSize()
+                        } else {
+                            Text("Today · \(totals.count) currencies").fixedSize()
+                        }
                         Text("Spent today").fixedSize()
                         Image(systemName: "chart.bar.fill")
                     }
@@ -89,13 +98,13 @@ struct ConversationHeader: View {
         }
     }
 
-    private var todayAmounts: String {
-        guard let totals = try? snapshot.totals(on: today) else { return "Total unavailable" }
+    private var todayAmounts: [String] {
+        guard let totals = try? snapshot.totals(on: today) else { return ["Total unavailable"] }
         if totals.isEmpty {
-            return snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0"
+            return [snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0"]
         }
         return totals.sorted { $0.key.code < $1.key.code }.map { currency, amount in
             "\(currency.code) \(currency.formatted(amount))"
-        }.joined(separator: " · ")
+        }
     }
 }

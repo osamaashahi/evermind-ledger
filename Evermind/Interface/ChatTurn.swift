@@ -64,7 +64,7 @@ struct ChatTurn: View {
                 Text("Try again, or dismiss it if you’ve already added the expense.")
                     .font(.subheadline).foregroundStyle(.secondary)
                 actions {
-                    Button("Retry") { change(.send(message.input)) }.frame(minHeight: 44)
+                    Button("Retry") { change(.send(message.input)) }
                     dismissButton
                 }
             }
@@ -84,13 +84,12 @@ struct ChatTurn: View {
                 Text(reason).font(.subheadline).foregroundStyle(.secondary)
                 actions {
                     Button("Review") { present(.review(message)) }
-                        .fontWeight(.semibold).frame(minHeight: 44).accessibilityIdentifier("reviewMessage")
+                        .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
                     if case .interpret = ConversationParser.parse(message.input) {
-                        Button("Retry") { change(.retryChat(message.id)) }.frame(minHeight: 44)
+                        Button("Retry") { change(.retryChat(message.id)) }
                     }
                     dismissButton
                 }
-                .frame(minHeight: 44)
             }
         case .number:
             VStack(alignment: .leading, spacing: 6) {
@@ -114,7 +113,7 @@ struct ChatTurn: View {
                         }
                     }
                 }
-                dismissButton
+                dismissButton.buttonStyle(ReplyActionStyle())
             }
         case .discarded:
             Text("Dismissed · No expense added").font(.subheadline).foregroundStyle(.secondary)
@@ -157,13 +156,24 @@ struct ChatTurn: View {
 
     private var dismissButton: some View {
         Button("Dismiss", role: .destructive) { change(.discardChat(message.id)) }
-            .frame(minHeight: 44).accessibilityIdentifier("dismissMessage")
+            .accessibilityIdentifier("dismissMessage")
     }
 
-    private var actions: AnyLayout {
-        typeSize.isAccessibilitySize
+    private func actions<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
             : AnyLayout(HStackLayout(spacing: 18))
+        return layout { content() }.buttonStyle(ReplyActionStyle())
+    }
+
+    private struct ReplyActionStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label
+                .foregroundStyle(configuration.role == .destructive ? Color.red : Color.accentColor)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+                .opacity(configuration.isPressed ? 0.55 : 1)
+        }
     }
 
     private func priceCard(_ part: ChatPart) -> some View {
@@ -183,12 +193,10 @@ struct ChatTurn: View {
                         .padding(.horizontal, 16).padding(.vertical, 9)
                         .foregroundStyle(Color.white)
                         .background(Color.lagoon, in: Capsule())
-                        .frame(minHeight: 44)
                 }
                 .accessibilityLabel("Enter price for \(part.item)")
                 .accessibilityIdentifier("price-\(part.item)")
                 Button("Discard", role: .destructive) { change(.discardCard(part)) }
-                    .frame(minHeight: 44)
                     .accessibilityLabel("Discard \(part.item)")
                     .accessibilityIdentifier("discard-\(part.item)")
             }
@@ -222,11 +230,9 @@ struct ChatTurn: View {
                 Text(dayLabel(purchase.paidDay, today: today)).foregroundStyle(.secondary)
                 HStack(spacing: 12) {
                     Button("Edit") { present(.edit(purchase)) }
-                        .frame(minWidth: 44, minHeight: 44)
                         .accessibilityLabel("Edit \(purchase.item), \(purchase.price)")
                         .accessibilityIdentifier("edit-\(purchase.item)")
                     Button("Undo") { undo(purchase) }
-                        .frame(minWidth: 44, minHeight: 44)
                         .accessibilityLabel("Undo \(purchase.item), \(purchase.price)")
                         .accessibilityIdentifier("undo-\(purchase.item)")
                 }
@@ -241,9 +247,8 @@ struct ChatTurn: View {
             Text("\(draft.item) · \(draft.amount)").font(.headline)
             Text("Choose a currency to finish saving this purchase.").foregroundStyle(.secondary)
             actions {
-                Button("Choose currency") { present(.currency) }.frame(minHeight: 44)
+                Button("Choose currency") { present(.currency) }
                 Button("Discard", role: .destructive) { change(.discard(draft.id)) }
-                    .frame(minHeight: 44)
                     .accessibilityLabel("Discard \(draft.item)")
             }
         }

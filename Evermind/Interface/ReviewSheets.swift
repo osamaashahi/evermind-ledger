@@ -107,7 +107,6 @@ struct CurrencySheet: View {
                 switch mode {
                 case .firstChoice:
                     try await ledger.apply(.confirm(currency, prices: prices, overriding: original))
-                    UIAccessibility.post(notification: .announcement, argument: "Currency selected. Expenses saved.")
                 case .changeDefault:
                     try await ledger.apply(.setDefault(currency))
                     UIAccessibility.post(notification: .announcement, argument: "Default currency changed to \(currency.code).")

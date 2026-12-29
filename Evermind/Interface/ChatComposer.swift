@@ -55,13 +55,42 @@ struct ChatComposer: View {
                 let label = action
                 ViewThatFits(in: .vertical) {
                     sendButton(label).fixedSize(horizontal: false, vertical: true)
-                    ScrollView { sendButton(label) }.frame(height: 132)
+                    longPreview(label)
                 }
                 .frame(maxHeight: 132)
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
         .background(Color.conversation)
+    }
+
+    private func longPreview(_ label: String) -> some View {
+        HStack(alignment: .bottom, spacing: 10) {
+            ScrollView {
+                Text(label)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+            }
+            .accessibilityHidden(true)
+            .frame(height: 132)
+            .background(Color.paper, in: RoundedRectangle(cornerRadius: 18))
+
+            Button(action: submit) {
+                sendIcon
+                    .frame(width: 48, height: 48)
+                    .foregroundStyle(.white)
+                    .background(Color.lagoon, in: Circle())
+            }
+            .disabled(sending)
+            .accessibilityLabel(label)
+            .accessibilityIdentifier("sendMessage")
+        }
+    }
+
+    @ViewBuilder private var sendIcon: some View {
+        if sending { ProgressView().tint(.white) }
+        else { Image(systemName: "arrow.up").fontWeight(.semibold) }
     }
 
     private func sendButton(_ label: String) -> some View {
@@ -72,8 +101,7 @@ struct ChatComposer: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 6)
-                if sending { ProgressView().tint(.white) }
-                else { Image(systemName: "arrow.up").fontWeight(.semibold) }
+                sendIcon
             }
             .padding(.horizontal, 16).padding(.vertical, 10)
             .frame(minHeight: 46)

@@ -193,8 +193,6 @@ struct LedgerScreen: View {
                     input = EntryFields()
                     if ledger.snapshot?.currency == nil {
                         route = .currency
-                    } else {
-                        UIAccessibility.post(notification: .announcement, argument: "Expense saved.")
                     }
                 }
             } label: {
