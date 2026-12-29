@@ -9,11 +9,17 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 ## Run on an iPhone or Simulator
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
-2. Choose **Product → Run**. In a fresh ledger send `Milk 200, Bread ?`. Confirm the currency. Only milk counts. Close the app and reopen it.
+2. Choose **Product → Run**. Tap the `Milk 200, Bread ?` example to put it in the composer. Check the action, then send it. Confirm the currency. Only milk counts. Close the app and reopen it.
 3. Send `Tea 150`. Today's confirmed amount should be 350 with one pending price. Tap **Enter price** on Bread and enter 100.
-4. Ask `How much did I spend on milk and bread?` or send `/spent milk, bread`. Expect 300. Open Bread and inspect the original message and the price reply. Send `/today` to see 450.
-5. Tap **Spent today** for item and day filters. Try editing an expense through its history. A saved question recomputes with its original dates and names. To change currency for new entries, use **About this ledger → Change currency**.
+4. Ask `How much did I spend on milk and bread?` or send `/spent milk, bread`. Expect 300. Open Bread and inspect the original message and the price reply. Ask `How much did I spend today?` or send `/today` to see 450.
+5. Tap **Spent today** to open today's expenses and adjust the item or date filters. Try editing an expense through its history. A saved question recomputes with its original dates and names. To change currency for new entries, use **About this ledger → Change currency**.
 6. Choose **Product → Test** for the core tests and isolated Simulator walkthroughs. Run the [live interpretation checks](Docs/InterpretationProbe.md) separately on compatible hardware.
+
+### Reading a conversation
+
+- The examples fill an editable draft. The action under the draft shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
+- Tap a saved reply to see the original entry. **Edit** and **Undo** act on that purchase. A pending price stays with its original message. Tap the pending count to return to it.
+- Try asking about today **before** adding the bread price. The answer shows the confirmed amount and explains what is still missing. Enter the price on the original message and check the same answer again. The total and its sources update together.
 
 ### What the composer understands
 

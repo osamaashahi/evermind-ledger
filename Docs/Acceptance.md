@@ -49,6 +49,18 @@ Use manual Add for the core checks in 1A. Repeat through the composer and includ
 | Change region, restart, enter `Tea 150`, undo, then enter it again | No repeat question. The last tea and the milk total 350 in the confirmed currency. An explicit conflicting code goes to review without converting or switching. |
 | Test currencies with different fractional precision | For two major units the expected minor amounts are 2 at scale zero, 200 at scale two and 2,000 at scale three. Never truncate excess digits. |
 
+### Step 1C · Conversation walkthrough
+
+Start each row separately. Use the same confirmed currency throughout a row.
+
+| Action | What to verify |
+| --- | --- |
+| Tap the question on the welcome screen. | The composer offers **Check spending**. Suggestions disappear while editing. Sending shows an empty answer for the date with no currency prompt or invented purchase. |
+| Send `Milk 200, Bread ?`, confirm the currency and ask “How much did I spend today?” | The answer includes Milk at 200. Bread appears as a missing price and contributes nothing. Use the pending count to find Bread. Enter 100. The same answer now shows 300 with both sources. **Spent today** opens the Today filter at 300. |
+| Save a priced item with no pending work before asking any question. | The suggested question about today fills the composer on tap. Editing the draft stays possible. After the first question, the suggestion stops appearing. |
+| At an accessibility text size, tap `Coffee 4` and send it. | The action shows the intended item and price. The currency sheet opens only on Send. Repeat with a long list and scroll the purchase preview. Scrolling or tapping its text must leave the draft intact. |
+| With VoiceOver active, complete first currency selection, add another expense and finish a pending price. | Check the spoken item names, confirmed amounts and missing prices. Check each Edit, Undo, Enter price and Discard control in context. Reopening should not announce old purchases as new. |
+
 ### Step 1C · First use and numeric input
 
 Run each case without a model or seeded labels. Confirm currency on first use. Test the visible purchase action and its VoiceOver label. Check the saved minor units and original text after reopening.
@@ -172,3 +184,18 @@ The same checkpoint passed 24 Python tests, 62 Swift package tests, 46 iOS unit 
 The same build passed 25 Python tests, 95 Swift package tests and 79 iOS unit tests. The package and iOS suites overlap and each skipped the optional live probe. The unsigned physical-device target and tests compiled with Xcode 26.3. The [Simulator screenshots](https://github.com/osamaashahi/evermind-ledger/actions/runs/52584572016/artifacts/18170964921) have seven-day retention. Their download was unavailable in the build workspace, so visual inspection remains open.
 
 The natural sentence succeeded with supplied, verified proposals in the native store test. Model accuracy and latency are unmeasured. The [live adapter trial](InterpretationProbe.md), physical lock and file protection checks, hands-on VoiceOver and Dynamic Type review, and an uncoached interaction review remain open. Continue using synthetic data.
+
+### Step 1C conversation review · 29 December 2026
+
+[The full run for 563efe8](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594952088) passed on an iPhone 17 Pro Simulator using Xcode 26.6, English and the en_US test locale. The macos-latest runner completed all six UI tests in 411.3 seconds of test time. The simulated OS version and time zone were absent from the summary. The [initial macOS 26 job](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594027327/attempts/1) could not acquire a runner. Both workflows targeted the same app commit.
+
+| Walkthrough | Verified result |
+| --- | --- |
+| First question | Tapping the example exposed **Check spending** and hid the other examples. Sending produced an empty answer with no currency prompt. |
+| Pending price and live answer | The English question showed 200 for Milk with a gap for Bread. Entering 100 through Bread’s card updated the same answer to 300 with both sources. **Spent today** opened the Today filter at 300. |
+| Larger text | With Accessibility Large requested at launch, the Coffee 4 starter showed the purchase action and reached the currency sheet on Send. |
+| Restart and linked reply | Milk and the open Bread price survived relaunch. Tea brought the subtotal to 350. Completing Bread offered the first follow-up question. The named answer was 300 and the day answer was 450. The Bread source retained the original text and separate reply. |
+| Manual entry | Currency recovery, editing, undo and relaunch still yielded 4. |
+| Filters and history | Onions and Carrots yielded 620, then 590 after correction. Both prices were present in history. |
+
+The same run passed 25 Python checks, 95 Swift package tests, 79 iOS unit tests and the unsigned iPhone build. The Swift and iOS suites overlap. Both skipped the optional live interpretation trial. The [Simulator captures](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594952088/artifacts/18177661371) expire on 5 January 2027. The workspace could not download them for visual inspection. The larger-text check verifies interaction only. Review layout, VoiceOver announcements, long-list scrolling and physical device protections separately.
