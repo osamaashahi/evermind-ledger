@@ -14,7 +14,8 @@ struct LedgerCurrency: Codable, Equatable, Hashable, Sendable {
         for code in Locale.commonISOCurrencyCodes {
             var digits: Int32 = 0
             var rounding: Double = 0
-            guard CFNumberFormatterGetDecimalInfoForCurrencyCode(code as CFString, &digits, &rounding),
+            guard let identifier = CFStringCreateWithCString(nil, code, CFStringBuiltInEncodings.UTF8.rawValue),
+                  CFNumberFormatterGetDecimalInfoForCurrencyCode(identifier, &digits, &rounding),
                   (0...18).contains(digits) else { continue }
             result[code] = LedgerCurrency(code: code, scale: Int(digits))
         }
