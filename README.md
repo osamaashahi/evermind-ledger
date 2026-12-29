@@ -1,8 +1,19 @@
 # Evermind Ledger
 
-An iPhone expense ledger for people who would rather type “Milk 220, tea 150” than fill in a form. After the first priced entry, ask once which currency to use. From then on, clear purchases should save immediately. Uncertain purchases should get a short question. Every total should open into the entries behind it.
+A private iPhone expense ledger built with SwiftUI and system SQLite. The goal is to record an everyday expense in a sentence and explain every total.
 
-**Status** · This repository contains an in-house SQLite prototype and 16 synthetic storage tests. The planned iPhone app starts with its own v1 schema for payments and lines. The native schema, migration tests and app are still at the design stage.
+**Step 1A · QA build.** Use the item, amount and date fields. The first priced entry asks for currency. Tap a pending price to correct it before choosing. Later entries use the confirmed currency automatically. Today’s total and saved expenses refresh together after Add, Edit or Undo. Conversational input, named queries, unit preferences and receipt scanning are later steps.
+
+Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Export, permanent erasure and recovery on another device are still pending.
+
+## Run on an iPhone or Simulator
+
+1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
+2. Choose **Product → Run**. Try adding Oats for 4. Choose Later at the currency prompt, terminate the app and reopen. The receipt should be waiting and spending should still be zero.
+3. Choose currency, then add Tea for 2. Today's spending should be 6. Edit Tea to 3 and expect 7. Undo Tea and reopen. Only Oats should remain, with the original currency.
+4. Choose **Product → Test** for the core tests and an automated UI walkthrough. The UI test uses a separate ledger with a unique test identifier. [The language experiment](Docs/InterpretationProbe.md) is optional and never writes purchases.
+
+The app uses the QA identifier `com.osamaashahi.evermindledger.qa`. A Simulator run cannot establish on-device file protection. Follow the [device checks](Docs/Acceptance.md) on a physical iPhone before trusting this build with real data.
 
 ## Repository
 
@@ -12,15 +23,21 @@ Use the separate [osamaashahi/evermind-ledger](https://github.com/osamaashahi/ev
 
 | Document | Use it for |
 | --- | --- |
-| [Product and build plan](Docs/Plan.md) | V5.2 decisions, first conversation, design priorities and delivery order |
+| [Product and build plan](Docs/Plan.md) | V5.2 decisions, first conversation, design priorities and delivery order · [Review PDF](Docs/Evermind-Ledger-V5.2.pdf) |
 | [Acceptance playbook](Docs/Acceptance.md) | Exact inputs, expected effects, negative cases and release checks |
 | [Storage contract](Docs/Storage.md) | SQL calls, transaction boundaries, evidence, corrections and integration risks |
 
 Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C brings those pieces together in the first conversational workflow. Shorthand like “Atta 1400, Matcha 650” should work without a model or a preloaded grocery list. Free-form interpretation has its own evaluation.
 
-## Run the prototype storage checks
+## Run the storage checks
 
-From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Python with SQLite 3.38 or newer, strict tables and built-in JSON functions. Each test uses a disposable local store. No installation or network access is required.
+`swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI and optional language experiment.
+
+The [GitHub workflow](.github/workflows/ledger.yml) runs the SQL and Swift suites on Linux and the Xcode scheme on an available iPhone Simulator. See [the latest runs](https://github.com/osamaashahi/evermind-ledger/actions) for current results.
+
+### SQL checks
+
+From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Python with SQLite 3.38 or newer, strict tables and built-in JSON functions. Six tests exercise the actual DDL embedded in [LedgerSchema.swift](Evermind/Storage/LedgerSchema.swift). Sixteen more cover the earlier flat prototype. Each test uses a disposable local store. No installation or network access is required.
 
 The largest case reopens 10,000 synthetic purchases across 31 conversations and checks each matched source and both currency totals against an independent calculation. The suite supplies item keys. Its named currencies and time zones are synthetic test data only. Test language understanding, the Swift caller and the iPhone experience separately.
 

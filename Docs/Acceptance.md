@@ -1,6 +1,6 @@
 # Conversational expense acceptance · V5.2
 
-**Status — planned, unrun.** These are expected outcomes for the iOS app. The existing SQL tests exercise the flat prototype with supplied inputs. They cannot tell whether the app understood a message, displayed the correct card or survived an iPhone restart.
+**Status · Step 1A in verification.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
 
 Use synthetic data in an isolated QA installation. Start each history with a fresh ledger, an injected local clock set to 1 February 2026 and no seeded labels. Keep the store across turns, chats and relaunches within a history. From 1C onward, send the actual text through the composer. Check the response, stored effects and sources.
 

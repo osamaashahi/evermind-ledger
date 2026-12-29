@@ -1,6 +1,6 @@
 # Expense storage contract · V5.2
 
-The [current SQL](../Memory/001_expenses.sql) and [16 synthetic tests](../Tests/test_memory.py) exercise a flat prototype. It stores messages, independent proposals and immutable decisions. Only an effective `save` contributes to spending. The [native v1 design](#native-v1-payments-and-lines) starts with payment headers and child lines in a separate database. The iPhone schema, Swift adapter and migration tests are planned.
+The [current SQL](../Memory/001_expenses.sql) and [16 synthetic tests](../Tests/test_memory.py) exercise a flat prototype. It stores messages, independent proposals and immutable decisions. Only an effective `save` contributes to spending. The [native v1 design](#native-v1-payments-and-lines) starts with payment headers and child lines in a separate database. Step 1A implements the [iPhone schema](../Evermind/Storage/LedgerSchema.swift), [Swift actor](../Evermind/Storage/LedgerStore.swift) and [upgrade tests](../EvermindTests/StorageTests.swift). The sections before native v1 describe the reference suite and the behavior to carry forward. The native app never opens it.
 
 ## Prototype today · From capture to decision
 
@@ -51,6 +51,8 @@ One SQL snapshot makes the fields within an answer agree. It does not imply that
 **Reproducible limit.** Saving an open carrot proposal after a confirmed onion payment changes the live gap count but leaves the maximum decision sequence at 1. A query through sequence 1 omits open proposals. Keep the decision chain for purchase audit. If testing later justifies frozen chat answers, separately persist the requested words, resolved scope and dates, mappings, currency totals, matching revisions, original gaps and erasure dependencies.
 
 ## Native v1 payments and lines
+
+**Step 1A scope.** Manual receipts use operation IDs. The single currency choice, active payments, pending drafts and immutable revisions are implemented. The app stores one currency per ledger at this stage. Subsequent support for changing the default must preserve the currency on every historical revision. Conversation processing, named reads and their evidence requirements remain future work.
 
 Step 1A creates the iPhone store directly in its first format. There is no app upgrade from the unshipped prototype. Carry its behavioral tests forward without importing prototype rows or running the prototype initializer on iPhone.
 
@@ -111,4 +113,4 @@ Use synthetic data until device protection and recovery are verified. Protect th
 
 Ordinary undo preserves history. Permanent erasure needs a separate design covering shared messages, dependent evidence, derived indexes, sidecars and backup retention. The current triggers prohibit deletion.
 
-Run `python3 -B -m unittest discover -s Tests -v` from the repository root. These tests exercise only the prototype. Reproduce its write invariants against native v1 in 1A and all 16 scenarios by 1B. Add native checks for interrupted writes, concurrent retries, migration rollback and file protection. Test stale replies after relaunch once cards exist.
+Run `python3 -B -m unittest discover -s Tests -v` from the repository root. Six checks exercise native v1 DDL alongside the 16 prototype cases. The Swift tests cover the manual write path. Reproduce all 16 prototype scenarios against native storage by 1B. Use the Swift tests for interrupted writes, concurrent retries and rollback. File protection needs a physical iPhone. Test stale replies after relaunch once cards exist.
