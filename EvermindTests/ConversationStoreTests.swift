@@ -19,6 +19,40 @@ final class ConversationStoreTests: XCTestCase {
         ChatInput(text: text, day: day, format: format, currency: currency)
     }
 
+    func testNaturalQuestionAndVerifiedProposalUseTheSameFiveTurns() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        let original = input("Paid 200 for milk and bought bread too.")
+        let received = try await store.send(original)
+        let token = try XCTUnwrap(received.messages.first?.attempt)
+        XCTAssertTrue(received.purchases.isEmpty)
+        // This supplies proposals, without claiming a live model produced them.
+        let entries = try VerifiedPurchase.bind([("milk", "200"), ("bread", nil)], to: original)
+        _ = try await store.finishInterpretation(original.id, attempt: token, entries: entries)
+        let first = try await store.confirmCurrency(usd)
+        let card = try XCTUnwrap(first.waitingForPrice.first)
+        await store.close()
+        let reopened = try LedgerStore(url: file)
+        let second = try await reopened.send(input("Tea 150", usd))
+        XCTAssertEqual(try second.totals(on: day), [usd: 35_000])
+        XCTAssertEqual(second.pendingCount, 1)
+        let reply = PriceReply(part: card, amount: "100", format: format)
+        _ = try await reopened.answer(reply)
+        _ = try await reopened.finishInterpretation(original.id, attempt: token, entries: entries)
+        let named = try await reopened.send(input("How much did I spend on milk and bread?", usd))
+        let pair = try await reopened.spending(XCTUnwrap(named.messages.last?.query))
+        XCTAssertEqual(pair.totals, [usd: 30_000])
+        let bread = try XCTUnwrap(pair.purchases.first { $0.item == "bread" })
+        let source = try await reopened.source(for: bread)
+        XCTAssertEqual(source.first?.originalText, original.text)
+        XCTAssertEqual(source.first?.replyText, reply.amount)
+        let all = try await reopened.send(input("How much did I spend today?", usd))
+        let report = try await reopened.spending(XCTUnwrap(all.messages.last?.query))
+        XCTAssertEqual(report.totals, [usd: 45_000])
+        XCTAssertEqual(report.purchases.count, 3)
+        XCTAssertTrue(report.isComplete)
+    }
+
     func testInterruptedPurchaseAndLiveAnswersThroughRelaunch() async throws {
         let file = location()
         let store = try LedgerStore(url: file)

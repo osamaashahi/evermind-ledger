@@ -126,7 +126,16 @@ struct ConversationScreen: View {
     }
 
     private func header(_ snapshot: LedgerSnapshot, proxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        let totals = try? snapshot.totals(on: today)
+        let amounts = totals.map { sums -> [String] in
+            if sums.isEmpty {
+                return [snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0"]
+            }
+            return sums.sorted { $0.key.code < $1.key.code }.map { currency, amount in
+                "\(currency.code) \(currency.formatted(amount))"
+            }
+        } ?? ["Total unavailable"]
+        return VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
                 Wordmark()
                 Spacer()
@@ -146,20 +155,12 @@ struct ConversationScreen: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Label("Spent today", systemImage: "chart.bar.fill")
                             .font(.subheadline.weight(.medium)).foregroundStyle(Color.mist)
-                        if let totals = try? snapshot.totals(on: today) {
-                            if totals.isEmpty {
-                                Text(snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0")
-                            }
-                            ForEach(totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
-                                if let value = totals[currency] {
-                                    Text("\(currency.code) \(currency.formatted(value))")
-                                }
-                            }
-                        } else { Text("Total unavailable").font(.headline) }
+                        ForEach(amounts, id: \.self) { amount in Text(amount) }
                     }
                     .font(.system(.title2, design: .rounded, weight: .bold))
                     .monospacedDigit().multilineTextAlignment(.leading)
                 }
+                .accessibilityLabel("Spent today, \(amounts.joined(separator: ", "))")
                 .accessibilityHint("Check spending by item and date")
                 .accessibilityIdentifier("chatToday")
                 Spacer()
