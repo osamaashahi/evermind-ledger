@@ -1,0 +1,46 @@
+name: Ledger checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ledger-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s Tests -v
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run the QA app tests on an available iPhone
+        run: |
+          if [ ! -d Evermind.xcodeproj ]; then
+            echo "This checkpoint contains the reference suite only."
+            exit 0
+          fi
+          xcodebuild -version
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          runtimes = json.load(sys.stdin)["devices"]
+          versions = sorted((k for k in runtimes if ".iOS-" in k),
+                            key=lambda k: tuple(map(int, k.split("-")[1:])), reverse=True)
+          print(next(d["udid"] for v in versions for d in runtimes[v] if d["name"].startswith("iPhone")))
+          ')
+          xcodebuild test -project Evermind.xcodeproj -scheme Evermind \
+            -destination "platform=iOS Simulator,id=$device" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
