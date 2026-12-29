@@ -151,4 +151,9 @@ Use one row per history, with a separate row for a retry. Record synthetic ident
 
 | Build / device / OS | Locale / zone / model availability | History / attempt | Expected and actual records, gaps and sources | Result and first mismatch | Elapsed time / extra taps |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | Unrun | — |
+| [201ff54 · iPhone 17 Pro Simulator, Xcode 26.6](https://github.com/osamaashahi/evermind-ledger/actions/runs/52563893312) | en_US · no live model | Manual entry and restart | The pending purchase survived relaunch. Currency confirmation, a second expense, edit and undo gave 4, 6, 7 and 4. The final 4 survived relaunch. | Passed | Both UI tests together took 203 s on the runner. |
+| [201ff54 · iPhone 17 Pro Simulator, Xcode 26.6](https://github.com/osamaashahi/evermind-ledger/actions/runs/52563893312) | en_US · no live model | Spending and source correction | Today showed 900. Onions and Carrots showed 620 without Flour. Editing Carrots gave 590. History showed 250 and 280. | Passed | Individual timings and extra taps unmeasured. |
+
+Earlier [Xcode 16.4](https://github.com/osamaashahi/evermind-ledger/actions/runs/52522297471) and [Xcode 26.3](https://github.com/osamaashahi/evermind-ledger/actions/runs/52524615786) UI attempts stopped during Simulator accessibility startup. Neither reached a walkthrough. The passing run used a macOS 26 host and the newest installed stable Xcode. The exact simulated OS version and time zone were absent from the run summary.
+
+The same checkpoint passed 24 Python tests, 62 Swift package tests, 46 iOS unit tests and the unsigned iPhone SDK build. The package and iOS suites overlap. Both skipped the opt-in live model trial. Physical lock and file protection, visual inspection of the screenshots and hands-on accessibility checks remain open.
