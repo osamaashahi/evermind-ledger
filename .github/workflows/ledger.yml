@@ -131,6 +131,9 @@ jobs:
           grep -q 'testCurrencyRecoveryEditAndUndo.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testInterruptedConversationAndBothAnswers.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testFilterSpendingAndEditItsSource.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testWelcomeQuestionAndEmptyAnswer.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testPendingPriceInEnglishAnswer.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testLargeTextPurchaseStarter.*passed' "$RUNNER_TEMP/ui.log"
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
         if: always()
