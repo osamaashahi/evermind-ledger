@@ -38,10 +38,13 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          grep -q 'StorageTests' "$RUNNER_TEMP/core.log"
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests; do
+            grep -q "$suite" "$RUNNER_TEMP/core.log"
+          done
+          echo "::notice::Swift core $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/core.log" | tail -1)"
   iphone:
     runs-on: ${{ inputs.mac || 'macos-15-intel' }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
         with:
@@ -58,6 +61,8 @@ jobs:
           print(next(d["udid"] for v in versions for d in runtimes[v] if d["name"].startswith("iPhone")))
           ')
           echo "SIMULATOR_ID=$device" >> "$GITHUB_ENV"
+          echo "::notice::$(xcodebuild -version | head -1) with $(xcrun simctl list devices available | grep "$device")"
+          xcrun simctl boot "$device" || xcrun simctl bootstatus "$device" -b
           xcodebuild build-for-testing -project Evermind.xcodeproj -scheme Evermind \
             -destination "platform=iOS Simulator,id=$device" \
             -parallel-testing-enabled NO 2>&1 | tee "$RUNNER_TEMP/iphone.log" || {
@@ -74,7 +79,8 @@ jobs:
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/unit.log" | head -20 | sed 's/^/::error::/'
               exit 1
             }
-      - name: Exercise first purchase, restart, edit and undo
+          echo "::notice::iOS unit $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/unit.log" | tail -1)"
+      - name: Exercise purchase recovery, filters, source history and edits
         run: |
           set -o pipefail
           xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
@@ -85,12 +91,13 @@ jobs:
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/ui.log" | head -20 | sed 's/^/::error::/'
               exit 1
             }
+          echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
         if: always()
         run: |
           if [ ! -d "$RUNNER_TEMP/Evermind.xcresult" ]; then exit 0; fi
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Evermind.xcresult" --output-path "$RUNNER_TEMP/screens"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Evermind-Simulator

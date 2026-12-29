@@ -23,6 +23,8 @@ struct SourceSheet: View {
                             LabeledContent("Item", value: source.draft.item)
                             LabeledContent("Paid", value: source.purchase.price)
                                 .monospacedDigit()
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel("Paid \(source.purchase.price)")
                             LabeledContent("Purchase date", value: dayLabel(source.draft.paidDay, today: ""))
                             LabeledContent("Amount entered", value: source.draft.amount)
                                 .accessibilityIdentifier("entered-\(source.id)")
