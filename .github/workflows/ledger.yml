@@ -51,6 +51,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Select the latest stable Xcode
+        run: python3 .github/select_xcode.py
       - name: Compile the app and physical device tests without signing
         run: |
           set -o pipefail
@@ -65,11 +67,13 @@ jobs:
       group: simulator-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
       cancel-in-progress: true
     runs-on: ${{ inputs.mac || 'macos-15-intel' }}
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Select the latest stable Xcode
+        run: python3 .github/select_xcode.py
       - name: Build the app and test targets for iPhone
         run: |
           set -o pipefail
@@ -103,14 +107,26 @@ jobs:
       - name: Exercise purchase recovery, filters, source history and edits
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
-            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
-            -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
-            -parallel-testing-enabled NO -only-testing:EvermindUITests \
-            2>&1 | tee "$RUNNER_TEMP/ui.log" || {
-              grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/ui.log" | head -20 | sed 's/^/::error::/'
-              exit 1
-            }
+          perform_walkthroughs() {
+            xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
+              -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -destination-timeout 180 \
+              -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
+              -parallel-testing-enabled NO -only-testing:EvermindUITests \
+              2>&1 | tee "$RUNNER_TEMP/ui.log"
+          }
+          for attempt in 1 2; do
+            if perform_walkthroughs; then break; fi
+            if [[ "$attempt" == 1 ]] &&
+               grep -q 'Timed out waiting for AX loaded notification' "$RUNNER_TEMP/ui.log" &&
+               ! grep -q "Test Case .* started" "$RUNNER_TEMP/ui.log"; then
+              echo "::warning::Simulator accessibility failed before any UI test started. Retrying startup once."
+              mv "$RUNNER_TEMP/Evermind.xcresult" "$RUNNER_TEMP/Startup.xcresult"
+              xcrun simctl bootstatus "$SIMULATOR_ID" -b
+              continue
+            fi
+            grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/ui.log" | head -20 | sed 's/^/::error::/'
+            exit 1
+          done
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
         if: always()
