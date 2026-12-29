@@ -6,7 +6,10 @@ import Observation
 @MainActor
 @Observable
 final class LedgerSession {
-    private(set) var snapshot: LedgerSnapshot?
+    private(set) var snapshot: LedgerSnapshot? {
+        didSet { version += 1 }
+    }
+    private(set) var version = 0
     private(set) var isBusy = false
     private(set) var unavailable: String?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
@@ -51,6 +54,7 @@ final class LedgerSession {
     enum Change {
         case add(PurchaseDraft)
         case confirm(LedgerCurrency, prices: [UUID: String] = [:])
+        case setDefault(LedgerCurrency)
         case discard(UUID)
         case edit(PurchaseDraft, Purchase)
         case undo(Purchase, UUID)
@@ -65,6 +69,7 @@ final class LedgerSession {
         switch change {
         case .add(let draft): next = try await store.submit(draft)
         case .confirm(let currency, let prices): next = try await store.confirmCurrency(currency, prices: prices)
+        case .setDefault(let currency): next = try await store.setDefaultCurrency(currency)
         case .discard(let id): next = try await store.discardPending(id: id)
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
         case .undo(let purchase, let id): next = try await store.undo(purchase, operationID: id)
@@ -72,18 +77,28 @@ final class LedgerSession {
         guard generation == token else { throw LedgerError.unavailable }
         snapshot = next
     }
+
+    func spending(_ query: SpendingQuery) async throws -> SpendingReport {
+        try await read { try await $0.spending(query) }
+    }
+
+    func source(for purchase: Purchase) async throws -> [PurchaseSource] {
+        try await read { try await $0.source(for: purchase) }
+    }
+
+    private func read<Value: Sendable>(_ operation: (LedgerStore) async throws -> Value) async throws -> Value {
+        guard let store else { throw LedgerError.unavailable }
+        let token = version
+        try Task.checkCancellation()
+        let value = try await operation(store)
+        try Task.checkCancellation()
+        guard version == token else { throw CancellationError() }
+        return value
+    }
 }
 
 extension LedgerSnapshot {
-    /// This header is scoped to one civil day and the selected currency only.
-    /// A mixed or overflowing result must never appear as zero or a partial sum.
-    func spending(on day: String) -> Int64? {
-        var total: Int64 = 0
-        for record in purchases where record.paidDay == day {
-            let sum = total.addingReportingOverflow(record.amountMinor)
-            guard record.currency == currency, !sum.overflow else { return nil }
-            total = sum.partialValue
-        }
-        return total
+    func totals(on day: String) throws -> [LedgerCurrency: Int64] {
+        try purchases.lazy.filter { $0.paidDay == day }.subtotals()
     }
 }

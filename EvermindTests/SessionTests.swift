@@ -37,7 +37,7 @@ final class SessionTests: XCTestCase {
         let snapshot = try XCTUnwrap(session.snapshot)
         XCTAssertEqual(snapshot.currency, currency)
         XCTAssertEqual(snapshot.purchases.map(\.id), [draft.id])
-        XCTAssertEqual(snapshot.spending(on: draft.paidDay), 5_000)
+        XCTAssertEqual(try snapshot.totals(on: draft.paidDay), [currency: 5_000])
         session.lock()
     }
 

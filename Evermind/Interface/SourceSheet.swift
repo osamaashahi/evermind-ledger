@@ -1,0 +1,75 @@
+import SwiftUI
+
+/// Inspect the exact revision in the report. If the user edits it here,
+/// return to the refreshed answer, even if the item has left its scope.
+struct SourceSheet: View {
+    let ledger: LedgerSession
+    let purchase: Purchase
+    @State private var history: [PurchaseSource] = []
+    @State private var failure: String?
+    @State private var editing = false
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let failure {
+                    Text(failure)
+                } else if history.isEmpty {
+                    ProgressView("Checking entry…")
+                } else {
+                    ForEach(history) { source in
+                        Section {
+                            LabeledContent("Item", value: source.draft.item)
+                            LabeledContent("Paid", value: source.purchase.price)
+                                .monospacedDigit()
+                            LabeledContent("Purchase date", value: dayLabel(source.draft.paidDay, today: ""))
+                            LabeledContent("Amount entered", value: source.draft.amount)
+                                .accessibilityIdentifier("entered-\(source.id)")
+                            if let earlier = source.priorDraft {
+                                LabeledContent("Before price correction", value: earlier.amount)
+                            }
+                            LabeledContent("Recorded", value: recordedTime(source))
+                        } header: {
+                            if source.purchase == purchase {
+                                Text("Included in spending")
+                            } else if source.id == history.last?.id {
+                                Text("Original entry")
+                            } else {
+                                Text("Earlier entry")
+                            }
+                        }
+                    }
+                    Button("Edit expense") { editing = true }
+                        .accessibilityIdentifier("editSource")
+                }
+            }
+            .navigationTitle("Expense history")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }.accessibilityIdentifier("closeSource")
+                }
+            }
+            .task {
+                do {
+                    history = try await ledger.source(for: purchase)
+                } catch {
+                    if !Task.isCancelled { failure = error.localizedDescription }
+                }
+            }
+            .sheet(isPresented: $editing, onDismiss: {
+                if ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
+            }) {
+                EditSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
+            }
+        }
+    }
+
+    private func recordedTime(_ entry: PurchaseSource) -> String {
+        let date = Date(timeIntervalSince1970: Double(entry.receivedMS) / 1000)
+        var style = Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Locale(identifier: "en"))
+        style.timeZone = TimeZone(identifier: entry.timeZone) ?? .gmt
+        return "\(date.formatted(style)) · \(style.timeZone.identifier)"
+    }
+}

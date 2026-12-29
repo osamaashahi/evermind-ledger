@@ -1,13 +1,22 @@
 import SwiftUI
 
 struct CurrencySheet: View {
+    enum Mode { case firstChoice, changeDefault }
+
     let ledger: LedgerSession
+    let mode: Mode
+    @State private var proposed: LedgerCurrency?
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
     @State private var prices: [UUID: String] = [:]
     @State private var failure: String?
     private let suggested = LedgerCurrency.suggested
     private let currencies = LedgerCurrency.availableCodes.compactMap { LedgerCurrency.lookup($0) }
+
+    init(ledger: LedgerSession, mode: Mode = .firstChoice) {
+        self.ledger = ledger
+        self.mode = mode
+    }
 
     private var matches: [LedgerCurrency] {
         let term = search.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -20,7 +29,13 @@ struct CurrencySheet: View {
     var body: some View {
         NavigationStack {
             List {
-                if search.isEmpty {
+                if mode == .changeDefault, let current = ledger.snapshot?.currency {
+                    Section {
+                        LabeledContent("Current default", value: current.code)
+                    } footer: {
+                        Text("Choose a currency for new expenses. Existing prices and currencies stay the same.")
+                    }
+                } else if mode == .firstChoice && search.isEmpty {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
                             LabeledContent(draft.item) {
@@ -51,11 +66,24 @@ struct CurrencySheet: View {
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Name or currency code")
-            .navigationTitle("Which currency?")
+            .navigationTitle(mode == .changeDefault ? "Change currency" : "Which currency?")
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Later") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(mode == .changeDefault ? "Cancel" : "Later") { dismiss() }
+                        .accessibilityIdentifier("dismissCurrency")
+                }
             }
-            .alert("Check your price", isPresented: Binding(
+            .alert("Change default currency?", isPresented: Binding(
+                get: { proposed != nil }, set: { if !$0 { proposed = nil } }
+            ), presenting: proposed) { currency in
+                Button("Use \(currency.code)") { apply(currency) }
+                    .accessibilityIdentifier("confirmCurrencyChange")
+                Button("Cancel", role: .cancel) {}
+                    .accessibilityIdentifier("cancelCurrencyChange")
+            } message: { currency in
+                Text("New expenses will use \(currency.name) (\(currency.code)). Existing prices and currencies stay the same.")
+            }
+            .alert(mode == .changeDefault ? "Couldn’t change currency" : "Check your price", isPresented: Binding(
                 get: { failure != nil }, set: { if !$0 { failure = nil } }
             )) {
                 Button("OK", role: .cancel) {}
@@ -65,17 +93,33 @@ struct CurrencySheet: View {
         .interactiveDismissDisabled(ledger.isBusy)
     }
 
-    private func row(_ currency: LedgerCurrency, suggested: Bool) -> some View {
-        Button {
-            Task {
-                do {
+    private func apply(_ currency: LedgerCurrency) {
+        Task {
+            do {
+                switch mode {
+                case .firstChoice:
                     try await ledger.apply(.confirm(currency, prices: prices))
                     UIAccessibility.post(notification: .announcement, argument: "Currency selected. Expenses saved.")
-                    dismiss()
-                } catch {
-                    search = ""
-                    failure = error.localizedDescription + " You can edit the amount above the currency list."
+                case .changeDefault:
+                    try await ledger.apply(.setDefault(currency))
+                    UIAccessibility.post(notification: .announcement, argument: "Default currency changed to \(currency.code).")
                 }
+                dismiss()
+            } catch {
+                search = ""
+                let hint = mode == .firstChoice ? " You can edit the amount above the currency list." : ""
+                failure = error.localizedDescription + hint
+            }
+        }
+    }
+
+    private func row(_ currency: LedgerCurrency, suggested: Bool) -> some View {
+        let isCurrent = mode == .changeDefault && ledger.snapshot?.currency == currency
+        return Button {
+            if mode == .changeDefault {
+                proposed = currency
+            } else {
+                apply(currency)
             }
         } label: {
             HStack(spacing: 12) {
@@ -85,12 +129,13 @@ struct CurrencySheet: View {
                     .background(Color.lagoon.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
                 Text(currency.name).foregroundStyle(Color.primary)
                 Spacer()
-                Image(systemName: "arrow.right").font(.footnote.bold())
+                Image(systemName: isCurrent ? "checkmark" : "arrow.right").font(.footnote.bold())
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel("Use \(currency.name), \(currency.code)")
+        .disabled(isCurrent || (mode == .changeDefault && ledger.snapshot?.pending.isEmpty != true))
+        .accessibilityLabel(isCurrent ? "Current default, \(currency.name), \(currency.code)" : "Use \(currency.name), \(currency.code)")
         .accessibilityIdentifier(suggested ? "currencySuggestion" : "currency-\(currency.code)")
     }
 }
@@ -164,14 +209,29 @@ struct EditSheet: View {
 }
 
 struct AboutSheet: View {
-    let currency: LedgerCurrency?
+    let ledger: LedgerSession
+    @State private var changingCurrency = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             List {
                 Section("Your ledger") {
-                    LabeledContent("Currency", value: currency?.code ?? "Choose after first entry")
+                    if let snapshot = ledger.snapshot, let currency = snapshot.currency {
+                        LabeledContent("Default currency", value: currency.code)
+                            .accessibilityIdentifier("defaultCurrency")
+                        Button("Change currency") { changingCurrency = true }
+                            .disabled(ledger.isBusy || !snapshot.pending.isEmpty)
+                            .accessibilityHint("Choose the currency for future expenses.")
+                            .accessibilityIdentifier("changeCurrency")
+                        if !snapshot.pending.isEmpty {
+                            Text("Save or discard pending expenses before changing the currency.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    } else {
+                        LabeledContent("Currency", value: "Choose after first entry")
+                    }
                     LabeledContent("Storage", value: "This iPhone")
                 }
                 Section("Test build") {
@@ -186,5 +246,10 @@ struct AboutSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .sheet(isPresented: $changingCurrency) {
+            CurrencySheet(ledger: ledger, mode: .changeDefault)
+                .tint(.accentColor)
+                .modifier(PrivacyCover())
+        }
     }
 }

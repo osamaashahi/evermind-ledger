@@ -130,3 +130,53 @@ extension Sequence where Element == Purchase {
         return result
     }
 }
+
+/// An editable filter keeps named selections distinct from an explicit reset
+/// to "All items", even while the last selected label is being replaced.
+struct SpendingFilter: Equatable {
+    enum Period: Hashable { case all, day, range }
+    var period: Period = .all
+    var selection: SpendingQuery.Selection = .all
+    var day: String
+    var first: String
+    var last: String
+
+    init(today: String = PurchaseDay.key(Date())) {
+        day = today
+        first = today
+        last = today
+    }
+
+    var labels: [String] {
+        if case .named(let names) = selection { return names }
+        return []
+    }
+
+    func contains(_ label: String) -> Bool {
+        labels.contains { ItemName.identity($0) == ItemName.identity(label) }
+    }
+
+    mutating func toggle(_ label: String) {
+        if contains(label) {
+            selection = .named(labels.filter { ItemName.identity($0) != ItemName.identity(label) })
+        } else {
+            selection = .named(labels + [label])
+        }
+    }
+
+    /// The date picker includes both endpoints. Add one calendar day to the
+    /// upper bound in a stable zone, independent of daylight saving or travel.
+    func query() throws -> SpendingQuery {
+        if period == .all { return try SpendingQuery(items: selection).validated() }
+        let start = period == .day ? day : first
+        let end = period == .day ? day : last
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        guard let date = PurchaseDay.date(end, zone: .gmt),
+              let next = calendar.date(byAdding: .day, value: 1, to: date) else {
+            throw SpendingError.invalidRange
+        }
+        return try SpendingQuery(items: selection, from: start,
+                                 until: PurchaseDay.key(next, zone: .gmt)).validated()
+    }
+}

@@ -11,12 +11,13 @@ struct LedgerScreen: View {
     @FocusState private var focused: EntryField?
 
     private enum Route: Identifiable {
-        case currency, about, edit(Purchase)
+        case currency, about, spending, edit(Purchase)
 
         var id: String {
             switch self {
             case .currency: return "currency"
             case .about: return "about"
+            case .spending: return "spending"
             case .edit(let record): return record.id.uuidString
             }
         }
@@ -58,7 +59,8 @@ struct LedgerScreen: View {
                 switch sheet {
                 case .currency: CurrencySheet(ledger: ledger)
                 case .edit(let purchase): EditSheet(ledger: ledger, purchase: purchase)
-                case .about: AboutSheet(currency: ledger.snapshot?.currency)
+                case .about: AboutSheet(ledger: ledger)
+                case .spending: SpendingSheet(ledger: ledger)
                 }
             }
             .tint(.accentColor)
@@ -112,6 +114,22 @@ struct LedgerScreen: View {
             HStack {
                 Wordmark()
                 Spacer()
+                Button {
+                    focused = nil
+                    route = .spending
+                } label: {
+                    ViewThatFits {
+                        Label("Spending", systemImage: "chart.bar.fill").fixedSize()
+                        Image(systemName: "chart.bar.fill")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .background(.white.opacity(0.13), in: Capsule())
+                    .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("View spending")
+                .accessibilityIdentifier("showSpending")
                 Button { route = .about } label: {
                     Image(systemName: "info.circle")
                         .font(.title3).foregroundStyle(.white)
@@ -122,15 +140,16 @@ struct LedgerScreen: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text("Spent today")
                     .font(.subheadline.weight(.medium)).foregroundStyle(Color.mist)
-                if let amount = snapshot.spending(on: today) {
-                    HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        Text(snapshot.currency?.formatted(amount) ?? "0")
-                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
-                            .accessibilityIdentifier("todayAmount")
-                        if let currency = snapshot.currency {
-                            Text(currency.code).font(.subheadline.weight(.semibold)).foregroundStyle(Color.mist)
+                if let totals = try? snapshot.totals(on: today) {
+                    if totals.isEmpty {
+                        todayAmount(0, currency: snapshot.currency)
+                    } else {
+                        ForEach(totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
+                            if let value = totals[currency] { todayAmount(value, currency: currency) }
                         }
+                    }
+                    if snapshot.pending.contains(where: { $0.paidDay == today }) {
+                        Text("Pending expenses excluded").font(.caption).foregroundStyle(Color.mist)
                     }
                 } else {
                     Text("Total unavailable").font(.headline)
@@ -142,6 +161,18 @@ struct LedgerScreen: View {
         .padding(.leading, 24).padding(.trailing, 12)
         .padding(.top, 8).padding(.bottom, 64)
         .background { Landscape() }
+    }
+
+    private func todayAmount(_ amount: Int64, currency: LedgerCurrency?) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 7) {
+            Text(currency?.formatted(amount) ?? "0")
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                .accessibilityIdentifier("todayAmount")
+            if let currency {
+                Text(currency.code).font(.subheadline.weight(.semibold)).foregroundStyle(Color.mist)
+            }
+        }
     }
 
     private func entryCard(_ snapshot: LedgerSnapshot) -> some View {
