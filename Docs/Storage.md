@@ -1,6 +1,6 @@
 # Expense storage contract · V5.2
 
-The [current SQL](../Memory/001_expenses.sql) and [16 synthetic tests](../Tests/test_memory.py) exercise a flat prototype. It stores messages, independent proposals and immutable decisions. Only an effective `save` contributes to spending. The [native v1 design](#native-v1-payments-and-lines) starts with payment headers and child lines in a separate database. Step 1A implements the [iPhone schema](../Evermind/Storage/LedgerSchema.swift), [Swift actor](../Evermind/Storage/LedgerStore.swift) and [upgrade tests](../EvermindTests/StorageTests.swift). Step 1B adds [native spending reads](../Evermind/Storage/SpendingReader.swift) and an upgrade to v2. The sections before native v1 describe the reference suite and the behavior to carry forward. The native app never opens it.
+The [current SQL](../Memory/001_expenses.sql) and [16 synthetic tests](../Tests/test_memory.py) exercise a flat prototype. It stores messages, independent proposals and immutable decisions. Only an effective `save` contributes to spending. The [native v1 design](#native-v1-payments-and-lines) starts with payment headers and child lines in a separate database. Step 1A implements the [iPhone schema](../Evermind/Storage/LedgerSchema.swift), [Swift actor](../Evermind/Storage/LedgerStore.swift) and [upgrade tests](../EvermindTests/StorageTests.swift). Step 1B adds [native spending reads](../Evermind/Storage/SpendingReader.swift) and an upgrade to v2. Step 1C adds [conversation storage](../Evermind/Storage/ConversationStore.swift) in v3. The sections before native v1 describe the reference suite and the behavior to carry forward. The native app never opens it.
 
 ## Prototype today · From capture to decision
 
@@ -69,7 +69,24 @@ Step 1A creates the iPhone store directly in its first format. There is no app u
 - **Totals.** One read transaction pins a snapshot. Exclude superseded revisions before applying day and item filters. The matching purchases are both the visible contributions and the operands for checked integer addition by currency. Overflow fails the whole read. No exchange rate is applied.
 - **Gaps.** Include pending drafts only where they could affect the selected items and dates. Account for both sides of a pending move and flag unfinished removals. Explain a pending-only match once. Report a missing name even when another requested name has a total. An empty successful result and an unavailable ledger have distinct states.
 - **Evidence.** Follow each cited revision back to its first receipt. Validate identity, original amount, item and day and retain a first-price repair’s discarded input. A session change invalidates an outstanding read. After an edit the active filter reruns with the same dates and names. A changed purchase can leave the result entirely.
-- **History.** A test or caller can pin confirmed revisions using a checkpoint containing a store token, revision sequence and operation ID. Check the tuple against this database. A checkpoint cannot recover the pending queue or serve as an archived answer. The manual screen always shows current results. Persisting a question’s original scope belongs to the conversational workflow.
+- **History.** A test or caller can pin confirmed revisions using a checkpoint containing a store token, revision sequence and operation ID. Check the tuple against this database. A checkpoint cannot recover the pending queue or serve as an archived answer. The manual screen always shows current results. The v3 conversation persists the original query separately.
+
+### Native v3 conversation
+
+[ChatInput](../Evermind/Core/Conversation.swift) retains the exact message, send ID, civil day, number format and currency at send. The database records the capture clock and time zone. A separate transaction then stages the whole shorthand list, saves a verified question scope or reserves an interpretation attempt. A failed second line rolls back the first. Reopening resumes a received message once. Interrupted interpretation returns to review.
+
+| State | What the person can do |
+| --- | --- |
+| Received or processing | See that work is unfinished, continue adding purchases or stop interpretation. A processing message has a unique attempt ID. |
+| Review | Inspect the original, manually record one or more purchases, retry eligible interpretation or dismiss. Confirming a multiword name records its full lookup key. Intent guards still apply. |
+| Number | Choose one specific open card or dismiss. The typed price retains its original format. A successful link consumes this number once. |
+| Posted | Each ordered part has its own identity, literal item, optional UTF-8 evidence and either an open price card, a receipt or a dismissal. A receipt may still need first-currency confirmation. |
+| Question | Preserve the requested names and absolute half-open date range. Refresh matching revisions, sources, gaps and totals in one snapshot. A temporary filter adjustment never rewrites the question. |
+| Linked or discarded | A later reply or interpretation completion cannot reopen the original target. |
+
+A price reply must identify both its parent and part. Completing it writes the reply text, receipt and amount together. Before the first currency confirmation, a priced receipt stays pending. Confirmation binds earlier open questions about prices to that currency. Later preference changes affect future purchases. The source sheet shows the original message and any later price reply.
+
+The [session](../Evermind/Core/LedgerSession.swift) starts model work outside the write transaction. The default 15-second deadline runs independently. An interpreter can ignore cancellation, so the store checks the current attempt again before accepting the result. Every proposed line must agree with a supported purchase construction, full amount token and exact UTF-8 evidence. A refusal, timeout or failed check leaves the original available for manual review.
 
 ### Preferences and money
 
@@ -85,7 +102,7 @@ The prototype already sets SQLite `user_version = 1` and leaves `application_id 
 Use one transaction per upgrade. The [production v1 → v2 migration](../Evermind/Storage/LedgerSchema.swift) preserves the code and scale referenced by existing payments, creates the default preference and assigns the ledger a stable identity. Validate the new schema, version and foreign keys before commit. A failure must leave the old file usable.
 
 1. **Success.** Reopen a populated v1 file twice. Verify exact source and line IDs, prices, prior repairs, edits, voids, pending drafts and the original currency. Verify an empty store still needs a first choice.
-2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with a test-only v3 change to ensure the upgrade runner remains reusable.
+2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with production v3 and a test-only v4 change to ensure the upgrade runner remains reusable.
 
 ### Step 2 · Quantities and clarification
 
@@ -103,7 +120,7 @@ Fees and tax add to the payment when excluded from line prices. Explicit discoun
 
 For overall and merchant spending count each payment once. For item spending include each matching line once. Explain any difference from unallocated amounts and unassigned adjustments. Bind every line and adjustment to the payment revision that owns it. Attaching another source must leave the payment and its subtotal unchanged.
 
-## Remaining integration requirements
+## Continuing checks as interpretation expands
 
 | Gap in the prototype | Native requirement and test |
 | --- | --- |
@@ -122,4 +139,4 @@ Use synthetic data until device protection and recovery are verified. Protect th
 
 Ordinary undo preserves history. Permanent erasure needs a separate design covering shared messages, dependent evidence, derived indexes, sidecars and backup retention. The current triggers prohibit deletion.
 
-Run `python3 -B -m unittest discover -s Tests -v` from the repository root for eight native schema tests and 16 prototype cases. Run `swift test` for the native store, retrieval and session tests plus all 16 reference histories through a Swift caller. See [Step 1B checks](Acceptance.md#step-1b-checks) for the distinction between native and reference coverage. Physical file protection and stale replies after relaunch need separate checks.
+Run `python3 -B -m unittest discover -s Tests -v` from the repository root for nine native schema tests and 16 prototype cases. Run `swift test` for the native store, retrieval and session tests plus all 16 reference histories through a Swift caller. See [Step 1B checks](Acceptance.md#step-1b-checks) for the distinction between native and reference coverage. Physical file protection still needs device testing. The native suite separately covers stale replies after relaunch.
