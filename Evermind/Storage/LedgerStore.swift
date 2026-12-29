@@ -1,0 +1,192 @@
+#if canImport(SQLite3)
+import Foundation
+
+/// Owns the only live connection. No operation suspends while SQLite holds a transaction.
+actor LedgerStore {
+    private let database: SQLiteDatabase
+
+    static func open() throws -> LedgerStore {
+        guard let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        else { throw LedgerError.unavailable }
+        var folder = support.appendingPathComponent("EvermindLedger", isDirectory: true)
+        #if DEBUG
+        if let value = ProcessInfo.processInfo.environment["EVERMIND_UI_TEST_ID"] {
+            guard let run = UUID(uuidString: value) else { throw LedgerError.unsupported }
+            folder = support.appendingPathComponent("EvermindUITests", isDirectory: true)
+                .appendingPathComponent(run.uuidString, isDirectory: true)
+        }
+        #endif
+        try SQLiteDatabase.prepareDirectory(folder)
+        return try LedgerStore(url: folder.appendingPathComponent("payments.sqlite"))
+    }
+
+    init(url: URL) throws {
+        database = try SQLiteDatabase.open(at: url)
+    }
+
+    func close() { database.close() }
+
+    func snapshot() throws -> LedgerSnapshot {
+        try database.transaction(write: false) { try readSnapshot() }
+    }
+
+    func submit(_ draft: PurchaseDraft) throws -> LedgerSnapshot {
+        try draft.validate()
+        // Durable receipt first. After interruption the same ID can be submitted
+        // again or recovered through the outstanding drafts in confirmCurrency.
+        try database.transaction {
+            if let selected = try currency() { _ = try draft.minorUnits(in: selected) }
+            if try !isReplay(id: draft.id, kind: "add", target: nil, draft: draft) {
+                try receive(id: draft.id, kind: "add", target: nil, draft: draft)
+            }
+        }
+        return try database.transaction {
+            if let selected = try currency(),
+               try !database.rows("SELECT 1 FROM pending WHERE operation_id = ?", [.id(draft.id)],
+                                  read: { try $0.integer(0) }).isEmpty {
+                try save(draft, currency: selected)
+            }
+            return try readSnapshot()
+        }
+    }
+
+    /// One confirmation covers the queue. Any invalid price rolls back both
+    /// the choice and every payment, preserving the original pending drafts.
+    func confirmCurrency(_ choice: LedgerCurrency) throws -> LedgerSnapshot {
+        try database.transaction {
+            let drafts = try pending()
+            if let selected = try currency() {
+                guard selected == choice else { throw LedgerError.conflict }
+            } else {
+                guard !drafts.isEmpty, LedgerCurrency.lookup(choice.code) == choice
+                else { throw LedgerError.currency }
+                try database.insert("INSERT INTO currency(singleton, code, scale) VALUES(1, ?, ?)",
+                                    [.text(choice.code), .integer(Int64(choice.scale))])
+            }
+            for draft in drafts { try save(draft, currency: choice) }
+            return try readSnapshot()
+        }
+    }
+
+    func discardPending(id: UUID) throws -> LedgerSnapshot {
+        try database.transaction {
+            let discarded = try database.rows("SELECT 1 FROM discarded WHERE operation_id = ?", [.id(id)]) {
+                try $0.integer(0)
+            }
+            if discarded.isEmpty {
+                guard try database.rows("SELECT 1 FROM pending WHERE operation_id = ?", [.id(id)],
+                                        read: { try $0.integer(0) }).count == 1
+                else { throw LedgerError.conflict }
+                try database.insert("INSERT INTO discarded VALUES (?, ?)", [.id(id), .now])
+            }
+            return try readSnapshot()
+        }
+    }
+
+    func edit(_ draft: PurchaseDraft, replacing original: Purchase) throws -> LedgerSnapshot {
+        try change(original, id: draft.id, draft: draft)
+    }
+
+    func undo(_ original: Purchase, operationID: UUID) throws -> LedgerSnapshot {
+        try change(original, id: operationID, draft: nil)
+    }
+
+    private func change(_ original: Purchase, id: UUID, draft: PurchaseDraft?) throws -> LedgerSnapshot {
+        try database.transaction {
+            let kind = draft == nil ? "void" : "edit"
+            if try isReplay(id: id, kind: kind, target: original.revision, draft: draft) {
+                return try readSnapshot()
+            }
+            let current = try database.rows("SELECT * FROM active_purchases WHERE seq = ?",
+                                            [.integer(original.revision)], read: Self.purchase)
+            guard current.first == original else { throw LedgerError.conflict }
+            try receive(id: id, kind: kind, target: original.revision, draft: draft)
+            if let draft {
+                try save(draft, currency: original.currency, original: original)
+            } else {
+                try database.insert("""
+                    INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day, code, scale)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """, [.id(id), .id(original.id), .integer(original.revision), .now,
+                          .text(original.paidDay), .text(original.currency.code), .integer(Int64(original.currency.scale))])
+            }
+            return try readSnapshot()
+        }
+    }
+
+    private func save(_ draft: PurchaseDraft, currency: LedgerCurrency, original: Purchase? = nil) throws {
+        let amount = try draft.minorUnits(in: currency)
+        let lineID = original?.lineID ?? UUID()
+        let sequence = try database.insert("""
+            INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day,
+                                  code, scale, total_minor, line_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, [.id(draft.id), .id(original?.id ?? draft.id), original.map { .integer($0.revision) } ?? .null,
+                  .now, .text(draft.paidDay), .text(currency.code), .integer(Int64(currency.scale)),
+                  .integer(amount), .id(lineID)])
+        let key = draft.item.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            .folding(options: .caseInsensitive, locale: nil).precomposedStringWithCanonicalMapping
+        try database.insert("""
+            INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor) VALUES (?, ?, ?, ?, ?)
+            """, [.integer(sequence), .id(lineID), .text(draft.item), .text(key), .integer(amount)])
+    }
+
+    private func isReplay(id: UUID, kind: String, target: Int64?, draft: PurchaseDraft?) throws -> Bool {
+        let matches = try database.rows("""
+            SELECT kind = ? AND target IS ? AND draft IS ? FROM receipts WHERE operation_id = ?
+            """, [.text(kind), target.map(SQLValue.integer) ?? .null, try Self.payload(draft), .id(id)]) {
+                try $0.integer(0)
+            }
+        guard let match = matches.first else { return false }
+        guard match == 1 else { throw LedgerError.conflict }
+        return true
+    }
+
+    private func receive(id: UUID, kind: String, target: Int64?, draft: PurchaseDraft?) throws {
+        try database.insert("""
+            INSERT INTO receipts(operation_id, kind, target, draft, received_ms, time_zone, locale)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, [.id(id), .text(kind), target.map(SQLValue.integer) ?? .null, try Self.payload(draft),
+                  .now, .text(TimeZone.current.identifier), .text(Locale.current.identifier)])
+    }
+
+    private static func payload(_ draft: PurchaseDraft?) throws -> SQLValue {
+        guard let draft else { return .null }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return .text(String(decoding: try encoder.encode(draft), as: UTF8.self))
+    }
+
+    private func currency() throws -> LedgerCurrency? {
+        try database.rows("SELECT code, scale FROM currency") {
+            LedgerCurrency(code: try $0.text(0), scale: Int(try $0.integer(1)))
+        }.first
+    }
+
+    private func pending() throws -> [PurchaseDraft] {
+        try database.rows("SELECT operation_id, draft FROM pending ORDER BY arrival") { row in
+            let bytes = Data(try row.text(1).utf8)
+            guard let draft = try? JSONDecoder().decode(PurchaseDraft.self, from: bytes),
+                  try row.id(0) == draft.id else { throw LedgerError.damaged }
+            return draft
+        }
+    }
+
+    private static func purchase(_ row: SQLRow) throws -> Purchase {
+        try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
+                     amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
+                     paidDay: row.text(7))
+    }
+
+    private func readSnapshot() throws -> LedgerSnapshot {
+        let purchases = try database.rows("SELECT * FROM active_purchases ORDER BY paid_day DESC, seq DESC",
+                                          read: Self.purchase)
+        return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending())
+    }
+}
+
+private extension SQLValue {
+    static func id(_ id: UUID) -> Self { .text(id.uuidString) }
+    static var now: Self { .integer(Int64(Date().timeIntervalSince1970 * 1000)) }
+}
+#endif

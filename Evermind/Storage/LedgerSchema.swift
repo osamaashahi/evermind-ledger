@@ -1,0 +1,172 @@
+#if canImport(SQLite3)
+import Foundation
+
+enum LedgerSchema {
+    // "EVLD". The synthetic flat prototype also uses user_version 1, with application_id 0.
+    static let applicationID: Int64 = 0x45564c44
+
+    // A missing receipt outcome is a recoverable manual draft. A discarded draft
+    // has no revision. Corrections and voids always target the reviewed revision.
+    static let v1 = """
+        PRAGMA application_id = 1163283524;
+        CREATE TABLE currency (
+            singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+            code TEXT NOT NULL CHECK (code GLOB '[A-Z][A-Z][A-Z]' AND instr(code, char(0)) = 0),
+            scale INTEGER NOT NULL CHECK (scale BETWEEN 0 AND 18),
+            UNIQUE(code, scale)
+        ) STRICT;
+
+        CREATE TABLE receipts (
+            operation_id TEXT PRIMARY KEY,
+            kind TEXT NOT NULL CHECK (kind IN ('add', 'edit', 'void')),
+            target INTEGER REFERENCES revisions(seq),
+            draft TEXT,
+            received_ms INTEGER NOT NULL,
+            time_zone TEXT NOT NULL,
+            locale TEXT NOT NULL,
+            CHECK ((kind = 'add') = (target IS NULL)),
+            CHECK (CASE WHEN kind = 'void' THEN draft IS NULL
+                        ELSE draft IS NOT NULL AND json_valid(draft) END)
+        ) STRICT;
+
+        CREATE TABLE discarded (
+            operation_id TEXT PRIMARY KEY REFERENCES receipts(operation_id),
+            discarded_ms INTEGER NOT NULL
+        ) STRICT;
+
+        CREATE TABLE revisions (
+            seq INTEGER PRIMARY KEY CHECK (seq > 0),
+            operation_id TEXT NOT NULL UNIQUE REFERENCES receipts(operation_id),
+            payment_id TEXT NOT NULL REFERENCES receipts(operation_id),
+            replaces INTEGER UNIQUE REFERENCES revisions(seq),
+            recorded_ms INTEGER NOT NULL,
+            paid_day TEXT NOT NULL CHECK (date(paid_day, '+0 days') IS paid_day),
+            code TEXT NOT NULL,
+            scale INTEGER NOT NULL,
+            total_minor INTEGER CHECK (total_minor > 0),
+            line_id TEXT,
+            CHECK (replaces IS NULL OR replaces < seq),
+            CHECK ((line_id IS NULL) = (total_minor IS NULL)),
+            FOREIGN KEY (code, scale) REFERENCES currency(code, scale),
+            FOREIGN KEY (seq, line_id, total_minor)
+                REFERENCES lines(revision, line_id, amount_minor) DEFERRABLE INITIALLY DEFERRED
+        ) STRICT;
+
+        -- The deferred reference above requires a matching line by COMMIT.
+        -- A void has neither line nor amount. Step 1A supports exactly one line per save.
+        CREATE TABLE lines (
+            revision INTEGER PRIMARY KEY REFERENCES revisions(seq),
+            line_id TEXT NOT NULL,
+            raw_label TEXT NOT NULL CHECK (length(trim(raw_label)) > 0 AND instr(raw_label, char(0)) = 0),
+            item_key TEXT NOT NULL CHECK (length(trim(item_key)) > 0 AND instr(item_key, char(0)) = 0),
+            amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
+            quantity_decimal TEXT,
+            unit TEXT,
+            quoted_minor INTEGER CHECK (quoted_minor > 0),
+            price_basis TEXT CHECK (price_basis IN ('each', 'total')),
+            UNIQUE(revision, line_id, amount_minor)
+        ) STRICT;
+
+        CREATE TRIGGER validate_revision BEFORE INSERT ON revisions BEGIN
+            SELECT RAISE(ABORT, 'invalid source') WHERE NOT EXISTS (
+                SELECT 1 FROM receipts r WHERE r.operation_id = NEW.operation_id
+                    AND r.target IS NEW.replaces
+                    AND (r.kind = 'void') = (NEW.line_id IS NULL)
+                    AND NOT EXISTS (SELECT 1 FROM discarded d WHERE d.operation_id = r.operation_id)
+            );
+            SELECT RAISE(ABORT, 'wrong origin') WHERE NEW.replaces IS NULL
+                AND NEW.payment_id <> NEW.operation_id;
+            SELECT RAISE(ABORT, 'invalid predecessor') WHERE NEW.replaces IS NOT NULL
+                AND NOT EXISTS (
+                    SELECT 1 FROM revisions p WHERE p.seq = NEW.replaces
+                        AND p.payment_id = NEW.payment_id AND p.line_id IS NOT NULL
+                        AND (NEW.line_id IS NULL OR NEW.line_id = p.line_id)
+                );
+        END;
+        CREATE TRIGGER revision_order AFTER INSERT ON revisions
+        WHEN NEW.seq < (SELECT max(seq) FROM revisions)
+        BEGIN SELECT RAISE(ABORT, 'out of order'); END;
+
+        CREATE TRIGGER validate_line BEFORE INSERT ON lines
+        WHEN NOT EXISTS (
+            SELECT 1 FROM revisions p WHERE p.seq = NEW.revision
+                AND p.line_id = NEW.line_id AND p.total_minor = NEW.amount_minor
+        )
+        BEGIN SELECT RAISE(ABORT, 'wrong line'); END;
+
+        CREATE TRIGGER validate_discard BEFORE INSERT ON discarded
+        WHEN NOT EXISTS (SELECT 1 FROM receipts WHERE operation_id = NEW.operation_id AND kind = 'add')
+          OR EXISTS (SELECT 1 FROM revisions WHERE operation_id = NEW.operation_id)
+        BEGIN SELECT RAISE(ABORT, 'already decided'); END;
+
+        CREATE VIEW pending AS
+            SELECT r.operation_id, r.draft, r.rowid AS arrival FROM receipts r
+            WHERE r.kind = 'add'
+              AND NOT EXISTS (SELECT 1 FROM revisions p WHERE p.operation_id = r.operation_id)
+              AND NOT EXISTS (SELECT 1 FROM discarded d WHERE d.operation_id = r.operation_id);
+
+        CREATE VIEW active_purchases AS
+            SELECT p.payment_id, l.line_id, p.seq, l.raw_label, p.total_minor, p.code, p.scale, p.paid_day
+            FROM revisions p JOIN lines l ON l.revision = p.seq
+            WHERE NOT EXISTS (SELECT 1 FROM revisions n WHERE n.replaces = p.seq);
+
+        CREATE TRIGGER lock_receipt BEFORE UPDATE ON receipts BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_receipt BEFORE DELETE ON receipts BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER lock_revision BEFORE UPDATE ON revisions BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_revision BEFORE DELETE ON revisions BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER lock_line BEFORE UPDATE ON lines BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_line BEFORE DELETE ON lines BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER lock_discard BEFORE UPDATE ON discarded BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_discard BEFORE DELETE ON discarded BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        PRAGMA user_version = 1;
+        """
+
+    // Tests supply a synthetic next version to the same runner. No v2 ships with the app.
+    struct Migration: Sendable {
+        let version: Int64
+        let sql: String
+    }
+
+    static func validate(_ database: SQLiteDatabase, latest: Int64) throws -> Int64 {
+        let version = try database.integer("PRAGMA user_version")
+        guard try database.integer("PRAGMA application_id") == applicationID,
+              (1...latest).contains(version),
+              try database.integer("""
+                  SELECT count(*) FROM sqlite_schema WHERE type = 'trigger' AND name IN (
+                    'validate_revision','revision_order','validate_line','validate_discard',
+                    'lock_receipt','keep_receipt','lock_revision','keep_revision',
+                    'lock_line','keep_line','lock_discard','keep_discard')
+                  """) == 12 else { throw LedgerError.unsupported }
+        try database.script("""
+            SELECT operation_id, kind, target, draft, received_ms, time_zone, locale FROM receipts LIMIT 0;
+            SELECT operation_id, discarded_ms FROM discarded LIMIT 0;
+            SELECT singleton, code, scale FROM currency LIMIT 0;
+            SELECT revision, line_id, item_key, raw_label, amount_minor, quantity_decimal,
+                   unit, quoted_minor, price_basis FROM lines LIMIT 0;
+            SELECT operation_id, payment_id, line_id, total_minor, seq, replaces, recorded_ms,
+                   paid_day, code, scale FROM revisions LIMIT 0;
+            SELECT * FROM active_purchases LIMIT 0;
+            SELECT * FROM pending LIMIT 0;
+            """)
+        guard try database.strings("PRAGMA quick_check") == ["ok"],
+              try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0
+        else { throw LedgerError.damaged }
+        return version
+    }
+
+    static func upgrade(_ database: SQLiteDatabase, migrations: [Migration],
+                        beforeCommit: (() throws -> Void)? = nil) throws {
+        var version = try validate(database, latest: migrations.last?.version ?? 1)
+        for migration in migrations where migration.version > version {
+            guard migration.version == version + 1 else { throw LedgerError.unsupported }
+            try database.transaction {
+                try database.script(migration.sql)
+                _ = try validate(database, latest: version)
+                try database.script("PRAGMA user_version = \(migration.version)")
+                try beforeCommit?()
+            }
+            version = migration.version
+        }
+    }
+}
+#endif

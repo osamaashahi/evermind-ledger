@@ -1,0 +1,168 @@
+"""Exercise the literal DDL shipped by LedgerSchema.swift with the system SQLite engine.
+
+These are database checks. The Swift adapter, parser and device protections need native tests.
+"""
+import json
+from pathlib import Path
+import re
+import sqlite3
+import tempfile
+import textwrap
+import unittest
+
+
+SCHEMA = Path(__file__).resolve().parents[1] / "Evermind/Storage/LedgerSchema.swift"
+match = re.search(r'static let v1 = """\n(.*?)\n\s*"""', SCHEMA.read_text(encoding="utf-8"), re.S)
+if match is None:
+    raise RuntimeError("Cannot find the embedded native v1 DDL")
+DDL = textwrap.dedent(match[1])
+
+
+class NativeSchemaTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "payments.sqlite"
+        self.db = self.connect()
+        self.db.executescript("BEGIN IMMEDIATE;\n" + DDL + "\nCOMMIT;")
+        self.assertEqual(self.db.execute("PRAGMA journal_mode=WAL").fetchone()[0], "wal")
+
+    def connect(self):
+        db = sqlite3.connect(self.path)
+        self.addCleanup(db.close)
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA recursive_triggers=ON")
+        db.execute("PRAGMA synchronous=FULL")
+        return db
+
+    def tearDown(self):
+        self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+        self.assertEqual(self.db.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
+
+    def receive(self, key, kind="add", target=None):
+        draft = None if kind == "void" else json.dumps({"id": key, "item": "Milk", "amount": "2"})
+        self.db.execute("INSERT INTO receipts VALUES (?,?,?,?,1,'UTC','en_US')", (key, kind, target, draft))
+
+    def choose(self):
+        self.db.execute("INSERT INTO currency VALUES(1,'USD',2)")
+
+    def header(self, key, payment, line, amount, target=None, day="2026-02-01"):
+        return self.db.execute("""
+            INSERT INTO revisions(operation_id,payment_id,replaces,recorded_ms,paid_day,code,scale,total_minor,line_id)
+            VALUES (?,?,?,42,?,'USD',2,?,?)
+            """, (key, payment, target, day, amount, line)).lastrowid
+
+    def line(self, revision, line, amount):
+        self.db.execute("""
+            INSERT INTO lines(revision,line_id,raw_label,item_key,amount_minor)
+            VALUES (?,?,'Milk','milk',?)
+            """, (revision, line, amount))
+
+    def pending(self):
+        return self.db.execute("SELECT operation_id FROM pending ORDER BY arrival").fetchall()
+
+    def test_native_identity_and_restart(self):
+        self.assertEqual(self.db.execute("PRAGMA application_id").fetchone(), (0x45564C44,))
+        self.assertEqual(self.db.execute("PRAGMA user_version").fetchone(), (1,))
+        with self.db:
+            self.receive("a")
+            self.receive("b")
+        self.db.close()
+        self.assertEqual(self.path.read_bytes()[68:72], b"EVLD")
+        self.db = self.connect()
+        self.assertEqual(self.pending(), [("a",), ("b",)])
+        self.assertEqual(self.db.execute("SELECT * FROM currency").fetchall(), [])
+        with self.db:
+            self.choose()
+            for key in ("a", "b"):
+                revision = self.header(key, key, key, 200)
+                self.line(revision, key, 200)
+        self.assertEqual(self.pending(), [])
+        self.assertEqual(self.db.execute("SELECT sum(total_minor) FROM active_purchases").fetchone(), (400,))
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.choose()
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.header("a", "a", "a", 200)
+
+    def test_failed_confirmation_restores_entire_queue(self):
+        with self.db:
+            self.receive("a")
+            self.receive("b")
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.choose()
+            self.line(self.header("a", "a", "a", 200), "a", 200)
+            self.header("b", "b", "b", 200)  # Deferred FK must fail at commit.
+        self.assertEqual(self.pending(), [("a",), ("b",)])
+        for table in ("currency", "revisions", "lines"):
+            self.assertEqual(self.db.execute(f"SELECT * FROM {table}").fetchall(), [])
+
+    def test_wrong_missing_and_extra_lines(self):
+        with self.db:
+            self.receive("a")
+            self.choose()
+        for line, amount in [("different", 200), ("milk", 201)]:
+            with self.assertRaises(sqlite3.IntegrityError), self.db:
+                self.line(self.header("a", "a", "milk", 200), line, amount)
+        with self.db:
+            rev = self.header("a", "a", "milk", 200)
+            self.line(rev, "milk", 200)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.line(rev, "milk", 200)
+        self.assertEqual(self.db.execute("SELECT quantity_decimal, unit FROM lines").fetchone(), (None, None))
+
+    def test_correction_and_void_preserve_the_chain(self):
+        with self.db:
+            self.choose()
+            self.receive("a")
+            origin = self.header("a", "a", "L", 200)
+            self.line(origin, "L", 200)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.receive("edit", "edit", origin)
+            self.header("edit", "a", "wrong", 300, origin)
+        with self.db:
+            self.receive("edit", "edit", origin)
+            next_rev = self.header("edit", "a", "L", 300, origin, "2026-03-01")
+            self.line(next_rev, "L", 300)
+        self.assertEqual(self.db.execute("SELECT payment_id,line_id,paid_day,total_minor FROM active_purchases")
+                         .fetchall(), [("a", "L", "2026-03-01", 300)])
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.receive("stale", "void", origin)
+            self.header("stale", "a", None, None, origin)
+        with self.db:
+            self.receive("undo", "void", next_rev)
+            void = self.header("undo", "a", None, None, next_rev)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.line(void, "L", 300)
+        self.assertEqual(self.db.execute("SELECT * FROM active_purchases").fetchall(), [])
+        self.assertEqual(self.db.execute("SELECT replaces,total_minor FROM revisions ORDER BY seq").fetchall(),
+                         [(None, 200), (origin, 300), (next_rev, None)])
+        for table in ("receipts", "revisions", "lines"):
+            with self.assertRaises(sqlite3.IntegrityError), self.db:
+                self.db.execute(f"DELETE FROM {table}")
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.db.execute("UPDATE revisions SET total_minor=10")
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.db.execute("INSERT OR REPLACE INTO lines SELECT * FROM lines")
+
+    def test_discard_is_terminal_and_scoped(self):
+        with self.db:
+            self.receive("a")
+            self.receive("b")
+            self.db.execute("INSERT INTO discarded VALUES('a', 123)")
+            self.choose()
+        self.assertEqual(self.pending(), [("b",)])
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.header("a", "a", "L", 200)
+        with self.db:
+            self.line(self.header("b", "b", "M", 200), "M", 200)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.db.execute("INSERT INTO discarded VALUES('b', 123)")
+
+    def test_invalid_headers(self):
+        with self.db:
+            self.receive("a")
+            self.choose()
+        for amount, day in [(0, "2026-01-01"), (2.5, "2026-01-01"), (100, "2026-02-29")]:
+            with self.subTest(amount=amount, day=day), self.assertRaises(sqlite3.IntegrityError), self.db:
+                self.header("a", "a", "L", amount, day=day)
+        self.assertEqual(self.pending(), [("a",)])
