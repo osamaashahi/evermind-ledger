@@ -61,6 +61,9 @@ final class ConversationParserTests: XCTestCase {
     }
 
     func testIntentAndSyntaxChecksApplyToKnownNamesToo() {
+        for text in ["Salary 500", "Cashback 100", "Wages 200", "Bonus 900"] {
+            XCTAssertEqual(ConversationParser.parse(input(text)), .review)
+        }
         for text in ["Budget 500", "Saw milk for 220", "Rent due 300", "Refund 80", "Quote 240",
                      "Milk 220/kg", "Tea 2 for 100", "Milk 220, might spend 500 on fuel",
                      "Milk 220, Bread", "Milk 220,", ",Milk 220", "Milk ? ?", "Tea 2?"] {

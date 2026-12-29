@@ -137,7 +137,7 @@ enum ConversationParser {
         "want", "need", "should", "would", "could", "tomorrow", "later", "due", "owe", "owed",
         "price", "priced", "cost", "rate", "per", "each", "total", "subtotal", "quote", "quoted",
         "saw", "seen", "sale", "discount", "change", "refund", "refunded", "return", "returned",
-        "income", "received", "earned", "deposit", "transfer", "balance", "estimate", "estimated",
+        "income", "salary", "wages", "cashback", "reimbursement", "bonus", "received", "earned", "deposit", "transfer", "balance", "estimate", "estimated",
         "edit", "actually", "correction", "correct", "cancel", "cancelled", "canceled", "undo",
         "delete", "discard", "remove", "update", "no", "not", "never", "did", "is", "was",
         "what", "when", "which", "why", "how", "today", "yesterday", "for", "and", "or",

@@ -7,12 +7,16 @@ import XCTest
 private actor HeldInterpreter: ExpenseInterpreter {
     private var waiting: [Int: CheckedContinuation<[ChatEntry], Error>] = [:]
     private(set) var inputs: [ChatInput] = []
+    private(set) var cancelled: Set<Int> = []
     private(set) var returned: Set<Int> = []
 
     func interpret(_ input: ChatInput) async throws -> [ChatEntry] {
         let index = inputs.count
         inputs.append(input)
-        defer { returned.insert(index) }
+        defer {
+            if Task.isCancelled { cancelled.insert(index) }
+            returned.insert(index)
+        }
         return try await withCheckedThrowingContinuation { waiting[index] = $0 }
     }
 
@@ -210,6 +214,29 @@ final class InterpretationSessionTests: XCTestCase {
         XCTAssertEqual(session.snapshot?.messages.last?.input, second)
         XCTAssertEqual(session.snapshot?.pendingCount, 1)
         XCTAssertEqual(session.snapshot?.pending, [])
+        XCTAssertEqual(session.snapshot?.purchases, [])
+    }
+
+    @MainActor
+    func testTimeoutCancelsProviderEvenWhenWritingReviewFails() async throws {
+        let (session, model, file) = try await fixture(timeout: .milliseconds(250))
+        defer { session.lock() }
+        let observer = try SQLiteDatabase.open(at: file)
+        defer { observer.close() }
+        try observer.script("""
+            CREATE TRIGGER reject_timeout BEFORE UPDATE ON chat_messages WHEN NEW.state='review'
+            BEGIN SELECT RAISE(ABORT,'failed timeout write'); END;
+            """)
+        let input = milk
+        try await session.apply(.send(input))
+        try await waitUntil { session.backgroundFailure != nil }
+        try observer.script("DROP TRIGGER reject_timeout")
+        await model.release(0, entries: [purchase])
+        try await waitUntil { await model.returned.contains(0) }
+        let cancelled = await model.cancelled
+        XCTAssertTrue(cancelled.contains(0))
+        try await session.apply(.discardChat(input.id))
+        XCTAssertEqual(session.snapshot?.pendingCount, 0)
         XCTAssertEqual(session.snapshot?.purchases, [])
     }
 

@@ -52,7 +52,16 @@ struct ChatTurn: View {
     @ViewBuilder private var response: some View {
         switch message.state {
         case .received:
-            Text("Received. Waiting to finish.").foregroundStyle(.secondary)
+            VStack(alignment: .leading) {
+                Text("Interrupted before saving").font(.headline)
+                Text("Retry this message or dismiss it if you’ve already entered a replacement.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+                HStack {
+                    Button("Retry") { change(.send(message.input)) }.frame(minHeight: 44)
+                    Spacer()
+                    dismissButton
+                }
+            }
         case .processing:
             VStack(alignment: .leading, spacing: 4) {
                 ProgressView("Checking on this device…")

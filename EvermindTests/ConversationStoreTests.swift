@@ -233,6 +233,53 @@ final class ConversationStoreTests: XCTestCase {
         XCTAssertEqual(milk.totals, [usd: 22_000])
     }
 
+    func testExplicitCurrenciesNeedSeparateReviewBeforeFirstConfirmation() async throws {
+        let store = try LedgerStore(url: location())
+        let euro = try XCTUnwrap(LedgerCurrency.lookup("EUR"))
+        let first = try await store.send(input("Milk 20 EUR"))
+        XCTAssertEqual(first.messages.currencyHint(for: first.pending), euro)
+        let conflicting = try await store.send(input("Tea 150 USD"))
+        XCTAssertEqual(conflicting.messages.last?.state, .review)
+        XCTAssertEqual(conflicting.pending.map(\.item), ["Milk"])
+        do {
+            _ = try await store.confirmCurrency(usd)
+            XCTFail("An explicit code needs review before it can be overridden")
+        } catch LedgerError.currency {}
+        let saved = try await store.confirmCurrency(usd, overriding: euro)
+        XCTAssertEqual(saved.purchases.map(\.item), ["Milk"])
+        XCTAssertEqual(saved.currency, usd)
+        XCTAssertEqual(saved.messages.last?.state, .review)
+    }
+
+    @MainActor
+    func testFailedSendCanBeReplacedWithoutSavingItTwiceOnRelaunch() async throws {
+        let file = location()
+        let session = LedgerSession { try LedgerStore(url: file) }
+        await session.load()
+        try await session.apply(.send(input("Tea 150")))
+        try await session.apply(.confirm(usd))
+        let observer = try SQLiteDatabase.open(at: file)
+        try observer.script("""
+            CREATE TRIGGER fail_second BEFORE INSERT ON lines WHEN NEW.raw_label='Flour'
+            BEGIN SELECT RAISE(ABORT,'synthetic second line failure'); END;
+            """)
+        let first = input("Onions 340, Flour 280", usd)
+        try await session.apply(.send(first))
+        XCTAssertEqual(session.snapshot?.messages.last?.state, .received)
+        XCTAssertEqual(session.snapshot?.pendingCount, 1)
+        try await session.apply(.send(input("Onions 340", usd)))
+        try observer.script("DROP TRIGGER fail_second")
+        observer.close()
+        session.lock()
+        await session.load()
+        let restored = try XCTUnwrap(session.snapshot)
+        XCTAssertEqual(try restored.totals(on: day), [usd: 49_000])
+        XCTAssertEqual(restored.pendingCount, 1)
+        try await session.apply(.discardChat(first.id))
+        XCTAssertEqual(session.snapshot?.pendingCount, 0)
+        session.lock()
+    }
+
     func testFailedSecondLineRollsBackEveryPartAndReceivedInputResumesExactlyOnce() async throws {
         let file = location()
         let store = try LedgerStore(url: file)
@@ -259,8 +306,10 @@ final class ConversationStoreTests: XCTestCase {
 
         let reopened = try LedgerStore(url: file)
         let recovered = try await reopened.recoverConversation()
+        XCTAssertEqual(recovered, held)
+        let resumed = try await reopened.send(list)
         let replay = try await reopened.send(list)
-        XCTAssertEqual(replay, recovered)
+        XCTAssertEqual(replay, resumed)
         XCTAssertEqual(replay.purchases.count, 3)
         XCTAssertEqual(replay.waitingForPrice.map(\.item), ["Bread"])
         XCTAssertEqual(replay.messages.count, 2)

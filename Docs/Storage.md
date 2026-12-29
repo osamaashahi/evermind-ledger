@@ -73,7 +73,7 @@ Step 1A creates the iPhone store directly in its first format. There is no app u
 
 ### Native v3 conversation
 
-[ChatInput](../Evermind/Core/Conversation.swift) retains the exact message, send ID, civil day, number format and currency at send. The database records the capture clock and time zone. A separate transaction then stages the whole shorthand list, saves a verified question scope or reserves an interpretation attempt. A failed second line rolls back the first. Reopening resumes a received message once. Interrupted interpretation returns to review.
+[ChatInput](../Evermind/Core/Conversation.swift) retains the exact message, send ID, civil day, number format and currency at send. The database records the capture clock and time zone. A separate transaction then stages the whole shorthand list, saves a verified question scope or reserves an interpretation attempt. A failed second line rolls back the first. Reopening shows a received message with Retry and Dismiss. Retry keeps the same send ID. This prevents a replacement typed after a failure from being recorded alongside an automatic replay. Interrupted interpretation returns to review.
 
 | State | What the person can do |
 | --- | --- |
@@ -84,7 +84,7 @@ Step 1A creates the iPhone store directly in its first format. There is no app u
 | Question | Preserve the requested names and absolute half-open date range. Refresh matching revisions, sources, gaps and totals in one snapshot. A temporary filter adjustment never rewrites the question. |
 | Linked or discarded | A later reply or interpretation completion cannot reopen the original target. |
 
-A price reply must identify both its parent and part. Completing it writes the reply text, receipt and amount together. Before the first currency confirmation, a priced receipt stays pending. Confirmation binds earlier open questions about prices to that currency. Later preference changes affect future purchases. The source sheet shows the original message and any later price reply.
+A price reply must identify both its parent and part. Completing it writes the reply text, receipt and amount together. Before the first currency confirmation, a priced receipt stays pending. An explicit code different from a waiting first choice goes to review. Overriding a typed code in the picker requires a second explicit choice. Confirmation binds earlier open questions about prices to that currency. Later preference changes affect future purchases. The source sheet shows the original message and any later price reply.
 
 The [session](../Evermind/Core/LedgerSession.swift) starts model work outside the write transaction. The default 15-second deadline runs independently. An interpreter can ignore cancellation, so the store checks the current attempt again before accepting the result. Every proposed line must agree with a supported purchase construction, full amount token and exact UTF-8 evidence. A refusal, timeout or failed check leaves the original available for manual review.
 

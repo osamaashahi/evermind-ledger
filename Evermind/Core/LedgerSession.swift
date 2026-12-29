@@ -72,7 +72,7 @@ final class LedgerSession {
         case retryChat(UUID)
         case finishChat(UUID, UUID, [ChatEntry]?)
         case add(PurchaseDraft)
-        case confirm(LedgerCurrency, prices: [UUID: String] = [:])
+        case confirm(LedgerCurrency, prices: [UUID: String] = [:], overriding: LedgerCurrency? = nil)
         case setDefault(LedgerCurrency)
         case discard(UUID)
         case edit(PurchaseDraft, Purchase)
@@ -86,7 +86,17 @@ final class LedgerSession {
         defer { if generation == token { isBusy = false } }
         let next: LedgerSnapshot
         switch change {
-        case .send(let input): next = try await store.send(input)
+        case .send(let input):
+            do {
+                next = try await store.send(input)
+            } catch {
+                // A separate capture may already be durable. Make that receipt
+                // visible and keep its identity for Retry or Dismiss.
+                guard let held = try? await store.snapshot(),
+                      held.messages.contains(where: { $0.state == .received && $0.input == input })
+                else { throw error }
+                next = held
+            }
         case .price(let reply): next = try await store.answer(reply)
         case .review(let id, let drafts): next = try await store.review(id, drafts: drafts)
         case .discardCard(let part): next = try await store.discardCard(part)
@@ -95,7 +105,8 @@ final class LedgerSession {
         case .finishChat(let id, let attempt, let entries):
             next = try await store.finishInterpretation(id, attempt: attempt, entries: entries)
         case .add(let draft): next = try await store.submit(draft)
-        case .confirm(let currency, let prices): next = try await store.confirmCurrency(currency, prices: prices)
+        case .confirm(let currency, let prices, let hint):
+            next = try await store.confirmCurrency(currency, prices: prices, overriding: hint)
         case .setDefault(let currency): next = try await store.setDefaultCurrency(currency)
         case .discard(let id): next = try await store.discardPending(id: id)
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
@@ -123,6 +134,9 @@ final class LedgerSession {
             }
             let timer = Task { [weak self, timeout, id = message.id] in
                 do { try await Task.sleep(for: timeout) } catch { return }
+                // Stop accepting this result before attempting a write. SQLite
+                // may be busy or full while recording the timeout.
+                work.cancel()
                 await self?.complete(id, attempt, nil)
             }
             attempts[attempt] = [work, timer]

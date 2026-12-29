@@ -10,16 +10,11 @@ struct CurrencySheet: View {
     @State private var search = ""
     @State private var prices: [UUID: String] = [:]
     @State private var failure: String?
-    private var suggested: LedgerCurrency? {
-        let waiting = Set(ledger.snapshot?.pending.map(\.id) ?? [])
-        let hints = ledger.snapshot?.messages.compactMap { message -> LedgerCurrency? in
-            guard message.parts.contains(where: { $0.operationID.map(waiting.contains) == true })
-            else { return nil }
-            return ConversationParser.suggestedCurrency(message.input)
-        } ?? []
-        if Set(hints).count > 1 { return nil }
-        return hints.first ?? LedgerCurrency.suggested
+    private var hint: LedgerCurrency? {
+        guard let snapshot = ledger.snapshot else { return nil }
+        return snapshot.messages.currencyHint(for: snapshot.pending)
     }
+    private var suggested: LedgerCurrency? { hint ?? LedgerCurrency.suggested }
     private let currencies = LedgerCurrency.availableCodes.compactMap { LedgerCurrency.lookup($0) }
 
     init(ledger: LedgerSession, mode: Mode = .firstChoice) {
@@ -82,15 +77,19 @@ struct CurrencySheet: View {
                         .accessibilityIdentifier("dismissCurrency")
                 }
             }
-            .alert("Change default currency?", isPresented: Binding(
+            .alert(mode == .changeDefault ? "Change default currency?" : "Use a different currency?", isPresented: Binding(
                 get: { proposed != nil }, set: { if !$0 { proposed = nil } }
             ), presenting: proposed) { currency in
-                Button("Use \(currency.code)") { apply(currency) }
+                Button("Use \(currency.code)") { apply(currency, overriding: hint) }
                     .accessibilityIdentifier("confirmCurrencyChange")
                 Button("Cancel", role: .cancel) {}
                     .accessibilityIdentifier("cancelCurrencyChange")
             } message: { currency in
-                Text("New expenses will use \(currency.name) (\(currency.code)). Existing prices and currencies stay the same.")
+                if mode == .firstChoice, let hint {
+                    Text("Your message says \(hint.code). Save the waiting amounts in \(currency.code) instead, without converting them?")
+                } else {
+                    Text("New expenses will use \(currency.name) (\(currency.code)). Existing prices and currencies stay the same.")
+                }
             }
             .alert(mode == .changeDefault ? "Couldn’t change currency" : "Check your price", isPresented: Binding(
                 get: { failure != nil }, set: { if !$0 { failure = nil } }
@@ -102,12 +101,12 @@ struct CurrencySheet: View {
         .interactiveDismissDisabled(ledger.isBusy)
     }
 
-    private func apply(_ currency: LedgerCurrency) {
+    private func apply(_ currency: LedgerCurrency, overriding original: LedgerCurrency? = nil) {
         Task {
             do {
                 switch mode {
                 case .firstChoice:
-                    try await ledger.apply(.confirm(currency, prices: prices))
+                    try await ledger.apply(.confirm(currency, prices: prices, overriding: original))
                     UIAccessibility.post(notification: .announcement, argument: "Currency selected. Expenses saved.")
                 case .changeDefault:
                     try await ledger.apply(.setDefault(currency))
@@ -125,7 +124,7 @@ struct CurrencySheet: View {
     private func row(_ currency: LedgerCurrency, suggested: Bool) -> some View {
         let isCurrent = mode == .changeDefault && ledger.snapshot?.currency == currency
         return Button {
-            if mode == .changeDefault {
+            if mode == .changeDefault || (hint != nil && hint != currency) {
                 proposed = currency
             } else {
                 apply(currency)

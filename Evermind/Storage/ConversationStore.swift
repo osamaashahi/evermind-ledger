@@ -31,13 +31,11 @@ extension LedgerStore {
     }
 
     /// A previous process cannot still own an active attempt on this connection.
-    /// Recover captured inputs once and leave interrupted inference for review.
+    /// A captured input may have failed just before the user submitted a
+    /// replacement. Display it for an explicit retry rather than silently posting.
     func recoverConversation() throws -> LedgerSnapshot {
         try database.transaction {
             try database.execute("UPDATE chat_messages SET state='review', attempt=NULL WHERE state='processing'", [])
-            for prior in try messages() where prior.state == .received {
-                try process(prior)
-            }
             return try readSnapshot()
         }
     }
@@ -46,6 +44,13 @@ extension LedgerStore {
         guard message.state == .received else { return }
         switch ConversationParser.parse(message.input, known: try knownLabels()) {
         case .entries(let entries):
+            if let hint = ConversationParser.suggestedCurrency(message.input) {
+                let expected = try message.currency ?? messages().currencyHint(for: pending())
+                if let expected, expected != hint {
+                    try update(message.id, .review)
+                    return
+                }
+            }
             try post(entries, to: message)
         case .query(let query):
             try update(message.id, .question, query: query)
@@ -74,7 +79,7 @@ extension LedgerStore {
         try database.transaction {
             let original = try message(id)
             guard original.state == .processing, original.attempt == attempt else { return try readSnapshot() }
-            if let entries, let verified = try? VerifiedPurchase.check(entries, for: original.input) {
+            if !Task.isCancelled, let entries, let verified = try? VerifiedPurchase.check(entries, for: original.input) {
                 try post(verified, to: original)
             } else {
                 try update(id, .review)
