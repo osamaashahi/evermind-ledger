@@ -20,6 +20,15 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B -m unittest discover -s Tests -v
+      - name: Run Swift core against system SQLite
+        run: |
+          set -o pipefail
+          swift --version
+          swift test 2>&1 | tee "$RUNNER_TEMP/core.log" || {
+            grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
+            exit 1
+          }
+          grep -q 'StorageTests' "$RUNNER_TEMP/core.log"
   iphone:
     runs-on: macos-latest
     timeout-minutes: 20
@@ -29,10 +38,7 @@ jobs:
           persist-credentials: false
       - name: Run the QA app tests on an available iPhone
         run: |
-          if [ ! -d Evermind.xcodeproj ]; then
-            swiftc -typecheck -module-name Evermind Evermind/Core/*.swift
-            exit 0
-          fi
+          set -o pipefail
           xcodebuild -version
           device=$(xcrun simctl list devices available -j | python3 -c '
           import json,sys
@@ -43,4 +49,7 @@ jobs:
           ')
           xcodebuild test -project Evermind.xcodeproj -scheme Evermind \
             -destination "platform=iOS Simulator,id=$device" \
-            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+            -parallel-testing-enabled NO 2>&1 | tee "$RUNNER_TEMP/iphone.log" || {
+              grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/iphone.log" | head -25 | sed 's/^/::error::/'
+              exit 1
+            }

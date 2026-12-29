@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 
 /// Persist both fields. A later change in the device region or currency
 /// metadata must never change the meaning of an existing payment.

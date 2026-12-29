@@ -1,0 +1,27 @@
+// swift-tools-version: 5.9
+import PackageDescription
+
+// Apple's SDK already exposes SQLite3. Linux needs a module map for the system headers.
+let systemSQLite: Target.Dependency = .target(name: "SQLite3", condition: .when(platforms: [.linux]))
+
+let package = Package(
+    name: "EvermindLedger",
+    platforms: [.macOS(.v14)],
+    targets: [
+        .systemLibrary(name: "SQLite3", path: "System/SQLite3", pkgConfig: "sqlite3"),
+        .target(
+            name: "Evermind",
+            dependencies: [systemSQLite],
+            path: "Evermind",
+            exclude: ["EvermindApp.swift", "Interface"],
+            sources: ["Core", "Storage"]
+        ),
+        .testTarget(
+            name: "EvermindTests",
+            dependencies: ["Evermind", systemSQLite],
+            path: "EvermindTests",
+            exclude: ["InterpretationProbeTests.swift"]
+        )
+    ],
+    swiftLanguageVersions: [.v5]
+)
