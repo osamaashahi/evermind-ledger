@@ -3,7 +3,7 @@ import Foundation
 
 /// Owns the only live connection. No operation suspends while SQLite holds a transaction.
 actor LedgerStore {
-    private let database: SQLiteDatabase
+    let database: SQLiteDatabase
 
     static func open() throws -> LedgerStore {
         guard let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -58,10 +58,9 @@ actor LedgerStore {
             if let selected = try currency() {
                 guard selected == choice else { throw LedgerError.conflict }
             } else {
-                guard !drafts.isEmpty, LedgerCurrency.lookup(choice.code) == choice
-                else { throw LedgerError.currency }
-                try database.insert("INSERT INTO currency(singleton, code, scale) VALUES(1, ?, ?)",
-                                    [.text(choice.code), .integer(Int64(choice.scale))])
+                guard !drafts.isEmpty else { throw LedgerError.currency }
+                try register(choice)
+                try database.insert("INSERT INTO default_currency(singleton, code) VALUES(1, ?)", [.text(choice.code)])
             }
             for draft in drafts {
                 guard let newPrice = prices[draft.id], newPrice != draft.amount else {
@@ -76,6 +75,31 @@ actor LedgerStore {
                 try save(revised, currency: choice)
             }
             return try readSnapshot()
+        }
+    }
+
+    /// Explicit preference changes apply only to future purchases. A pending
+    /// manual receipt must finish or be discarded under the original default.
+    func setDefaultCurrency(_ choice: LedgerCurrency) throws -> LedgerSnapshot {
+        try database.transaction {
+            guard try currency() != nil else { throw LedgerError.currency }
+            guard try database.integer("SELECT EXISTS(SELECT 1 FROM unfinished_receipts)") == 0
+            else { throw LedgerError.conflict }
+            try register(choice)
+            try database.execute("UPDATE default_currency SET code = ? WHERE singleton = 1", [.text(choice.code)])
+            return try readSnapshot()
+        }
+    }
+
+    private func register(_ choice: LedgerCurrency) throws {
+        guard LedgerCurrency.lookup(choice.code) == choice else { throw LedgerError.currency }
+        let code = SQLValue.text(choice.code)
+        let scale = Int64(choice.scale)
+        let known = try database.rows("SELECT scale FROM currency WHERE code = ?", [code]) { try $0.integer(0) }
+        if let original = known.first {
+            guard original == scale else { throw LedgerError.currency }
+        } else {
+            try database.insert("INSERT INTO currency(code, scale) VALUES(?, ?)", [code, .integer(scale)])
         }
     }
 
@@ -125,7 +149,7 @@ actor LedgerStore {
         }
     }
 
-    private func save(_ draft: PurchaseDraft, currency: LedgerCurrency, original: Purchase? = nil) throws {
+    func save(_ draft: PurchaseDraft, currency: LedgerCurrency, original: Purchase? = nil) throws {
         let amount = try draft.minorUnits(in: currency)
         let lineID = original?.lineID ?? UUID()
         let sequence = try database.insert("""
@@ -135,8 +159,7 @@ actor LedgerStore {
             """, [.id(draft.id), .id(original?.id ?? draft.id), original.map { .integer($0.revision) } ?? .null,
                   .now, .text(draft.paidDay), .text(currency.code), .integer(Int64(currency.scale)),
                   .integer(amount), .id(lineID)])
-        let key = draft.item.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
-            .folding(options: .caseInsensitive, locale: nil).precomposedStringWithCanonicalMapping
+        let key = ItemName.key(draft.item)
         try database.insert("""
             INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor) VALUES (?, ?, ?, ?, ?)
             """, [.integer(sequence), .id(lineID), .text(draft.item), .text(key), .integer(amount)])
@@ -153,7 +176,7 @@ actor LedgerStore {
         return true
     }
 
-    private func receive(id: UUID, kind: String, target: Int64?, draft: PurchaseDraft?) throws {
+    func receive(id: UUID, kind: String, target: Int64?, draft: PurchaseDraft?) throws {
         try database.insert("""
             INSERT INTO receipts(operation_id, kind, target, draft, received_ms, time_zone, locale)
             VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -168,13 +191,13 @@ actor LedgerStore {
         return .text(String(decoding: try encoder.encode(draft), as: UTF8.self))
     }
 
-    private func currency() throws -> LedgerCurrency? {
-        try database.rows("SELECT code, scale FROM currency") {
+    func currency() throws -> LedgerCurrency? {
+        try database.rows("SELECT code, scale FROM default_currency JOIN currency USING (code)") {
             LedgerCurrency(code: try $0.text(0), scale: Int(try $0.integer(1)))
         }.first
     }
 
-    private func pending() throws -> [PurchaseDraft] {
+    func pending() throws -> [PurchaseDraft] {
         try database.rows("SELECT operation_id, draft FROM pending ORDER BY arrival") { row in
             let bytes = Data(try row.text(1).utf8)
             guard let draft = try? JSONDecoder().decode(PurchaseDraft.self, from: bytes),
@@ -183,20 +206,20 @@ actor LedgerStore {
         }
     }
 
-    private static func purchase(_ row: SQLRow) throws -> Purchase {
+    static func purchase(_ row: SQLRow) throws -> Purchase {
         try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
                      amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
                      paidDay: row.text(7))
     }
 
-    private func readSnapshot() throws -> LedgerSnapshot {
+    func readSnapshot() throws -> LedgerSnapshot {
         let purchases = try database.rows("SELECT * FROM active_purchases ORDER BY paid_day DESC, seq DESC",
                                           read: Self.purchase)
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending())
     }
 }
 
-private extension SQLValue {
+extension SQLValue {
     static func id(_ id: UUID) -> Self { .text(id.uuidString) }
     static var now: Self { .integer(Int64(Date().timeIntervalSince1970 * 1000)) }
 }

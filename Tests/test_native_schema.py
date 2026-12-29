@@ -166,3 +166,88 @@ class NativeSchemaTests(unittest.TestCase):
             with self.subTest(amount=amount, day=day), self.assertRaises(sqlite3.IntegrityError), self.db:
                 self.header("a", "a", "L", amount, day=day)
         self.assertEqual(self.pending(), [("a",)])
+
+    def upgrade(self, *, fail=False):
+        sql = re.search(r'static let v2 = """\n(.*?)\n\s*"""', SCHEMA.read_text(encoding="utf-8"), re.S)
+        self.assertIsNotNone(sql)
+        self.assertFalse(self.db.in_transaction)
+        with self.db:
+            self.db.executescript("BEGIN IMMEDIATE;\n" + textwrap.dedent(sql[1]))
+            self.db.execute("PRAGMA user_version = 2")
+            self.assertEqual(self.db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(self.db.execute("PRAGMA quick_check").fetchall(), [("ok",)])
+            if fail:
+                raise RuntimeError("interrupt upgrade")
+
+    def test_v2_migrates_full_history_and_recovers_after_rollback(self):
+        with self.db:
+            self.choose()
+            self.receive("milk")
+            self.line(self.header("milk", "milk", "L", 200), "L", 200)
+            self.receive("edit", "edit", 1)
+            self.line(self.header("edit", "milk", "L", 300, 1), "L", 300)
+            self.receive("tea")
+            self.line(self.header("tea", "tea", "T", 150), "T", 150)
+            self.receive("undo", "void", 3)
+            self.header("undo", "tea", None, None, 3)
+            self.receive("discard")
+            self.db.execute("INSERT INTO discarded VALUES('discard', 123)")
+            self.receive("interrupted")
+        def history():
+            return [self.db.execute(f"SELECT * FROM {table} ORDER BY 1").fetchall()
+                    for table in ("receipts", "revisions", "lines", "discarded", "active_purchases", "pending")]
+
+        original = history()
+        with self.assertRaisesRegex(RuntimeError, "interrupt upgrade"):
+            self.upgrade(fail=True)
+        self.db.close()
+        self.db = self.connect()
+        self.assertEqual(self.db.execute("PRAGMA user_version").fetchone(), (1,))
+        self.assertEqual(self.db.execute("SELECT * FROM currency").fetchall(), [(1, "USD", 2)])
+        self.assertEqual(history(), original)
+        self.upgrade()
+        token = self.db.execute("SELECT token FROM ledger_identity WHERE singleton=1").fetchone()
+        self.assertRegex(token[0], r"^[0-9a-f]{32}$")
+        self.db.close()
+        self.db = self.connect()
+        self.assertEqual(history(), original)
+        self.assertEqual(self.db.execute("SELECT token FROM ledger_identity").fetchone(), token)
+        self.assertEqual(self.db.execute("PRAGMA user_version").fetchone(), (2,))
+        self.assertEqual(self.db.execute(
+            "SELECT (SELECT count(*) FROM default_currency) = EXISTS(SELECT 1 FROM currency)").fetchone(), (1,))
+        self.assertEqual(self.db.execute("SELECT * FROM default_currency").fetchone(), (1, "USD"))
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.db.execute("INSERT INTO currency VALUES('JPY', 0)")
+            self.db.execute("UPDATE default_currency SET code = 'JPY'")
+        self.assertEqual(self.pending(), [("interrupted",)])
+
+    def test_v2_multiple_codes_preserve_scale_and_revision_currency(self):
+        self.upgrade()
+        self.assertEqual(self.db.execute("SELECT * FROM default_currency").fetchall(), [])
+        with self.db:
+            self.db.execute("INSERT INTO currency VALUES ('USD', 2), ('JPY', 0)")
+            self.db.execute("INSERT INTO default_currency VALUES (1, 'USD')")
+            self.receive("a")
+            self.line(self.header("a", "a", "A", 200), "A", 200)
+            self.db.execute("UPDATE default_currency SET code='JPY'")
+            self.receive("b")
+            self.db.execute("""
+                INSERT INTO revisions(operation_id,payment_id,recorded_ms,paid_day,code,scale,total_minor,line_id)
+                VALUES ('b','b',45,'2026-02-02','JPY',0,200,'B')
+                """)
+            self.line(2, "B", 200)
+            self.receive("correction", "edit", 1)
+            self.line(self.header("correction", "a", "A", 250, 1), "A", 250)
+        self.assertEqual(self.db.execute("SELECT code, scale, total_minor FROM active_purchases ORDER BY code")
+                         .fetchall(), [("JPY", 0, 200), ("USD", 2, 250)])
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.receive("stale")
+            self.header("stale", "stale", "C", 123)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.receive("wrong", "edit", 2)
+            self.header("wrong", "b", "B", 130, 2)
+        for sql in ("INSERT INTO currency VALUES ('USD', 3)", "UPDATE currency SET scale=1 WHERE code='USD'",
+                    "DELETE FROM default_currency", "UPDATE ledger_identity SET token=lower(hex(randomblob(16)))",
+                    "DELETE FROM ledger_identity"):
+            with self.subTest(sql=sql), self.assertRaises(sqlite3.IntegrityError), self.db:
+                self.db.execute(sql)

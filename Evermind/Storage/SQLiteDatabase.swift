@@ -84,7 +84,7 @@ final class SQLiteDatabase {
     }
 
     // Create a pristine database beside the final destination so an interrupted first launch can retry.
-    static func open(at url: URL, migrations: [LedgerSchema.Migration] = [],
+    static func open(at url: URL, migrations: [LedgerSchema.Migration] = LedgerSchema.migrations,
                      beforeCommit: (() throws -> Void)? = nil) throws -> SQLiteDatabase {
         guard url.isFileURL, sqlite3_libversion_number() >= 3_038_000 else { throw LedgerError.unsupported }
         do {
@@ -118,7 +118,8 @@ final class SQLiteDatabase {
 
             try protectFiles(at: url, requireSidecars: false)
             let db = try SQLiteDatabase(url)
-            _ = try LedgerSchema.validate(db, latest: migrations.last?.version ?? 1)
+            let latest = migrations.last?.version ?? 1
+            let current = try LedgerSchema.validate(db, latest: latest)
             try db.script("""
                 PRAGMA foreign_keys = ON;
                 PRAGMA recursive_triggers = ON;
@@ -135,7 +136,7 @@ final class SQLiteDatabase {
             else { throw LedgerError.unavailable }
             try db.script("BEGIN IMMEDIATE; ROLLBACK;")
             try protectFiles(at: url, requireSidecars: true)
-            if !migrations.isEmpty {
+            if current < latest {
                 try LedgerSchema.upgrade(db, migrations: migrations, beforeCommit: beforeCommit)
             }
             return db
@@ -197,8 +198,12 @@ final class SQLiteDatabase {
     @discardableResult
     func insert(_ sql: String, _ arguments: [SQLValue]) throws -> Int64 {
         guard let handle else { throw LedgerError.unavailable }
-        _ = try rows(sql, arguments) { _ -> Void in throw LedgerError.damaged }
+        try execute(sql, arguments)
         return sqlite3_last_insert_rowid(handle)
+    }
+
+    func execute(_ sql: String, _ arguments: [SQLValue]) throws {
+        _ = try rows(sql, arguments) { _ -> Void in throw LedgerError.damaged }
     }
 
     func integer(_ sql: String) throws -> Int64 {

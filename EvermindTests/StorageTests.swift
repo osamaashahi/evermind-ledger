@@ -6,7 +6,8 @@ import XCTest
 
 final class StorageTests: XCTestCase {
     private let usd = LedgerCurrency(code: "USD", scale: 2)
-    private let v2 = LedgerSchema.Migration(version: 2, sql: "CREATE INDEX test_v2 ON revisions(paid_day)")
+    private let yen = LedgerCurrency(code: "JPY", scale: 0)
+    private let v3 = LedgerSchema.Migration(version: 3, sql: "CREATE INDEX test_v3 ON revisions(paid_day)")
 
     private func temporaryStore() -> URL {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -184,44 +185,185 @@ final class StorageTests: XCTestCase {
             """)
     }
 
-    func testSyntheticUpgradeRunsOnceAcrossReopens() async throws {
-        let file = try await fixture()
-        let original = try SQLiteDatabase.open(at: file)
-        let before = try evidence(original)
-        XCTAssertEqual(before.count, 2)
-        original.close()
-        // The test index is deliberately created without IF NOT EXISTS.
-        for _ in 0..<2 {
-            let upgraded = try SQLiteDatabase.open(at: file, migrations: [v2])
-            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 2)
-            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v2'"), 1)
-            XCTAssertEqual(try evidence(upgraded), before)
-            upgraded.close()
+
+    // Populate the original format without running the current writer. Include
+    // repaired source text, a correction, a void and an interrupted add.
+    private func legacyFixture() throws -> URL {
+        let file = temporaryStore()
+        let db = try SQLiteDatabase.open(at: file, migrations: [])
+        defer { db.close() }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        func capture(_ input: PurchaseDraft, replacing revision: Int64? = nil) throws {
+            let json = String(decoding: try encoder.encode(input), as: UTF8.self)
+            try db.insert("INSERT INTO receipts VALUES (?, ?, ?, ?, 1, 'UTC', 'en_US')",
+                          [.id(input.id), .text(revision == nil ? "add" : "edit"),
+                           revision.map(SQLValue.integer) ?? .null, .text(json)])
         }
-        XCTAssertThrowsError(try SQLiteDatabase.open(at: file))
+        func purchase(_ input: PurchaseDraft, owner: UUID, line: UUID,
+                      replacing prior: Int64? = nil) throws {
+            let minor = try input.minorUnits(in: usd)
+            try capture(input, replacing: prior)
+            let seq = try db.insert("""
+                INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day,
+                                      code, scale, total_minor, line_id)
+                VALUES (?, ?, ?, 10, ?, 'USD', 2, ?, ?)
+                """, [.id(input.id), .id(owner), prior.map(SQLValue.integer) ?? .null,
+                      .text(input.paidDay), .integer(minor), .id(line)])
+            try db.insert("""
+                INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor)
+                VALUES (?, ?, ?, ?, ?)
+                """, [.integer(seq), .id(line), .text(input.item), .text(input.item.lowercased()), .integer(minor)])
+        }
+        try db.transaction {
+            let first = draft("Milk", "2.105")
+            try capture(first)
+            try db.insert("INSERT INTO discarded VALUES (?, 5)", [.id(first.id)])
+            try db.script("INSERT INTO currency VALUES (1, 'USD', 2)")
+            let repair = first.correctingPrice("2.10")
+            let line = UUID()
+            try purchase(repair, owner: repair.id, line: line)
+            try purchase(draft("Milk", "3.00"), owner: repair.id, line: line, replacing: 1)
+            let other = draft("Tea", "4")
+            try purchase(other, owner: other.id, line: UUID())
+            let undo = UUID()
+            try db.insert("INSERT INTO receipts VALUES (?, 'void', 3, NULL, 2, 'UTC', 'en_US')", [.id(undo)])
+            try db.insert("""
+                INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day, code, scale)
+                VALUES (?, ?, 3, 20, '2026-02-01', 'USD', 2)
+                """, [.id(undo), .id(other.id)])
+            try capture(draft("Bread", "1.05"))
+        }
+        return file
     }
 
-    func testInterruptedUpgradeRollsBackDDLRowsAndVersion() async throws {
-        let file = try await fixture()
-        let original = try SQLiteDatabase.open(at: file)
-        let before = try evidence(original)
+    private func history(_ db: SQLiteDatabase) throws -> [String] {
+        let receipts = try db.strings("""
+            SELECT json_array(operation_id, kind, target, draft, received_ms, time_zone, locale)
+            FROM receipts ORDER BY rowid
+            """)
+        let revisions = try db.strings("""
+            SELECT json_array(seq, operation_id, payment_id, replaces, recorded_ms, paid_day,
+                              code, scale, total_minor, line_id)
+            FROM revisions ORDER BY seq
+            """)
+        let discarded = try db.strings("SELECT json_array(operation_id, discarded_ms) FROM discarded ORDER BY rowid")
+        return try receipts + revisions + discarded + evidence(db)
+    }
+
+    func testRealUpgradePreservesHistoryAndPinsPendingPriceUntilFinished() async throws {
+        let file = try legacyFixture()
+        let old = try SQLiteDatabase.open(at: file, migrations: [])
+        let before = try history(old)
+        old.close()
+        let migrated = try SQLiteDatabase.open(at: file)
+        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 2)
+        XCTAssertEqual(try history(migrated), before)
+        let token = try migrated.strings("SELECT token FROM ledger_identity")
+        XCTAssertEqual(token.first?.count, 32)
+        migrated.close()
+
+        let store = try LedgerStore(url: file)
+        let initial = try await store.snapshot()
+        XCTAssertEqual(initial.currency, usd)
+        XCTAssertEqual(initial.purchases.map(\.amountMinor), [300])
+        XCTAssertEqual(initial.pending.map(\.item), ["Bread"])
+        do {
+            _ = try await store.setDefaultCurrency(yen)
+            XCTFail("Finish an interrupted add before changing currency")
+        } catch LedgerError.conflict {}
+        let resumed = try await store.confirmCurrency(usd)
+        XCTAssertEqual(resumed.purchases.map(\.amountMinor), [105, 300])
+        XCTAssertTrue(resumed.pending.isEmpty)
+        await store.close()
+        let reopened = try SQLiteDatabase.open(at: file)
+        XCTAssertEqual(try reopened.strings("SELECT token FROM ledger_identity"), token)
+        reopened.close()
+    }
+
+    func testDefaultCurrencyAffectsOnlyFuturePurchases() async throws {
+        let file = temporaryStore()
+        let store = try LedgerStore(url: file)
+        do {
+            _ = try await store.setDefaultCurrency(yen)
+            XCTFail("First use requires a priced entry and confirmation")
+        } catch LedgerError.currency {}
+        let milk = draft("Milk", "2.50")
+        _ = try await store.submit(milk)
+        let first = try await store.confirmCurrency(usd)
+        let original = try XCTUnwrap(first.purchases.first)
+        _ = try await store.setDefaultCurrency(yen)
+        let tea = try await store.submit(draft("Tea", "200"))
+        XCTAssertEqual(tea.purchases.map(\.currency), [yen, usd])
+        let replay = try await store.submit(milk)
+        XCTAssertEqual(replay, tea)
+        let edit = try await store.edit(draft("Milk", "2.15"), replacing: original)
+        XCTAssertEqual(edit.currency, yen)
+        XCTAssertEqual(edit.purchases.map(\.amountMinor), [215, 200])
+        XCTAssertEqual(edit.purchases.map(\.currency), [usd, yen])
+        do {
+            _ = try await store.setDefaultCurrency(LedgerCurrency(code: "USD", scale: 0))
+            XCTFail("Currency scales are immutable")
+        } catch LedgerError.currency {}
+        await store.close()
+        let reopened = try LedgerStore(url: file)
+        let persisted = try await reopened.snapshot()
+        XCTAssertEqual(persisted, edit)
+        let restored = try await reopened.setDefaultCurrency(usd)
+        XCTAssertEqual(restored.currency, usd)
+        XCTAssertEqual(restored.purchases, edit.purchases)
+        await reopened.close()
+    }
+
+    func testInterruptedProductionUpgradeRestoresV1AndPermitsRetry() throws {
+        let file = try legacyFixture()
+        let original = try SQLiteDatabase.open(at: file, migrations: [])
+        let before = try history(original)
         let layout = try original.strings("SELECT name FROM sqlite_schema ORDER BY name")
         original.close()
         var injected = false
-        XCTAssertThrowsError(try SQLiteDatabase.open(at: file, migrations: [v2], beforeCommit: {
+        XCTAssertThrowsError(try SQLiteDatabase.open(at: file, beforeCommit: {
+            injected = true
+            throw LedgerError.unavailable
+        }))
+        XCTAssertTrue(injected)
+        let restored = try SQLiteDatabase.open(at: file, migrations: [])
+        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 1)
+        XCTAssertEqual(try restored.strings("SELECT name FROM sqlite_schema ORDER BY name"), layout)
+        XCTAssertEqual(try restored.strings("SELECT code FROM currency WHERE singleton=1"), ["USD"])
+        XCTAssertEqual(try history(restored), before)
+        restored.close()
+        let retry = try SQLiteDatabase.open(at: file)
+        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 2)
+        XCTAssertEqual(try history(retry), before)
+        retry.close()
+    }
+
+    func testSyntheticNextUpgradeRollsBackAndRunsOnlyOnce() async throws {
+        let file = try await fixture()
+        let original = try SQLiteDatabase.open(at: file)
+        let before = try history(original)
+        original.close()
+        let migrations = LedgerSchema.migrations + [v3]
+        var injected = false
+        XCTAssertThrowsError(try SQLiteDatabase.open(at: file, migrations: migrations, beforeCommit: {
             injected = true
             throw LedgerError.unavailable
         }))
         XCTAssertTrue(injected)
         let restored = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 1)
-        XCTAssertEqual(try restored.strings("SELECT name FROM sqlite_schema ORDER BY name"), layout)
-        XCTAssertEqual(try evidence(restored), before)
+        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 2)
+        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v3'"), 0)
+        XCTAssertEqual(try history(restored), before)
         restored.close()
-        let retry = try SQLiteDatabase.open(at: file, migrations: [v2])
-        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 2)
-        XCTAssertEqual(try evidence(retry), before)
-        retry.close()
+        for _ in 0..<2 {
+            let upgraded = try SQLiteDatabase.open(at: file, migrations: migrations)
+            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 3)
+            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v3'"), 1)
+            XCTAssertEqual(try history(upgraded), before)
+            upgraded.close()
+        }
+        XCTAssertThrowsError(try SQLiteDatabase.open(at: file))
     }
 
     func testVersionOneAloneCannotAuthorizeOpeningAPrototype() throws {

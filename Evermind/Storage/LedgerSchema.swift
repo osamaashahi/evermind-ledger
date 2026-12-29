@@ -121,7 +121,57 @@ enum LedgerSchema {
         PRAGMA user_version = 1;
         """
 
-    // Tests supply a synthetic next version to the same runner. No v2 ships with the app.
+    // Rebuild only the single-row preference table. Reinsert the old code under
+    // the same parent table name before commit so every revision retains its FK.
+    // defer_foreign_keys resets automatically on commit or rollback.
+    static let v2 = """
+        PRAGMA defer_foreign_keys = ON;
+        CREATE TEMP TABLE previous_choice AS SELECT singleton, code, scale FROM currency;
+        DROP TABLE currency;
+        CREATE TABLE currency (
+            code TEXT PRIMARY KEY CHECK (code GLOB '[A-Z][A-Z][A-Z]' AND instr(code, char(0)) = 0),
+            scale INTEGER NOT NULL CHECK (scale BETWEEN 0 AND 18),
+            UNIQUE(code, scale)
+        ) STRICT;
+        INSERT INTO currency(code, scale) SELECT code, scale FROM previous_choice;
+
+        CREATE TABLE default_currency (
+            singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+            code TEXT NOT NULL REFERENCES currency(code)
+        ) STRICT;
+        INSERT INTO default_currency SELECT singleton, code FROM previous_choice;
+        DROP TABLE temp.previous_choice;
+
+        CREATE TABLE ledger_identity (
+            singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+            token TEXT NOT NULL CHECK (length(token) = 32 AND token NOT GLOB '*[^0-9a-f]*')
+        ) STRICT;
+        INSERT INTO ledger_identity VALUES (1, lower(hex(randomblob(16))));
+        CREATE TRIGGER lock_identity BEFORE UPDATE ON ledger_identity BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_identity BEFORE DELETE ON ledger_identity BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER lock_scale BEFORE UPDATE ON currency BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_scale BEFORE DELETE ON currency BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER keep_default BEFORE DELETE ON default_currency BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE VIEW unfinished_receipts AS
+            SELECT r.operation_id FROM receipts r
+            WHERE NOT EXISTS (SELECT 1 FROM revisions p WHERE p.operation_id = r.operation_id)
+              AND NOT EXISTS (SELECT 1 FROM discarded d WHERE d.operation_id = r.operation_id);
+        CREATE TRIGGER protect_drafts BEFORE UPDATE ON default_currency
+        WHEN EXISTS (SELECT 1 FROM unfinished_receipts)
+        BEGIN SELECT RAISE(ABORT,'unfinished draft'); END;
+
+        -- New purchases use the current default. Corrections and voids keep
+        -- the original currency, even after a preference change.
+        CREATE TRIGGER validate_currency BEFORE INSERT ON revisions BEGIN
+            SELECT RAISE(ABORT, 'wrong currency') WHERE NEW.code IS NOT (
+                CASE WHEN NEW.replaces IS NULL THEN (SELECT code FROM default_currency)
+                     ELSE (SELECT code FROM revisions WHERE seq = NEW.replaces) END
+            );
+        END;
+        """
+
+    static let migrations = [Migration(version: 2, sql: v2)]
+
     struct Migration: Sendable {
         let version: Int64
         let sql: String
@@ -130,7 +180,7 @@ enum LedgerSchema {
     static func validate(_ database: SQLiteDatabase, latest: Int64) throws -> Int64 {
         let version = try database.integer("PRAGMA user_version")
         guard try database.integer("PRAGMA application_id") == applicationID,
-              (1...latest).contains(version),
+              version >= 1, version <= latest,
               try database.integer("""
                   SELECT count(*) FROM sqlite_schema WHERE type = 'trigger' AND name IN (
                     'validate_revision','revision_order','validate_line','validate_discard',
@@ -140,7 +190,7 @@ enum LedgerSchema {
         try database.script("""
             SELECT operation_id, kind, target, draft, received_ms, time_zone, locale FROM receipts LIMIT 0;
             SELECT operation_id, discarded_ms FROM discarded LIMIT 0;
-            SELECT singleton, code, scale FROM currency LIMIT 0;
+            SELECT code, scale FROM currency LIMIT 0;
             SELECT revision, line_id, item_key, raw_label, amount_minor, quantity_decimal,
                    unit, quoted_minor, price_basis FROM lines LIMIT 0;
             SELECT operation_id, payment_id, line_id, total_minor, seq, replaces, recorded_ms,
@@ -148,6 +198,24 @@ enum LedgerSchema {
             SELECT * FROM active_purchases LIMIT 0;
             SELECT * FROM pending LIMIT 0;
             """)
+        if version == 1 {
+            try database.script("SELECT singleton FROM currency LIMIT 0;")
+        } else {
+            try database.script("""
+                SELECT singleton, code FROM default_currency LIMIT 0;
+                SELECT operation_id FROM unfinished_receipts LIMIT 0;
+                """)
+            guard try database.integer("""
+                SELECT count(*) FROM sqlite_schema WHERE type = 'trigger' AND name IN (
+                    'lock_scale', 'keep_scale', 'keep_default', 'protect_drafts', 'validate_currency',
+                    'lock_identity', 'keep_identity')
+                """) == 7,
+                  try database.integer("SELECT length(token) FROM ledger_identity WHERE singleton = 1") == 32,
+                  try database.integer("""
+                      SELECT (SELECT count(*) FROM default_currency) = EXISTS(SELECT 1 FROM currency)
+                      """) == 1
+            else { throw LedgerError.unsupported }
+        }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0
         else { throw LedgerError.damaged }
@@ -161,8 +229,8 @@ enum LedgerSchema {
             guard migration.version == version + 1 else { throw LedgerError.unsupported }
             try database.transaction {
                 try database.script(migration.sql)
-                _ = try validate(database, latest: version)
                 try database.script("PRAGMA user_version = \(migration.version)")
+                _ = try validate(database, latest: migration.version)
                 try beforeCommit?()
             }
             version = migration.version
