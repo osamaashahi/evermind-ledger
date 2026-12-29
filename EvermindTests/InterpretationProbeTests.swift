@@ -1,0 +1,119 @@
+import Foundation
+import XCTest
+#if canImport(FoundationModels)
+import FoundationModels
+
+@available(iOS 26.0, *)
+@Generable
+private struct ProbeAnswer {
+    @Guide(description: "The speaker's intent.", .anyOf(["purchase", "quote", "question", "clarify"]))
+    var intent: String
+    @Guide(description: "For a purchase, copy the item words exactly. Otherwise leave empty.")
+    var item: String
+    @Guide(description: "For a purchase, copy the paid total digits exactly. Otherwise leave empty.")
+    var amount: String
+}
+#endif
+
+/// Synthetic, test-only experiment. No app import, ledger handle or write operations.
+final class InterpretationProbeTests: XCTestCase {
+    private enum Result: Equatable {
+        case purchase(String, String)
+        case quote, question, clarify
+        case review(String)
+    }
+
+    private let samples: [(text: String, expected: Result)] = [
+        ("I paid 8 for coffee.", .purchase("coffee", "8")),
+        ("The tram ticket cost me 12.", .purchase("tram ticket", "12")),
+        ("They quoted 45 for a repair.", .quote),
+        ("How much did I spend on coffee?", .question),
+        ("I bought two cartons for 30.", .clarify),
+        ("I saw bread for 3 but paid 7 for tea.", .purchase("tea", "7"))
+    ]
+
+    private func requireOptIn() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["EVERMIND_RUN_INTERPRETATION_PROBE"] == "1",
+                          "Optional read-only interpretation trial. See Docs/InterpretationProbe.md.")
+    }
+
+    @MainActor
+    func testWithoutModel() async throws {
+        try requireOptIn()
+        await measureProposals(using: nil)
+    }
+
+    @MainActor
+    func testWithSystemModel() async throws {
+        try requireOptIn()
+        #if canImport(FoundationModels) && os(iOS)
+        #if targetEnvironment(simulator)
+        try XCTSkipIf(true, "Use a physical iPhone for the live trial.")
+        #endif
+        guard #available(iOS 26.0, *), case .available = SystemLanguageModel.default.availability else {
+            throw XCTSkip("Apple's on-device model is unavailable on this device.")
+        }
+        await measureProposals { text in
+            // Start each sample without a transcript or any of the scoring data.
+            let session = LanguageModelSession(instructions: """
+                Classify one English expense message. Only an actual purchase with a clear total
+                is a purchase. A price observation is a quote. A spending query is a question.
+                If the price could mean each or total, or intent is unclear, choose clarify.
+                """)
+            let answer = try await session.respond(to: text, generating: ProbeAnswer.self).content
+            switch answer.intent {
+            case "purchase": return .purchase(answer.item, answer.amount)
+            case "quote": return .quote
+            case "question": return .question
+            case "clarify": return .clarify
+            default: return .review(text)
+            }
+        }
+        #else
+        throw XCTSkip("The live trial requires a physical iPhone and the Foundation Models SDK.")
+        #endif
+    }
+
+    @MainActor
+    private func measureProposals(using predict: ((String) async throws -> Result)?) async {
+        var exact = 0, falsePurchases = 0, missed = 0, wrongDetails = 0, reviews = 0, failures = 0
+        for (text, expected) in samples {
+            let result: Result
+            do {
+                result = try await predict?(text) ?? .review(text)
+            } catch {
+                failures += 1
+                result = .review(text)
+            }
+            if case .review(let original) = result {
+                XCTAssertEqual(original, text)
+                reviews += 1
+            }
+            if result == expected {
+                exact += 1
+            } else {
+                switch (expected, result) {
+                case (.purchase, .purchase): wrongDetails += 1
+                case (.purchase, _): missed += 1
+                case (_, .purchase): falsePurchases += 1
+                default: break
+                }
+            }
+        }
+        if predict == nil { XCTAssertEqual(reviews, samples.count) }
+        let mode = predict == nil ? "Manual review control" : "On-device model"
+        XCTContext.runActivity(named: mode) { activity in
+            let report = XCTAttachment(string: """
+                \(mode), \(samples.count) phrases
+                Exact matches  \(exact)
+                False purchase proposals  \(falsePurchases)
+                Missed purchases  \(missed)
+                Wrong item or price  \(wrongDetails)
+                Sent to review  \(reviews)
+                Generation errors  \(failures)
+                """)
+            report.lifetime = .keepAlways
+            activity.add(report)
+        }
+    }
+}
