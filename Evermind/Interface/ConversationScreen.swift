@@ -8,6 +8,7 @@ struct ConversationScreen: View {
     @State private var manual = false
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
+    @State private var awaitingAnswer: UUID?
     @State private var undoTarget: Purchase?
     @State private var notice: String?
     @State private var today = PurchaseDay.key(Date())
@@ -36,6 +37,7 @@ struct ConversationScreen: View {
         }
         .onChange(of: ledger.snapshot == nil) { _, empty in
             if empty {
+                awaitingAnswer = nil
                 sheet = nil
                 undoTarget = nil
                 pendingChoice = false
@@ -94,9 +96,11 @@ struct ConversationScreen: View {
                         ForEach(current.messages) { message in
                             ChatTurn(ledger: ledger, snapshot: current, message: message,
                                      payments: payments, today: today, present: present, change: change,
-                                     undo: { typing = false; undoTarget = $0 })
+                                     undo: { typing = false; undoTarget = $0 },
+                                     answerReady: { revealAnswer(message.id, proxy: proxy) })
                                 .id(message.id)
                         }
+                        followUp(current, payments: payments)
                         if let failure = ledger.backgroundFailure {
                             Text(failure).foregroundStyle(.red)
                         }
@@ -106,7 +110,10 @@ struct ConversationScreen: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .onAppear { if !current.messages.isEmpty { proxy.scrollTo("end", anchor: .bottom) } }
-                .onChange(of: current.messages.last?.id) { _, _ in scrollToEnd(proxy) }
+                .onChange(of: current.messages.last?.id) { _, id in
+                    awaitingAnswer = current.messages.last?.query == nil ? nil : id
+                    scrollToEnd(proxy)
+                }
                 .onChange(of: typing) { _, value in if value { scrollToEnd(proxy) } }
                 .onChange(of: current.pending.map(\.id)) { old, new in
                     guard current.currency == nil, new.contains(where: { !old.contains($0) }) else { return }
@@ -120,6 +127,34 @@ struct ConversationScreen: View {
                     }
             }
             .background(Color.conversation.ignoresSafeArea())
+        }
+    }
+
+    // Offer one way to ask a question until the person has tried it.
+    @ViewBuilder private func followUp(_ current: LedgerSnapshot, payments: [UUID: Purchase]) -> some View {
+        if text.isEmpty, !typing, !sending, let last = current.messages.last, last.state == .posted,
+           last.parts.contains(where: { $0.operationID.flatMap { payments[$0] } != nil }),
+           current.pendingCount == 0, !current.messages.contains(where: { $0.query != nil }) {
+            Button { fill(ConversationWelcome.todayQuestion) } label: {
+                Label(ConversationWelcome.todayQuestion, systemImage: "arrow.up.left")
+                    .font(.subheadline.weight(.medium))
+                    .multilineTextAlignment(.leading)
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .frame(minHeight: 44)
+                    .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 20))
+            }
+            .accessibilityHint("Copy to the message field")
+            .accessibilityIdentifier("followUpToday")
+        }
+    }
+
+    // The first answer arrives after its question. Reveal it once so later
+    // refreshes of old answers never take the reader away from their place.
+    private func revealAnswer(_ id: UUID, proxy: ScrollViewProxy) {
+        guard awaitingAnswer == id else { return }
+        awaitingAnswer = nil
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+            proxy.scrollTo(id, anchor: .top)
         }
     }
 
@@ -143,6 +178,7 @@ struct ConversationScreen: View {
 
     private func goToPending(_ snapshot: LedgerSnapshot, proxy: ScrollViewProxy) {
         typing = false
+        awaitingAnswer = nil
         let drafts = Set(snapshot.pending.map(\.id))
         if let oldest = snapshot.messages.first(where: { message in
             message.unfinished || message.parts.contains { $0.needsPrice || $0.operationID.map(drafts.contains) == true }
@@ -189,11 +225,13 @@ struct ConversationScreen: View {
                 if text == input.text { text = "" }
                 failed = nil
                 if let current = ledger.snapshot, let response = current.messages.last(where: { $0.id == input.id }) {
-                    let saved = response.parts.compactMap { part in
-                        current.purchases.first(where: { $0.id == part.operationID })?.price
+                    let notes = response.parts.compactMap { part -> String? in
+                        if part.needsPrice { return "\(part.item) still needs a price." }
+                        if let purchase = current.purchases.first(where: { $0.id == part.operationID }) {
+                            return "Saved \(purchase.item) for \(purchase.price)."
+                        }
+                        return nil
                     }
-                    var notes = saved.map { "Saved \($0)." }
-                    if response.parts.contains(where: \.needsPrice) { notes.append("A price is still needed.") }
                     if !notes.isEmpty {
                         UIAccessibility.post(notification: .announcement, argument: notes.joined(separator: " "))
                     }

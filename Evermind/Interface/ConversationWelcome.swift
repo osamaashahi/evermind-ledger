@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Starters fill the composer. Only its explicit action can send a message.
 struct ConversationWelcome: View {
+    static let todayQuestion = "How much did I spend today?"
+
     let showExamples: Bool
     let fill: (String) -> Void
 
@@ -28,7 +30,7 @@ struct ConversationWelcome: View {
                 VStack(spacing: 10) {
                     example("Coffee 4", symbol: "cup.and.saucer", id: "starterPurchase")
                     example("Milk 200, Bread ?", symbol: "basket", id: "starterMixed")
-                    example("How much did I spend today?", symbol: "calendar", id: "starterToday")
+                    example(Self.todayQuestion, symbol: "calendar", id: "starterToday")
                 }
                 .frame(maxWidth: 380)
             }

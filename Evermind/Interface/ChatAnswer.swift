@@ -5,9 +5,27 @@ import SwiftUI
 struct ChatAnswer: View {
     let ledger: LedgerSession
     let query: SpendingQuery
+    let answerReady: () -> Void
     @State private var adjustment: SpendingFilter?
     @State private var inspecting: Purchase?
     @State private var editing = false
+
+    private func emptyReply(_ report: SpendingReport) -> String {
+        guard report.isComplete else { return "No confirmed purchases yet." }
+        if report.query.from == nil { return "You haven’t recorded any purchases yet." }
+        return "I couldn’t find any purchases for this period."
+    }
+
+    private func items(_ filter: SpendingFilter) -> String {
+        if filter.selection == .all { return "All items" }
+        return filter.labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
+    }
+
+    private func summary(_ report: SpendingReport) -> String {
+        let count = report.purchases.count
+        let included = count == 1 ? "1 confirmed expense" : "\(count) confirmed expenses"
+        return report.isComplete ? included : "\(included) so far"
+    }
 
     var body: some View {
         if let original = SpendingFilter(question: query), ledger.snapshot != nil {
@@ -19,19 +37,19 @@ struct ChatAnswer: View {
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Current · \(filter.periodLabel)")
-                                .font(.subheadline.weight(.medium)).foregroundStyle(Color.mist)
-                            Text(filter.selection == .all ? "All items" : filter.labels.joined(separator: ", "))
+                                .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                            Text(items(filter))
                                 .font(.headline)
                         }
                         .multilineTextAlignment(.leading)
                         Spacer()
                         Image(systemName: "slider.horizontal.3")
                             .frame(width: 44, height: 44)
-                            .background(.white.opacity(0.12), in: Circle())
+                            .foregroundStyle(Color.accentColor)
+                            .background(Color.accentColor.opacity(0.1), in: Circle())
                     }
-                    .foregroundStyle(.white)
-                    .padding(.leading, 16).padding(.trailing, 12).padding(.vertical, 10)
-                    .background(Color.pine)
+                    .padding(.leading, 16).padding(.trailing, 12).padding(.vertical, 12)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Adjust items or dates and see all expenses")
@@ -39,12 +57,19 @@ struct ChatAnswer: View {
 
                 LiveSpending(ledger: ledger, filter: filter) { report in
                     VStack(alignment: .leading, spacing: 4) {
-                        SpendingBalance(report: report, identifier: "chatTotal")
+                        if report.purchases.isEmpty {
+                            Text(emptyReply(report))
+                                .font(.body.weight(.medium))
+                                .accessibilityIdentifier("chatEmpty")
+                        } else {
+                            SpendingAmounts(report: report, identifier: "chatTotal")
+                                .foregroundStyle(Color.accentColor)
+                            Text(summary(report)).font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16).padding(.bottom, 14)
+                    .padding(.horizontal, 16).padding(.bottom, 16)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.pine)
+                    .onAppear(perform: answerReady)
                     if !report.isComplete {
                         VStack(alignment: .leading, spacing: 8) {
                             SpendingGaps(report: report, inChat: true)
@@ -172,16 +197,25 @@ struct SpendingBalance: View {
             Text(report.isComplete ? "No recorded purchases" : "No confirmed matches")
                 .font(.title3.bold())
         } else {
-            ForEach(report.totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
-                if let value = report.totals[currency] {
-                    Text("\(currency.code) \(currency.formatted(value))")
-                        .font(.system(.title, design: .rounded, weight: .bold))
-                        .monospacedDigit().minimumScaleFactor(0.6)
-                        .accessibilityIdentifier("\(identifier)-\(currency.code)")
-                }
-            }
+            SpendingAmounts(report: report, identifier: identifier)
             Text(report.isComplete ? "Confirmed spending" : "Confirmed spending so far")
                 .font(.subheadline).foregroundStyle(Color.mist)
+        }
+    }
+}
+
+private struct SpendingAmounts: View {
+    let report: SpendingReport
+    let identifier: String
+
+    var body: some View {
+        ForEach(report.totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
+            if let value = report.totals[currency] {
+                Text("\(currency.code) \(currency.formatted(value))")
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .monospacedDigit().minimumScaleFactor(0.6)
+                    .accessibilityIdentifier("\(identifier)-\(currency.code)")
+            }
         }
     }
 }
@@ -192,7 +226,7 @@ struct SpendingGaps: View {
 
     var body: some View {
         if !report.missing.isEmpty {
-            Label("No matching expense for \(report.missing.joined(separator: ", ")) in these dates.",
+            Label("No matching purchase for \(report.missing.joined(separator: ", ")).",
                   systemImage: "magnifyingglass")
                 .accessibilityIdentifier(inChat ? "chatMissing" : "missingItems")
         }
