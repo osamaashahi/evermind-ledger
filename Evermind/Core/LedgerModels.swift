@@ -24,6 +24,14 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
     let format: AmountFormat
     let paidDay: String
 
+    // First-choice price repairs keep a link to the immutable captured input.
+    var priorDraftID: UUID? = nil
+
+    func correctingPrice(_ price: String) -> PurchaseDraft {
+        PurchaseDraft(id: UUID(), item: item, amount: price, format: format,
+                      paidDay: paidDay, priorDraftID: id)
+    }
+
     func validate() throws {
         guard !item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)

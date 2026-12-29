@@ -36,7 +36,7 @@ struct SQLRow {
         guard sqlite3_column_type(statement, index) == SQLITE_TEXT,
               let bytes = sqlite3_column_text(statement, index) else { throw LedgerError.damaged }
         let buffer = UnsafeBufferPointer(start: bytes, count: Int(sqlite3_column_bytes(statement, index)))
-        guard let result = String(validating: buffer, as: UTF8.self) else { throw LedgerError.damaged }
+        guard let result = String(bytes: buffer, encoding: .utf8) else { throw LedgerError.damaged }
         return result
     }
 

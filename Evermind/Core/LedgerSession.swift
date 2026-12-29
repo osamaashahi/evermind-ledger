@@ -44,7 +44,7 @@ final class LedgerSession {
 
     enum Change {
         case add(PurchaseDraft)
-        case confirm(LedgerCurrency)
+        case confirm(LedgerCurrency, prices: [UUID: String] = [:])
         case discard(UUID)
         case edit(PurchaseDraft, Purchase)
         case undo(Purchase, UUID)
@@ -58,7 +58,7 @@ final class LedgerSession {
         let next: LedgerSnapshot
         switch change {
         case .add(let draft): next = try await store.submit(draft)
-        case .confirm(let currency): next = try await store.confirmCurrency(currency)
+        case .confirm(let currency, let prices): next = try await store.confirmCurrency(currency, prices: prices)
         case .discard(let id): next = try await store.discardPending(id: id)
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
         case .undo(let purchase, let id): next = try await store.undo(purchase, operationID: id)

@@ -9,6 +9,13 @@ final class PurchaseFlowTests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
+        func capture(_ name: String) {
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            shot.name = name
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
+
         func tap(_ element: XCUIElement) {
             XCTAssertTrue(element.waitForExistence(timeout: 12), "Missing \(element)")
             if !element.isHittable { app.swipeUp() }
@@ -29,8 +36,11 @@ final class PurchaseFlowTests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for: [check], timeout: 10), .completed)
         }
 
+        checkTotal("0")
+        capture("01 New ledger")
         enter("Oats", "4")
         XCTAssertTrue(app.buttons["currencySuggestion"].waitForExistence(timeout: 10))
+        capture("02 Currency choice")
         app.terminate()
         app.launch()
         checkTotal("0")
@@ -43,6 +53,7 @@ final class PurchaseFlowTests: XCTestCase {
         app.terminate()
         app.launch()
         checkTotal("6.00")
+        capture("03 Saved expenses")
         tap(app.buttons.matching(identifier: "editExpense").firstMatch)
         let amount = app.textFields["editAmountInput"]
         XCTAssertTrue(amount.waitForExistence(timeout: 10))

@@ -35,8 +35,8 @@ actor LedgerStore {
         // Durable receipt first. After interruption the same ID can be submitted
         // again or recovered through the outstanding drafts in confirmCurrency.
         try database.transaction {
-            if let selected = try currency() { _ = try draft.minorUnits(in: selected) }
             if try !isReplay(id: draft.id, kind: "add", target: nil, draft: draft) {
+                if let selected = try currency() { _ = try draft.minorUnits(in: selected) }
                 try receive(id: draft.id, kind: "add", target: nil, draft: draft)
             }
         }
@@ -52,7 +52,7 @@ actor LedgerStore {
 
     /// One confirmation covers the queue. Any invalid price rolls back both
     /// the choice and every payment, preserving the original pending drafts.
-    func confirmCurrency(_ choice: LedgerCurrency) throws -> LedgerSnapshot {
+    func confirmCurrency(_ choice: LedgerCurrency, prices: [UUID: String] = [:]) throws -> LedgerSnapshot {
         try database.transaction {
             let drafts = try pending()
             if let selected = try currency() {
@@ -63,7 +63,18 @@ actor LedgerStore {
                 try database.insert("INSERT INTO currency(singleton, code, scale) VALUES(1, ?, ?)",
                                     [.text(choice.code), .integer(Int64(choice.scale))])
             }
-            for draft in drafts { try save(draft, currency: choice) }
+            for draft in drafts {
+                guard let newPrice = prices[draft.id], newPrice != draft.amount else {
+                    try save(draft, currency: choice)
+                    continue
+                }
+                // Keep the original receipt. The replacement, closure of the
+                // old draft and the confirmed payment succeed or fail together.
+                let revised = draft.correctingPrice(newPrice)
+                try receive(id: revised.id, kind: "add", target: nil, draft: revised)
+                try database.insert("INSERT INTO discarded VALUES (?, ?)", [.id(draft.id), .now])
+                try save(revised, currency: choice)
+            }
             return try readSnapshot()
         }
     }

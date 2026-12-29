@@ -4,6 +4,7 @@ struct CurrencySheet: View {
     let ledger: LedgerSession
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
+    @State private var prices: [UUID: String] = [:]
     @State private var failure: String?
     private let suggested = LedgerCurrency.suggested
     private let currencies = LedgerCurrency.availableCodes.compactMap { LedgerCurrency.lookup($0) }
@@ -22,12 +23,20 @@ struct CurrencySheet: View {
                 if search.isEmpty {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
-                            LabeledContent(draft.item, value: draft.amount)
+                            LabeledContent(draft.item) {
+                                TextField("Amount", text: Binding(
+                                    get: { prices[draft.id] ?? draft.amount },
+                                    set: { prices[draft.id] = $0 }
+                                ))
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .accessibilityLabel("Amount for \(draft.item)")
+                            }
                         }
                     } header: {
                         Text("Waiting to save")
                     } footer: {
-                        Text("This choice applies to these expenses and future entries. You only need to choose once.")
+                        Text("Tap a price to correct it. Choose the currency to save these expenses and use it for future entries.")
                     }
                     if let suggested {
                         Section("Suggested") { row(suggested, suggested: true) }
@@ -60,11 +69,12 @@ struct CurrencySheet: View {
         Button {
             Task {
                 do {
-                    try await ledger.apply(.confirm(currency))
+                    try await ledger.apply(.confirm(currency, prices: prices))
                     UIAccessibility.post(notification: .announcement, argument: "Currency selected. Expenses saved.")
                     dismiss()
                 } catch {
-                    failure = error.localizedDescription
+                    search = ""
+                    failure = error.localizedDescription + " You can edit the amount above the currency list."
                 }
             }
         } label: {

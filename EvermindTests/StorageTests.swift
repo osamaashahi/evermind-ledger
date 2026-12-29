@@ -78,6 +78,27 @@ final class StorageTests: XCTestCase {
         await store.close()
     }
 
+    func testPriceRepairAtFirstChoiceIsAtomicAndIdempotent() async throws {
+        let file = temporaryStore()
+        let store = try LedgerStore(url: file)
+        let original = draft("Tea", "2.005")
+        let pending = try await store.submit(original)
+        do {
+            _ = try await store.confirmCurrency(usd, prices: [original.id: "0"])
+            XCTFail("An invalid correction must keep the original pending draft")
+        } catch {
+            let snapshot = try await store.snapshot()
+            XCTAssertEqual(snapshot, pending)
+        }
+        let saved = try await store.confirmCurrency(usd, prices: [original.id: "2.05"])
+        XCTAssertEqual(saved.purchases.map(\.amountMinor), [205])
+        XCTAssertTrue(saved.pending.isEmpty)
+        let replay = try await store.confirmCurrency(usd, prices: [original.id: "2.05"])
+        XCTAssertEqual(saved, replay)
+        let late = try await store.submit(original)
+        XCTAssertEqual(saved, late)
+    }
+
     func testStableLineThroughCorrectionsAndVoid() async throws {
         let file = temporaryStore()
         let store = try LedgerStore(url: file)
