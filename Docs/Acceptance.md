@@ -1,6 +1,6 @@
 # Conversational expense acceptance · V5.2
 
-**Status · Step 1A in verification.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
+**Status · Step 1B QA build.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
 
 Use synthetic data in an isolated QA installation. Start each history with a fresh ledger, an injected local clock set to 1 February 2026 and no seeded labels. Keep the store across turns, chats and relaunches within a history. From 1C onward, send the actual text through the composer. Check the response, stored effects and sources.
 
@@ -11,9 +11,24 @@ Start first-use tests with **no currency selected**. For independent tests of la
 | Step | Exercise | Pass condition |
 | --- | --- | --- |
 | 1A · Storage | Start with a fresh native v1 file. Choose currency after the first manual entry. Add two more purchases, change a price and day, undo one, force-quit and reopen. Lock, unlock and retry. Simulate failure between header and line writes. | Each save has one matching line. No orphan, duplicate or lost purchase. IDs, revisions and sources survive. Verify database, WAL and SHM protection. Keep the prototype suite passing and verify native writes separately. |
-| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using a test-only v2. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
+| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using production v2. Repeat with a synthetic v3. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
 | 1B · Retrieval | Enter onions 340, carrots 280 and flour 280. Use item and day controls. Include a historical fixture with another currency. Test a missing item, then a pending one. | Onions and carrots yield 620, both sources and no flour. Subtotals stay separate. Empty resolution cannot include everything. A live answer changes consistently after an edit. By 1B cover all 16 scenarios through the Swift caller. |
 | 1C · Conversation | Run the interrupted purchase below through the composer. Check the plain-language path and shorthand independently. | The shorthand and targeted controls complete the history without a model. Record whether natural wording was understood automatically. Review the interaction before expanding it. |
+
+## Step 1B checks
+
+Use a fresh manual ledger and the device’s current date. Each example below starts separately unless it refers to the preceding row.
+
+| Action | Expected result |
+| --- | --- |
+| Add Onions 340, Carrots 280 and Flour 280 on the same day. Open Spending and choose Today. | All items gives 900. Select Onions and Carrots, then Apply. Verify 620 with each item at its own price and no Flour. Inspect both entries. |
+| Edit Carrots through its source to 250. Reopen its history. | The selected items still appear. The answer updates to 590. The included revision shows 250. The earlier revision shows 280. |
+| Move Carrots to yesterday. Change to a range covering yesterday through today. | Today shows 340 and a gap for Carrots. The inclusive range gives 590. An item rename or Undo also removes the former match. |
+| Deselect every named item. Then search for a name absent from the ledger and choose Include. | Apply stays disabled for an empty selection. An unknown name appears as a gap. Only All items restores an unrestricted selection. |
+| On a fresh ledger enter Tea 4 and choose Later. Look up Tea, then Tea and Coffee. | Tea appears once as pending, with no confirmed money. Coffee appears as missing. Confirm the currency and reopen Spending to see Tea counted exactly once. |
+| After recording one purchase, change the default in About this ledger. Add a second purchase and edit the first. | The home screen and Spending show separate amounts by code. The earlier expense retains its original code and precision. Pending work prevents changing the default. |
+
+**Coverage boundary.** [ReferenceParityTests](../EvermindTests/ReferenceParityTests.swift) replay all 16 flat SQL scenarios through SwiftPM, including reply authorization, multiple parts per message and sealed questions. The native app does not open the prototype. [RetrievalTests](../EvermindTests/RetrievalTests.swift), [NativeScenarioTests](../EvermindTests/NativeScenarioTests.swift), [SpendingFilterTests](../EvermindTests/SpendingFilterTests.swift) and [RecallScaleTests](../EvermindTests/RecallScaleTests.swift) exercise the production store directly. The 10,000-payment fixture expects 429 exact contributions after reopening. The plan’s full native chat parity check remains open until the composer, card targets and message evidence exist. Replay those histories against the production store during conversational integration.
 
 ## What counts as a pass in each mode
 
