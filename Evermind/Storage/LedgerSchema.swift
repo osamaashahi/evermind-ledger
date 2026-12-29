@@ -170,7 +170,70 @@ enum LedgerSchema {
         END;
         """
 
-    static let migrations = [Migration(version: 2, sql: v2)]
+    static let v3 = """
+        CREATE TABLE chat_messages (
+            id TEXT PRIMARY KEY,
+            input TEXT NOT NULL CHECK (json_valid(input) AND json_extract(input, '$.id') IS id),
+            received_ms INTEGER NOT NULL,
+            time_zone TEXT NOT NULL,
+            bound_code TEXT REFERENCES currency(code),
+            state TEXT NOT NULL CHECK (state IN ('received','processing','review','number','posted','question','discarded','linked')),
+            attempt TEXT UNIQUE,
+            query TEXT CHECK (query IS NULL OR json_valid(query)),
+            CHECK ((state = 'processing') = (attempt IS NOT NULL)),
+            CHECK ((state = 'question') = (query IS NOT NULL))
+        ) STRICT;
+        CREATE TRIGGER protect_message BEFORE UPDATE ON chat_messages
+        WHEN OLD.id IS NOT NEW.id OR OLD.input IS NOT NEW.input OR OLD.received_ms IS NOT NEW.received_ms
+          OR OLD.time_zone IS NOT NEW.time_zone OR (OLD.bound_code IS NOT NULL AND OLD.bound_code IS NOT NEW.bound_code)
+          OR (OLD.state IN ('posted','question','discarded','linked') AND
+              (NEW.state IS NOT OLD.state OR NEW.query IS NOT OLD.query))
+        BEGIN SELECT RAISE(ABORT,'immutable message'); END;
+        CREATE TRIGGER keep_message BEFORE DELETE ON chat_messages BEGIN SELECT RAISE(ABORT,'immutable'); END;
+
+        CREATE TABLE chat_parts (
+            id TEXT PRIMARY KEY,
+            message_id TEXT NOT NULL REFERENCES chat_messages(id),
+            position INTEGER NOT NULL CHECK (position >= 0),
+            item TEXT NOT NULL CHECK (length(trim(item)) > 0),
+            evidence TEXT CHECK (evidence IS NULL OR json_valid(evidence)),
+            operation_id TEXT UNIQUE REFERENCES receipts(operation_id),
+            reply_id TEXT UNIQUE,
+            reply_text TEXT,
+            number_message TEXT UNIQUE REFERENCES chat_messages(id),
+            discarded INTEGER NOT NULL DEFAULT 0 CHECK (discarded IN (0,1)),
+            UNIQUE(message_id, position),
+            CHECK ((reply_id IS NULL) = (reply_text IS NULL)),
+            CHECK (reply_id IS NULL OR operation_id IS NOT NULL),
+            CHECK (number_message IS NULL OR reply_id IS NOT NULL)
+        ) STRICT;
+        CREATE TRIGGER protect_part BEFORE UPDATE ON chat_parts
+        WHEN OLD.id IS NOT NEW.id OR OLD.item IS NOT NEW.item OR OLD.position IS NOT NEW.position
+          OR OLD.message_id IS NOT NEW.message_id OR OLD.evidence IS NOT NEW.evidence OR OLD.discarded = 1
+          OR (OLD.reply_id IS NOT NULL AND (OLD.reply_id IS NOT NEW.reply_id OR
+              OLD.reply_text IS NOT NEW.reply_text OR OLD.number_message IS NOT NEW.number_message))
+          OR (OLD.operation_id IS NOT NULL AND NEW.operation_id IS NOT OLD.operation_id AND NOT EXISTS (
+              SELECT 1 FROM receipts r JOIN discarded d ON d.operation_id = OLD.operation_id
+              WHERE r.operation_id = NEW.operation_id AND json_extract(r.draft,'$.priorDraftID') = OLD.operation_id))
+        BEGIN SELECT RAISE(ABORT,'closed part'); END;
+        CREATE TRIGGER keep_part BEFORE DELETE ON chat_parts BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TABLE confirmed_labels (item_key TEXT PRIMARY KEY) STRICT;
+
+        -- A reply made after a preference change still belongs to the
+        -- original purchase. Ordinary new entries use today's default.
+        DROP TRIGGER validate_currency;
+        CREATE TRIGGER validate_currency BEFORE INSERT ON revisions BEGIN
+            SELECT RAISE(ABORT, 'wrong currency') WHERE NEW.code IS NOT (
+                CASE WHEN NEW.replaces IS NULL THEN coalesce(
+                    (SELECT m.bound_code FROM chat_parts p JOIN chat_messages m ON p.message_id = m.id
+                     WHERE p.operation_id = NEW.operation_id AND p.discarded = 0),
+                    (SELECT code FROM default_currency))
+                ELSE (SELECT code FROM revisions WHERE seq = NEW.replaces) END
+            );
+        END;
+        """
+
+    static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -215,6 +278,18 @@ enum LedgerSchema {
                       SELECT (SELECT count(*) FROM default_currency) = EXISTS(SELECT 1 FROM currency)
                       """) == 1
             else { throw LedgerError.unsupported }
+        }
+        if version >= 3 {
+            try database.script("""
+                SELECT id,input,received_ms,time_zone,bound_code,state,attempt,query FROM chat_messages LIMIT 0;
+                SELECT id,message_id,position,item,evidence,operation_id,reply_id,reply_text,number_message,discarded
+                    FROM chat_parts LIMIT 0;
+                SELECT item_key FROM confirmed_labels LIMIT 0;
+                """)
+            guard try database.integer("""
+                SELECT count(*) FROM sqlite_schema WHERE type = 'trigger' AND name IN (
+                    'protect_message', 'keep_message', 'protect_part', 'keep_part')
+                """) == 4 else { throw LedgerError.unsupported }
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

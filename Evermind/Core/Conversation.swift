@@ -1,0 +1,89 @@
+import Foundation
+
+/// Capture the original civil day and numerical conventions before inference.
+struct ChatInput: Codable, Equatable, Sendable, Identifiable {
+    let id: UUID
+    let text: String
+    let day: String
+    let format: AmountFormat
+    let currency: LedgerCurrency?
+
+    init(id: UUID = UUID(), text: String, day: String = PurchaseDay.key(Date()),
+         format: AmountFormat = AmountFormat(), currency: LedgerCurrency? = nil) {
+        self.id = id
+        self.text = text
+        self.day = day
+        self.format = format
+        self.currency = currency
+    }
+}
+
+struct ChatEntry: Codable, Equatable, Sendable {
+    let item: String
+    let amount: String?
+    let itemRange: Range<Int>
+    let amountRange: Range<Int>?
+}
+
+enum ChatIntent: Equatable, Sendable {
+    case entries([ChatEntry])
+    case query(SpendingQuery)
+    case review, interpret, number
+}
+
+struct ChatPart: Equatable, Identifiable, Sendable {
+    let id: UUID
+    let messageID: UUID
+    let item: String
+    let evidence: ChatEntry?
+    let operationID: UUID?
+    let replyText: String?
+    let discarded: Bool
+
+    var needsPrice: Bool { operationID == nil && !discarded }
+}
+
+struct ChatMessage: Equatable, Identifiable, Sendable {
+    enum State: String, Sendable {
+        case received, processing, review, number, posted, question, discarded, linked
+    }
+
+    let input: ChatInput
+    let currency: LedgerCurrency?
+    let state: State
+    let attempt: UUID?
+    let query: SpendingQuery?
+    var parts: [ChatPart] = []
+
+    var id: UUID { input.id }
+    var unfinished: Bool { state == .received || state == .processing || state == .review }
+}
+
+struct PriceReply: Equatable, Sendable {
+    let id: UUID
+    let messageID: UUID
+    let partID: UUID
+    let amount: String
+    let format: AmountFormat
+    let numberMessage: UUID?
+
+    init(id: UUID = UUID(), part: ChatPart, amount: String, format: AmountFormat = AmountFormat(),
+         numberMessage: UUID? = nil) {
+        self.id = id
+        messageID = part.messageID
+        partID = part.id
+        self.amount = amount
+        self.format = format
+        self.numberMessage = numberMessage
+    }
+}
+
+extension LedgerSnapshot {
+    var waitingForPrice: [ChatPart] {
+        messages.flatMap(\.parts).filter(\.needsPrice)
+    }
+
+    var pendingCount: Int {
+        pending.count + waitingForPrice.count + messages.filter(\.unfinished).count
+    }
+}

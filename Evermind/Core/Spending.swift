@@ -43,8 +43,8 @@ enum SpendingError: LocalizedError, Equatable {
     }
 }
 
-struct SpendingQuery: Equatable, Sendable {
-    enum Selection: Equatable, Sendable {
+struct SpendingQuery: Codable, Equatable, Sendable {
+    enum Selection: Codable, Equatable, Sendable {
         case all
         case named([String])
     }
@@ -105,7 +105,9 @@ struct SpendingReport: Equatable, Sendable {
     let unfinishedCount: Int
     let isHistorical: Bool
 
-    var isComplete: Bool { pending.isEmpty && missing.isEmpty && unfinishedCount == 0 }
+    var priceCards: [String] = []
+
+    var isComplete: Bool { priceCards.isEmpty && pending.isEmpty && missing.isEmpty && unfinishedCount == 0 }
 }
 
 struct PurchaseSource: Identifiable, Equatable, Sendable {
@@ -114,6 +116,8 @@ struct PurchaseSource: Identifiable, Equatable, Sendable {
     let priorDraft: PurchaseDraft?
     let receivedMS: Int64
     let timeZone: String
+    var originalText: String? = nil
+    var replyText: String? = nil
     var id: Int64 { purchase.revision }
 }
 

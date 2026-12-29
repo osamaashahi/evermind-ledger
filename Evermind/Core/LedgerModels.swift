@@ -4,6 +4,8 @@ struct LedgerSnapshot: Sendable, Equatable {
     let currency: LedgerCurrency?
     let purchases: [Purchase]
     let pending: [PurchaseDraft]
+    var messages: [ChatMessage] = []
+    var knownNames: Set<String> = []
 }
 
 struct Purchase: Identifiable, Codable, Equatable, Sendable {

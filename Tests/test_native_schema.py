@@ -251,3 +251,36 @@ class NativeSchemaTests(unittest.TestCase):
                     "DELETE FROM ledger_identity"):
             with self.subTest(sql=sql), self.assertRaises(sqlite3.IntegrityError), self.db:
                 self.db.execute(sql)
+
+    def test_v3_recovers_upgrade_keeps_messages_and_pins_a_delayed_reply(self):
+        with self.db:
+            self.choose()
+            self.receive("old")
+            self.line(self.header("old", "old", "L", 200), "L", 200)
+        self.upgrade()
+        source = re.search(r'static let v3 = """\n(.*?)\n\s*"""', SCHEMA.read_text(), re.S)
+        script = "BEGIN IMMEDIATE;\n" + textwrap.dedent(source[1]) + "\nPRAGMA user_version = 3;"
+        self.db.executescript(script)
+        self.db.rollback()
+        self.assertEqual(self.db.execute("PRAGMA user_version").fetchone(), (2,))
+        self.assertEqual(self.db.execute("SELECT total_minor FROM active_purchases").fetchall(), [(200,)])
+        with self.db:
+            self.db.executescript(script)
+            self.db.execute("""
+                INSERT INTO chat_messages(id,input,received_ms,time_zone,bound_code,state)
+                VALUES ('m','{"id":"m","text":"Bread ?"}',1,'UTC','USD','posted')
+                """)
+            self.db.execute("INSERT INTO chat_parts(id,message_id,position,item) VALUES('b','m',0,'Bread')")
+            self.db.execute("INSERT INTO currency VALUES('JPY',0)")
+            self.db.execute("UPDATE default_currency SET code='JPY'")
+            self.receive("reply")
+            self.db.execute("UPDATE chat_parts SET reply_id='r', reply_text='1', operation_id='reply'")
+            self.line(self.header("reply", "reply", "B", 100), "B", 100)
+        for sql in ("UPDATE chat_messages SET state='received'", "UPDATE chat_messages SET bound_code='JPY'",
+                    "UPDATE chat_parts SET reply_text='200'", "UPDATE chat_parts SET operation_id=NULL",
+                    "DELETE FROM chat_parts", "DELETE FROM chat_messages"):
+            with self.assertRaises(sqlite3.IntegrityError), self.db:
+                self.db.execute(sql)
+        with self.assertRaises(sqlite3.IntegrityError), self.db:
+            self.receive("wrong")
+            self.header("wrong", "wrong", "W", 10)
