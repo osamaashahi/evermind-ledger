@@ -1,0 +1,151 @@
+import Foundation
+
+/// Persist both fields. A later change in the device region or currency
+/// metadata must never change the meaning of an existing payment.
+struct LedgerCurrency: Codable, Equatable, Hashable, Sendable {
+    let code: String
+    let scale: Int
+
+    // The decimal metadata API can return a default for an unknown code.
+    // Limit the picker to currencies the platform recognizes as money.
+    private static let supported: [String: LedgerCurrency] = {
+        var result: [String: LedgerCurrency] = [:]
+        for code in Locale.commonISOCurrencyCodes {
+            var digits: Int32 = 0
+            var rounding: Double = 0
+            guard CFNumberFormatterGetDecimalInfoForCurrencyCode(code as CFString, &digits, &rounding),
+                  (0...18).contains(digits) else { continue }
+            result[code] = LedgerCurrency(code: code, scale: Int(digits))
+        }
+        return result
+    }()
+
+    static var availableCodes: [String] { supported.keys.sorted() }
+
+    static func lookup(_ code: String) -> LedgerCurrency? {
+        guard code.utf8.count == 3, code.utf8.allSatisfy({ $0 < 128 }) else { return nil }
+        return supported[code.uppercased()]
+    }
+
+    static var suggested: LedgerCurrency? {
+        Locale.current.currency.flatMap { lookup($0.identifier) }
+    }
+
+    var name: String {
+        Locale(identifier: "en").localizedString(forCurrencyCode: code) ?? code
+    }
+
+    /// Use an exact decimal mantissa, including for values larger than 2^53.
+    func formatted(_ minorUnits: Int64, locale: Locale = .current) -> String {
+        guard (0...18).contains(scale) else { return "—" }
+        let amount = NSDecimalNumber(
+            mantissa: minorUnits.magnitude,
+            exponent: Int16(-scale),
+            isNegative: minorUnits < 0
+        ).decimalValue
+        return amount.formatted(.number.locale(locale).precision(.fractionLength(scale)))
+    }
+}
+
+/// Snapshot the format at input time. Parsing a stored entry never consults
+/// the user's current device settings or derives a format from a currency.
+struct AmountFormat: Codable, Equatable, Sendable {
+    let decimalSeparator: String
+    let groupingSeparator: String
+    let groupingSize: Int
+    let secondaryGroupingSize: Int
+
+    init(locale: Locale = .current) {
+        let format = NumberFormatter()
+        format.locale = locale
+        format.numberStyle = .decimal
+        decimalSeparator = format.decimalSeparator ?? ""
+        groupingSeparator = format.groupingSeparator ?? ""
+        groupingSize = format.groupingSize
+        let secondary = format.secondaryGroupingSize
+        secondaryGroupingSize = secondary == 0 ? format.groupingSize : secondary
+    }
+
+    /// Before currency selection the syntax and positivity are known, but
+    /// the allowed precision isn't. Keep the original text for confirmation.
+    func validate(_ text: String) throws {
+        _ = try parse(text)
+    }
+
+    func minorUnits(_ text: String, currency: LedgerCurrency) throws -> Int64 {
+        guard (0...18).contains(currency.scale) else { throw AmountError.unsupported }
+        let amount = try parse(text)
+        guard amount.fractionCount <= currency.scale else {
+            throw AmountError.precision(currency)
+        }
+
+        var result: Int64 = 0
+        let padding = currency.scale - amount.fractionCount
+        for digit in amount.digits + Array(repeating: 0, count: padding) {
+            guard result <= (Int64.max - digit) / 10 else { throw AmountError.overflow }
+            result = result * 10 + digit
+        }
+        return result
+    }
+
+    private func parse(_ text: String) throws -> (digits: [Int64], fractionCount: Int) {
+        guard !decimalSeparator.isEmpty, decimalSeparator != groupingSeparator else {
+            throw AmountError.unsupported
+        }
+        let token = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = token.components(separatedBy: decimalSeparator)
+        guard (1...2).contains(parts.count), !parts.contains("") else { throw AmountError.invalid }
+
+        let whole = parts[0]
+        let groups = groupingSeparator.isEmpty
+            ? [whole] : whole.components(separatedBy: groupingSeparator)
+        if groups.count > 1 {
+            // Read groups from the right. Only the leading one can be short.
+            guard groupingSize > 0, secondaryGroupingSize > 0,
+                  groups.last?.count == groupingSize,
+                  (1...secondaryGroupingSize).contains(groups[0].count),
+                  groups.dropFirst().dropLast().allSatisfy({ $0.count == secondaryGroupingSize })
+            else { throw AmountError.grouping }
+        }
+
+        let fraction = parts.count == 2 ? parts[1] : ""
+        var digits: [Int64] = []
+        for part in groups + [fraction] {
+            for character in part {
+                // wholeNumberValue alone also accepts superscripts and other
+                // non-decimal numerals. Require one Unicode decimal digit.
+                guard character.unicodeScalars.count == 1,
+                      character.unicodeScalars.first?.properties.generalCategory == .decimalNumber,
+                      let digit = character.wholeNumberValue, (0...9).contains(digit)
+                else { throw AmountError.invalid }
+                digits.append(Int64(digit))
+            }
+        }
+        guard digits.contains(where: { $0 != 0 }) else { throw AmountError.nonpositive }
+        return (digits, fraction.count)
+    }
+}
+
+private enum AmountError: LocalizedError {
+    case invalid, nonpositive, grouping, overflow, unsupported
+    case precision(LedgerCurrency)
+
+    var errorDescription: String? {
+        switch self {
+        case .invalid:
+            return "Enter a positive amount using digits and the displayed number format."
+        case .nonpositive:
+            return "Enter an amount greater than zero."
+        case .grouping:
+            return "Check the grouping separators or enter the amount without grouping."
+        case .overflow:
+            return "This amount is too large to save."
+        case .unsupported:
+            return "Choose a supported currency and number format."
+        case .precision(let currency):
+            if currency.scale == 0 { return "Enter a whole amount for \(currency.code)." }
+            let unit = currency.scale == 1 ? "place" : "places"
+            return "Use at most \(currency.scale) decimal \(unit) for \(currency.code)."
+        }
+    }
+}

@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - run: python3 -B -m unittest discover -s Tests -v
   iphone:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -30,7 +30,7 @@ jobs:
       - name: Run the QA app tests on an available iPhone
         run: |
           if [ ! -d Evermind.xcodeproj ]; then
-            echo "This checkpoint contains the reference suite only."
+            swiftc -typecheck -module-name Evermind Evermind/Core/*.swift
             exit 0
           fi
           xcodebuild -version

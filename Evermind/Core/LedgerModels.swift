@@ -1,0 +1,73 @@
+import Foundation
+
+struct LedgerSnapshot: Sendable, Equatable {
+    let currency: LedgerCurrency?
+    let purchases: [Purchase]
+    let pending: [PurchaseDraft]
+}
+
+struct Purchase: Identifiable, Codable, Equatable, Sendable {
+    let id: UUID
+    let lineID: UUID
+    let revision: Int64
+    let item: String
+    let amountMinor: Int64
+    let currency: LedgerCurrency
+    let paidDay: String
+}
+
+/// Each intent keeps its original ID across retries and its own number format.
+struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
+    let id: UUID
+    let item: String
+    let amount: String
+    let format: AmountFormat
+    let paidDay: String
+
+    func validate() throws {
+        guard !item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+        else { throw EntryError.invalidItem }
+        guard PurchaseDay.date(paidDay) != nil else { throw EntryError.invalidDay }
+        try format.validate(amount)
+    }
+
+    func minorUnits(in currency: LedgerCurrency) throws -> Int64 {
+        try validate()
+        return try format.minorUnits(amount, currency: currency)
+    }
+}
+
+enum EntryError: LocalizedError {
+    case invalidItem, invalidDay
+
+    var errorDescription: String? {
+        switch self {
+        case .invalidItem: return "Enter an item name on one line."
+        case .invalidDay: return "Choose a valid purchase date."
+        }
+    }
+}
+
+/// Persist a civil day, never a UTC midnight that moves when the device travels.
+enum PurchaseDay {
+    static func key(_ date: Date, zone: TimeZone = .current) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let values = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", values.year ?? 0, values.month ?? 0, values.day ?? 0)
+    }
+
+    static func date(_ key: String, zone: TimeZone = .current) -> Date? {
+        let fields = key.split(separator: "-", omittingEmptySubsequences: false)
+        guard fields.count == 3, let year = Int(fields[0]), (1...9999).contains(year),
+              let month = Int(fields[1]), (1...12).contains(month),
+              let day = Int(fields[2]), (1...31).contains(day) else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let components = DateComponents(year: year, month: month, day: day, hour: 12)
+        guard let value = calendar.date(from: components), self.key(value, zone: zone) == key
+        else { return nil }
+        return value
+    }
+}
