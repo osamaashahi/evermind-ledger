@@ -24,7 +24,7 @@ extension LedgerStore {
             let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
             return SpendingReport(query: scope, checkpoint: checkpoint, purchases: matches, totals: totals,
                                   pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
-                                  isHistorical: cutoff != nil)
+                                  isHistorical: cutoff != nil, priceCards: work.cards)
         }
     }
 
@@ -59,6 +59,7 @@ extension LedgerStore {
 
     private struct Outstanding {
         var drafts: [PurchaseDraft] = []
+        var cards: [String] = []
         var names: Set<String> = []
         var unknown = 0
     }
@@ -93,6 +94,19 @@ extension LedgerStore {
             if oldMatches { work.names.insert(ItemName.identity(oldLabel)) }
             work.drafts.append(draft)
         }
+        _ = try database.rows("""
+            SELECT p.item,json_extract(m.input,'$.day') FROM chat_parts p JOIN chat_messages m ON m.id=p.message_id
+            WHERE p.operation_id IS NULL AND p.discarded=0 ORDER BY m.rowid,p.position
+            """) { row in
+            let name = try row.text(0)
+            if try matches(name, row.text(1)) {
+                work.cards.append(name)
+                work.names.insert(ItemName.identity(name))
+            }
+        }
+        for day in try database.strings("""
+            SELECT json_extract(input,'$.day') FROM chat_messages WHERE state IN ('received','processing','review')
+            """) where scope.includes(day: day) { work.unknown += 1 }
         return work
     }
 
@@ -108,11 +122,13 @@ extension LedgerStore {
                 )
                 SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor, r.code, r.scale,
                        r.paid_day, m.operation_id, m.draft, m.received_ms, m.time_zone,
-                       coalesce(prior.draft, '')
+                       coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,'')
                 FROM chain c
                 JOIN revisions r ON r.seq = c.seq
                 JOIN lines l ON l.revision = r.seq
                 JOIN receipts m ON m.operation_id = r.operation_id
+                LEFT JOIN chat_parts part ON part.operation_id = r.payment_id
+                LEFT JOIN chat_messages msg ON msg.id = part.message_id
                 LEFT JOIN discarded d ON d.operation_id = json_extract(m.draft, '$.priorDraftID')
                 LEFT JOIN receipts prior ON prior.operation_id = d.operation_id
                 ORDER BY r.seq DESC
@@ -131,8 +147,12 @@ extension LedgerStore {
                     else { throw SpendingError.unavailableSource }
                     return earlier
                 }
+                let original = try row.text(13)
+                let reply = try row.text(14)
                 return try PurchaseSource(purchase: revision, draft: draft, priorDraft: prior,
-                                          receivedMS: row.integer(10), timeZone: row.text(11))
+                                          receivedMS: row.integer(10), timeZone: row.text(11),
+                                          originalText: original.isEmpty ? nil : original,
+                                          replyText: reply.isEmpty ? nil : reply)
             }
             guard history.first?.purchase == purchase, history.last?.draft.id == purchase.id
             else { throw SpendingError.unavailableSource }

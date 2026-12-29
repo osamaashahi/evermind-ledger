@@ -1,0 +1,252 @@
+#if canImport(SQLite3)
+import Foundation
+
+extension LedgerStore {
+    /// This transaction ends before parsing or starting an interpreter.
+    /// A repeated send can resume the original input but cannot replace it.
+    func capture(_ input: ChatInput) throws {
+        guard !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              PurchaseDay.date(input.day, zone: .gmt) != nil else { throw LedgerError.conflict }
+        try database.transaction {
+            if let prior = try messages(input.id).first {
+                guard prior.input == input, prior.input.text.utf8.elementsEqual(input.text.utf8)
+                else { throw LedgerError.conflict }
+                return
+            }
+            guard try currency() == input.currency else { throw LedgerError.conflict }
+            try database.insert("""
+                INSERT INTO chat_messages(id,input,received_ms,time_zone,bound_code,state)
+                VALUES (?,?,?,?,?,'received')
+                """, [.id(input.id), try Self.json(input), .now, .text(TimeZone.current.identifier),
+                      input.currency.map { .text($0.code) } ?? .null])
+        }
+    }
+
+    func send(_ input: ChatInput) throws -> LedgerSnapshot {
+        try capture(input)
+        return try database.transaction {
+            try process(message(input.id))
+            return try readSnapshot()
+        }
+    }
+
+    /// A previous process cannot still own an active attempt on this connection.
+    /// Recover captured inputs once and leave interrupted inference for review.
+    func recoverConversation() throws -> LedgerSnapshot {
+        try database.transaction {
+            try database.execute("UPDATE chat_messages SET state='review', attempt=NULL WHERE state='processing'", [])
+            for prior in try messages() where prior.state == .received {
+                try process(prior)
+            }
+            return try readSnapshot()
+        }
+    }
+
+    private func process(_ message: ChatMessage) throws {
+        guard message.state == .received else { return }
+        switch ConversationParser.parse(message.input, known: try knownLabels()) {
+        case .entries(let entries):
+            try post(entries, to: message)
+        case .query(let query):
+            try update(message.id, .question, query: query)
+        case .number:
+            try update(message.id, .number)
+        case .review:
+            try update(message.id, .review)
+        case .interpret:
+            try update(message.id, .processing, attempt: UUID())
+        }
+    }
+
+    func retryInterpretation(_ id: UUID) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(id)
+            guard original.state == .review || original.state == .processing,
+                  case .interpret = ConversationParser.parse(original.input) else { throw LedgerError.conflict }
+            try update(id, .processing, attempt: UUID())
+            return try readSnapshot()
+        }
+    }
+
+    /// A delayed completion is harmless after timeout, manual review, discard
+    /// or another attempt. Check the persisted token inside the posting transaction.
+    func finishInterpretation(_ id: UUID, attempt: UUID, entries: [ChatEntry]?) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(id)
+            guard original.state == .processing, original.attempt == attempt else { return try readSnapshot() }
+            if let entries, let verified = try? VerifiedPurchase.check(entries, for: original.input) {
+                try post(verified, to: original)
+            } else {
+                try update(id, .review)
+            }
+            return try readSnapshot()
+        }
+    }
+
+    private func post(_ entries: [ChatEntry], to message: ChatMessage) throws {
+        guard !entries.isEmpty else { throw LedgerError.conflict }
+        // The first currency may have been selected while interpretation ran.
+        if let currency = message.currency {
+            for amount in entries.compactMap(\.amount) {
+                guard (try? message.input.format.minorUnits(amount, currency: currency)) != nil else {
+                    try update(message.id, .review)
+                    return
+                }
+            }
+        }
+        for (position, entry) in entries.enumerated() {
+            let id = UUID()
+            let draft = entry.amount.map {
+                PurchaseDraft(id: UUID(), item: entry.item, amount: $0,
+                              format: message.input.format, paidDay: message.input.day)
+            }
+            try addPart(id, position: position, item: entry.item, draft: draft, evidence: entry, to: message)
+        }
+        try update(message.id, .posted)
+    }
+
+    /// Explicit manual review can record several independent purchases. Only
+    /// labels actually confirmed this way become eligible for multiword shorthand.
+    func review(_ id: UUID, drafts: [PurchaseDraft]) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(id)
+            guard original.state == .review || original.state == .processing, !drafts.isEmpty
+            else { throw LedgerError.conflict }
+            for (position, draft) in drafts.enumerated() {
+                guard draft.priorDraftID == nil else { throw LedgerError.conflict }
+                try draft.validate()
+                try addPart(UUID(), position: position, item: draft.item, draft: draft, evidence: nil, to: original)
+                if ItemName.key(draft.item).contains(" ") {
+                    try database.execute("INSERT OR IGNORE INTO confirmed_labels(item_key) VALUES(?)",
+                                         [.text(ItemName.key(draft.item))])
+                }
+            }
+            try update(id, .posted)
+            return try readSnapshot()
+        }
+    }
+
+    private func addPart(_ id: UUID, position: Int, item: String, draft: PurchaseDraft?,
+                         evidence: ChatEntry?, to message: ChatMessage) throws {
+        if let draft { try receive(id: draft.id, kind: "add", target: nil, draft: draft) }
+        try database.insert("""
+            INSERT INTO chat_parts(id,message_id,position,item,evidence,operation_id) VALUES(?,?,?,?,?,?)
+            """, [.id(id), .id(message.id), .integer(Int64(position)), .text(item),
+                  try evidence.map(Self.json) ?? .null, draft.map { .id($0.id) } ?? .null])
+        if let draft, let currency = message.currency { try save(draft, currency: currency) }
+    }
+
+    func answer(_ reply: PriceReply) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(reply.messageID)
+            guard original.state == .posted,
+                  let part = original.parts.first(where: { $0.id == reply.partID }) else { throw LedgerError.conflict }
+            if !part.needsPrice {
+                let same = try database.rows("""
+                    SELECT r.draft FROM chat_parts p JOIN receipts r ON r.operation_id=p.reply_id
+                    WHERE p.id=? AND p.reply_id=? AND p.reply_text=? AND p.number_message IS ?
+                    """, [.id(part.id), .id(reply.id), .text(reply.amount), reply.numberMessage.map(SQLValue.id) ?? .null]) {
+                    try JSONDecoder().decode(PurchaseDraft.self, from: Data($0.text(0).utf8))
+                }
+                guard same.first?.format == reply.format else { throw LedgerError.conflict }
+                return try readSnapshot()
+            }
+            if let numberID = reply.numberMessage {
+                let number = try message(numberID)
+                guard number.state == .number, number.input.text == reply.amount, number.input.format == reply.format
+                else { throw LedgerError.conflict }
+                try update(numberID, .linked)
+            }
+            let draft = PurchaseDraft(id: reply.id, item: part.item, amount: reply.amount,
+                                      format: reply.format, paidDay: original.input.day)
+            try draft.validate()
+            try receive(id: draft.id, kind: "add", target: nil, draft: draft)
+            try database.execute("""
+                UPDATE chat_parts SET operation_id=?, reply_id=?, reply_text=?, number_message=?
+                WHERE id=? AND message_id=? AND operation_id IS NULL AND discarded=0
+                """, [.id(draft.id), .id(reply.id), .text(reply.amount), reply.numberMessage.map(SQLValue.id) ?? .null,
+                      .id(part.id), .id(original.id)])
+            if let currency = original.currency { try save(draft, currency: currency) }
+            return try readSnapshot()
+        }
+    }
+
+    func discardCard(_ part: ChatPart) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(part.messageID)
+            guard let current = original.parts.first(where: { $0.id == part.id }),
+                  current.needsPrice || current.discarded else { throw LedgerError.conflict }
+            if !current.discarded {
+                try database.execute("UPDATE chat_parts SET discarded=1 WHERE id=?", [.id(part.id)])
+            }
+            return try readSnapshot()
+        }
+    }
+
+    func discardMessage(_ id: UUID) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(id)
+            guard original.unfinished || original.state == .number || original.state == .discarded
+            else { throw LedgerError.conflict }
+            try update(id, .discarded)
+            return try readSnapshot()
+        }
+    }
+
+    private func update(_ id: UUID, _ state: ChatMessage.State, attempt: UUID? = nil,
+                        query: SpendingQuery? = nil) throws {
+        try database.execute("UPDATE chat_messages SET state=?,attempt=?,query=? WHERE id=?",
+                             [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null,
+                              try query.map(Self.json) ?? .null, .id(id)])
+    }
+
+    private static func json<T: Encodable>(_ value: T) throws -> SQLValue {
+        .text(String(decoding: try JSONEncoder().encode(value), as: UTF8.self))
+    }
+
+    func knownLabels() throws -> Set<String> {
+        Set(try database.strings("SELECT item_key FROM confirmed_labels"))
+    }
+
+    private func message(_ id: UUID) throws -> ChatMessage {
+        guard let stored = try messages(id).first else { throw LedgerError.conflict }
+        return stored
+    }
+
+    func messages(_ id: UUID? = nil) throws -> [ChatMessage] {
+        let decoder = JSONDecoder()
+        let key: [SQLValue] = [id.map(SQLValue.id) ?? .null]
+        var parts: [UUID: [ChatPart]] = [:]
+        _ = try database.rows("""
+            SELECT id,message_id,item,coalesce(evidence,''),coalesce(operation_id,''),
+                   coalesce(reply_text,''),discarded
+            FROM chat_parts WHERE ?1 IS NULL OR message_id=?1 ORDER BY message_id,position
+            """, key) { row in
+            let parent = try row.id(1)
+            let evidence = try row.text(3)
+            let reply = try row.text(5)
+            let part = try ChatPart(id: row.id(0), messageID: parent, item: row.text(2),
+                                    evidence: evidence.isEmpty ? nil : decoder.decode(ChatEntry.self, from: Data(evidence.utf8)),
+                                    operationID: row.text(4).isEmpty ? nil : row.id(4),
+                                    replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1)
+            parts[parent, default: []].append(part)
+        }
+        return try database.rows("""
+            SELECT m.id,m.input,coalesce(m.bound_code,''),c.scale,m.state,coalesce(m.attempt,''),coalesce(m.query,'')
+            FROM chat_messages m LEFT JOIN currency c ON c.code=m.bound_code
+            WHERE ?1 IS NULL OR m.id=?1 ORDER BY m.rowid
+            """, key) { row in
+            let input = try decoder.decode(ChatInput.self, from: Data(row.text(1).utf8))
+            let code = try row.text(2)
+            let query = try row.text(6)
+            guard let state = ChatMessage.State(rawValue: try row.text(4)), try input.id == row.id(0)
+            else { throw LedgerError.damaged }
+            return try ChatMessage(input: input,
+                                   currency: code.isEmpty ? nil : LedgerCurrency(code: code, scale: Int(row.integer(3))),
+                                   state: state, attempt: row.text(5).isEmpty ? nil : row.id(5),
+                                   query: query.isEmpty ? nil : decoder.decode(SpendingQuery.self, from: Data(query.utf8)),
+                                   parts: parts[input.id] ?? [])
+        }
+    }
+}
+#endif

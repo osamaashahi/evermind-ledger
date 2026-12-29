@@ -64,6 +64,7 @@ actor LedgerStore {
                 try register(choice)
                 try database.insert("INSERT INTO default_currency(singleton, code) VALUES(1, ?)", [.text(choice.code)])
             }
+            try database.execute("UPDATE chat_messages SET bound_code=? WHERE bound_code IS NULL", [.text(choice.code)])
             for draft in drafts {
                 guard let newPrice = prices[draft.id], newPrice != draft.amount else {
                     try save(draft, currency: choice)
@@ -74,6 +75,8 @@ actor LedgerStore {
                 let revised = draft.correctingPrice(newPrice)
                 try receive(id: revised.id, kind: "add", target: nil, draft: revised)
                 try database.insert("INSERT INTO discarded VALUES (?, ?)", [.id(draft.id), .now])
+                try database.execute("UPDATE chat_parts SET operation_id=? WHERE operation_id=?",
+                                     [.id(revised.id), .id(draft.id)])
                 try save(revised, currency: choice)
             }
             return try readSnapshot()
@@ -115,6 +118,7 @@ actor LedgerStore {
                                         read: { try $0.integer(0) }).count == 1
                 else { throw LedgerError.conflict }
                 try database.insert("INSERT INTO discarded VALUES (?, ?)", [.id(id), .now])
+                try database.execute("UPDATE chat_parts SET discarded=1 WHERE operation_id=?", [.id(id)])
             }
             return try readSnapshot()
         }
@@ -218,7 +222,8 @@ actor LedgerStore {
     func readSnapshot() throws -> LedgerSnapshot {
         let purchases = try database.rows("SELECT * FROM active_purchases ORDER BY paid_day DESC, seq DESC",
                                           read: Self.purchase)
-        return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending())
+        return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),
+                                  messages: messages(), knownNames: knownLabels())
     }
 }
 
