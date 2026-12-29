@@ -19,8 +19,7 @@ let package = Package(
         .testTarget(
             name: "EvermindTests",
             dependencies: ["Evermind", systemSQLite],
-            path: "EvermindTests",
-            exclude: ["InterpretationProbeTests.swift"]
+            path: "EvermindTests"
         )
     ],
     swiftLanguageVersions: [.v5]

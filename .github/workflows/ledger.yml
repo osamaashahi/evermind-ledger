@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ledger-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
+  group: evermind-ci-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
   cancel-in-progress: true
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Run the QA app tests on an available iPhone
+      - name: Build the app and test targets for iPhone
         run: |
           set -o pipefail
           xcodebuild -version
@@ -57,18 +57,41 @@ jobs:
                             key=lambda k: tuple(map(int, k.split("-")[1:])), reverse=True)
           print(next(d["udid"] for v in versions for d in runtimes[v] if d["name"].startswith("iPhone")))
           ')
-          xcodebuild test -project Evermind.xcodeproj -scheme Evermind \
-            -destination "platform=iOS Simulator,id=$device" -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
+          echo "SIMULATOR_ID=$device" >> "$GITHUB_ENV"
+          xcodebuild build-for-testing -project Evermind.xcodeproj -scheme Evermind \
+            -destination "platform=iOS Simulator,id=$device" \
             -parallel-testing-enabled NO 2>&1 | tee "$RUNNER_TEMP/iphone.log" || {
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/iphone.log" | head -25 | sed 's/^/::error::/'
               exit 1
             }
-      - name: Collect the synthetic iPhone walkthrough
-        if: success()
+      - name: Run iOS unit tests
         run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -parallel-testing-enabled NO -only-testing:EvermindTests \
+            2>&1 | tee "$RUNNER_TEMP/unit.log" || {
+              grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/unit.log" | head -20 | sed 's/^/::error::/'
+              exit 1
+            }
+      - name: Exercise first purchase, restart, edit and undo
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
+            -parallel-testing-enabled NO -only-testing:EvermindUITests \
+            2>&1 | tee "$RUNNER_TEMP/ui.log" || {
+              grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/ui.log" | head -20 | sed 's/^/::error::/'
+              exit 1
+            }
+      - name: Collect the synthetic iPhone walkthrough
+        if: always()
+        run: |
+          if [ ! -d "$RUNNER_TEMP/Evermind.xcresult" ]; then exit 0; fi
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Evermind.xcresult" --output-path "$RUNNER_TEMP/screens"
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: Evermind-Simulator
           path: |

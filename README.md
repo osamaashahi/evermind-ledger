@@ -31,7 +31,7 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 ## Run the storage checks
 
-`swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI and optional language experiment.
+`swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI. The manual review control runs automatically. Live model testing requires explicit opt-in on a supported device.
 
 The [GitHub workflow](.github/workflows/ledger.yml) runs the SQL and Swift suites on Linux and the Xcode scheme on an available iPhone Simulator. See [the latest runs](https://github.com/osamaashahi/evermind-ledger/actions) for current results.
 

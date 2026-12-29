@@ -3,7 +3,7 @@ import XCTest
 #if canImport(FoundationModels)
 import FoundationModels
 
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 @Generable
 private struct ProbeAnswer {
     @Guide(description: "The speaker's intent.", .anyOf(["purchase", "quote", "question", "clarify"]))
@@ -38,19 +38,18 @@ final class InterpretationProbeTests: XCTestCase {
     }
 
     @MainActor
-    func testWithoutModel() async throws {
-        try requireOptIn()
+    func testWithoutModel() async {
         await measureProposals(using: nil)
     }
 
     @MainActor
     func testWithSystemModel() async throws {
         try requireOptIn()
-        #if canImport(FoundationModels) && os(iOS)
+        #if canImport(FoundationModels) && (os(iOS) || os(macOS))
         #if targetEnvironment(simulator)
         try XCTSkipIf(true, "Use a physical iPhone for the live trial.")
         #endif
-        guard #available(iOS 26.0, *), case .available = SystemLanguageModel.default.availability else {
+        guard #available(iOS 26.0, macOS 26.0, *), case .available = SystemLanguageModel.default.availability else {
             throw XCTSkip("Apple's on-device model is unavailable on this device.")
         }
         await measureProposals { text in
@@ -70,7 +69,7 @@ final class InterpretationProbeTests: XCTestCase {
             }
         }
         #else
-        throw XCTSkip("The live trial requires a physical iPhone and the Foundation Models SDK.")
+        throw XCTSkip("The live trial requires the Foundation Models SDK on a supported Mac or iPhone.")
         #endif
     }
 
@@ -102,8 +101,7 @@ final class InterpretationProbeTests: XCTestCase {
         }
         if predict == nil { XCTAssertEqual(reviews, samples.count) }
         let mode = predict == nil ? "Manual review control" : "On-device model"
-        XCTContext.runActivity(named: mode) { activity in
-            let report = XCTAttachment(string: """
+        let summary = """
                 \(mode), \(samples.count) phrases
                 Exact matches  \(exact)
                 False purchase proposals  \(falsePurchases)
@@ -111,9 +109,15 @@ final class InterpretationProbeTests: XCTestCase {
                 Wrong item or price  \(wrongDetails)
                 Sent to review  \(reviews)
                 Generation errors  \(failures)
-                """)
+                """
+        #if os(iOS)
+        XCTContext.runActivity(named: mode) { activity in
+            let report = XCTAttachment(string: summary)
             report.lifetime = .keepAlways
             activity.add(report)
         }
+        #else
+        print(summary)
+        #endif
     }
 }

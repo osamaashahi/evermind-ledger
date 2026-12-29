@@ -9,8 +9,13 @@ final class LedgerSession {
     private(set) var snapshot: LedgerSnapshot?
     private(set) var isBusy = false
     private(set) var unavailable: String?
+    @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
     private var generation = 0
+
+    init(openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
+        self.openStore = openStore
+    }
 
     func load() async {
         guard store == nil, !isBusy else { return }
@@ -19,7 +24,8 @@ final class LedgerSession {
         unavailable = nil
         defer { if generation == token { isBusy = false } }
         do {
-            let opened = try await Task.detached(priority: .userInitiated) { try LedgerStore.open() }.value
+            let open = openStore
+            let opened = try await Task.detached(priority: .userInitiated) { try open() }.value
             let current = try await opened.snapshot()
             guard generation == token else {
                 await opened.close()
