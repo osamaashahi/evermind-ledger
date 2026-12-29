@@ -7,12 +7,18 @@ on:
       - 'README.md'
   pull_request:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Simulator runner
+        type: choice
+        options: [macos-latest, macos-15-intel]
+        default: macos-latest
 
 permissions:
   contents: read
 
 concurrency:
-  group: ledger-${{ github.ref }}
+  group: ledger-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
   cancel-in-progress: true
 
 jobs:
@@ -34,7 +40,7 @@ jobs:
           }
           grep -q 'StorageTests' "$RUNNER_TEMP/core.log"
   iphone:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.mac || 'macos-15-intel' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
