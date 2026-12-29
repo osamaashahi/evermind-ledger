@@ -58,14 +58,17 @@ struct AmountFormat: Codable, Equatable, Sendable {
     let secondaryGroupingSize: Int
 
     init(locale: Locale = .current) {
-        let format = NumberFormatter()
-        format.locale = locale
-        format.numberStyle = .decimal
-        decimalSeparator = format.decimalSeparator ?? ""
-        groupingSeparator = format.groupingSeparator ?? ""
-        groupingSize = format.groupingSize
-        let secondary = format.secondaryGroupingSize
-        secondaryGroupingSize = secondary == 0 ? format.groupingSize : secondary
+        // NumberFormatter can report a secondary size of zero even when
+        // Decimal.FormatStyle emits differently sized groups. Use the same
+        // renderer for editing and capture, with no country-specific rules.
+        let delimiter = locale.groupingSeparator ?? ""
+        decimalSeparator = locale.decimalSeparator ?? ""
+        groupingSeparator = delimiter
+        let sample = Decimal(123456789012345).formatted(.number.locale(locale))
+        let groups = delimiter.isEmpty ? [sample] : sample.components(separatedBy: delimiter)
+        let primary = groups.count > 1 ? groups[groups.count - 1].count : 0
+        groupingSize = primary
+        secondaryGroupingSize = groups.count > 2 ? groups[groups.count - 2].count : primary
     }
 
     /// Before currency selection the syntax and positivity are known, but

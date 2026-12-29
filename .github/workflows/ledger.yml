@@ -2,6 +2,9 @@ name: Ledger checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'Docs/**'
+      - 'README.md'
   pull_request:
   workflow_dispatch:
 
@@ -24,6 +27,7 @@ jobs:
         run: |
           set -o pipefail
           swift --version
+          swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift EvermindTests/InterpretationProbeTests.swift
           swift test 2>&1 | tee "$RUNNER_TEMP/core.log" || {
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1

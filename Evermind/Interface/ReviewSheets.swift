@@ -104,7 +104,7 @@ struct EditSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     EntryForm(title: "Expense details", fields: $input, currency: purchase.currency,
-                              focus: $focus, today: PurchaseDay.key(Date()))
+                              focus: $focus, today: PurchaseDay.key(Date()), editing: true)
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Original").font(.subheadline).foregroundStyle(.secondary)
                         Text("\(purchase.item) · \(purchase.price)")
@@ -144,7 +144,7 @@ struct EditSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done") { focus = nil }
+                    Button("Done") { focus = nil }.accessibilityIdentifier("finishTyping")
                 }
             }
             .disabled(ledger.isBusy)

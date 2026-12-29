@@ -102,7 +102,7 @@ struct LedgerScreen: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("Done") { focused = nil }
+                Button("Done") { focused = nil }.accessibilityIdentifier("finishTyping")
             }
         }
     }
@@ -275,10 +275,10 @@ private struct ExpenseRow: View {
         VStack(alignment: .leading, spacing: 0) {
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    title
+                    title.fixedSize()
                     Spacer(minLength: 12)
-                    price
-                }.fixedSize(horizontal: true, vertical: false)
+                    price.fixedSize()
+                }
                 VStack(alignment: .leading) { title; price }
             }
             HStack {

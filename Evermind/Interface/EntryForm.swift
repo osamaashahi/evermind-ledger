@@ -64,6 +64,7 @@ struct EntryForm: View {
     let currency: LedgerCurrency?
     var focus: FocusState<EntryField?>.Binding
     let today: String
+    var editing = false
     @State private var choosingDate = false
 
     var body: some View {
@@ -92,7 +93,7 @@ struct EntryForm: View {
                 TextField("Amount", text: $fields.amount)
                     .focused(focus, equals: .amount)
                     .keyboardType(.decimalPad)
-                    .accessibilityIdentifier("amountInput")
+                    .accessibilityIdentifier(editing ? "editAmountInput" : "amountInput")
                     .accessibilityHint("Number format, for example \(fields.sample)")
                 if let currency {
                     Text(currency.code).font(.subheadline.bold()).foregroundStyle(.secondary)
@@ -102,7 +103,7 @@ struct EntryForm: View {
         .sheet(isPresented: $choosingDate) {
             NavigationStack {
                 DatePicker("Purchase date", selection: Binding(
-                    get: { PurchaseDay.date(fields.day) ?? Date() },
+                    get: { min(PurchaseDay.date(fields.day) ?? Date(), Date.now) },
                     set: { fields.day = PurchaseDay.key($0) }
                 ), in: ...Date.now, displayedComponents: .date)
                 .datePickerStyle(.graphical)

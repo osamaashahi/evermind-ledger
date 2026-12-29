@@ -19,7 +19,7 @@ final class PurchaseFlowTests: XCTestCase {
             app.textFields["itemInput"].typeText(item)
             tap(app.textFields["amountInput"])
             app.textFields["amountInput"].typeText(price)
-            if app.keyboards.buttons["Done"].exists { app.keyboards.buttons["Done"].tap() }
+            if app.buttons["finishTyping"].exists { app.buttons["finishTyping"].tap() }
             tap(app.buttons["addExpense"])
         }
         func checkTotal(_ expected: String) {
@@ -44,10 +44,13 @@ final class PurchaseFlowTests: XCTestCase {
         app.launch()
         checkTotal("6.00")
         tap(app.buttons.matching(identifier: "editExpense").firstMatch)
-        let amount = app.textFields["amountInput"]
-        tap(amount)
-        amount.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4) + "3")
-        if app.keyboards.buttons["Done"].exists { app.keyboards.buttons["Done"].tap() }
+        let amount = app.textFields["editAmountInput"]
+        XCTAssertTrue(amount.waitForExistence(timeout: 10))
+        amount.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        let count = (amount.value as? String)?.count ?? 0
+        XCTAssertGreaterThan(count, 0)
+        amount.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: count) + "3")
+        if app.buttons["finishTyping"].exists { app.buttons["finishTyping"].tap() }
         tap(app.buttons["applyEdit"])
         checkTotal("7.00")
         tap(app.buttons.matching(identifier: "undoExpense").firstMatch)
