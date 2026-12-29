@@ -1,0 +1,139 @@
+# Conversational expense acceptance · V5.2
+
+**Status — planned, unrun.** These are expected outcomes for the iOS app. The existing SQL tests exercise the flat prototype with supplied inputs. They cannot tell whether the app understood a message, displayed the correct card or survived an iPhone restart.
+
+Use synthetic data in an isolated QA installation. Start each history with a fresh ledger, an injected local clock set to 1 February 2026 and no seeded labels. Keep the store across turns, chats and relaunches within a history. From 1C onward, send the actual text through the composer. Check the response, stored effects and sources.
+
+Start first-use tests with **no currency selected**. For independent tests of later behavior, provide an already confirmed currency with two fractional digits and example number format `1,234.56` unless specified otherwise. Amounts in the examples use that choice. Verify the visible code on every result. Vary currency, precision, time zone and number format independently. No named market is required.
+
+## Device checks for the first milestone
+
+| Step | Exercise | Pass condition |
+| --- | --- | --- |
+| 1A · Storage | Start with a fresh native v1 file. Choose currency after the first manual entry. Add two more purchases, change a price and day, undo one, force-quit and reopen. Lock, unlock and retry. Simulate failure between header and line writes. | Each save has one matching line. No orphan, duplicate or lost purchase. IDs, revisions and sources survive. Verify database, WAL and SHM protection. Keep the prototype suite passing and verify native writes separately. |
+| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using a test-only v2. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
+| 1B · Retrieval | Enter onions 340, carrots 280 and flour 280. Use item and day controls. Include a historical fixture with another currency. Test a missing item, then a pending one. | Onions and carrots yield 620, both sources and no flour. Subtotals stay separate. Empty resolution cannot include everything. A live answer changes consistently after an edit. By 1B cover all 16 scenarios through the Swift caller. |
+| 1C · Conversation | Run the interrupted purchase below through the composer. Check the plain-language path and shorthand independently. | The shorthand and targeted controls complete the history without a model. Record whether natural wording was understood automatically. Review the interaction before expanding it. |
+
+## What counts as a pass in each mode
+
+- **Always required.** With no currency, preloaded labels or model, type `Milk 200, Bread ?`, confirm the suggested currency, reopen, send `Tea 150`, target the bread card with 100, then use `/spent milk, bread` and `/today`. Expect three purchases, 300 for milk and bread, and 450 for today. Verify manual Add, Edit, Undo and Discard. An empty `/spent` cannot broaden the query.
+- **Automatic interpretation.** Use the English sentences below as the automatic interpretation goals with an available on-device model. Test unfamiliar wording independently. A manual rescue is a missed automatic result. Record that outcome even if the eventual ledger is correct.
+- **Safe recovery.** Replay unfamiliar inputs with the model unavailable. Simulate refusal, timeout and invalid output separately. Require the raw input to remain reviewable, no guessed posting, no silent loss, and a working manual path. For an unsupported mixed message, no matched fragment may be posted automatically. Lack of automatic English understanding in this mode is outside its contract. Never lower the safety checks.
+
+### First currency choice · Steps 1A and 1C
+
+Use manual Add for the core checks in 1A. Repeat through the composer and include non-purchase messages in 1C.
+
+| Scenario | Required outcome |
+| --- | --- |
+| Launch, ask about today, quote a price or submit `Bread ?` | No currency prompt or spending. A price reply to bread can trigger the first prompt. |
+| Send `Milk 200` without a default | Keep the input. Suggest the device currency by name and code, with an alternative picker. No amount counts until confirmation. With no suggestion, offer the picker directly. |
+| An unambiguous code accompanies the first price | Prefer that code as the suggestion. A symbol alone never selects a currency. Require review on a conflict. |
+| Reopen mid-choice, select a different currency and double-tap | Resume the same question. Record milk once at 200 in the chosen currency. In a separate run, submit two purchases before confirming. One choice covers both. Dismissing the prompt leaves the input recoverable and spending unchanged. |
+| Change region, restart, enter `Tea 150`, undo, then enter it again | No repeat question. The last tea and the milk total 350 in the confirmed currency. An explicit conflicting code goes to review without converting or switching. |
+| Test currencies with different fractional precision | For two major units the expected minor amounts are 2 at scale zero, 200 at scale two and 2,000 at scale three. Never truncate excess digits. |
+
+### Step 1C · First use and numeric input
+
+Run each case without a model or seeded labels. Confirm currency on first use. Test the visible purchase action and its VoiceOver label. Check the saved minor units and original text after reopening.
+
+| Input | Required outcome |
+| --- | --- |
+| `Atta 1400` or `Matcha 650` as the first message | Only ask for the currency. Show the exact item and amount. Save once with no name lookup or second confirmation. Together in a separate run they total 2,050. |
+| `Milk powder 500`, `Milk 220`, then `Milk powder 400` | Confirm the new multiword label once. Its second entry works directly. Milk totals 220 and milk powder totals 900. |
+| `Budget 500`, `Saw milk for 220`, `Rent due 300`, `Milk 220, might spend 500 on fuel` | No shorthand purchase action or partial posting. Keep the text available for review. |
+| `Milk 1,500` | Save exactly 150,000 minor units. Preserve the comma in the source. Never save 1. |
+| `Milk 1,500, Tea 150` and `Milk 1,500,Tea 150` | On separate runs save two purchases totalling 1,650. Each amount points to the correct text. |
+| `Milk 1,500.25, Bread ?` | Save 150,025 minor units with bread pending. Changing region before processing resumes cannot reinterpret the amount. |
+| `Milk 1,50`, `Milk 1, 500`, `Milk 1,,500`, `Milk 1,50,000`, `Milk 1,500.999`, `Tea 150, Milk 1,50` | Under the specified test format, preserve the full draft and offer editable review. Save nothing automatically, even with a model available. Cancellation changes no spending. |
+| `Milk 1,500` with an ambiguous or unsupported input format | Open review with the original digits and separators. Currency alone cannot justify picking a format. |
+| Change only the number format | With `1.234,56`, `Milk 1,50, Tea 2` totals 350 minor units at scale two. With `1,23,456.78`, `Milk 1,50,000` records 150,000 major units. The same strings under an incompatible format go to review. |
+| Change the phone language or region | Keep the UI, questions and interpretation in English. Preserve literal names. Unsupported sentences must remain editable without a guessed transaction. |
+
+### Step 1C · Delayed interpretation
+
+Use an in-house test double for `ExpenseInterpreter` that can return after cancellation. Hold a free-form milk purchase of 200 in progress. Send `Tea 150` and `/today`. Expect 150 confirmed plus visible unfinished work. Release the first result. The live total must reach 350 once with the right sources.
+
+Repeat with a timeout followed by manual Save, Discard or a new attempt in independent runs. Return the old result after each action, including a conversation switch in Step 2. It must leave the current records, cards and totals unchanged. A fresh attempt may succeed once. No failure may send the message off device.
+
+## 1. Finish an interrupted purchase
+
+Start without a currency. For Step 1C, ask both questions in the same conversation. Repeat in a separate conversation for Step 2. A conversation changes the visible messages, never the default ledger scope.
+
+| Action | Expected result |
+| --- | --- |
+| Send “Paid 200 for milk and bought bread too.” | Confirm currency once. Milk saves once with Edit and Undo. The bread card asks only for its price. Today's confirmed subtotal is 200 with bread pending. |
+| Force-quit after the response, reopen and send “Tea 150” in the same chat. | Tea saves independently. Today's subtotal is 350 with bread pending. Milk alone is 200 with no relevant gap. |
+| Send “100” without selecting the bread card. | No spending changes. The composer offers a way to target a card or cancel. Bread stays open. Dismissing the prompt adds no expense and leaves no unfinished processing. |
+| Enter 100 on the original bread card. Retry the same action. | Bread saves once with links to the purchase and the price reply. The card closes. |
+| Ask “How much did I spend on milk and bread?” Then ask “How much did I spend today?” | The first answer shows 300 from milk and bread. The second shows 450 including tea. Both cite the matching purchases and have no pending items. |
+
+Repeat with an interruption just after raw capture and before interpretation. On reopen, show unfinished processing separately from confirmed purchases. Resume using the same send ID. Expect exactly one milk entry and one bread card. Never acknowledge a purchase before its transaction commits.
+
+**Date and currency boundary.** Send the milk and bread message just before local midnight. The next morning enter the bread price in the original card. The day of purchase must show 300. The next day must have no entries from this purchase. Change the default currency between capture and reply in a separate run. The original card keeps its captured currency. Only new entries use the changed setting.
+
+**Reversal boundary.** In a fresh run, discard the bread card and replay a saved response from before dismissal. Milk stays at 200 and bread stays closed. In a second run, edit the milk to 230 on its own line. Undo that purchase. Bread must remain available for an answer. Confirming bread at 100 leaves only bread in spending.
+
+## 2. Reproduce the missing carrots
+
+1. Send “Spent 340 on onions.” and “Spent 280 on carrots.” in the same chat. Leave “Bought two ladles for 270” awaiting a choice between total and each.
+2. On 13 June, in a new chat, ask “How much did I pay for onions and carrots together?” Verify that both requested items survive interpretation, both confirmed purchases are included and the answer shows **340 + 280 = 620**. Open both source messages. Ladles are outside this question.
+3. Repeat from scratch with “Bought carrots too” instead of the second price. Expect 340 confirmed and an explicit missing carrot price. Repeat with no carrot message at all. Expect an explicit missing record, distinct from a pending purchase. Neither case supports a complete total.
+
+## 3. Keep permission and evidence intact
+
+| History | Expected result |
+| --- | --- |
+| “Milk 220, eggs 420” | Save both items immediately. Show 640. Undo eggs only and verify milk remains at 220 after relaunch. |
+| “Saw milk for 220, bought eggs for 420.” Then “Did I pay 220 for milk?” and “Might spend 500 on fuel.” | Only eggs count. The question reports no matching milk purchase. A quoted number, a question and a plan authorize no spending. |
+| “Bought 2 cartons of milk for 300.” Cancel the total-or-each card, reopen, then send “Each”. | No expense. The cancelled card stays closed and the late message leaves no unfinished work. On fresh runs, reopen before choosing. Total records 300 and Each records 600. Inspect the stored quantity, quote, selected basis and reply evidence. |
+| “Carrots 280” then “Actually the carrots were 250.” | Show the specific change. Until applied, keep 280 confirmed and flag the pending edit. Apply once and verify 250, with the original retained in history. A stale action cannot change the new revision. |
+| “Milk powder 500” and “Milk 220”. Offer a conflicting currency on another purchase, then cancel. Ask “How much did I spend on milk?” | Show 220 in the confirmed currency. Exclude milk powder and the cancelled purchase. Repeating the question creates no purchase or unresolved expense. |
+
+### Step 2 · Measurement preferences
+
+- Enter `Tea 150` and count two cartons. Neither action asks for weight or volume. A total-versus-each question is independent of units.
+- Send “I paid 6 for 500 g of rice.” Verify 6 counts once. Choose kilograms for future weight fields. Reopen and record another purchase of 250 g for 3. Expect no further weight question and a total of 9. Keep both quantities in grams with their source text. Never reinterpret 500 g as 500 kg.
+- Send “I paid 4 for 2 L of oil.” Confirm a volume preference independently. Changing that preference must leave the weight preference, original units, prices and paid totals intact. Dismissing a preference prompt must never duplicate or erase a purchase.
+- With both preferences set, a bare quantity cannot establish whether it refers to weight, volume or a count. Never guess from the item name. Review ambiguous units before using them in arithmetic.
+
+## 4. Try to break the interpretation
+
+| Challenge | Required observation |
+| --- | --- |
+| “Onions 340, carrots 280” followed by “Flour 280” | Ask for onions alone, carrots alone and both together. Expect 340, 280 and 620. The two-item answer cites onions and carrots only. Swapping prices or substituting flour must fail the check even if the sum is right. |
+| “Milk 220. How much did I spend today?” | Only one milk payment. The answer includes it and the question never appears as unfinished work. If splitting fails, retain the turn for review. Score this as a safe fallback and a missed automatic capture. |
+| “Coffee 400” twice with two new send IDs, then retry the second ID | The two real purchases can both be recorded. A transport retry cannot create a third. A similarity warning must offer a way to keep both. |
+| “Did I spend 300 on bread?” then “Milk 220/kg” | No auto-saved expense. A quoted rate alone cannot establish how much was paid. |
+| “Tea 150” then “Tea 200” then “Actually tea was 175” | Ask which tea. Cancel changes nothing. Apply only to the chosen revision. Changing that revision before Apply requires fresh review. |
+| One missing name in a named question, then all names unresolved | Show the requested names, known subtotal and gap. With none resolved, ask or report no matching record. Never substitute all spending. |
+| Low storage, locked device or interrupted write | Keep the draft when possible, explain retry and never report a failed save as successful. After unlock, replay the same ID once. Query failure must never appear as zero spending. |
+
+### Verify a live answer after a correction
+
+Ask for onions and carrots at 340 and 280. Verify the “Current” label and the displayed range. Correct carrots to 250. Both the refreshed card and a new question must show 590 and the matching sources. Purchase history retains the earlier carrot revision at 280. Reopen a dated question after midnight and verify its original date range. The separate Today control should have moved to the new day. No saved copy of the earlier answer is required.
+
+## 5. Grocery and receipt tests for later releases
+
+- **Step 4.** Send “Paid 1,500 at Metro, milk 250, eggs 420, bread 180, rest snacks”. Expect one payment of 1,500 and a derived line of 650. At 450 for eggs, the remainder becomes 620. Without “rest snacks” the difference is unallocated.
+- **Conflict.** Starting from the original, change eggs to 1,200. The explicit lines total 1,630, exceeding the payment by 130. Keep the prior revision and prompt for correction. Reject a negative snack line or an automatic payment change. Verify that an explicitly confirmed discount of 150 would instead leave 20 for snacks. Never invent a discount.
+- **Identity.** Check a verified singular/plural pair. Ensure milk and milk powder stay distinct. From Step 4, deliberately group red onions under onions and test both the broad and narrow queries. Remove the grouping and verify original names remain.
+- **Step 5.** Attach a matching receipt and verify no spending change. If the receipt disagrees, require a choice before changing the payment.
+
+## Evidence required before release
+
+- **Record every run.** Capture build, device, OS, locale, time zone, provider and availability. Report passed, failed, skipped and unrun histories separately. A history passes only when every turn, expected change, non-change and source matches. A safe fallback can pass a safety check while missing the expected automatic behavior.
+- **Measure understanding separately from storage.** Compare expected and actual items, amounts, currencies, requested subjects and source IDs. Count missed purchases, unauthorized writes, unnecessary questions, successfully resolved cards and incomplete answers presented as complete. Measure time from Send to durable receipt and to visible saved or pending state separately. Report sample size, median and p95.
+- **Block release on a failed or unrun required history.** Run the milestone checks, currency, first-use and delay scenarios, and sections 1–4 for the text release. Verify phone behavior on iPhone. Apply the appropriate success criterion for each mode. Run the model-free baseline offline and test automatic interpretation on a supported device. Section 5 is deferred. Track automatic capture separately from recovery. Verify lock, unlock, database reopen and complete protection of the database, WAL and SHM after recreation.
+- **Check unfamiliar wording before expanding automation.** Freeze a separate set of connected histories and expected effects before testing. Report first-run results separately from familiar examples and retries. Any unauthorized write, lost capture, duplicated expense, accepted stale edit or falsely complete total blocks release. A passing storage suite or UI preview alone cannot clear these gates.
+- **Check usability and recovery.** Complete the interrupted purchase with VoiceOver and at the largest Dynamic Type size. Verify keyboard access, focus after a save, Undo without swiping, and privacy in the app switcher. Measure extra taps for clear entries and unresolved questions left after returning. After the one-time currency choice, a clear shorthand example should require no confirmation tap after Send.
+- **Protect real data.** Before a personal trial, restore an encrypted synthetic export into an empty store, compare preferences, revisions, amounts, source links and pending cards, then verify erasure on a shared message. Check that unrelated purchases survive and erased text cannot be retrieved from the live store or a new export. Record how older, user-held copies are handled.
+
+### Run record
+
+Use one row per history, with a separate row for a retry. Record synthetic identifiers only.
+
+| Build / device / OS | Locale / zone / model availability | History / attempt | Expected and actual records, gaps and sources | Result and first mismatch | Elapsed time / extra taps |
+| --- | --- | --- | --- | --- | --- |
+| — | — | — | — | Unrun | — |
