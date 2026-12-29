@@ -31,6 +31,8 @@ actor LedgerStore {
     }
 
     func submit(_ draft: PurchaseDraft) throws -> LedgerSnapshot {
+        // Only confirmCurrency may link a repair to the input it closes.
+        guard draft.priorDraftID == nil else { throw LedgerError.conflict }
         try draft.validate()
         // Durable receipt first. After interruption the same ID can be submitted
         // again or recovered through the outstanding drafts in confirmCurrency.
@@ -119,7 +121,8 @@ actor LedgerStore {
     }
 
     func edit(_ draft: PurchaseDraft, replacing original: Purchase) throws -> LedgerSnapshot {
-        try change(original, id: draft.id, draft: draft)
+        guard draft.priorDraftID == nil else { throw LedgerError.conflict }
+        return try change(original, id: draft.id, draft: draft)
     }
 
     func undo(_ original: Purchase, operationID: UUID) throws -> LedgerSnapshot {

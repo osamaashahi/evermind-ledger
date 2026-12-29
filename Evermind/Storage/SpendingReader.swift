@@ -73,11 +73,9 @@ extension LedgerStore {
         var work = Outstanding()
         _ = try database.rows("""
             SELECT m.operation_id, coalesce(m.draft, ''), coalesce(l.raw_label, ''), coalesce(old.paid_day, '')
-            FROM receipts m
+            FROM unfinished_receipts u JOIN receipts m USING (operation_id)
             LEFT JOIN revisions old ON old.seq = m.target
             LEFT JOIN lines l ON l.revision = old.seq
-            WHERE NOT EXISTS (SELECT 1 FROM revisions r WHERE r.operation_id = m.operation_id)
-              AND NOT EXISTS (SELECT 1 FROM discarded d WHERE d.operation_id = m.operation_id)
             ORDER BY m.rowid
             """) { row in
             let body = try row.text(1)
@@ -115,7 +113,8 @@ extension LedgerStore {
                 JOIN revisions r ON r.seq = c.seq
                 JOIN lines l ON l.revision = r.seq
                 JOIN receipts m ON m.operation_id = r.operation_id
-                LEFT JOIN receipts prior ON prior.operation_id = json_extract(m.draft, '$.priorDraftID')
+                LEFT JOIN discarded d ON d.operation_id = json_extract(m.draft, '$.priorDraftID')
+                LEFT JOIN receipts prior ON prior.operation_id = d.operation_id
                 ORDER BY r.seq DESC
                 """, [.integer(purchase.revision), .id(purchase.id)]) { row in
                 let revision = try Self.purchase(row)
@@ -124,7 +123,14 @@ extension LedgerStore {
                       revision.item == draft.item, revision.paidDay == draft.paidDay,
                       try draft.minorUnits(in: revision.currency) == revision.amountMinor
                 else { throw SpendingError.unavailableSource }
-                let prior = try draft.priorDraftID.map { try Self.decodeSource(row.text(12), id: $0) }
+                let prior = try draft.priorDraftID.map { id in
+                    let earlier = try Self.decodeSource(row.text(12), id: id)
+                    guard draft.id == revision.id, earlier.priorDraftID == nil,
+                          draft.item == earlier.item, draft.paidDay == earlier.paidDay,
+                          draft.format == earlier.format, draft.amount != earlier.amount
+                    else { throw SpendingError.unavailableSource }
+                    return earlier
+                }
                 return try PurchaseSource(purchase: revision, draft: draft, priorDraft: prior,
                                           receivedMS: row.integer(10), timeZone: row.text(11))
             }

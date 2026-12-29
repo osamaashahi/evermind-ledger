@@ -210,6 +210,28 @@ final class RetrievalTests: XCTestCase {
         XCTAssertEqual(source.first?.draft.amount, "2.05")
     }
 
+    func testOnlyCurrencyConfirmationCanAttachAnEarlierPrice() async throws {
+        let store = try LedgerStore(url: temporaryStore())
+        let original = draft("Tea", "2")
+        _ = try await store.submit(original)
+        let snapshot = try await store.confirmCurrency(usd)
+        let purchase = try XCTUnwrap(snapshot.purchases.first)
+        let falseRepair = original.correctingPrice("3")
+        do {
+            _ = try await store.submit(falseRepair)
+            XCTFail("A new payment must not borrow an old receipt")
+        } catch LedgerError.conflict {}
+        do {
+            _ = try await store.edit(falseRepair, replacing: purchase)
+            XCTFail("An edit must cite its predecessor through the revision chain")
+        } catch LedgerError.conflict {}
+        let report = try await store.spending(all)
+        XCTAssertTrue(report.isComplete)
+        XCTAssertEqual(report.purchases, [purchase])
+        let source = try await store.source(for: purchase)
+        XCTAssertNil(try XCTUnwrap(source.first).priorDraft)
+    }
+
     func testInterruptedDraftIsScopedAndBlocksCurrencyChangeUntilRecovery() async throws {
         let file = temporaryStore()
         let store = try LedgerStore(url: file)
