@@ -17,12 +17,11 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: evermind-ci-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
-  cancel-in-progress: true
-
 jobs:
   storage:
+    concurrency:
+      group: swift-${{ github.ref }}-${{ github.event_name }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -42,7 +41,29 @@ jobs:
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           echo "::notice::Swift core $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/core.log" | tail -1)"
+  device-sdk:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    concurrency:
+      group: iphoneos-${{ github.ref }}-${{ github.event_name }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile the app and physical device tests without signing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Evermind.xcodeproj -scheme Evermind \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$RUNNER_TEMP/device.log" || {
+              grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/device.log" | head -20 | sed 's/^/::error::/'
+              exit 1
+            }
   iphone:
+    concurrency:
+      group: simulator-${{ github.ref }}-${{ inputs.mac || 'macos-15-intel' }}
+      cancel-in-progress: true
     runs-on: ${{ inputs.mac || 'macos-15-intel' }}
     timeout-minutes: 35
     steps:
@@ -62,7 +83,6 @@ jobs:
           ')
           echo "SIMULATOR_ID=$device" >> "$GITHUB_ENV"
           echo "::notice::$(xcodebuild -version | head -1) with $(xcrun simctl list devices available | grep "$device")"
-          xcrun simctl boot "$device" || xcrun simctl bootstatus "$device" -b
           xcodebuild build-for-testing -project Evermind.xcodeproj -scheme Evermind \
             -destination "platform=iOS Simulator,id=$device" \
             -parallel-testing-enabled NO 2>&1 | tee "$RUNNER_TEMP/iphone.log" || {
