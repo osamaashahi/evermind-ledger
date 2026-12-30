@@ -121,7 +121,7 @@ function selectionTester(base, previous, model) {
   const reasons = specialistLogits(model.reasons, v6Features)
   const n = model.labels.length
 
-  return text => {
+  return (text, includeEvidence = false) => {
     const {v6, v7, evidence} = extract(text, true)
     const {single, report, clear} = evidence
     const logits = verify(text, single)
@@ -135,7 +135,9 @@ function selectionTester(base, previous, model) {
     const event = eventScore >= model.event.cutoff
     const probabilities = softmax(reasons(text, single))
     const why = Object.fromEntries(model.reasons.labels.map((key, k) => [key, probabilities[k]]))
-    const spans = event ? v8Fields(model, text, why) : {item: null, paid: null, bill: null}
+    // V9 consumes the selected spans before V8 applies its own event threshold.
+    const chosen = event || includeEvidence ? v8Fields(model, text, why) : null
+    const spans = event ? chosen : {item: null, paid: null, bill: null}
     let readyScore = 0
     if (event && single && spans.item && spans.paid && !spans.bill) {
       const [a, b, c, d] = model.ready.weights
@@ -146,6 +148,8 @@ function selectionTester(base, previous, model) {
     const ready = readyScore >= model.ready.cutoff
     const reason = expenseReason(event, ready, spans, probabilities, model.reasons.labels)
     const values = expenseValues(text, spans)
-    return {v7, v8: {label, decision, scores, eventScore, event, readyScore, ready, reason, spans, values}}
+    const result = {v7, v8: {label, decision, scores, eventScore, event, readyScore, ready, reason, spans, values}}
+    if (includeEvidence) result.evidence = {single, chosen, outcomes, probabilities}
+    return result
   }
 }

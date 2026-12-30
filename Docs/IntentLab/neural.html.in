@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evermind · V8 and V9 expense comparison</title>
+<style>
+:root {
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#173832;background:#f6f7f2;--line:#d6e1d9;--muted:#50675e;--green:#12634b;
+  font-variant-numeric:tabular-nums
+}
+* {box-sizing:border-box}
+body {width:min(980px,100% - 28px);margin:auto;padding-bottom:24px}
+header,.row,#samples,dt,h2 {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header {padding:16px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;letter-spacing:-.5px}
+header span {margin-left:auto}
+h1 {font:normal clamp(32px,5vw,48px)/1.1 Georgia,serif;letter-spacing:-1.5px;margin:22px 0 7px}
+p {color:var(--muted);margin:0 0 17px;font-size:15px}
+section,article {background:white;border:1px solid var(--line);border-radius:18px;min-width:0}
+.pad {padding:clamp(14px,2.3vw,21px)}
+label,header span,h2 span {font-size:11px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;color:var(--green)}
+textarea,button {font:inherit;color:inherit;border:1px solid #afc6b9;background:white}
+textarea {display:block;width:100%;border-radius:12px;margin:5px 0 12px;padding:12px;font-size:18px;resize:vertical;min-height:102px}
+button {cursor:pointer;min-height:38px;border-radius:24px;padding:7px 13px;font-size:14px}
+button:hover {background:#ebf4e9;border-color:var(--green)}
+button[aria-pressed=true] {color:white;background:var(--green);border-color:var(--green)}
+:focus-visible {outline:3px solid #c48012;outline-offset:2px}
+.row {justify-content:space-between}
+#clear {border:none;min-height:32px;color:var(--green);padding:4px 10px}
+#status {text-align:center;padding:18px}
+#cards {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+article {display:flex;flex-direction:column}
+#summary {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin:20px 0 0}
+#summary::before,#summary::after {content:"";flex:1;height:1px;background:var(--line)}
+h2 {margin:0;font-size:21px;letter-spacing:-.4px;line-height:1.2}
+h2 span {background:#e5f1eb;padding:5px 8px;border-radius:7px}
+.source {font:normal 22px/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.item {--tint:#d4f0de;--accent:#2e8861}
+.paid {--tint:#dce8ff;--accent:#3f69b7}
+.bill {--tint:#fbe8c6;--accent:#a56a14}
+mark {color:inherit;background:var(--tint);border-bottom:2px solid var(--accent);border-radius:3px}
+dl {margin:0;font-size:15px}
+dl .row {flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
+dt {flex:none;color:var(--muted)}
+dt::before {content:"";width:9px;height:9px;background:var(--accent);border-radius:3px}
+dd {margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere;white-space:pre-wrap}
+.proposal {margin-top:auto;background:#f0f4f2;color:#425e54;padding:16px 20px;border-radius:0 0 17px 17px;overflow-wrap:anywhere}
+.review {background:#fff2db;color:#754908}
+.verify {background:#e1f3e7;color:#155740}
+h3 {font-size:17px;letter-spacing:-.25px;margin:0 0 4px}
+.proposal p {margin:0;color:inherit}
+table {width:100%;border-collapse:collapse;table-layout:fixed}
+td,th {padding:7px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th {font-weight:650}
+th:first-child {width:29%;padding-left:0}
+tbody th {font-size:14px;color:var(--muted)}
+td {font-size:16px;font-weight:650}
+small {display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+#comparison p,footer p {font-size:14px;margin:12px 0 0}
+footer {padding:0 4px}
+@media(min-width:720px) {
+  .editor {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px}
+  textarea {margin-bottom:0}
+}
+@media(min-width:940px) {
+  #samples {display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px}
+  #samples button {font-size:13px;padding:8px 3px;min-height:44px}
+}
+@media(max-width:660px) {
+  #cards {grid-template-columns:1fr}
+  .source {font-size:20px;margin:11px 0}
+  td {font-size:14px}
+  small {font-size:12px}
+  #samples {gap:6px}
+  button {font-size:13px;padding:5px 10px}
+  .proposal {padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+    <rect width="32" height="32" fill="currentColor" rx="9"/>
+    <path d="M9 10h14M9 16h9M9 22h5m3-1 2 2 5-6" stroke="#def3dd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  Evermind <span>Offline intent lab</span>
+</header>
+<main>
+  <h1>What did I pay for?</h1>
+  <p>Try an English message. See which details V8 and V9 pick out and when they ask for more information.</p>
+  <section class="editor pad" aria-label="Test a message">
+    <div>
+      <div class="row"><label for="phrase">Your message</label><button id="clear">Clear</button></div>
+      <textarea id="phrase" rows="2" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a message">I paid $18 of the $54 bill for dinner.</textarea>
+    </div>
+    <div id="samples" role="group" aria-label="Fictional examples">
+      <button data-text="I paid $18 of the $54 bill for dinner.">Shared bill</button>
+      <button data-text="I paid $17.30 for café au lait.">Purchase</button>
+      <button data-text="I paid for the pottery glaze.">No price</button>
+      <button data-text="I paid $24.">No item</button>
+      <button data-text="I spent about $23 on a wind chime.">Estimate</button>
+      <button data-text="I paid $12 per hour for studio time.">Hourly rate</button>
+      <button data-text="Did I pay $17 for pottery glaze?">Question</button>
+      <button data-text="I paid €36 for 2 train tickets.">Quantity</button>
+      <button data-text="They refunded my £35 booking fee.">Refund</button>
+      <button data-text="Nora paid €16 for the museum tickets.">Other payer</button>
+    </div>
+  </section>
+  <p id="status" role="status">Loading the offline models…</p>
+  <noscript>Open this file in a browser with JavaScript enabled.</noscript>
+  <template id="card">
+    <article>
+      <div class="pad">
+        <h2><span></span></h2>
+        <div class="source"></div>
+        <dl>
+          <div class="row item"><dt>Item</dt><dd></dd></div>
+          <div class="row paid"><dt>I paid</dt><dd></dd></div>
+          <div class="row bill"><dt>Total bill</dt><dd></dd></div>
+        </dl>
+      </div>
+      <div class="proposal"><h3></h3><p></p></div>
+    </article>
+  </template>
+  <div id="results" aria-live="polite" aria-atomic="true" hidden>
+    <p id="summary"></p>
+    <div id="cards"></div>
+    <section class="pad" id="comparison" aria-label="Decision scores">
+      <table>
+        <thead><tr><th scope="col">Decision</th><th scope="col">V8</th><th scope="col">V9</th></tr></thead>
+        <tbody>
+          <tr id="intent"><th scope="row">Intent</th><td></td><td></td></tr>
+          <tr id="event"><th scope="row">Personal expense</th><td></td><td></td></tr>
+          <tr id="ready"><th scope="row">Ready to verify</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p>Each score appears beside its cutoff. A model can recognize an expense even if it abstains on the exact intent. Verification requires an item and a single eligible amount.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>This experiment runs on your device and saves no messages or expenses. Scores are model outputs, so check the highlighted text and currency yourself.</p>
+</footer>
+<script type="application/octet-stream" id="weights">@@MODELS@@</script>
+<script>
+'use strict'
+function predictor(model) {
+@@classifier@@
+  return classify
+}
+@@independent_classifier@@
+@@v5_specialist@@
+@@v6_classifier@@
+@@v7_classifier@@
+@@v8_classifier@@
+@@v9_guard@@
+@@v9_classifier@@
+
+const byId = id => document.getElementById(id)
+const phrase = byId('phrase')
+const examples = document.querySelectorAll('#samples button')
+const prompts = {
+  none: 'No personal expense detected.',
+  clear: 'Check the item and amount before recording anything.',
+  missing_item: 'What did you pay for?',
+  missing_price: 'How much did you pay?',
+  estimate: 'This may be an estimate. What was the exact amount?',
+  rate: 'This looks like a rate. How much did you pay in total?',
+  share: 'How much of the bill did you personally pay?',
+  mixed: 'What was the item and how much did you pay for it?'
+}
+
+function card(text, name, result) {
+  const node = byId('card').content.cloneNode(true)
+  node.querySelector('h2 span').textContent = name
+  node.querySelector('h2').append(name === 'V8' ? 'Joint selection' : 'Neural hybrid')
+  const source = node.querySelector('.source')
+  const chars = Array.from(text)
+  let cursor = 0
+  const matches = Object.entries(result.spans).filter(([, span]) => span)
+  for (const [key, span] of matches.sort((a, b) => a[1].start - b[1].start)) {
+    const mark = document.createElement('mark')
+    mark.className = key
+    mark.textContent = result.values[key]
+    source.append(chars.slice(cursor, span.start).join(''), mark)
+    cursor = span.end
+  }
+  source.append(chars.slice(cursor).join(''))
+  for (const [key, value] of Object.entries(result.values)) {
+    node.querySelector('.' + key + ' dd').textContent = value || '—'
+  }
+  const proposal = node.querySelector('.proposal')
+  if (result.event) proposal.classList.add(result.ready ? 'verify' : 'review')
+  proposal.querySelector('h3').textContent = !result.event ? 'Skip the expense' :
+    result.ready ? 'Ask for verification' : 'Hold for clarification'
+  const {paid, bill} = result.values
+  proposal.querySelector('p').textContent = result.reason === 'share' && paid && bill ?
+    'Was your share ' + paid + ' out of ' + bill + '?' : prompts[result.reason]
+  return node
+}
+
+function summary(a, b) {
+  const fields = [['item', 'item'], ['paid', 'payment'], ['bill', 'total bill']]
+  if (a.event !== b.event) return 'The models disagree on whether you paid.'
+  if (a.ready !== b.ready) return 'Only ' + (a.ready ? 'V8' : 'V9') + ' would ask for verification.'
+  const changed = fields.filter(([k]) => a.values[k] !== b.values[k]).map(([, label]) => label)
+  if (changed.length) return 'Different ' + changed.join(' and ') + ' selections'
+  if (a.reason !== b.reason) return 'Same fields, different follow-up questions'
+  if (a.decision !== b.decision) return 'Same expense decision, different intent labels'
+  return a.event ? 'Both models selected the same details.' : 'Neither model detected a personal expense.'
+}
+
+function compare(index, result, recipe) {
+  function show(id, label, score, cutoff) {
+    const details = document.createElement('small')
+    details.textContent = score.toFixed(3) + ' · cutoff ' + String(cutoff)
+    byId(id).cells[index].replaceChildren(label, details)
+  }
+  const cutoff = result.label === 'purchase' ? recipe.intent.cutoff : .5
+  const label = result.label.replace('_', ' ')
+  const intent = result.decision === 'abstain' ? 'Abstain (' + label + ')' : label[0].toUpperCase() + label.slice(1)
+  show('intent', intent, Math.max(...result.scores), cutoff)
+  show('event', result.event ? 'Yes' : 'No', result.eventScore, recipe.event.cutoff)
+  show('ready', result.ready ? 'Yes' : 'No', result.readyScore, recipe.ready.cutoff)
+}
+
+async function init() {
+  const bytes = modelBytes(byId('weights').textContent)
+  byId('weights').remove()
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const {base, v7, v8, v9} = await new Response(stream).json()
+  window.testExpense = neuralTester(base, v7, v8, v9)
+  function update() {
+    const text = phrase.value
+    const empty = !text.trim()
+    for (const button of examples) button.setAttribute('aria-pressed', button.dataset.text === text)
+    byId('results').hidden = empty
+    byId('status').hidden = !empty
+    if (empty) {
+      byId('status').textContent = 'Enter a message to compare decisions.'
+      byId('cards').replaceChildren()
+      return
+    }
+    const result = window.testExpense(text)
+    byId('summary').textContent = summary(result.v8, result.v9)
+    byId('cards').replaceChildren(card(text, 'V8', result.v8), card(text, 'V9', result.v9))
+    compare(1, result.v8, v8)
+    compare(2, result.v9, v9)
+  }
+  phrase.addEventListener('input', update)
+  for (const button of examples) {
+    button.onclick = () => { phrase.value = button.dataset.text; update() }
+  }
+  byId('clear').onclick = () => { phrase.value = ''; update(); phrase.focus() }
+  update()
+}
+init().catch(() => {
+  byId('results').hidden = true
+  byId('status').hidden = false
+  byId('status').textContent = 'Could not load the models. Open the complete file in a recent browser with DecompressionStream support.'
+})
+</script>
+</body>
+</html>
