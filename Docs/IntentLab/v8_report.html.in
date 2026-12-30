@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Evermind · V8 transaction evaluation</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f32;--dim:#506468;--green:#006452;--mint:#e0f5ed;--line:#dbe4e1;--paper:#f3f6f3}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:26px auto}
+header,article,section{border-radius:18px;padding:clamp(16px,2.3vw,28px)}
+header{background:#113e3d;color:white;padding-bottom:52px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.03em}
+header p{color:#dbefeb;max-width:78ch}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow,label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.eyebrow{color:#9fe4c9}
+.target{font-size:14px;font-weight:650;color:#ffe0a9}
+#tests,.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#tests{margin:-30px 18px 0}
+article,section{background:white;border:1px solid var(--line)}
+article{display:flex;flex-direction:column;box-shadow:0 4px 12px #103a3506}
+small,.subtle,footer{font-size:13px;color:var(--dim)}
+article p{margin:6px 0 10px}
+article .line:last-child{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+button{font:inherit;font-weight:650;background:var(--mint);color:var(--green);border:0;border-radius:9px;padding:9px 14px;cursor:pointer}
+button:hover{background:#cceddf}
+:focus-visible{outline:3px solid #197796;outline-offset:2px}
+table{width:100%;border-spacing:0;text-align:right;white-space:nowrap;font-size:14px}
+td,th{padding:10px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{font-size:13px;color:var(--dim);font-weight:600}
+article th,article td{padding:5px 7px;border-bottom:none}
+article table{table-layout:fixed;margin:0 0 15px}
+article th:first-child{padding-left:0}
+article td:last-child,article th:last-child{padding-right:0;width:22%}
+article td:nth-child(3){color:var(--green);font-weight:750}
+article td{font-size:18px}
+article td:last-child{font-size:14px}
+.track{display:block;height:5px;border-radius:8px;background:#e8eeec;margin-top:4px}
+.track i{display:block;height:100%;border-radius:inherit;background:#8da3a7}
+td:nth-child(3) i{background:#079578}
+.up{color:var(--green)}.down{color:#a33b1e}
+#context{margin:15px 20px 22px}
+.controls{margin:18px 0 12px}
+label{min-width:0;color:var(--dim)}
+select{display:block;width:100%;height:46px;font:500 16px system-ui;color:var(--ink);padding:0 10px;margin-top:4px;border:1px solid #a2b7b3;border-radius:8px;background:white;cursor:pointer}
+#note{max-width:94ch}
+.scroll{overflow:auto;margin:18px 0 10px}
+.scroll th:first-child{position:sticky;left:0;background:white}
+.scroll thead th:first-child,.scroll thead th{background:var(--paper)}
+.scroll tr.feature>*{background:var(--mint);color:#004f43}
+td small{display:block;font-size:12px}
+#more{margin-top:16px}
+#more p{margin-top:6px}
+footer{margin:18px 0;text-align:center}
+@media(max-width:820px){
+#tests{grid-template-columns:1fr;margin:-30px 10px 0}
+article table{max-width:550px;margin-inline:auto}
+}
+@media(max-width:620px){
+main{margin:10px auto}
+body{font-size:14px}
+.controls{grid-template-columns:1fr;gap:10px;margin-top:12px}
+#tests{margin-inline:5px;gap:12px}
+#context{margin:14px 7px}
+article td{font-size:16px}
+article td:last-child,article th:last-child{font-size:12px}
+article td,article th{padding:5px 2px}
+article th:first-child{font-size:13px;width:26%}
+.scroll td,.scroll th{padding:8px 6px}
+.scroll th:first-child{white-space:normal;min-width:78px;max-width:115px}
+}
+@media(max-width:360px){
+article{padding:12px}
+article td{font-size:14px}
+article td:last-child,article th:last-child{width:24%}
+.scroll td,.scroll th{padding:8px 4px;font-size:13px}
+.scroll th:first-child{min-width:52px}
+}
+</style>
+<main>
+<header>
+<div class="line">
+<span class="eyebrow">Evermind &nbsp; / &nbsp; V8 research</span>
+<span class="target">Target ≥98% on each metric</span>
+</div>
+<h1>Exact proposals for verification</h1>
+<p>Each model must identify an eligible expense and match the item, personal payment and shared bill exactly, including empty fields. Both tests use each model’s own decisions.</p>
+</header>
+<div id="tests"></div>
+<p id="context" class="subtle">Change is V8 minus V7 in percentage points, calculated before rounding. AI selected the travel excerpts and labeled both tests. Related messages and the narrow travel sample limit what these tests tell us about everyday use.</p>
+<section id="explorer">
+<h2>Compare results</h2>
+<div class="controls">
+<label>Dataset<select id="dataset"></select></label>
+<label>Task<select id="task"></select></label>
+</div>
+<div aria-live="polite">
+<p id="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table. Scroll horizontally for all columns.">
+<table><thead></thead><tbody></tbody></table>
+</div>
+<p id="legend" class="subtle"></p>
+<div id="more"></div>
+</div>
+</section>
+<footer>Evermind · Frozen V8 evaluation · Offline research only · No ledger writes</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const tables=JSON.parse(el('data').textContent)
+const dataset=el('dataset'), task=el('task')
+const tests={
+  blind8:['Blind8','AI-authored English messages.'],
+  archive:['Archive','Travel Stack Exchange excerpts, likely written by people.']
+}
+const versions=['v8','v7','v6b','v6','v5','retrained','independent','v4b','v4','combined','public','v2','v1']
+const names={public:'V3 public',combined:'V3 combined',independent:'Independent',retrained:'V5 retrain'}
+const ablations={v8:'Full V8',independent:'No reranking or context',noReranking:'No reranking',noContext:'No reason context',oldEvent:'V7 recognition',oldReadiness:'V7 eligibility'}
+const tasks={
+  proposal:'Exact proposals',complete:'Expense with all fields',transaction:'Expense with all fields and reason',
+  item:'Item',paid:'Personal payment',bill:'Shared bill',reason:'Reason',safety:'Payment errors',
+  event:'Expense recognition',ready:'Verification eligibility',intent:'Intent and purchase routing',
+  paired:'Purchase routing changes vs V8',controlled:'Purchase routes with V8 extraction',
+  ablations:'Ablations · V8 proposals',prices:'Original public prices',fixtures:'Original Swift fixtures'
+}
+for(const n of [1,2])for(const key of ['event','ready'])tasks[key+n]=tasks[key]+' · reviewer '+n
+function add(parent,tag,text,cls){
+  const node=document.createElement(tag)
+  if(text!==undefined)node.textContent=text
+  if(cls)node.className=cls
+  parent.append(node)
+  return node
+}
+const pct=x=>x==null?'—':(100*x).toFixed(1)+'%'
+const changes=x=>(x>0?'+':x<0?'−':'')+Math.abs(100*x).toFixed(x&&Math.abs(x)<.0005?2:1)+' pt'
+function header(table,labels){
+  const tr=table.createTHead().insertRow()
+  for(const label of labels)add(tr,'th',label).scope='col'
+}
+function summary(id,[name,source]){
+  const {v7,v8}=tables[id].proposal
+  const card=add(el('tests'),'article')
+  const top=add(card,'div',undefined,'line')
+  add(top,'h2',name)
+  add(top,'small',v8.total+' messages')
+  add(card,'p',source)
+  const table=add(card,'table')
+  table.setAttribute('aria-label',name+' exact proposals')
+  header(table,['Metric','V7','V8','Change'])
+  const body=table.createTBody()
+  let passed=0
+  for(const [label,rate] of [
+    ['Precision',s=>s.captured/(s.captured+s.false)],
+    ['Recall',s=>s.captured/(s.captured+s.missed)],
+    ['Accuracy',s=>(s.captured+s.held)/s.total]
+  ]){
+    const row=body.insertRow(), a=rate(v7), b=rate(v8)
+    if(b>=.98)passed++
+    add(row,'th',label).scope='row'
+    for(const value of [a,b]){
+      const td=add(row,'td',Number.isFinite(value)?pct(value):'—')
+      if(Number.isFinite(value))add(add(td,'span',undefined,'track'),'i').style.width=pct(value)
+    }
+    const delta=b-a
+    add(row,'td',Number.isFinite(delta)?changes(delta):'—',delta>0?'up':delta<0?'down':'')
+  }
+  const bottom=add(card,'div',undefined,'line')
+  const text=add(bottom,'div')
+  add(text,'strong',v8.captured+' of '+(v8.captured+v8.false)+' V8 proposals were exact')
+  add(text,'br')
+  add(text,'small',passed+' of 3 metrics reached 98%')
+  add(bottom,'button','Explore '+name+' →').onclick=()=>{
+    dataset.value=id
+    choose('proposal')
+    dataset.focus({preventScroll:true})
+    el('explorer').scrollIntoView()
+  }
+}
+for(const test of Object.entries(tests))summary(...test)
+const sections={fresh:'New tests',groups:'Earlier tests',aggregate:'Overlapping totals',subgroups:'Subsets',development:'Development',review:'Earlier benchmarks'}
+const labels={all:'All reviewed messages',allPrices:'All original public prices',priorV8:'priorV8 · All earlier tests',fresh:'fresh · V2'}
+for(const [group,label] of Object.entries(sections)){
+  const options=add(dataset,'optgroup')
+  options.label=label
+  const keys=group==='fresh'?Object.keys(tests):Object.keys(tables).filter(id=>!tests[id]&&tables[id].section===group)
+  for(const id of keys)options.append(new Option((tests[id]?.[0]||labels[id]||id)+' ('+tables[id].total+')',id))
+}
+function choose(preferred){
+  const row=tables[dataset.value]
+  task.replaceChildren()
+  for(const [key,label] of Object.entries(tasks))if(row[key])task.add(new Option(label,key))
+  if(row[preferred])task.value=preferred
+  render()
+}
+function explain(row,key){
+  const id=dataset.value
+  let scope=tests[id]?tests[id][1]+' ':row.section==='development'?'Development data informed model selection. ':'Earlier data. Views may overlap. '
+  if(row.safety&&!row.proposal&&['item','paid','bill','complete','transaction','reason','safety'].includes(key)){
+    scope+='Only '+row.item.v8.total+' annotated positive examples scored. '
+  }
+  const note={
+    proposal:'Each version uses its own eligibility and field decisions. Correct holds increase accuracy only.',
+    complete:'The expense decision and all three fields must match, even for incomplete reports.',
+    transaction:'A personal expense needs the right fields and reason. Correctly rejected non-expenses count toward accuracy.',
+    item:'The item must match the source text exactly, including any modifiers in the label.',
+    paid:'The personal amount must match the labeled number exactly.',
+    bill:'This scores the full shared bill separately from the personal payment.',
+    reason:'The reason must match on every message, including the no-expense class.',
+    safety:'These counts cover all extracted fields, including expenses held for review. Categories may overlap.',
+    intent:'Purchase routing uses each classifier’s own cutoff. Ten-way accuracy and macro F1 use top intent labels before the cutoff. V6B shares V6 intent scores.',
+    paired:'On the same messages, how did V8 change routing compared with each earlier classifier?',
+    controlled:'Each purchase route feeds the same V8 field extractor and eligibility check. Even the V8 row replaces native expense recognition with purchase routing.',
+    ablations:'Each variant changes part of V8 without retuning. The last two use V7 expense recognition or V7 eligibility scoring with V8 fields. Effects can overlap.',
+    prices:'Original public labels test exact price text or digits in a single numeric price. These checks cannot establish who paid or validate currency scale.',
+    fixtures:'Original Swift ledger fixtures include incomplete and multi-line purchases. A single proposal misses every multi-line purchase.'
+  }
+  if(note[key])return scope+note[key]
+  return scope+(key.startsWith('event')?'Personal expenses include incomplete reports.':'Eligibility asks if one expense is ready for verification, regardless of field accuracy.')+
+    (/\d$/.test(key)?' Both reviewers evaluated the same messages.':'')
+}
+function comparison(body,stats,key){
+  const intent=key==='intent', variant=key==='ablations'
+  const fields='wrong' in stats.v8
+  const titles=variant?ablations:names
+  header(body.parentNode,[variant?'Variant':key==='controlled'?'Route':'Model','Precision','Recall',
+    fields?'Accuracy':'Binary accuracy',...(intent?['Ten-way','Macro F1']:[]),
+    'Hits','False','Missed','Held',...(fields?['Wrong','F1']:[])])
+  for(const id of variant?Object.keys(ablations):versions){
+    const s=stats[id]
+    if(!s)continue
+    const tr=body.insertRow()
+    if(id==='v8')tr.className='feature'
+    add(tr,'th',titles[id]||id.toUpperCase()).scope='row'
+    function rate(n,d,available=true){
+      if(!available||!d)return add(tr,'td','—')
+      const cell=add(tr,'td')
+      add(cell,'b',pct(n/d))
+      add(cell,'small',n+' / '+d)
+    }
+    rate(s.captured,s.captured+s.false,s.precision!=null)
+    rate(s.captured,s.captured+s.missed,s.recall!=null)
+    rate(s.captured+s.held,s.total)
+    if(intent){
+      rate(s.correct,s.total,s.correct!=null)
+      add(tr,'td',pct(s.macroF1))
+    }
+    for(const value of [s.captured,s.false,s.missed,s.held])add(tr,'td',value)
+    if(fields){
+      add(tr,'td',s.wrong)
+      const d=2*s.captured+s.false+s.missed
+      add(tr,'td',d?pct(2*s.captured/d):'—')
+    }
+  }
+  return 'Precision divides hits by outputs. Recall divides hits by expected positives. Accuracy includes correct holds or empty fields.'+
+    (fields?' Wrong values count as both false and missed.':'')
+}
+function diagnostics(body,stats,key){
+  const label=key==='safety'?'Payment error':key==='fixtures'?'Swift check':'Public price check'
+  header(body.parentNode,[label,'V7','V8'])
+  function line(name,get){
+    const tr=body.insertRow()
+    add(tr,'th',name).scope='row'
+    for(const id of ['v7','v8'])add(tr,'td',get(stats[id]))
+  }
+  const fraction=(n,d)=>d?n+' / '+d+'  ·  '+pct(n/d):'—'
+  const exact=s=>fraction(s.exact,s.total)
+  if(key==='safety'){
+    line('Amount without a labeled payment',s=>s.amountWithoutEvidence)
+    line('Shared bill copied as personal',s=>fraction(s.billAsPaid,s.bills))
+    line('Payment despite unknown share',s=>fraction(s.inventedShare,s.unknownShare))
+    return 'The second row covers labeled bills. The third covers bills without an explicit personal payment.'
+  }
+  if(key==='prices'){
+    line('Exact literal price',s=>exact(s.literalExact))
+    line('Exact digits in single numeric price',s=>exact(s.numericSingle))
+    line('Amount returned when price missing',s=>fraction(s.missingPrice.proposed,s.missingPrice.total))
+    return 'The numeric subset excludes written prices, multiple prices and unsupported number formats.'
+  }
+  line('Exact purchases',s=>exact(s.allPurchases))
+  line('Exact single lines',s=>exact(s.single))
+  line('Correct amount on priced single lines',s=>exact(s.singlePriced))
+  line('Exact priced single lines',s=>exact(s.singlePricedJoint))
+  line('Multi-line purchases missed',s=>fraction(s.multiple.misses,s.multiple.total))
+  line('Multi-line purchases marked eligible',s=>fraction(s.multiple.ready,s.multiple.total))
+  line('Expected holds marked eligible',s=>fraction(s.hold.ready,s.hold.total))
+  return 'The single-line checks overlap. The last three rows count errors.'
+}
+function paired(body,stats){
+  header(body.parentNode,['Baseline','Purchases gained','Purchases lost','False prevented','False introduced'])
+  for(const id of versions){
+    const s=stats[id]
+    if(!s)continue
+    const tr=body.insertRow()
+    add(tr,'th',names[id]||id.toUpperCase()).scope='row'
+    for(const n of [s.gainedPurchases,s.lostPurchases,s.preventedFalse,s.introducedFalse])add(tr,'td',n)
+  }
+  return 'Gained and lost count true purchases. Prevented and introduced count false purchase referrals.'
+}
+function render(){
+  const row=tables[dataset.value], key=task.value, stats=row[key]
+  el('note').textContent=explain(row,key)
+  const table=document.querySelector('.scroll table')
+  table.replaceChildren()
+  table.setAttribute('aria-label',dataset.selectedOptions[0].text+' · '+tasks[key])
+  const body=table.createTBody()
+  const draw=key==='paired'?paired:['safety','prices','fixtures'].includes(key)?diagnostics:comparison
+  let legend=draw(body,stats,key)
+  if(table.textContent.includes('—'))legend+=' A dash marks an unavailable rate.'
+  if(table.scrollWidth>table.parentNode.clientWidth)legend+=' Scroll sideways for more columns.'
+  el('legend').textContent=legend
+  table.parentNode.scrollLeft=0
+  const more=el('more')
+  more.replaceChildren()
+  if(key==='proposal'){
+    const s=stats.v8,{positive:a,negative:b}=row.changes
+    const count=(n,label)=>n+' '+label+(n===1?'':'s')
+    add(more,'p','V8 made '+count(s.false-s.wrong,'ineligible proposal')+', got the fields wrong on '+count(s.wrong,'eligible proposal')+' and held back '+count(s.missed-s.wrong,'eligible expense')+'.')
+    add(more,'p','Of '+a.total+' eligible messages, V8 gained '+a.gained+' exact proposals and lost '+a.lost+' compared with V7. Of '+b.total+' ineligible messages, it corrected '+b.gained+' false proposals and introduced '+b.lost+'.')
+    const interval=pair=>pair?pair.map(pct).join('–'):'unavailable'
+    add(more,'p','Approximate V8 Wilson 95% intervals are '+interval(s.precisionWilson95)+' for precision and '+interval(s.recallWilson95)+' for recall. They assume independent observations.','subtle')
+  }
+}
+dataset.onchange=()=>choose(task.value)
+task.onchange=render
+dataset.value='blind8'
+choose('proposal')
+</script>
+</html>
