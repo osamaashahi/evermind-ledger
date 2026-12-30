@@ -1,8 +1,28 @@
 # When to build and when to automate
 
-**Start product work now.** After the V13 experiment, make the next milestone a confirmation-first iPhone build. Use the existing local composer, editable draft and manual entry. A working ledger, reliable corrections and a quicker path than manual entry can be tested long before automatic recording is safe. Keep the research models offline until native parity, footprint and speed have been measured.
+**The confirmation-first iPhone build is ready for fictional expenses.** V14 is paused. The [current QA build](../README.md) uses a small local English grammar. Research models, the Apple interpreter and data collection are outside the app’s expense flow.
 
-These are proposed release criteria. No feedback collection, transmission, server or model integration has been enabled. The [current QA build](../README.md) is for fictional expenses.
+## What a confirmation means
+
+- For a sentence, **Review expenses** records the original message, its date and its number format. The draft has no effect on spending. Relaunch rebuilds it from that message. Unsaved edits in an open editor do not survive closing it.
+- **Save** checks the displayed items, source spans, amounts and currency again and records the priced lines in one transaction. Each item has an independent source, edit and undo history. A missing price stays open on the original day. If the ledger has no currency, **Choose currency** starts the first-choice step. **Later** leaves those prices pending. Dismiss the draft before that step, or discard pending entries afterwards.
+- For clear shorthand such as `Coffee 4`, the labeled composer button itself is the confirmation. The keyboard’s Done key only ends editing. A question reads confirmed entries and shows gaps. An isolated number requires an explicit target.
+- The first version supports simple completed purchases with a price per item. Multiword item names work. Split payments, shared totals, other payers, quantities, inferred past dates, receipts and open-ended language need manual handling or later product work. Check the date and currency before saving.
+
+## What the replay measures
+
+Run `swift test --filter testConfirmationFirstConversation`. The [144-message fixture](../EvermindTests/ExpenseCorpus.swift) uses isolated ledgers with known purchases. The [test](../EvermindTests/LedgerEvaluationTests.swift) simulates tapping each offered confirmation, including any mistaken ones, without consulting expected results. It checks new revisions, prices, cards, sources and spending answers.
+
+| Synthetic cases | Outcome in the first pilot |
+| --- | --- |
+| 69 purchase messages, including 6 with a missing price | 60 exact after confirmation, including 33 review cards and 27 shorthand actions. Nine needed manual entry. |
+| 19 spending questions | 13 exact answers, six unsupported questions held for review. |
+| 53 other messages | All held for review. |
+| 3 standalone numbers | All required an explicit target. |
+
+There were zero incorrect writes in that replay. Exact purchase coverage was **60/69 (87.0%)**. The fixture is familiar and these actions assume approval. Real-world accuracy, user correction rates, latency and automatic recording safety remain unknown. The nine misses include comparisons, tips, extra context and less explicit phrasing.
+
+A second regression check, `testNoExpenseDraftOnPreviouslyLabeledNonPurchases`, inspects non-purchase labels in two existing intent fixtures with 1,335 rows combined. It catches suggestions on ambiguous shorthand and other non-purchases. We used those fixtures to refine the checks. They have no exact item or price labels and cannot establish extraction accuracy. The [old model experiments](InterpretationProbe.md) use a separate session configuration.
 
 ## Release decisions
 

@@ -2,18 +2,18 @@
 
 A private iPhone expense ledger built with SwiftUI and system SQLite. The goal is to record an everyday expense in a sentence and explain every total.
 
-**Step 1C · Conversation QA build.** Type purchases or ask a spending question. A price can be added later without interrupting the next purchase. The first priced entry asks for confirmation of the currency. Your choice persists until you change it. The book button opens the manual ledger.
+**Conversational expense pilot.** Type “Bought milk for 220 and bread for 150” to see a draft for 370. Confirm, edit or dismiss it in the conversation. The first save asks which currency to use. Later drafts use the saved choice. The book button opens the manual ledger. The pilot runs locally in English with no model, account or network dependency.
 
 Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Export, permanent erasure and recovery on another device are still pending.
 
 ## Run on an iPhone or Simulator
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
-2. Choose **Product → Run**. Tap the `Milk 200, Bread ?` example to put it in the composer. Check the action, then send it. Confirm the currency. Only milk counts. Close the app and reopen it.
-3. Send `Tea 150`. Today's confirmed amount should be 350 with one pending price. Tap **Enter price** on Bread and enter 100.
-4. Ask `How much did I spend on milk and bread?` or send `/spent milk, bread`. Expect 300. Open Bread and inspect the original message and the price reply. Ask `How much did I spend today?` or send `/today` to see 450.
-5. Tap **Spent today** to open today's expenses and adjust the item or date filters. Try editing an expense through its history. A saved question recomputes with its original dates and names. To change currency for new entries, use **About this ledger → Change currency**.
-6. Choose **Product → Test** for the core tests and isolated Simulator walkthroughs. Run the [live interpretation checks](Docs/InterpretationProbe.md) separately on compatible hardware.
+2. Choose **Product → Run**. Tap the milk and bread sentence to fill the composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
+3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Open a source, undo bread and check that the same answer updates to **200**.
+4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
+5. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
+6. Choose **Product → Test** to run the iOS unit tests and isolated Simulator walkthroughs. The [live interpretation checks](Docs/InterpretationProbe.md) are separate research experiments.
 
 ### Reading a conversation
 
@@ -23,10 +23,12 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 
 ### What the composer understands
 
+- Review explicit payments such as “I paid 8 for coffee”, “I spent 1,500 on groceries”, “The tram ticket cost me 12” or “Bought soap for 4 and toothpaste for 6”. Each line needs its own amount. “Bought milk and bread for 8” needs manual review.
+- Try “Paid 200 for milk and bought bread too.” Edit the price now or leave bread open. The subtotal includes just milk. Finishing the bread card later keeps the original date and currency.
 - Enter one new word and a price or `?`. Separate purchases with commas. Grouping and decimal separators follow the number format at capture. A malformed entry sends the whole list to review. A new multiword name needs explicit confirmation before shorthand reuse.
 - Use `/today`, `/spent milk, bread` or the supported English question forms above. The answer lists exact purchases and separates currencies. Tap a contribution for the source and edit history.
 - A standalone price asks you to select a card. It cannot silently settle the last purchase. Dismiss, retry and manual review are available when appropriate.
-- On eligible devices, an optional Apple Foundation Models adapter proposes simple English payments such as “Paid 200 for milk and bought bread too.” Every clause, label, price and source range must pass a separate local check. Unavailable or uncertain interpretation leaves the message editable. The shorthand and questions in the walkthrough work without a model.
+- If details are uncertain, **Enter details** opens the editor with the original message visible. The app keeps a local message history, including dismissals. Closing the editor drops unsaved changes.
 
 The app uses the QA identifier `com.osamaashahi.evermindledger.qa`. A Simulator run cannot establish on-device file protection. Follow the [device checks](Docs/Acceptance.md) on a physical iPhone before trusting this build with real data.
 
@@ -46,11 +48,13 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 ## Evaluate conversation accuracy
 
-On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
+Run `swift test --filter testConfirmationFirstConversation` to replay the current pilot through the default session. It tests a confirmation on every offered draft. The [pilot notes](Docs/ConfirmedPilot.md) explain the results and safety boundaries.
+
+The earlier interpreter pipeline remains available for research. On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
 
 ### Evermind Intelligence
 
-[V13 jointly scores a purchase and a hold](Docs/IntentV13.md). It recovered six additional purchases and returned eight more incorrect proposals than V12 on 3,256 fully labeled messages. Exact F1 rounded to 83.8% for both. [Try V13 locally or compare all 31 variants](Intelligence/V13/README.md). The proposed [confirmation-first iPhone pilot](Docs/ConfirmedPilot.md) keeps financial messages on device and makes feedback sharing a separate future decision.
+[V13 jointly scores a purchase and a hold](Docs/IntentV13.md). It recovered six additional purchases and returned eight more incorrect proposals than V12 on 3,256 fully labeled messages. Exact F1 rounded to 83.8% for both. [Try V13 locally or compare all 31 variants](Intelligence/V13/README.md). The [confirmation-first iPhone pilot](Docs/ConfirmedPilot.md) keeps financial messages on device and makes feedback sharing a separate future decision.
 
 [V12 expands the candidate list and learns from actual model mistakes](Docs/IntentV12.md). On 3,217 fully labeled messages it returned nine more correct purchases and 16 fewer errors than V11. Exact precision was 84.9% and recall 83.4%. The 35 new public messages showed no improvement over V11. V12 remains offline. [Replay all 27 variants or try V12](Intelligence/V12/README.md).
 
@@ -92,6 +96,6 @@ From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Pyth
 
 - Use English for the interface and conversation in the first release. Preserve item names as entered. Device number formats and confirmed preferences work independently of language. No regional defaults are hard-coded.
 - Confirm a suggested currency after the first priced purchase and use it for that entry and subsequent purchases. From Step 2, ask for preferred units separately when weight or volume first appears. Preserve explicit units.
-- Use SwiftUI, a small Swift core and Apple's system SQLite. Evermind owns the memory, verification, calculations and retrieval code. The text release uses only Apple's optional on-device model for generative interpretation. No external packages, remote inference or app-managed model downloads.
+- Use SwiftUI, a small Swift core and Apple's system SQLite. Evermind owns the memory, verification, calculations and retrieval code. The pilot uses a local Swift parser. Apple's Foundation Models adapter runs only in opt-in evaluations. No external packages, remote inference or app-managed model downloads.
 - Start with a single personal ledger. Keep testing isolated from the previous Evermind app. Use synthetic data until protection, erasure and recovery have been verified.
 - Treat receipts as another source for a payment. A scan must never double the amount already recorded. Defer general personal memory, bills, inventory and alerts.

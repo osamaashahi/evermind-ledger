@@ -1,6 +1,6 @@
 # Conversational expense acceptance · V5.2
 
-**Status · Step 1C QA build.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
+**Status · Confirmation-first QA pilot.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
 
 Use synthetic data in an isolated QA installation. Start each history with a fresh ledger, an injected local clock set to 1 February 2026 and no seeded labels. Keep the store across turns, chats and relaunches within a history. From 1C onward, send the actual text through the composer. Check the response, stored effects and sources.
 
@@ -33,8 +33,21 @@ Use a fresh manual ledger and the device’s current date. Each example below st
 ## What counts as a pass in each mode
 
 - **Always required.** With no currency, preloaded labels or model, type `Milk 200, Bread ?`, confirm the suggested currency, reopen, send `Tea 150`, target the bread card with 100, then use `/spent milk, bread` and `/today`. Expect three purchases, 300 for milk and bread, and 450 for today. Verify manual Add, Edit, Undo and Discard. An empty `/spent` cannot broaden the query.
-- **Automatic interpretation.** Use the English sentences below as the automatic interpretation goals with an available on-device model. Test unfamiliar wording independently. A manual rescue is a missed automatic result. Record that outcome even if the eventual ledger is correct.
-- **Safe recovery.** Replay unfamiliar inputs with the model unavailable. Simulate refusal, timeout and invalid output separately. Require the raw input to remain reviewable, no guessed posting, no silent loss, and a working manual path. For an unsupported mixed message, no matched fragment may be posted automatically. Lack of automatic English understanding in this mode is outside its contract. Never lower the safety checks.
+- **Current sentence flow.** The [pilot](ConfirmedPilot.md) must offer the same editable suggestions with or without Apple Intelligence. Require explicit confirmation, preserve the raw input, and provide manual entry when a phrase is unsupported. A manual rescue counts as a missed suggestion. Never save a matched fragment silently.
+- **Research only.** Use the [interpreter harness](InterpretationProbe.md) for refusal, timeout, invalid output and the earlier automatic interpretation goals. Those are separate from the default app session.
+
+### Confirmation-first walkthrough
+
+Start each row in a new QA ledger. The first choice uses the device suggestion unless a typed code is present.
+
+| Action | What to verify |
+| --- | --- |
+| Tap the sentence example and review “Bought milk for 220 and bread for 150”. Force-quit, reopen and choose a currency. | Two items and a total of 370 appear before and after relaunch. No spending or currency sheet before approval. One currency selection saves both once. Each source shows the exact sentence. |
+| Edit that draft and change milk to 200. Continue, choose the currency and undo bread. | Total changes to 350. Undo leaves 200, including after relaunch. |
+| Send “I paid 8 for coffee”. Dismiss it and enter “Sam paid 60 for dinner”. | Spending stays zero. No personal payment is suggested for Sam. Dismiss and ask about today to see an empty answer. |
+| With an English US number format, edit `bus pass 4 EUR` to 5 before choosing a currency. | EUR stays the suggestion. An override needs approval. Choosing EUR saves exactly 5 in that currency. |
+| Send “Paid 200 for milk and bought bread too.” Edit milk to 220 and keep bread blank. | Only 220 counts after confirmation. Bread stays open once. Entering 150 later brings the total to 370. |
+| Send `two coffees 8` or “Bought tea and cake for 8”. | No suggested personal payment or automatic split. The full text is available for manual entry. |
 
 ### First currency choice · Steps 1A and 1C
 
@@ -78,7 +91,7 @@ Run each case without a model or seeded labels. Confirm currency on first use. T
 | Change only the number format | With `1.234,56`, `Milk 1,50, Tea 2` totals 350 minor units at scale two. With `1,23,456.78`, `Milk 1,50,000` records 150,000 major units. The same strings under an incompatible format go to review. |
 | Change the phone language or region | Keep the UI, questions and interpretation in English. Preserve literal names. Unsupported sentences must remain editable without a guessed transaction. |
 
-### Step 1C · Delayed interpretation
+### Step 1C · Delayed interpretation in the research harness
 
 Use an in-house test double for `ExpenseInterpreter` that can return after cancellation. Hold a free-form milk purchase of 200 in progress. Send `Tea 150` and `/today`. Expect 150 confirmed plus visible unfinished work. Release the first result. The live total must reach 350 once with the right sources.
 
@@ -90,7 +103,7 @@ Start without a currency. For Step 1C, ask both questions in the same conversati
 
 | Action | Expected result |
 | --- | --- |
-| Send “Paid 200 for milk and bought bread too.” | Confirm currency once. Milk saves once with Edit and Undo. The bread card asks only for its price. Today's confirmed subtotal is 200 with bread pending. |
+| Send “Paid 200 for milk and bought bread too.” | Review the draft and tap **Choose currency**. Confirm currency once. Milk saves once with Edit and Undo. The bread card asks only for its price. Today's confirmed subtotal is 200 with bread pending. |
 | Force-quit after the response, reopen and send “Tea 150” in the same chat. | Tea saves independently. Today's subtotal is 350 with bread pending. Milk alone is 200 with no relevant gap. |
 | Send “100” without selecting the bread card. | No spending changes. The composer offers a way to target a card or cancel. Bread stays open. Dismissing the prompt adds no expense and leaves no unfinished processing. |
 | Enter 100 on the original bread card. Retry the same action. | Bread saves once with links to the purchase and the price reply. The card closes. |
