@@ -1,0 +1,84 @@
+{
+  "neural10": {
+    "event": {
+      "cutoff": 0.59,
+      "prior": 0.0
+    },
+    "fields": {
+      "amount": 0.0,
+      "item": 0.0,
+      "role": 1.0
+    },
+    "intent": {
+      "cutoff": 0.48,
+      "method": "linear",
+      "weights": [
+        1.0,
+        0.0
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "confidence": 0.0,
+      "cutoff": 0.28,
+      "weights": [
+        0.5,
+        0.25,
+        0.25,
+        0.0
+      ]
+    }
+  },
+  "v10": {
+    "event": {
+      "cutoff": 0.63,
+      "prior": 0.4
+    },
+    "fields": {
+      "amount": 0.2,
+      "item": 0.45,
+      "role": 2.0
+    },
+    "intent": {
+      "cutoff": 0.47,
+      "method": "linear",
+      "weights": [
+        0.4,
+        0.6
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "confidence": 0.0,
+      "cutoff": 0.13,
+      "weights": [
+        0.0,
+        0.25,
+        0.0,
+        0.75
+      ]
+    }
+  }
+}
