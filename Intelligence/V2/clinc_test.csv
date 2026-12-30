@@ -1,0 +1,86 @@
+id,label,text
+J1140,question,what's the total i've spent on shoes this month
+J1141,question,how many dollars have i spent on coffee this month
+J1142,question,what have i spent on food this month
+J1143,question,how much have i spent on tires this month
+J1144,question,how much have i been spending on booze this month
+J1145,question,what have i spent on fast food recently
+J1146,question,how much total have i spent on fast food lately
+J1147,question,how much fast food have i bought recently
+J1148,question,check how much i spent this week
+J1149,question,how much money have i spent on fast food lately
+J1150,question,how much money have a spent in the last week
+J1151,question,how much money did i spend this weekend
+J1152,question,tell me how much money i've spent on fast food in the past week
+J1153,question,what is the total amount i spent last week
+J1154,question,what've i spent on gas this month
+J1155,question,have i gone over my entertainment budget
+J1156,question,would you say i've spent too much money on chips as of late
+J1157,question,"looking at this week only, have i overspent on hoagies"
+J1158,question,do i overspend when it comes to fast food
+J1159,question,"looking at the past month, what did i spend total"
+J1160,question,have i gone over my chocolate budget lately
+J1161,question,how much have i spent this week
+J1162,question,about how much did i spend recently
+J1163,question,tell me how much i have been buying as of late
+J1164,question,what did i spend on beer last month
+J1165,question,did i stick to my dinner budget
+J1166,question,how much have i spent on video games recently
+J1167,question,do i spend too much on beer
+J1169,question,how much money have i spent recently
+J4470,denial,my card got declined; why
+J4472,denial,why was my card not accepted
+J4473,denial,can you tell me why my card got declined
+J4474,denial,i was at publix trying to buy some food but my card wouldnt work
+J4477,denial,"how do i fix my card, it was declined"
+J4478,denial,why did my card get declined at public when i was trying to buy food
+J4479,denial,i was trying to buy food at publix but my card got declined
+J4480,denial,i was trying to use my card to get food at publix but it got declined
+J4482,denial,"i was trying to get food at publix, why was my card declined"
+J4483,denial,do you know why my card got declined
+J4485,denial,my card declined
+J4486,denial,i was in australia trying to buy chips and my cards got declined
+J4487,denial,i was in thailand trying to buy candies and my card got declined
+J4488,denial,why was my card got declined when i am trying to pay for dinner when i am in vietnam
+J4489,denial,i could not buy food using my card when i was in vietnam
+J4490,denial,i was in thailand and i could not use my card to buy snacks
+J4493,denial,my credit card was turned down at target and i'd like to know why
+J1110,plan,i have a car payment that needs to be paid
+J1111,plan,i need to put in a payment towards my phone bill
+J1112,plan,help me get my gas bill paid
+J1116,plan,i need some assistance paying my utilities bill
+J1117,plan,i need a hand getting this gas bill paid
+J1118,plan,can you help me pay my electricity bill
+J1119,plan,i have to pay my water bill but need help doing it
+J1120,plan,i am going to need help paying my rent bill
+J1121,plan,i want to pay my bill
+J1122,plan,can you help me pay my bill
+J1123,plan,i want to pay my bill through the app
+J30,other,can you please provide me with assistance in moving money from one account to another
+J32,other,can you assist me in moving money from one account to another
+J35,other,can i move some money around
+J36,other,can i make a transfer between my accounts
+J37,other,i need to make a transfer of my money
+J39,other,i would like to distribute some money between my accounts
+J40,other,i would like to transfer $100 from my checking to saving account
+J41,other,help me transfer $100 from my checking to saving account
+J42,other,transfer $100 from my checking to saving account
+J43,other,can you please help me move $100 from my checking to saving account
+J2820,other,where is my order now
+J2821,other,tell me all updates about my order's status
+J2822,other,is my order on its way or what's going on
+J2823,other,how is my order doing right now
+J2824,other,locate my package
+J2825,other,can you monitor my package's progress
+J2826,other,track my order
+J2828,other,where is my package en route
+J2829,other,give me the status of my order
+J4350,other,how much money do i make
+J4351,other,how much money do i earn
+J4352,other,what amount of money do i earn
+J4354,other,how much do i take home yearly
+J4355,other,how much do i earn
+J4356,other,what's my yearly salary
+J4357,other,what's my salary
+J4358,other,how much do i earn a year
+J4359,other,what do i make annually

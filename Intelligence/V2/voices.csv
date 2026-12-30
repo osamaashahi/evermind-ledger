@@ -1,0 +1,593 @@
+id,label,text
+A001,purchase,bagel and a coffee 6.40
+A002,purchase,paid thirty for a haircut today
+A003,purchase,metro ticket 2.75
+A004,purchase,Bought a standing lamp on my way home.
+A005,purchase,15 bucks for the car wash
+A006,purchase,got my nails done for $42 incl tip
+A007,purchase,add 9.99 for my music subscription
+A008,purchase,I just spent 80 on running shoes
+A010,purchase,Took a cab home after the show. Cost me 28.
+A011,purchase,"rent paid 1,125"
+A012,purchase,picked up my meds for 17.60
+A013,purchase,$24.50 at the hardware store
+A014,purchase,"My gym membership came out today, 35."
+A015,purchase,Dinner with Dev — I paid 54 for both of us
+A016,purchase,had a sandwich at the station for 8
+A017,purchase,yesterday I got a new charger
+A019,purchase,please log the 110 I spent getting my brakes fixed
+A020,purchase,"I covered lunch for the whole team, $97"
+A021,purchase,bought 2 tickets to the aquarium for 38 total
+A022,purchase,coffee to go 3
+A023,purchase,Just renewed my passport. Paid 120 including photos.
+A024,purchase,"picked up the dry cleaning, 16.50"
+A025,purchase,that ride to the airport set me back 39
+A026,purchase,bill for internet paid in full
+A027,purchase,10 for laundry
+A028,purchase,Got myself a secondhand desk for sixty
+A029,purchase,spent 12 at the bakery this morning
+A030,purchase,i paid the 25 cancellation fee
+A031,purchase,bike tune up $65
+A032,purchase,"I grabbed some flowers for my sister on saturday, 20"
+A033,purchase,bought a plane ticket for the holidays. 318.90
+A034,purchase,record 8.50 for a new screen protector
+A035,purchase,the gas company took 71.14 by direct debit
+A036,purchase,"Dog food and a chew toy, 31 in all"
+A037,purchase,"paid cash for my tattoo, 180"
+A038,purchase,got dinner delivered for 23.70
+A039,purchase,museum entry 12
+A040,purchase,I paid the full balance for the class trip today
+A041,purchase,just blew 45 bucks on a game
+A042,purchase,4.20 iced tea
+A043,purchase,my card was charged $6 for cloud storage
+A044,purchase,spent 9 on socks yesterday
+A045,purchase,"Booked and paid for two nights away, 280 total."
+A046,purchase,grabbed a pack of pens
+A047,purchase,water bill 33.86
+A048,purchase,I went ahead and bought the concert tickets for 104
+A049,purchase,add $5 for a snack from the vending machine
+A050,purchase,spent forty eight on a birthday cake
+A051,purchase,monthly bus pass - 55
+A052,purchase,paid $26.32 out of pocket for the prescription
+A053,purchase,I bought lunch at work today for 7.50
+A054,purchase,sunscreen 14
+A055,purchase,just paid my 300 course deposit
+A056,purchase,new tyres cost me 410 fitted
+A057,purchase,"I treated Jo to brunch, came to 37"
+A058,purchase,bought a lock for my bike
+A059,purchase,tipped the driver 5 in cash
+A060,purchase,can you put down 19 for the book i bought last night
+A061,purchase,25.99 headphones
+A062,purchase,"Paid for a swim lesson, 32"
+A063,purchase,had to get the screen replaced. I paid 95.
+A064,purchase,late night tacos 11
+A065,purchase,my phone plan auto renewed for 18 this morning
+A066,purchase,"I got a gift card for my dad, $50"
+A067,purchase,put 40 worth of fuel in the car
+A068,purchase,"just checked out, 76.40 for the jacket after discount"
+A069,purchase,paid teh cleaner 65
+A070,purchase,overnight shipping 12.95
+A071,purchase,I bought a ticket on the train
+A072,purchase,spent 19 getting keys cut for the new place
+A073,purchase,log $44 for my eye exam please
+A074,purchase,I paid the sitter 60 for tonight in advance
+A075,purchase,"3 small pizzas, $27 together"
+A076,purchase,i went out for a drink and spent 14
+A077,purchase,bought a notebook at the campus shop for 3.25
+A078,purchase,ATM fee $2
+A079,purchase,i paid 200 for therapy this month
+A080,purchase,Sent 28 to the florist for the bouquet I ordered
+A081,purchase,new belt 16
+A082,purchase,9.80 for my ride to work
+A083,purchase,"paid off the electric bill finally, 138"
+A084,purchase,scooped up a used guitar for 150
+A085,purchase,I filled my prescription today
+A086,purchase,charged my car for $7.17 at the mall
+A087,purchase,lunchh 10.50
+A088,purchase,just bought that cookbook we saw for 21
+A089,purchase,"I paid my own hotel bill, 235"
+A090,purchase,two movie rentals for 8 total
+A091,purchase,can you log 12.75 for breakfast
+A092,purchase,spent $56 on fabric for a project
+A093,purchase,"I got the annual plan for my photo app, paid 29 up front"
+A094,purchase,replacement battery 83
+A095,purchase,"We took the kids bowling and I picked up the tab, 64"
+A096,purchase,bought a round of drinks
+A097,purchase,paid a toll on the way back 3.50
+A098,purchase,soup & roll 7
+A099,purchase,got groceries delivered and paid 84 including delivery
+A100,purchase,"hair colour, $92"
+A101,purchase,I just paid my dentist
+A102,purchase,new backpack cost me 47.99
+A103,purchase,picked up that game controller for 34 after tax
+A104,purchase,add the 20 I gave the dog walker for today
+A105,purchase,45 for my train home last friday
+A106,purchase,had my coat altered for 22
+A107,purchase,"quick stop at the pharmacy, spent 18.35"
+A108,purchase,sports channel subscription $11
+A109,purchase,"paid tuition today, 2,400"
+A110,purchase,bought a couple of towels for the bathroom
+A111,purchase,Dropped 29 on a plant for the balcony
+A112,purchase,logged into the portal and paid 67 for car insurance
+A113,purchase,deli lunch 13.10
+A114,purchase,"I bought the coffee this time, 9 for all three"
+A115,purchase,10 to get into the club
+A116,purchase,paid cash at the fruit stand
+A117,purchase,just got a 4.99 ebook
+A118,purchase,last night i spent 32 at the arcade
+A119,purchase,I covered the vet bill for my cat. It was 145.
+A120,purchase,pizza delivery tip 4
+A121,purchase,please enter $65 for a new fan
+A122,purchase,I finally bought a mattress! 380 including delivery
+A123,purchase,breakfast burrito 5.95
+A124,purchase,"paid my share of the utilities, exactly 52"
+A125,purchase,i ordered a phone case and paid 13.99
+A126,purchase,got the bus to the library for 2
+A127,purchase,used my debit card to pay 42 for the plumber
+A128,purchase,"bought snacks for the drive, total 16.80"
+A129,purchase,shoe repair 18
+A130,purchase,I got a day pass for the climbing gym
+A131,purchase,"had lunch with my aunt, spent 24"
+A132,purchase,paid 13 in baggage fees
+A133,purchase,i spent 16 on a puzzle for the kids
+A134,purchase,watch battery $8.50
+A135,purchase,My parking app took 6.25 for yesterday.
+A136,purchase,spent 99 on a printer for home
+A137,purchase,can you add my cab fare of 17
+A138,purchase,just bought myself some nice tea
+A139,purchase,pet grooming 49
+A140,purchase,I paid to get the gutters cleared. 115 all in
+A141,purchase,8 for the public pool
+A142,purchase,the cleaners charged me 23.40 for the suit
+A143,purchase,picked up my new glasses and paid 190
+A144,purchase,bought a used sewing machine online for $75
+A145,purchase,train snack 4.60
+A146,purchase,I paid the rent early this month
+A147,purchase,7.99 went out for the video app
+A148,purchase,I had a salad delivered to work for 15
+A149,purchase,paid four dollars to print my paperwork
+A150,purchase,got a pair of jeans in the sale for 26
+A151,purchase,I spent $6.30 mailing that package
+A152,purchase,laptop stand 27
+A153,purchase,"did the weekly shop today, I spent 103.18"
+A154,purchase,Please record my 90 payment for the language course.
+A155,purchase,got my ears pierced for 40
+A156,purchase,bought a little radio
+A157,purchase,34 bucks on paint and brushes
+A158,purchase,bought a smoothie after the gym $6
+A159,purchase,paid 50 for the locksmith to let me in last night
+A160,purchase,weekend van rental 174
+A161,purchase,the bank debited 8 for account maintenance
+A162,purchase,i payed the gardener 55
+A163,purchase,I bought Sam dinner for 22.95
+A164,purchase,spent 43 at the garden centre
+A165,purchase,"one taxi home, 31.20 with tip"
+A166,purchase,"it's done, I paid the school fees"
+A167,purchase,grocery run $38.94
+A168,purchase,I took myself to a matinee for 10
+A169,purchase,got the new keyboard for 59 instead of 80
+A170,purchase,add 26.50 for the parcel I shipped today
+A171,purchase,paid a hundred for a secondhand bike
+A172,purchase,"Lunch at the cafe across the street, 14"
+A173,purchase,i renewed my driving licence for 35
+A174,purchase,"I just paid for the kids' music lessons, 120 altogether"
+A175,purchase,spent 5.40 at the corner shop
+A176,purchase,airport shuttle $22
+A177,purchase,I bought a new kettle this morning
+A178,purchase,cat litter 13.79
+A179,purchase,had a plumber round and paid him 85 cash
+A180,purchase,got a ticket to next week's play for 19
+A181,purchase,the 48 for the gym came out of my account
+A182,purchase,"I paid for childcare yesterday, $70"
+A183,purchase,coffeee 3.50
+A184,purchase,spent 23 on treats for the office
+A185,purchase,please put my $12 donation to the shelter down
+A186,purchase,i bought a painting from a street artist
+A187,purchase,"new bike helmet, 46.90"
+A188,purchase,went to the market and spent thirty two dollars
+A189,purchase,paid for extra storage on my phone
+A190,purchase,brunch for two 41 total
+A191,purchase,22.40 is what I paid to get home last night
+A192,purchase,"finally bought that blue dress, $39"
+A193,purchase,I got the oil changed for 58
+A194,purchase,my bank charged a 15 late fee
+A195,purchase,ice cream after dinner 5.25
+A197,question,my last 5 purchases please
+A198,question,did i pay the wifi bill already
+A199,question,Show me what I've spent on gifts since January
+A200,question,What's that $17 charge from yesterday?
+A201,question,How many times did I eat out this week
+A202,question,total for parking
+A203,question,can I see everything I bought on Friday
+A205,question,Did I tip the courier?
+A206,question,was it 60 or 80 I paid for a haircut last time?
+A207,question,pull up the receipt for my laptop
+A208,question,am i over budget on takeout
+A209,question,How much have I spent in cash so far?
+A210,question,List my recurring charges
+A211,question,what did dinner end up costing me
+A212,question,Have I logged the rent for this month yet?
+A213,question,which day did i get gas
+A214,question,show spending by category for last week
+A215,question,how much is left in my travel budget
+A216,question,Did my card get charged twice for that ride?
+A217,question,What's my usual grocery bill?
+A218,question,look up my $27 pharmacy purchase
+A219,question,compare this month's spending to last month
+A220,question,how much did i pay that guy to fix the door
+A221,question,top three expenses this year
+A222,question,did we record a 12.50 lunch yesterday
+A223,question,how many coffee purchases have i got
+A224,question,what was my biggest expense over the weekend?
+A225,question,let me see all my gym payments
+A226,question,When did I last pay for a bus pass
+A227,question,am I spending more on lunch lately?
+A228,question,find that book i bought for 18
+A229,question,"What did I spend on the trip, including the flight?"
+A230,question,what's adding up to $126 here
+A231,question,can you break down my car costs
+A232,question,last transaction?
+A233,question,is my insurance payment showing
+A234,question,wht did i spend last night
+A235,question,Tell me how much went to subscriptions in March.
+A236,question,Have I spent anything since breakfast?
+A237,question,how much did i pay for both tickets together
+A238,question,did I already put in the 25 for laundry
+A239,question,What does my food spending look like this week
+A240,question,check how much i spent on the kids
+A242,correction,that last one should be 15.90
+A243,correction,Delete yesterday's second lunch entry
+A244,correction,"I typed 30 for coffee, meant 3"
+A245,correction,move the train ticket to travel
+A246,correction,wait the 42 was actually for groceries
+A247,correction,please take that off my list
+A248,correction,Make the date on the taxi Monday
+A249,correction,"i put the dentist in twice, drop one"
+A250,correction,Can you fix my rent amount to $950?
+A251,correction,scratch that
+A252,correction,that 6 for tea belongs under eating out
+A253,correction,change my 8.50 breakfast to 9.50
+A254,correction,"wrong currency on the phone purchase, use dollars"
+A255,correction,"the book cost 17 not 70, sorry"
+A256,correction,remove my most recent payment
+A257,correction,"I forgot the tip, bring that dinner up to 38"
+A258,correction,edit the pet food I just added
+A259,correction,oops i said yesterday but i bought it today
+A260,correction,"replace ""groceries"" with ""household supplies"" on that 16"
+A261,correction,undo the last two
+A262,correction,Actually make that three tickets for 45 total
+A263,correction,please put my haircut under personal care instead
+A264,correction,"the bill was 72.63, I got the cents wrong earlier"
+A265,correction,Can you get rid of the duplicate cab ride?
+A266,correction,no that was my debit card not cash
+A267,correction,backdate that to last sunday
+A268,correction,cancel the entry i made for the gym
+A269,correction,"fix typo in that one, it's a lamp"
+A270,correction,drop the $5 I just told you about
+A271,correction,reclassify the pharmacy trip as health
+A272,correction,my mistake the sofa was 260
+A273,correction,delete all the test expenses I added today
+A274,correction,that's meant to say car wash
+A275,correction,split the 50 I logged into 20 meals and 30 fuel
+A276,correction,Correct the last expense to twelve dollars please
+A277,correction,the store on my last receipt is wrong
+A278,correction,don't keep that bus ticket in the log
+A279,correction,I entered the price before the discount. Change it to 24.
+A280,correction,revert my last edit
+A281,correction,take out the parking charge from friday
+A282,correction,"nope, the 13 was a snack, change that"
+A283,correction,can u move yesterday's hotel cost to today
+A284,correction,erase that one pls
+A285,correction,"I marked the 120 as rent by mistake, it's utilities"
+A286,quote,They quoted me 250 to paint the room
+A287,quote,the backpack is on sale for $35
+A288,quote,Dentist says a crown would cost 800
+A289,quote,got a price of 48 for the ride there
+A290,quote,entry is 15 according to the website
+A291,quote,my friend offered me his old tablet for 60
+A292,quote,the repair estimate came in at 133.50
+A293,quote,there's a $7 lunch special today
+A294,quote,The shop wants 24 for a new strap
+A295,quote,apparently a membership costs ninety
+A296,quote,the hotel showed 280 for the whole stay
+A297,quote,that charger lists for 19.99
+A298,quote,They said they'd do my hair for 65
+A299,quote,tickets start at 22
+A300,quote,Saw a nice chair marked 45
+A301,quote,it says $4.50 on the menu for soup
+A302,quote,guy at the garage reckons 310 for the job
+A303,quote,i was offered a gym pass for 27
+A304,quote,the app estimates 17 for a cab
+A305,quote,price check came back 46 for the ink
+A306,quote,catering company sent a quote for 540
+A307,quote,those boots are selling for 70 online
+A308,quote,She's asking 90 for the pair of speakers
+A309,quote,it'd be 26 with shipping if I ordered it
+A310,quote,the sign says parking is 8
+A311,quote,price tag on the lamp says 33.95
+A312,quote,they can replace the glass for 85
+A313,quote,the pool has day passes for 6
+A314,quote,"Got an estimate of $1,300 including tax for the windows"
+A315,quote,the train fare showing right now is 38
+A316,quote,I could get two of those for 20 on sale
+A317,quote,salon quoted 40 for a trim
+A318,quote,the new phone retails at 699
+A319,quote,found a flight for 115
+A320,quote,it costs 12 to rent skates there
+A321,quote,The mover's offer was 200 all in.
+A322,quote,their site says a family ticket is 36
+A323,quote,"received a written estimate for the fence, 740"
+A324,quote,the price would be 58 after the coupon
+A325,quote,asked at the desk and they said 30 for a day
+A326,quote,cheap seats are going for 16
+A327,quote,my mechanic's quote is 93 for the oil change
+A328,quote,this jacket is down to 49 from 80
+A329,quote,Tutor offered a trial lesson for 10
+A330,quote,"the bakery gave me a price for the cake, $64"
+A331,plan,need to buy dog food tonight
+A332,plan,I'll pay the rent on Thursday
+A333,plan,32 still due on my phone bill
+A334,plan,planning to spend about 80 on gifts
+A335,plan,remind me to pick up milk after work
+A336,plan,I owe the cleaner 45
+A337,plan,gonna get lunch for the team later
+A338,plan,I have to renew my bus pass
+A339,plan,"train tickets are in my cart, will pay tomorrow"
+A340,plan,electricity bill of $67 is due next week
+A341,plan,set aside 20 for a haircut
+A342,plan,thinking of buying a little printer
+A343,plan,I haven't paid the vet yet
+A344,plan,will probably get a taxi for 15
+A345,plan,$120 left to pay for the class
+A346,plan,my card will be charged 11.99 on monday
+A347,plan,i need 40 for petrol on the trip
+A348,plan,going to order pizza when I get home
+A349,plan,can you remind me to pay 25 for the school trip
+A350,plan,I promised to cover dinner tomorrow
+A351,plan,the invoice is sitting there waiting for me to pay
+A352,plan,budgeting 300 for a desk
+A353,plan,parking fine due friday 50
+A354,plan,I want to buy that coat when I get paid
+A355,plan,booking a hotel is still on my list
+A356,plan,we'll need to spend another 75 on paint
+A357,plan,I'll tip the driver 5 when she arrives
+A358,plan,next month i'm getting new glasses
+A359,plan,buy batteries and a roll of tape tomorrow
+A360,plan,My annual subscription renews in three days for 89.
+A361,plan,still owe Jo 22 for my ticket
+A362,plan,I may grab a sandwich on the way
+A363,plan,the landlord is waiting for my $850 payment
+A364,plan,aiming to keep the new shoes under 65
+A365,plan,gotta pay for that repair this weekend
+A366,plan,i'm about to spend 36 on art supplies
+A367,plan,Car insurance payment scheduled for the 12th
+A368,plan,I've got an unpaid bill for 165 from the clinic
+A369,plan,I'll take care of the groceries next time
+A370,plan,saving up to get a camera
+A371,plan,the plumber gets 90 when he's done
+A372,plan,plan on taking the kids to a movie
+A373,plan,I should get some cash to pay the sitter later
+A374,plan,tomorrow's lunch budget is $14
+A375,plan,"Balance outstanding on the bike, 130"
+A376,other_payer,Maya paid the 28 for lunch
+A377,other_payer,dinner was on my dad tonight
+A378,other_payer,my work covered the flight
+A379,other_payer,he bought my coffee
+A380,other_payer,$35 for the taxi came off Lee's card
+A381,other_payer,a friend picked up the tab at the bar
+A382,other_payer,"The hotel was 180, paid directly by the conference."
+A383,other_payer,mum got the groceries for us
+A384,other_payer,I had a haircut but my aunt paid for it
+A385,other_payer,they took care of the whole bill
+A386,other_payer,my partner spent 90 on a new jacket
+A387,other_payer,I got a free ride because Kai covered the fare
+A388,other_payer,pizza 24 my brother paid
+A389,other_payer,My boss treated us to breakfast.
+A390,other_payer,the landlord paid the plumber 75
+A391,other_payer,my roommate handled rent this month
+A392,other_payer,someone ahead of me paid for my sandwich
+A393,other_payer,the client bought all the tickets for 160
+A394,other_payer,She used her own card to get the flowers.
+A395,other_payer,our parents paid the school fee
+A396,other_payer,The car repair was covered in full by insurance
+A397,other_payer,"gift from Nina, she paid 50"
+A398,other_payer,we went shopping and Ben paid for everything
+A399,other_payer,the tip came out of his pocket
+A400,other_payer,Bill for 14 went to my sister's account
+A401,other_payer,I went to the show on a ticket my friend bought me
+A402,other_payer,dad's treat at the cafe today
+A403,other_payer,they bought a new sofa for 400
+A404,other_payer,my cousin sent the money for the cake straight to the baker
+A405,other_payer,gym dues paid by my employer
+A406,other_payer,lunch was $18 and Jo got it for me
+A407,other_payer,auntie covered the cost of the dress
+A408,other_payer,I ordered but my wife paid
+A409,other_payer,the whole $63 came out of Pat's wallet
+A410,other_payer,the club picked up our travel costs
+A411,other_payer,she spent 13.50 on snacks
+A412,other_payer,my friend got this round
+A413,other_payer,The new laptop was 950 on the company card.
+A414,other_payer,Uncle Ray sorted out the check at dinner
+A415,other_payer,both movie tickets were on him
+A416,other_payer,my neighbor bought me a paper for 2
+A417,other_payer,the 41 for internet came from my flatmate
+A418,other_payer,they paid my entry fee
+A419,other_payer,"Sam took us out for noodles, his treat"
+A420,other_payer,"That was Alex's purchase, he paid cash."
+A421,refund,got 16 back for the shirt I returned
+A422,refund,the airline refunded my ticket
+A423,refund,Work reimbursed me 84 for the hotel.
+A424,refund,my sister paid me back for dinner
+A425,refund,$7.99 credit came through for that cancelled subscription
+A426,refund,they reversed the 32 charge
+A427,refund,returned the lamp and got a full refund
+A428,refund,I got my deposit back today
+A429,refund,cashier gave me 3.50 back for the overcharge
+A430,refund,the client has repaid my cab fare
+A431,refund,refund from the book shop 12
+A432,refund,my card got credited for the missing item
+A433,refund,"Our host sent back half the rental cost, $90"
+A434,refund,i've been reimbursed for those supplies
+A435,refund,they put the money for my shoes back on my card
+A436,refund,Dan sent me his 20 for pizza
+A437,refund,the gym returned my joining fee
+A438,refund,"the pharmacy refund finally landed, 9.80"
+A439,refund,I got the 45 back from the cleaner
+A440,refund,My insurer paid me back for the visit.
+A441,refund,the bus company refunded 6 to my account
+A442,refund,all the money for the broken TV is back in my bank
+A443,refund,just got a partial refund on the car hire
+A444,refund,I took the sweater back for a store credit of 26
+A445,refund,boss paid me back the 14 i spent on stamps
+A446,refund,received a refund of $49.95 on the headphones
+A447,refund,they gave me cash back for the wrong order
+A448,refund,i got repaid for the groceries
+A449,refund,Ticket refund cleared this morning
+A450,refund,my roommate settled up with me for last week's power bill
+A451,refund,the bank reversed that duplicate payment
+A452,refund,returned both pairs of jeans for $62 back
+A453,refund,my travel expenses were paid back to me today
+A454,refund,the app refunded the delivery fee
+A455,refund,my friend gave me back the ten I put in for her
+A456,refund,$80 damage deposit returned
+A457,refund,The shop issued me a full credit for the sandals.
+A458,refund,that 23 dinner reimbursement just hit
+A459,refund,refund came in for the concert we missed
+A460,refund,got the train fare back after the delay
+A461,refund,my old phone was returned for a 200 refund
+A462,refund,payment for the class was refunded to me
+A463,refund,i got 15 back on the rental after i complained
+A464,refund,Office sent me $32 to cover what I'd spent on lunch
+A465,refund,they've credited my account for the lost parcel
+A466,denial,I didn't buy the book
+A467,denial,card declined at the gas station
+A468,denial,cancelled my food order before they charged me
+A469,denial,no charge for parking today
+A470,denial,I almost spent 60 on shoes but put them back
+A471,denial,payment for $24 failed
+A472,denial,decided against getting a cab
+A473,denial,the coffee was free
+A474,denial,i never paid for that subscription
+A475,denial,they waived the late fee
+A476,denial,my bank blocked the 130 payment for the hotel
+A477,denial,we skipped lunch
+A478,denial,I backed out at checkout
+A479,denial,Nothing came out for the trial
+A480,denial,didnt actually get the jacket
+A481,denial,that 19 charge didn't go through
+A482,denial,no money spent today
+A483,denial,I put the groceries back on the shelf
+A484,denial,pizza order canceled
+A485,denial,The store voided the sale before I paid
+A486,denial,tried to buy a bus pass but the machine rejected my card
+A487,denial,i never ordered those tickets
+A488,denial,Got into the museum for free.
+A489,denial,nope didn't pay 45 for that
+A490,denial,left the shop empty handed
+A491,denial,the transfer for rent bounced
+A492,denial,almost bought a tablet for 300
+A493,denial,the haircut was complimentary
+A494,denial,stopped the renewal in time so it cost me nothing
+A495,denial,"that wasn't a purchase, i was just looking"
+A496,denial,I chose not to spend the $40
+A497,denial,"the taxi booking fell through, no fee"
+A498,denial,my card got declined for lunch
+A499,denial,turned down the 50 upgrade
+A500,denial,Didn't have to pay for WiFi
+A501,denial,"false alarm, no charge on my account"
+A502,denial,bike order never went through
+A503,denial,i didn't end up going to the cinema
+A504,denial,No tip this time
+A505,denial,canceled the $75 appointment before payment
+A506,denial,the shop refused my card so I left it there
+A507,denial,was going to buy a lamp but changed my mind
+A508,denial,I haven't spent a cent on snacks this week
+A509,denial,checkout failed for that 6.99 app
+A510,denial,"it was a free sample, didn't cost me anything"
+A511,clarify,spent about 25 on dinner I think
+A513,clarify,bought four rolls at 2.50 each
+A514,clarify,we split a 90 taxi between three of us
+A515,clarify,paid for that thing from yesterday
+A516,clarify,"The bill was 48 before the tip, I forget what I added"
+A517,clarify,got a cab for 17 or maybe 19
+A518,clarify,coffee 4 and train 12
+A519,clarify,log 20 for it
+A520,clarify,I pay 9.99 a month for the app
+A521,clarify,"got lunch with Jo, we each covered part of the 36"
+A522,clarify,I bought a lamp and need to buy a bulb tomorrow
+A523,clarify,paid twenty something for a shirt
+A524,clarify,parking was 3 an hour
+A525,clarify,"someone paid the 60, can't remember if it was me"
+A526,clarify,I got two movie tickets for 15 apiece
+A527,clarify,that was $7.30
+A528,clarify,somewhere between 30 and 40 for gas
+A529,clarify,paid 52 for the coat but got 10 back
+A530,clarify,we went halves on a pizza for 22
+A531,clarify,the cleaner is 25 per visit
+A532,clarify,"book 11, lunch 9.50, taxi 24"
+A533,clarify,I spent a bit on stuff
+A534,clarify,"the card shows 16, my receipt says 18"
+A535,clarify,I may have bought those headphones by accident
+A536,clarify,"I got the groceries, she got the drinks"
+A537,clarify,spent roughly a hundred at the dentist
+A538,clarify,bought paint at $14 a can
+A539,clarify,add my part of last night's dinner
+A540,clarify,my train was either 7.80 or 8.70
+A541,clarify,"we all chipped in for the cake, 45 in total"
+A542,clarify,new one 36
+A543,clarify,I bought a fridge on installments of 60 a month
+A544,clarify,lunch cost me around ten bucks
+A545,clarify,I've paid the dog walker and still owe the sitter
+A546,clarify,got the standard one for 12
+A547,clarify,I paid $30 plus a fee for the ticket
+A548,clarify,"me and two friends shared a ride, fare was 26"
+A549,clarify,not sure if I paid for that or not
+A550,clarify,$8 per person for bowling
+A551,clarify,"I spent 18 at the cafe, how much do I have left for today?"
+A552,clarify,picked up a couple of shirts for 20 each
+A553,clarify,I paid for something online for 15 yesterday
+A554,clarify,I think I was charged twice for my gym pass
+A555,clarify,groceries came to just under 50
+A556,other,hi there
+A557,other,paycheck hit today 2400
+A558,other,transfer 300 from checking to savings
+A559,other,what day is it
+A560,other,i made 45 selling my old chair
+A561,other,I left my phone at the cafe
+A562,other,thanks that helps
+A563,other,Can you find a good recipe for soup?
+A564,other,moved $40 to my other account
+A565,other,the train is running ten minutes late
+A566,other,I got a raise at work
+A567,other,how do I change my password
+A568,other,mom gave me 50 for my birthday
+A569,other,withdrawal 80 from the cash machine
+A570,other,the coffee tasted terrible today
+A572,other,sent some money to my savings pot
+A573,other,my salary is paid every other week
+A574,other,12 plus 38
+A575,other,what time does the library close
+A576,other,I have 23 dollars in my wallet
+A577,other,just sold a bike for 140 cash
+A578,other,can you translate this for me
+A579,other,oh okay
+A580,other,deposited 90 in my account
+A581,other,it took 35 minutes to get home
+A582,other,I love my new headphones
+A583,other,got $14 in tips at work
+A584,other,where's the nearest bus stop
+A585,other,my credit limit is 1500
+A586,other,tell me a joke
+A587,other,I lent my brother 30
+A588,other,got paid today!
+A589,other,how many calories in a bagel
+A591,other,my number is 24 in the queue
+A592,other,can you speak slower
+A593,other,I found ten bucks in an old coat
+A594,other,put 60 in the bank this morning
+A595,other,the show starts at 8
+A596,other,That place serves the best breakfast
+A597,other,I earned 72 on my shift
+A598,other,what can you do
+A599,other,i borrowed 25 from sam
+A600,other,my internet keeps cutting out

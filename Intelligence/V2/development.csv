@@ -1,0 +1,199 @@
+id,label,text
+D001,purchase,I stopped for a bagel and paid $3.80.
+D002,purchase,pharmacy run 17.06
+D003,purchase,$44 gas
+D004,purchase,Bought a hanging planter for twelve bucks at the street fair
+D005,purchase,Six pounds went on a cab back from the gig.
+D006,purchase,just tapped 2.75 for the subway
+D007,purchase,Snacks on the train cost me €9
+D008,purchase,We needed printer paper so I picked up a pack on my way in.
+D009,purchase,The plumber charged me 135 for the callout.
+D010,purchase,"Cashed out at the garden center, $68.41 all in."
+D011,purchase,18 for the barber this morning
+D012,purchase,"I covered the pizza for everybody last night, came to 57 dollars."
+D013,purchase,laundry $4 then groceries $32
+D014,purchase,Dropped a tenner on a secondhand bookshelf
+D015,purchase,my phone plan renewed for 29.99 while I was asleep
+D016,purchase,Had to fork out 80 quid to get the car unlocked.
+D017,purchase,I got us tickets to the aquarium for $52 total.
+D018,purchase,Put down a $200 deposit for the venue today.
+D019,purchase,iced matcha 5.5
+D020,purchase,I spent twenty two fifty on the ferry home.
+D021,purchase,Paid the parking fine.
+D022,purchase,18.40 • noodle bar
+D023,purchase,my card was billed $7.99 for cloud backup today
+D024,purchase,On my lunch break I bought a card for my sister and it was four dollars.
+D025,purchase,Left a $6 cash tip at the diner
+D026,purchase,bike tuneup – 45 CAD
+D027,purchase,Just shelled out 78 on the dog's shots.
+D028,purchase,"Yesterday's tolls hit my account, $11.25."
+D029,purchase,ran out of milk so i got some for 2.10
+D030,purchase,Make a note of the 95 I paid for the exam.
+D031,purchase,Thrift shop haul $23
+D032,purchase,I paid off the dentist bill in full this afternoon.
+D033,purchase,"I grabbed two bus passes, $48 together."
+D034,purchase,4 bucks for a slice after work
+D035,purchase,"Rent came out this morning as usual, 1120."
+D036,purchase,ok so i went ahead and bought the mixer for ninety
+D037,purchase,I treated my niece to a movie and it set me back $26.
+D038,purchase,Rs 190 auto ride
+D039,purchase,Just swiped my card for 31 at the hardware shop.
+D040,purchase,Renewed my library membership for 8
+D041,purchase,"Fresh bread £2.35, batteries £5"
+D042,purchase,I paid eleven euros to have my coat cleaned.
+D043,purchase,finally bought those hiking boots 🥾 104.90
+D044,purchase,Wrote a check for $320 to the roofers.
+D045,purchase,The new glasses ended up costing me 205 out of pocket.
+D046,purchase,I got lunch at the canteen.
+D047,purchase,cover charge 12 cash
+D048,purchase,"Picked up a prescription for Mum, I paid $13."
+D049,purchase,Bought 3 rolls of film for a grand total of 39.50
+D050,purchase,"fare home was on me, seven dollars"
+D051,purchase,Water bill paid ✅
+D052,purchase,i paid 30 for a trim and another 15 for shampoo
+D053,purchase,Coffee and toast at the station came to 8.20 on my card.
+D054,purchase,Just went through checkout with a sleeping bag. $46.
+D055,purchase,I was charged forty cents for a paper bag.
+D056,purchase,"27 bucks, groceries, last night"
+D057,purchase,"I spent $14 on a replacement cable, tax included."
+D058,purchase,Dog food 32.00 debit
+D059,purchase,"Went bowling on Friday, paid 18 for my lane"
+D060,purchase,My 60 dollar gym payment cleared.
+D061,purchase,I ended up buying the bedside lamp after all
+D062,purchase,airport parking cost me £64 for the weekend
+D063,purchase,"Bought a ticket on the app for 2,90 €"
+D064,purchase,paid 16 for my half of brunch
+D065,purchase,"I used cash to get a raincoat at the festival, about 25 dollars."
+D066,question,Where did my food money go over the weekend?
+D067,question,what did I shell out for the windshield repair again
+D068,question,"Add up my bus rides since payday, please."
+D069,question,How expensive was my last trip to the vet?
+D070,question,remind me how much i paid for my headphones
+D071,question,Any cafe purchases in my log on Tuesday?
+D072,question,Which of my subscriptions cost me the most last month?
+D073,question,can i see the last three things i bought
+D074,question,Have I gone over $100 on takeout this week?
+D075,question,How does my fuel spending compare with April?
+D076,question,show just my cash expenses from the trip
+D077,question,What's the total of all those little parking charges I logged?
+D078,question,Did I already put the dry cleaning in here?
+D079,question,break down what i spent yesterday by category
+D080,question,"Of everything I paid for in June, how much was for the kids?"
+D081,correction,Take the movie off yesterday's list.
+D082,correction,Change that 3.60 coffee entry to 6.30.
+D083,correction,oops undo my last expense
+D084,correction,"The hotel is showing up twice, get rid of one copy."
+D085,correction,Move my train ticket from groceries to travel.
+D086,correction,I wrote forty for the haircut when I meant fourteen. Fix it please.
+D087,correction,scratch the entry for the second soda
+D088,correction,Put Friday's taxi on Saturday instead.
+D089,correction,can you rename that charge to yoga class
+D090,correction,Wipe the lunch I entered by mistake.
+D091,correction,Swap dollars for pounds on my last purchase.
+D092,correction,"that was 16 not 60 for the charger, please update it"
+D093,correction,Split my supermarket entry into food and cleaning supplies.
+D094,correction,Back out the toll I just logged.
+D095,correction,I put in the pizza twice. Keep only the first one.
+D096,quote,They quoted me $420 to replace the radiator.
+D097,quote,the tag on these jeans says 65
+D098,quote,A day pass is listed at twelve pounds.
+D099,quote,Looks like the cab would run about thirty.
+D100,quote,The vet reckons it'll be somewhere near $180.
+D101,quote,saw a sign for haircuts for 15 bucks
+D102,quote,My cousin offered to sell me his old skates for $40.
+D103,quote,Can get the laptop for 699 with the student discount.
+D104,quote,The repair estimate came in at ninety five euros.
+D105,quote,They're asking 250 for that used bike.
+D106,quote,Coffee's on special for $2 until noon.
+D107,quote,The website shows a 19.99 delivery charge at checkout.
+D108,quote,Tickets start at £36 according to the poster.
+D109,quote,"I got a price of 74 from the garage, valid until Friday."
+D110,quote,It's a 5 dollar cover if you go after nine.
+D111,plan,I'm setting aside $200 to buy a desk next month.
+D112,plan,rent still due on the first
+D113,plan,Need to pick up some oranges after class.
+D114,plan,I'll cover our tickets when the sale opens.
+D115,plan,I owe the mechanic 340 and the invoice is due today.
+D116,plan,about to order 18 bucks worth of noodles
+D117,plan,If it rains I'll spend 25 on a ride home.
+D118,plan,Gotta pay the phone bill by Friday.
+D119,plan,"Dental work next week, budgeting eight hundred for that."
+D120,plan,My streaming subscription will renew tomorrow for 12.99.
+D121,plan,Thinking of getting a new helmet for $45.
+D122,plan,remind me to pay the babysitter tonight
+D123,plan,There's $63 outstanding on my electricity bill.
+D124,plan,planning a grocery run for around fifty
+D125,plan,As soon as I get paid I'm buying that watch.
+D126,other_payer,My roommate paid the whole water bill this time.
+D127,other_payer,"The meal was on my boss, all $90 of it."
+D128,other_payer,Dad got my ticket for me.
+D129,other_payer,it was her card that got charged 32 at the bakery
+D130,other_payer,The company picked up our hotel tab.
+D131,other_payer,My brother spent 400 on a new phone yesterday.
+D132,other_payer,A friend treated me to breakfast this morning.
+D133,other_payer,Sam covered the $7 toll for us.
+D134,other_payer,Mum bought the dog food on her way home.
+D135,other_payer,Our neighbor paid to fix the fence himself.
+D136,other_payer,the train fare came out of my partner's account
+D137,other_payer,I went along but Jo paid for both coffees.
+D138,other_payer,The folks upstairs shelled out 120 for a locksmith.
+D139,other_payer,my aunt bought me these shoes for $55
+D140,other_payer,"Dinner's already taken care of, my date got the check."
+D141,refund,The shoe shop gave me my £48 back.
+D142,refund,got the deposit back in full today
+D143,refund,My employer reimbursed the taxi ride this morning.
+D144,refund,The airline reversed the baggage fee and the money's back in my account.
+D145,refund,I took the kettle back and got $28 in cash.
+D146,refund,Nine dollar refund from the cinema just cleared.
+D147,refund,My flatmate paid me back for half the groceries.
+D148,refund,They've credited me 6.50 for the missing dish.
+D149,refund,the hotel sent back the extra night's charge
+D150,refund,I returned that coat for a full refund.
+D151,refund,The insurance company reimbursed me 130 for treatment.
+D152,refund,got $20 back from the concert promoter
+D153,refund,The store refunded the difference after the price drop.
+D154,refund,My sister finally repaid the forty I fronted for her ticket.
+D155,refund,That duplicate parking charge has been refunded.
+D156,denial,I didn't buy the headphones in the end.
+D157,denial,"card declined for the $19 lunch, walked out empty handed"
+D158,denial,No charge for the bus today.
+D159,denial,I cancelled the order before they could take any money.
+D160,denial,The cashier waived the 5 dollar fee.
+D161,denial,The machine rejected my payment so I left the snacks there.
+D162,denial,didnt spend anything at the market
+D163,denial,I almost paid 60 for a sweatshirt but put it back.
+D164,denial,The trial ended and I was never charged.
+D165,denial,My attempt to pay for the parking failed.
+D166,denial,"No, I never bought that coffee."
+D167,denial,The hotel booking was cancelled at no cost.
+D168,denial,turns out the museum was free for me
+D169,denial,I skipped lunch and spent zero.
+D170,denial,That $80 payment didn't go through.
+D172,clarify,Paid for it yesterday.
+D173,clarify,"Was it 14 or 40 for lunch, can't remember"
+D174,clarify,3 sandwiches at 6 each or maybe that was the total
+D175,clarify,ten bucks a head at the club
+D176,clarify,$30 for that thing we talked about
+D177,clarify,"Coffee 4, and can you erase the last cab?"
+D178,clarify,The car hire is 45 per day.
+D179,clarify,"I split dinner with two friends, 60, not sure if that's my share."
+D180,clarify,bought the one on the left for 22
+D181,clarify,5 for one or 8 for the pair
+D182,clarify,"I spent 15 on a book, what was my weekly total?"
+D183,clarify,Bought groceries for $30 and got a refund for the shoes.
+D184,clarify,"About a hundred for both of us, no idea what part was mine."
+D185,clarify,12 dollars an hour
+D186,other,Just moved $300 from checking to savings.
+D187,other,my pay came in early
+D188,other,How do I turn off the sound?
+D189,other,Is the bakery open on Sundays?
+D190,other,I sold my bike for $160.
+D191,other,Convert 50 euros to pounds for me.
+D192,other,My client paid my invoice today.
+D193,other,Set a timer for eighteen minutes.
+D194,other,i took out 40 at the atm
+D195,other,Can you send me the shopping list?
+D196,other,Moved the rest of my balance onto my other card.
+D197,other,I found five bucks in an old jacket.
+D198,other,what does deductible mean
+D199,other,Show me a recipe for banana bread.

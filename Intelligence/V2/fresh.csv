@@ -1,0 +1,316 @@
+id,label,text
+B001,other_payer,the neighbors footed the whole bill for the new fence
+B002,purchase,"Ordered a replacement remote on my lunch break, card charged 11.69"
+B003,purchase,baught a used bike for 110 off the community board
+B004,quote,The airline wants 40 for a checked bag
+B005,other_payer,"Roomie paid this month's wifi, $39.99"
+B006,purchase,"Spent 96.10 at Fresh Barn, including the cat litter"
+B007,question,how much did i blow on takeout this week
+B008,other,I lent my cousin 40 until next Friday
+B009,question,List all my vet expenses since we got the puppy
+B010,plan,I'm thinking of spending $40 on a decent backpack
+B011,other_payer,kyle paid for parking 8
+B012,correction,meant 6 for tea. extra zero sorry
+B013,purchase,"got the dog groomed, came to 68 with tip"
+B014,purchase,got groceries delivered last night for $47.86 all fees included
+B015,purchase,Took a cab from the hospital. Paid 22 euros.
+B016,other_payer,Nora paid 16 for our cab
+B017,purchase,"finally replaced the wipers on my car, paid 24 for the set"
+B018,other_payer,Grandma slipped the cashier $20 for my school supplies
+B019,clarify,50 for that thing yesterday
+B020,other,How do I bake sourdough?
+B021,other,Balance in my main account is 451.90
+B022,denial,I left the coffee on the counter and walked out without paying
+B023,correction,"Dinner was in euros, please fix the currency."
+B024,plan,$85 left to pay on the sofa
+B025,purchase,Got my passport renewed for $130
+B027,question,"I can't remember what I logged for the babysitter, can you look?"
+B028,purchase,thrift shop finds 16.75
+B029,other,What's the weather like for hiking this weekend?
+B030,purchase,Topped up my prepaid phone with 15
+B031,denial,$14 movie rental declined by bank
+B032,purchase,Paid 86 dollars out of pocket for my son's inhaler
+B033,refund,"Refund for the broken lamp cleared this morning, 19.95."
+B034,purchase,needed a screw for my glasses so i paid the optician £3
+B035,other_payer,Boss treated us to pizza after the meeting
+B036,purchase,2.49 battery for the kitchen scale
+B037,purchase,Diapers and wipes came out to 34.28 on my shop this morning
+B038,question,Give me a breakdown of my weekend spending by category.
+B039,purchase,Finally took the twins to the science center. I paid $39 to get us all in.
+B040,plan,Haven't bought my flight yet. Planning to book it on payday.
+B041,quote,they offered to fix my laptop for 175
+B042,purchase,1200 yen ramen in Kyoto
+B043,question,Did I go over my $200 fun budget?
+B044,quote,quote for new glasses 199 incl lenses
+B045,question,Was last month's phone bill higher than this one?
+B046,other_payer,"Dad got the groceries with his own card, 83 bucks"
+B047,purchase,Dog food was on offer so I stocked up. Charged $78.30 to my debit card.
+B048,purchase,sandwich + tea £6.40
+B049,purchase,I spent fourteen bucks on a new charging cord at the station.
+B050,purchase,$84 to have the chimney swept yesterday
+B051,plan,I'm supposed to cover dinner tonight for four
+B052,purchase,"dad's birthday card and stamps, 8.65"
+B053,refund,the cafe reversed that duplicate charge of 4.20
+B054,purchase,My phone plan just auto-debited 42.07
+B055,refund,The hotel just refunded my $100 damage deposit
+B056,purchase,"Weekend coffee beans from the roaster, 21"
+B057,other_payer,partner covered rent this month from his savings
+B058,plan,I promised my niece I'd buy her a guitar for graduation
+B059,clarify,"taxi £12 each, three of us"
+B060,denial,was gonna get concert tickets but bailed before paying
+B061,quote,Saw a nice lamp in the window marked £29
+B062,denial,I didn't get lunch today after all.
+B063,question,whats left in my lunch budget today
+B064,denial,The machine wouldn't take my money so I skipped the snack
+B065,question,$80 left for food or have I already gone through that?
+B066,purchase,$5 donation at the museum entrance
+B067,denial,The order was voided before my card was charged
+B068,correction,Split the supermarket transaction I just recorded into 30 for food and 12 for cleaning supplies.
+B069,denial,"Cancelled the ride before pickup, no charge."
+B070,refund,"Taylor settled up with me for dinner, got 31"
+B071,other_payer,guy ahead of me in line paid for my coffee today
+B073,denial,"i put the jacket back on the rack, left empty handed"
+B074,purchase,I ran out for milk and ended up spending 23 on groceries
+B075,clarify,cleaner 25/hr
+B076,other_payer,Work bought me a new monitor on the company account
+B077,purchase,school cafeteria lunch pass 45
+B078,clarify,parking is $3 an hour
+B079,question,Do I have any duplicate coffee entries on the 14th?
+B080,denial,"I never paid for the trial, stopped it before it renewed"
+B081,purchase,shoes for Evie 29.99 sale rack
+B082,purchase,I used my card to buy a $60 gift voucher for my sister.
+B083,question,Which card did I use to buy the concert tickets?
+B084,purchase,"sitter for date night, handed her $50"
+B085,purchase,paid apr rent 1325
+B086,other_payer,My son used his allowance to buy a comic for 5
+B087,denial,They waived the late fee. I didn't pay a cent.
+B088,quote,"estimate only for the garden fence, 1100"
+B089,denial,no money spent on gas yesterday
+B090,purchase,the hostel charged my debit card 36 for the extra night
+B091,other_payer,my insurer paid the whole $200 emergency visit bill
+B092,correction,I put the car wash in twice. Get rid of one copy.
+B093,refund,Sam paid me back 12 for his lunch
+B094,plan,need milk eggs and a loaf on my way home
+B095,denial,My card was declined for the $65 grocery order
+B096,purchase,"Paid the balance for our wedding cake, $275"
+B097,plan,The $27 charge for the test kit is scheduled for Monday.
+B098,other_payer,Our coach put all the tournament fees on her card.
+B099,question,Can you find a charge for 47.92 from Quick Print in my history?
+B100,other,I got a $150 birthday check from my grandparents
+B101,correction,can u fix the date on my rent entry to Friday
+B102,purchase,8 quid for drinks after work
+B103,purchase,bought a 5 lb bag of rice for 7.50
+B104,clarify,i paid 30 for the haircut and still owe 10 for the shampoo
+B105,purchase,I just bought a used desk off my neighbor for 45 cash
+B106,purchase,bought a roll of bubble wrap to ship the vase. 9 bucks
+B107,quote,15.99 advertised for a family pizza at Marco Street
+B108,clarify,lunch 42 split three ways
+B109,clarify,"Groceries were 100 between me and Jo, we each paid part"
+B110,plan,"I'll pick up a birthday cake after work, should be about 25"
+B111,quote,"It's a $90 callout fee, the locksmith told me over the phone"
+B112,denial,didnt spend anything at the fair
+B113,denial,"nope, didn't buy the shoes"
+B114,purchase,"I covered our bowling lane and shoe rentals, cost me 64"
+B115,denial,I decided against buying the extra warranty
+B116,purchase,$6 bridge toll on the way home
+B118,correction,scratch the 14 dollar parking charge I just logged
+B119,quote,"estimate from the roofer came in at 3,200"
+B120,other,sold my old phone for 95 cash
+B121,denial,the $75 charge failed again
+B122,purchase,Just paid the city my overdue water bill. Came to $67.21.
+B123,plan,remind me to pay the £45 club dues on Saturday
+B124,correction,The $55 one I saved as a gift should say school supplies
+B125,correction,actually the burrito was 9.50 not 95
+B126,purchase,Paid the plumber 155 to get the tree roots out of the drain.
+B127,purchase,I treated my team to doughnuts this morning. $19.20.
+B128,clarify,"paid for the bus pass, either the weekly one at 20 or the monthly at 65"
+B129,purchase,book club pick $13.49 on my e-reader
+B130,plan,i'll pay for gas on the drive back
+B131,other_payer,Mom took care of my phone bill this time
+B132,denial,payment for my phone plan failed
+B133,purchase,Spent ₹650 getting to the airport by auto
+B134,purchase,spent 48 at the farmer's market on fruit and bread
+B135,purchase,I tipped the guy who brought up the sofa a tenner.
+B136,purchase,New key cut for the back door £5
+B137,clarify,Bought dinner for $60 and got $15 back for a returned shirt
+B138,purchase,The mechanic gave me a deal on the alignment. I paid $72 instead of the usual hundred.
+B139,refund,Insurance sent me a check for 72 to cover my prescription
+B140,purchase,just got my usual haircut
+B141,purchase,$17.89 steam game
+B142,purchase,splurged on a handmade mug for 28 at the art fair
+B143,other,transferred 90 to my own holiday fund
+B144,clarify,I paid half of a $90 repair bill and my cousin took care of the rest
+B145,purchase,I finally paid off that $220 vet bill from March.
+B146,denial,Never went through with that 200 bike purchase
+B147,purchase,Our dishwasher's working again! I shelled out 94 for the replacement pump.
+B148,correction,Make the taxi expense 23 including the tip.
+B149,purchase,"800 for my share of the rent, sent to the landlord this afternoon"
+B150,purchase,paid 8 to rent a locker at the pool
+B151,purchase,went to the garden center for one fern and spent $54.12 on plants 🙃
+B152,question,Where'd most of my paycheck go this month?
+B153,other,the kids want pancakes for breakfast
+B154,purchase,I bought the little one a Halloween costume.
+B155,clarify,"coffee 4 or maybe 6, can't read the slip"
+B156,purchase,put 20 on pump 4 for unleaded
+B157,other,turn off notifications please
+B158,plan,Next on my list is a pair of work gloves for $9
+B159,purchase,I bought tickets for Saturday's puppet show. Total including the booking fee was $26.
+B160,other_payer,I went to the movies but Jules paid for everything.
+B161,quote,Dentist says the crown would cost me 850 after insurance.
+B162,purchase,Paid $44.65 for an emergency patch on our roof.
+B164,correction,"Delete my last two entries, I was just testing"
+B165,quote,"Car insurance renewal offer came in the mail, $721 for six months."
+B166,clarify,I think my cab was either 17 or 27
+B167,other,shifted £20 to my other bank account
+B168,plan,Budgeting 70 for groceries this weekend
+B169,plan,might buy that red scarf for 18 if it's still there
+B170,clarify,"bought a few notebooks, 3.50 apiece"
+B171,denial,that $30 transfer to the barber was rejected
+B172,quote,The dry cleaner said it'd be eight bucks to get that stain out
+B173,question,groceries total so far?
+B174,purchase,"Weekend cabin is booked and paid for, $407.60 for the stay"
+B175,refund,Got reimbursed for the school supplies I bought for class
+B177,purchase,fishing permit 25.00
+B178,clarify,spent some money on stuff
+B179,purchase,Lunch was £9 today
+B180,plan,The streaming renewal will hit my card next week for 14.99
+B181,purchase,"i got a new padlock, cost 6"
+B182,purchase,$1.50 for air in my tires
+B183,plan,rent due tomorrow 975
+B184,refund,refnd received for concert tix 86
+B185,quote,I checked the menu and their set dinner is listed at £36
+B186,purchase,"had to pay 14 for overnight shipping on the spare part, done now"
+B187,refund,they refunded the annual fee last night
+B188,other,My client finally paid my invoice for $720
+B189,other,Moved 300 from checking into savings.
+B190,correction,"coffee was monday not tues, edit pls"
+B191,correction,I logged my new keyboard at full price by mistake. Set it to $67.
+B192,purchase,Got a dozen eggs at the farm stand for four bucks
+B193,correction,"Whoops, the lawn care bill belongs in June. Move it back a month"
+B194,clarify,Got the scarves at 8 each
+B195,question,am i spending more on rides than trains lately
+B196,question,Which subscriptions am I still paying for?
+B197,quote,bike shop's estimate is 52 for parts and labor
+B198,other_payer,"€30 for dinner, my date paid"
+B199,other,earned 47 in tips last night
+B200,purchase,metro fare 2.90
+B201,quote,Our vet reckons the tests could run us about 240
+B202,purchase,65 for a tutor session paid by check
+B203,correction,I forgot the $3 fee on the train fare I logged. Add it to that total.
+B204,plan,Still owe the mechanic $340
+B205,other_payer,Breakfast was my aunt's treat
+B206,other_payer,My brother picked up the tab for lunch
+B207,quote,$12 is the asking price for that used cookbook
+B208,other,What's a good gift for an eight year old?
+B209,purchase,boba 🧋6.25
+B210,correction,"That receipt I entered under Sam's is from Green Basket, change the store please"
+B211,clarify,$2.80 per gallon at the pump
+B212,quote,moving company bid $475 for the job
+B213,plan,"My internet bill is sitting here waiting to be paid, 55.60"
+B214,purchase,$4.75 iced coffee
+B215,refund,cashier handed me 10 back for the busted charger
+B216,denial,I backed out of the deal for the couch. No cash changed hands.
+B217,quote,Price tag on the blue coat says 120
+B218,purchase,That new place by the gym charged me 10.80 for a wrap
+B219,other,How many euros is 30 dollars?
+B220,clarify,charged me 11 again
+B221,quote,the guy upstairs quoted 50 to put up the shelves
+B222,purchase,got my front screen fixed at the mall for eighty
+B223,purchase,i spent 9.27 on stuff for the bake sale
+B224,purchase,$75 on yarn. don't judge
+B225,purchase,snagged a pair of noise cancelling headphones duty free for €129
+B226,quote,I can get a day pass for €6 according to the sign
+B227,purchase,I paid 35 at the counter to check my bag
+B228,other,cash deposit at the bank 200
+B229,question,How many times did I eat out in May?
+B230,plan,set aside 120 for a winter coat next month
+B231,refund,£7.50 fare rebate landed
+B232,purchase,grabbed a pack of guitar strings 11.95
+B233,refund,Got the £50 key deposit back from my landlord
+B234,refund,the airline refund just hit my account 115.40
+B235,purchase,"I went ahead and paid next term's swim fees for both girls, 180 total"
+B236,refund,My claim for the work trip came through. They reimbursed me $380.
+B237,purchase,I paid the pet sitter in advance for the long weekend.
+B238,correction,Please relabel the payment to Dr Lane as dental.
+B239,quote,The seller's lowest offer so far is 65 for both chairs
+B240,purchase,"paid the entry fee for the fall 10k, $35"
+B241,purchase,"Quick stop at the pharmacy for allergy meds, spent 17"
+B242,other,I found a five dollar bill in my coat pocket
+B243,other,hello are you there
+B244,clarify,"restaurant receipt says 85 before tip, can't recall how much I added"
+B245,purchase,ordered another print of our family portrait and paid 27.99 online
+B246,correction,the £40 marked as cash was on my credit card. switch it
+B247,correction,Move yesterday's boots from household to clothing
+B248,clarify,I bought a bag for 35 and need you to delete yesterday's cab entry
+B249,purchase,dentist copay 40 this morning
+B250,purchase,the corner store run cost me 12.18. mostly snacks for tomorrow
+B251,purchase,tax prep appointment cost me 195
+B252,quote,Garage quoted me $680 to do the brakes
+B253,purchase,oil chnage 58.92
+B254,purchase,$10 bag of ice at the marina
+B255,purchase,Paid for another month of Japanese lessons today.
+B256,clarify,$16 for you know what
+B257,denial,"No purchase today, just window shopping"
+B258,plan,saving up for the 300 dollar pottery course
+B259,purchase,Picked up a couple of pizzas for the kids on the way back. $31.42 all in.
+B260,purchase,parking garage by city hall - $13
+B261,purchase,sunday paper 3
+B262,other_payer,A friend sent me flowers and paid the delivery fee too.
+B263,purchase,"grabbed 2 return train tickets, £54 altogether"
+B264,question,When was the last time I bought diapers?
+B265,other,my train leaves at 7:25
+B266,clarify,picked up my meds and need to get groceries tomorrow
+B267,refund,Got $28 back for the jeans I returned
+B268,purchase,The annual renewal for my photo storage went through last night at $23.99.
+B269,denial,"We cancelled the booking, nothing was taken from my account."
+B270,other_payer,The landlord paid the contractor 350 to replace the sink
+B271,other,Can you remind me to call the dentist after lunch?
+B272,question,total up what I've spent on the kids' school stuff please
+B273,other,"thanks, that's all for today"
+B274,plan,"School trip money due on the 3rd, $32"
+B275,other,Savings interest credited 3.08
+B276,refund,my bank credited back the disputed $90 gym charge
+B277,purchase,finns school photos 18.00
+B278,refund,Package never arrived so the seller gave me my money back.
+B279,refund,"My roommate just sent me her half of the power bill, $46"
+B280,refund,the mechanic gave me 35 back after he noticed the mistake on my invoice
+B281,quote,The venue sent a rough price of $900 for the whole party.
+B282,purchase,bought myself flowers 🌷 12
+B283,purchase,5:30 bus home $2.25
+B284,correction,undo the change I made to the dog walker charge
+B285,correction,cancel that last entry
+B286,purchase,laundromat 7.50 in quarters
+B287,refund,I was overbilled on water and they've credited me $13.70
+B288,question,what was my priciest purchase yesterday
+B289,refund,returned the kettle and got a full refund
+B290,denial,The checkout timed out and the payment didn't go through.
+B291,correction,Remove the duplicate gym payment for April from my records
+B292,other,ATM withdrawal 60
+B293,question,What did that tire repair set me back in January?
+B294,refund,6.99 back on my card for that app
+B295,question,Show me my last three transactions
+B296,question,Have I paid the gas bill yet?
+B297,refund,Mum repaid me the 60 I spent picking up her medication
+B298,correction,Take that jacket off my list of expenses
+B299,refund,the store put €22 back on my debit card for the wrong size
+B300,purchase,"Covered the whole table at brunch, $116.50 on my Visa"
+B301,quote,app shows 18.40 as the estimated fare to the station
+B302,question,How much of my vacation money have I used up already
+B303,denial,skipped my usual $5 latte
+B304,other_payer,The kids pooled their pocket money and bought me a $12 plant
+B305,other,paycheck came in today $2140
+B306,question,Anything on my account for the dentist?
+B307,purchase,I paid 103.59 toward our power bill today
+B308,other_payer,The hotel charged my employer directly for the two nights.
+B309,plan,going to grab coffee later
+B310,correction,get rid of the note on the pharmacy purchase
+B311,plan,need to pay 90 for soccer by thurs
+B312,other_payer,my girlfriend bought the tickets for both of us £48 total
+B313,plan,about to send the sitter her 60
+B314,purchase,rented a movie on the tv for 3.99
+B315,purchase,the arcade ate $15 of my money tonight lol
+B316,purchase,mom's reading glasses cost me 32 at the drugstore
+B317,quote,Tickets start at 28 according to their site
+B318,plan,I want to get a new mattress when I save up enough
+B319,purchase,"Library late fine paid, 2"
+B320,other_payer,"Gas came to 46, all on Leo's card"

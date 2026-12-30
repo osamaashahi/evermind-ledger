@@ -1,0 +1,347 @@
+id,label,text
+K001,purchase,I paid 24 for the cab home
+K002,other_payer,My sister paid 24 for the cab home
+K003,purchase,"Picked up lunch for Eli, $17"
+K004,other_payer,"Eli picked up lunch for me, $17"
+K005,purchase,I covered the $52 dinner tab for us
+K006,other_payer,Jo covered the $52 dinner tab for us
+K007,purchase,Spent 8.50 on cold meds for Dad
+K008,other_payer,Dad spent 8.50 on cold meds for me
+K009,purchase,I bought Casey a £4 latte
+K010,other_payer,Casey bought me a £4 latte
+K011,purchase,petrol 65 on my card
+K012,other_payer,petrol 65 on my roommate's card
+K013,purchase,I paid the dentist 90 today
+K014,other_payer,Mum paid the dentist 90 for me today
+K015,purchase,"Took care of the wifi bill, 48"
+K016,other_payer,"Our landlord took care of the wifi bill, 48"
+K017,purchase,"bagels for the team, $22 out of my pocket"
+K018,other_payer,"bagels for the team, $22 out of Anna's pocket"
+K019,purchase,I got the tickets for both of us. 36 total
+K020,other_payer,He got the tickets for both of us. 36 total
+K021,purchase,"I paid my share of brunch, 19.75"
+K022,other_payer,"Kim paid my share of brunch, 19.75"
+K023,purchase,grabbed $13 of snacks for Jay
+K024,other_payer,Jay grabbed $13 of snacks
+K025,purchase,"Covered Leila's groceries, 71 bucks"
+K026,other_payer,"Leila covered my groceries, 71 bucks"
+K027,purchase,I paid 420 for the hotel; work will reimburse me
+K028,other_payer,Work paid 420 for the hotel directly
+K029,purchase,New boots for Sam. I paid 84
+K030,other_payer,New boots for Sam. His aunt paid 84
+K031,purchase,I was the one who paid for pizza
+K032,other_payer,Mo was the one who paid for pizza
+K033,purchase,"taxi $18, my treat"
+K034,other_payer,"taxi $18, her treat"
+K035,purchase,I spent €32 on a gift for my boss
+K036,other_payer,My boss spent €32 on a gift for me
+K037,purchase,Paid the sitter 60 cash while Alex was out
+K038,other_payer,Alex paid the sitter 60 cash while I was out
+K039,purchase,I tipped $10 on our ride
+K040,other_payer,The other rider tipped $10 on our ride
+K041,purchase,"Flowers for Nina, I paid 27 at the stall"
+K042,other_payer,"Flowers for Nina, Ben paid 27 at the stall"
+K043,purchase,I bought my kid a game for 14.99
+K044,other_payer,My kid bought a game for 14.99 with his allowance
+K045,purchase,Rae booked the van but I paid the $110
+K046,other_payer,I booked the van but Rae paid the $110
+K047,purchase,My card was charged £30 for the gym
+K048,other_payer,My partner's card was charged £30 for the gym
+K049,purchase,I covered the 200 deposit on our rental
+K050,other_payer,My in-laws covered the 200 deposit on our rental
+K051,purchase,"$7 coffee for two, on me"
+K052,other_payer,"$7 coffee for two, on Pat"
+K053,purchase,I paid $55 for her haircut
+K054,other_payer,She paid $55 for my haircut
+K055,purchase,We split the check. I paid $26
+K056,other_payer,We split the check. Dan paid my $26 too
+K057,purchase,paid for my buddy's bus pass 45
+K058,other_payer,my buddy paid for my bus pass 45
+K059,purchase,I paid the mechanic 125 for Quinn's car
+K060,other_payer,Quinn paid the mechanic 125 for my car
+K061,purchase,i payed 9 for takeout tonight
+K062,other_payer,my cousin payed 9 for takeout tonight
+K063,purchase,I put the $16 museum fee on my debit card
+K064,other_payer,My friend put the $16 museum fee on his debit card
+K065,purchase,I settled the electric bill for Gran
+K066,other_payer,Gran settled the electric bill for me
+K067,purchase,I bought a $20 book at the fair
+K068,other_payer,My classmate bought a $20 book at the fair
+K069,purchase,Just paid the cleaner $85 for our place
+K070,other_payer,My flatmate just paid the cleaner $85 for our place
+K071,purchase,"I paid for parking, $6, they drove"
+K072,other_payer,"They paid for parking, $6, I drove"
+K073,purchase,My lunch came to $12 and I paid it
+K074,other_payer,My lunch came to $12 and the client paid it
+K075,purchase,I shelled out 75 for the vet visit
+K076,other_payer,My brother shelled out 75 for the vet visit
+K077,purchase,I paid the movers 300 for our move
+K078,other_payer,Our company paid the movers 300 for our move
+K079,purchase,"concert tix 98, i covered both"
+K080,other_payer,"concert tix 98, taylor covered both"
+K085,purchase,babysitter $45 paid
+K086,clarify,babysitter $15 an hour
+K087,purchase,Paid $9 for the train
+K088,clarify,"Paid $9 or $19 for the train, can't remember"
+K089,purchase,bought 3 rolls of tape for 6 total
+K090,clarify,"bought 3 rolls of tape, 6 each or total? forgot"
+K091,purchase,$14.50 lunch at the deli
+K092,clarify,$14.50 for that thing
+K093,purchase,spent 22 on a phone charger
+K094,clarify,"spent 22, can't remember what on"
+K095,purchase,"bread, $3.80"
+K096,clarify,"bread, 3 loaves"
+K097,purchase,I paid 80 for my half of the cabin
+K098,clarify,"Cabin 80 split with Alex, unsure what my part was"
+K099,purchase,I got 4 coffees for $12 in all
+K100,clarify,"I got 4 coffees $12, might be per person"
+K101,purchase,Paid the garage £46 for parking
+K102,clarify,garage parking £4/hr
+K103,purchase,Paid 150 for the course
+K104,clarify,Paid 150
+K107,purchase,Paid $32 for the jacket
+K108,clarify,Paid either $32 or $23 for the jacket
+K109,purchase,purchased a desk lamp
+K110,clarify,purchased that one
+K111,purchase,Diesel $50
+K112,clarify,Diesel $1.72/L
+K113,purchase,log $28 for groceries
+K114,clarify,log $28 for the usual
+K115,purchase,Picked up 5 lbs of apples for $7
+K116,clarify,apples 5 lb
+K117,purchase,paid my 30 share for dinner
+K118,clarify,"paid for dinner, split it somehow between us"
+K119,purchase,spent $10 on a movie ticket
+K120,clarify,spent $10 on something
+K121,purchase,haircut 25 cash
+K122,clarify,haircut 25 or 35 cash
+K123,purchase,I bought the towels for £12
+K124,clarify,I bought the towels or maybe just reserved them
+K125,purchase,12 for a dozen eggs
+K126,clarify,a dozen eggs
+K127,purchase,"paid 64 for the shoes, keep the old entry too"
+K128,clarify,"paid 64 for the shoes, replace the old entry or maybe add another"
+K129,purchase,Paid my $40 phone bill
+K130,clarify,"Paid my phone bill and got some money back, $40 was one of those"
+K131,purchase,bought a pack of gum $1.99
+K132,clarify,bought a pack of those $1.99
+K133,purchase,Paid $900 rent for May
+K134,clarify,rent $900 per month
+K135,purchase,"My part of the group gift was $16, paid"
+K136,clarify,"group gift $16, might be my part or everyone's"
+K137,purchase,paid 9.75 for the burrito
+K138,clarify,"paid 9.75 for the burrito or the bus, mixed up receipts"
+K139,purchase,grabbed the batteries $8
+K140,clarify,batteries 8 pack
+K141,purchase,I spent $70 getting the dog groomed
+K142,clarify,I spent $70 on you know what
+K143,purchase,$6 for oranges
+K144,clarify,oranges $6 per kilo
+K145,purchase,"bought a pair of curtains, $42"
+K146,clarify,curtains 2 panels
+K147,purchase,Paid for groceries at Green Basket
+K148,clarify,Paid there
+K151,purchase,paid the plumber 130 this morning
+K152,plan,pay the plumber 130 tomorrow morning
+K153,purchase,I spent 12 on lunch
+K154,plan,I'll spend 12 on lunch
+K155,purchase,"Booked and paid for the ferry, €40"
+K156,plan,Planning to book the ferry for €40
+K157,purchase,paid my $63 gas bill
+K158,plan,still owe $63 on my gas bill
+K159,purchase,I bought the $29 headphones
+K160,plan,I'm going to buy the $29 headphones
+K161,purchase,"$18 for the field trip, paid"
+K162,plan,"$18 for the field trip, due Friday"
+K163,purchase,Just bought rice for $8
+K164,plan,Need to buy rice for $8
+K165,purchase,"Settled this month's rent, 1150"
+K166,plan,"This month's rent, 1150, still outstanding"
+K167,purchase,I got the new tire for 95
+K168,plan,I might get the new tire for 95 next week
+K169,purchase,Paid $35 for the dentist appointment tomorrow
+K170,plan,I'll pay $35 at the dentist appointment tomorrow
+K171,purchase,topped up my transit pass 20
+K172,plan,remember to top up my transit pass 20
+K173,purchase,bought a cake for Saturday $32
+K174,plan,"buying a cake on Saturday, budget $32"
+K175,purchase,"I covered my half of the Airbnb, 240"
+K176,plan,"I still have to cover my half of the Airbnb, 240"
+K177,purchase,paid 4.99 to renew the app
+K178,plan,about to pay 4.99 to renew the app
+K179,purchase,Internet bill 54 came out today
+K180,plan,Internet bill 54 comes out next Tuesday
+K181,purchase,I paid the full $400 tuition installment
+K182,plan,I'm saving up to pay the $400 tuition installment
+K183,purchase,Bought a ticket for tonight's show
+K184,plan,Hoping to buy a ticket for tonight's show
+K185,purchase,paid $16 for my order on pickup
+K186,plan,will pay $16 for my order on pickup
+K187,purchase,I prepaid $70 for next week's lessons
+K188,plan,I've set aside $70 for next week's lessons
+K189,purchase,got my oil changed for 49.95
+K190,plan,gonna get my oil changed for 49.95
+K191,purchase,I paid $39 for delivery
+K192,denial,I didn't pay $39 for delivery
+K193,purchase,"Card went through for groceries, 86"
+K194,denial,"Card declined for groceries, 86"
+K195,purchase,paid for the $9 sandwich
+K196,denial,didn't end up paying for the $9 sandwich
+K197,purchase,$23 taxi ride went through
+K198,denial,"$23 taxi ride cancelled, no charge"
+K199,purchase,I bought the $12 scarf
+K200,denial,I almost bought the $12 scarf but put it back
+K201,purchase,Charged £6 for the trial
+K202,denial,Wasn't charged £6 for the trial
+K203,purchase,Paid $28 at the pharmacy
+K204,denial,"Tried to pay $28 at the pharmacy, payment failed"
+K205,purchase,Got concert tickets for 74
+K206,denial,"Never got the concert tickets for 74, sale fell through"
+K207,purchase,spent 19 bucks on takeout
+K208,denial,didnt spend 19 bucks on takeout
+K209,purchase,Paid the $5 late fee
+K210,denial,They waived the $5 late fee
+K211,purchase,Picked up a coffee for $4
+K212,denial,Skipped the $4 coffee
+K213,purchase,I paid for parking today
+K214,denial,I didn't have to pay for parking today
+K215,purchase,"ordered $44 of sushi, paid online"
+K216,denial,cancelled the $44 sushi order before paying
+K217,purchase,went ahead and bought that $60 coat
+K218,denial,decided against buying that $60 coat
+K219,purchase,My 80 payment to the clinic cleared
+K220,denial,My 80 payment to the clinic bounced
+K221,purchase,"Paid for the airport shuttle, $15"
+K222,denial,"The airport shuttle was free, didn't pay the $15"
+K223,purchase,gym renewal $50 charged
+K224,denial,gym renewal $50 stopped before they charged me
+K225,purchase,I just paid $11 for the book
+K226,denial,"I couldn't pay $11 for the book, forgot my wallet"
+K227,purchase,Paid $220 to fix my screen
+K228,quote,Got quoted $220 to fix my screen
+K229,purchase,"the $8 salad, bought it"
+K230,quote,the salad costs $8
+K231,purchase,I paid 64 for a trim
+K232,quote,They charge 64 for a trim
+K233,purchase,New couch bought for 570
+K234,quote,New couch listed for 570
+K235,purchase,"Taxi home, paid £13"
+K236,quote,"Taxi home, estimate £13"
+K237,purchase,I spent $100 on brake pads
+K238,quote,The shop says brake pads would cost $100
+K239,purchase,Paid $44 for a day pass
+K240,quote,Saw a day pass advertised for $44
+K241,purchase,paid 275 to have the tree removed
+K242,quote,tree removal quote 275
+K243,purchase,bought this mouse for 21.99
+K244,quote,price tag on this mouse says 21.99
+K245,purchase,I paid €110 for the room
+K246,quote,The room is priced at €110
+K247,purchase,"Wedding cake, I paid the baker 320"
+K248,quote,"Wedding cake, the baker quoted me 320"
+K249,purchase,I got a sandwich for $7.50
+K250,quote,The menu says $7.50 for a sandwich
+K251,purchase,Paid 1200 for the roof patch
+K252,quote,Estimate came in at 1200 for the roof patch
+K253,purchase,I bought a train pass for 58
+K254,quote,The train pass would be 58 according to the app
+K255,purchase,paid $450 for the move
+K256,quote,moving company gave me a $450 estimate
+K259,purchase,Paid $65 for jeans
+K260,refund,Got $65 back after returning the jeans
+K261,purchase,$18 spent on lunch with Finn
+K262,refund,Finn paid me back $18 for lunch
+K263,purchase,I paid the hotel a 100 deposit
+K264,refund,The hotel returned my 100 deposit
+K265,purchase,charged 10.99 for streaming
+K266,refund,refunded 10.99 for streaming
+K267,purchase,Bought a blender for £41
+K268,refund,Returned the blender for a £41 refund
+K269,purchase,I paid $30 for my work cab
+K270,refund,Work reimbursed me $30 for my cab
+K271,purchase,Spent $12 at the hardware store
+K272,refund,The hardware store credited me $12 for the return
+K275,purchase,Just paid 25 for the class
+K276,refund,Just got the 25 class fee back
+K277,purchase,Paid $6 shipping
+K278,refund,They refunded my $6 shipping
+K279,purchase,my card got charged 140 for the flight
+K280,refund,the 140 flight refund hit my card
+K281,purchase,"supper $32, i paid"
+K282,refund,"supper $32, i got reimbursed"
+K283,purchase,I paid the shop $90 for the part
+K284,refund,The shop gave me $90 back for the faulty part
+K285,purchase,Spent 55 on tickets
+K286,refund,Got my 55 back for the cancelled tickets
+K289,purchase,paid $26 for lunch yesterday
+K290,correction,update yesterday's lunch to $26
+K291,purchase,I spent 95 at the grocery store
+K292,correction,"I meant 95 at the grocery store, fix my last entry"
+K293,purchase,log 17 for the train
+K294,correction,make that 17 for the train
+K295,purchase,paid £9 at the chemist
+K296,correction,"that £9 was at the chemist, correct the store"
+K297,purchase,bought a notebook for 6.50
+K298,correction,notebook was 6.50 not 5.60
+K299,purchase,$42 for dinner on Tuesday
+K300,correction,move the $42 dinner to Tuesday
+K301,purchase,record gas $36
+K302,correction,correct my gas entry to $36
+K303,purchase,Paid 15 for a movie ticket
+K304,correction,"Edit the last movie ticket, I paid 15"
+K305,purchase,spent 29 on dog treats
+K306,correction,"that 29 was dog treats, not dog food"
+K307,purchase,add taxi fare 21
+K308,correction,change taxi fare to 21
+K309,purchase,I paid 105 for my phone repair
+K310,correction,"Oops I paid 105 for my phone repair, replace the 150"
+K311,purchase,$8.99 subscription paid
+K312,correction,"fix the subscription I just logged, should be $8.99"
+K313,purchase,I spent $45 on fuel
+K314,question,Did I spend $45 on fuel?
+K315,purchase,Paid the water bill last week
+K316,question,How much did I pay for water last week?
+K317,purchase,I paid 14 at the bakery
+K318,question,Was it 14 I paid at the bakery?
+K319,purchase,groceries yesterday 62
+K320,question,was yesterday's grocery spend 62
+K321,purchase,I spent $120 on books this month
+K322,question,Have I spent $120 on books this month?
+K323,purchase,I bought my boots for $89
+K324,question,When did I buy my boots for $89?
+K325,purchase,pizza on Friday $16
+K326,question,how much was pizza on Friday?
+K327,purchase,I paid the $75 pet fee
+K328,question,Did I already pay the $75 pet fee?
+K329,purchase,Spent $23 at the movies
+K330,question,"Where did I spend $23, was it at the movies?"
+K331,purchase,I paid $39 for internet in June
+K332,question,What did I pay for internet in June?
+K333,purchase,Took a cab for £11 last night
+K334,question,Didn't I spend £11 on a cab last night?
+K335,purchase,just paid 7 for coffee
+K336,question,how many times have i paid 7 for coffee
+K337,purchase,I paid 40 for tutoring
+K338,other,I earned 40 for tutoring
+K339,purchase,Bought a used bike for $160
+K340,other,Sold my used bike for $160
+K341,purchase,$500 spent on furniture
+K342,other,$500 moved to my furniture savings account
+K343,purchase,Paid $12 for a delivery
+K344,other,Made $12 doing a delivery
+K345,purchase,I paid my trainer 50
+K346,other,My client paid me 50 for training
+K347,purchase,put $80 toward my electric bill
+K348,other,put $80 into my own checking account
+K349,purchase,"$35 for a lawn service, I paid"
+K350,other,"$35 for mowing a lawn, I got paid"
+K351,purchase,I paid $60 for photos
+K352,other,I earned $60 taking photos
+K353,purchase,spent $9 on coffee beans
+K354,other,grind 9 grams of coffee beans
+K355,purchase,$200 paid for repairs
+K356,other,$200 withdrawn from the ATM
+K357,purchase,bought yarn for $11
+K358,other,knitted 11 rows with leftover yarn
+K359,purchase,paid 25 for dog walking
+K360,other,got paid 25 for dog walking

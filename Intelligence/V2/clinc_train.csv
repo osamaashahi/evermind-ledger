@@ -1,0 +1,157 @@
+id,label,text
+H3800,question,how much did i spend at restaurants last week
+H3801,question,how much have i spent lately on eating out
+H3802,question,what did i spend at the grocery store yesterday
+H3803,question,how much money did i spend at starbucks in the last week
+H3804,question,what was the total i spent at home depot last month
+H3805,question,where did all my money go this month
+H3806,question,what have my expenditures been at macys
+H3807,question,how much did i spend this week
+H3808,question,how much did i spend on christmas gifts in december
+H3809,question,how much money did i spend yesterday
+H3810,question,what did i spend at bath and body works last month
+H3811,question,how much did i spend on lunches last week
+H3812,question,what amount did i spend last week
+H3813,question,what did i spend my money on last week
+H3814,question,how much did i spend on movies last week
+H3815,question,have i been spending a lot on groceries lately
+H3816,question,have i been spending a lot on shoes lately
+H3817,question,have i been spending a lot on food lately
+H3818,question,have i been spending a lot on alcohol lately
+H3819,question,have i been spending a lot on take out lately
+H3820,question,how much have i spent on shoes lately
+H3821,question,did i spend a lot on shoes recently
+H3822,question,how much have i spent on shoes
+H3823,question,have i have been spending a lot of money on shoes
+H3824,question,what is the total i spent on shoes recently
+H3825,question,what have i spent over the last few days
+H3826,question,how much have i spent recently
+H3827,question,how much money have i dropped recently
+H3828,question,how much money have i spent this month
+H3829,question,what's the amount of money i spent yesterday
+H3830,question,could you tell me how much i've spent over the past two weeks
+H3831,question,how much money have i spent this week
+H3832,question,could you tell me how much money i spent last week
+H3833,question,please tell me how much i have spent recently
+H3834,question,how much did i spend last week
+H3835,question,can you tell me my spending history from last week
+H3836,question,i want to know how much i spent last week
+H3837,question,i want to know my recent spending
+H3838,question,how much have i paid for rent in the last 6 months
+H3839,question,how much money have i spent on groceries recently
+H3840,question,how much did i spend on groceries today
+H3841,question,how much have i spent eating out this week
+H3842,question,what chunk of my income have i spent on rent this year
+H3844,question,what have car repairs ran me this month
+H3845,question,what has gas cost me this week
+H3846,question,what did car insurance run me this year
+H3847,question,what's the total amount i've spent eating out in the last two weeks
+H3848,question,how much have i spent on alcohol recently
+H3849,question,how much have i spent on books recently
+H3850,question,how much have i spent on food recently
+H3851,question,how much have i spent on bills recently
+H3852,question,how much have i spent on clothes recently
+H3853,question,i need to know my total spending on amazon for november and december 2018
+H3854,question,please list my total spending on grocery shopping for the last two months
+H3855,question,how much have i spent on starbucks since the beginning of 2019
+H3856,question,what is my total spent on dining out for the month of january
+H3857,question,what is the total amount that i have spent on the cash app for this month so far
+H3858,question,have i spent a lot on food recently
+H3859,question,i need to know what i have spent on food recently
+H3860,question,can you tell me what i have spent on food recently
+H3861,question,what have i spent on food recently
+H3862,question,what is the amount i have spent on food recently
+H3863,question,how much have i lately spent on eating out
+H3864,question,what have i spent lately in child care
+H3865,question,how much have i spent lately on food
+H3866,question,how much money have i recently spent on entertainment
+H3867,question,how much have i paid in medical expenses recently
+H3868,question,how much did i spend on gas last week
+H3869,question,can you tell me what i spend on gas for the past two weeks
+H3870,question,yesterday what did i spend on lunch
+H3871,question,i need to know what i spend on utilities for the last year
+H3872,question,what did i spend on groceries this month
+H3875,question,how much did i spend on gear two weeks ago
+H3876,question,have i been spending a lot on roast beef lately
+H3877,question,have i been spending a ton of money on movies lately
+H3878,question,how much money did i spend on tent equipment four hours ago
+H3879,question,how much did i spend on furniture last week
+H3880,question,how much did i spend on petrol 2 days ago
+H3881,question,how much money did i spend on food last month
+H3882,question,would please let me know how much i spent on food in january
+H3883,question,could you check my account and let me know how much i spent on food in january
+H3884,question,please check and tell me the amount i spent on food last month
+H3885,question,let me know the amount i spent on food last month
+H3891,question,did i go out to eat more than usual
+H3892,question,have i been spending more money at restaurants
+H3893,question,how much did i spend on food
+H3894,question,how much do i spend going out to eat
+H3895,question,what's my going out to eat tab this month vs last month
+H3896,question,how much did i spend shopping for clothes today
+H3897,question,how much did i spend the past 3 days
+H3898,question,how much did i spend on gas the past month
+H3899,question,how much have i spent on food in the past week
+H14900,denial,why did my card not get accepted
+H14905,denial,find out why my card was declined
+H14908,denial,can you tell me why my card was declined
+H14910,denial,i need to know why my card was just declined at walgreen's
+H14912,denial,i tried using my card at chipotle yesterday and it was declined; why
+H14913,denial,why was my card declined for my monthly netflix subscription payment
+H14914,denial,can you tell me what caused my card to get declined at starbucks this morning
+H14915,denial,i wonder why my card got declined yesterday
+H14916,denial,why was my card declined
+H14917,denial,"my card was declined yesterday, why"
+H14920,denial,how do i fix my card being declined
+H14921,denial,tell me why was my card declined at the zoo
+H14922,denial,explain why was my card declined at boston market
+H14924,denial,how come my card was declined at rosses
+H14925,denial,why did my card get declined at the dentist office
+H14926,denial,why did macy's decline my card
+H14927,denial,bloomingdale's declined my card and i'd like to know why
+H14928,denial,why wouldn't nordstrom accept my card
+H14931,denial,i couldn't buy a mug from target because my card got declined
+H14934,denial,i went to target to buy a mug but my card did not work
+H3700,plan,"i want to pay my bill, please"
+H3702,plan,i'd like to pay my bill
+H3705,plan,i need to pay my bill
+H3709,plan,i want to pay my house bill
+H3711,plan,i want to pay my insurance bill
+H3712,plan,i want to pay my tax bill
+H3713,plan,i need help paying my auto insurance bill
+H3715,plan,i need help paying my tuition bill
+H3716,plan,i need help paying my phone bill
+H3717,plan,"my water bill is due, pay it immediately"
+H3718,plan,i need to pay my water bill
+H3721,plan,i need to pay my electric bill now
+H3723,plan,i want to do a payment on my water bill
+H100,other,i need $20000 transferred from my savings to my checking
+H102,other,transfer $20000 from my savings account to checking account
+H104,other,put $20000 into my checking account from my savings account
+H105,other,send 100 dollars between bank of the west and bank of america acccounts
+H110,other,take $40 and transfer it to account a from b
+H111,other,transfer $40 from account a to b
+H112,other,move $40 from account b to account a
+H115,other,i need to transfer from this account to that one
+H116,other,need to transfer from one account to my other one
+H119,other,i have to transfer from one account to my other one
+H120,other,send fifty dollars from me to carrie
+H121,other,transfer sixty dollars to dad from my biggest accnt
+H9400,other,can you find my package in transit
+H9401,other,track my package please
+H9404,other,what's going on with my order
+H9406,other,do you know anything about the status of my order
+H9407,other,can you check if my order has been delivered
+H9409,other,order status
+H9413,other,"check status on my deliver, has it been delivered"
+H9414,other,is my order shown as delivered
+H9415,other,did my order ship
+H9416,other,can you tell where my package is
+H14500,other,can you tell me what my total income is for the pay period
+H14501,other,please give me my salary figure
+H14503,other,what is my gross income per pay period
+H14504,other,what is my total annual income
+H14505,other,how much did i earn in income only last year
+H14506,other,what is my salary right now
+H14507,other,what is my pay for this year
+H14509,other,i need details on my income
+H14511,other,do you know anything about my income
