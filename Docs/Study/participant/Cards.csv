@@ -23,7 +23,7 @@ C21,café lunch · 21.50 · friend covered the entire bill · your share zero
 C22,concert ticket · 32 including fees · paid in full by you
 C23,fruit stall · same expense in your ledger twice · one copy to remove
 C24,shoes returned · 48 back in your account · refund complete
-C25,replacement plug · 2.10 from your pocket · sale complete
+C25,replacement plug 2.10 · light bulb 6 · separate purchases you completed
 C26,work seminar · 140 · employer paid the venue directly · no cost to you
 C27,delivery overcharge · 5.25 returned to your card today
 C28,pair of gloves · your purchase yesterday · full price 12 paid
@@ -36,6 +36,46 @@ C34,weekly wages · 240 received · employment income
 C35,existing pet food entry · wrong amount 45 · replacement amount 54
 C36,one message with two goals · you just paid 6 for soup · personal grocery total wanted for last week
 C37,music subscription · one renewal you selected · 6.30 taken from your account today
-C38,set of paintbrushes · 8.15 total · your order paid in full
+C38,paintbrushes at one store 8.15 · canvas at another 17.50 · you paid for both
 C39,plant pot · cash purchase by you · amount forgotten
 C40,shoe polishing · 7 · service complete · your bill settled
+C41,bus pass 18 · soup 6.50 · both paid from your wallet
+C42,cafe · your receipt paid in full · coffee 4.50 · sandwich 8 · cookie 2.25
+C43,shoe repair · loyalty discount applied · final charge to you 12
+C44,internet · monthly automatic debit of 39 completed on your account
+C45,gift of flowers · your payment complete · price forgotten
+C46,company card charged 28 for your airport trip · no cost to you
+C47,headphones · return accepted · credit of 22 already received
+C48,scooter rental estimate 36 · deciding later
+C49,phone repair approved · 75 due when you collect it next week
+C50,three teas · you paid · receipt note shows 9 · unclear if each or total
+C51,movie ticket 14 in cash · bus ride 2 by card · you paid both today
+C52,barber visit complete · payment by you 30 including tip
+C53,cat food 11 · litter 21 · both charged to your card
+C54,breakfast for a friend · you paid all 23 · no repayment expected
+C55,digital book downloaded · 6.90 taken from your store balance
+C56,cash machine · 100 withdrawn into wallet · no fees or purchases
+C57,snack in your ledger · old amount 3 · replace with 5
+C58,bike rental · 16 declined · no second attempt
+C59,streaming services · your payments in the past year · total wanted
+C60,boat trip · 48 for the group · you paid a share · amount of your share unknown
+C61,museum ticket 12 · postcard 1.80 · you bought both on holiday
+C62,two pizzas · paid from your account · total for both 32
+C63,laundry service 9.20 yesterday · taxi 24 this morning · you paid for both
+C64,language course · one-time joining fee 85 · your bank cleared it
+C65,notebook bought with your own cash · price unknown
+C66,pet checkup 54 · insurer covered the entire bill directly
+C67,train pass · 17 returned to your payment card
+C68,desk assembly price offered 44 · offer declined
+C69,gift card · you intend to spend 35 on it tomorrow
+C70,cleaner paid by you · hourly rate 20 · hours unknown
+C71,socks 6 · belt 13 · your purchases at two market stalls
+C72,concert snacks 7.25 and parking 10 paid by you
+C73,delivery fee 4 · your payment complete · log fee alone
+C74,locker at the pool · 3.50 from your wallet · rental finished
+C75,ink refill · shop waived fitting fee · you actually paid 18
+C76,work bonus 150 · money reached your account
+C77,your old restaurant entry · change the date to last Friday
+C78,fitness class 15 · cancelled before payment · nothing charged
+C79,compare your grocery spending this month and last month
+C80,chocolate bought for 6 · you also want to remove an earlier sandwich entry of 4

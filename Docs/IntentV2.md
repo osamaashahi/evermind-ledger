@@ -71,7 +71,7 @@ Select the cutoff that recovers the most purchases at observed development preci
 
 ## Data and privacy
 
-Use the [English writing study](Study/README.md) for original expense descriptions. The templates include 40 fictional situations, permission choices, an offline handout generator and separate reviewer records. Copy the folder out of the public repository first. Never fill in private responses inside Git. Recruit through a research panel such as [Prolific](https://github.com/prolific-oss/AI-Task-Builder-Free-Text-Collection) after setting contact, pay, withdrawal, retention and commercial-use terms. An alternative is an opt-in test group that writes fictional examples without seeing the model. Keep consent and compensation records separate. No recruitment or payment is part of this experiment.
+Use the [English writing study](Study/README.md) for original expense descriptions. The templates include 80 fictional situations, permission choices, an offline handout generator and separate reviewer records. Copy the folder out of the public repository first. Never fill in private responses inside Git. Recruit through a research panel such as [Prolific](https://github.com/prolific-oss/AI-Task-Builder-Free-Text-Collection) after setting contact, pay, withdrawal, retention and commercial-use terms. An alternative is an opt-in test group that writes fictional examples without seeing the model. Keep consent and compensation records separate. No recruitment or payment is part of this experiment.
 
 [CLINC150](../Intelligence/V2/ATTRIBUTION.md) supplied the public nonpurchase examples. [BANKING77](https://github.com/PolyAI-LDN/task-specific-datasets#banking) covers banking support. [MASSIVE](https://github.com/alexa/massive) covers multilingual assistant tasks. Neither provides evidence of recognizing completed personal payments in Evermind. Do not infer intent from statement rows, scrape financial posts, or present AI-authored data as human messages.
 
@@ -88,3 +88,21 @@ bash Scripts/evaluate.sh --controls
 ~~~
 
 The browser compares model predictions locally and never records a payment. The optional [live Mac trial](InterpretationProbe.md) still uses the app's Apple interpreter, with the frozen classifiers observing only after the Send has finished. Its 144 cases differ from the new synthetic input set.
+
+## Observed ledger effects
+
+The [Swift tests](../EvermindTests/LedgerEvaluationTests.swift) score both classifiers after the ledger settles. They never change a live Send, question, verified price or database mutation. The Swift V2 implementation reproduced all 15,640 Python scores across 1,564 messages to within 1e-9, with identical top labels and routing decisions. Browser comparisons also reproduce the reference scores.
+
+With the Apple interpreter unavailable, 315 new inputs produced zero posts and 33 attempted interpreter calls. Among messages bypassing the interpreter, V2 suggested further inspection for 61 purchases and 11 other messages. This test has no reference totals. The 61 require further review before any recovery can be counted.
+
+The original 144 cases use explicit ledger expectations. With supplied proposals, the current pipeline gets 54 purchase outcomes exactly right. With the interpreter unavailable, it gets 27 right. Neither run produced a false post, wrong entry, wrong state or wrong answer.
+
+| Hypothetical filter on the supplied control | V1 | V2 |
+| --- | ---: | ---: |
+| Already correct purchases blocked by checking every input | 12 / 54 | 9 / 54 |
+| Already correct purchases blocked by checking only interpreter calls | 6 / 54 | 1 / 54 |
+| Interpreter calls that would remain | 34 / 50 | 39 / 50 |
+| Nonpurchase calls avoided | 8 | 9 |
+| Deferred purchases highlighted by the classifier | 10 / 15 | 12 / 15 |
+
+V2 can block straightforward multi-item shorthand such as “Milk 200, Bread 100”. Keep the working deterministic path intact. The writing pilot includes multiple purchases with individual amounts, one combined total and ambiguous unit rates across disjoint scenario groups. For a subsequent product trial, measure a review hint on already-deferred cases separately from automatic recording. Never infer recovery from the number of hints. Require exact amounts, ownership and ledger effects.

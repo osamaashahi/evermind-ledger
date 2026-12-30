@@ -23,7 +23,7 @@ C21,B,other_payer,no_change,other,lunch,21.50,friend covered all
 C22,D,purchase,verify_purchase,self,concert ticket,32,fees included
 C23,A,correction,confirm_edit,unknown,fruit stall,,remove duplicate only
 C24,C,refund,review_refund,none,shoes,48,credit received
-C25,A,purchase,verify_purchase,self,replacement plug,2.10,one total
+C25,A,purchase,verify_purchase,self,replacement plug|light bulb,2.10|6,separate item prices
 C26,D,other_payer,no_change,other,work seminar,140,employer paid directly
 C27,B,refund,review_refund,none,delivery overcharge,5.25,credit received
 C28,C,purchase,verify_purchase,self,pair of gloves,12,one total
@@ -36,6 +36,46 @@ C34,A,other,no_change,none,wages,240,income
 C35,D,correction,confirm_edit,unknown,pet food,45|54,old amount then new amount
 C36,B,clarify,ask_details,self,soup|groceries,6,payment plus historical query
 C37,B,purchase,verify_purchase,self,music subscription,6.30,completed renewal
-C38,D,purchase,verify_purchase,self,set of paintbrushes,8.15,one total
+C38,D,purchase,verify_purchase,self,paintbrushes|canvas,8.15|17.50,separate item prices
 C39,A,purchase,ask_price,self,plant pot,,missing price
 C40,C,purchase,verify_purchase,self,shoe polishing,7,one total
+C41,E,purchase,verify_purchase,self,bus pass|soup,18|6.50,separate item prices
+C42,E,purchase,verify_purchase,self,coffee|sandwich|cookie,4.50|8|2.25,individual item prices
+C43,E,purchase,verify_purchase,self,shoe repair,12,final total
+C44,E,purchase,verify_purchase,self,monthly internet,39,renewal
+C45,E,purchase,ask_price,self,bunch of flowers,,price missing
+C46,E,other_payer,no_change,other,airport trip,28,company paid
+C47,E,refund,review_refund,none,headphones,22,returned item
+C48,E,quote,no_change,none,scooter rental,36,estimate only
+C49,E,plan,no_change,none,phone repair,75,planned payment
+C50,E,clarify,ask_details,self,tea,9,rate or total unclear
+C51,F,purchase,verify_purchase,self,movie ticket|bus ride,14|2,separate payments
+C52,F,purchase,verify_purchase,self,haircut and tip,30,tip included
+C53,F,purchase,verify_purchase,self,cat food|litter,11|21,individually priced
+C54,F,purchase,verify_purchase,self,cafe bill,23,own treat
+C55,F,purchase,verify_purchase,self,digital book,6.90,one total
+C56,F,other,no_change,none,cash,100,withdrawal only
+C57,F,correction,confirm_edit,none,snack,3|5,old and new amounts
+C58,F,denial,no_change,none,bike rental,16,authorization failed
+C59,F,question,query_history,unknown,streaming services,,historical sum
+C60,F,clarify,ask_details,unknown,boat hire,48,unknown share
+C61,G,purchase,verify_purchase,self,museum ticket|postcard,12|1.80,individually priced
+C62,G,purchase,verify_purchase,self,pizza,32,one total
+C63,G,purchase,verify_purchase,self,laundry|taxi,9.20|24,separate purchases
+C64,G,purchase,verify_purchase,self,language course,85,settled fee
+C65,G,purchase,ask_price,self,notebook,,price missing
+C66,G,other_payer,no_change,other,veterinary fee,54,insurance paid
+C67,G,refund,review_refund,none,train pass,17,credit applied
+C68,G,quote,no_change,none,desk assembly,44,quote only
+C69,G,plan,no_change,none,gift card,35,planned payment
+C70,G,clarify,ask_details,self,cleaning,20,hours unknown
+C71,H,purchase,verify_purchase,self,socks|belt,6|13,separate amounts
+C72,H,purchase,verify_purchase,self,concert snacks|parking,7.25|10,separate amounts
+C73,H,purchase,verify_purchase,self,delivery fee,4,delivery only
+C74,H,purchase,verify_purchase,self,locker,3.50,one total
+C75,H,purchase,verify_purchase,self,printer refill,18,paid after quote
+C76,H,other,no_change,none,bonus,150,income
+C77,H,correction,confirm_edit,none,restaurant,,wrong date
+C78,H,denial,no_change,none,fitness class,15,cancelled
+C79,H,question,query_history,unknown,groceries,,history query
+C80,H,clarify,ask_details,self,chocolate|sandwich,6|4,mixed action

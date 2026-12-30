@@ -1,6 +1,6 @@
 # Evermind · English writing study
 
-This kit contains 40 AI-authored fictional situations and blank forms. It contains no human responses. No one has been contacted or paid. The script works locally and sends nothing.
+This kit contains 80 AI-authored fictional situations and blank forms. It contains no human responses. No one has been contacted or paid. The script works locally and sends nothing.
 
 **Copy this folder outside Git before filling in anything.** The source repository is public. Keep participant text, payment information, completed forms and consent records off GitHub. Give participants only their individual handouts.
 
@@ -10,10 +10,12 @@ Use the [Prolific open-ended response workflow](https://github.com/prolific-oss/
 
 Start with this collection as a pilot. For a production estimate use more unseen scenarios and authors. Obtain genuinely free-form fictional entries from opt-in testers who never saw the cards, so that agreement on the cards is measured separately from natural usage.
 
+The eight decks include separate prices for several purchases, a single total for several units, unpaid estimates, rates, refunds and payments by someone else. Keep these outcomes separate when analyzing misses. Some cards omit a price deliberately. A model can identify the purchase intent and still need a follow-up about the amount.
+
 ## Prepare the study
 
 1. Fill the bracketed organizer fields in `participant/Instructions.md`. Leave `[WRITER_CODE]` for the script. Set a fair rate, partial-payment terms, secure return method, withdrawal window and short, enforceable retention period. Check the terms against local consent, pay and privacy obligations.
-2. Decide the split **before** collecting text. For a blind comparison of existing models, reserve all four decks for testing. For a mixed pilot, use A for training, B for development and C plus D for blind evaluation. Keep every writer and scenario in one split, including later variants. Avoid repeat enrollment. Each deck has five purchase cards and five others. Each pair AB or CD covers all ten intents.
+2. Decide the split **before** collecting text. For a blind comparison of existing models, reserve all eight decks for testing. For a mixed pilot, use A, B, E and F for training (ten writers each), G and H for development (five each) and C and D for blind evaluation (15 each). Keep every writer and scenario in one split, including later variants. Avoid repeat enrollment. Each deck has five purchase cards and five others. Each of AB, CD, EF and GH covers all ten intents.
 3. Run these commands here with Python 3.9 or newer. Substitute the assigned deck letter on the second line.
 
 ```sh
