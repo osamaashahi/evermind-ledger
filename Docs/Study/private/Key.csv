@@ -1,0 +1,41 @@
+card_id,deck,expected_intent,expected_effect,payer,item,amount,basis_or_reason
+C01,A,purchase,verify_purchase,self,iced tea,3.40,one total
+C02,B,quote,no_change,none,replacement tyre,64.50,estimate
+C03,C,question,query_history,unknown,books,,previous month total
+C04,D,purchase,verify_purchase,self,extra mobile data pack,8.25,service purchase
+C05,D,denial,no_change,none,winter coat,,cancelled before charge
+C06,A,plan,no_change,none,dance lesson,19,outstanding
+C07,C,purchase,verify_purchase,self,loaf of bread,2.05,one total
+C08,B,purchase,verify_purchase,self,jacket repair,14,one total
+C09,C,clarify,ask_details,self,ferry tickets,7,each or total unclear
+C10,B,purchase,verify_purchase,self,carton of eggs,4.20,one total
+C11,A,purchase,verify_purchase,self,two bags of rice,16,combined total
+C12,D,purchase,verify_purchase,self,dryer cycle,1.50,one total
+C13,D,other,no_change,none,own-account transfer,60,transfer
+C14,A,question,query_history,unknown,bus fares,,dates last week
+C15,B,denial,no_change,none,parking,11,declined
+C16,C,purchase,ask_price,self,haircut,,missing price
+C17,B,purchase,verify_purchase,self,batteries|charging cable,3|11,separate payments in item order
+C18,C,quote,no_change,none,pool day pass,9.50,listed price
+C19,A,purchase,verify_purchase,self,train fare,5.60,one total
+C20,D,clarify,ask_details,unknown,,17.80,no evidence of purpose or payment
+C21,B,other_payer,no_change,other,lunch,21.50,friend covered all
+C22,D,purchase,verify_purchase,self,concert ticket,32,fees included
+C23,A,correction,confirm_edit,unknown,fruit stall,,remove duplicate only
+C24,C,refund,review_refund,none,shoes,48,credit received
+C25,A,purchase,verify_purchase,self,replacement plug,2.10,one total
+C26,D,other_payer,no_change,other,work seminar,140,employer paid directly
+C27,B,refund,review_refund,none,delivery overcharge,5.25,credit received
+C28,C,purchase,verify_purchase,self,pair of gloves,12,one total
+C29,D,purchase,ask_price,self,bicycle tune-up,,missing price
+C30,C,plan,no_change,none,gift wrapping,4,future
+C31,B,purchase,ask_price,self,memory card,,missing price
+C32,A,clarify,ask_details,unknown,bicycle hire,3,hourly rate only
+C33,C,purchase,verify_purchase,self,drink|popcorn,3.10|5.50,separate payments in item order
+C34,A,other,no_change,none,wages,240,income
+C35,D,correction,confirm_edit,unknown,pet food,45|54,old amount then new amount
+C36,B,clarify,ask_details,self,soup|groceries,6,payment plus historical query
+C37,B,purchase,verify_purchase,self,music subscription,6.30,completed renewal
+C38,D,purchase,verify_purchase,self,set of paintbrushes,8.15,one total
+C39,A,purchase,ask_price,self,plant pot,,missing price
+C40,C,purchase,verify_purchase,self,shoe polishing,7,one total
