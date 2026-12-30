@@ -1,0 +1,4740 @@
+{
+  "groups": {
+    "allLayered12": {
+      "control10": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 4,
+          "false_correction": 3,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 3,
+          "false_missing_price": 7,
+          "false_other": 5,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 4,
+          "false_rate": 1,
+          "false_share": 6,
+          "review": 20,
+          "wrong_item": 24
+        },
+        "noPersonalAmountProposed": 56,
+        "outcomes": {
+          "correctHold": 2324,
+          "eventMissed": 29,
+          "exact": 651,
+          "false_clarify": 2,
+          "false_correction": 3,
+          "false_estimate": 1,
+          "false_incomplete": 13,
+          "false_missing_item": 10,
+          "false_missing_price": 14,
+          "false_mixed": 2,
+          "false_other": 10,
+          "false_other_payer": 6,
+          "false_plan": 1,
+          "false_question": 3,
+          "false_quote": 9,
+          "false_rate": 1,
+          "false_share": 15,
+          "review": 37,
+          "wrong_item": 86
+        },
+        "recovered": {
+          "eventMissed": 8,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 2,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_quote": 2,
+          "false_refund": 1,
+          "review": 10,
+          "wrong_item": 11
+        },
+        "total": 3217
+      },
+      "control11": {
+        "groupTotalProposed": 6,
+        "lost": {
+          "eventMissed": 3,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 3,
+          "false_incomplete": 6,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 3,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 8,
+          "review": 20,
+          "wrong_item": 16
+        },
+        "noPersonalAmountProposed": 54,
+        "outcomes": {
+          "correctHold": 2328,
+          "eventMissed": 25,
+          "exact": 661,
+          "false_clarify": 3,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 4,
+          "false_incomplete": 13,
+          "false_missing_item": 9,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 5,
+          "false_plan": 1,
+          "false_question": 4,
+          "false_quote": 8,
+          "false_rate": 1,
+          "false_refund": 2,
+          "false_share": 17,
+          "review": 44,
+          "wrong_item": 73
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_quote": 2,
+          "review": 10,
+          "wrong_item": 10
+        },
+        "total": 3217
+      },
+      "control12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_incomplete": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_rate": 1,
+          "false_share": 1,
+          "review": 5,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 38,
+        "outcomes": {
+          "correctHold": 2351,
+          "eventMissed": 34,
+          "exact": 663,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 8,
+          "false_missing_item": 11,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 34,
+          "unsupportedNumber": 3,
+          "wrong_item": 69
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3217
+      },
+      "control13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 2,
+          "false_refund": 1,
+          "review": 3,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 44,
+        "outcomes": {
+          "correctHold": 2351,
+          "eventMissed": 24,
+          "exact": 675,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 10,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 9,
+          "false_refund": 2,
+          "false_share": 6,
+          "review": 39,
+          "unsupportedNumber": 3,
+          "wrong_item": 62
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3217
+      },
+      "control9": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "eventMissed": 13,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_missing_price": 16,
+          "false_other": 2,
+          "false_other_payer": 2,
+          "false_plan": 2,
+          "false_question": 2,
+          "false_quote": 3,
+          "false_refund": 1,
+          "false_share": 5,
+          "review": 31,
+          "wrong_item": 22
+        },
+        "noPersonalAmountProposed": 52,
+        "outcomes": {
+          "correctHold": 2341,
+          "eventMissed": 34,
+          "exact": 627,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 3,
+          "false_incomplete": 6,
+          "false_missing_item": 8,
+          "false_missing_price": 23,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 4,
+          "false_plan": 2,
+          "false_question": 2,
+          "false_quote": 5,
+          "false_refund": 2,
+          "false_share": 9,
+          "review": 70,
+          "wrong_item": 72
+        },
+        "recovered": {
+          "eventMissed": 9,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_estimate": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 2,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_question": 1,
+          "false_quote": 5,
+          "false_share": 5,
+          "review": 5,
+          "wrong_item": 9
+        },
+        "total": 3217
+      },
+      "expanded12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_estimate": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 3,
+          "false_missing_price": 2,
+          "false_rate": 1,
+          "false_share": 2,
+          "review": 1,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 41,
+        "outcomes": {
+          "correctHold": 2345,
+          "eventMissed": 34,
+          "exact": 669,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_incomplete": 8,
+          "false_missing_item": 12,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 11,
+          "review": 30,
+          "unsupportedNumber": 3,
+          "wrong_item": 67
+        },
+        "recovered": {
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3217
+      },
+      "gated13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "review": 2,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 35,
+        "outcomes": {
+          "correctHold": 2361,
+          "eventMissed": 34,
+          "exact": 666,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 9,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_refund": 1,
+          "false_share": 6,
+          "review": 38,
+          "unsupportedNumber": 3,
+          "wrong_item": 62
+        },
+        "recovered": {
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3217
+      },
+      "hybrid11": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_estimate": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 3,
+          "false_missing_price": 2,
+          "false_rate": 1,
+          "false_share": 2,
+          "review": 1,
+          "unsupportedNumber": 8,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 41,
+        "outcomes": {
+          "correctHold": 2345,
+          "eventMissed": 34,
+          "exact": 661,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_incomplete": 8,
+          "false_missing_item": 12,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 11,
+          "review": 31,
+          "unsupportedNumber": 11,
+          "wrong_item": 66
+        },
+        "recovered": {
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3217
+      },
+      "hybrid12": {
+        "groupTotalProposed": 2,
+        "lost": {},
+        "noPersonalAmountProposed": 37,
+        "outcomes": {
+          "correctHold": 2355,
+          "eventMissed": 34,
+          "exact": 670,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 7,
+          "false_missing_item": 9,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 36,
+          "unsupportedNumber": 3,
+          "wrong_item": 60
+        },
+        "recovered": {},
+        "total": 3217
+      },
+      "hybrid13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 2,
+          "false_refund": 1,
+          "review": 2,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 45,
+        "outcomes": {
+          "correctHold": 2350,
+          "eventMissed": 24,
+          "exact": 676,
+          "false_clarify": 4,
+          "false_correction": 4,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 10,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 9,
+          "false_refund": 2,
+          "false_share": 6,
+          "review": 38,
+          "unsupportedNumber": 3,
+          "wrong_item": 62
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3217
+      },
+      "joint11": {
+        "groupTotalProposed": 4,
+        "lost": {
+          "eventMissed": 2,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_incomplete": 2,
+          "false_missing_item": 4,
+          "false_missing_price": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_rate": 1,
+          "false_share": 3,
+          "review": 13,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 43,
+        "outcomes": {
+          "correctHold": 2342,
+          "eventMissed": 35,
+          "exact": 657,
+          "false_clarify": 3,
+          "false_correction": 2,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 9,
+          "false_missing_item": 13,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 12,
+          "review": 41,
+          "wrong_item": 70
+        },
+        "recovered": {
+          "eventMissed": 5,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "review": 3,
+          "wrong_item": 1
+        },
+        "total": 3217
+      },
+      "joint13": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 10,
+          "wrong_item": 11
+        },
+        "noPersonalAmountProposed": 41,
+        "outcomes": {
+          "correctHold": 2358,
+          "eventMissed": 28,
+          "exact": 672,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 2,
+          "false_estimate": 2,
+          "false_incomplete": 6,
+          "false_missing_item": 7,
+          "false_missing_price": 10,
+          "false_mixed": 1,
+          "false_other": 6,
+          "false_other_payer": 2,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 4,
+          "false_share": 6,
+          "review": 36,
+          "unsupportedNumber": 3,
+          "wrong_item": 64
+        },
+        "recovered": {
+          "eventMissed": 6,
+          "false_incomplete": 3,
+          "false_missing_item": 3,
+          "false_missing_price": 1,
+          "false_mixed": 1,
+          "false_other": 1,
+          "false_other_payer": 3,
+          "false_quote": 3,
+          "false_refund": 1,
+          "false_share": 4,
+          "review": 9,
+          "wrong_item": 8
+        },
+        "total": 3217
+      },
+      "neural10": {
+        "groupTotalProposed": 6,
+        "lost": {
+          "eventMissed": 4,
+          "false_correction": 2,
+          "false_estimate": 4,
+          "false_incomplete": 8,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_mixed": 1,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_share": 11,
+          "review": 24,
+          "wrong_item": 20
+        },
+        "noPersonalAmountProposed": 50,
+        "outcomes": {
+          "correctHold": 2326,
+          "eventMissed": 29,
+          "exact": 643,
+          "false_clarify": 3,
+          "false_correction": 3,
+          "false_estimate": 4,
+          "false_incomplete": 15,
+          "false_missing_item": 9,
+          "false_missing_price": 8,
+          "false_mixed": 3,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 9,
+          "false_rate": 1,
+          "false_share": 20,
+          "review": 46,
+          "wrong_item": 85
+        },
+        "recovered": {
+          "eventMissed": 7,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_quote": 1,
+          "false_refund": 1,
+          "review": 9,
+          "wrong_item": 5
+        },
+        "total": 3217
+      },
+      "neural9": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 12,
+          "false_correction": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_missing_price": 9,
+          "false_other": 1,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_share": 7,
+          "review": 17,
+          "wrong_item": 12
+        },
+        "noPersonalAmountProposed": 39,
+        "outcomes": {
+          "correctHold": 2349,
+          "eventMissed": 46,
+          "exact": 648,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 9,
+          "false_missing_price": 16,
+          "false_mixed": 1,
+          "false_other": 3,
+          "false_other_payer": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 6,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 14,
+          "review": 39,
+          "wrong_item": 70
+        },
+        "recovered": {
+          "eventMissed": 4,
+          "false_clarify": 2,
+          "false_correction": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 1,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_quote": 4,
+          "false_share": 2,
+          "review": 5,
+          "wrong_item": 10
+        },
+        "total": 3217
+      },
+      "v10": {
+        "groupTotalProposed": 4,
+        "lost": {
+          "eventMissed": 2,
+          "false_estimate": 2,
+          "false_incomplete": 4,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 1,
+          "false_rate": 1,
+          "false_share": 5,
+          "review": 12,
+          "unsupportedNumber": 8,
+          "wrong_item": 12
+        },
+        "noPersonalAmountProposed": 41,
+        "outcomes": {
+          "correctHold": 2346,
+          "eventMissed": 31,
+          "exact": 656,
+          "false_clarify": 3,
+          "false_estimate": 2,
+          "false_incomplete": 9,
+          "false_missing_item": 9,
+          "false_missing_price": 8,
+          "false_mixed": 2,
+          "false_other": 5,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 8,
+          "false_rate": 1,
+          "false_share": 14,
+          "review": 33,
+          "unsupportedNumber": 11,
+          "wrong_item": 72
+        },
+        "recovered": {
+          "eventMissed": 4,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_other": 3,
+          "false_refund": 1,
+          "review": 7,
+          "wrong_item": 9
+        },
+        "total": 3217
+      },
+      "v7": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 4,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 2,
+          "false_estimate": 10,
+          "false_incomplete": 4,
+          "false_missing_item": 8,
+          "false_missing_price": 22,
+          "false_other": 5,
+          "false_other_payer": 1,
+          "false_plan": 3,
+          "false_question": 1,
+          "false_quote": 5,
+          "false_rate": 1,
+          "false_refund": 3,
+          "review": 53,
+          "wrong_item": 47
+        },
+        "noPersonalAmountProposed": 79,
+        "outcomes": {
+          "correctHold": 2315,
+          "eventMissed": 25,
+          "exact": 609,
+          "false_clarify": 7,
+          "false_correction": 3,
+          "false_denial": 3,
+          "false_estimate": 10,
+          "false_incomplete": 7,
+          "false_missing_item": 15,
+          "false_missing_price": 25,
+          "false_mixed": 1,
+          "false_other": 7,
+          "false_other_payer": 2,
+          "false_plan": 3,
+          "false_question": 1,
+          "false_quote": 8,
+          "false_rate": 1,
+          "false_refund": 4,
+          "false_share": 2,
+          "review": 81,
+          "wrong_item": 88
+        },
+        "recovered": {
+          "eventMissed": 15,
+          "false_correction": 1,
+          "false_estimate": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 2,
+          "false_missing_price": 4,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 7,
+          "review": 10,
+          "unsupportedNumber": 2,
+          "wrong_item": 16
+        },
+        "total": 3217
+      },
+      "v8": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 7,
+          "false_clarify": 2,
+          "false_correction": 3,
+          "false_denial": 3,
+          "false_estimate": 7,
+          "false_incomplete": 4,
+          "false_missing_item": 5,
+          "false_missing_price": 30,
+          "false_other": 2,
+          "false_other_payer": 3,
+          "false_plan": 2,
+          "false_quote": 6,
+          "false_rate": 2,
+          "false_refund": 3,
+          "false_share": 5,
+          "review": 28,
+          "wrong_item": 32
+        },
+        "noPersonalAmountProposed": 85,
+        "outcomes": {
+          "correctHold": 2308,
+          "eventMissed": 31,
+          "exact": 654,
+          "false_clarify": 5,
+          "false_correction": 3,
+          "false_denial": 4,
+          "false_estimate": 8,
+          "false_incomplete": 8,
+          "false_missing_item": 11,
+          "false_missing_price": 35,
+          "false_other": 3,
+          "false_other_payer": 4,
+          "false_plan": 2,
+          "false_quote": 9,
+          "false_rate": 2,
+          "false_refund": 4,
+          "false_share": 8,
+          "review": 44,
+          "wrong_item": 74
+        },
+        "recovered": {
+          "eventMissed": 16,
+          "false_correction": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 3,
+          "false_missing_price": 2,
+          "false_mixed": 2,
+          "false_other": 5,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 6,
+          "review": 11,
+          "unsupportedNumber": 3,
+          "wrong_item": 21
+        },
+        "total": 3217
+      },
+      "v9": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "eventMissed": 1,
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_estimate": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_missing_price": 14,
+          "false_other": 2,
+          "false_quote": 2,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 5,
+          "review": 7,
+          "unsupportedNumber": 8,
+          "wrong_item": 14
+        },
+        "noPersonalAmountProposed": 49,
+        "outcomes": {
+          "correctHold": 2339,
+          "eventMissed": 28,
+          "exact": 665,
+          "false_clarify": 4,
+          "false_correction": 2,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_incomplete": 7,
+          "false_missing_item": 9,
+          "false_missing_price": 21,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_quote": 6,
+          "false_rate": 1,
+          "false_refund": 2,
+          "false_share": 13,
+          "review": 31,
+          "unsupportedNumber": 11,
+          "wrong_item": 68
+        },
+        "recovered": {
+          "eventMissed": 8,
+          "false_correction": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 7,
+          "wrong_item": 10
+        },
+        "total": 3217
+      },
+      "verified11": {
+        "groupTotalProposed": 5,
+        "lost": {
+          "eventMissed": 2,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 5,
+          "false_missing_item": 5,
+          "false_missing_price": 2,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_rate": 2,
+          "false_share": 6,
+          "review": 11,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 49,
+        "outcomes": {
+          "correctHold": 2330,
+          "eventMissed": 35,
+          "exact": 663,
+          "false_clarify": 3,
+          "false_correction": 2,
+          "false_denial": 2,
+          "false_estimate": 2,
+          "false_incomplete": 12,
+          "false_missing_item": 14,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 7,
+          "false_rate": 2,
+          "false_refund": 1,
+          "false_share": 15,
+          "review": 36,
+          "wrong_item": 69
+        },
+        "recovered": {
+          "eventMissed": 5,
+          "false_other_payer": 1,
+          "review": 7,
+          "wrong_item": 1
+        },
+        "total": 3217
+      },
+      "verified12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_incomplete": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_rate": 1,
+          "false_share": 1,
+          "review": 5,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 38,
+        "outcomes": {
+          "correctHold": 2351,
+          "eventMissed": 34,
+          "exact": 663,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 8,
+          "false_missing_item": 11,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 34,
+          "unsupportedNumber": 3,
+          "wrong_item": 69
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3217
+      }
+    },
+    "allLayered13": {
+      "control10": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 4,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 3,
+          "false_missing_price": 7,
+          "false_other": 5,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 4,
+          "false_rate": 1,
+          "false_share": 6,
+          "review": 20,
+          "wrong_item": 24
+        },
+        "noPersonalAmountProposed": 57,
+        "outcomes": {
+          "correctHold": 2356,
+          "eventMissed": 29,
+          "exact": 653,
+          "false_clarify": 2,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 13,
+          "false_missing_item": 10,
+          "false_missing_price": 14,
+          "false_mixed": 2,
+          "false_other": 10,
+          "false_other_payer": 6,
+          "false_plan": 1,
+          "false_question": 3,
+          "false_quote": 9,
+          "false_rate": 1,
+          "false_share": 15,
+          "review": 40,
+          "wrong_item": 87
+        },
+        "recovered": {
+          "eventMissed": 8,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 2,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_quote": 2,
+          "false_refund": 1,
+          "review": 10,
+          "wrong_item": 12
+        },
+        "total": 3256
+      },
+      "control11": {
+        "groupTotalProposed": 6,
+        "lost": {
+          "eventMissed": 3,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 4,
+          "false_incomplete": 6,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 3,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 8,
+          "review": 20,
+          "wrong_item": 16
+        },
+        "noPersonalAmountProposed": 55,
+        "outcomes": {
+          "correctHold": 2360,
+          "eventMissed": 25,
+          "exact": 663,
+          "false_clarify": 3,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_estimate": 5,
+          "false_incomplete": 13,
+          "false_missing_item": 9,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 5,
+          "false_plan": 1,
+          "false_question": 4,
+          "false_quote": 8,
+          "false_rate": 1,
+          "false_refund": 2,
+          "false_share": 17,
+          "review": 46,
+          "wrong_item": 75
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_quote": 2,
+          "review": 11,
+          "wrong_item": 10
+        },
+        "total": 3256
+      },
+      "control12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_denial": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_rate": 1,
+          "false_share": 1,
+          "review": 5,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 39,
+        "outcomes": {
+          "correctHold": 2383,
+          "eventMissed": 34,
+          "exact": 664,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 8,
+          "false_missing_item": 11,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 36,
+          "unsupportedNumber": 4,
+          "wrong_item": 71
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3256
+      },
+      "control13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_refund": 1,
+          "review": 3,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 45,
+        "outcomes": {
+          "correctHold": 2383,
+          "eventMissed": 24,
+          "exact": 676,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 10,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 10,
+          "false_refund": 2,
+          "false_share": 6,
+          "review": 41,
+          "unsupportedNumber": 4,
+          "wrong_item": 64
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3256
+      },
+      "control9": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "eventMissed": 13,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_incomplete": 3,
+          "false_missing_item": 2,
+          "false_missing_price": 16,
+          "false_other": 2,
+          "false_other_payer": 2,
+          "false_plan": 2,
+          "false_question": 2,
+          "false_quote": 3,
+          "false_refund": 1,
+          "false_share": 5,
+          "review": 31,
+          "wrong_item": 22
+        },
+        "noPersonalAmountProposed": 52,
+        "outcomes": {
+          "correctHold": 2373,
+          "eventMissed": 34,
+          "exact": 629,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 3,
+          "false_incomplete": 6,
+          "false_missing_item": 9,
+          "false_missing_price": 23,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 4,
+          "false_plan": 2,
+          "false_question": 2,
+          "false_quote": 5,
+          "false_refund": 2,
+          "false_share": 9,
+          "review": 72,
+          "wrong_item": 74
+        },
+        "recovered": {
+          "eventMissed": 9,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_estimate": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 2,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_question": 1,
+          "false_quote": 5,
+          "false_share": 5,
+          "review": 5,
+          "wrong_item": 10
+        },
+        "total": 3256
+      },
+      "expanded12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 2,
+          "false_rate": 1,
+          "false_share": 2,
+          "review": 1,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 42,
+        "outcomes": {
+          "correctHold": 2376,
+          "eventMissed": 34,
+          "exact": 670,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 2,
+          "false_incomplete": 8,
+          "false_missing_item": 13,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 11,
+          "review": 32,
+          "unsupportedNumber": 4,
+          "wrong_item": 69
+        },
+        "recovered": {
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3256
+      },
+      "gated13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "review": 2,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 35,
+        "outcomes": {
+          "correctHold": 2394,
+          "eventMissed": 34,
+          "exact": 667,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 9,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_refund": 1,
+          "false_share": 6,
+          "review": 40,
+          "unsupportedNumber": 4,
+          "wrong_item": 64
+        },
+        "recovered": {
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3256
+      },
+      "hybrid11": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 2,
+          "false_rate": 1,
+          "false_share": 2,
+          "review": 1,
+          "unsupportedNumber": 8,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 42,
+        "outcomes": {
+          "correctHold": 2376,
+          "eventMissed": 34,
+          "exact": 662,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 2,
+          "false_incomplete": 8,
+          "false_missing_item": 13,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 11,
+          "review": 33,
+          "unsupportedNumber": 12,
+          "wrong_item": 68
+        },
+        "recovered": {
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3256
+      },
+      "hybrid12": {
+        "groupTotalProposed": 2,
+        "lost": {},
+        "noPersonalAmountProposed": 37,
+        "outcomes": {
+          "correctHold": 2388,
+          "eventMissed": 34,
+          "exact": 671,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 7,
+          "false_missing_item": 9,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 38,
+          "unsupportedNumber": 4,
+          "wrong_item": 62
+        },
+        "recovered": {},
+        "total": 3256
+      },
+      "hybrid13": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 3,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_refund": 1,
+          "review": 2,
+          "wrong_item": 3
+        },
+        "noPersonalAmountProposed": 46,
+        "outcomes": {
+          "correctHold": 2382,
+          "eventMissed": 24,
+          "exact": 677,
+          "false_clarify": 4,
+          "false_correction": 4,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 10,
+          "false_missing_price": 6,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 10,
+          "false_refund": 2,
+          "false_share": 6,
+          "review": 40,
+          "unsupportedNumber": 4,
+          "wrong_item": 64
+        },
+        "recovered": {
+          "eventMissed": 10,
+          "false_incomplete": 1,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "false_share": 3,
+          "review": 1
+        },
+        "total": 3256
+      },
+      "joint11": {
+        "groupTotalProposed": 4,
+        "lost": {
+          "eventMissed": 2,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_incomplete": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_rate": 1,
+          "false_share": 3,
+          "review": 13,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 44,
+        "outcomes": {
+          "correctHold": 2373,
+          "eventMissed": 35,
+          "exact": 658,
+          "false_clarify": 3,
+          "false_correction": 2,
+          "false_denial": 3,
+          "false_estimate": 1,
+          "false_incomplete": 9,
+          "false_missing_item": 14,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 3,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 12,
+          "review": 44,
+          "wrong_item": 72
+        },
+        "recovered": {
+          "eventMissed": 5,
+          "false_missing_price": 1,
+          "false_other_payer": 1,
+          "review": 3,
+          "wrong_item": 1
+        },
+        "total": 3256
+      },
+      "joint13": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 10,
+          "wrong_item": 11
+        },
+        "noPersonalAmountProposed": 42,
+        "outcomes": {
+          "correctHold": 2390,
+          "eventMissed": 28,
+          "exact": 674,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 3,
+          "false_estimate": 2,
+          "false_incomplete": 6,
+          "false_missing_item": 7,
+          "false_missing_price": 10,
+          "false_mixed": 1,
+          "false_other": 6,
+          "false_other_payer": 2,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 4,
+          "false_share": 6,
+          "review": 37,
+          "unsupportedNumber": 4,
+          "wrong_item": 66
+        },
+        "recovered": {
+          "eventMissed": 6,
+          "false_incomplete": 3,
+          "false_missing_item": 3,
+          "false_missing_price": 1,
+          "false_mixed": 1,
+          "false_other": 1,
+          "false_other_payer": 3,
+          "false_quote": 3,
+          "false_refund": 1,
+          "false_share": 4,
+          "review": 10,
+          "wrong_item": 8
+        },
+        "total": 3256
+      },
+      "neural10": {
+        "groupTotalProposed": 6,
+        "lost": {
+          "eventMissed": 4,
+          "false_correction": 2,
+          "false_estimate": 4,
+          "false_incomplete": 8,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_mixed": 1,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_share": 11,
+          "review": 24,
+          "wrong_item": 20
+        },
+        "noPersonalAmountProposed": 50,
+        "outcomes": {
+          "correctHold": 2359,
+          "eventMissed": 29,
+          "exact": 644,
+          "false_clarify": 3,
+          "false_correction": 3,
+          "false_estimate": 4,
+          "false_incomplete": 15,
+          "false_missing_item": 9,
+          "false_missing_price": 8,
+          "false_mixed": 3,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 9,
+          "false_rate": 1,
+          "false_share": 20,
+          "review": 49,
+          "wrong_item": 87
+        },
+        "recovered": {
+          "eventMissed": 7,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_other": 2,
+          "false_quote": 1,
+          "false_refund": 1,
+          "review": 9,
+          "wrong_item": 5
+        },
+        "total": 3256
+      },
+      "neural9": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 12,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_missing_price": 9,
+          "false_other": 1,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_rate": 1,
+          "false_share": 7,
+          "review": 17,
+          "wrong_item": 12
+        },
+        "noPersonalAmountProposed": 40,
+        "outcomes": {
+          "correctHold": 2381,
+          "eventMissed": 46,
+          "exact": 649,
+          "false_clarify": 1,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 6,
+          "false_missing_item": 9,
+          "false_missing_price": 16,
+          "false_mixed": 1,
+          "false_other": 3,
+          "false_other_payer": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 6,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 14,
+          "review": 41,
+          "wrong_item": 73
+        },
+        "recovered": {
+          "eventMissed": 4,
+          "false_clarify": 2,
+          "false_correction": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 1,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_quote": 4,
+          "false_share": 2,
+          "review": 5,
+          "wrong_item": 10
+        },
+        "total": 3256
+      },
+      "v10": {
+        "groupTotalProposed": 4,
+        "lost": {
+          "eventMissed": 2,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_incomplete": 4,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_quote": 1,
+          "false_rate": 1,
+          "false_share": 5,
+          "review": 12,
+          "unsupportedNumber": 8,
+          "wrong_item": 12
+        },
+        "noPersonalAmountProposed": 42,
+        "outcomes": {
+          "correctHold": 2378,
+          "eventMissed": 31,
+          "exact": 658,
+          "false_clarify": 3,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_incomplete": 9,
+          "false_missing_item": 9,
+          "false_missing_price": 8,
+          "false_mixed": 2,
+          "false_other": 5,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 8,
+          "false_rate": 1,
+          "false_share": 14,
+          "review": 35,
+          "unsupportedNumber": 12,
+          "wrong_item": 73
+        },
+        "recovered": {
+          "eventMissed": 4,
+          "false_correction": 1,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_other": 3,
+          "false_refund": 1,
+          "review": 7,
+          "wrong_item": 10
+        },
+        "total": 3256
+      },
+      "v7": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 4,
+          "false_clarify": 4,
+          "false_correction": 3,
+          "false_denial": 2,
+          "false_estimate": 10,
+          "false_incomplete": 4,
+          "false_missing_item": 8,
+          "false_missing_price": 22,
+          "false_other": 6,
+          "false_other_payer": 1,
+          "false_plan": 3,
+          "false_question": 1,
+          "false_quote": 6,
+          "false_rate": 1,
+          "false_refund": 3,
+          "review": 53,
+          "wrong_item": 48
+        },
+        "noPersonalAmountProposed": 81,
+        "outcomes": {
+          "correctHold": 2346,
+          "eventMissed": 25,
+          "exact": 610,
+          "false_clarify": 7,
+          "false_correction": 3,
+          "false_denial": 3,
+          "false_estimate": 10,
+          "false_incomplete": 7,
+          "false_missing_item": 15,
+          "false_missing_price": 25,
+          "false_mixed": 1,
+          "false_other": 8,
+          "false_other_payer": 2,
+          "false_plan": 3,
+          "false_question": 1,
+          "false_quote": 9,
+          "false_rate": 1,
+          "false_refund": 4,
+          "false_share": 2,
+          "review": 83,
+          "wrong_item": 91
+        },
+        "recovered": {
+          "eventMissed": 15,
+          "false_correction": 1,
+          "false_estimate": 1,
+          "false_incomplete": 4,
+          "false_missing_item": 2,
+          "false_missing_price": 4,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 7,
+          "review": 10,
+          "unsupportedNumber": 2,
+          "wrong_item": 17
+        },
+        "total": 3256
+      },
+      "v8": {
+        "groupTotalProposed": 3,
+        "lost": {
+          "eventMissed": 7,
+          "false_clarify": 2,
+          "false_correction": 3,
+          "false_denial": 3,
+          "false_estimate": 7,
+          "false_incomplete": 4,
+          "false_missing_item": 6,
+          "false_missing_price": 30,
+          "false_other": 2,
+          "false_other_payer": 4,
+          "false_plan": 2,
+          "false_quote": 7,
+          "false_rate": 2,
+          "false_refund": 3,
+          "false_share": 5,
+          "review": 28,
+          "wrong_item": 32
+        },
+        "noPersonalAmountProposed": 87,
+        "outcomes": {
+          "correctHold": 2338,
+          "eventMissed": 31,
+          "exact": 658,
+          "false_clarify": 5,
+          "false_correction": 3,
+          "false_denial": 4,
+          "false_estimate": 8,
+          "false_incomplete": 8,
+          "false_missing_item": 12,
+          "false_missing_price": 35,
+          "false_other": 3,
+          "false_other_payer": 5,
+          "false_plan": 2,
+          "false_quote": 10,
+          "false_rate": 2,
+          "false_refund": 4,
+          "false_share": 8,
+          "review": 45,
+          "wrong_item": 75
+        },
+        "recovered": {
+          "eventMissed": 16,
+          "false_correction": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 3,
+          "false_missing_price": 2,
+          "false_mixed": 2,
+          "false_other": 5,
+          "false_other_payer": 3,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 6,
+          "review": 12,
+          "unsupportedNumber": 4,
+          "wrong_item": 22
+        },
+        "total": 3256
+      },
+      "v9": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "eventMissed": 1,
+          "false_clarify": 1,
+          "false_correction": 2,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_missing_price": 14,
+          "false_other": 2,
+          "false_quote": 2,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 5,
+          "review": 7,
+          "unsupportedNumber": 8,
+          "wrong_item": 14
+        },
+        "noPersonalAmountProposed": 50,
+        "outcomes": {
+          "correctHold": 2371,
+          "eventMissed": 28,
+          "exact": 667,
+          "false_clarify": 4,
+          "false_correction": 2,
+          "false_denial": 2,
+          "false_estimate": 2,
+          "false_incomplete": 7,
+          "false_missing_item": 9,
+          "false_missing_price": 21,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_quote": 6,
+          "false_rate": 1,
+          "false_refund": 2,
+          "false_share": 13,
+          "review": 32,
+          "unsupportedNumber": 12,
+          "wrong_item": 70
+        },
+        "recovered": {
+          "eventMissed": 8,
+          "false_correction": 1,
+          "false_incomplete": 3,
+          "false_missing_item": 1,
+          "false_mixed": 1,
+          "false_other": 4,
+          "false_other_payer": 2,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 7,
+          "wrong_item": 11
+        },
+        "total": 3256
+      },
+      "verified11": {
+        "groupTotalProposed": 5,
+        "lost": {
+          "eventMissed": 2,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 5,
+          "false_missing_item": 6,
+          "false_missing_price": 2,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_question": 1,
+          "false_rate": 2,
+          "false_share": 6,
+          "review": 11,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 50,
+        "outcomes": {
+          "correctHold": 2361,
+          "eventMissed": 35,
+          "exact": 665,
+          "false_clarify": 3,
+          "false_correction": 2,
+          "false_denial": 3,
+          "false_estimate": 2,
+          "false_incomplete": 12,
+          "false_missing_item": 15,
+          "false_missing_price": 9,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_plan": 1,
+          "false_question": 2,
+          "false_quote": 7,
+          "false_rate": 2,
+          "false_refund": 1,
+          "false_share": 15,
+          "review": 38,
+          "wrong_item": 71
+        },
+        "recovered": {
+          "eventMissed": 5,
+          "false_other_payer": 1,
+          "review": 8,
+          "wrong_item": 1
+        },
+        "total": 3256
+      },
+      "verified12": {
+        "groupTotalProposed": 2,
+        "lost": {
+          "false_denial": 1,
+          "false_incomplete": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_rate": 1,
+          "false_share": 1,
+          "review": 5,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 39,
+        "outcomes": {
+          "correctHold": 2383,
+          "eventMissed": 34,
+          "exact": 664,
+          "false_clarify": 3,
+          "false_correction": 1,
+          "false_denial": 2,
+          "false_estimate": 1,
+          "false_incomplete": 8,
+          "false_missing_item": 11,
+          "false_missing_price": 7,
+          "false_mixed": 2,
+          "false_other": 6,
+          "false_other_payer": 4,
+          "false_question": 1,
+          "false_quote": 7,
+          "false_rate": 1,
+          "false_refund": 1,
+          "false_share": 9,
+          "review": 36,
+          "unsupportedNumber": 4,
+          "wrong_item": 71
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 4,
+          "wrong_item": 1
+        },
+        "total": 3256
+      }
+    },
+    "allPublic12": {
+      "control10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 7,
+          "false_other": 2,
+          "false_question": 1,
+          "false_quote": 1,
+          "false_share": 1,
+          "review": 3,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 24,
+        "outcomes": {
+          "correctHold": 620,
+          "eventMissed": 6,
+          "exact": 62,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 13,
+          "false_other": 4,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 1,
+          "review": 9,
+          "wrong_item": 27
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_estimate": 1,
+          "false_other": 1,
+          "review": 7,
+          "wrong_item": 4
+        },
+        "total": 754
+      },
+      "control11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 3,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 1,
+          "false_question": 1,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 6,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 21,
+        "outcomes": {
+          "correctHold": 624,
+          "eventMissed": 5,
+          "exact": 56,
+          "false_estimate": 4,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 4,
+          "false_question": 1,
+          "false_quote": 5,
+          "false_share": 1,
+          "review": 19,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "review": 6,
+          "wrong_item": 2
+        },
+        "total": 754
+      },
+      "control12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 632,
+          "eventMissed": 8,
+          "exact": 59,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 15,
+          "wrong_item": 22
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 4
+        },
+        "total": 754
+      },
+      "control13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_quote": 1,
+          "review": 1
+        },
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 632,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 4,
+          "review": 22,
+          "wrong_item": 17
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 754
+      },
+      "control9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 13,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 8,
+          "wrong_item": 8
+        },
+        "noPersonalAmountProposed": 29,
+        "outcomes": {
+          "correctHold": 617,
+          "eventMissed": 6,
+          "exact": 43,
+          "false_missing_item": 5,
+          "false_missing_price": 19,
+          "false_other": 3,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 32,
+          "wrong_item": 23
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_estimate": 1,
+          "false_other": 1,
+          "false_quote": 2,
+          "review": 1,
+          "wrong_item": 1
+        },
+        "total": 754
+      },
+      "expanded12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 631,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 16,
+          "wrong_item": 22
+        },
+        "recovered": {
+          "review": 3
+        },
+        "total": 754
+      },
+      "gated13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "review": 1
+        },
+        "noPersonalAmountProposed": 12,
+        "outcomes": {
+          "correctHold": 634,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 22,
+          "wrong_item": 17
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 754
+      },
+      "hybrid11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 631,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 17,
+          "unsupportedNumber": 1,
+          "wrong_item": 21
+        },
+        "recovered": {
+          "review": 3
+        },
+        "total": 754
+      },
+      "hybrid12": {
+        "groupTotalProposed": 0,
+        "lost": {},
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 633,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 21,
+          "wrong_item": 18
+        },
+        "recovered": {},
+        "total": 754
+      },
+      "hybrid13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_quote": 1,
+          "review": 1
+        },
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 632,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 4,
+          "review": 22,
+          "wrong_item": 17
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 754
+      },
+      "joint11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 631,
+          "eventMissed": 9,
+          "exact": 56,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 16,
+          "wrong_item": 23
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 3
+        },
+        "total": 754
+      },
+      "joint13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 1,
+          "review": 1,
+          "wrong_item": 1
+        },
+        "noPersonalAmountProposed": 17,
+        "outcomes": {
+          "correctHold": 628,
+          "eventMissed": 8,
+          "exact": 64,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 9,
+          "false_other": 4,
+          "false_quote": 2,
+          "review": 14,
+          "wrong_item": 18
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_quote": 1,
+          "review": 7,
+          "wrong_item": 2
+        },
+        "total": 754
+      },
+      "neural10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 17,
+        "outcomes": {
+          "correctHold": 628,
+          "eventMissed": 5,
+          "exact": 58,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 13,
+          "wrong_item": 28
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_estimate": 1,
+          "false_missing_price": 1,
+          "review": 5,
+          "wrong_item": 1
+        },
+        "total": 754
+      },
+      "neural9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_missing_price": 7,
+          "false_plan": 1,
+          "false_quote": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 21,
+        "outcomes": {
+          "correctHold": 625,
+          "eventMissed": 8,
+          "exact": 56,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 13,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 15,
+          "wrong_item": 25
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_other": 1,
+          "false_quote": 1,
+          "review": 1,
+          "wrong_item": 3
+        },
+        "total": 754
+      },
+      "v10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 1,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 16,
+        "outcomes": {
+          "correctHold": 629,
+          "eventMissed": 6,
+          "exact": 59,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 14,
+          "unsupportedNumber": 1,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_estimate": 1,
+          "false_missing_price": 1,
+          "false_other": 1,
+          "review": 3,
+          "wrong_item": 2
+        },
+        "total": 754
+      },
+      "v7": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "eventMissed": 2,
+          "false_estimate": 4,
+          "false_missing_item": 5,
+          "false_missing_price": 21,
+          "false_other": 1,
+          "false_quote": 4,
+          "review": 17,
+          "wrong_item": 9
+        },
+        "noPersonalAmountProposed": 35,
+        "outcomes": {
+          "correctHold": 608,
+          "eventMissed": 15,
+          "exact": 33,
+          "false_estimate": 4,
+          "false_missing_item": 8,
+          "false_missing_price": 23,
+          "false_other": 2,
+          "false_quote": 5,
+          "review": 35,
+          "wrong_item": 21
+        },
+        "recovered": {
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 2,
+          "false_quote": 2,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "total": 754
+      },
+      "v8": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 4,
+          "false_estimate": 4,
+          "false_missing_item": 5,
+          "false_missing_price": 28,
+          "false_other": 1,
+          "false_quote": 5,
+          "false_share": 1,
+          "review": 11,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 48,
+        "outcomes": {
+          "correctHold": 595,
+          "eventMissed": 17,
+          "exact": 45,
+          "false_estimate": 5,
+          "false_missing_item": 8,
+          "false_missing_price": 32,
+          "false_other": 2,
+          "false_quote": 7,
+          "false_share": 1,
+          "review": 20,
+          "wrong_item": 22
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 2,
+          "false_quote": 1,
+          "review": 3,
+          "wrong_item": 6
+        },
+        "total": 754
+      },
+      "v9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 12,
+          "false_other": 1,
+          "false_share": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 26,
+        "outcomes": {
+          "correctHold": 619,
+          "eventMissed": 7,
+          "exact": 57,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 18,
+          "false_other": 3,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 16,
+          "unsupportedNumber": 1,
+          "wrong_item": 23
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_other": 1,
+          "false_quote": 1,
+          "review": 1,
+          "wrong_item": 3
+        },
+        "total": 754
+      },
+      "verified11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 15,
+        "outcomes": {
+          "correctHold": 630,
+          "eventMissed": 9,
+          "exact": 59,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 14,
+          "wrong_item": 22
+        },
+        "recovered": {
+          "review": 5
+        },
+        "total": 754
+      },
+      "verified12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 632,
+          "eventMissed": 8,
+          "exact": 59,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 15,
+          "wrong_item": 22
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 4
+        },
+        "total": 754
+      }
+    },
+    "allPublic13": {
+      "control10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 7,
+          "false_other": 2,
+          "false_question": 1,
+          "false_quote": 1,
+          "false_share": 1,
+          "review": 3,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 25,
+        "outcomes": {
+          "correctHold": 652,
+          "eventMissed": 6,
+          "exact": 64,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 13,
+          "false_other": 4,
+          "false_question": 1,
+          "false_quote": 4,
+          "false_share": 1,
+          "review": 12,
+          "wrong_item": 28
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_estimate": 1,
+          "false_other": 1,
+          "review": 7,
+          "wrong_item": 5
+        },
+        "total": 793
+      },
+      "control11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 4,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_other": 1,
+          "false_question": 1,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 6,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 22,
+        "outcomes": {
+          "correctHold": 656,
+          "eventMissed": 5,
+          "exact": 58,
+          "false_estimate": 5,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 4,
+          "false_question": 1,
+          "false_quote": 5,
+          "false_share": 1,
+          "review": 21,
+          "wrong_item": 26
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "review": 7,
+          "wrong_item": 2
+        },
+        "total": 793
+      },
+      "control12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 664,
+          "eventMissed": 8,
+          "exact": 60,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 17,
+          "unsupportedNumber": 1,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 4
+        },
+        "total": 793
+      },
+      "control13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_quote": 2,
+          "review": 1
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 664,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 5,
+          "review": 24,
+          "unsupportedNumber": 1,
+          "wrong_item": 19
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 793
+      },
+      "control9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 13,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 8,
+          "wrong_item": 8
+        },
+        "noPersonalAmountProposed": 29,
+        "outcomes": {
+          "correctHold": 649,
+          "eventMissed": 6,
+          "exact": 45,
+          "false_missing_item": 6,
+          "false_missing_price": 19,
+          "false_other": 3,
+          "false_other_payer": 1,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 34,
+          "wrong_item": 25
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_estimate": 1,
+          "false_other": 1,
+          "false_quote": 2,
+          "review": 1,
+          "wrong_item": 2
+        },
+        "total": 793
+      },
+      "expanded12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 15,
+        "outcomes": {
+          "correctHold": 662,
+          "eventMissed": 8,
+          "exact": 59,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 18,
+          "unsupportedNumber": 1,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "review": 3
+        },
+        "total": 793
+      },
+      "gated13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "review": 1
+        },
+        "noPersonalAmountProposed": 12,
+        "outcomes": {
+          "correctHold": 667,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 24,
+          "unsupportedNumber": 1,
+          "wrong_item": 19
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 793
+      },
+      "hybrid11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 15,
+        "outcomes": {
+          "correctHold": 662,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 19,
+          "unsupportedNumber": 2,
+          "wrong_item": 23
+        },
+        "recovered": {
+          "review": 3
+        },
+        "total": 793
+      },
+      "hybrid12": {
+        "groupTotalProposed": 0,
+        "lost": {},
+        "noPersonalAmountProposed": 13,
+        "outcomes": {
+          "correctHold": 666,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 23,
+          "unsupportedNumber": 1,
+          "wrong_item": 20
+        },
+        "recovered": {},
+        "total": 793
+      },
+      "hybrid13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_quote": 2,
+          "review": 1
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 664,
+          "eventMissed": 8,
+          "exact": 58,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 5,
+          "false_other": 3,
+          "false_quote": 5,
+          "review": 24,
+          "unsupportedNumber": 1,
+          "wrong_item": 19
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 1
+        },
+        "total": 793
+      },
+      "joint11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 15,
+        "outcomes": {
+          "correctHold": 662,
+          "eventMissed": 9,
+          "exact": 57,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 19,
+          "wrong_item": 25
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 3
+        },
+        "total": 793
+      },
+      "joint13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 1,
+          "review": 1,
+          "wrong_item": 1
+        },
+        "noPersonalAmountProposed": 18,
+        "outcomes": {
+          "correctHold": 660,
+          "eventMissed": 8,
+          "exact": 66,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 9,
+          "false_other": 4,
+          "false_quote": 2,
+          "review": 15,
+          "unsupportedNumber": 1,
+          "wrong_item": 20
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "false_quote": 1,
+          "review": 8,
+          "wrong_item": 2
+        },
+        "total": 793
+      },
+      "neural10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_estimate": 2,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 5
+        },
+        "noPersonalAmountProposed": 17,
+        "outcomes": {
+          "correctHold": 661,
+          "eventMissed": 5,
+          "exact": 59,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 16,
+          "wrong_item": 30
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_estimate": 1,
+          "false_missing_price": 1,
+          "review": 5,
+          "wrong_item": 1
+        },
+        "total": 793
+      },
+      "neural9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_price": 7,
+          "false_plan": 1,
+          "false_quote": 1,
+          "false_share": 1,
+          "review": 2,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 22,
+        "outcomes": {
+          "correctHold": 657,
+          "eventMissed": 8,
+          "exact": 57,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 4,
+          "false_missing_price": 13,
+          "false_other": 2,
+          "false_plan": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 17,
+          "wrong_item": 28
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_other": 1,
+          "false_quote": 1,
+          "review": 1,
+          "wrong_item": 3
+        },
+        "total": 793
+      },
+      "v10": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 1,
+          "false_question": 1,
+          "false_share": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 17,
+        "outcomes": {
+          "correctHold": 661,
+          "eventMissed": 6,
+          "exact": 61,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_question": 1,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 16,
+          "unsupportedNumber": 2,
+          "wrong_item": 25
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_estimate": 1,
+          "false_missing_price": 1,
+          "false_other": 1,
+          "review": 3,
+          "wrong_item": 3
+        },
+        "total": 793
+      },
+      "v7": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "eventMissed": 2,
+          "false_estimate": 4,
+          "false_missing_item": 5,
+          "false_missing_price": 21,
+          "false_other": 2,
+          "false_quote": 5,
+          "review": 17,
+          "wrong_item": 10
+        },
+        "noPersonalAmountProposed": 37,
+        "outcomes": {
+          "correctHold": 639,
+          "eventMissed": 15,
+          "exact": 34,
+          "false_estimate": 4,
+          "false_missing_item": 8,
+          "false_missing_price": 23,
+          "false_other": 3,
+          "false_quote": 6,
+          "review": 37,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 4,
+          "false_other": 2,
+          "false_quote": 2,
+          "review": 2,
+          "wrong_item": 3
+        },
+        "total": 793
+      },
+      "v8": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "eventMissed": 4,
+          "false_estimate": 4,
+          "false_missing_item": 6,
+          "false_missing_price": 28,
+          "false_other": 1,
+          "false_other_payer": 1,
+          "false_quote": 6,
+          "false_share": 1,
+          "review": 11,
+          "wrong_item": 7
+        },
+        "noPersonalAmountProposed": 50,
+        "outcomes": {
+          "correctHold": 625,
+          "eventMissed": 17,
+          "exact": 49,
+          "false_estimate": 5,
+          "false_missing_item": 9,
+          "false_missing_price": 32,
+          "false_other": 2,
+          "false_other_payer": 1,
+          "false_quote": 8,
+          "false_share": 1,
+          "review": 21,
+          "wrong_item": 23
+        },
+        "recovered": {
+          "eventMissed": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 2,
+          "false_other": 2,
+          "false_quote": 1,
+          "review": 4,
+          "unsupportedNumber": 1,
+          "wrong_item": 7
+        },
+        "total": 793
+      },
+      "v9": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 12,
+          "false_other": 1,
+          "false_share": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 4
+        },
+        "noPersonalAmountProposed": 27,
+        "outcomes": {
+          "correctHold": 651,
+          "eventMissed": 7,
+          "exact": 59,
+          "false_denial": 1,
+          "false_estimate": 2,
+          "false_missing_item": 5,
+          "false_missing_price": 18,
+          "false_other": 3,
+          "false_quote": 2,
+          "false_share": 1,
+          "review": 17,
+          "unsupportedNumber": 2,
+          "wrong_item": 25
+        },
+        "recovered": {
+          "eventMissed": 2,
+          "false_other": 1,
+          "false_quote": 1,
+          "review": 1,
+          "wrong_item": 4
+        },
+        "total": 793
+      },
+      "verified11": {
+        "groupTotalProposed": 1,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 2,
+          "false_missing_price": 1,
+          "false_share": 1,
+          "review": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 16,
+        "outcomes": {
+          "correctHold": 661,
+          "eventMissed": 9,
+          "exact": 61,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 6,
+          "false_missing_price": 7,
+          "false_other": 3,
+          "false_quote": 3,
+          "false_share": 1,
+          "review": 16,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "review": 6
+        },
+        "total": 793
+      },
+      "verified12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "false_missing_price": 1,
+          "wrong_item": 2
+        },
+        "noPersonalAmountProposed": 14,
+        "outcomes": {
+          "correctHold": 664,
+          "eventMissed": 8,
+          "exact": 60,
+          "false_denial": 1,
+          "false_estimate": 1,
+          "false_missing_item": 5,
+          "false_missing_price": 6,
+          "false_other": 3,
+          "false_quote": 3,
+          "review": 17,
+          "unsupportedNumber": 1,
+          "wrong_item": 24
+        },
+        "recovered": {
+          "false_missing_price": 1,
+          "review": 4
+        },
+        "total": 793
+      }
+    },
+    "public13": {
+      "control10": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_denial": 1,
+          "review": 3,
+          "wrong_item": 1
+        },
+        "recovered": {
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "control11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_estimate": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_estimate": 1,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "recovered": {
+          "review": 1
+        },
+        "total": 39
+      },
+      "control12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 1,
+          "false_denial": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "control13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_quote": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 1,
+          "false_quote": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "control9": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1
+        },
+        "noPersonalAmountProposed": 0,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_missing_item": 1,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "recovered": {
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "expanded12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 31,
+          "exact": 1,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "gated13": {
+        "groupTotalProposed": 0,
+        "lost": {},
+        "noPersonalAmountProposed": 0,
+        "outcomes": {
+          "correctHold": 33,
+          "exact": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "hybrid11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 31,
+          "exact": 1,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "hybrid12": {
+        "groupTotalProposed": 0,
+        "lost": {},
+        "noPersonalAmountProposed": 0,
+        "outcomes": {
+          "correctHold": 33,
+          "exact": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "hybrid13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_quote": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 1,
+          "false_quote": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "joint11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 31,
+          "exact": 1,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "review": 3,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "joint13": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_denial": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {
+          "review": 1
+        },
+        "total": 39
+      },
+      "neural10": {
+        "groupTotalProposed": 0,
+        "lost": {},
+        "noPersonalAmountProposed": 0,
+        "outcomes": {
+          "correctHold": 33,
+          "exact": 1,
+          "review": 3,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "neural9": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 1,
+          "false_denial": 1,
+          "review": 2,
+          "wrong_item": 3
+        },
+        "recovered": {},
+        "total": 39
+      },
+      "v10": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_denial": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 1
+        },
+        "recovered": {
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "v7": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_other": 1,
+          "false_quote": 1,
+          "wrong_item": 1
+        },
+        "noPersonalAmountProposed": 2,
+        "outcomes": {
+          "correctHold": 31,
+          "exact": 1,
+          "false_other": 1,
+          "false_quote": 1,
+          "review": 2,
+          "wrong_item": 3
+        },
+        "recovered": {
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "v8": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_missing_item": 1,
+          "false_other_payer": 1,
+          "false_quote": 1
+        },
+        "noPersonalAmountProposed": 2,
+        "outcomes": {
+          "correctHold": 30,
+          "exact": 4,
+          "false_missing_item": 1,
+          "false_other_payer": 1,
+          "false_quote": 1,
+          "review": 1,
+          "wrong_item": 1
+        },
+        "recovered": {
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "v9": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 2,
+          "false_denial": 1,
+          "review": 1,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {
+          "wrong_item": 1
+        },
+        "total": 39
+      },
+      "verified11": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1,
+          "false_missing_item": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 31,
+          "exact": 2,
+          "false_denial": 1,
+          "false_missing_item": 1,
+          "review": 2,
+          "wrong_item": 2
+        },
+        "recovered": {
+          "review": 1
+        },
+        "total": 39
+      },
+      "verified12": {
+        "groupTotalProposed": 0,
+        "lost": {
+          "false_denial": 1
+        },
+        "noPersonalAmountProposed": 1,
+        "outcomes": {
+          "correctHold": 32,
+          "exact": 1,
+          "false_denial": 1,
+          "review": 2,
+          "unsupportedNumber": 1,
+          "wrong_item": 2
+        },
+        "recovered": {},
+        "total": 39
+      }
+    }
+  },
+  "overrides": {
+    "allLayered12": {
+      "exact": 10,
+      "false_clarify": 1,
+      "false_correction": 3,
+      "false_denial": 1,
+      "false_missing_item": 1,
+      "false_plan": 1,
+      "false_question": 1,
+      "false_quote": 2,
+      "false_refund": 1
+    },
+    "allLayered13": {
+      "exact": 10,
+      "false_clarify": 1,
+      "false_correction": 3,
+      "false_denial": 1,
+      "false_missing_item": 1,
+      "false_plan": 1,
+      "false_question": 1,
+      "false_quote": 3,
+      "false_refund": 1
+    },
+    "allPublic12": {
+      "false_missing_item": 1,
+      "false_quote": 1
+    },
+    "allPublic13": {
+      "false_missing_item": 1,
+      "false_quote": 2
+    },
+    "public13": {
+      "false_quote": 1
+    }
+  },
+  "publicBootstrap": {
+    "hybrid13Minuscontrol13": {
+      "authors": 36,
+      "difference95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0
+        ],
+        "precision": [
+          0.0,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 3951
+    },
+    "hybrid13Minusgated13": {
+      "authors": 36,
+      "difference95": {
+        "accuracy": [
+          -0.08333333333333326,
+          0.0
+        ],
+        "f1": [
+          -0.12698412698412698,
+          0.0
+        ],
+        "precision": [
+          -0.5,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 3845
+    },
+    "hybrid13Minushybrid12": {
+      "authors": 36,
+      "difference95": {
+        "accuracy": [
+          -0.08333333333333326,
+          0.0
+        ],
+        "f1": [
+          -0.12698412698412698,
+          0.0
+        ],
+        "precision": [
+          -0.5,
+          0.0
+        ],
+        "recall": [
+          0.0,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 3845
+    },
+    "hybrid13Minusv9": {
+      "authors": 36,
+      "difference95": {
+        "accuracy": [
+          -0.11111111111111116,
+          0.05405405405405406
+        ],
+        "f1": [
+          -0.5714285714285714,
+          0.11428571428571432
+        ],
+        "precision": [
+          -0.6666666666666667,
+          0.38095238095238093
+        ],
+        "recall": [
+          -0.5714285714285714,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 3943
+    }
+  },
+  "secondReading": {
+    "both": 6,
+    "disagreementIds": [],
+    "exactBoth": 6,
+    "excluded": [],
+    "primary": 6,
+    "secondary": 6,
+    "total": 39,
+    "unanimousOnly": {
+      "control10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 4,
+        "f1": 0.4,
+        "false": 2,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.150039,
+          0.849961
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "control11": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control12": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control13": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control9": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "expanded12": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "gated13": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid11": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid12": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid13": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "joint11": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "joint13": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "neural10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "neural9": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 3
+      },
+      "v10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 4,
+        "f1": 0.4,
+        "false": 2,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.150039,
+          0.849961
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "v7": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 6,
+        "f1": 0.16666666666666666,
+        "false": 5,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.16666666666666666,
+        "precisionWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 3
+      },
+      "v8": {
+        "accuracy": 0.8717948717948718,
+        "captured": 4,
+        "correct": 34,
+        "emitted": 8,
+        "f1": 0.5714285714285714,
+        "false": 4,
+        "held": 30,
+        "missed": 2,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.215216,
+          0.784784
+        ],
+        "recall": 0.6666666666666666,
+        "recallWilson95": [
+          0.299993,
+          0.903229
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "v9": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "verified11": {
+        "accuracy": 0.8461538461538461,
+        "captured": 2,
+        "correct": 33,
+        "emitted": 6,
+        "f1": 0.3333333333333333,
+        "false": 4,
+        "held": 31,
+        "missed": 4,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "verified12": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      }
+    },
+    "versusSecondary": {
+      "control10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 4,
+        "f1": 0.4,
+        "false": 2,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.150039,
+          0.849961
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "control11": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control12": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control13": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "control9": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "expanded12": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "gated13": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid11": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid12": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "hybrid13": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "joint11": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "joint13": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "neural10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 1,
+        "correct": 34,
+        "emitted": 3,
+        "f1": 0.2222222222222222,
+        "false": 2,
+        "held": 33,
+        "missed": 5,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.061492,
+          0.79234
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "neural9": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 5,
+        "f1": 0.18181818181818182,
+        "false": 4,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.2,
+        "precisionWilson95": [
+          0.036224,
+          0.624465
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 3
+      },
+      "v10": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 4,
+        "f1": 0.4,
+        "false": 2,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.150039,
+          0.849961
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "v7": {
+        "accuracy": 0.8205128205128205,
+        "captured": 1,
+        "correct": 32,
+        "emitted": 6,
+        "f1": 0.16666666666666666,
+        "false": 5,
+        "held": 31,
+        "missed": 5,
+        "precision": 0.16666666666666666,
+        "precisionWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 3
+      },
+      "v8": {
+        "accuracy": 0.8717948717948718,
+        "captured": 4,
+        "correct": 34,
+        "emitted": 8,
+        "f1": 0.5714285714285714,
+        "false": 4,
+        "held": 30,
+        "missed": 2,
+        "precision": 0.5,
+        "precisionWilson95": [
+          0.215216,
+          0.784784
+        ],
+        "recall": 0.6666666666666666,
+        "recallWilson95": [
+          0.299993,
+          0.903229
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 1
+      },
+      "v9": {
+        "accuracy": 0.8717948717948718,
+        "captured": 2,
+        "correct": 34,
+        "emitted": 5,
+        "f1": 0.36363636363636365,
+        "false": 3,
+        "held": 32,
+        "missed": 4,
+        "precision": 0.4,
+        "precisionWilson95": [
+          0.117621,
+          0.769276
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "verified11": {
+        "accuracy": 0.8461538461538461,
+        "captured": 2,
+        "correct": 33,
+        "emitted": 6,
+        "f1": 0.3333333333333333,
+        "false": 4,
+        "held": 31,
+        "missed": 4,
+        "precision": 0.3333333333333333,
+        "precisionWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.096771,
+          0.700007
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      },
+      "verified12": {
+        "accuracy": 0.8461538461538461,
+        "captured": 1,
+        "correct": 33,
+        "emitted": 4,
+        "f1": 0.2,
+        "false": 3,
+        "held": 32,
+        "missed": 5,
+        "precision": 0.25,
+        "precisionWilson95": [
+          0.045587,
+          0.699358
+        ],
+        "recall": 0.16666666666666666,
+        "recallWilson95": [
+          0.030053,
+          0.563503
+        ],
+        "required": 6,
+        "total": 39,
+        "wrong": 2
+      }
+    }
+  }
+}
