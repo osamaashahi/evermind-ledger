@@ -39,7 +39,7 @@ def audit():
     refs = {c["id"]: c for c in credits}
     if len(refs) != len(credits):
         raise ValueError("Repeated attribution ID")
-    earlier = [r for name in ("train", "heldout") for r in read_csv(V12.parent/"V3"/(name+".csv"))]
+    earlier = [r for name in ("train", "heldout", "hardware") for r in read_csv(V12.parent/"V3"/(name+".csv"))]
     blocked = {r["repo"].split("/")[0].casefold() for r in earlier}
     authors = {}
     stats = {}

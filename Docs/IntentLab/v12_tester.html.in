@@ -226,7 +226,7 @@ const prompts = {
 function card(text, name, result) {
   const node = byId('card').content.cloneNode(true)
   node.querySelector('h2 span').textContent = name
-  node.querySelector('h2').append(({V9: 'Neural hybrid', V10: 'Hybrid with roles', V11: 'Joint model with verifier', V12: 'Expanded candidates'})[name])
+  node.querySelector('h2').append(({V9: 'Neural hybrid', V10: 'Hybrid with roles', V11: 'Joint model with verifier', V12: 'Hybrid with verifier'})[name])
   const source = node.querySelector('.source')
   const chars = Array.from(text)
   let cursor = 0
