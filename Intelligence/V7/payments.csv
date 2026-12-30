@@ -1,0 +1,458 @@
+id,label,event,ready,item,paid,bill,reason,text
+V7P0001,purchase,1,0,concert tickets,,,missing_price,secured 4 concert tickets on my Visa
+V7P0002,purchase,1,0,ferry tickets,42,,mixed,picked up 2 ferry tickets for €42 total
+V7P0003,purchase,1,1,parking,12.50,,clear,Paid 12.50 for parking by the hospital
+V7P0004,correction,0,0,,,,none,change the last dinner amount from 59 to 52
+V7P0005,purchase,1,1,breakfast,6.80,,clear,6.80 out for breakfast with Dan
+V7P0006,plan,0,0,,,,none,will probably need 40 for petrol later
+V7P0007,purchase,1,1,late fee,15,,clear,bank took 15 as a late fee ugh
+V7P0008,purchase,1,1,milk,2,,clear,milk on the way back £2
+V7P0009,purchase,1,1,laptop stand,"1,099",,clear,"ordered a laptop stand on Flipkart for ₹1,099"
+V7P0010,correction,0,0,,,,none,undo the lunch I just logged
+V7P0011,clarify,1,0,,6.80,,missing_item,card payment of £6.80 went through at 8:15
+V7P0012,quote,0,0,,,,none,hotel offered me 3 nights for 360
+V7P0013,purchase,1,1,monthly pass,99,,clear,paid the transit office $99 for my monthly pass
+V7P0014,quote,0,0,,,,none,website says shipping would be $9.95
+V7P0015,purchase,1,0,new tyres,440,,mixed,bought 4 new tyres for 440 in total
+V7P0016,purchase,1,1,massage,65,,clear,gave her 65 cash for the massage
+V7P0017,purchase,1,1,facial,88,,clear,facial today cost me S$88
+V7P0018,purchase,1,1,broadband,32,,clear,£32 direct debit for broadband cleared
+V7P0019,purchase,1,1,coffee beans,14.80,,clear,paid 14.80 at the roastery for coffee beans
+V7P0020,purchase,1,0,notebooks,,,missing_price,bought a pack of 6 notebooks this afternoon
+V7P0021,purchase,1,1,cloud storage,2.99,,clear,Apple debited me $2.99 for cloud storage
+V7P0022,purchase,1,0,theme park tickets,96,,mixed,"theme park tickets for 3, paid 96 with a 20% discount"
+V7P0023,purchase,1,0,tent,92,,mixed,"discounted from 125, picked the tent up for 92"
+V7P0025,purchase,1,0,parcel delivery,12.70,,mixed,"website quoted 9.30, counter charged 12.70 for parcel delivery"
+V7P0026,correction,0,0,,,,none,"fix my last purchase, it was at Tesco"
+V7P0027,purchase,1,0,dryer repair,140,,mixed,"dryer repair guy said 100 on the phone, ended up charging 140"
+V7P0028,purchase,1,0,toll,,,missing_price,the toll came off my tag at 06:45
+V7P0029,purchase,1,0,running shorts,24,,mixed,bought running shorts at 40% off for €24
+V7P0030,purchase,1,1,ferry,7.60,,clear,caught the ferry home for 7.60
+V7P0031,purchase,1,1,lunch combo,12.49,,clear,lunch combo at Wendy's ran me $12.49
+V7P0032,purchase,1,0,laundry,13,,mixed,"paid 13 for laundry at 7:15, still have 32 in my wallet"
+V7P0033,correction,0,0,,,,none,put yesterday's 180 fuel under travel
+V7P0034,purchase,1,1,sandwich,5.20,,clear,sandwich £5.20 on the train
+V7P0035,purchase,1,1,cheese toastie,4.90,,clear,cheese toastie £4.90 at Pret
+V7P0036,purchase,1,1,hair dye,13,,clear,paid £13 for hair dye
+V7P0037,purchase,1,1,printer ink,42,,clear,that was $42 out of my pocket for printer ink
+V7P0038,purchase,1,1,postage,6.85,,clear,spent £6.85 in postage on that parcel
+V7P0039,purchase,1,1,earrings,780,,clear,picked up earrings from a street vendor for ₹780
+V7P0040,purchase,1,1,piano lesson,45,,clear,Just gave Sal 45 for my piano lesson
+V7P0041,purchase,1,0,gym,29,,mixed,they advertise 19 but gym took 29 off me this morning
+V7P0042,purchase,1,1,bin liners,4,,clear,4 quid bin liners
+V7P0043,question,0,0,,,,none,which day did I pay rent last month?
+V7P0044,purchase,1,0,mechanic,270,,mixed,mechanic guessed 350 yesterday but I settled the bill at 270
+V7P0045,purchase,1,1,Korean barbecue,54.80,,clear,Korean barbecue last night cost me 54.80
+V7P0046,purchase,1,1,black tea,18,,clear,tin of black tea HK$18
+V7P0047,purchase,1,0,chocolates,19.95,,mixed,"spent 19.95 on chocolates, saved 4 with rewards"
+V7P0048,purchase,1,0,nails,45,,mixed,"nails cost 40, tipped as well so paid 45 total"
+V7P0049,quote,0,0,,,,none,"they want 2,800 for the phone repair, still checking around"
+V7P0050,clarify,1,0,,40,,missing_item,I spent 40 this morning
+V7P0051,correction,0,0,,,,none,update the date on the gym payment to June 3
+V7P0052,purchase,1,1,sofa,799,,clear,"finally got the sofa from Ikea, $799"
+V7P0053,question,0,0,,,,none,can I afford a new bike for 320 this month?
+V7P0054,purchase,1,1,pancakes,14,,clear,pancakes for brunch $14
+V7P0055,purchase,1,0,coffee maker,48,,mixed,had a 60 limit and spent 48 on a coffee maker
+V7P0056,purchase,1,1,hotel room,158.20,,clear,hotel room booked and paid €158.20
+V7P0057,purchase,1,0,lunch,,,missing_price,paid for lunch at work
+V7P0058,purchase,1,1,bath towel,15.95,,clear,bath towel from H&M Home 15.95
+V7P0059,purchase,1,1,oil change,74.50,,clear,oil change this afternoon $74.50
+V7P0060,purchase,1,0,live show tickets,96,,mixed,spent $96 on 2 live show tickets
+V7P0061,purchase,1,0,tacos,92,,mixed,"got 3 tacos, MXN 92 altogether"
+V7P0062,purchase,1,0,afternoon flight,320,,mixed,I skipped the 290 red-eye and paid 320 for the afternoon flight
+V7P0063,purchase,1,1,downloadable textbook,52,,clear,paid $52 online for a downloadable textbook
+V7P0064,purchase,1,1,bike service,85,,clear,Put 85 on my credit card for a bike service
+V7P0065,purchase,1,0,TV,399,,mixed,"TV price dropped by £100, bought it for £399"
+V7P0066,purchase,1,0,hotel,117.25,,mixed,the hotel estimated 130 and actually charged 117.25 to my card
+V7P0067,other_payer,0,0,,,,none,my mum spent 36 on flowers
+V7P0068,purchase,1,1,fried chicken,185,,clear,185 spent at Jollibee on fried chicken
+V7P0069,refund,0,0,,,,none,my gym returned the membership fee of 60
+V7P0070,purchase,1,1,cheesecake,6.25,,clear,had a slice of cheesecake for 6.25
+V7P0071,denial,0,0,,,,none,"my $49.99 shoe order failed, no charge"
+V7P0072,purchase,1,1,cooking gas,940,,clear,cooking gas delivered this morning ₹940
+V7P0073,purchase,1,0,chai,20,,mixed,chai 20 on platform 4
+V7P0074,plan,0,0,,,,none,remind me to send 85 for the internet bill on Monday
+V7P0075,purchase,1,1,milk tea,85,,clear,milk tea - 85 php - after work
+V7P0076,denial,0,0,,,,none,skipped the 12 euro taxi and walked
+V7P0077,purchase,1,0,dumplings,13,,mixed,got 6 dumplings for $13
+V7P0078,purchase,1,1,flat tyre repair,800,,clear,flat tyre repair ₹800 :(
+V7P0079,denial,0,0,,,,none,"card declined at the pump for 60, didn't fill up"
+V7P0080,purchase,1,1,eye test,25,,clear,Specsavers took £25 for my eye test
+V7P0081,purchase,1,1,deluxe pedicure,40,,clear,deluxe pedicure 40 euros at the spa
+V7P0082,purchase,1,1,laundry detergent,24,,clear,laundry detergent at Sam's $24
+V7P0083,purchase,1,0,avocados,5.60,,mixed,paid 5.60 for 4 avocados at Woolies
+V7P0084,purchase,1,1,notebook,4.25,,clear,bought a notebook for €4.25 today
+V7P0085,purchase,1,1,fruit bowl,7.45,,clear,paid CAD 7.45 for a fruit bowl downtown
+V7P0086,purchase,1,1,anniversary dinner,135,,clear,anniversary dinner last Sat came to 135
+V7P0087,purchase,1,1,vaccination,42,,clear,my dog's vaccination set me back £42
+V7P0088,purchase,1,0,vet visit,128,,mixed,"vet visit paid 128 on card, they originally said to allow 160"
+V7P0089,purchase,1,1,parking meter,3.50,,clear,fed 3.50 into the parking meter
+V7P0090,purchase,1,1,sunglasses,27,,clear,sunglasses from the beach stall €27
+V7P0091,purchase,1,1,tofu,38,,clear,got tofu for NT$38 at the night market
+V7P0092,purchase,1,1,chicken roll,140,,clear,chicken roll came to ₹140
+V7P0093,purchase,1,0,toll,6.40,,mixed,toll tag balance 21.80 after they took 6.40 for today's crossing
+V7P0094,purchase,1,0,petrol,36.88,,mixed,"petrol pump held 100, actual debit 36.88"
+V7P0095,question,0,0,,,,none,is £80 too much for a haircut?
+V7P0096,purchase,1,1,pizza delivery,21.30,,clear,pizza delivery last night was 21.30
+V7P0097,purchase,1,0,move,460,,mixed,quote from the company 500. paid 460 for the move once everything was done
+V7P0098,purchase,1,0,fuel,51,,mixed,set aside 70 for fuel and ended up using 51 at the pump
+V7P0099,purchase,1,1,metro pass,75,,clear,loaded my metro pass for 75
+V7P0100,purchase,1,1,Spotify Premium,10.99,,clear,Spotify Premium auto renewed for $10.99
+V7P0101,purchase,1,0,taxi,420,,mixed,"taxi driver wanted 500, settled at 420 cash"
+V7P0102,purchase,1,0,concert pass,180,,mixed,"bought a concert pass for £180, now it's going for £250"
+V7P0103,purchase,1,1,school uniform,"1,850",,clear,"school uniform bought for 1,850 pesos"
+V7P0104,plan,0,0,,,,none,planning to spend 50 on groceries after work
+V7P0105,purchase,1,1,GoPro mount,28,,clear,ordered a GoPro mount online $28
+V7P0106,purchase,1,1,dish soap,3.18,,clear,Walmart • dish soap • $3.18
+V7P0107,purchase,1,1,soup,8.95,,clear,little place downstairs charged me 8.95 for soup
+V7P0108,purchase,1,1,dance class,600,,clear,paid 600 to Ravi for dance class
+V7P0109,purchase,1,0,snacks,18.65,,mixed,"spent $18.65 at Target for snacks, balance $93"
+V7P0110,question,0,0,,,,none,was it 200 or 250 for the bus ticket?
+V7P0111,purchase,1,0,mattress,395,,mixed,paid 395 at checkout for a mattress that was 520 in store
+V7P0112,purchase,1,0,bus fare,,,missing_price,paid my bus fare in cash
+V7P0113,purchase,1,0,train ticket,27,,mixed,"paid 27 for the train ticket, would've been 38 without my railcard"
+V7P0114,purchase,1,1,stationery,67,,clear,stationery for the new term cost me 67
+V7P0115,purchase,1,1,bread,2.30,,clear,2.30 spent on bread
+V7P0116,purchase,1,1,socks,9.99,,clear,grabbed a pack of socks for $9.99
+V7P0117,purchase,1,0,spa package,78,,mixed,"gift code took 22 off the spa package, my card got charged 78"
+V7P0118,purchase,1,1,lunch,180,,clear,180 lunch near work
+V7P0119,purchase,1,1,running shoes,97,,clear,£97 left my account for running shoes
+V7P0120,purchase,1,1,museum entry,16,,clear,charged €16 for museum entry
+V7P0121,purchase,1,0,sandwiches,,,missing_price,got 2 sandwiches for the trip
+V7P0122,purchase,1,0,lunch,9.45,,mixed,budget was $12 for lunch and I spent $9.45
+V7P0123,purchase,1,1,linen shirt,40,,clear,bought a linen shirt in the market €40
+V7P0124,purchase,1,0,phone bill,,,missing_price,phone bill's been paid from my debit account
+V7P0125,purchase,1,1,tennis balls,12,,clear,got some tennis balls for €12 at Decathlon
+V7P0126,purchase,1,1,rent,"1,650",,clear,"1,650 went out for June rent"
+V7P0127,purchase,1,0,cab,240,,mixed,Uber showed 310 but I went with a local cab for 240
+V7P0128,purchase,1,1,newspaper,1.20,,clear,my usual newspaper set me back £1.20
+V7P0129,purchase,1,1,orange juice,3.40,,clear,orange juice £3.40 at the café
+V7P0130,purchase,1,0,wheel alignment,70,,mixed,was expecting 95 for wheel alignment and they only took 70
+V7P0131,purchase,1,1,annual dues,300,,clear,paid my annual dues to the club $300
+V7P0132,purchase,1,1,brake pads,160,,clear,brake pads installed for 160 cash
+V7P0133,purchase,1,0,Bolt,8.50,,mixed,Uber estimated £12 so took a Bolt for £8.50
+V7P0134,purchase,1,1,bike lock,22,,clear,splashed out 22 quid on a bike lock
+V7P0135,purchase,1,1,shoe repair,14,,clear,€14 for shoe repair at the cobbler's
+V7P0136,other_payer,0,0,,,,none,Amir covered the entire dinner bill of 90
+V7P0137,purchase,1,0,toothpaste,,,missing_price,bought toothpaste on my way home
+V7P0138,clarify,1,0,,22.50,,missing_item,log the $22.50 I spent at noon
+V7P0139,purchase,1,1,photo prints,9.60,,clear,"picked up photo prints, paid $9.60"
+V7P0140,correction,0,0,,,,none,the coffee entry should say 4.25
+V7P0141,quote,0,0,,,,none,shoes are on display for 89.99 at the mall
+V7P0142,purchase,1,1,wiper blades,26.50,,clear,got wiper blades fitted for £26.50
+V7P0143,purchase,1,1,salad,11,,clear,bought a salad downstairs for 11
+V7P0144,other,0,0,,,,none,earned 450 points at the supermarket
+V7P0145,other_payer,0,0,,,,none,Sam paid £8 for my coffee and cake
+V7P0146,other_payer,0,0,,,,none,my friend paid the full 45 for bowling
+V7P0147,purchase,1,1,stamps,10.20,,clear,post office charged me £10.20 for stamps
+V7P0148,purchase,1,1,rickshaw,75,,clear,took a rickshaw to campus for 75
+V7P0149,purchase,1,1,bagel,3.85,,clear,bagel at Penn Station cost me 3.85
+V7P0150,purchase,1,1,rideshare,24.08,,clear,rideshare charged $24.08 to my Amex this morning
+V7P0151,purchase,1,0,trainers,59.99,,mixed,I paid 59.99 for the trainers using a 15% promo code
+V7P0152,purchase,1,1,orthotics,225,,clear,orthotics finally sorted $225
+V7P0153,purchase,1,1,petrol,67,,clear,"filled up with petrol, AUD 67"
+V7P0154,purchase,1,1,washing powder,8.50,,clear,washing powder $8.50 from Coles on Sunday
+V7P0155,purchase,1,1,wedding gift,200,,clear,sent Nia £200 as a wedding gift
+V7P0156,purchase,1,1,school lunch,6,,clear,school lunch paid 6 AUD
+V7P0157,purchase,1,1,puppy training,95,,clear,puppy training payment of 95 cleared
+V7P0158,quote,0,0,,,,none,the menu lists chicken curry at 210
+V7P0159,purchase,1,0,shoes,,,missing_price,bought a pair of shoes at the outlet
+V7P0160,other_payer,0,0,,,,none,Dev picked up my 180 lunch as a treat
+V7P0161,purchase,1,1,book,12,,clear,picked up a book at the station for 12 euros
+V7P0162,purchase,1,0,water bill,43.72,,mixed,"water bill paid 43.72, new account balance 201.86"
+V7P0163,purchase,1,0,dog walker,,,missing_price,sent the dog walker her payment
+V7P0164,clarify,1,0,,18.55,,missing_item,paid 18.55 at checkout
+V7P0165,purchase,1,1,blue phone case,13.99,,clear,got a blue phone case for £13.99
+V7P0166,refund,0,0,,,,none,hotel sent my 150 deposit back
+V7P0167,plan,0,0,,,,none,set aside €120 for next week's car service
+V7P0168,correction,0,0,,,,none,"delete that 12 for the cab, duplicate"
+V7P0169,purchase,1,1,mutton curry,310,,clear,310 mutton curry via Swiggy
+V7P0170,purchase,1,0,parking,,,missing_price,paid for parking for 2 hours
+V7P0171,purchase,1,0,coffee,,,missing_price,"picked up coffee from Starbucks, forgot the total"
+V7P0172,other,0,0,,,,none,have 3 eggs left in the fridge
+V7P0173,purchase,1,1,pad thai,90,,clear,had pad thai for 90 baht
+V7P0174,purchase,1,1,cat food,26.30,,clear,26.30 spent on cat food at the vet
+V7P0175,purchase,1,1,screen protector,15,,clear,spent 15 on a screen protector at the mall
+V7P0176,purchase,1,0,carpet cleaning,210,,mixed,paid $210 for carpet cleaning after knocking $30 off the quote
+V7P0177,other_payer,0,0,,,,none,Jess bought herself a bag for £55
+V7P0178,purchase,1,0,AA batteries,6.20,,mixed,AA batteries x 8 came to £6.20
+V7P0179,purchase,1,1,visa fee,80,,clear,they collected 80 euros from me for the visa fee
+V7P0180,purchase,1,1,car registration,183,,clear,car registration renewed $183 on card
+V7P0181,purchase,1,0,monthly plan,39.99,,mixed,monthly plan jumped from 34.99 last month to 39.99 charged today
+V7P0182,quote,0,0,,,,none,train ticket showing €42 for next Friday
+V7P0183,purchase,1,1,chicken biryani,280,,clear,280 via GPay for chicken biryani
+V7P0184,purchase,1,1,cat litter,8.70,,clear,cat litter 8.70 from Lidl
+V7P0185,purchase,1,1,plumbing,165,,clear,"that leak's fixed, paid 165 for plumbing"
+V7P0186,purchase,1,0,phone repair,"2,100",,mixed,"phone repair 2,100 at the place by gate 6"
+V7P0187,purchase,1,0,taxi,350,,mixed,taxi back from Terminal 2 took 350 rupees
+V7P0188,purchase,1,1,oyster card top up,20,,clear,oyster card top up £20 at Euston
+V7P0189,purchase,1,1,hair colour,78,,clear,today's hair colour bill came to £78
+V7P0190,refund,0,0,,,,none,got $22 back for the returned shirt
+V7P0191,denial,0,0,,,,none,I didn't spend 30 on pizza yesterday
+V7P0192,purchase,1,1,vet consultation,68,,clear,was charged £68 for the vet consultation
+V7P0193,purchase,1,1,car wash,150,,clear,paid the guy R150 cash for the car wash
+V7P0194,refund,0,0,,,,none,store gave me back €40 for the boots
+V7P0195,purchase,1,0,curry,265,,mixed,used a 75 coupon and paid ₹265 for curry
+V7P0196,purchase,1,1,espresso,2.40,,clear,espresso €2.40 on the way in
+V7P0197,purchase,1,0,guitar,260,,mixed,the guitar was listed at 300 and I bought it for 260 yesterday
+V7P0198,clarify,1,0,,23,,missing_item,"I paid for it already, €23"
+V7P0199,refund,0,0,,,,none,airline refunded me 240 for the cancelled flight
+V7P0200,purchase,1,1,hummus,3.75,,clear,3.75 for hummus from the deli
+V7P0201,purchase,1,0,electricity,,,missing_price,paid for electricity online yesterday
+V7P0202,purchase,1,0,watch,"1,950",,mixed,"asked 2,400 for the watch, gave him 1,950 in the end"
+V7P0203,purchase,1,0,boots,64,,mixed,"boots marked £90, paid £64 in the sale"
+V7P0204,clarify,1,0,,69.40,,missing_item,another debit of 69.40 on my account
+V7P0205,purchase,1,1,home insurance,490,,clear,home insurance went through for €490
+V7P0206,purchase,1,1,tram,3.20,,clear,tapped €3.20 for the tram into town
+V7P0207,purchase,1,0,bag,36,,mixed,"got 20% off that bag at Mango, paid 36"
+V7P0208,purchase,1,0,scooter repair,,,missing_price,"paid the shop for scooter repair, will look up how much"
+V7P0209,purchase,1,0,admission,,,missing_price,paid admission at gate 5
+V7P0210,purchase,1,1,rain jacket,55,,clear,rain jacket €55 in Dublin
+V7P0211,purchase,1,1,bottled water,35,,clear,got bottled water en route for 35
+V7P0212,denial,0,0,,,,none,"nope, no coffee today"
+V7P0213,question,0,0,,,,none,how much did I spend on taxis in May?
+V7P0214,purchase,1,0,rent,,,missing_price,just sent my rent to the landlord
+V7P0215,purchase,1,1,oat latte,5.75,,clear,Dropped $5.75 on an oat latte
+V7P0216,purchase,1,1,replacement key,16,,clear,had a replacement key cut for £16
+V7P0217,clarify,1,0,,850,,missing_item,"paid ₹850 via UPI, can't remember what for"
+V7P0219,clarify,1,0,,59.90,,missing_item,payment sent for that thing we discussed 59.90
+V7P0220,purchase,1,1,cupcakes,32,,clear,ordered a dozen cupcakes for $32
+V7P0221,other,0,0,,,,none,my bank balance is at 650 now
+V7P0222,purchase,1,0,haircut,,,missing_price,just paid the barber for my haircut
+V7P0223,refund,0,0,,,,none,got reimbursed 75 for work travel
+V7P0224,purchase,1,1,wine,17.95,,clear,bottle of wine on my way home 17.95
+V7P0225,purchase,1,0,train ticket,,,missing_price,just bought a train ticket for the 10:40
+V7P0226,purchase,1,0,prescription,17,,mixed,prescription would've cost 90 but insurance made it 17 out of pocket
+V7P0227,purchase,1,0,dinner,,,missing_price,put dinner on my Amex at 9pm
+V7P0228,purchase,1,1,Pilates,26,,clear,Pilates this morning $26
+V7P0229,purchase,1,1,plant pots,31,,clear,spent 31 on plant pots for the balcony
+V7P0230,clarify,1,0,,17,,missing_item,spent £17 on the way back
+V7P0231,denial,0,0,,,,none,was gonna get a £6 sandwich but left empty handed
+V7P0232,purchase,1,1,flowers,28,,clear,28 for flowers for Jess 🌷
+V7P0233,purchase,1,1,sunblock,22.90,,clear,sunblock 22.90 charged to my debit card
+V7P0234,purchase,1,1,coffee grinder,82,,clear,82 for a coffee grinder from Argos
+V7P0235,purchase,1,0,mangoes,240,,mixed,2kg of mangoes came to 240
+V7P0236,purchase,1,1,yoga class,18,,clear,went to a yoga class for $18 this evening
+V7P0237,question,0,0,,,,none,did I already log 17.50 for lunch?
+V7P0238,purchase,1,0,chicken,,,missing_price,bought 2kg of chicken from the butcher
+V7P0239,purchase,1,0,bike tune-up,75,,mixed,shop said a bike tune-up could be 100. My final charge was 75
+V7P0240,purchase,1,1,tuition,"2,450.00",,clear,"2,450.00 transferred for tuition this semester"
+V7P0241,denial,0,0,,,,none,"I haven't bought the laptop yet, still saving up"
+V7P0242,other,0,0,,,,none,just took 80 out of the ATM
+V7P0243,purchase,1,0,mobile data,,,missing_price,purchased 5GB of mobile data
+V7P0244,purchase,1,1,almond milk,4.39,,clear,some almond milk $4.39 today
+V7P0245,purchase,1,0,pasta,12.90,,mixed,ordered pasta for 12.90 instead of the 17.50 steak
+V7P0246,purchase,1,0,haircut,32,,mixed,"paid 32 for a haircut with tip, base was 28"
+V7P0247,purchase,1,0,new sofa,670,,mixed,I paid 670 for the new sofa down from 800
+V7P0248,purchase,1,1,house paint,"2,550",,clear,"bought house paint ₹2,550 from the hardware store"
+V7P0249,purchase,1,1,headphones,69.90,,clear,headphones for 69.90 from JB Hi-Fi
+V7P0250,purchase,1,1,prescription glasses,165,,clear,prescription glasses at Costco $165
+V7P0251,purchase,1,1,painkillers,3.29,,clear,painkillers £3.29 from the chemist
+V7P0252,purchase,1,0,coffee,3.80,,mixed,coffee at 8:30 came to £3.80 with 50p off
+V7P0253,other,0,0,,,,none,shifted 200 from checking into savings
+V7P0254,purchase,1,1,contact lens solution,11.89,,clear,Target run for contact lens solution $11.89
+V7P0255,purchase,1,1,phone top-up,10,,clear,phone top-up £10 done
+V7P0256,quote,0,0,,,,none,barber says a haircut is £18 now
+V7P0257,denial,0,0,,,,none,never paid that 400 parking fine
+V7P0258,purchase,1,1,birthday cake,"1,250",,clear,"Sent the bakery 1,250 for Mum's birthday cake"
+V7P0259,question,0,0,,,,none,how do I track the cost of a shared meal?
+V7P0260,correction,0,0,,,,none,move the £30 pharmacy charge to health please
+V7P0261,purchase,1,0,car service,430,,mixed,"final bill for the car service was 430 paid, quote was 550"
+V7P0262,purchase,1,1,dry cleaning,30,,clear,"dry cleaning picked up, £30 paid"
+V7P0263,purchase,1,1,water refill,25,,clear,water refill 25 at the machine
+V7P0264,purchase,1,1,library fine,4,,clear,cleared a library fine for $4
+V7P0265,purchase,1,0,wifi,,,missing_price,transferred the money for wifi last week
+V7P0266,purchase,1,0,laptop,"68,000",,mixed,"saw the laptop at 72,000 last week, got it today for 68,000"
+V7P0267,other,0,0,,,,none,"got my salary today $2,900"
+V7P0268,purchase,1,1,AC servicing,750,,clear,paid for AC servicing today Rs 750
+V7P0269,purchase,1,1,USB cable,299,,clear,Amazon purchase — USB cable Rs 299
+V7P0270,purchase,1,0,groceries,,,missing_price,I got the groceries at Lidl today
+V7P0271,purchase,1,1,veggie wrap,6,,clear,veggie wrap 6 at the kiosk
+V7P0272,purchase,1,1,passport photos,14,,clear,$14 for passport photos at Walgreens
+V7P0273,purchase,1,1,railcard,30,,clear,renewed my railcard for £30
+V7P0274,purchase,1,1,bike rental,"45,000",,clear,"Grabbed a bike rental in Bali, 45,000 rupiah"
+V7P0275,purchase,1,0,metro card,,,missing_price,topped up my metro card this morning
+V7P0276,denial,0,0,,,,none,that 250 for groceries didn't go through
+V7P0277,purchase,1,1,haircut,23,,clear,barber got 23 quid off me for a haircut
+V7P0278,purchase,1,0,office lunch,11.25,,mixed,office lunch $11.25 @ 12:40
+V7P0279,plan,0,0,,,,none,I'll grab a £4 coffee if the line is short
+V7P0280,purchase,1,0,coat,110,,mixed,"I had 150 to spend on a coat and found one for 110, bought it"
+V7P0281,purchase,1,1,batteries,5,,clear,batteries $5 corner shop
+V7P0282,purchase,1,0,groceries,83.27,,mixed,Saved $14.60 with my loyalty card and paid $83.27 for groceries
+V7P0283,purchase,1,0,insurance,740,,mixed,last year was 670 and I just paid 740 for insurance this year
+V7P0284,purchase,1,0,vacuum,154.99,,mixed,"vacuum went on sale from 199.99, bought at 154.99"
+V7P0285,purchase,1,1,commute,42,,clear,today's commute was 42 rand
+V7P0286,purchase,1,1,airport shuttle,19,,clear,charged 19 euros for the airport shuttle
+V7P0287,question,0,0,,,,none,did the $44 phone charge clear?
+V7P0288,purchase,1,0,milk,,,missing_price,bought 1 litre of milk at the corner shop
+V7P0289,purchase,1,0,laundry,,,missing_price,"laundry paid in coins, no clue how much"
+V7P0290,purchase,1,1,courier,48,,clear,paid R48 to the courier
+V7P0291,purchase,1,0,tickets,47,,mixed,"2 tickets for the gig, €60 online but paid €47 at the door"
+V7P0292,correction,0,0,,,,none,"I meant 1,450 for rent, missed a digit"
+V7P0293,purchase,1,0,car insurance,,,missing_price,car insurance went out of my account today
+V7P0294,purchase,1,0,fuel,,,missing_price,filled up and paid for fuel at pump 8
+V7P0295,purchase,1,0,fan,"2,200",,mixed,"fan at Croma had an MRP of 2,850. paid 2,200 via UPI"
+V7P0296,purchase,1,1,pet sitter,100,,clear,paid the pet sitter 100 for the weekend
+V7P0297,question,0,0,,,,none,what's the total for groceries since the 15th?
+V7P0298,plan,0,0,,,,none,next month I'll get a metro pass for 95
+V7P0299,purchase,1,1,train ticket,34,,clear,Trainline took £34 off my card for a train ticket
+V7P0300,refund,0,0,,,,none,the £6.50 taxi refund came through
+V7P0301,purchase,1,0,tacos,,,missing_price,I bought 3 tacos from that new place
+V7P0302,purchase,1,0,new glasses,,,missing_price,paid in full for my new glasses
+V7P0303,other,0,0,,,,none,found a £10 note in my coat
+V7P0304,purchase,1,0,flight,,,missing_price,my card was debited for the flight to Mumbai
+V7P0305,purchase,1,0,hotel room,,,missing_price,prepaid for the hotel room in Lisbon
+V7P0306,purchase,1,1,delivery fee,65,,clear,paid a delivery fee of 65 by QR
+V7P0307,purchase,1,1,gym membership,49.95,,clear,my gym membership renewed at $49.95
+V7P0308,purchase,1,0,lamp,16,,mixed,old ad said £25 for that lamp but seller let me have it for £16
+V7P0309,other_payer,0,0,,,,none,insurance covered all 300 of the repair
+V7P0310,clarify,1,0,,12.99,,missing_item,just got charged $12.99 on my card
+V7P0311,purchase,1,1,juice,3.90,,clear,juice 3.90 by the gym
+V7P0312,purchase,1,1,guitar strings,10.50,,clear,set of guitar strings cost me 10.50
+V7P0313,purchase,1,1,fruit,11,,clear,got some fruit from the cart for 11
+V7P0314,purchase,1,0,pizza,22,,mixed,had a $5 voucher so only spent $22 on pizza
+V7P0315,purchase,1,1,storage unit,110,,clear,storage unit payment went through $110
+V7P0316,purchase,1,1,toilet paper,16,,clear,16 on toilet paper at Aldi
+V7P0317,purchase,1,0,school shoes,48,,mixed,spent $48 on school shoes after a $10 coupon
+V7P0318,purchase,1,1,paint brushes,19.50,,clear,got a set of paint brushes for 19.50
+V7P0319,purchase,1,0,rent,"1,320",,mixed,"landlord raised rent by 80 this month so I transferred 1,320"
+V7P0320,quote,0,0,,,,none,new gym membership advertised for 25 a month
+V7P0321,purchase,1,1,sparkling water,2,,clear,paid €2 for sparkling water on the train
+V7P0322,purchase,1,1,motorway toll,2.70,,clear,tag charged €2.70 for the motorway toll
+V7P0323,purchase,1,1,swimming goggles,18.90,,clear,swimming goggles at the pool shop 18.90
+V7P0324,purchase,1,1,basketball tickets,110,,clear,basketball tickets bought online 110 CAD
+V7P0325,purchase,1,1,cricket bat,"3,600",,clear,"cricket bat picked up from the shop ₹3,600"
+V7P0326,purchase,1,0,luggage,45,,mixed,"spent €45 on luggage at the airport, online it was only €25"
+V7P0327,purchase,1,1,cake tin,11,,clear,spent $11 on a cake tin at Kmart
+V7P0328,purchase,1,1,ice cream,8,,clear,"took the kids for ice cream, spent 8"
+V7P0329,clarify,1,0,,95,,missing_item,I shelled out R95 earlier
+V7P0330,purchase,1,1,cleaning supplies,39.80,,clear,had to spend 39.80 on cleaning supplies
+V7P0331,purchase,1,0,dinner,55,,mixed,"dinner came to $48 before tip, I paid $55 in all"
+V7P0332,purchase,1,1,medical checkup,74,,clear,card got hit for $74 for a medical checkup
+V7P0333,purchase,1,1,laptop repair,210,,clear,laptop repair cost me $210 all in
+V7P0334,refund,0,0,,,,none,restaurant reversed the duplicate 19 charge today
+V7P0335,purchase,1,1,camping chair,29,,clear,got a camping chair from Bunnings for $29
+V7P0336,purchase,1,1,phone bill,44.90,,clear,phone bill hit today 44.90
+V7P0337,purchase,1,1,optician appointment,55,,clear,optician appointment €55 this afternoon
+V7P0338,clarify,1,0,,4,,missing_item,just paid 4 euros for it
+V7P0339,purchase,1,1,therapy,105,,clear,"therapy this week came out of checking, $105"
+V7P0340,purchase,1,1,childcare,350,,clear,childcare for last week is paid up $350
+V7P0341,purchase,1,1,winter coat,89,,clear,bought myself a winter coat for £89 in town
+V7P0342,purchase,1,1,prayer mat,160,,clear,picked up a prayer mat for 160 in town
+V7P0343,purchase,1,1,cappuccino,"3,80",,clear,"cappuccino €3,80 in Milan"
+V7P0344,purchase,1,1,lemonade,7,,clear,7 dirhams went on lemonade
+V7P0345,clarify,1,0,,38,,missing_item,spent 38 while I was out
+V7P0346,purchase,1,1,hostel bed,25,,clear,hostel bed paid in cash 25 euros
+V7P0347,purchase,1,1,visa renewal,275,,clear,spent AED 275 on visa renewal
+V7P0348,purchase,1,1,heating oil,620,,clear,"tank filled yesterday, heating oil cost £620"
+V7P0349,purchase,1,1,shampoo,4.65,,clear,Boots charged me £4.65 for shampoo
+V7P0350,quote,0,0,,,,none,just got a quote for 450 to replace my windscreen
+V7P0351,purchase,1,1,electricity,"2,380",,clear,"paid 2,380 pesos for electricity this morning"
+V7P0352,purchase,1,1,snacks,36.50,,clear,snacks for the road 36.50 MYR
+V7P0353,purchase,1,1,fitness tracker,149,,clear,paid $149 for a fitness tracker at Best Buy
+V7P0354,plan,0,0,,,,none,"need to pay 1,350 rent tomorrow"
+V7P0355,purchase,1,1,aftershave,32.50,,clear,aftershave from Superdrug £32.50
+V7P0356,purchase,1,1,hot dog,5,,clear,blew $5 on a hot dog at the game
+V7P0357,purchase,1,1,sourdough,7,,clear,sourdough from the market $7
+V7P0358,purchase,1,1,masala dosa,110,,clear,masala dosa at Udupi Rs. 110
+V7P0359,purchase,1,1,tip,9,,clear,left the driver a $9 tip
+V7P0360,purchase,1,1,swim lessons,90,,clear,just transferred 90 for the kids' swim lessons
+V7P0361,purchase,1,1,diesel,58.44,,clear,€58.44 diesel just now at Shell
+V7P0362,purchase,1,1,mobile data,500,,clear,paid ₦500 for mobile data
+V7P0363,purchase,1,1,Dinner,83,,clear,Dinner at Koko came to $83 on my Visa
+V7P0364,purchase,1,0,phone screen repair,89,,mixed,shop quoted 120 for phone screen repair but charged me 89
+V7P0365,purchase,1,0,hot chocolate,4.70,,mixed,hot chocolate @ 8am — $4.70
+V7P0366,purchase,1,1,school fees,"18,000",,clear,"school fees sorted for the term KSh 18,000"
+V7P0367,purchase,1,1,fried rice,9,,clear,9 bucks on fried rice for lunch
+V7P0368,purchase,1,1,antibiotics,240,,clear,spent 240 rupees at Apollo on antibiotics
+V7P0369,purchase,1,1,eggs,3.49,,clear,dozen eggs $3.49
+V7P0370,purchase,1,1,coffee,4,,clear,plz add 4 for coffee
+V7P0371,plan,0,0,,,,none,going to book that flight for 285 on payday
+V7P0372,purchase,1,1,house cleaning,120,,clear,paid Mei 120 for house cleaning yesterday
+V7P0373,purchase,1,1,bubble tea,5.90,,clear,bubble tea S$5.90 Chinatown
+V7P0374,purchase,1,0,rice,690,,mixed,690 paid for 10 kg rice
+V7P0375,other_payer,0,0,,,,none,the hotel paid 25 for our cab to the station
+V7P0376,purchase,1,1,fuel,"3,000",,clear,"put 3,000 of fuel in the car"
+V7P0377,correction,0,0,,,,none,remove the extra grocery entry from Sunday
+V7P0378,plan,0,0,,,,none,might buy a 700 rupee shirt tonight
+V7P0379,clarify,1,0,,300,,missing_item,paid 300 in cash yesterday
+V7P0380,purchase,1,0,shirt,700,,mixed,"shirt was tagged 999, walked away with it for ₹700"
+V7P0381,purchase,1,1,suit alterations,60,,clear,"settled up with the tailor for suit alterations, 60"
+V7P0382,other_payer,0,0,,,,none,"company paid for my flight, $420"
+V7P0383,denial,0,0,,,,none,they waived the $20 late fee so I paid nothing
+V7P0384,other,0,0,,,,none,add milk and tea to my shopping list
+V7P0385,purchase,1,1,soap,55,,clear,soap 55 at Shoprite
+V7P0386,purchase,1,1,phone charger,19,,clear,phone charger for $19 from the airport shop
+V7P0387,purchase,1,0,cab,,,missing_price,"took a cab back, paid cash, lost my receipt"
+V7P0388,purchase,1,1,beard trim,12,,clear,beard trim £12 cash
+V7P0389,purchase,1,1,local SIM,250,,clear,grabbed a local SIM in Bangkok for 250
+V7P0390,purchase,1,1,flight,267,,clear,booked and paid £267 for my flight to Edinburgh
+V7P0391,question,0,0,,,,none,how many coffees have I bought this week?
+V7P0392,purchase,1,1,chocolate biscuits,2.15,,clear,£2.15 on chocolate biscuits from Tesco
+V7P0393,purchase,1,1,snow removal,70,,clear,paid the neighbour $70 for snow removal
+V7P0394,purchase,1,1,snow boots,130,,clear,snow boots for Ellie $130
+V7P0395,purchase,1,1,cold brew,4.25,,clear,4.25 cold brew before my shift
+V7P0396,purchase,1,0,movie tickets,,,missing_price,paid for 3 movie tickets last night
+V7P0397,clarify,1,0,,49,,missing_item,just spent another $49
+V7P0398,purchase,1,1,smoothie,6.50,,clear,6.50 gone on a smoothie already
+V7P0399,purchase,1,0,desk,130,,mixed,desk listed for 175 on Marketplace. I got it for 130
+V7P0400,purchase,1,1,extra baggage,50,,clear,they got me for 50 at check-in for extra baggage
+V7P0401,purchase,1,1,lawn mowing,45,,clear,45 sent to Pete for lawn mowing
+V7P0402,purchase,1,0,washing machine,,,missing_price,bought a washing machine on Saturday
+V7P0403,purchase,1,1,house deposit,"3,200",,clear,"3,200 paid to the agent for the house deposit"
+V7P0404,purchase,1,0,eye drops,,,missing_price,stopped by Boots and bought eye drops
+V7P0405,purchase,1,1,laundry,8,,clear,8 bucks for laundry today
+V7P0406,purchase,1,0,ice cream,,,missing_price,bought ice cream after school at 3:15
+V7P0407,plan,0,0,,,,none,I'm thinking of getting the $69 headphones
+V7P0408,purchase,1,1,bus ticket,48,,clear,spent 48 on a bus ticket to KL
+V7P0409,purchase,1,0,cat carrier,35,,mixed,"cat carrier bought for 35 down from 50, paid by card"
+V7P0410,purchase,1,1,paper towels,10.40,,clear,10.40 paper towels from the warehouse
+V7P0411,purchase,1,1,jeans,42,,clear,bought a pair of jeans for 42 at Zara
+V7P0412,purchase,1,0,office supplies,,,missing_price,I spent some money on office supplies
+V7P0413,refund,0,0,,,,none,"Amazon credited 1,200 to my card for the broken fan"
+V7P0414,purchase,1,1,window cleaning,40,,clear,window cleaning done for 40 cash
+V7P0415,purchase,1,0,gas bill,,,missing_price,settled my gas bill
+V7P0416,purchase,1,1,party decorations,33,,clear,party decorations cost us 33 and I paid it all
+V7P0417,purchase,1,1,burger,7.99,,clear,just had a burger at Five Guys $7.99
+V7P0418,purchase,1,0,pet food,29.50,,mixed,pet food was 35 before discounts. I paid 29.50
+V7P0419,purchase,1,1,Water bill,56.08,,clear,Water bill debited 56.08 today
+V7P0420,purchase,1,0,noodles,65,,mixed,"took 200 cash with me, spent 65 on noodles"
+V7P0421,other,0,0,,,,none,the bus gets here at 7:45
+V7P0422,refund,0,0,,,,none,Swiggy refund received ₹230
+V7P0423,purchase,1,1,sushi,"1,780",,clear,"sushi in Shibuya was ¥1,780"
+V7P0424,purchase,1,1,internet bill,"1,499",,clear,"internet bill paid thru UPI 1,499"
+V7P0425,purchase,1,0,dry cleaning,21,,mixed,dry cleaning used to be £16 but I got charged £21 today
+V7P0426,quote,0,0,,,,none,Uber estimate from here to the airport is 34
+V7P0427,purchase,1,1,airport parking,55,,clear,paid 55 at the exit for airport parking
+V7P0428,purchase,1,1,dental cleaning,115,,clear,dental cleaning today was $115 out of pocket
+V7P0429,purchase,1,1,movie rental,4.99,,clear,4.99 on a movie rental last night
+V7P0430,purchase,1,0,oil change,49,,mixed,Dealership estimate was 85 for an oil change but another garage did it for 49
+V7P0431,purchase,1,0,Netflix,,,missing_price,Netflix charged my card again today
+V7P0432,purchase,1,0,dog food,36,,mixed,"bought 2 bags of dog food, $36 total"
+V7P0433,purchase,1,1,ramen,980,,clear,had ramen in Tokyo today ¥980
+V7P0434,purchase,1,1,work gloves,8.99,,clear,Amazon took 8.99 for work gloves
+V7P0435,purchase,1,1,dog grooming,72,,clear,just tapped $72 at Petco for dog grooming
+V7P0436,purchase,1,1,train fare,2.95,,clear,Oyster deducted 2.95 for train fare
+V7P0437,purchase,1,1,coconut water,60,,clear,60 cash for coconut water
+V7P0438,clarify,1,0,,"1,200",,missing_item,"1,200 came out of my bank for something"
+V7P0439,purchase,1,1,bus fare,3,,clear,there goes another £3 in bus fare
+V7P0440,purchase,1,0,flowers,26,,mixed,skipped the fancy 40 bouquet and bought flowers for 26
+V7P0441,purchase,1,1,boiler service,105,,clear,boiler service has just been paid £105
+V7P0442,purchase,1,0,air conditioner repair,180,,mixed,They quoted 230 for air conditioner repair but I paid 180 after talking them down
+V7P0443,purchase,1,1,floor mats,39,,clear,floor mats for my car came to $39
+V7P0444,purchase,1,1,skin cream,17,,clear,"skin cream at duty free, paid 17"
+V7P0445,clarify,1,0,,113,,missing_item,I put 113 on my credit card last night
+V7P0446,purchase,1,1,groceries,103.06,,clear,weekly groceries @ Costco $103.06
+V7P0447,clarify,1,0,,130,,missing_item,they took 130 from me in the end
+V7P0449,purchase,1,1,exam fee,175,,clear,exam fee paid online USD 175
+V7P0450,purchase,1,1,car battery,"4,900",,clear,"Just shelled out 4,900 for a car battery"
+V7P0451,purchase,1,1,car insurance,135.60,,clear,135.60 came out today for car insurance
+V7P0452,purchase,1,1,pho,15,,clear,paid $15 for pho after the meeting
+V7P0453,purchase,1,1,trainers,64.99,,clear,grabbed trainers for £64.99 online
+V7P0454,purchase,1,0,earbuds,55,,mixed,"chose the earbuds at $55 over the $80 ones, paid already"
+V7P0455,purchase,1,1,Netflix,15.49,,clear,Netflix billed me 15.49 again
+V7P0456,clarify,1,0,,75,,missing_item,that ended up costing me 75
+V7P0457,purchase,1,1,maths tutoring,80,,clear,80 out today for maths tutoring
+V7P0458,other_payer,0,0,,,,none,dad got groceries for 110 on his own card
+V7P0459,purchase,1,0,parking,7,,mixed,"parking at lot 3 cost me $7, glad I skipped the $20 valet"
+V7P0460,purchase,1,1,car rental,280,,clear,car rental paid upfront for the weekend €280

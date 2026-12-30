@@ -1,0 +1,417 @@
+id,label,event,ready,item,paid,bill,reason,text
+V7S0001,purchase,1,0,drinks,14,63,share,We spent £63 on drinks. Mine came to £14 and I paid by card.
+V7S0002,purchase,1,1,scissors,4,,clear,"Bought scissors at the craft store, cost me 4"
+V7S0003,clarify,1,0,,53.28,,missing_item,Charged $53.28 to my card for this
+V7S0004,plan,0,0,,,,none,Budgeted 250 for camping gear this summer
+V7S0005,clarify,1,0,Thanksgiving groceries,,187.66,share,"Thanksgiving groceries split among us cousins, total 187.66"
+V7S0006,purchase,1,1,wrap,10,,clear,Lunch alone at work was 10 for a wrap
+V7S0007,purchase,1,0,Airbnb,145,580,share,I covered 145 on our Airbnb which was 580 all inclusive
+V7S0008,purchase,1,1,library card,5,,clear,paid for my own library card 5
+V7S0009,purchase,1,1,arcade games,41,,clear,Picked up the full tab for the group's arcade games 41.
+V7S0010,question,0,0,,,,none,Is 200 a lot to spend on a mattress?
+V7S0011,purchase,1,0,candy,3,9,share,3 dollars from me toward 9 worth of candy
+V7S0012,purchase,1,0,kebab,19.50,39,share,We split up the 39 kebab check and I got 19.50 on my card.
+V7S0013,clarify,1,0,jerseys,,200,share,Our club split $200 for jerseys and I sent my share yesterday
+V7S0014,clarify,1,0,cleaning fee,,75,share,A bunch of us covered the cleaning fee together — $75
+V7S0015,clarify,1,0,Septic tank service,,360,share,"Septic tank service bill 360, paid jointly w downstairs unit"
+V7S0016,purchase,1,0,streaming subscription,4.50,18,share,I sent 4.50 for my share of the 18 streaming subscription.
+V7S0017,purchase,1,1,padlock,9,,clear,9 euros spent on a padlock
+V7S0018,purchase,1,1,swim pass,130,,clear,Bought a family swim pass for 130 myself
+V7S0019,clarify,1,0,,6.80,,missing_item,Got the usual for 6.80
+V7S0020,clarify,1,0,parking fine,,86,share,took care of my end of that 86 parking fine
+V7S0021,clarify,1,0,Strawberries,,,rate,Strawberries bought for 9 per kilo
+V7S0022,purchase,1,0,catering,50,240,share,Kicked in $50 toward the $240 catering charge.
+V7S0023,clarify,1,0,Car wash,,,estimate,Car wash cost me around 15 I think
+V7S0024,purchase,1,0,ferry fare,18,,share,Me and Kay split the ferry fare and I paid 18 for myself
+V7S0025,question,0,0,,,,none,How much was my part of the lunch bill?
+V7S0026,clarify,1,0,water bill,,82.41,share,just split this month's water bill of $82.41
+V7S0027,purchase,1,1,breakfast,35,,clear,"I treated the folks next door to breakfast, spent 35"
+V7S0028,purchase,1,0,photo prints,18.90,56.80,share,"Our photo prints were 56.80 at the kiosk, I swiped for 18.90."
+V7S0029,purchase,1,0,nachos,7,19.95,share,"Pool hall nachos were 19.95 for the platter, I ponied up 7"
+V7S0030,clarify,1,0,sandwich,,,estimate,Grabbed a sandwich for just under 10
+V7S0031,purchase,1,1,windshield,89,,clear,89 to replace my windshield today
+V7S0032,purchase,1,0,Uber,26,,share,I covered 26 as my share of the Uber
+V7S0033,plan,0,0,,,,none,I should pay the $55 phone bill before Monday
+V7S0034,clarify,1,0,rent,,1600,share,"We split rent this month, 1600 in all"
+V7S0035,purchase,1,0,tailgate party,90,,share,90 paid as my share of the tailgate party
+V7S0036,purchase,1,0,lobster,70,175,share,175 split on lobster. My card got charged 70.
+V7S0037,clarify,1,0,plumber,,300,share,I split a 300 plumber invoice with my landlord.
+V7S0038,clarify,1,0,art supplies,,,estimate,Spent upwards of 80 on art supplies
+V7S0039,purchase,1,0,Dog sitter,60,135,share,Dog sitter got 135 in total. I gave her 60 of that.
+V7S0040,purchase,1,1,Fence paint,32,,clear,Fence paint bought for £32 at the hardware store
+V7S0041,purchase,1,1,parking permit,50,,clear,"A parking permit for myself was 50, just paid"
+V7S0042,clarify,1,0,electric bill,,219,share,electric bill was 219 this time around. Flatmates and I split it.
+V7S0043,purchase,1,1,lemonade,19.80,,clear,"I bought everyone lemonade, my tab was 19.80"
+V7S0044,clarify,1,0,taxi fare,,33,share,paid my piece of a 33 taxi fare
+V7S0045,clarify,1,0,museum passes,,184,share,I shared the cost of our 184 museum passes with my aunt.
+V7S0046,clarify,1,0,microwave,,115,share,Nora and I split the costs on a new microwave (115).
+V7S0047,purchase,1,0,tennis court fee,14,28,share,total tennis court fee 28 — paid 14 on my end
+V7S0048,clarify,1,0,candles,,,rate,I bought 3 candles at 6 per candle.
+V7S0049,other_payer,0,0,,,,none,Dad took care of the bill for 220
+V7S0050,purchase,1,1,bouquet,24.50,,clear,I got a bouquet for Mom 24.50
+V7S0051,purchase,1,1,painting,38,,clear,Bought a painting from a street vendor for €38.
+V7S0052,purchase,1,0,projector,84,,share,"Went in with some friends on a projector, cost me 84"
+V7S0053,purchase,1,0,phone plan,23,,share,23 came out of my account for my piece of the phone plan
+V7S0054,question,0,0,,,,none,Could we split the hotel cost?
+V7S0055,purchase,1,0,fair tickets,12,,share,I split the fair tickets with my cousins and paid 12 for mine.
+V7S0056,purchase,1,1,Gas,40,,clear,"Gas 40, just me on this trip"
+V7S0057,clarify,1,0,admission,,25,share,split cost of admission to the park w Mia 25 total
+V7S0058,purchase,1,1,wine,61,,clear,Yesterday I footed the whole wine bill €61.
+V7S0059,clarify,1,0,kayak,,410,share,"Bought a kayak with Will, 410 paid jointly."
+V7S0060,purchase,1,0,Pizza,7,,share,Pizza in the park. I paid for my slice of the bill £7.
+V7S0061,other_payer,0,0,,,,none,Laila's card got charged 35 for gas
+V7S0062,clarify,1,0,referee fee,,40,share,Our team shared the referee fee of 40. Everyone's paid up.
+V7S0063,purchase,1,0,wedding present,100,260,share,put down 100 on our joint wedding present of 260
+V7S0064,clarify,1,0,jacket,,,estimate,Paid close to 90 for a jacket
+V7S0065,purchase,1,0,Karaoke,25,132,share,Karaoke cost us 132. I threw in 25.
+V7S0066,clarify,1,0,,63,,missing_item,I spent €63 over there
+V7S0067,purchase,1,0,dim sum,28,106,share,"My end was 28 paid via Venmo. Group total 106, all for dim sum."
+V7S0068,purchase,1,0,dessert,4.30,,share,We shared the dessert and I paid 4.30 for my half
+V7S0069,clarify,1,0,,77,,missing_item,That cost me a grand total of 77
+V7S0070,purchase,1,0,refrigerator,400,600,share,"Of the 600 we spent on the refrigerator, I paid 400."
+V7S0071,purchase,1,0,cab ride,9,31,share,9 out of my pocket on a 31 cab ride
+V7S0072,purchase,1,0,lunch,22,141.60,share,"team lunch total 141.60, I put in 22 including tip"
+V7S0073,clarify,1,0,hearing aid,,1299,share,We all paid for grandpa's hearing aid together. 1299.
+V7S0074,purchase,1,0,Gutter cleaning,80,160,share,"Gutter cleaning was 160, I paid 80 as agreed with the other tenant"
+V7S0075,clarify,1,0,,9.50,,missing_item,9.50 I paid on the way in
+V7S0076,purchase,1,0,ski equipment rental,95,325,share,My 95 went toward the $325 ski equipment rental
+V7S0077,clarify,1,0,sandwich platter,,14,share,went halfsies on a 14 sandwich platter
+V7S0078,purchase,1,1,Dog grooming,55,,clear,Dog grooming set me back 55
+V7S0079,clarify,1,0,gift,,50,share,"All square on the group gift, £50 between the lot of us"
+V7S0080,purchase,1,1,phone bill,156,,clear,"I covered the family phone bill myself this time, 156"
+V7S0081,question,0,0,,,,none,Did I give you 20 for gas?
+V7S0082,other_payer,0,0,,,,none,My sister spent 125 on concert tickets
+V7S0083,clarify,1,0,dinner,,89,share,"dinner came to £89 between us, settled up"
+V7S0084,purchase,1,0,router,35,120,share,My contribution to our new router was 35 out of 120.
+V7S0085,purchase,1,1,boat trip,90,,clear,paid for the entire boat trip for us. 90 total
+V7S0086,purchase,1,1,Tea,16,,clear,"Tea for everyone, I covered all 16 of it"
+V7S0087,question,0,0,,,,none,Is that 28 a head for brunch?
+V7S0088,question,0,0,,,,none,When do I pay the 120 for the class?
+V7S0089,purchase,1,0,rehearsal space,60,,share,paid my half on the rehearsal space 60
+V7S0090,purchase,1,0,birthday brunch,23.70,,share,my slice of the birthday brunch bill came to 23.70 and I tapped to pay
+V7S0091,clarify,1,0,fence repairs,,470,share,"470 fence repairs, went halves with next door"
+V7S0092,purchase,1,0,utility bill,38.45,,share,My cut of the utility bill was 38.45 which I've paid
+V7S0093,clarify,1,0,blender,,75,share,got a blender with my housemates. We split the £75 price.
+V7S0094,purchase,1,0,flowers,20,,share,My brother and I bought flowers together. I put up 20.
+V7S0095,question,0,0,,,,none,Have I paid you back for the 45 concert ticket?
+V7S0096,purchase,1,1,bus pass,28,,clear,bought a bus pass 28
+V7S0097,clarify,1,0,lunch,,,estimate,Spent approximately 13.50 on lunch today
+V7S0098,purchase,1,1,museum tickets,44,,clear,I covered both our museum tickets for 44. My treat!
+V7S0099,clarify,1,0,baby blanket,,48,share,we both paid toward a 48 baby blanket as a gift
+V7S0100,purchase,1,0,Boat fuel,33.55,67.10,share,"Boat fuel split — full 67.10, paid 33.55 myself"
+V7S0101,purchase,1,1,Luggage fee,45,,clear,Luggage fee 45 paid at check in
+V7S0102,clarify,1,0,charity donation,,150,share,charity donation of 150 made jointly by me and my folks
+V7S0103,purchase,1,1,photographer,320,,clear,I hired a photographer for 320 and paid her in full.
+V7S0104,purchase,1,0,laundromat,4.25,8.50,share,"I paid 4.25 at the laundromat for my part, whole load 8.50"
+V7S0105,purchase,1,1,ice cream,14,,clear,"I took the kids for ice cream, all on me 14"
+V7S0106,purchase,1,1,Pool entry,8,,clear,Pool entry paid 8 just for myself
+V7S0107,purchase,1,0,curry,15.90,,share,"We went Dutch on curry, 15.90 from me"
+V7S0108,clarify,1,0,sushi,,97,share,Last night's sushi was 97 all told. We split the check.
+V7S0109,purchase,1,0,books,22,65,share,"My part of 65 spent on books was 22, just paid it"
+V7S0110,plan,0,0,,,,none,Saving £300 for a new bike
+V7S0111,clarify,1,0,concert tickets,,,rate,We got concert tickets at 75 apiece
+V7S0112,other_payer,0,0,,,,none,They covered all $160 for the hotel
+V7S0113,purchase,1,0,dinner,42,,share,"went halves on dinner, paid 42 myself"
+V7S0114,purchase,1,0,motel room,40,79,share,We split a motel room that ran $79. I paid 40 of it.
+V7S0115,clarify,1,0,buffet,,,rate,paid $25 a head for buffet
+V7S0116,clarify,1,0,ramen,,76,share,Paid my portion of the 76 ramen tab at last
+V7S0117,purchase,1,0,Pest control,220,440,share,"Pest control 440, I split that with my neighbor and paid 220."
+V7S0118,clarify,1,0,Skate rental,,35,share,Shared costs at the rink. Skate rental came to 35 between all of us.
+V7S0119,purchase,1,0,surf lesson,65,195,share,"$195 group surf lesson, spent $65 myself"
+V7S0120,clarify,1,0,,22,,missing_item,22 spent earlier
+V7S0121,clarify,1,0,telescope,,350,share,Three of us went in on a telescope for 350.
+V7S0122,purchase,1,0,concert tickets,32,96,share,"Sent Fran my 32 for concert tickets, 96 total"
+V7S0123,clarify,1,0,road tolls,,29,share,We covered the $29 road tolls between us on the drive here
+V7S0124,clarify,1,0,Cat litter,,,estimate,Cat litter was roughly 18 last time I bought it
+V7S0125,clarify,1,0,Taxi,,,estimate,Taxi cost me 20 give or take a few
+V7S0126,clarify,1,0,oysters,,39,share,We went thirds on oysters today €39 on the receipt
+V7S0127,plan,0,0,,,,none,I'd like to get a lamp under 40
+V7S0128,clarify,1,0,wine,,28,share,"wine w/ the neighbors 28, we went halves"
+V7S0129,other_payer,0,0,,,,none,"I didn't pay for parking, the driver paid 9."
+V7S0130,plan,0,0,,,,none,I intend to cover the whole 75 for dinner
+V7S0131,other_payer,0,0,,,,none,Her groceries cost her 54
+V7S0132,clarify,1,0,villa,,680,share,two families shared the 680 villa cost
+V7S0133,clarify,1,0,bouquet,,90,share,I put money toward the 90 bouquet we gave Pam.
+V7S0134,purchase,1,0,locker,2,,share,"Shared a locker, my contribution £2"
+V7S0135,clarify,1,0,DJ,,375,share,"we each put some cash down for the DJ, fee was 375"
+V7S0136,plan,0,0,,,,none,I still need to send 35 for the cab
+V7S0137,purchase,1,0,Car wash,6.25,,share,"Car wash for our van, paid my portion 6.25"
+V7S0138,purchase,1,0,gelato,8.50,,share,I kicked in 8.50 for the group's gelato
+V7S0139,clarify,1,0,books,,,estimate,Probably spent 25 on books today
+V7S0140,clarify,1,0,pizza,,21.50,share,"Shared the pizza bill, 21.50 total"
+V7S0141,purchase,1,1,barber,25,,clear,I gave the barber 25 including a tip
+V7S0142,purchase,1,1,lunch,27,,clear,Treated Nia to lunch for 27
+V7S0143,clarify,1,0,,56,,missing_item,It came to 56 on my debit card.
+V7S0144,clarify,1,0,,8.40,,missing_item,Sent her 8.40 for it this morning
+V7S0145,other_payer,0,0,,,,none,"Our coffees were on Mia, 13 total"
+V7S0146,clarify,1,0,couch,,260,share,we each paid half on a $260 couch
+V7S0147,clarify,1,0,concert tickets,,145,share,"concert tickets ran us 145, went Dutch with Mel"
+V7S0148,clarify,1,0,bench,,95,share,Sibling group bought a bench for Dad. I chipped in too. Total £95.
+V7S0149,clarify,1,0,Parking,,,rate,Parking cost me £3 an hour.
+V7S0150,clarify,1,0,mattress,,500,share,me + Jo paid for a mattress together yesterday $500 total
+V7S0151,purchase,1,0,Chinese food,13,29,share,Just split the Chinese food tab with Rob. 29 altogether and I put down 13.
+V7S0152,purchase,1,0,movers,180,,share,Paid my half of the movers in full today. 180.
+V7S0153,clarify,1,0,shuttle,,48,share,We shared a shuttle to the airport and split the €48 fare.
+V7S0154,purchase,1,0,taxi,9,,share,Gave Bea £9 to cover my share of the taxi.
+V7S0155,clarify,1,0,,90,,missing_item,Bought that for £90
+V7S0156,purchase,1,0,property tax,210,840,share,Paid my brother 210 for my end of property tax this year. Gross 840.
+V7S0157,purchase,1,0,doughnuts,4,,share,Everyone chipped in for doughnuts and I handed over 4
+V7S0158,purchase,1,0,pancakes,9.80,41.80,share,We got pancakes for 41.80. I put in 9.80.
+V7S0159,clarify,1,0,diesel,,,rate,paid 2.10 a litre for diesel
+V7S0160,purchase,1,0,balloons,8,26,share,"paid 8 into a collection for balloons, 26 in the end"
+V7S0161,question,0,0,,,,none,What do I owe for last night's drinks?
+V7S0162,purchase,1,0,Breakfast,17,48,share,"Breakfast bill €48, paid my €17 bit"
+V7S0163,purchase,1,0,train tickets,31.20,98.70,share,"I totaled up our train tickets, 98.70 for the lot, and sent my 31.20 over."
+V7S0164,purchase,1,1,spa day,110,,clear,A solo spa day set me back 110
+V7S0165,clarify,1,0,salmon,,,rate,"Just got back from buying salmon, 12 a pound"
+V7S0166,clarify,1,0,Uber,,32,share,Uber 32 overall / split four ways
+V7S0167,clarify,1,0,laundry service,,31,share,Shared a laundry service with Sid and split the 31 invoice
+V7S0168,clarify,1,0,parking,,7.20,share,"£7.20 total for parking, we both paid"
+V7S0169,clarify,1,0,hotel room,,124.99,share,split hotel room 124.99 last night
+V7S0170,question,0,0,,,,none,Which of us bought the cake for £19?
+V7S0171,purchase,1,0,repairs,150,,share,Dad covered the bulk of the repairs but I gave him 150 toward them
+V7S0172,clarify,1,0,repair bill,,635,share,"I paid a portion of the repair bill, full price was 635"
+V7S0173,clarify,1,0,party decorations,,43,share,"Joined the others in paying for party decorations, €43 altogether."
+V7S0174,other_payer,0,0,,,,none,The office paid the 80 for catering
+V7S0175,clarify,1,0,snacks,,47.50,share,We pooled 47.50 to buy snacks for camp
+V7S0176,clarify,1,0,dinner,,,estimate,I spent about 20 on dinner
+V7S0177,clarify,1,0,curtains,,,estimate,We got curtains for nearly 50
+V7S0178,purchase,1,0,cruise,620,1240,share,"we paid 1240 for the cruise, I got my share of 620 out of the way today"
+V7S0179,purchase,1,0,table tennis,5,20,share,Just paid 5 towards the 20 for table tennis
+V7S0180,clarify,1,0,tapas,,36.80,share,€36.80 tapas and everyone paid a share including me
+V7S0181,clarify,1,0,,26,,missing_item,bought some stuff 26
+V7S0182,purchase,1,0,broadband,14,,share,my third of broadband 14 via bank transfer
+V7S0183,purchase,1,1,skateboard wheels,36,,clear,Charged 36 to my own card for skateboard wheels
+V7S0184,clarify,1,0,coffee maker,,119.95,share,I helped pay the 119.95 for the office coffee maker.
+V7S0185,clarify,1,0,ski hire,,,rate,I paid 24 per day for ski hire
+V7S0186,clarify,1,0,,11,,missing_item,I just handed over 11
+V7S0187,clarify,1,0,brunch,,101.40,share,"101.40 on brunch for the table, divided evenly"
+V7S0188,purchase,1,0,cheese board,20,62,share,"We grabbed a 62 cheese board, 20 was my contribution"
+V7S0189,clarify,1,0,dumplings,,22,share,"I split 22 worth of dumplings with Jen, half each in cash"
+V7S0190,clarify,1,0,,80,,missing_item,Paid an extra 80 for the other one
+V7S0191,clarify,1,0,,29.99,,missing_item,29.99 out of my account to pay for that one
+V7S0192,purchase,1,0,chicken wings,14.75,29.50,share,"We split chicken wings, total was 29.50, I paid 14.75"
+V7S0193,clarify,1,0,,17,,missing_item,Paid him 17 in cash
+V7S0194,clarify,1,0,Copying,,,rate,Copying ran me 15 cents per page
+V7S0195,other_payer,0,0,,,,none,My friend paid the whole 84 for dinner
+V7S0196,clarify,1,0,firewood,,60,share,"firewood 60 a load, we got one load and shared the payment"
+V7S0197,clarify,1,0,bouncy castle hire,,225,share,paid part of the $225 bouncy castle hire
+V7S0198,purchase,1,0,Taxi van,15,75,share,"Taxi van cost 75, sent my share 15 just now"
+V7S0199,plan,0,0,,,,none,Might get the 12 dollar sandwich later
+V7S0200,clarify,1,0,car rental,,414,share,"We're even now on the car rental, 414 for the week split across our group."
+V7S0201,clarify,1,0,takeout,,64.75,share,The whole takeout order was 64.75. I paid my bit.
+V7S0202,clarify,1,0,,30,,missing_item,Just spent 30 again
+V7S0203,clarify,1,0,cab,,42,share,We split a $42 cab home.
+V7S0204,clarify,1,0,barbecue,,91,share,"Friends and I each tossed money in for a barbecue, final tally 91"
+V7S0205,clarify,1,0,Fuel,,67,share,"Fuel for the trip came to 67, which I split with Pat."
+V7S0206,purchase,1,0,Burgers,15.60,34.20,share,Burgers £34.20 between us | my payment £15.60
+V7S0207,clarify,1,0,,40,,missing_item,I spent 40 while I was out
+V7S0208,purchase,1,0,cleaner,45,90,share,Paid £45 for my half of the £90 cleaner bill
+V7S0209,clarify,1,0,groceries,,166,share,166 for groceries split with Sam
+V7S0210,clarify,1,0,,230,,missing_item,I went ahead and paid the 230
+V7S0211,purchase,1,0,tour guide,54,180,share,"€54 paid by me to the tour guide, we paid €180 as a group."
+V7S0212,purchase,1,1,tissues,1.25,,clear,bought tissues £1.25
+V7S0213,clarify,1,0,Flight,,,estimate,Flight was in the neighborhood of 420
+V7S0214,clarify,1,0,,15,,missing_item,"15 for that, already paid"
+V7S0215,purchase,1,0,steak dinner,18,54,share,I paid 18 of our $54 steak dinner.
+V7S0216,clarify,1,0,therapy,,,rate,Paid 50 per visit for therapy
+V7S0217,purchase,1,1,uniforms,100,,clear,Just paid 100 to sponsor the whole team's uniforms
+V7S0218,purchase,1,0,pastries,9.80,,share,"9.80 for my bit of pastries, settled up with the others"
+V7S0219,purchase,1,0,horse riding,50,145,share,50 was what I put in for horse riding. It came to 145 for everyone.
+V7S0220,clarify,1,0,boat rental,,280,share,"We all kicked in for the boat rental yesterday, 280 flat."
+V7S0221,purchase,1,0,craft supplies,17,90,share,I contributed 17 out of a total 90 spent on craft supplies
+V7S0222,purchase,1,0,Rent,875,2100,share,"Rent is 2100 for the whole apartment, I transferred 875 this morning"
+V7S0223,purchase,1,0,alcohol,14,,share,We're all squared up on alcohol. 14 out of my pocket
+V7S0224,purchase,1,0,Taxi,10,21.90,share,"Taxi was 21.90, I covered 10 in cash"
+V7S0225,purchase,1,1,Football tickets,175,,clear,"Football tickets for me and my son, I paid the full 175"
+V7S0226,purchase,1,0,firecrackers,20,,share,20 put in by me for firecrackers with the guys
+V7S0227,clarify,1,0,groceries,,,estimate,Paid somewhere between 60 and 70 for groceries
+V7S0228,purchase,1,1,snacks,27.51,,clear,I got all the snacks for the road 27.51 on my card alone
+V7S0229,clarify,1,0,haircut,,,estimate,Paid 40ish for the haircut
+V7S0230,clarify,1,0,gas bill,,71.23,share,I paid some of the gas bill. The household total this time was 71.23.
+V7S0231,plan,0,0,,,,none,I owe Lucy 15 for my share of lunch
+V7S0232,purchase,1,0,rent,700,,share,my part of rent 700 sent
+V7S0233,clarify,1,0,tip,,18,share,We all paid into the tip pot. 18 bucks in there at the end.
+V7S0234,purchase,1,1,haircut,22,,clear,I paid 22 for my haircut yesterday.
+V7S0235,purchase,1,0,parking,3.50,,share,I reimbursed Gemma 3.50 for my share of parking.
+V7S0236,purchase,1,0,watch,80,260,share,"80 from me and the rest from my sister for Dad's watch, full price 260"
+V7S0237,purchase,1,0,train fare,42.60,,share,I paid 42.60 toward the family train fare and mum took care of the balance.
+V7S0238,clarify,1,0,,7,,missing_item,Got those for 7 yesterday
+V7S0239,purchase,1,0,retirement gift,40,,share,Several of us went together on a retirement gift. I gave 40.
+V7S0240,clarify,1,0,Netflix,,16.99,share,"split the Netflix charge, 16.99 total"
+V7S0241,purchase,1,1,hiking poles,49.95,,clear,I spent 49.95 on hiking poles
+V7S0242,purchase,1,1,hot pot,92,,clear,I got the whole check for hot pot 92
+V7S0243,purchase,1,0,pest treatment,70,,share,"Roommates and I just paid for pest treatment, my payment was 70"
+V7S0244,purchase,1,0,yard work,35,,share,"Our house split the yard work, I paid 35"
+V7S0245,purchase,1,0,cricket tickets,16,48,share,"£48 for cricket tickets for the family, gave Dad £16 for mine."
+V7S0246,purchase,1,0,popcorn,7.50,15,share,7.50 was my share of the popcorn and I paid it. 15 total.
+V7S0247,purchase,1,0,wedding fund,100,,share,As my part of the wedding fund I put 100 in the envelope.
+V7S0249,purchase,1,0,champagne,25,,share,"we pooled for champagne, put down 25 myself"
+V7S0250,purchase,1,1,cloud storage renewal,4.99,,clear,4.99 cloud storage renewal came off my card
+V7S0251,purchase,1,0,internet service,27.94,,share,"27.94 for my share of the family internet service, paid today."
+V7S0252,clarify,1,0,,42,,missing_item,I bought both for 42
+V7S0253,purchase,1,0,Spotify plan,5,,share,Settled my quarter of the Spotify plan for 5
+V7S0254,plan,0,0,,,,none,About to order a computer for 890
+V7S0255,purchase,1,1,seafood platter,72,,clear,Just settled the whole seafood platter bill myself £72.
+V7S0256,purchase,1,0,ice cream,6.75,24.30,share,"6.75 paid for my part of ice cream, receipt total 24.30"
+V7S0257,plan,0,0,,,,none,We'll split the fare when we get there
+V7S0258,clarify,1,0,postage,,,estimate,I reckon I paid £16 or so for postage.
+V7S0259,purchase,1,0,gym membership,48,96,share,the gym membership for both of us came to 96 and I covered 48 this morning
+V7S0260,purchase,1,1,flowers,19,,clear,Bought my roommate flowers 19
+V7S0261,clarify,1,0,moving truck rental,,167.10,share,We split moving truck rental this weekend. The final charge was 167.10.
+V7S0262,purchase,1,0,Wedding cake,175,350,share,"Wedding cake cost £350 altogether, I paid £175 of that."
+V7S0263,question,0,0,,,,none,Did Ben pay his share of rent yet?
+V7S0264,plan,0,0,,,,none,Planning to buy shoes for 85
+V7S0265,purchase,1,0,groceries,55,,share,"Just paid into our shared groceries for this week, 55"
+V7S0266,purchase,1,0,tacos,11,44,share,"$44 worth of tacos for us, I dropped 11 on the table"
+V7S0267,purchase,1,1,annual dues,80,,clear,"My annual dues were deducted today, 80"
+V7S0268,purchase,1,1,ramen,7,,clear,Paid 7 for ramen for myself
+V7S0269,purchase,1,0,salad bar,15,45,share,The salad bar bill was 45 total for our group and my part cost 15 paid.
+V7S0270,purchase,1,1,houseplant,12,,clear,Got myself a houseplant for 12
+V7S0271,purchase,1,0,milk,5,,share,chipped in 5 for office milk
+V7S0272,clarify,1,0,storage unit,,240,share,"My brother and I just paid off our storage unit, total 240"
+V7S0273,clarify,1,0,wedding photographer,,2100,share,2100 wedding photographer deposit between the two of us. Paid.
+V7S0274,purchase,1,1,ferry crossing,120,,clear,I paid for everybody's ferry crossing at 120 all in
+V7S0275,clarify,1,0,bowling,,88,share,all four of us split the 88 bowling tab
+V7S0276,question,0,0,,,,none,Was the full 85 charged to my card for parking?
+V7S0277,purchase,1,1,running shoes,72,,clear,Bought myself some running shoes £72
+V7S0278,clarify,1,0,festival tent,,225,share,£225 festival tent bill shared equally by us
+V7S0279,plan,0,0,,,,none,Going to spend about 90 on groceries
+V7S0280,purchase,1,0,camping gear,100,420,share,group camping gear 420 / me 100 paid
+V7S0281,plan,0,0,,,,none,I'll pay my half of rent on Friday
+V7S0282,clarify,1,0,camera,,,estimate,Paid in the ballpark of 450 for my camera
+V7S0283,purchase,1,0,tent,70,159,share,"Bought a tent with Jules for 159, 70 from me"
+V7S0284,clarify,1,0,mangoes,,,rate,Got mangoes at 2 each
+V7S0285,purchase,1,1,prescription glasses,145,,clear,145 in cash for my own prescription glasses
+V7S0286,purchase,1,1,dentist,275,,clear,275 paid to the dentist for me alone
+V7S0287,clarify,1,0,tea,,,rate,Got several boxes of tea at £5 a box
+V7S0288,purchase,1,0,massage,65,,share,Had a group massage booking. My share was paid at the front desk for 65.
+V7S0289,purchase,1,1,notebook,3.75,,clear,Paid for a notebook with the last 3.75 in my wallet
+V7S0290,other_payer,0,0,,,,none,Evan bought me flowers for 35
+V7S0291,purchase,1,1,massage,85,,clear,A massage for me this afternoon $85 paid
+V7S0292,purchase,1,0,paint,50,210,share,The group spent 210 on paint. I fronted 50 of it.
+V7S0293,purchase,1,1,taxi,26,,clear,"The taxi was my treat, paid the driver 26."
+V7S0294,clarify,1,0,dry cleaning,,68,share,Ari and I split a 68 dry cleaning bill today
+V7S0295,purchase,1,0,golf,31,,share,"I shared a round of golf with Joe, we split the cost and I paid 31"
+V7S0296,purchase,1,0,Lunch,17,,share,"Lunch with the committee, split evenly. I spent 17."
+V7S0297,purchase,1,0,damage deposit,450,,share,paid my end of the damage deposit on the flat $450
+V7S0298,plan,0,0,,,,none,Putting aside 24 for parking tomorrow
+V7S0299,clarify,1,0,printer paper,,,rate,Bought printer paper $8 per ream
+V7S0300,purchase,1,0,Childcare,225,,share,Childcare cost me 225 this week after the split
+V7S0301,purchase,1,0,power bill,91,182,share,Our 182 power bill is settled now. My payment was 91
+V7S0302,purchase,1,0,nursery fees,360,,share,"Shared nursery fees with my ex, sent over my 360"
+V7S0303,purchase,1,1,burger,17,,clear,Took myself out for a burger and spent 17
+V7S0304,clarify,1,0,studio time,,320,share,"The band and I chipped in for studio time, 320 for the whole session."
+V7S0305,clarify,1,0,Wine tasting,,144,share,Wine tasting 144 group ticket paid for together
+V7S0306,clarify,1,0,school supplies,,132,share,"I matched Kay's contribution for school supplies, came to 132 all up"
+V7S0307,purchase,1,0,pasta,30,79,share,I paid the first 30 of our 79 pasta order and Dan got the rest
+V7S0308,purchase,1,1,yoga mat,33,,clear,paid 33 for my new yoga mat
+V7S0309,clarify,1,0,lunch,,56,share,"went Dutch, lunch for two was 56"
+V7S0310,purchase,1,1,balloons,13,,clear,"I bought balloons for the party, 13 and I'm covering it all"
+V7S0311,clarify,1,0,raffle tickets,,,rate,"We bought raffle tickets, a buck each"
+V7S0312,clarify,1,0,oil change,,,estimate,I forgot the receipt but I think my oil change was about 55
+V7S0313,purchase,1,0,cab fare,6,,share,"I got my part of the cab fare, 6 bucks"
+V7S0314,clarify,1,0,,48,,missing_item,I settled up with Kai for 48
+V7S0315,clarify,1,0,comic books,,,rate,I bought a few comic books for 4 each
+V7S0316,clarify,1,0,vet bill,,128,share,Just covered part of that $128 vet bill
+V7S0317,purchase,1,0,wine flight,12,,share,"Split a wine flight with Sarah, mine was €12 paid"
+V7S0318,purchase,1,0,Toll,5,10,share,Toll for the bridge 10 total. I put in 5.
+V7S0319,clarify,1,0,,120,,missing_item,Just paid another 120 at the counter
+V7S0320,purchase,1,0,pool,20,78,share,I pitched in 20 to get the kids a 78 pool
+V7S0321,clarify,1,0,lodging,,,rate,Paid $45 a night for lodging
+V7S0322,clarify,1,0,dentist visit,,,estimate,My last dentist visit was something like $120
+V7S0323,clarify,1,0,mechanic,,,estimate,I gave the mechanic a little over 300
+V7S0324,clarify,1,0,,32,,missing_item,"I got it, 32 all in"
+V7S0325,purchase,1,0,gas,32,,share,32 was my contribution for gas
+V7S0326,question,0,0,,,,none,Who paid the 35 for takeaway?
+V7S0327,purchase,1,1,rent,950,,clear,I just paid the full 950 for rent on my place
+V7S0328,purchase,1,0,office space,230,750,share,"I just wired my 230 for our shared office space, which costs 750 overall."
+V7S0329,purchase,1,0,insurance,190,430,share,"430 insurance premium between us, I've paid my 190."
+V7S0330,clarify,1,0,tea,,27,share,"kicked in on the office tea order, total came to 27"
+V7S0331,clarify,1,0,crab boil,,155,share,We went in together on a $155 crab boil
+V7S0332,purchase,1,0,chicken,8,,share,"Split a bucket of chicken, paid 8 on my end."
+V7S0333,clarify,1,0,campsite,,52,share,Paid my cut of the campsite fees. Receipt says 52 for our party.
+V7S0334,purchase,1,1,cab fare,34,,clear,covered our cab fare myself 34
+V7S0335,clarify,1,0,Dance class,,100,share,Dance class for couples 100 split with partner
+V7S0336,other_payer,0,0,,,,none,Taxi £12 on Ben today
+V7S0337,purchase,1,0,souvenirs,9,,share,I gave my sister 9 for my bit of the souvenirs
+V7S0338,purchase,1,0,car service,72,188,share,I picked up 72 of the 188 we owed for car service
+V7S0339,purchase,1,0,Cat food,22,,share,"Cat food joint order, I put 22 in"
+V7S0340,purchase,1,0,Heating oil,114.58,,share,Heating oil — my portion paid today $114.58
+V7S0341,purchase,1,0,movie tickets,12.50,50,share,"My portion of movie tickets is paid, 12.50 on a 50 purchase"
+V7S0342,clarify,1,0,dessert,,19,share,Shared dessert bill came to $19. We split it down the middle.
+V7S0343,purchase,1,1,screen wash,6.90,,clear,6.90 at the petrol station for screen wash
+V7S0344,clarify,1,0,coffees,,,rate,I grabbed 4 coffees €3 each
+V7S0345,clarify,1,0,,5,,missing_item,5 quid spent on something downtown
+V7S0346,other_payer,0,0,,,,none,They all split the 95 for pizza without me
+V7S0347,purchase,1,1,bowling,68.50,,clear,I took care of all 68.50 for bowling tonight
+V7S0348,clarify,1,0,grill,,130,share,the guys & I pooled 130 for a used grill
+V7S0349,clarify,1,0,golf,,,rate,I paid for golf at 35 per person
+V7S0350,clarify,1,0,spa voucher,,65,share,Me and my sister both contributed to the £65 spa voucher.
+V7S0351,purchase,1,1,swimming lessons,240,,clear,Just paid in full for swimming lessons for the twins 240
+V7S0352,purchase,1,0,Patio furniture,200,450,share,Patio furniture was 450 with tax and I gave Em 200 to cover my share
+V7S0353,purchase,1,0,raffle tickets,10,,share,threw in some cash for the raffle tickets — my bit £10
+V7S0354,purchase,1,0,liquor,24,64,share,I did 24 by card on the 64 liquor run
+V7S0355,purchase,1,1,sushi,54,,clear,"Dinner was on me, 54 for sushi for both of us."
+V7S0356,other_payer,0,0,,,,none,The landlord paid 480 for the plumber
+V7S0357,clarify,1,0,coffee,,,estimate,Bought coffee for 4 or 5 bucks
+V7S0358,clarify,1,0,tiles,,,rate,Got the tiles at 2.50 a square foot
+V7S0359,purchase,1,0,bus rental,20,,share,put 20 towards the school bus rental with the other parents
+V7S0360,purchase,1,0,electrician,85,245,share,"My share of the electrician fee was 85 paid, whole invoice 245"
+V7S0361,purchase,1,0,van hire,16,96,share,gave Lee 16 for my part of the van hire (total 96)
+V7S0362,purchase,1,1,champagne,78,,clear,I sprang for champagne for all of us. $78.
+V7S0363,purchase,1,1,headlamp,26.49,,clear,Grabbed a headlamp 26.49 before we left
+V7S0364,purchase,1,0,lodging,125,,share,"We split lodging over the weekend, it cost me 125"
+V7S0365,purchase,1,1,mattress topper,95,,clear,That mattress topper cost me 95 delivered
+V7S0366,purchase,1,0,picnic,16,,share,I put in 16 for our picnic.
+V7S0367,clarify,1,0,parking,,,estimate,paid 9 or maybe 11 for parking
+V7S0368,plan,0,0,,,,none,Our hotel will cost 170 a night
+V7S0369,purchase,1,0,graduation gift,30,150,share,"Of a £150 graduation gift, £30 came from me."
+V7S0370,question,0,0,,,,none,Should I buy this $50 dress?
+V7S0371,clarify,1,0,bus charter,,950,share,We divided the bus charter cost of 950 equally and paid the driver.
+V7S0372,purchase,1,0,fire pit,75,,share,The fire pit was a joint purchase with the neighbors and I spent 75 on my end
+V7S0373,purchase,1,0,Florist,110,320,share,Florist invoice came in at 320. Paid my share of 110 today.
+V7S0374,clarify,1,0,train fare,,,estimate,somewhere around €75 spent on train fare
+V7S0375,clarify,1,0,,14,,missing_item,I did pay 14 yesterday after all
+V7S0377,clarify,1,0,,199,,missing_item,My payment of 199 went through
+V7S0378,purchase,1,0,Charcuterie plate,11.75,,share,"Charcuterie plate shared, paid 11.75 for my part"
+V7S0379,clarify,1,0,lumber,,92,share,Dad and I shared the $92 charge for lumber
+V7S0380,clarify,1,0,Christmas lights,,84,share,"Christmas lights cost us 84, I shared the expense with both neighbors"
+V7S0381,purchase,1,1,puzzle,10,,clear,10 I paid for a puzzle for my niece
+V7S0382,purchase,1,0,carpet cleaner,42,84,share,"Maya and I went halves on a carpet cleaner, paid 42 each for 84 total."
+V7S0383,purchase,1,0,Fare,19,38,share,"Fare for the ferry 38, two of us split it and I paid 19"
+V7S0384,clarify,1,0,,65,,missing_item,Spent 65 on the thing from yesterday
+V7S0385,other_payer,0,0,,,,none,"My boss treated us to drinks, he paid 60"
+V7S0386,clarify,1,0,WiFi,,54.00,share,"Divided the WiFi cost with my roommate, 54.00 on the invoice."
+V7S0387,purchase,1,0,food delivery,25,75,share,"Of the 75 food delivery charge, I got 25 and they paid the balance"
+V7S0389,clarify,1,0,chairs,,,rate,I rented chairs for the party at 4.25 each
+V7S0390,purchase,1,0,pizza,12,38,share,"pizza cost us 38, 12 out of my wallet"
+V7S0391,other_payer,0,0,,,,none,Mom picked up my 28 lunch tab.
+V7S0392,purchase,1,0,Escape Room,19,,share,"sent my part to Jamie for the Escape Room, 19"
+V7S0393,purchase,1,1,electricity bill,112.86,,clear,I paid our whole electricity bill of 112.86 this month
+V7S0394,purchase,1,0,donuts,6,16,share,I paid 6 toward donuts for the meeting (box cost 16).
+V7S0395,purchase,1,1,hotel room,109,,clear,I spent $109 on a single hotel room
+V7S0396,purchase,1,1,car hire,137.45,,clear,"Weekend car hire for one, paid 137.45"
+V7S0397,purchase,1,0,cake,6,22,share,I chipped in 6 for a $22 cake at work
+V7S0398,clarify,1,0,airfare,,740,share,My wife and I each paid part of the 740 airfare.
+V7S0399,purchase,1,0,fireworks,21,84,share,"The 84 for fireworks got split between our houses, 21 paid by me"
+V7S0400,clarify,1,0,necklace,,179,share,We teamed up to buy Mom a necklace for 179.
+V7S0401,purchase,1,1,bagels,13.50,,clear,"On my way home I got bagels for the whole gang, 13.50 out of my pocket"
+V7S0402,purchase,1,0,tip,3,,share,"Covered my share of tip in cash, 3"
+V7S0403,clarify,1,0,cake,,30,share,"I chipped in for the birthday cake, it cost 30 altogether"
+V7S0404,purchase,1,1,restaurant bill,85.60,,clear,Picked up the entire restaurant bill for 85.60
+V7S0405,purchase,1,1,bike,65,,clear,Got my bike serviced for £65
+V7S0407,purchase,1,0,bar tab,27,111,share,27 of the 111 bar tab was paid on my debit
+V7S0408,clarify,1,0,drinks,,,estimate,I dropped maybe $30 on drinks
+V7S0409,clarify,1,0,van,,,rate,"I paid by the mile for the van, 0.50 a mile."
+V7S0410,clarify,1,0,Tennis coaching,,,rate,"Tennis coaching yesterday, paid at a rate of 60/hr"
+V7S0411,purchase,1,1,brakes,285,,clear,got the brakes fixed for 285 cash
+V7S0412,clarify,1,0,beer,,24,share,"24 beer tab, settled half each."
+V7S0413,purchase,1,0,Beach house,290,,share,"Beach house split w friends, transferred my $290."
+V7S0414,clarify,1,0,locker,,8,share,Pool day! locker cost 8 between me and Jay
+V7S0415,question,0,0,,,,none,Can you cover the 14 for the cab?
+V7S0416,purchase,1,0,pen,75,,share,I pitched in 75 to get the boss a pen
+V7S0417,clarify,1,0,fabric,,,rate,I bought fabric for 7.50 per yard
+V7S0418,purchase,1,0,minigolf,12,60,share,Just settled 12 out of 60 for minigolf
+V7S0419,question,0,0,,,,none,How much have I spent on groceries?
+V7S0420,clarify,1,0,seedlings,,180,share,I contributed to the 180 spent on seedlings for our garden
