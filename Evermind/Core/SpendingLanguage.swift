@@ -10,7 +10,7 @@ enum SpendingLanguage {
     private static let openers: Set<String> = [
         "who", "how", "what", "when", "which", "where", "why", "what's", "whats", "when's",
         "did", "have", "has", "is", "was", "were", "are", "do", "can", "could", "would",
-        "show", "list", "give", "tell", "compare", "find", "count", "pull", "take",
+        "show", "list", "give", "tell", "remind", "get", "compare", "find", "count", "pull", "take", "bring", "look",
         "total", "sum", "average", "avg", "number", "spending", "payments", "expenses",
         "latest", "first", "last", "earliest", "recent", "largest", "biggest", "highest",
         "cheapest", "smallest", "lowest", "yesterday", "today", "this", "any",
@@ -25,14 +25,21 @@ enum SpendingLanguage {
         }
         // A question mark as a price is part of the purchase grammar.
         if key.hasSuffix("?") && !key.hasSuffix(" ?") { return true }
-        if key.contains(" vs ") || key.contains(" versus ") { return true }
+        if key.contains(" vs ") || key.contains(" versus ") || key.contains(" compared ") { return true }
+        if !key.contains(where: \.isNumber), !key.contains("?"),
+           [" today", " yesterday", " this week", " last week", " this month", " last month", " this year",
+            " spending", " expenses", " total"].contains(where: key.hasSuffix) { return true }
+        if ["i need ", "need ", "i want ", "my "].contains(where: key.hasPrefix),
+           !Set(key.split(separator: " ").map(String.init)).isDisjoint(with: ["total", "average", "spending", "expenses", "payments"]) {
+            return true
+        }
         guard following, !key.contains("?") else { return false }
         if key.contains(where: \.isNumber) {
             return key.split(separator: " ").contains { ["day", "days", "weeks", "months", "years"].contains($0)
                 || QuestionDates.namedDayOrMonth(String($0)) || ($0.count == 10 && $0.contains("-")) }
         }
         return ["only", "just", "for", "include", "exclude", "drop", "leave", "instead",
-                "actually", "make", "now", "restrict", "or", "also", "then", "at", "previous",
+                "actually", "make", "now", "restrict", "filter", "limit", "narrow", "break", "or", "also", "then", "at", "previous",
                 "past", "during", "over", "in", "from", "on"].contains(head)
             || key.hasPrefix("i mean ") || key.hasPrefix("that ") || key.hasPrefix("the ")
     }
@@ -42,19 +49,68 @@ enum SpendingLanguage {
         return ["take", "first", "give", "pull"].contains(head)
     }
 
-    static func resolve(_ text: String, day: String, previous: SpendingQuery?, known: Set<String>) -> SpendingQuery? {
+    static func resolve(_ text: String, day: String, previous: SpendingQuery?,
+                        earlier: SpendingQuery?, known: Set<String>) -> SpendingQuery? {
         guard text.utf8.count <= 600 else { return nil }
         let words = tokens(text)
         guard !words.isEmpty, words.count <= 60 else { return nil }
-        let context = previous.flatMap { $0.metric == .compare || $0.metric == .clarify ? nil : $0 }
         let keys = words.map { $0.lowercased() }
+        // Never answer a filtered or attributed question with unfiltered spending.
+        if !Set(keys).isDisjoint(with: ["we", "he", "she", "his", "her", "their", "our", "whose", "who",
+                                       "where", "why", "except", "without", "excluding", "not", "never"]) { return nil }
+        var context = previous.flatMap { $0.metric == .compare || $0.metric == .clarify ? nil : $0 }
+        // Only an explicit plural reference may combine two consecutive,
+        // single-item scopes. Neither prices nor message contents are carried.
+        if keys.contains("both"), keys.contains("them") || keys.contains("those"),
+           let last = context, last.namedItems?.count != 2 {
+            guard let before = earlier, before.metric == last.metric,
+                  before.from == last.from, before.until == last.until,
+                  let a = before.namedItems, let b = last.namedItems, a.count == 1, b.count == 1,
+                  ItemName.unique(a + b).count == 2 else { return nil }
+            context = SpendingQuery(items: .named(a + b), from: last.from, until: last.until, metric: last.metric)
+        }
         if let split = comparisonBoundary(keys) {
             return comparison(Array(words[..<split]), Array(words[(split + 1)...]), day: day, previous: context, known: known)
         }
-        guard !keys.contains("compare"), !keys.contains("than"),
+        if let previous, let other = previous.against {
+            let pair = keys.contains("both") || keys.contains("two")
+            let sharedPeriod = previous.from == other.from && previous.until == other.until
+            if pair && sharedPeriod && !Set(keys).isDisjoint(with: ["together", "combined", "total"]),
+               let a = previous.namedItems, let b = other.query.namedItems {
+                context = SpendingQuery(items: .named(a + b), from: previous.from, until: previous.until)
+            } else if keys.contains("comparison") || pair ||
+                        ["and", "same", "just", "only"].contains(keys.first ?? "") {
+                if let refined = refineComparison(words, day: day, known: known, previous: previous, other: other) {
+                    return refined
+                }
+                // A fully specified new question is independent of the comparison.
+                if pair || keys.contains("comparison") { return nil }
+            }
+        }
+        guard !keys.contains("compare"), !keys.contains("than"), !keys.contains("comparison"),
               let part = Clause(words, day: day, previous: context, known: known),
               let query = part.question(previous: context) else { return nil }
         return try? query.validated()
+    }
+
+    /// Keep what was contrasted fixed. A period comparison can be narrowed
+    /// to an item, and an item comparison moved to another period.
+    private static func refineComparison(_ words: [String], day: String, known: Set<String>,
+                                         previous: SpendingQuery, other: SpendingQuery.Scope) -> SpendingQuery? {
+        let keys = words.map { $0.lowercased() }
+        let repeating = keys.contains("two") && (keys.contains("compare") || keys.contains("more"))
+        guard let part = Clause(words, day: day, previous: previous, known: known, comparing: repeating),
+              part.metric == nil || repeating else { return nil }
+        if previous.items == other.items, let items = part.items, part.period == nil, !part.allTime {
+            return try? SpendingQuery(items: items, from: previous.from, until: previous.until, metric: .compare,
+                                      against: .init(items: items, from: other.from, until: other.until)).validated()
+        }
+        if previous.from == other.from, previous.until == other.until, part.items == nil, part.hasScope {
+            let period = part.period
+            return try? SpendingQuery(items: previous.items, from: period?.from, until: period?.until, metric: .compare,
+                                      against: .init(items: other.items, from: period?.from, until: period?.until)).validated()
+        }
+        return nil
     }
 
     private static func tokens(_ text: String) -> [String] {
@@ -68,6 +124,8 @@ enum SpendingLanguage {
             case "when's": result += ["when", "is"]
             case "i've", "ive": result += ["i", "have"]
             case "vs.": result.append("vs")
+            case "all-time": result += ["all", "time"]
+            case "compared": result.append("compare")
             case "today's", "yesterday's", "week's", "month's", "year's":
                 result.append(String(word.dropLast(2)))
             default: result.append(String(word))
@@ -77,7 +135,7 @@ enum SpendingLanguage {
     }
 
     private static func comparisonBoundary(_ keys: [String]) -> Int? {
-        if let boundary = keys.firstIndex(where: { ["vs", "versus", "than"].contains($0) }) { return boundary }
+        if let boundary = keys.firstIndex(where: { ["vs", "versus", "than", "against"].contains($0) }) { return boundary }
         if keys.contains("compare") || keys.contains("compared") || keys.contains("difference") {
             return keys.firstIndex(where: { ["to", "with"].contains($0) }) ?? keys.firstIndex(of: "and")
         }
@@ -103,7 +161,11 @@ enum SpendingLanguage {
         }
         let first = side(a, sharing: b)
         let second = side(b, sharing: a)
-        guard first != second else { return nil }
+        if first.from == second.from && first.until == second.until {
+            let one = first.query.namedItems.map { Set($0.map(ItemName.identity)) }
+            let two = second.query.namedItems.map { Set($0.map(ItemName.identity)) }
+            guard one != two else { return nil }
+        }
         return try? SpendingQuery(items: first.items, from: first.from, until: first.until,
                                   metric: .compare, against: second).validated()
     }
@@ -126,7 +188,8 @@ enum SpendingLanguage {
             keys = labelAwareKeys(body, known: known)
             let set = Set(keys)
             let phrase = " " + keys.joined(separator: " ") + " "
-            reference = !set.isDisjoint(with: ["it", "that", "those", "these", "them", "same", "ones", "both"])
+            reference = !set.isDisjoint(with: ["it", "that", "those", "these", "them", "same", "ones", "both", "two"])
+                || phrase.contains(" they add up ")
             guard !reference || previous != nil || phrase.contains(" make that ") else { return nil }
             let starts = keys.first ?? ""
             let linked = ["and", "or", "also", "then", "too", "instead", "just", "only", "now",
@@ -135,10 +198,21 @@ enum SpendingLanguage {
                 || phrase.contains(" about ") || set.contains("instead") || set.contains("only")
             guard let action = operation(keys, comparing: comparing) else { return nil }
             metric = action.value
-            guard let selection = selection(body, keys: keys, previous: previous, comparing: comparing) else { return nil }
+            guard let selection = selection(body, keys: keys, previous: previous,
+                                            metric: action.value, comparing: comparing) else { return nil }
             items = selection.value
             let short = set.isDisjoint(with: subjects) && set.isDisjoint(with: ["did", "have", "my", "i", "all"])
-            contextual = reference || linked || metric == nil || set.contains("just")
+            let detail = items == nil && (!set.isDisjoint(with: ["each", "individual", "one", "then"])
+                || phrase.contains(" in all ") || (set.isDisjoint(with: subjects) && date.range == nil && !date.allTime))
+            // Ellipsis can leave the object of a verb unstated. Keep fully
+            // specified questions independent, even in a long conversation.
+            let omittedObject = items == nil && !set.contains("my") && !set.contains("all") && (
+                (starts == "when" && !set.contains("i")) ||
+                (metric == .average && set.contains("per") && period == nil) ||
+                (metric == .exists && set.contains("any") && set.isDisjoint(with: ["expenses", "payments", "purchases", "money"])) ||
+                (metric == .count && set.isDisjoint(with: subjects))
+            )
+            contextual = reference || linked || metric == nil || set.contains("just") || detail || omittedObject
                 || (short && (items == nil || set.contains("were") || set.contains("was")))
         }
 
@@ -149,7 +223,8 @@ enum SpendingLanguage {
                 && !keys.contains("total") { return nil }
             if prior == nil && metric == nil && !keys.isEmpty && items == nil { return nil }
             if prior == nil, keys.contains("about") || keys.first == "and" || keys.first == "or"
-                || keys.contains("instead") || keys.contains("one") { return nil }
+                || keys.contains("instead") || (keys.contains("one") && !keys.contains("go")
+                    && !keys.contains("transaction") && !keys.contains("payment")) { return nil }
             if metric == nil && prior == nil && period == nil && !allTime { return nil }
             let base = allTime ? nil : prior
             return SpendingQuery(items: items ?? prior?.items ?? .all, from: period?.from ?? base?.from,
@@ -175,7 +250,25 @@ private extension SpendingLanguage {
             var count = 0
             var range: Period?
             let unit = ["day", "week", "month", "year"].contains(head)
-            if rest.starts(with: ["all", "time"]) || rest.starts(with: ["all", "dates"]) ||
+            if rest.starts(with: ["those", "same", "days"]) {
+                guard previous?.from != nil else { return nil }
+                words.removeSubrange((index + 1)...(index + 2))
+                index += 1
+                continue
+            }
+            if head == "those", rest.count >= 3, rest[2] == "days" {
+                guard let start = previous?.from, let end = previous?.until,
+                      let last = PurchaseDay.offset(end, by: -1),
+                      QuestionDates.parse("last " + rest[1] + " days", day: last)?.from == start
+                else { return nil }
+                // Keep the pronoun. The earlier bounds are already absolute.
+                words.removeSubrange((index + 1)...(index + 2))
+                index += 1
+                continue
+            }
+            if rest.starts(with: ["since", "i", "started", "tracking"]) {
+                count = 4
+            } else if rest.starts(with: ["all", "time"]) || rest.starts(with: ["all", "dates"]) ||
                 head == "ever" || head == "overall" {
                 count = head == "all" ? 2 : 1
             } else if unit && rest.starts(with: [head, "before", "that"]) {
@@ -184,8 +277,9 @@ private extension SpendingLanguage {
                 if head == "day" { range = .init(from: anchor, until: start) }
                 guard range?.until == start else { return nil }
                 count = 3
-            } else if unit && index > 0 && words[index - 1].lowercased() == "same" {
-                guard previous != nil else { return nil }
+            } else if unit && index > 0 && ["same", "that"].contains(words[index - 1].lowercased()) {
+                guard let start = previous?.from, let end = previous?.until else { return nil }
+                if head == "day" && PurchaseDay.offset(start, by: 1) != end { return nil }
                 words.remove(at: index)
                 continue
             } else if unit && index >= 2 && words[(index - 2)..<index].map({ $0.lowercased() }) == ["of", "the"] {
@@ -212,13 +306,21 @@ private extension SpendingLanguage {
                 index += 1
                 continue
             }
+            if let parsed = range, rest.prefix(count).last == "days",
+               parsed.until == PurchaseDay.offset(day, by: 1) {
+                var suffix = rest.dropFirst(count)
+                if suffix.first == "," { suffix = suffix.dropFirst() }
+                if suffix.starts(with: ["including", "today"]) || suffix.starts(with: ["counting", "today"]) {
+                    count = rest.count - suffix.count + 2
+                }
+            }
             guard result.range == nil && !result.allTime else { return nil }
             result = DateConstraint(range: range, allTime: range == nil)
             var lower = index
             if lower > 0 && words[lower - 1].lowercased() == "the" { lower -= 1 }
             if lower > 0 && ["over", "during", "throughout", "across", "from", "in", "on", "for"].contains(words[lower - 1].lowercased()) {
                 if lower >= 2, ["pay", "spend", "spent"].contains(words[lower - 2].lowercased()),
-                   ["for"].contains(words[lower - 1].lowercased()) { return nil }
+                   words[lower - 1].lowercased() == "for" { return nil }
                 lower -= 1
             }
             words.removeSubrange(lower..<(index + count))
@@ -230,7 +332,7 @@ private extension SpendingLanguage {
     static let subjects: Set<String> = [
         "purchase", "purchases", "payment", "payments", "expense", "expenses", "entry", "entries",
         "transaction", "transactions", "receipt", "receipts", "record", "records", "item", "items",
-        "buy", "bought", "paid", "pay", "spending", "spend", "spends", "spent", "purchased", "outgoings"
+        "buy", "bought", "paid", "pay", "paying", "spending", "spend", "spends", "spent", "purchased", "outgoings"
     ]
 
     /// Optional outer result distinguishes an unsupported combination of
@@ -241,10 +343,15 @@ private extension SpendingLanguage {
         let phrase = " " + keys.joined(separator: " ") + " "
         func has(_ words: Set<String>) -> Bool { !set.isDisjoint(with: words) }
         var operations = Set<Metric>()
-        if has(["count", "many", "often", "number", "times", "frequently"]) { operations.insert(.count) }
+        if phrase.contains(" if ") && (has(["include"]) || (has(["count"]) && has(["too", "also"]))) {
+            return Action(value: nil)
+        }
+        if has(["count", "many", "often", "number", "frequently"]) { operations.insert(.count) }
         if has(["average", "avg", "mean"]) && !phrase.contains(" i mean ") { operations.insert(.average) }
         if has(["first", "earliest", "oldest", "initial"]) { operations.insert(.first) }
         if has(["last", "latest", "recent", "recently", "newest"]) { operations.insert(.latest) }
+        if has(["low"]) { operations.insert(.smallest) }
+        if has(["high"]) { operations.insert(.largest) }
         if has(["smallest", "least", "cheapest", "lowest", "minimum", "min"]) { operations.insert(.smallest) }
         if has(["largest", "biggest", "highest", "priciest", "maximum", "max", "costliest"])
             || set.contains("most") && !has(["recent", "recently"]) { operations.insert(.largest) }
@@ -253,17 +360,22 @@ private extension SpendingLanguage {
         if let value = operations.first { return Action(value: value) }
         if set.contains("much") && !set.contains("how") { return nil }
         if keys.first == "when" { return Action(value: .latest) }
+        if keys.first == "did" || keys.first == "have" || keys.first == "any" ||
+            ["is", "are", "was", "were"].contains(keys.first ?? "") && set.contains("there")
+                || phrase.contains(" do i have ") {
+            return Action(value: .exists)
+        }
+        if has(["add"]) && has(["up"]) { return Action(value: .total) }
         if has(["total", "sum", "much", "altogether", "combined", "together", "spending", "cost",
                 "come", "came", "went", "amount"]) && !has(["history", "list", "each", "every"]) {
             return Action(value: .total)
         }
-        if keys.first == "did" || keys.first == "have" || keys.first == "any" ||
-            phrase.contains(" is there ") || phrase.contains(" are there ") { return Action(value: .exists) }
         if has(["list", "show", "display", "pull", "see", "take", "history", "each", "every", "everything",
                 "buy", "bought", "purchased", "purchases", "entries", "transactions", "payments", "expenses"]) {
             return Action(value: .list)
         }
-        if has(["spent", "paid", "pay", "spend", "add", "what"]) && !set.contains("about") {
+        if set.contains("what") && set.contains("it") { return Action(value: nil) }
+        if has(["spent", "paid", "pay", "spend", "what"]) && !set.contains("about") {
             return Action(value: .total)
         }
         return Action(value: nil)
@@ -285,7 +397,10 @@ private extension SpendingLanguage {
         "smallest", "least", "lowest", "cheapest", "minimum", "min",
         "about", "just", "only", "instead", "actually", "now", "then", "also", "same", "those", "them",
         "that", "these", "it", "one", "ones", "thing", "things", "period", "both", "too",
-        "include", "exclude", "leave", "drop", "add", "restrict", "make", "but"
+        "include", "exclude", "leave", "drop", "add", "restrict", "make", "but",
+        "single", "very", "whole", "alone", "comparison", "question", "bring", "date", "again",
+        "log", "look", "had", "recording", "stretch", "full", "figure", "grand", "high", "low", "am", "rundown", "either",
+        "limit", "filter", "narrow", "down", "break", "into", "toward", "towards", "put"
     ]
 
     /// Keep a label intact when words like "first" or "work" are part of
@@ -294,7 +409,7 @@ private extension SpendingLanguage {
         var keys = words.map { $0.lowercased() }
         let boundaries: Set<String> = [
             "and", ",", "or", "on", "for", "about", "per", "in", "together", "combined", "altogether",
-            "instead", "too", "please", "then", "yet", "ever", "time", "last", "did", "do", "have"
+            "instead", "too", "please", "then", "yet", "ever", "time", "last", "did", "do", "have", "compare"
         ]
         for start in keys.indices {
             let marked = start > 0 && ["on", "for", "about", "and", ","].contains(keys[start - 1])
@@ -307,8 +422,7 @@ private extension SpendingLanguage {
             }
             guard end > start else { continue }
             let label = keys[start..<end].joined(separator: " ")
-            if known.contains(label) || marked && !keys[start..<end].contains(where: grammar.contains)
-                || marked && keys[start..<end].contains(where: { ["take", "work", "out"].contains($0) })
+            if known.contains(label) || marked && keys[start..<end].contains(where: { ["take", "work", "out"].contains($0) })
                 || marked && end - start > 1 && keys[start] == "first" && !grammar.contains(keys[start + 1]) {
                 for index in start..<end { keys[index] = "" }
             }
@@ -316,18 +430,64 @@ private extension SpendingLanguage {
         return keys
     }
 
-    static func selection(_ body: [String], keys: [String], previous: SpendingQuery?, comparing: Bool) -> Items? {
+    static func selection(_ body: [String], keys: [String], previous: SpendingQuery?,
+                          metric: Metric?, comparing: Bool) -> Items? {
         let phrase = " " + keys.joined(separator: " ") + " "
         let set = Set(keys)
-        let exclude = !set.isDisjoint(with: ["drop", "exclude"]) || phrase.contains(" leave out ")
+        let exclude = !set.isDisjoint(with: ["drop", "exclude"]) || (set.contains("leave") && set.contains("out"))
         let include = set.contains("include") || (set.contains("add") && !set.contains("up"))
+            || set.contains("if") && set.contains("count") && !set.isDisjoint(with: ["also", "too"])
+        let explicitLabel = keys.first == "only" && (phrase.contains(" i logged as ") || phrase.contains(" i recorded as "))
+        if set.contains("if") && !include && !comparing { return nil }
+        // Counts are of purchases. A quantity, yield or unit count cannot
+        // be inferred from the number of matching payments.
+        if metric == .count, set.contains("many"),
+           set.isDisjoint(with: ["times", "purchases", "payments", "expenses", "entries", "transactions", "receipts"]) {
+            if set.contains("get") || set.contains("buy") || set.contains("bought") { return nil }
+            if set.contains("of") && !set.contains("those") && !set.contains("them") { return nil }
+        }
+        if set.contains("two") && !comparing && previous?.namedItems?.count != 2 { return nil }
+        if set.contains("both") && previous?.namedItems?.count != 2 && !comparing { return nil }
+        let ranking = metric == .largest || metric == .smallest
+        let withRank = ranking && [" with the highest ", " with the lowest ", " with the largest ",
+                                   " with the smallest ", " with the most ", " with the least "].contains(where: phrase.contains)
+        if set.contains("one") && set.contains("go") && !phrase.contains(" in one go ") { return nil }
+        if set.contains("limit") && !set.contains("that") && !set.contains("it") { return nil }
+        if set.contains("per") && !set.isDisjoint(with: ["day", "week", "month", "year"]) { return nil }
+        if set.contains("leave") && !exclude { return nil }
         guard !(include && exclude), keys.count <= 1 || !["and", "or", ",", "the"].contains(keys.last ?? ""),
-              !set.contains("or") || keys.first == "or",
+              !set.contains("or") || keys.first == "or" || metric == .count || metric == .exists || metric == .list,
               !set.contains("by"), !set.contains("but") || set.contains("same"),
-              !set.contains("with") || comparing, !set.contains("per") || set.contains("average"),
+              !set.contains("with") || comparing || withRank, !set.contains("per") || set.contains("average"),
               !set.contains("expensive") || set.contains("most") || set.contains("least") else { return nil }
         if let end = keys.last, ["on", "for"].contains(end),
-           !phrase.contains(" based on "), !phrase.contains(" paid for "), !phrase.contains(" money on ") { return nil }
+           !phrase.contains(" based on "), !phrase.contains(" paid for "), !phrase.contains(" money on ") && !comparing { return nil }
+        // Some modifiers are syntax only inside a complete expression.
+        // For example "at all" has no merchant, whereas "at <shop>" does.
+        func syntax(_ word: String, at index: Int) -> Bool {
+            if grammar.contains(word) || subjects.contains(word) { return true }
+            switch word {
+            case "with": return withRank
+            case "they": return phrase.contains(" they add up ")
+            case "as", "well": return phrase.contains(" as well ")
+            case "if": return include || comparing
+            case "go": return phrase.contains(" in one go ")
+            case "so", "far": return phrase.contains(" so far ")
+            case "want", "need": return index == 0 || phrase.contains(" i ")
+            case "across": return !set.isDisjoint(with: ["all", "those", "these", "two"])
+            case "over": return !set.isDisjoint(with: ["same", "that", "those"])
+            case "during": return set.contains("those")
+            case "price": return ranking || metric == .average
+            case "size": return phrase.contains(" average size ")
+            case "file": return phrase.contains(" on file ")
+            case "its", "own": return phrase.contains(" on its own ")
+            case "compare", "difference", "between", "more", "less", "higher", "lower", "stack": return comparing
+            case "at": return phrase.contains(" at all ")
+            case "two": return comparing || previous?.namedItems?.count == 2
+            default: return false
+            }
+        }
+
         var names = [String]()
         var label = [String]()
         var separated = false
@@ -343,9 +503,8 @@ private extension SpendingLanguage {
                 separated = true
                 continue
             }
-            if grammar.contains(key) || subjects.contains(key)
-                || comparing && ["compare", "compared", "difference", "between", "more", "less"].contains(key)
-                || key == "at" && phrase.contains(" at all ") || key == "two" && phrase.contains(" same two ") {
+            if explicitLabel, let asIndex = keys.firstIndex(of: "as"), index <= asIndex { continue }
+            if syntax(key, at: index) {
                 finish()
                 continue
             }
@@ -357,11 +516,17 @@ private extension SpendingLanguage {
             label.append(body[index])
         }
         finish()
-        if names.isEmpty, !comparing, !set.contains("those"), !set.contains("that"),
-           !set.contains("it"), !set.contains("everything"), !set.contains("anything"),
-           !set.contains("average"), !set.contains("all"),
+        if names.isEmpty, !comparing, set.isDisjoint(with: ["those", "that", "it", "everything", "anything", "average", "all"]),
            [" spend on ", " spent on ", " pay for ", " paid for "].contains(where: phrase.contains),
            !phrase.contains(" thing i paid for ") { return nil }
+        if explicitLabel && names.isEmpty { return nil }
+        if set.contains("those") || set.contains("these"), let original = previous?.namedItems {
+            // Match a plural pronoun back to a displayed item, never strip
+            // a final s from a stored label or a standalone question.
+            names = names.map { name in
+                original.first { ItemName.key($0) + "s" == ItemName.key(name) } ?? name
+            }
+        }
         if include || exclude {
             guard !names.isEmpty, let original = previous?.namedItems else { return nil }
             if include { names = ItemName.unique(original + names) }
@@ -376,7 +541,7 @@ private extension SpendingLanguage {
     }
 
     private static let unsupported: Set<String> = [
-        "tax", "fees", "payer", "merchant", "category", "categories", "shop", "store", "charged",
+        "tax", "fees", "trips", "payer", "merchant", "category", "categories", "shop", "store", "charged",
         "cash", "card", "afford", "left", "payday", "morning", "afternoon", "evening", "night",
         "spring", "summer", "autumn", "fall", "winter", "week", "weeks", "month", "months", "year", "years",
         "day", "days", "weekend", "since", "past", "other", "regular", "maybe", "cheaper", "anyone",

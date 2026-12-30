@@ -12,11 +12,30 @@ final class RetrievalDialogueTests: XCTestCase {
     private let details = ProcessInfo.processInfo.environment["EVERMIND_RETRIEVAL_DETAILS"] == "1"
 
     func testDevelopmentDialogues() async throws {
-        try await evaluate("RetrievalDevelopment", minimumExact: 0)
+        try await evaluate("RetrievalDevelopment", minimumExact: 249)
     }
 
     func testHoldoutDialogues() async throws {
-        try await evaluate("RetrievalHoldout", minimumExact: 0)
+        try await evaluate("RetrievalHoldout", minimumExact: 156)
+    }
+
+    func testFreshDialogues() async throws {
+        try await evaluate("RetrievalFresh", minimumExact: 120)
+    }
+
+    private let secondVocabulary = [
+        "chai", "train ticket", "groceries", "internet", "gym", "petrol", "books", "taxi", "cinema",
+        "phone bill", "pharmacy", "rice", "water", "takeaway", "laundry"
+    ]
+
+    func testUnfamiliarItems() async throws {
+        try await evaluate("RetrievalUnfamiliar", minimumExact: 96, items: secondVocabulary)
+    }
+
+    /// Separate generalization measurement. Always enforce the same source,
+    /// arithmetic, restart, no-drafts and no-mutations invariants.
+    func testLockedDialogues() async throws {
+        try await evaluate("RetrievalLocked", minimumExact: 86, items: secondVocabulary)
     }
 
     private struct Turn {
@@ -30,7 +49,7 @@ final class RetrievalDialogueTests: XCTestCase {
     }
 
     /// Independent date key for the fixture Thursday. Every upper bound is exclusive.
-    private func scope(_ items: String, _ period: String) throws -> SpendingQuery.Scope {
+    private func scope(_ items: String, _ period: String, vocabulary: [String]) throws -> SpendingQuery.Scope {
         let bounds: (String?, String?)
         switch period {
         case "*": bounds = (nil, nil)
@@ -51,7 +70,7 @@ final class RetrievalDialogueTests: XCTestCase {
         return .init(items: items == "*" ? .all : .named(names), from: bounds.0, until: bounds.1)
     }
 
-    private func load(_ name: String) throws -> [[Turn]] {
+    private func load(_ name: String, vocabulary: [String]) throws -> [[Turn]] {
         #if SWIFT_PACKAGE
         let bundle = Bundle.module
         #else
@@ -71,11 +90,11 @@ final class RetrievalDialogueTests: XCTestCase {
                 guard f.dropFirst(3).allSatisfy({ $0 == "-" }) else { throw Failure.invalidFixture(String(line)) }
                 expected = .clarification
             } else {
-                let main = try scope(f[3], f[4])
+                let main = try scope(f[3], f[4], vocabulary: vocabulary)
                 guard metric == .compare || (f[5] == "-" && f[6] == "-") else {
                     throw Failure.invalidFixture(String(line))
                 }
-                let other = metric == .compare ? try scope(f[5], f[6]) : nil
+                let other = metric == .compare ? try scope(f[5], f[6], vocabulary: vocabulary) : nil
                 expected = SpendingQuery(items: main.items, from: main.from, until: main.until,
                                          metric: metric, against: other)
             }
@@ -94,7 +113,7 @@ final class RetrievalDialogueTests: XCTestCase {
 
     /// Set up one ledger through real receipt submission, then close before
     /// copying it. Each dialogue gets the same seed and a fresh message history.
-    private func seed(_ file: URL) async throws -> [Purchase] {
+    private func seed(_ file: URL, vocabulary: [String]) async throws -> [Purchase] {
         let store = try LedgerStore(url: file)
         let days = ["2025-12-31", "2026-01-01", "2026-05-01", "2026-05-31", "2026-06-01",
                     "2026-06-08", "2026-06-11", "2026-06-12", "2026-06-14", "2026-06-15",
@@ -186,9 +205,11 @@ final class RetrievalDialogueTests: XCTestCase {
     }
 
     private struct Score {
-        var total = 0, exact = 0, wrong = 0, missed = 0, clarified = 0, correctClarifications = 0, needed = 0
+        var total = 0, exact = 0, wrong = 0, missed = 0, correctOperation = 0
+        var clarified = 0, correctClarifications = 0, needed = 0
         mutating func add(_ correct: Bool, actual: SpendingQuery?, expected: SpendingQuery) {
             total += 1
+            if actual?.metric == expected.metric { correctOperation += 1 }
             if expected.metric == .clarify { needed += 1 }
             if actual?.metric == .clarify { clarified += 1 }
             if correct {
@@ -203,16 +224,17 @@ final class RetrievalDialogueTests: XCTestCase {
             print("\(name) \(subset) n=\(total) exact=\(exact) wrong=\(wrong) missed=\(missed) " +
                   "clarified=\(clarified)/\(total) appropriate=\(correctClarifications)/\(needed) " +
                   "answerPrecision=\(answeredCorrectly)/\(answeredCorrectly + wrong) " +
-                  "answerRecall=\(answeredCorrectly)/\(total - needed)")
+                  "answerRecall=\(answeredCorrectly)/\(total - needed) operation=\(correctOperation)/\(total)")
         }
     }
 
-    private func evaluate(_ name: String, minimumExact: Int) async throws {
-        let groups = try load(name)
+    private func evaluate(_ name: String, minimumExact: Int, items: [String]? = nil) async throws {
+        let labels = items ?? vocabulary
+        let groups = try load(name, vocabulary: labels)
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
         let original = folder.appendingPathComponent("seed.sqlite")
-        let purchases = try await seed(original)
+        let purchases = try await seed(original, vocabulary: labels)
         var overall = Score(), initial = Score(), followUp = Score()
 
         for (index, group) in groups.enumerated() {
@@ -263,6 +285,18 @@ final class RetrievalDialogueTests: XCTestCase {
         initial.printSummary(name, "initial")
         followUp.printSummary(name, "subsequent")
         XCTAssertGreaterThanOrEqual(overall.exact, minimumExact)
+        if name == "RetrievalLocked" {
+            // The first frozen run defines a regression floor, not a release target.
+            XCTAssertEqual(overall.total, 120)
+            XCTAssertEqual(initial.total, 60)
+            XCTAssertGreaterThanOrEqual(followUp.exact, 39)
+            XCTAssertGreaterThanOrEqual(overall.correctClarifications, 11)
+            XCTAssertLessThanOrEqual(overall.wrong, 14)
+            return
+        }
+        XCTAssertEqual(overall.wrong, 0)
+        XCTAssertEqual(overall.correctClarifications, overall.needed)
+        XCTAssertEqual(overall.clarified, overall.missed + overall.correctClarifications)
     }
 }
 #endif

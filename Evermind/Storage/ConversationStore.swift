@@ -42,21 +42,26 @@ extension LedgerStore {
         }
     }
 
-    /// The immediate predecessor in capture order, even on a delayed retry.
+    /// The two immediate predecessors in capture order, even on a delayed retry.
     /// A purchase, clarification or unrelated message breaks the chain.
-    private func previousQuestion(before message: ChatMessage) throws -> SpendingQuery? {
+    private func priorQuestions(before message: ChatMessage) throws -> (SpendingQuery?, SpendingQuery?) {
         let rows = try database.rows("""
             SELECT coalesce(query,'') FROM chat_messages WHERE chat_id=?
-            AND rowid < (SELECT rowid FROM chat_messages WHERE id=?) ORDER BY rowid DESC LIMIT 1
+            AND rowid < (SELECT rowid FROM chat_messages WHERE id=?) ORDER BY rowid DESC LIMIT 2
             """, [.id(message.input.chatID), .id(message.id)]) { try $0.text(0) }
-        guard let body = rows.first, !body.isEmpty else { return nil }
-        return try JSONDecoder().decode(SpendingQuery.self, from: Data(body.utf8))
+        let decoder = JSONDecoder()
+        func decode(_ body: String?) throws -> SpendingQuery? {
+            guard let body, !body.isEmpty else { return nil }
+            return try decoder.decode(SpendingQuery.self, from: Data(body.utf8))
+        }
+        return try (decode(rows.first), decode(rows.dropFirst().first))
     }
 
     private func process(_ message: ChatMessage, evaluateInterpreter: Bool, suggest: Bool) throws {
         guard message.state == .received else { return }
+        let (previous, earlier) = try priorQuestions(before: message)
         switch ConversationParser.route(message.input, known: try knownLabels(),
-                                        previous: try previousQuestion(before: message)) {
+                                        previous: previous, earlier: earlier) {
         case .entries(let entries):
             if let hint = ConversationParser.suggestedCurrency(message.input) {
                 let expected = try message.currency ?? messages().currencyHint(for: pending())

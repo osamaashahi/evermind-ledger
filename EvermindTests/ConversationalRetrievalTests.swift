@@ -127,7 +127,8 @@ final class ConversationalRetrievalTests: XCTestCase {
         }
         XCTAssertEqual(ConversationParser.route(input("I paid 4 for tea"), known: known, previous: previous), .interpret)
         XCTAssertEqual(ConversationParser.route(input("150"), known: known, previous: previous), .number)
-        for message in ["How much did I spend on tea in December?", "What did we pay for tea?",
+        for message in ["How many kilos of flour did I buy?", "How many litres did that get me?",
+                        "Who paid for the first purchase?", "How much did I spend on tea in December?", "What did we pay for tea?",
                         "What was the average and largest payment?", "How much did I pay at work?",
                         "What did I spend on tea after lunch?", "Did I spend 12 on tea?",
                         "What did I spend on coffee and?", "How much did I spend in June 2030?",

@@ -5,15 +5,17 @@ import Foundation
 enum ConversationParser {
     /// Explicit questions that can't be resolved are still read-only turns.
     /// Keep this distinction out of the low-level validation API.
-    static func route(_ input: ChatInput, known: Set<String>, previous: SpendingQuery?) -> ChatIntent {
-        let result = parse(input, known: known, previous: previous)
+    static func route(_ input: ChatInput, known: Set<String>, previous: SpendingQuery?,
+                      earlier: SpendingQuery? = nil) -> ChatIntent {
+        let result = parse(input, known: known, previous: previous, earlier: earlier)
         if case .review = result, SpendingLanguage.isQuestion(input.text, following: previous != nil) {
             return .query(.clarification)
         }
         return result
     }
 
-    static func parse(_ input: ChatInput, known: Set<String> = [], previous: SpendingQuery? = nil) -> ChatIntent {
+    static func parse(_ input: ChatInput, known: Set<String> = [], previous: SpendingQuery? = nil,
+                      earlier: SpendingQuery? = nil) -> ChatIntent {
         let text = trimmed(input.text[...])
         guard !text.isEmpty, !text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return .review }
@@ -34,7 +36,8 @@ enum ConversationParser {
         }
 
         if question {
-            guard let query = SpendingLanguage.resolve(String(text), day: input.day, previous: previous, known: known)
+            guard let query = SpendingLanguage.resolve(String(text), day: input.day, previous: previous,
+                                                       earlier: earlier, known: known)
             else { return .review }
             return .query(query)
         }

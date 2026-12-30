@@ -16,12 +16,12 @@ swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift Ev
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 if [[ $mode == quick ]]; then
-  swift test --filter 'ChatHistoryTests|FrozenAnswerTests|ExpenseEditHistoryTests|Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|V13SuggestionTests|V13DraftTests|V13RuntimeTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
+  swift test --filter 'ChatHistoryTests|FrozenAnswerTests|ExpenseEditHistoryTests|Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|V13SuggestionTests|V13DraftTests|V13RuntimeTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|QuestionDateTests|ConversationalRetrievalTests|SpendingAnalysisTests|RetrievalDialogueTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
 else
   swift test 2>&1 | tee "$log"
 fi
 # A filter typo or missing SQLite module can otherwise lead to a green empty run.
-for suite in ChatHistoryTests FrozenAnswerTests ExpenseEditHistoryTests ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests; do
+for suite in ChatHistoryTests FrozenAnswerTests ExpenseEditHistoryTests ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests QuestionDateTests ConversationalRetrievalTests SpendingAnalysisTests RetrievalDialogueTests; do
   if ! grep -q "Test Suite '$suite' passed" "$log"; then
     echo "Missing passing suite $suite" >&2
     exit 1
@@ -29,6 +29,9 @@ for suite in ChatHistoryTests FrozenAnswerTests ExpenseEditHistoryTests Conversa
 done
 grep -q 'testNoExpenseDraftOnPreviouslyLabeledNonPurchases.*passed' "$log"
 grep '^Confirmation pilot messages=144 ' "$log"
+for dataset in Development Fresh Holdout Unfamiliar Locked; do
+  grep "^Retrieval${dataset} all n=" "$log"
+done
 if [[ $mode == full ]]; then
   python3 -BS Scripts/export-v13.py --check
   python3 -B -m unittest discover -s Tests -q

@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
-"""Exploratory 5-fold intent classification on synthetic development dialogues.
+"""Test retrieval intent classification on synthetic chat dialogues.
+
+The default is the original 5-fold development experiment. --locked trains a
+challenger on the four regression sets and measures the separate final set.
 
 Only the operation (e.g. count vs total) is scored. This experiment cannot
 select items, resolve dates, compute amounts or authorize any ledger action.
 No learned parameters are saved. Run with python3 -BS from any directory.
 """
 
+import argparse
 import math
 import random
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DATA = (Path(__file__).resolve().parents[1] /
-        "EvermindTests/IntentResearch/Assets/RetrievalDevelopment.tsv")
+ASSETS = Path(__file__).resolve().parents[1] / "EvermindTests/IntentResearch/Assets"
 FOLDS = 5
 SEED = 196
 
 
-def dialogues():
+def dialogues(name="Development"):
+    data = ASSETS / f"Retrieval{name}.tsv"
     groups = defaultdict(list)
-    for line in DATA.read_text(encoding="utf-8").splitlines():
+    for line in data.read_text(encoding="utf-8").splitlines():
         group, utterance, intent, _, _, _, _ = line.split("\t")
         groups[group].append((utterance, intent))
     result = list(groups.values())
@@ -92,7 +96,27 @@ def report(rows):
     print(f"  clarify precision {fraction(caught, proposed)}, recall {fraction(caught, needed)}")
 
 
+def locked():
+    # Use the original hyperparameters and contextual features unchanged.
+    train = [example for name in ("Development", "Holdout", "Fresh", "Unfamiliar")
+             for group in dialogues(name) for example in examples(group, True)]
+    classes, weights = fit(train, SEED)
+    predictions = []
+    for group in dialogues("Locked"):
+        for vector, target, initial in examples(group, True):
+            scores = logits(weights, vector)
+            predictions.append((target, classes[scores.index(max(scores))], initial))
+    print(f"Contextual classifier, {len(train)} training turns, {len(predictions)} locked turns")
+    report(predictions)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--locked", action="store_true",
+                        help="Train on the four regression sets, score on the independent final set.")
+    if parser.parse_args().locked:
+        locked()
+        return
     groups = dialogues()
     print(f"Development only, {len(groups)} dialogues, {FOLDS} folds by dialogue, seed {SEED}")
     for context in (False, True):

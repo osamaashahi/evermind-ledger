@@ -113,8 +113,9 @@ struct ChatComposer: View {
     }
 
     private var action: String {
+        let recent = snapshot.currentChatMessages.suffix(2)
         switch ConversationParser.route(input, known: snapshot.knownNames,
-                                        previous: snapshot.currentChatMessages.last?.query) {
+                                        previous: recent.last?.query, earlier: recent.dropLast().last?.query) {
         case .entries(let entries):
             var saving: [String] = []
             var waiting: [String] = []

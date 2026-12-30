@@ -18,6 +18,10 @@ final class QuestionDateTests: XCTestCase {
         check(["the day before yesterday", "two days ago"], "2026-07-13", "2026-07-14")
         check(["a week ago"], "2026-07-08", "2026-07-09")
         check(["over the last 7 days", "past seven days"], "2026-07-09", "2026-07-16")
+        check(["seven days up to and including today", "today and the six days before it", "7 days ending on today"],
+              "2026-07-09", "2026-07-16")
+        check(["yesterday and 4 days before it", "five days through July 14"], "2026-07-10", "2026-07-15")
+        check(["3 days ending March 1"], "2024-02-28", "2024-03-02", on: "2024-03-02")
         check(["in the previous 7 days"], "2026-07-08", day)
         check(["last 30 days"], "2026-06-16", "2026-07-16")
         check(["today"], "2024-02-29", "2024-03-01", on: "2024-02-29")
@@ -68,7 +72,7 @@ final class QuestionDateTests: XCTestCase {
 
     func testMalformedUnclearOrFutureDatesNeverResolve() {
         for phrase in ["", "last", "June 31", "Feb 29", "2/3/24", "2-3-2024", "July 3th", "January zero",
-                       "2026-02-29", "2026-7-02", "last 0 days", "past days", "last 3 year", "last -4 days", "last 999999999999999999999 days",
+                       "2026-02-29", "2026-7-02", "last 0 days", "past days", "seven days ending last month", "0 days ending today", "last 3 year", "last -4 days", "last 999999999999999999999 days",
                        "June 14 through", "between Monday and", "between yesterday and Friday", "since tomorrow",
                        "from 2026-02-01 to 2026-02-30", "today and last month", "last Friday and today",
                        "coffee yesterday", "last night", "24 hours ago", "this Friday", "this weekend",

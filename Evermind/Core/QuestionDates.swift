@@ -107,6 +107,22 @@ enum QuestionDates {
                 guard let start = period(tail) else { return nil }
                 return Range(from: start.from, until: PurchaseDay.key(tomorrow, zone: .gmt))
             }
+            // A rolling window can end on any one civil day. The day
+            // named by the user counts once, including across leap days.
+            if words.count > 3, words[1] == "days", let count = quantity(words[0]) {
+                let tail = words.dropFirst(2)
+                for ending in [["up", "to", "and", "including"], ["ending", "on"], ["ending"], ["through"]] {
+                    if tail.starts(with: ending) {
+                        return window(ending: Array(tail.dropFirst(ending.count)), daysBefore: count - 1)
+                    }
+                }
+            }
+            if let join = words.firstIndex(of: "and"), words.suffix(3) == ["days", "before", "it"] {
+                var number = words[(join + 1)...].dropLast(3)
+                if number.first == "the" { number = number.dropFirst() }
+                guard number.count == 1, let value = number.first, let count = quantity(value) else { return nil }
+                return window(ending: Array(words.prefix(join)), daysBefore: count)
+            }
             if words.suffix(2) == ["to", "date"] { return period(words) }
             let between = words.first == "between"
             let delimiters = between ? ["and"] : ["to", "through", "until", "–", "-"]
@@ -210,6 +226,12 @@ enum QuestionDates {
                 }
             }
             return explicit(words)
+        }
+
+        private func window(ending words: [String], daysBefore: Int) -> Range? {
+            guard let end = period(words), let day = PurchaseDay.date(end.from, zone: .gmt),
+                  single(day) == end else { return nil }
+            return span(move(.day, -daysBefore, from: day), move(.day, 1, from: day))
         }
 
         private func quantity(_ text: String) -> Int? {

@@ -1,0 +1,120 @@
+1	How much have I spent on groceries this month?	total	groceries	thisMonth	-	-
+1	And last month?	total	groceries	lastMonth	-	-
+2	Show me each taxi charge from last week.	list	taxi	lastWeek	-	-
+2	Which one cost the most?	largest	taxi	lastWeek	-	-
+3	Did I pay my phone bill this month?	exists	phone bill	thisMonth	-	-
+3	What about internet?	exists	internet	thisMonth	-	-
+4	How many times did I buy chai this week?	count	chai	thisWeek	-	-
+4	How much was that altogether?	total	chai	thisWeek	-	-
+5	When did I last spend money at the pharmacy?	latest	pharmacy	*	-	-
+5	Did I pay cash that time?	clarify	-	-	-	-
+6	Find my cheapest train ticket this year.	smallest	train ticket	thisYear	-	-
+6	Now the most expensive one.	largest	train ticket	thisYear	-	-
+7	Can you give me a breakdown by transaction for yesterday?	list	*	yesterday	-	-
+7	Just the ones for petrol, please.	list	petrol	yesterday	-	-
+8	What do I spend on average per takeaway order?	average	takeaway	*	-	-
+8	Limit that to the last 7 days including today.	average	takeaway	last7	-	-
+9	Did I spend more on books or on cinema this month?	compare	books	thisMonth	cinema	thisMonth
+9	How do those two compare for last month?	compare	books	lastMonth	cinema	lastMonth
+10	What was the first thing I paid for this month?	first	*	thisMonth	-	-
+10	What time was that?	clarify	-	-	-	-
+11	Total for rice and water last week?	total	rice,water	lastWeek	-	-
+11	Leave out the water.	total	rice	lastWeek	-	-
+12	How many gym payments are on file?	count	gym	*	-	-
+12	When was the earliest one?	first	gym	*	-	-
+13	Any laundry payments yesterday?	exists	laundry	yesterday	-	-
+13	How many were there?	count	laundry	yesterday	-	-
+14	What’s the biggest single expense I’ve ever logged?	largest	*	*	-	-
+14	Who paid for it?	clarify	-	-	-	-
+15	Pull up my petrol purchases for this month.	list	petrol	thisMonth	-	-
+15	How much per purchase on average?	average	petrol	thisMonth	-	-
+16	Compare my spending this week with last week.	compare	*	thisWeek	*	lastWeek
+16	Do that for groceries only.	compare	groceries	thisWeek	groceries	lastWeek
+17	When did I last pay for laundry?	latest	laundry	*	-	-
+17	And for the gym?	latest	gym	*	-	-
+18	What’s left in my budget for books this month?	clarify	-	-	-	-
+18	Okay, just total up what I spent on books this month.	total	books	thisMonth	-	-
+19	What did my cheapest taxi ride cost last month?	smallest	taxi	lastMonth	-	-
+19	What was the average fare that month?	average	taxi	lastMonth	-	-
+20	Show all my purchases from the past seven days, counting today.	list	*	last7	-	-
+20	How many transactions is that?	count	*	last7	-	-
+21	How much went on chai today?	total	chai	today	-	-
+21	Was that more than yesterday?	compare	chai	today	chai	yesterday
+22	Have I bought a train ticket this week?	exists	train ticket	thisWeek	-	-
+22	Show me all the train ticket entries for the week.	list	train ticket	thisWeek	-	-
+23	What’s the average amount I pay for internet per bill?	average	internet	*	-	-
+23	How about my phone bill instead?	average	phone bill	*	-	-
+24	Find my largest payment for groceries this year.	largest	groceries	thisYear	-	-
+24	Which store was that at?	clarify	-	-	-	-
+25	When did I first spend money on cinema this year?	first	cinema	thisYear	-	-
+25	And the most recent time?	latest	cinema	thisYear	-	-
+26	Count the times I paid for takeaway last month.	count	takeaway	lastMonth	-	-
+26	Did I get any this month?	exists	takeaway	thisMonth	-	-
+27	Add up my gym and internet payments for this year.	total	gym,internet	thisYear	-	-
+27	Include my phone bill too.	total	gym,internet,phone bill	thisYear	-	-
+28	Which cost me more last week in total, petrol or taxi rides?	compare	petrol	lastWeek	taxi	lastWeek
+28	How about petrol versus train ticket costs that week?	compare	petrol	lastWeek	train ticket	lastWeek
+29	What’s the smallest expense on my list this week?	smallest	*	thisWeek	-	-
+29	Was it on my debit card?	clarify	-	-	-	-
+30	When was my first payment for water?	first	water	*	-	-
+30	Just look at this year.	first	water	thisYear	-	-
+31	Can I see the individual charges for books and groceries this month?	list	books,groceries	thisMonth	-	-
+31	What’s the combined total?	total	books,groceries	thisMonth	-	-
+32	Did I spend anything today?	exists	*	today	-	-
+32	Anything on chai specifically?	exists	chai	today	-	-
+33	What was my average transaction amount yesterday?	average	*	yesterday	-	-
+33	And the lowest amount?	smallest	*	yesterday	-	-
+34	How many separate payments did I make at the pharmacy this year?	count	pharmacy	thisYear	-	-
+34	How many were after 6 pm?	clarify	-	-	-	-
+35	Latest purchase of rice please	latest	rice	*	-	-
+35	Actually show me every purchase of rice.	list	rice	*	-	-
+36	What’s the most I spent in one go on takeaway in the last seven days including today?	largest	takeaway	last7	-	-
+36	What about the least?	smallest	takeaway	last7	-	-
+37	How much did I pay for laundry last month in total?	total	laundry	lastMonth	-	-
+37	Compare that with this month.	compare	laundry	lastMonth	laundry	thisMonth
+38	Did I go over my spending limit last week?	clarify	-	-	-	-
+38	Then how much did I spend in all last week?	total	*	lastWeek	-	-
+39	How many taxi payments did I make yesterday?	count	taxi	yesterday	-	-
+39	How about today?	count	taxi	today	-	-
+40	Which came to more this year, gym payments or cinema expenses?	compare	gym	thisYear	cinema	thisYear
+40	Show me just the cinema transactions for that period.	list	cinema	thisYear	-	-
+41	What’s my average spend per purchase of rice this month?	average	rice	thisMonth	-	-
+41	What about water instead?	average	water	thisMonth	-	-
+42	When did I most recently pay my phone bill?	latest	phone bill	*	-	-
+42	Which account did the money come from?	clarify	-	-	-	-
+43	Any petrol expenses in the last 7 days including today?	exists	petrol	last7	-	-
+43	What was the biggest one?	largest	petrol	last7	-	-
+44	Can you find the first time I bought books last month?	first	books	lastMonth	-	-
+44	Now find the first time this month.	first	books	thisMonth	-	-
+45	List every chai purchase I made today.	list	chai	today	-	-
+45	Which café did I go to?	clarify	-	-	-	-
+46	What did I spend on the train ticket and taxi rides combined yesterday?	total	train ticket,taxi	yesterday	-	-
+46	How much was just the taxi part?	total	taxi	yesterday	-	-
+47	What’s the smallest amount I’ve paid for laundry?	smallest	laundry	*	-	-
+47	And what's the average per payment?	average	laundry	*	-	-
+48	Was my total spending higher yesterday or today?	compare	*	yesterday	*	today
+48	Can you run the same comparison for takeaway?	compare	takeaway	yesterday	takeaway	today
+49	How many purchases of groceries have I logged this year?	count	groceries	thisYear	-	-
+49	How many did my partner pay for?	clarify	-	-	-	-
+50	When was my last cinema expense this month?	latest	cinema	thisMonth	-	-
+50	Can I see the first one too?	first	cinema	thisMonth	-	-
+51	What’s the most expensive train ticket I’ve bought?	largest	train ticket	*	-	-
+51	Look at last week only.	largest	train ticket	lastWeek	-	-
+52	Do I have any expenses for water this week?	exists	water	thisWeek	-	-
+52	How many payments for water this week?	count	water	thisWeek	-	-
+53	What did I pay on average per pharmacy transaction last month?	average	pharmacy	lastMonth	-	-
+53	And in total?	total	pharmacy	lastMonth	-	-
+54	How much have I spent on that?	clarify	-	-	-	-
+54	I mean, how much have I spent on petrol this year?	total	petrol	thisYear	-	-
+55	Show me my gym payments from last month.	list	gym	lastMonth	-	-
+55	When was the last of those?	latest	gym	lastMonth	-	-
+56	Compare what I spent on internet with what I paid for my phone bill this year.	compare	internet	thisYear	phone bill	thisYear
+56	What did the two add up to?	total	internet,phone bill	thisYear	-	-
+57	Find the lowest charge for books this week.	smallest	books	thisWeek	-	-
+57	Any charges for books last week?	exists	books	lastWeek	-	-
+58	How many times did I order takeaway this week?	count	takeaway	thisWeek	-	-
+58	Which restaurant did I order from most often?	clarify	-	-	-	-
+59	What was my first expense in the last seven days including today?	first	*	last7	-	-
+59	And my latest expense over those days?	latest	*	last7	-	-
+60	What’s the most I paid in a single transaction last week?	largest	*	lastWeek	-	-
+60	Show me all the payments from that week.	list	*	lastWeek	-	-
