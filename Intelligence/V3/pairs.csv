@@ -1,0 +1,1681 @@
+id,label,text
+Z1001P,purchase,5.80 both loaves together
+Z1001N,clarify,"two loaves 5.80, can't recall if that's for one"
+Z1002P,purchase,put 32 into the gas tank
+Z1002N,clarify,put fuel in at 1.72 a litre
+Z1003P,purchase,My half of the cabin came to 145 and I've paid it
+Z1003N,clarify,I paid part of the 145 for our cabin
+Z1004P,purchase,"19 for the black gloves, already paid"
+Z1004N,clarify,got the black ones for 19
+Z1005P,purchase,paid a total of 48 for three pilates classes
+Z1005N,clarify,pilates classes 48 per session
+Z1006P,purchase,a full day of parking ran me 16
+Z1006N,clarify,"parked downtown, 4 an hour"
+Z1007P,purchase,gave the bike shop 63 for parts and labor
+Z1007N,clarify,the bike shop got 63 or maybe 36 from me
+Z1008P,purchase,painting supplies together 88
+Z1008N,clarify,"bought supplies for painting, 88 plus whatever the brushes were"
+Z1009P,purchase,10 for my haircut after the voucher
+Z1009N,clarify,10 off my haircut with the voucher
+Z1010P,purchase,I settled the inn bill for 310
+Z1010N,clarify,settled up at the inn at 155 a night
+Z1011P,purchase,20 for putting a new heel on my boot
+Z1011N,clarify,paid 20 for the thing on my boot or was that for the polish
+Z1012P,purchase,I spent £24 all up on badges for the club
+Z1012N,clarify,"got the club badges, £24 a pack"
+Z1013P,purchase,new key cut 7.60 including tax
+Z1013N,clarify,7.60 to get it cut
+Z1014P,purchase,our table was 72 and I picked up all of it
+Z1014N,clarify,I paid my bit of the 72 at our table
+Z1015P,purchase,"cleared the dog walker bill, 94"
+Z1015N,clarify,"94 to the dog walker, some of that was a loan"
+Z1016P,purchase,Got a box of peaches for 14 cash
+Z1016N,clarify,I paid 14 for a box
+Z1017P,purchase,train pass cost me exactly 59
+Z1017N,clarify,that pass cost me fifty something
+Z1018P,purchase,Paid 260 in full for the used oven
+Z1018N,clarify,paid a deposit on a 260 oven
+Z1019P,purchase,water bill 36 paid this afternoon
+Z1019N,clarify,"paid water and power this afternoon, 36 for one of them"
+Z1020P,purchase,My seat on the boat cost 12
+Z1020N,clarify,"two of us on the boat 12 each, don't remember who paid"
+Z1021P,purchase,purchased a hundred labels for 9 total
+Z1021N,clarify,bought labels at 9 a hundred
+Z1022P,purchase,had the back door fixed today for 180
+Z1022N,clarify,had it fixed today for 180
+Z1023P,purchase,grocery run came to 47.05 on my card
+Z1023N,clarify,groceries on my card 47.05 before the discount
+Z1024P,purchase,"paid off the rest of my desk today, 65"
+Z1024N,clarify,made another payment on my 65 desk
+Z1025P,purchase,I got the wheel alignment done for 42
+Z1025N,clarify,"got the alignment done, receipt says 42 but the app says 45"
+Z1026P,purchase,I covered the 38 tab for our bowling night
+Z1026N,other_payer,My teammate covered our 38 bowling tab
+Z1027P,purchase,swim cap for my niece 6.50 on debit
+Z1027N,other_payer,my niece used her own debit card for the 6.50 swim cap
+Z1028P,purchase,"I treated the folks to brunch, 54"
+Z1028N,other_payer,brunch would have cost me 54 but my folks treated me
+Z1029P,purchase,four movie tickets for the kids cost me 46
+Z1029N,other_payer,the kids used their allowance to buy all four tickets for 46
+Z1030P,purchase,19.99 just went out of my account for cloud storage
+Z1030N,other_payer,work paid the 19.99 for my cloud storage
+Z1031P,purchase,my card paid for his shuttle to the airport 28
+Z1031N,other_payer,he put my 28 airport shuttle on his card
+Z1032P,purchase,I bought my flatmate a 12 desk lamp
+Z1032N,other_payer,flatmate bought me a desk lamp for 12
+Z1033P,purchase,I paid our cleaner 80 in cash
+Z1033N,other_payer,my partner took care of the 80 cash for our cleaner
+Z1034P,purchase,30 to renew the library membership for Dad
+Z1034N,other_payer,Dad renewed my library membership for 30
+Z1035P,purchase,I stopped for sandwiches and spent 17 for us both
+Z1035N,other_payer,"coworker stopped for sandwiches, spent 17 on us both"
+Z1036P,purchase,I paid 4 for the toll on her way back
+Z1036N,other_payer,she paid the 4 toll for me on the way back
+Z1037P,purchase,"ribbons for the parade, I fronted the 23"
+Z1037N,other_payer,the parade committee fronted the 23 for ribbons
+Z1038P,purchase,I paid the 110 fee for my daughter's camp
+Z1038N,other_payer,grandparents paid our daughter's 110 camp fee
+Z1039P,purchase,spent 64 on a welcome basket for the new neighbors
+Z1039N,other_payer,the new neighbors spent 64 on a welcome basket for us
+Z1040P,purchase,"24 went on snacks for my study group, all mine"
+Z1040N,other_payer,a classmate got the whole group snacks for 24 and wouldn't let me chip in
+Z1041P,purchase,"I paid to get my friend's coat cleaned, 15"
+Z1041N,other_payer,I got my coat cleaned for 15 on my friend's dime
+Z1042P,purchase,"I booked and paid for both ferries, 86 total"
+Z1042N,other_payer,I booked both ferries but my sister paid the 86
+Z1043P,purchase,cost me 33 to get my uncle a ride home
+Z1043N,other_payer,uncle got me a ride home and covered the 33
+Z1044P,purchase,the 70 for the fence panels came from my pocket
+Z1044N,other_payer,the landlord spent 70 on our fence panels
+Z1045P,purchase,I paid for the whole order of noodles 29
+Z1045N,other_payer,someone else picked up the 29 noodle order for me and paid
+Z1046P,purchase,I bought two garden chairs for our balcony 96 total
+Z1046N,other_payer,"we got two chairs for the balcony, my husband paid the full 96"
+Z1047P,purchase,I got our annual park permit today for 40
+Z1047N,other_payer,our annual park permit was 40 and my brother got it for us with his card
+Z1048P,purchase,bought the 55 gym pass on my way out
+Z1048N,plan,I'll buy the 55 gym pass on my way out
+Z1049P,purchase,already sent 215 for this month's studio rent
+Z1049N,plan,still need to send 215 for this month's studio rent
+Z1050P,purchase,put 20 of credit on my phone
+Z1050N,plan,remind me to put 20 on my phone after work
+Z1051P,purchase,used 43 of my budget for a new backpack
+Z1051N,plan,keeping 43 in the budget for a new backpack
+Z1052P,purchase,"sorted the wedding gift, spent 75"
+Z1052N,plan,thinking of spending 75 on the wedding gift
+Z1053P,purchase,"I got my screen replaced this morning, 99"
+Z1053N,plan,"booked a screen replacement this morning, 99 payable on pickup"
+Z1054P,purchase,I spent 16 on breakfast at the station
+Z1054N,plan,if I miss the train I'll spend 16 on breakfast at the station
+Z1055P,purchase,just paid 50 toward my tuition
+Z1055N,plan,I have 50 set aside to pay toward tuition
+Z1056P,purchase,picked up a spare battery for 27
+Z1056N,plan,note to self pick up that spare battery for 27
+Z1057P,purchase,charged the 130 ski rental to my card
+Z1057N,plan,they'll charge my card 130 for ski rental next week
+Z1058P,purchase,added a leather strap to my order and paid 8
+Z1058N,plan,I'm tempted to add the 8 leather strap before I pay
+Z1059P,purchase,12.49 for a streaming renewal this morning
+Z1059N,plan,streaming renews for 12.49 in the morning
+Z1060P,purchase,I paid for the last driving lesson today 45
+Z1060N,plan,I have to pay 45 for the last driving lesson
+Z1061P,purchase,gave the sitter 60 at the end of the night
+Z1061N,plan,owe the sitter 60 for last night
+Z1062P,purchase,15 at the market for a jar of honey
+Z1062N,quote,jar of honey at the market is marked 15
+Z1063P,purchase,The movers charged me 320 for the whole job
+Z1063N,quote,the movers gave me a 320 estimate for the whole job
+Z1064P,purchase,bought a replacement filter online for 21.95
+Z1064N,quote,found a replacement filter online listed for 21.95
+Z1065P,purchase,getting my jacket altered cost me 35
+Z1065N,quote,they said getting my jacket altered would cost 35
+Z1066P,purchase,"Lunch special at the deli, paid 8.25"
+Z1066N,quote,saw the deli advertising an 8.25 lunch special
+Z1067P,purchase,I paid 120 to get the piano tuned
+Z1067N,quote,piano tuner says 120 is the minimum callout
+Z1068P,purchase,my new tires came to 490 fitted
+Z1068N,quote,490 fitted is their offer on new tires
+Z1069P,purchase,the shop took 67 for my glasses
+Z1069N,quote,the shop wants 67 for those glasses
+Z1070P,purchase,I paid 9 for a locker at the pool
+Z1070N,quote,the sign at the pool says lockers cost 9
+Z1071P,purchase,secondhand bookcase 42 just bought
+Z1071N,quote,secondhand bookcase for sale at 42
+Z1072P,purchase,I ended up spending 39 on a raincoat
+Z1072N,quote,cheapest raincoat I could find was priced at 39
+Z1073P,purchase,"postage to mail the prints was 11.70, paid cash"
+Z1073N,quote,the postage calculator shows 11.70 to mail the prints
+Z1074P,purchase,I went with the 240 hotel package and paid up front
+Z1074N,quote,hotel sent a package price of 240 for two nights
+Z1075P,purchase,spent 18 getting my chain sharpened
+Z1075N,quote,asked about sharpening my chain and they quoted 18
+Z1076P,purchase,that 14 cab fare went through fine
+Z1076N,denial,the 14 cab fare never went through
+Z1077P,purchase,bought the ceramic bowl for 26 after all
+Z1077N,denial,didn't buy the 26 ceramic bowl after all
+Z1078P,purchase,paid 90 for the course when I signed up
+Z1078N,denial,I signed up for the 90 course but didn't pay a thing
+Z1079P,purchase,put the 41 seafood order through on my debit card
+Z1079N,denial,my debit card declined the 41 seafood order
+Z1080P,purchase,the shop charged me 5 to wrap the gift
+Z1080N,denial,the shop waived the 5 gift wrap charge
+Z1081P,purchase,paid 180 for the room before arriving
+Z1081N,denial,cancelled the 180 room before they could charge me
+Z1082P,purchase,got a 7 juice on my break
+Z1082N,denial,"left the 7 juice at the counter, my wallet was at home"
+Z1083P,purchase,I bought some paint with the last 32 in my wallet
+Z1083N,denial,I almost spent my last 32 on paint but walked away
+Z1084P,purchase,my 22 ticket purchase finally succeeded
+Z1084N,denial,"unable to complete the 22 ticket purchase, payment failed"
+Z1085P,purchase,I did pay 13 for the flowers
+Z1085N,denial,"I never paid the 13 for flowers, they were free"
+Z1086P,purchase,the hardware store took 18.45 for screws
+Z1086N,refund,the hardware store put 18.45 back on my card for the screws
+Z1087P,purchase,paid the 60 class fee this afternoon
+Z1087N,refund,got my 60 class fee refunded this afternoon
+Z1088P,purchase,I spent 49 on running shorts
+Z1088N,refund,returned the running shorts for a full 49 refund
+Z1089P,purchase,32 for a train ticket to the conference
+Z1089N,refund,work reimbursed me 32 for the train to the conference
+Z1090P,purchase,paid 7.99 for one more month of music
+Z1090N,refund,7.99 music renewal was reversed by the bank
+Z1091P,purchase,I covered 85 for office supplies on my own card
+Z1091N,refund,the office paid me back the 85 for supplies
+Z1092P,purchase,I paid 150 for the hotel upgrade
+Z1092N,refund,the hotel refunded my 150 upgrade fee
+Z1093P,purchase,spent 12 on a puzzle at the toy store
+Z1093N,refund,"took the puzzle back to the toy store, got 12 cash back"
+Z1094P,purchase,late fee 4.50 paid today
+Z1094N,refund,the 4.50 late fee got refunded today
+Z1095P,purchase,I bought a box of printer paper for 31
+Z1095N,refund,my 31 for the box of printer paper came back as a credit
+Z1096P,purchase,add today's dog food 23.50
+Z1096N,correction,change today's dog food amount to 23.50
+Z1097P,purchase,paid 89 for a locksmith last night
+Z1097N,correction,remove that 89 locksmith charge from last night
+Z1098P,purchase,write down 6 for fresh basil
+Z1098N,correction,make that basil entry 6 instead
+Z1099P,purchase,record my 52 trip to the garden center
+Z1099N,correction,undo my last entry for 52 at the garden center
+Z1100P,purchase,I bought a keyboard for 44
+Z1100N,correction,"I logged my keyboard twice, drop one of the 44 entries"
+Z1101P,purchase,I paid 3.80 for a roll on Monday
+Z1101N,correction,move the 3.80 roll purchase to Monday
+Z1102P,purchase,31 on a water bottle from the sports shop
+Z1102N,correction,that 31 from the sports shop should say water bottle
+Z1103P,purchase,put down 14 for printer ink
+Z1103N,correction,"correct the ink record please, I paid 14"
+Z1104P,purchase,paid cash for the 70 chair
+Z1104N,correction,switch the 70 chair payment from card to cash
+Z1105P,purchase,I paid 26 at the bakery yesterday
+Z1105N,correction,"I meant yesterday for the 26 bakery expense, fix the date"
+Z1106P,purchase,I spent 10.20 on snacks at the airport
+Z1106N,question,did I spend 10.20 on snacks at the airport
+Z1107P,purchase,my last takeout cost me 34
+Z1107N,question,"what did my last takeout cost me again, was it 34"
+Z1108P,purchase,record the 125 I paid for internet this month
+Z1108N,question,show me what I paid for internet this month
+Z1109P,purchase,I spent 95 on art materials last weekend
+Z1109N,question,how much more than 95 did I spend on art materials last weekend
+Z1110P,purchase,I bought a new charger for 17 on Tuesday
+Z1110N,question,which day did I buy the charger for 17
+Z1111P,purchase,I paid my usual 44 for the bus pass
+Z1111N,question,is 44 what I usually pay for the bus pass
+Z1112P,purchase,9 for a snack after the gym
+Z1112N,question,have I already logged 9 for a snack after the gym
+Z1113P,purchase,spent 68 at the farmers market this morning
+Z1113N,question,was this morning's 68 at the farmers market my biggest spend there
+Z1114P,purchase,I paid 40 for a guitar lesson
+Z1114N,other,I got paid 40 for teaching guitar this morning
+Z1115P,purchase,spent 55 on the new work boots
+Z1115N,other,sold my old work boots for 55
+Z1116P,purchase,I spent 25 on groceries on the way home
+Z1116N,other,moved 25 from savings to my grocery account
+Z1117P,purchase,I paid 150 to have the hall painted
+Z1117N,other,earned 150 painting the hall
+Z1118P,purchase,I paid 300 to rent a van
+Z1118N,other,I took 300 out of the ATM before renting a van
+Z1119P,purchase,I spent 35 at the climbing gym
+Z1119N,other,I spent 35 minutes waiting outside the climbing gym
+Z1120P,purchase,I paid 200 for a used tablet
+Z1120N,other,transferred 200 between my accounts using the tablet
+Z2001P,purchase,just got both curtain rods for 38 all in
+Z2001N,clarify,"just got curtain rods 38 each, forgot how many"
+Z2002P,purchase,dog walker 24 for the whole visit
+Z2002N,clarify,"dog walker 24 an hour, not sure how long she stayed"
+Z2003P,purchase,82 was my part of the escape room
+Z2003N,clarify,escape room 82 divided somehow between us
+Z2004P,purchase,paid 6.30 for the replacement lid
+Z2004N,clarify,paid 6.30 for the replacement
+Z2005P,purchase,"took the toll bridge, charge was 3.75"
+Z2005N,clarify,"took the toll bridge, charge was 3.75 or 7.50"
+Z2006P,purchase,wound up paying 65 to fix the zipper
+Z2006N,clarify,wound up paying 65 to fix it
+Z2007P,purchase,"picked up a roll of vinyl, 19 total"
+Z2007N,clarify,picked up vinyl at 19 a yard
+Z2008P,purchase,the storage locker cost me 108 for january
+Z2008N,clarify,the storage locker cost me 108 plus a fee i forget
+Z2009P,purchase,resin print order came to 46 bucks
+Z2009N,clarify,resin print order was 46 bucks a piece
+Z2010P,purchase,pls log the 13.20 i paid for ear plugs
+Z2010N,clarify,pls log the 13.20 i paid for those
+Z2011P,purchase,i chipped in 30 for the rehearsal studio
+Z2011N,clarify,"we chipped in 30 for the rehearsal studio, not sure how much was mine"
+Z2012P,purchase,train wifi day pass 4 quid
+Z2012N,clarify,train wifi was 4 quid an hour and i lost track
+Z2013P,purchase,got these photo prints for 16 combined
+Z2013N,clarify,"got these photo prints for 16, might be per set"
+Z2014P,purchase,got a used kite off the app for $27
+Z2014N,clarify,got it off the app for $27
+Z2015P,purchase,ski waxing paid 17
+Z2015N,clarify,paid 17 to have them waxed
+Z2016P,purchase,14.99 hit my card for the audiobook pack
+Z2016N,clarify,14.99 hit my card and i can't place it
+Z2017P,purchase,blew 55 on enamel pins incl postage
+Z2017N,clarify,blew 55 on enamel pins before some postage fee
+Z2018P,purchase,had a customs bill of 28.60 which i paid
+Z2018N,clarify,"had a bill of 28.60 which i paid, can't remember what for"
+Z2019P,purchase,spent 31 on the velvet remnant
+Z2019N,clarify,spent either 31 or 13 on the velvet remnant
+Z2020P,purchase,"made the bike hire payment, 32 for the day"
+Z2020N,clarify,"made the bike hire payment, rate was 32 a day"
+Z2021P,purchase,9.80 all up for parcel storage
+Z2021N,clarify,9.80 a night for parcel storage
+Z2022P,purchase,my virtual server renewal went thru at 70
+Z2022N,clarify,"my renewal went thru at 70, unsure which subscription"
+Z2023P,purchase,contact cement & a scraper 12 altogether
+Z2023N,clarify,contact cement & a scraper 12 each or altogether idk
+Z2024P,purchase,put down my 40 share for the beach hut
+Z2024N,clarify,"put down 40 for the beach hut, part of that's someone else's"
+Z2025P,purchase,charged me 115 to cut the glass to size
+Z2025N,clarify,charged me 115 to cut it to size
+Z2026P,purchase,i covered the 18.50 tab at the juice bar
+Z2026N,other_payer,my climbing buddy covered the 18.50 tab at the juice bar
+Z2027P,purchase,she picked the boots but i paid the 96
+Z2027N,other_payer,i picked the boots but she paid the 96
+Z2028P,purchase,my card got billed 22 for the dns renewal
+Z2028N,other_payer,the company card got billed 22 for the dns renewal
+Z2029P,purchase,"i paid for mum's eye mask, 11 quid"
+Z2029N,other_payer,"mum paid for my eye mask, 11 quid"
+Z2030P,purchase,"pottery class, paid my half, 36"
+Z2030N,other_payer,pottery class was 36 and my sister treated me
+Z2031P,purchase,"it was my turn to buy birdseed, spent 8"
+Z2031N,other_payer,"it was his turn to buy birdseed, he spent 8"
+Z2032P,purchase,"got the pool passes with my cash, 25"
+Z2032N,other_payer,"dad got the pool passes with his cash, 25"
+Z2033P,purchase,i took care of the movers' tip 40
+Z2033N,other_payer,the landlord took care of the movers' tip 40
+Z2034P,purchase,34.90 parts order paid out of my pocket
+Z2034N,other_payer,34.90 parts order paid out of the shop owner's pocket
+Z2035P,purchase,i grabbed her a $16 phone grip online
+Z2035N,other_payer,she grabbed me a $16 phone grip online
+Z2036P,purchase,concert lockers came out of my wallet 7
+Z2036N,other_payer,concert lockers came out of my mate's wallet 7
+Z2037P,purchase,"my partner chose the rug, i paid 120"
+Z2037N,other_payer,my partner chose the rug and paid 120
+Z2038P,purchase,i sprang for the upgrade to express 5.95
+Z2038N,other_payer,the seller sprang for the upgrade to express 5.95
+Z2039P,purchase,covered the studio's plant delivery myself 28
+Z2039N,other_payer,studio manager covered the plant delivery herself 28
+Z2040P,purchase,my $48 background check fee cleared
+Z2040N,other_payer,the agency paid my $48 background check fee
+Z2041P,purchase,charged 29 for a folding crate on my account
+Z2041N,other_payer,charged 29 for a folding crate on my brother's account
+Z2042P,purchase,i settled the 61 check for the whole table
+Z2042N,other_payer,the birthday girl settled the 61 check for the whole table
+Z2043P,purchase,i got the arcade tokens for $10
+Z2043N,other_payer,"arcade tokens were 10, auntie insisted on paying"
+Z2044P,purchase,ordered a $52 hamper for the client on my own card
+Z2044N,other_payer,the client ordered me a $52 hamper on their own card
+Z2045P,purchase,paid the neighbor 35 to water the garden
+Z2045N,other_payer,the neighbor paid a gardener 35 to water the garden
+Z2046P,purchase,the $89 lamp came out of my savings
+Z2046N,other_payer,the $89 lamp came out of my flatmate's savings
+Z2047P,purchase,he collected the canoe but i paid 105 for it
+Z2047N,other_payer,i collected the canoe but he paid 105 for it
+Z2048P,purchase,"booked the airport shuttle, paid €21 up front"
+Z2048N,plan,gonna book the airport shuttle for €21 after payday
+Z2049P,purchase,i finally shelled out 78 for the garden hose
+Z2049N,plan,i might shell out 78 for the garden hose after all
+Z2050P,purchase,sparkling water case 42 on card
+Z2050N,plan,setting aside 42 for a case of sparkling water
+Z2051P,purchase,paid up on the £13 parking fine
+Z2051N,plan,still owe 13 on the parking fine
+Z2052P,purchase,ordered the $99 lens adapter and paid online
+Z2052N,plan,left the $99 lens adapter in my cart for later
+Z2053P,purchase,"paid for the climbing chalk yday, 8.75"
+Z2053N,plan,"need to get climbing chalk tmrw, 8.75"
+Z2054P,purchase,the van wash set me back 26
+Z2054N,plan,the van wash will set me back 26 if i go
+Z2055P,purchase,ceramics fair tix 15 cash
+Z2055N,plan,looking to get a ticket to the ceramics fair for 15
+Z2056P,purchase,paid 85 for the locksmith callout this morning
+Z2056N,plan,have to pay 85 for the locksmith callout tomorrow morning
+Z2057P,purchase,went ahead and got the paid font for £12
+Z2057N,plan,should probably get the paid font for £12
+Z2058P,purchase,i just paid my €34 club dues
+Z2058N,plan,remind me to pay my €34 club dues
+Z2059P,purchase,"clicked buy on those $55 drum brushes, payment done"
+Z2059N,plan,about to click buy on those $55 drum brushes
+Z2060P,purchase,16 deducted from my transit wallet for a ferry crossing
+Z2060N,plan,i'll take the ferry if i have 16 in my transit wallet
+Z2061P,purchase,i splurged on a €70 weekend sewing course
+Z2061N,plan,tempted to splurge on a €70 weekend sewing course
+Z2062P,purchase,body shop chrged me 185 for dent removal
+Z2062N,quote,body shop quoted me 185 for dent removal
+Z2063P,purchase,grabbed a kettle off the clearance shelf for 23
+Z2063N,quote,clearance shelf says 23 for the kettle
+Z2064P,purchase,got the print shop to bind my thesis for 6.50
+Z2064N,quote,print shop offered to bind my thesis for 6.50
+Z2065P,purchase,basic cloud sync charged me 2.99 just now
+Z2065N,quote,basic cloud sync is advertised at 2.99
+Z2066P,purchase,i plunked down 64 for the roller skates
+Z2066N,quote,the asking price on the roller skates was 64
+Z2067P,purchase,got the last cabin for 130 paid in full
+Z2067N,quote,just checked the last cabin is listed for 130
+Z2068P,purchase,splatter screen 19.95 tax incl
+Z2068N,quote,splatter screen had a 19.95 sticker on it
+Z2069P,purchase,paid 90 for a full piano tuning
+Z2069N,quote,got a quote for 90 for a full piano tuning
+Z2070P,purchase,checked out with the $39 desk mat
+Z2070N,quote,the desk mat shows 39 at checkout
+Z2071P,purchase,i was charged 8 for a luggage cart
+Z2071N,quote,they said it'd be 8 for a luggage cart
+Z2072P,purchase,picked up a surplus tent for 49 cash
+Z2072N,quote,"just a price check, surplus tent 49 cash"
+Z2073P,purchase,"invoice paid, 150 for the logo refresh"
+Z2073N,quote,"estimate received, 150 for the logo refresh"
+Z2074P,purchase,photo lab 4.25 negative scans
+Z2074N,quote,listed at 4.25 to scan the negatives
+Z2075P,purchase,pet sitter took my 45 payment for the visit
+Z2075N,quote,pet sitter gave me a 45 estimate for the visit
+Z2076P,purchase,the $54 card payment for wiper blades went thru
+Z2076N,denial,the $54 card payment for wiper blades never went thru
+Z2077P,purchase,paid 37 for the floor fan after all
+Z2077N,denial,didnt pay 37 for the floor fan after all
+Z2078P,purchase,ok so i got the express postage for 11.25
+Z2078N,denial,ok so i skipped the express postage for 11.25
+Z2079P,purchase,locker rental 8 paid by tap
+Z2079N,denial,locker rental 8 tap declined
+Z2080P,purchase,my $33 kite string order's paid for
+Z2080N,denial,canceled my $33 kite string order before payment
+Z2081P,purchase,they did take 24 for rehemming my trousers
+Z2081N,denial,they didn't take 24 for rehemming my trousers
+Z2082P,purchase,"card worked this time, 46 for swim goggles"
+Z2082N,denial,"card rejected again, 46 for swim goggles"
+Z2083P,purchase,baught the mixing bowl set 31
+Z2083N,denial,never baught the mixing bowl set 31
+Z2084P,purchase,i was billed 65 for an extra checked bag
+Z2084N,denial,they waived the €65 extra checked bag fee
+Z2085P,purchase,"$12 game addon, money left my acct"
+Z2085N,denial,"$12 game addon, checkout timed out, no money left my acct"
+Z2086P,purchase,usb hub 26 incl tax
+Z2086N,refund,got 26 back for the usb hub incl tax
+Z2087P,purchase,rail seat upgrade £18 pd
+Z2087N,refund,train co returned £18 for my seat upgrade
+Z2088P,purchase,paid for passport pics 9.50
+Z2088N,refund,got reimbursed for passport pics 9.50
+Z2089P,purchase,just paid 57 for a wool scarf
+Z2089N,refund,just got a refund of 57 for a wool scarf
+Z2090P,purchase,47.30 for event badges came out of my account
+Z2090N,refund,47.30 for event badges was credited back to my account
+Z2091P,purchase,i gave the costume place 30 as a hire fee
+Z2091N,refund,the costume place gave me back my £30 hire fee
+Z2092P,purchase,paid for a yearly puzzle app sub £16
+Z2092N,refund,the £16 puzzle app sub got refunded
+Z2093P,purchase,"gym door tag $25, cash"
+Z2093N,refund,the gym reversed my $25 door tag charge
+Z2094P,purchase,bought a bluetooth shutter remote for 12.80
+Z2094N,refund,returned the bluetooth shutter remote and got 12.80 back
+Z2095P,purchase,18 for chair covers charged to my debit card
+Z2095N,refund,18 for chair covers refunded to my debit card
+Z2096P,purchase,put in 32 for todays carpool pass
+Z2096N,correction,fix todays carpool pass to 32
+Z2097P,purchase,record the 80 i paid for my fitting
+Z2097N,correction,remove the 80 i paid for my fitting
+Z2098P,purchase,add my $6.75 snack from the train
+Z2098N,correction,undo my $6.75 snack from the train
+Z2099P,purchase,did buy the mini tripod for 21
+Z2099N,correction,edit the mini tripod amount to 21
+Z2100P,purchase,pls log 9 for a spare bike bell
+Z2100N,correction,pls redo the bike bell entry with 9
+Z2101P,purchase,jst paid 48 at the frame shop
+Z2101N,correction,the frame shop entry should say 48 instead
+Z2102P,purchase,spent 7.60 on a zine at the fair
+Z2102N,correction,change that zine from the fair to 7.60
+Z2103P,purchase,mark down 140 for the depot cleaning
+Z2103N,correction,mark the 140 for the depot cleaning as a duplicate
+Z2104P,purchase,audio streaming one month paid 13
+Z2104N,correction,"delete the month of audiobook streaming, 13"
+Z2105P,purchase,enter 29.40 for the window film
+Z2105N,correction,"put the window film under home repairs instead, 29.40"
+Z2106P,purchase,spnt 17 at the bulk bin place today
+Z2106N,question,did i spend 17 at the bulk bin place today
+Z2107P,purchase,shelf brackets 23 on debit
+Z2107N,question,was it 23 on debit for the shelf brackets last time
+Z2108P,purchase,um yeah i paid 60 to tow the scooter
+Z2108N,question,when did i pay 60 to tow the scooter
+Z2109P,purchase,spent 11 on podcasts last wk
+Z2109N,question,have i already spent 11 on podcasts this wk
+Z2110P,purchase,i bought the waffle iron for 32 on sunday
+Z2110N,question,which sunday did i buy the waffle iron for 32
+Z2111P,purchase,got the locker key replaced for 20
+Z2111N,question,is that 20 locker key replacement in my history
+Z2112P,purchase,pd 15 for sewing supplies back in may
+Z2112N,question,how often did i pay 15 for sewing supplies in may
+Z2113P,purchase,charged me 37.50 at the plant nursery
+Z2113N,question,did the plant nursery charge me 37.50 or was that somewhere else
+Z2114P,purchase,paid 75 for videoconf captions
+Z2114N,other,got paid 75 for videoconf captions
+Z2115P,purchase,sent 40 to the pottery studio for clay
+Z2115N,other,sent 40 from savings to checking for pottery
+Z2116P,purchase,sold out show but i paid 28 for a resale ticket
+Z2116N,other,sold my ticket to the sold out show for 28
+Z2117P,purchase,paid 115 to get my fence painted
+Z2117N,other,earned 115 painting a fence
+Z2118P,purchase,drew on my savings to buy $90 worth of tiles
+Z2118N,other,moved 90 into my savings pot for tiles
+Z2119P,purchase,kid's mag subscription 6.95 paid cash
+Z2119N,other,counted 6.95 in the kid's cash jar
+Z2120P,purchase,foldable map $14 cash
+Z2120N,other,i spent 14 minutes folding a map
+Z3001P,purchase,paid 17 for sam's physio tape
+Z3001N,clarify,paid 17 for sam's stuff
+Z3002P,purchase,6 pancakes came to 19.50
+Z3002N,clarify,6 pancakes 19.50 each or together idk
+Z3003P,purchase,station kiosk - paper 2.40
+Z3003N,clarify,station kiosk 2.40 can't remember what
+Z3004P,purchase,42 spent getting my bike chain fixed
+Z3004N,clarify,42 per hour getting my bike chain fixed
+Z3005P,purchase,2 tins of paint 56 in all
+Z3005N,clarify,2 tins of paint 56 not sure if that was per tin
+Z3006P,purchase,Got Liz and me theatre seats for $89 total
+Z3006N,clarify,"got liz and me theatre seats, $89, need to check who's covering what"
+Z3007P,purchase,i got sunscreen 11.95 at the beach
+Z3007N,clarify,i got sunscreen at the beach for eleven or fifteen
+Z3008P,purchase,car wash came out at 8 quid
+Z3008N,clarify,car wash 8 quid plus a tip i forgot
+Z3009P,purchase,paid locksmth 165 to get in
+Z3009N,clarify,paid him 165
+Z3010P,purchase,four printer cartridges for 80 altogether
+Z3010N,clarify,"four printer cartridges 80 a box, no idea how many boxes"
+Z3011P,purchase,Bus home via River Rd cost me 3.25
+Z3011N,clarify,got home via River Rd for a bit over 3
+Z3012P,purchase,ran up a 26 tab on fries and wings
+Z3012N,clarify,"26 tab on fries and wings, some of it's rory's"
+Z3013P,purchase,74.60 for the gas i put in my dad's car
+Z3013N,clarify,"74.60 for the gas, dad or i put it on a card"
+Z3014P,purchase,Picked up my navy coat from the cleaners for 14
+Z3014N,clarify,picked it up for 14
+Z3015P,purchase,36.20 made up my half of the barbecue bill
+Z3015N,clarify,36.20 barbecue bill maybe thats my half
+Z3016P,purchase,paid 5.90 at Fixit for glue
+Z3016N,clarify,at Fixit I handed over 5.90 for that thing
+Z3017P,purchase,jess's birthday flowers were 28 delivered
+Z3017N,clarify,jess's birthday flowers were 28 before delivery and tax
+Z3018P,purchase,spent 24 on a cord for the projector
+Z3018N,clarify,projector cord around 24 I think
+Z3019P,purchase,all up 99 for the van rental
+Z3019N,clarify,van rental 99 daily dont remember the duration
+Z3020P,purchase,venmo'd jake 16 for tutoring my kid
+Z3020N,clarify,venmo'd jake 16 for something he did
+Z3021P,purchase,3 beef rolls came to 12.90
+Z3021N,clarify,3 beef rolls x 12.90? unsure of price
+Z3022P,purchase,clinic visit cost me 60
+Z3022N,clarify,clinic visit cost me 60 or 90 gotta look
+Z3023P,purchase,Had a manicure w my cousin for 22
+Z3023N,clarify,"manicures w my cousin for 22, part's hers"
+Z3024P,purchase,2 night stay at maple lodge paid 210 total
+Z3024N,clarify,maple lodge 210 per night x how many nights
+Z3025P,purchase,tapped my watch for a 4.30 train fare
+Z3025N,clarify,tapped my watch for 4.30 not sure what for
+Z3026P,purchase,filled the propane tank for 34.99
+Z3026N,clarify,refilled propane for somewhere between 30 and 35
+Z3027P,purchase,That diner lunch set me back 16.80
+Z3027N,clarify,"diner lunch 16.80 each, i paid for some friends too"
+Z3028P,purchase,grabbed tea bags for 3 cash
+Z3028N,clarify,grabbed tea bags for 3 or 4 cash
+Z3029P,purchase,trouser hems cost me 18
+Z3029N,clarify,it was 18 to have that sorted
+Z3030P,purchase,put 145 on my card for the kids soccer kits
+Z3030N,clarify,kids soccer kits 145 think the club coverd some
+Z3031P,purchase,11 rail pass top-up on my way to work
+Z3031N,clarify,"rail pass top-up on my way to work, 11? maybe 20"
+Z3032P,purchase,"went halves on dinner, my bit was 31"
+Z3032N,clarify,"went halves on dinner 31, maybe I owe less"
+Z3033P,purchase,Took the dog in for grooming and paid 70
+Z3033N,clarify,dog grooming paid 70 minus some voucher
+Z3034P,purchase,New oven mitts cost me 12 at Homebox
+Z3034N,clarify,"new oven mitts cost me 12 i think, also return the apron"
+Z3035P,purchase,I put 8.25 toward our shared cab
+Z3035N,clarify,"our shared cab was 8.25, dunno my bit"
+Z3036P,purchase,paid a total of 130 to move the piano
+Z3036N,clarify,paid 130 upfront to move the piano then more at the end
+Z3037P,purchase,We spent $46 on the buffet between us
+Z3037N,clarify,buffet $46 per head forgot how many i covered
+Z3038P,purchase,"bottled gas today, paid 53 incl tax"
+Z3038N,clarify,bottled gas today 53 then they knocked a bit off
+Z3039P,purchase,my ride to the office was 9.80
+Z3039N,clarify,my ride to the office was 9.80 one way or round trip not sure
+Z3040P,purchase,got a set of allen keys 7 at the hardware shop
+Z3040N,clarify,paid 7 at the hardware shop for them
+Z3041P,purchase,flew to Denver on points plus 48 cash for taxes
+Z3041N,clarify,"Denver flight taxes 48 on one ticket, I paid for several"
+Z3042P,purchase,Paid Liv 85 for the logo work
+Z3042N,clarify,"Liv charges 85 an hour for logo work, paid for a few hours"
+Z3043P,purchase,market stall strawberries 4.25 out of pocket
+Z3043N,clarify,market stall strawberries 4.25 a kilo and i got a bagful
+Z3044P,purchase,42 at the book fair for two atlases
+Z3044N,clarify,book fair two atlases 42 plus tax i think
+Z3045P,purchase,my share came to 15 for the bowling lane
+Z3045N,clarify,lane was 15 and a few people chipped in
+Z3046P,purchase,I bought my brother a $13 bus pass
+Z3046N,other_payer,my brother bought me a $13 bus pass
+Z3047P,purchase,brunch w carla paid 21
+Z3047N,other_payer,brunch with carla 21 on her card
+Z3048P,purchase,paid 18 for Dad's parking
+Z3048N,other_payer,Dad paid 18 for my parking
+Z3049P,purchase,sent kevin 35 for walking the dogs
+Z3049N,other_payer,my wife sent kevin 35 for walking the dogs
+Z3050P,purchase,"covered our cab to Max's, 11.20"
+Z3050N,other_payer,Max covered our cab to his house 11.20
+Z3051P,purchase,Picked up a 29.99 game for ben
+Z3051N,other_payer,ben picked up a 29.99 game for me
+Z3052P,purchase,"My turn for drinks with the team, spent 52"
+Z3052N,other_payer,"drinks with the team came to 52, work picked it up"
+Z3053P,purchase,took mom out for noodles for 15
+Z3053N,other_payer,mom treated me to noodles for 15
+Z3054P,purchase,I covered the 30 court fee for Noah
+Z3054N,other_payer,Noah covered the 30 court fee
+Z3055P,purchase,put my friend's $64 concert tkt on my card
+Z3055N,other_payer,$64 concert tkt on my friend's card
+Z3056P,purchase,paid for the bagels this time 8.60
+Z3056N,other_payer,dan paid for the bagels this time 8.60
+Z3057P,purchase,11 quid out of my pocket for the bowling shoes
+Z3057N,other_payer,Sam rented me bowling shoes for 11 quid out of his pocket
+Z3058P,purchase,bought zoe a pack of markers 6.75
+Z3058N,other_payer,zoe spent 6.75 on a pack of markers
+Z3059P,purchase,Got us matching hats for 40 total
+Z3059N,other_payer,They got us matching hats for 40 total
+Z3060P,purchase,tipped movers 25 cash
+Z3060N,other_payer,it was my landlord who tipped the movers 25 in cash
+Z3061P,purchase,$38 for the train ride w/amy on my visa
+Z3061N,other_payer,amy used her visa for our $38 train ride
+Z3062P,purchase,I've paid Lin's lab fee 75
+Z3062N,other_payer,Lin's lab fee 75 covered by school
+Z3063P,purchase,We took Paul out for dinner and paid 83
+Z3063N,other_payer,Paul took us out for dinner and paid 83
+Z3064P,purchase,bought my partner's dad some wine for 19
+Z3064N,other_payer,my partner's dad bought the wine for 19
+Z3065P,purchase,"tea for everyone on me, 14.50"
+Z3065N,other_payer,"tea for everyone on the boss, 14.50"
+Z3066P,purchase,i paid elena 28 for the cupcakes
+Z3066N,other_payer,elena paid 28 for the cupcakes
+Z3067P,purchase,picked up the kids' books for 33 myself
+Z3067N,other_payer,their aunt picked up the kids' books for 33
+Z3068P,purchase,replaced the screen on jo's phone for 89 out of my pocket
+Z3068N,other_payer,jo paid 89 to replace the screen on my phone
+Z3069P,purchase,covered ana's ski hire 45
+Z3069N,other_payer,ski hire 45 covered by ana
+Z3070P,purchase,"paid the whole $12 for our shuttle, tom came along"
+Z3070N,other_payer,tom paid the whole $12 for our shuttle
+Z3071P,purchase,My card got charged 65 for Meg's meds
+Z3071N,other_payer,Meg's card got charged 65 for my meds
+Z3072P,purchase,family dinner on my tab 96
+Z3072N,other_payer,family dinner on my sisters tab 96
+Z3073P,purchase,"Liz sat next to me, i bought both tickets for 44"
+Z3073N,other_payer,Liz sat next to me and bought both tickets for 44
+Z3074P,purchase,I hired a bike for Theo for 18
+Z3074N,other_payer,Theo spent 18 hiring me a bike
+Z3075P,purchase,Gave Ed 140 to fix the boiler
+Z3075N,other_payer,my roommate gave Ed 140 to fix the boiler
+Z3076P,purchase,my treat at the taco stand 24
+Z3076N,other_payer,24 at the taco stand was Terry's treat
+Z3077P,purchase,Put 15 down for the office pool table rental
+Z3077N,other_payer,the office put 15 down for the pool table rental
+Z3078P,purchase,my new shoess set me back 55
+Z3078N,other_payer,my new shoes cost my parents 55
+Z3079P,purchase,"i got the pizza, 10.90 for the table"
+Z3079N,other_payer,Lee actually got the pizza 10.90 for the table
+Z3080P,purchase,used my points and spent $7 cash for Dee's latte
+Z3080N,other_payer,Dee used her points and spent $7 cash for my latte
+Z3081P,purchase,42 for the trip to grandma's came off my card
+Z3081N,other_payer,grandma paid the 42 for my trip to her house
+Z3082P,purchase,rain jacket for my nephw cost me 39
+Z3082N,other_payer,my nephew shelled out 39 for his rain jacket
+Z3083P,purchase,I paid the barber 23 for my son's haircut
+Z3083N,other_payer,my son paid his own barber bill of 23
+Z3084P,purchase,spent 20 on a gift for our driver
+Z3084N,other_payer,our driver spent 20 on a gift for us
+Z3085P,purchase,"coffee run 17, i paid not the intern"
+Z3085N,other_payer,intern paid for our 17 coffee run
+Z3086P,purchase,"my seat at the fundraiser was 50, paid myself"
+Z3086N,other_payer,hannah donated 50 for my seat at the fundraiser
+Z3087P,purchase,I took care of the 79 repair bill for Matt
+Z3087N,other_payer,Matt took care of the 79 repair bill
+Z3088P,purchase,"snacks on the road, my card 14.10"
+Z3088N,other_payer,snacks on the road 14.10 on Omar's card
+Z3089P,purchase,Bought Rowan a £5 pin at the museum
+Z3089N,other_payer,"museum pin was £5, Rowan bought it for me"
+Z3090P,purchase,jess asked me to get batteries so i spent 12
+Z3090N,other_payer,jess got batteries for me and spent 12
+Z3091P,purchase,snagged bin bags fr 6
+Z3091N,plan,gonna snag bin bags for 6 on my way out
+Z3092P,purchase,bought train pass online 124
+Z3092N,plan,still have to buy that train pass online 124
+Z3093P,purchase,paid $7 to reserve the tennis court
+Z3093N,plan,might pay $7 to reserve the tennis court
+Z3094P,purchase,12.80 on burritos after work
+Z3094N,plan,thinking of getting burritos after work for 12.80
+Z3095P,purchase,got oil chnged 56
+Z3095N,plan,planning an oil change next week 56
+Z3096P,purchase,ordered a spare charging cable 9.95 and paid
+Z3096N,plan,if the charger breaks I'll order another cable at 9.95
+Z3097P,purchase,paid ron for painting 320
+Z3097N,plan,still owe ron 320 for painting
+Z3098P,purchase,8 for new boot laces on the way in
+Z3098N,plan,remember to bring 8 for boot laces
+Z3099P,purchase,Bought a folding chair at the flea market 23
+Z3099N,plan,might grab a folding chair for 23 if i see one
+Z3100P,purchase,dropped 68 on a haircut and color
+Z3100N,plan,saving 68 for a haircut and color
+Z3101P,purchase,reloaded my bus card by 25
+Z3101N,plan,need to reload the bus card by 25 tmrw
+Z3102P,purchase,gave the dog walker 30 today
+Z3102N,plan,gonna give the dog walker 30 tmrw
+Z3103P,purchase,spent 7 on printer paper at work
+Z3103N,plan,if we run low at work i'll spend 7 on printer paper
+Z3104P,purchase,intrnet paid up 48.99
+Z3104N,plan,internet's due on friday 48.99
+Z3105P,purchase,Put the mattress on credit today 320
+Z3105N,plan,"mattress in my cart for 320, not checked out yet"
+Z3106P,purchase,donuts before kickoff £6
+Z3106N,plan,let's budget £6 for donuts before kickoff
+Z3107P,purchase,filled up my scooter 13.70
+Z3107N,plan,should put 13.70 in my scooter before leaving
+Z3108P,purchase,60 spent renewing gym card
+Z3108N,plan,book me in to renew gym card 60
+Z3109P,purchase,Just paid off the last 47 for my desk
+Z3109N,plan,last 47 for my desk comes out next month
+Z3110P,purchase,Finally got those 14.99 socks
+Z3110N,plan,i'm tempted by those 14.99 socks
+Z3111P,purchase,sent my 18 for the office flowers
+Z3111N,plan,"owe the office 18 for flowers, will send it later"
+Z3112P,purchase,"got tickets for tomorrow, paid 54 for both"
+Z3112N,plan,"want tickets for tomorrow, 54 for the pair"
+Z3113P,purchase,Put down a $100 deposit on the venue
+Z3113N,plan,about to put down a $100 venue deposit
+Z3114P,purchase,"Bought a cake for the party on Saturday, 32"
+Z3114N,plan,buy a 32 cake for the party on Saturday
+Z3115P,purchase,dropped 25 on two phone cases
+Z3115N,plan,"need two phone cases, hoping to keep it to 25"
+Z3116P,purchase,had spare house keys cut at the mall for 5
+Z3116N,quote,the guy in the mall quoted 5 to cut house keys
+Z3117P,purchase,19 paid to get my phone unlocked
+Z3117N,quote,dealer says 19 to unlock my phone
+Z3118P,purchase,I spent 3.49 on oat creamer
+Z3118N,quote,oat creamer is 3.49 on the shelf
+Z3119P,purchase,cab downtown cost me 14
+Z3119N,quote,app estimates 14 for a cab downtown
+Z3120P,purchase,got a replacement tire installed 89
+Z3120N,quote,replacement tire installation estimate 89
+Z3121P,purchase,paid 112 for a room at the inn
+Z3121N,quote,room at the inn advertised for 112
+Z3122P,purchase,Out 6 bucks for the airport bus
+Z3122N,quote,sign says airport bus 6 bucks
+Z3123P,purchase,we spent 24 on ramen at Plum St
+Z3123N,quote,Plum St menu has ramen at 24
+Z3124P,purchase,I just picked up a pair of gloves 18
+Z3124N,quote,saw a pair of gloves tagged 18
+Z3125P,purchase,"78 for the gardener to cut back the trees, paid"
+Z3125N,quote,gardener wants 78 to cut back the trees
+Z3126P,purchase,grabbed bannanas 1.40 at the corner store
+Z3126N,quote,corner store has bananas for 1.40
+Z3127P,purchase,40 gone on a pair of earbuds
+Z3127N,quote,quote for earbuds came back at 40
+Z3128P,purchase,i spent 7 on a used cookbook
+Z3128N,quote,they're asking 7 for the cookbook
+Z3129P,purchase,New modem cost us 64 with shipping
+Z3129N,quote,modem would be 64 with shipping according to checkout
+Z3130P,purchase,rented moving boxes 32 total
+Z3130N,quote,renting boxes starts at 32 according to their site
+Z3131P,purchase,used 8 from my purse for a pack of pens
+Z3131N,quote,8 is the asking price for this pack of pens
+Z3132P,purchase,scooter repairs came out to 94 paid cash
+Z3132N,quote,mechanic reckons scooter repairs would be 94
+Z3133P,purchase,booked n paid 126 for a day trip
+Z3133N,quote,day trip offer in my inbox 126
+Z3134P,purchase,Spent £22 on a second hand blender
+Z3134N,quote,found a second hand blender listed at £22
+Z3135P,purchase,I grabbed a 2.80 muffin at that bakery
+Z3135N,quote,bakery window says muffins 2.80
+Z3136P,purchase,coral nail polish 10 bought online
+Z3136N,quote,coral nail polish listed online for 10
+Z3137P,purchase,My new glasses were $185 out of pocket
+Z3137N,quote,optician printed a $185 estimate for new glasses
+Z3138P,purchase,refilled my prescription 16.30 at Greens
+Z3138N,quote,Greens quoted 16.30 for prescription refill
+Z3139P,purchase,"12 bucks for a wash at the garage, paid by tap"
+Z3139N,quote,garage price board says 12 bucks a wash
+Z3140P,purchase,picked up a pizza stone for 35
+Z3140N,quote,price check on pizza stone came back at 35
+Z3141P,purchase,bus tkt went thru 2.10
+Z3141N,denial,bus ticket didn't go through 2.10
+Z3142P,purchase,ended up paying 65 for the extra bag
+Z3142N,denial,they waived the 65 for the extra bag
+Z3143P,purchase,paid $4 at the vending machine
+Z3143N,denial,$4 vending machine charge failed
+Z3144P,purchase,grabbed the last $22 throw blanket
+Z3144N,denial,"almost grabbed the $22 throw blanket, walked away"
+Z3145P,purchase,sent the cleaner 95 via the app
+Z3145N,denial,app refused my 95 payment for the cleaner
+Z3146P,purchase,bought some stamps at the post office 11
+Z3146N,denial,"didn't get stamps at the post office, saved 11"
+Z3147P,purchase,Paid 18 at the car park on exit
+Z3147N,denial,car park gate was open so didn't pay the 18
+Z3148P,purchase,new belt frm the outlet 13.50
+Z3148N,denial,left that 13.50 belt at the outlet
+Z3149P,purchase,did pay for the 30 yoga class
+Z3149N,denial,didnt pay for the 30 yoga class
+Z3150P,purchase,my card covered 42 for the night train
+Z3150N,denial,card declined on the 42 night train fare
+Z3151P,purchase,spnt 39 on a usb hub
+Z3151N,denial,cancelled the usb hub before they charged 39
+Z3152P,purchase,24 down the drain on a bad lunch
+Z3152N,denial,lunch was so bad they comped the 24
+Z3153P,purchase,Went through with the 150 dental cleaning
+Z3153N,denial,skipped my 150 dental cleaning no charge
+Z3154P,purchase,just bot a £12 phone stand
+Z3154N,denial,"tried to buy the £12 phone stand, payment timed out"
+Z3155P,purchase,13 for a late checkout i actually used
+Z3155N,denial,"got late checkout for free, no 13 fee"
+Z3156P,purchase,i was charged 59 to set up wifi
+Z3156N,denial,they never charged me 59 to set up wifi
+Z3157P,purchase,Picked up coffee beans 12.60 on the way out
+Z3157N,denial,forgot to pick up the 12.60 coffee beans
+Z3158P,purchase,"booked the tour, 46 paid upfront"
+Z3158N,denial,cancelled the 46 tour before paying
+Z3159P,purchase,paid for fries 3.25 by crd
+Z3159N,denial,they voided my 3.25 fries before i paid
+Z3160P,purchase,"picked up the tickets in person, paid 28"
+Z3160N,denial,counter sold out so i never paid the 28 for tickets
+Z3161P,purchase,spent 29 on hikng poles
+Z3161N,refund,got my 29 back for the hiking poles
+Z3162P,purchase,covered $70 for the team dinner
+Z3162N,refund,work reimbursed the $70 team dinner
+Z3163P,purchase,hotel charged me an extra 40
+Z3163N,refund,extra 40 hotel charge reversed
+Z3164P,purchase,bought a jacket 49.95 at Oak Lane
+Z3164N,refund,Oak Lane just credited the 49.95 for that jacket
+Z3165P,purchase,Paid 28 for the gym trial
+Z3165N,refund,gym sent the 28 trial fee back to my card
+Z3166P,purchase,19.80 train fare to the conference
+Z3166N,refund,19.80 train fare to the conference got paid back
+Z3167P,purchase,renewed the parking permit for 64
+Z3167N,refund,parking permit renewal refund came thru 64
+Z3168P,purchase,"ordered a laptop stand, card charged 35"
+Z3168N,refund,35 for the laptop stand is back on my card
+Z3169P,purchase,paid 6 for postage on the parcel
+Z3169N,refund,post office refunded me 6 for the parcel
+Z3170P,purchase,43 for the photo prints i picked up
+Z3170N,refund,got 43 back after returning those photo prints
+Z3171P,purchase,put 31 on my card for pantry supllies
+Z3171N,refund,roomies paid me back the 31 for pantry supplies
+Z3172P,purchase,paid my 25 access fob deposit today
+Z3172N,refund,returned my fob and got my 25 deposit back
+Z3173P,purchase,spent 8.99 on a puzzle app
+Z3173N,refund,app store reversed my 8.99 puzzle app purchase
+Z3174P,purchase,snacks for the fundraiser on my card 16
+Z3174N,refund,they reimbursed me 16 for the fundraiser snacks
+Z3175P,purchase,paid 210 for my flight to Boston
+Z3175N,refund,boston flight cancelled and my 210's refunded
+Z3176P,purchase,put 5 cash into the laundromat machine
+Z3176N,refund,laundromat owner gave me my 5 back
+Z3177P,purchase,paid my electrician's 90 callout fee
+Z3177N,refund,electrician returned the 90 callout fee
+Z3178P,purchase,bought the wrong 11.50 cable by mistake
+Z3178N,refund,returned the wrong cable for an 11.50 refund
+Z3179P,purchase,spnt 25 on a lil suitcase
+Z3179N,refund,suitcase refund hit my account 25
+Z3180P,purchase,concert tee bought last night 32
+Z3180N,refund,32 credited for that concert tee from last night
+Z3181P,purchase,grabbed a blender jug on sale 20
+Z3181N,refund,got a 20 store credit for returning the blender jug
+Z3182P,purchase,paid the 15 booking fee in full
+Z3182N,refund,full booking fee of 15 came back today
+Z3183P,purchase,Grabbed fresh bagels 8.30 before class
+Z3183N,correction,change the bagels before class to 8.30
+Z3184P,purchase,oil for the lawnmower 12
+Z3184N,correction,undo the 12 lawnmower oil
+Z3185P,purchase,spent 18.95 on my niece's present
+Z3185N,correction,the present for my niece should say 18.95
+Z3186P,purchase,Bought USB sticks at Ace for 14
+Z3186N,correction,remove 2nd Ace entry for USB sticks 14
+Z3187P,purchase,62 for my dentist checkup yesterday
+Z3187N,correction,"fix yesterday's dentist entry, actually 62"
+Z3188P,purchase,late night noodles cost 8 on my way back
+Z3188N,correction,move that 8 noodle purchase to last night
+Z3189P,purchase,21.30 total at City Market on fruit
+Z3189N,correction,rename the City Market 21.30 to fruit
+Z3190P,purchase,paid $44 for the plumbing visit
+Z3190N,correction,"that $44 plumbing entry is a duplicate, delete it"
+Z3191P,purchase,today i spent 10 on bus fares
+Z3191N,correction,make today's bus fares 10 instead
+Z3192P,purchase,new wiper blades set me back 29
+Z3192N,correction,correct wiper blades to 29 please
+Z3193P,purchase,40 to wash my curtains at Green Clean
+Z3193N,correction,switch that 40 Green Clean to curtains
+Z3194P,purchase,bought sugar and flour total 11.75
+Z3194N,correction,edit sugar and flour total to 11.75
+Z3195P,purchase,i paid 54 by card for takeout
+Z3195N,correction,"54 takeout was by card not cash, update it"
+Z3196P,purchase,coffee n cake w maya came to 16.20
+Z3196N,correction,"last coffee with maya, replace price w 16.20"
+Z3197P,purchase,105 at Studio B for dance lessons
+Z3197N,correction,drop the 105 studio b record from last week
+Z3198P,purchase,spent 6 on bike parking
+Z3198N,correction,scratch that 6 bike parking charge
+Z3199P,purchase,I paid $120 toward the ski rental
+Z3199N,correction,that ski rental i logged was really $120
+Z3200P,purchase,My ride to the station was 14 yesterday
+Z3200N,correction,move my 14 station ride to yday pls
+Z3201P,purchase,"12 for the batteries, on debit"
+Z3201N,correction,sorry the batteries were 12 please correct
+Z3202P,purchase,Paid Grace 30 for cleaning the patio
+Z3202N,correction,fix what i paid Grace for the patio to 30
+Z3203P,purchase,got an adaptor for the new monitr 9.90
+Z3203N,correction,replace the last adapter amount with 9.90
+Z3204P,purchase,i got drawer liners for 7
+Z3204N,correction,delete the 7 drawer liners i just added
+Z3205P,purchase,i paid 16 for lnch on thurs
+Z3205N,question,was lunch on thurs 16 or more
+Z3206P,purchase,My gas bill was 75.50 last month
+Z3206N,question,"how much did i pay for gas last month, 75.50?"
+Z3207P,purchase,jst spent 9 on a cheeseburger
+Z3207N,question,When did i last spend 9 on a cheeseburger
+Z3208P,purchase,thrift store boots 23 yesterday
+Z3208N,question,did i log those 23 thrift store boots yesterday
+Z3209P,purchase,24.99 on my music subscription
+Z3209N,question,which month was my music subscription 24.99
+Z3210P,purchase,spent 15 at the tennis club
+Z3210N,question,do i already have 15 for tennis club in here
+Z3211P,purchase,I bought $32 worth of baby food
+Z3211N,question,was it me who paid 32 for baby food
+Z3212P,purchase,my breakfast at bella's cost me 11
+Z3212N,question,show me the last time breakfast at bella's cost me 11
+Z3213P,purchase,lost another $6 to tolls today
+Z3213N,question,am i over $6 on tolls today
+Z3214P,purchase,got a replacement charger 18 online
+Z3214N,question,did i spend 18 or 28 on the replacement charger
+Z3215P,purchase,spent 85 catching a train up north
+Z3215N,question,what date was the 85 train trip up north
+Z3216P,purchase,paid 37 for a cab to the stadium
+Z3216N,question,how many times have i paid 37 for a stadium cab
+Z3217P,purchase,dropped 55 at the hairdresser
+Z3217N,question,have i entered the 55 hairdresser trip twice
+Z3218P,purchase,grabbed coffee on campus 4.20
+Z3218N,question,what did i spend on campus coffees above 4.20
+Z3219P,purchase,bought car insurence for 460 this yr
+Z3219N,question,compare this year's 460 car insurance with last year's
+Z3220P,purchase,25 spent on games last night
+Z3220N,question,can you find my 25 games expense from last night
+Z3221P,purchase,Gave Kim 60 for fixing my fence
+Z3221N,other,Kim gave me 60 for fixing her fence
+Z3222P,purchase,spent 15 on the lunch break at work
+Z3222N,other,spent 15 min on lunch break at work
+Z3223P,purchase,30 for the kettle i bought from Ian
+Z3223N,other,30 for the kettle i sold to Ian
+Z3224P,purchase,20 went on topping up my metro ticket
+Z3224N,other,topped up my savings by 20
+Z3225P,purchase,paid Erin $80 for pet sitting
+Z3225N,other,Erin paid me $80 for pet sitting
+Z3226P,purchase,spent 45 dining w the team
+Z3226N,other,spent 45 minutes in the dining room with the team
+Z3227P,purchase,12 cash on a hot lunch
+Z3227N,other,took 12 cash out at lunch
+Z3228P,purchase,Paid 90 for the used guitar amp
+Z3228N,other,earned 90 selling my old guitar amp
+Z3229P,purchase,"moved house today, paid movers 260"
+Z3229N,other,moved 260 from checking to savings today
+Z3230P,purchase,charged 21 on my card for sandwiches
+Z3230N,other,charged a customer 21 for sandwiches
+Z3231P,purchase,spent 35 on a badminton lesson
+Z3231N,other,spent 35 mins at a badminton lesson
+Z3232P,purchase,bought a $9 subway ticket with cash
+Z3232N,other,found $9 cash at the subway station
+Z3233P,purchase,gave jamie 50 for a spare tire
+Z3233N,other,lent jamie 50 until payday
+Z3234P,purchase,bought a lamp from my neighbor 18
+Z3234N,other,"neighbor bought my old lamp, i got 18"
+Z3235P,purchase,put $30 of gas in the car
+Z3235N,other,put $30 from my gas envelope into my wallet
+Z3236P,purchase,farah got 27 from me for trimming the hedge
+Z3236N,other,got 27 from farah for trimming her hedge
+Z3237P,purchase,paid my delivery driver a 5 tip
+Z3237N,other,got a 5 tip on my first delivery
+Z3238P,purchase,spent 20 on art supplies @ school
+Z3238N,other,spent 20 minutes sorting art supplies at school
+Z3239P,purchase,paid 115 to rent a storage unit
+Z3239N,other,got 115 in rent for my storage unit
+Z3240P,purchase,used 65 of my own money to buy a printer at work
+Z3240N,other,work sent me a bonus of 65
+Z4001P,purchase,"It came to 23 for the fish and chips, I paid"
+Z4001N,clarify,it came to 23 and I paid for it
+Z4002P,purchase,okay I got a new water pump for 110
+Z4002N,clarify,"I got a new one for 110, the other one broke"
+Z4003P,purchase,well that was 17 euros for the curtains
+Z4003N,clarify,well that was 17 euros or was it 70
+Z4004P,purchase,paid 35 for my share of that takeaway
+Z4004N,clarify,the takeaway was 35 and I paid a share
+Z4005P,purchase,ice rink was 9 a head for just me
+Z4005N,clarify,went skating as a group at 9 a head
+Z4006P,purchase,6 francs covered my locker and key
+Z4006N,clarify,"6 francs for either the locker or key, check"
+Z4007P,purchase,the whole window job set me back 660
+Z4007N,clarify,they're doing the windows at 660 apiece
+Z4008P,purchase,just bought my second pair of skates for 70
+Z4008N,clarify,just bought the second pair for 70
+Z4009P,purchase,"fifteen roses for 39, price for the bunch"
+Z4009N,clarify,"got roses at 39 per bunch, need to count how many"
+Z4010P,purchase,"count 48 for the campsite, that's both nights"
+Z4010N,clarify,it was 48 nightly and we stayed a few nights
+Z4011P,purchase,"ordered the fruit basket, they took 75"
+Z4011N,clarify,"ordered that basket, think it was 75"
+Z4012P,purchase,my contribution to the gift was 22
+Z4012N,clarify,"22 towards the gift, can't remember who put that in"
+Z4013P,purchase,spent 14.90 on imports at the grocery store
+Z4013N,clarify,14.90 at the store plus a little import charge
+Z4014P,purchase,I've settled the last 380 on my scooter
+Z4014N,clarify,put something down on a 380 scooter
+Z4015P,purchase,used the coin wash and spent 8 altogether
+Z4015N,clarify,did some laundry at 8 a load
+Z4016P,purchase,I had to get a taxi back and paid 63
+Z4016N,clarify,"taxi back should be in the 63 range, don't have the receipt"
+Z4017P,purchase,"Right, I paid 130 for a pair of hiking poles"
+Z4017N,clarify,"two hiking poles 130, does that sound like it's for one"
+Z4018P,purchase,"Bought a lantern for the tent, cost 19"
+Z4018N,clarify,cost 19 for that thing for the tent
+Z4019P,purchase,the bill came to 96 and I covered everyone
+Z4019N,clarify,the bill came to 96 and we all chipped in
+Z4020P,purchase,five postage stamps cost me 4.75 altogether
+Z4020N,clarify,picked up stamps at 4.75 a sheet
+Z4021P,purchase,track my 28 debit charge at the stationery shop
+Z4021N,clarify,my slip shows 28 but debit says 82 at the stationery shop
+Z4022P,purchase,750 yen to park outside the museum this morning
+Z4022N,clarify,"parked outside the museum, maybe 750 yen"
+Z4023P,purchase,I spent a total of 32 on street food in the old town
+Z4023N,clarify,I spent at least 32 on street food in the old town
+Z4024P,purchase,it was 15 for the guitar strings I just got
+Z4024N,clarify,"just got some strings and picks, one was 15"
+Z4025P,purchase,made the last 240 payment for the wedding cake
+Z4025N,clarify,"made a payment for the cake, full price 240"
+Z4026P,purchase,hey jot down 12 I paid for the dog biscuits
+Z4026N,clarify,hey I paid 12 but I forget what I picked up
+Z4027P,purchase,just paid the lab 60 for print processing
+Z4027N,clarify,"60 to the lab, part was for somebody else's prints"
+Z4028P,purchase,hired a truck and paid 180 for the weekend
+Z4028N,clarify,truck hire was 180 before fuel which I paid on top
+Z4029P,purchase,that replacement handle cost me 16.50 with fitting
+Z4029N,clarify,replacement handle cost 16.50 plus whatever I gave for fitting
+Z4030P,purchase,"paid cash for my part of the charter, 58"
+Z4030N,clarify,"paid 58 for the charter, or did my brother cover it"
+Z4031P,purchase,I got a used dresser this afternoon for 90
+Z4031N,clarify,"the used dresser was somewhere near 90, let me find the bill"
+Z4032P,purchase,"not cheap, I paid 230 for the roof rack"
+Z4032N,clarify,paid 230 at the shop but that includes a cash withdrawal
+Z4033P,purchase,put 65 down as my lunch bill today
+Z4033N,clarify,put 65 down for my usual thing today
+Z4034P,purchase,hey dinner delivery came to 17.85 including the tip
+Z4034N,clarify,delivery was 17.85 and then I tipped something
+Z4035P,purchase,"my luggage fees were 85 for the trip, I've paid"
+Z4035N,clarify,baggage was 85 per bag and we shared a booking
+Z4036P,purchase,snagged the red sweater at 42 after the sale discount
+Z4036N,clarify,sweater was 42 and the discount took a bit off
+Z4037P,purchase,my ticket on the sleeper cost 86
+Z4037N,clarify,the ticket shows 86 but I used some points too
+Z4038P,purchase,the new shower curtain came out at 13 pounds
+Z4038N,clarify,new shower curtain was about 13 pounds
+Z4039P,purchase,Paid 450 kroner for the whole kayak rental
+Z4039N,clarify,I rented the kayaks at 450 kroner each
+Z4040P,purchase,the shop got 34 for the shirt I kept
+Z4040N,clarify,got a shirt and used a gift card with 34 on it
+Z4041P,purchase,"I paid 56 for the cleaning products, total"
+Z4041N,clarify,"I paid 56 for one of the cleaning products, lost track of the rest"
+Z4042P,purchase,So that was 31 on cab fare all in
+Z4042N,clarify,So that was 31 in the cab before we dropped the others off
+Z4043P,purchase,put the 79 I spent on concert merch under shopping
+Z4043N,clarify,"add the 79 I spent under something, can't recall what"
+Z4044P,purchase,one meal kit for me at 18.50
+Z4044N,clarify,a few meal kits at 18.50 each
+Z4045P,purchase,I wound up spending 39 on the patio lights
+Z4045N,clarify,I wound up paying somewhere between 39 and 45 for patio lights
+Z4046P,purchase,hey it was me who paid the 37 for the picnic stuff
+Z4046N,other_payer,it was my friend who paid the 37 for the picnic stuff
+Z4047P,purchase,"breakfast was on me today, 21 for us"
+Z4047N,other_payer,"breakfast was on the boss today, 21 for us"
+Z4048P,purchase,paid the 82 moving van charge for my little sister
+Z4048N,other_payer,little sister took care of my 82 moving van charge
+Z4049P,purchase,bought my son his football boots for 64
+Z4049N,other_payer,my son saved up and bought his own football boots for 64
+Z4050P,purchase,I got the welder a new shield for 40
+Z4050N,other_payer,the welder got me a new shield for 40
+Z4051P,purchase,I paid for our 12 dollar snacks in the queue
+Z4051N,other_payer,someone ahead of us in the queue paid for our 12 dollar snacks
+Z4052P,purchase,Used my own card to buy a 170 work monitor
+Z4052N,other_payer,I picked up a 170 work monitor and head office covered it
+Z4053P,purchase,the oil change was 49.95 and I paid cash
+Z4053N,other_payer,the dealer covered the 49.95 oil change for me
+Z4054P,purchase,popped into the shop and spent 7 on a sandwich for us
+Z4054N,other_payer,my mate bought us a 7 sandwich at the shop
+Z4055P,purchase,"the 255 plumber charge was mine to cover, paid"
+Z4055N,other_payer,building management paid the 255 for my plumber
+Z4056P,purchase,I got her an airport transfer and paid 38
+Z4056N,other_payer,she booked and paid 38 for my airport transfer
+Z4057P,purchase,"I treated my team to burgers, came out to 67"
+Z4057N,other_payer,the coach treated the team to 67 worth of burgers
+Z4058P,purchase,"34 for a round of drinks, my turn this time"
+Z4058N,other_payer,the guy at the bar bought our round of drinks for 34
+Z4059P,purchase,49 came out of my pocket for garden tools
+Z4059N,other_payer,"garden tools came to 49, my neighbor footed it"
+Z4060P,purchase,I covered the 125 registration for my cousin
+Z4060N,other_payer,my cousin covered the 125 registration on my behalf
+Z4061P,purchase,I bought the first two pizzas for 26
+Z4061N,other_payer,I chose the first two pizzas and she paid 26 for them
+Z4062P,purchase,just bought the toddler a little suitcase for 33
+Z4062N,other_payer,the toddler's aunt spent 33 on a little suitcase for him
+Z4063P,purchase,"I paid our ferry fare from my wallet, 92"
+Z4063N,other_payer,my sister paid 92 from her wallet for our ferry fare
+Z4064P,purchase,I sent the repair shop 175 for the tablet
+Z4064N,other_payer,insurance sent 175 straight to the repair shop for my tablet
+Z4065P,purchase,paid for my parents' hotel last night 140 euros
+Z4065N,other_payer,my parents paid 140 euros for my hotel last night
+Z4066P,purchase,I paid 20 for my roommate's haircut
+Z4066N,other_payer,I went along but my roommate paid the 20 haircut bill herself
+Z4067P,purchase,dropped 36 on beach towels for everyone
+Z4067N,other_payer,one of the others dropped 36 on beach towels for everyone
+Z4068P,purchase,"I bought two desk fans, 57 total for the office"
+Z4068N,other_payer,office manager bought me two desk fans for 57 total
+Z4069P,purchase,spent 1000 yen getting him a day pass
+Z4069N,other_payer,he spent 1000 yen getting me a day pass
+Z4070P,purchase,I paid 24 to get us both through the gate
+Z4070N,other_payer,a friend paid 24 to get us both through the gate
+Z4071P,purchase,32 for our pottery supplies on my card
+Z4071N,other_payer,we put the 32 for pottery supplies on her card
+Z4072P,purchase,I had the bill for our 58 dinner on my tab and settled it
+Z4072N,other_payer,my date settled the 58 dinner tab while I was outside
+Z4073P,purchase,bought a cot for the baby shower 90
+Z4073N,other_payer,coworkers pooled 90 and bought us a cot for the baby shower
+Z4074P,purchase,our 45 flat cleaning fee came out of my account
+Z4074N,other_payer,"cleaning fee was 45, the host picked it up"
+Z4075P,purchase,I covered the 14 toll since my friend was driving
+Z4075N,other_payer,my passenger paid the 14 toll while I was driving
+Z4076P,purchase,I just paid 65 to change my flight on the company trip
+Z4076N,other_payer,the company paid 65 to move my flight
+Z4077P,purchase,"we went to see the seals, I paid the full 19"
+Z4077N,other_payer,entry to see the seals was 19 and my friend paid our way
+Z4078P,purchase,I paid 108 to get the front tire replaced
+Z4078N,other_payer,another driver paid 108 to get my tire replaced
+Z4079P,purchase,my 70 league entry fee has come out of my account
+Z4079N,other_payer,my sponsor has paid my entire 70 league entry fee
+Z4080P,purchase,"I took my parents out for tea, spent 44"
+Z4080N,other_payer,my parents took me out for tea and spent 44
+Z4081P,purchase,put 16 of bait and tackle on my card for us
+Z4081N,other_payer,he bought 16 of bait and tackle for us and refused my cash
+Z4082P,purchase,"I paid for my daughter's books, total 83"
+Z4082N,other_payer,my daughter spent 83 of her own money on books
+Z4083P,purchase,covered his 31 airport parking myself
+Z4083N,other_payer,I parked at the airport and he covered the 31 himself
+Z4084P,purchase,I bought the crew safety goggles for 95
+Z4084N,other_payer,the company bought us safety goggles for 95
+Z4085P,purchase,paid the cart driver 11 for our bags
+Z4085N,other_payer,the guide paid the cart driver 11 for our bags
+Z4086P,purchase,I got lunch for the person behind me for 9
+Z4086N,other_payer,the person behind me got my lunch for 9
+Z4087P,purchase,I bought her a replacement phone for 210
+Z4087N,other_payer,she bought a replacement phone for me for 210
+Z4088P,purchase,we needed more ice and I spent 6 fetching it
+Z4088N,other_payer,one of our guests bought us another bag of ice for 6
+Z4089P,purchase,"I paid for the raffle tickets on behalf of the club, 27"
+Z4089N,other_payer,the club paid 27 for everybody's raffle tickets including mine
+Z4090P,purchase,I paid the coach the last 54 for lessons
+Z4090N,other_payer,mum paid the coach the last 54 for my lessons
+Z4091P,purchase,I finally paid 25 to join the walking group
+Z4091N,plan,I'm joining the walking group once I can pay the 25
+Z4092P,purchase,got the washing machine fixed this afternoon for 165
+Z4092N,plan,"getting the washing machine fixed tomorrow, should be 165"
+Z4093P,purchase,"I bought a souvenir magnet on the way out, 5 dollars"
+Z4093N,plan,want to buy the 5 souvenir magnet before I leave
+Z4094P,purchase,paid in advance for the class trip 72
+Z4094N,plan,need to pay 72 in advance for the class trip
+Z4095P,purchase,I have paid the 12 for Friday's lunch
+Z4095N,plan,I have to pay the 12 for Friday's lunch
+Z4096P,purchase,we had brunch today and I spent 39
+Z4096N,plan,would be good to keep brunch under 39 today
+Z4097P,purchase,just bought my partner a 48 birthday present
+Z4097N,plan,thinking about a 48 birthday present for my partner
+Z4098P,purchase,they took 160 for next month's boat tour already
+Z4098N,plan,"they're taking 160 for the boat tour next month, keep it aside"
+Z4099P,purchase,that was 90 for paint and rollers last night
+Z4099N,plan,save me a reminder for tonight to get paint and rollers for 90
+Z4100P,purchase,I covered the 500 for the venue this morning
+Z4100N,plan,must cover the 500 for the venue before morning
+Z4101P,purchase,bought a second seat on the express for 14
+Z4101N,plan,might book a second seat on the express for 14
+Z4102P,purchase,just paid my new flat's 74 setup fee
+Z4102N,plan,my new flat has a 74 setup fee due when I move
+Z4103P,purchase,I spent 55 out of my holiday cash on a coat
+Z4103N,plan,I have 55 left for a coat from my holiday cash
+Z4104P,purchase,I paid the last 95 on our dining room set
+Z4104N,plan,95 still due for our dining room set
+Z4105P,purchase,spent 400 dirhams updating the curtains
+Z4105N,plan,I intend to spend 400 dirhams updating the curtains
+Z4106P,purchase,gave the gardener 84 when he finished
+Z4106N,plan,got to give the gardener 84 when he finishes
+Z4107P,purchase,got those shiny blue headphones for 75
+Z4107N,plan,got my eye on those 75 blue headphones
+Z4108P,purchase,I just paid a 24 customs fee
+Z4108N,plan,24 customs fee to pay before they'll deliver
+Z4109P,purchase,I was going to wait but bought the kettle for 31
+Z4109N,plan,I was going to buy the kettle for 31 but decided to wait
+Z4110P,purchase,our beach day cost me 18 in parking
+Z4110N,plan,I'll need 18 in parking for our beach day
+Z4111P,purchase,"I paid up for the trip, another 116"
+Z4111N,plan,once I've got another 116 I can pay up for the trip
+Z4112P,purchase,I bought a roasting tin for 26 for next Sunday
+Z4112N,plan,next Sunday I might buy a 26 roasting tin
+Z4113P,purchase,"it's done, paid the fitter 112"
+Z4113N,plan,the fitter hasn't been paid his 112 yet
+Z4114P,purchase,I paid for 8 dollars of parking at the terminal
+Z4114N,plan,allow 8 dollars for parking when we get to the terminal
+Z4115P,purchase,"I upgraded the plan, they charged 42 today"
+Z4115N,plan,if I upgrade the plan they'll charge 42 today
+Z4116P,purchase,I ended up paying 145 to replace the mirror
+Z4116N,quote,they're asking 145 to replace the mirror
+Z4117P,purchase,the ferry ticket cost me 48 francs
+Z4117N,quote,the ferry booking site is showing 48 francs a ticket
+Z4118P,purchase,spare light bulbs 9.90 I paid at the counter
+Z4118N,quote,spare bulbs marked 9.90 at the counter
+Z4119P,purchase,I paid 235 for the carpet today
+Z4119N,quote,today's price on the carpet is 235
+Z4120P,purchase,the lunch box I ordered came to 16.75
+Z4120N,quote,"just checking the menu, lunch box says 16.75"
+Z4121P,purchase,I bought the 58 headphones on display
+Z4121N,quote,headphones in the display are down to 58
+Z4122P,purchase,I spent 35 on the train from the capital
+Z4122N,quote,app says train from the capital is 35 each way
+Z4123P,purchase,I got the bathroom floor done for 540
+Z4123N,quote,one builder reckons the bathroom floor would cost 540
+Z4124P,purchase,I paid the entire 75 callout charge
+Z4124N,quote,their website mentions a 75 callout charge
+Z4125P,purchase,I took the 120 flight deal and paid by card
+Z4125N,quote,there's a 120 flight deal on my screen
+Z4126P,purchase,It cost me 47 to have lunch near the castle
+Z4126N,quote,hotel advertises a 47 lunch near the castle
+Z4127P,purchase,the camera I got was 330 secondhand
+Z4127N,quote,guy has a secondhand camera listed at 330
+Z4128P,purchase,booked and paid 64 for our dolphin tour
+Z4128N,quote,brochure has a dolphin tour for 64
+Z4129P,purchase,I bought the striped cushion for 13.50
+Z4129N,quote,that cushion in the window says 13.50
+Z4130P,purchase,I picked up a desk set for 77 at the fair
+Z4130N,quote,the seller offered me a desk set for 77 at the fair
+Z4131P,purchase,these trainers cost me 80 including delivery
+Z4131N,quote,online calculator says 80 including delivery for these trainers
+Z4132P,purchase,the new wing mirror set me back 29
+Z4132N,quote,29 is their estimate for the new wing mirror
+Z4133P,purchase,I picked the 300 holiday deal and paid the lot
+Z4133N,quote,the 300 holiday deal popped up in my email
+Z4134P,purchase,paid 11 to have a spare set of photos printed
+Z4134N,quote,the shop charges 11 for a spare set of prints
+Z4135P,purchase,I've bought a little fishing rod for 23
+Z4135N,quote,I saw a little fishing rod for 23 at the shop
+Z4136P,purchase,got charged 89 to renew my license
+Z4136N,quote,the form says renewal would cost 89
+Z4137P,purchase,I picked up a bouquet for 16 dollars
+Z4137N,quote,a bouquet like that goes for 16 dollars
+Z4138P,purchase,ordered a glass tabletop and already paid 100
+Z4138N,quote,got a written price of 100 to order a glass tabletop
+Z4139P,purchase,hey that pizza came to 22.40 to my door
+Z4139N,quote,that pizza would be 22.40 delivered according to the site
+Z4140P,purchase,I bought a 50 euro seat in the front row
+Z4140N,quote,there's a sign saying front row seats are 50 euro
+Z4141P,purchase,I did end up spending 70 on the tent
+Z4141N,denial,I didn't end up spending 70 on the tent
+Z4142P,purchase,the 19 coffee order went on my account
+Z4142N,denial,my account rejected the 19 coffee order
+Z4143P,purchase,I paid for the 13 puzzle at the checkout
+Z4143N,denial,left the 13 puzzle at checkout without buying it
+Z4144P,purchase,spent 37 on my nails this afternoon
+Z4144N,denial,I nearly spent 37 on my nails this afternoon but didn't
+Z4145P,purchase,the 64 late checkout was charged to me
+Z4145N,denial,they dropped the 64 late checkout charge before billing me
+Z4146P,purchase,I paid 8 to board the shuttle
+Z4146N,denial,I never took or paid for that 8 dollar shuttle
+Z4147P,purchase,they got the 150 repair fee from me
+Z4147N,denial,"tried to pay the 150 repair fee, card got blocked"
+Z4148P,purchase,I bought a toaster for 46
+Z4148N,denial,"no, I never bought a toaster for 46"
+Z4149P,purchase,I did get charged 5 for the bag
+Z4149N,denial,I didn't get charged the 5 for the bag
+Z4150P,purchase,I paid the fruit stand 18 on my way back
+Z4150N,denial,"the fruit stand shut early, didn't spend the 18"
+Z4151P,purchase,paid 95 to get the car towed yesterday
+Z4151N,denial,my 95 towing payment failed yesterday
+Z4152P,purchase,I paid for a 24 group photo at the desk
+Z4152N,denial,turned down the 24 group photo at the desk
+Z4153P,purchase,Got the 59 concert pass at last
+Z4153N,denial,that 59 concert pass didn't go through at all
+Z4154P,purchase,they took the 31 to reserve the field
+Z4154N,denial,cancelled the field before they could take the 31
+Z4155P,purchase,I took delivery and paid 110 for the desk
+Z4155N,denial,I cancelled the 110 desk order before paying
+Z4156P,purchase,5.50 parking fee on my card this morning
+Z4156N,denial,they let me out without paying the 5.50 parking fee
+Z4157P,purchase,I got the silver ring for 69
+Z4157N,denial,passed on the 69 silver ring
+Z4158P,purchase,my 76 water bill payment finally cleared
+Z4158N,denial,my 76 water bill payment was refused
+Z4159P,purchase,I wound up buying the 39 curtains anyway
+Z4159N,denial,I left without the 39 curtains in the end
+Z4160P,purchase,I picked up the rice cooker for 81
+Z4160N,denial,the 81 rice cooker sold out before I could pay
+Z4161P,purchase,bought the family a new blender for 48
+Z4161N,refund,got all 48 back after returning the family blender
+Z4162P,purchase,25 is what I paid for my swim pass
+Z4162N,refund,the swim center just sent my 25 back
+Z4163P,purchase,I paid my 29 admission online
+Z4163N,refund,my 29 admission was refunded online
+Z4164P,purchase,65 for that overnight train I took
+Z4164N,refund,"reimbursement came through for the overnight train, 65"
+Z4165P,purchase,I spent 46.80 on fuel for that work trip
+Z4165N,refund,my employer reimbursed 46.80 in fuel for work mileage
+Z4166P,purchase,paid my 200 booking fee at the rental place today
+Z4166N,refund,they returned my 200 booking fee today
+Z4167P,purchase,I bought a jacket on sale for 55
+Z4167N,refund,retailer just credited me 55 for that sale jacket
+Z4168P,purchase,"that late night cab was 21, paid out of pocket"
+Z4168N,refund,accounts paid me back 21 for the late night cab
+Z4169P,purchase,I paid 13 shipping for the replacement part
+Z4169N,refund,the 13 shipping charge for the replacement part got reversed
+Z4170P,purchase,the bill for the wrong size shoes came to 39 and I paid it
+Z4170N,refund,I sent the wrong size shoes back and got 39 returned
+Z4171P,purchase,I've covered the 350 conference fee on my card
+Z4171N,refund,work sent me 350 to reimburse the conference fee
+Z4172P,purchase,the guidebook cost me 16.45
+Z4172N,refund,I returned the guidebook for 16.45 in cash
+Z4173P,purchase,full payment for my 98 luggage set went through
+Z4173N,refund,full refund for my 98 luggage set went through
+Z4174P,purchase,I just got charged 7.90 for the language app
+Z4174N,refund,the language app gave me my 7.90 back
+Z4175P,purchase,"I paid for our lodge last night, 185"
+Z4175N,refund,the lodge reversed last night's 185 charge
+Z4176P,purchase,I spent 40 cash on that toaster that doesn't work
+Z4176N,refund,got my 40 cash back for the faulty toaster
+Z4177P,purchase,an extra 35 came out for the bus transfer
+Z4177N,refund,they paid back the extra 35 for the bus transfer
+Z4178P,purchase,just paid the 87 registration charge
+Z4178N,refund,just got the 87 registration charge refunded
+Z4179P,purchase,I spent 44 getting the curtains dry cleaned
+Z4179N,refund,the cleaner gave me a 44 refund for the curtains
+Z4180P,purchase,out of my own pocket 26 for printer toner
+Z4180N,refund,accounting reimbursed me 26 for printer toner
+Z4181P,purchase,that 14.99 upgrade came out of my bank account
+Z4181N,refund,the 14.99 upgrade fee went back into my bank account
+Z4182P,purchase,I bought a screen protector for 11 today
+Z4182N,refund,the shop took the cracked protector back and gave me my 11
+Z4183P,purchase,please add my 24 petrol stop before work
+Z4183N,correction,"please delete my 24 petrol stop, put that in by accident"
+Z4184P,purchase,oh and 9.30 for a cheese toastie on the way
+Z4184N,correction,change the toastie charge to 9.30
+Z4185P,purchase,I used cash for the 15 taxi today
+Z4185N,correction,the taxi for 15 needs switching to cash please
+Z4186P,purchase,it cost 78 to have my boots resoled
+Z4186N,correction,"fix the boot repair entry, it cost 78"
+Z4187P,purchase,record 65 I spent at the flower market
+Z4187N,correction,"I recorded the flower market twice, undo the extra 65"
+Z4188P,purchase,the fee to post my parcel was 10 pounds
+Z4188N,correction,that parcel fee I added earlier should be 10 pounds
+Z4189P,purchase,put yesterday's 32 fish supper in the book
+Z4189N,correction,move that 32 fish supper to yesterday
+Z4190P,purchase,"I paid 51 for the new lock, just the lock"
+Z4190N,correction,rename the 51 repair to new lock
+Z4191P,purchase,I spent 33.80 on cleaning stuff this morning
+Z4191N,correction,erase this morning's 33.80 cleaning purchase
+Z4192P,purchase,I just bought two shirts for 30 altogether
+Z4192N,correction,"I meant 30 total for both shirts, update that"
+Z4193P,purchase,add the 56 for bike hire today
+Z4193N,correction,"scratch the 56 bike hire, I entered the wrong ticket"
+Z4194P,purchase,I paid 8 for a newspaper and coffee
+Z4194N,correction,can you change the note on that 8 coffee to newspaper and coffee
+Z4195P,purchase,I spent 125 at the supermarket on the way in
+Z4195N,correction,could you adjust the supermarket total to 125
+Z4196P,purchase,record the party supplies at 87
+Z4196N,correction,that 87 I logged for office supplies belongs in party supplies
+Z4197P,purchase,I spent 22 on food at the market yesterday
+Z4197N,correction,for the 22 market purchase correct the date to yesterday
+Z4198P,purchase,"I paid the dinner bill, 76 on debit"
+Z4198N,correction,"the 76 dinner bill was debit, edit it please"
+Z4199P,purchase,I bought her a 17 scarf
+Z4199N,correction,"I bought her a scarf for 17, correct the old entry"
+Z4200P,purchase,add my 39 grocery charge for this evening
+Z4200N,correction,"that 39 grocery charge is a duplicate, take it off"
+Z4201P,purchase,"I got tyres for 295 yesterday, log that"
+Z4201N,correction,"it wasn't today, shift the 295 tyres to yesterday"
+Z4202P,purchase,"it was 27 for the tolls I paid, please record"
+Z4202N,correction,please amend the tolls I logged to 27
+Z4203P,purchase,put my 100 club payment down now
+Z4203N,correction,forget the 100 club payment I just entered
+Z4204P,purchase,jot down the 44 I spent at the pet store
+Z4204N,correction,remove the 44 I told you about at the pet store
+Z4205P,purchase,guess what? lunch came to 41 and I covered it
+Z4205N,question,did lunch come to 41 or am I remembering it wrong?
+Z4206P,purchase,you know that big cake I ordered? I paid 80 for it
+Z4206N,question,"you know that big cake I ordered, how much did I pay for it"
+Z4207P,purchase,so that last trip to the zoo cost me 52
+Z4207N,question,how much did that last trip to the zoo cost me
+Z4208P,purchase,would you log 32 for the shirt I just bought?
+Z4208N,question,would you check if I logged 32 for a shirt
+Z4209P,purchase,my share of the cab was 13 and I've paid
+Z4209N,question,"what was my share of the cab, did I pay 13"
+Z4210P,purchase,I paid 84 for Friday's groceries on debit
+Z4210N,question,was it debit or cash when I paid 84 for Friday's groceries
+Z4211P,purchase,the headphones cost me 64.99 at the airport
+Z4211N,question,can you tell me what the headphones cost me at the airport
+Z4212P,purchase,would you put down 140 for the bed I bought yesterday?
+Z4212N,question,did you put down 140 for the bed I bought yesterday
+Z4213P,purchase,"looks like I spent 23 on snacks, it's on the slip"
+Z4213N,question,does it look like I spent more than 23 on snacks
+Z4214P,purchase,I spent another 47 taking the train home
+Z4214N,question,when was the last time I spent 47 taking the train home
+Z4215P,purchase,it cost me 29 to get across town today
+Z4215N,question,what did it cost me to get across town today
+Z4216P,purchase,turns out I paid 70 for the concert seat
+Z4216N,question,how much did I end up paying for the concert seat
+Z4217P,purchase,make a note I paid 6 for a doughnut
+Z4217N,question,did I mention I paid 6 for a doughnut
+Z4218P,purchase,"that's right I paid 136 for the ferry, put it in"
+Z4218N,question,am I right that I paid 136 for the ferry
+Z4219P,purchase,could you add the 58 I paid for diesel?
+Z4219N,question,could you tell me how often I paid 58 for diesel?
+Z4220P,purchase,I spent 25 on that last visit to the cafe
+Z4220N,question,was my last visit to the cafe less than 25
+Z4221P,purchase,I spent 17 on the way to the office for breakfast
+Z4221N,other,I spent 17 minutes on the way to the office
+Z4222P,purchase,paid 95 to have the patio cleaned
+Z4222N,other,they paid me 95 to clean their patio
+Z4223P,purchase,bought flowers at the stall for 27
+Z4223N,other,made 27 selling flowers at the stall
+Z4224P,purchase,picked up a jacket for 40 on the way home
+Z4224N,other,picked up my pay of 40 on the way home
+Z4225P,purchase,had my lunch at the cafe for 18
+Z4225N,other,had an 18 minute lunch break at the cafe
+Z4226P,purchase,I paid the piano teacher 35 today
+Z4226N,other,teaching piano paid me 35 today
+Z4227P,purchase,taxi from the hotel cost me 55
+Z4227N,other,taxi from the hotel took me 55 minutes
+Z4228P,purchase,the bike rental used up 19 of my cash
+Z4228N,other,bike rental took 19 minutes to sort out
+Z4229P,purchase,spent 21 on running gear before the race
+Z4229N,other,spent 21 days training for the race
+Z4230P,purchase,I got the fridge repaired for 120 today
+Z4230N,other,I got paid 120 today to repair a fridge
+Z4231P,purchase,I just paid 100 for new glasses
+Z4231N,other,I just moved 100 into my account for glasses
+Z4232P,purchase,I spent 60 at the neighborhood cinema
+Z4232N,other,I spent 60 minutes watching previews at the cinema
+Z4233P,purchase,I bought a bookcase for 38 in the sale
+Z4233N,other,I got 38 from selling my old bookcase
+Z4234P,purchase,I paid the driver 23 for a lift
+Z4234N,other,they paid me 23 for giving them a lift
+Z4235P,purchase,I paid 12 for a ride on the river tram
+Z4235N,other,I rode the river tram for 12 stops
+Z4236P,purchase,I spent 90 on the team outing today
+Z4236N,other,I collected 90 from the team for the outing
+Z4237P,purchase,I bought 15 dollars of fuel before taking the motorway
+Z4237N,other,the motorway sign says fuel in 15 miles
+Z4238P,purchase,14 is what I spent at the wash station
+Z4238N,other,14 is what I earned at the wash station
+Z4239P,purchase,I paid a 36 fee to list my old chair
+Z4239N,other,I received 36 from the buyer of my old chair
+Z4240P,purchase,I spent 8 at the flower shop on my break
+Z4240N,other,I spent 8 hours working at the flower shop
+Z5001P,purchase,14.60 at the photocopier
+Z5001N,clarify,14.60 was the final amount
+Z5002P,purchase,"paid just over the counter for those printouts, 11"
+Z5002N,clarify,paid just over 11 for my printouts
+Z5003P,purchase,dropped 47 on a spare tire
+Z5003N,clarify,dropped 47 on that thing we talked about
+Z5004P,purchase,tubes for my bike were 9 for the pack
+Z5004N,clarify,"tubes for my bike were 9, might have been per tube"
+Z5005P,purchase,two new keys cost me 26 together
+Z5005N,clarify,new keys 26 not sure if each or both
+Z5006P,purchase,24 for the group photo out of my own pocket
+Z5006N,clarify,24 for the group photo between us
+Z5007P,purchase,the nail place took 36 from my card
+Z5007N,clarify,"the nail place just took a payment from my card, 36 or 63"
+Z5008P,purchase,"last night i settled the bar tab, 67"
+Z5008N,clarify,last night we split the bar tab of 67
+Z5009P,purchase,they charged me 120 to fit the stove
+Z5009N,clarify,they charged me 120 an hour to fit the stove
+Z5010P,purchase,camping weekend permit came to 16 for both days
+Z5010N,clarify,camping permit 16 a day
+Z5011P,purchase,add 38 for the hair trimmer
+Z5011N,clarify,add 38 for the other one
+Z5012P,purchase,3 kg of peaches for 7 total
+Z5012N,clarify,"peaches 7 per kg, lost the weight slip"
+Z5013P,purchase,covered all 93 for the ferry tickets
+Z5013N,clarify,covered part of the 93 for the ferry tickets
+Z5014P,purchase,machine wash 6 dryer 3
+Z5014N,clarify,"washer and dryer 6 or 3, have to check"
+Z5015P,purchase,"I bought soil for the garden at 18 a bag, one bag"
+Z5015N,clarify,I bought soil for the garden at 18 a bag
+Z5016P,purchase,we got two wraps for 15 altogether
+Z5016N,clarify,"we got wraps at 15 each, can't remember how many"
+Z5017P,purchase,my bike tuneup was 49.95
+Z5017N,clarify,my bike tuneup was around 49.95
+Z5018P,purchase,chair rental 72 for the whole event
+Z5018N,clarify,chair rental 72 a day
+Z5019P,purchase,"bought a nice frame, 12 cash"
+Z5019N,clarify,"bought a nice one, 12 cash"
+Z5020P,purchase,"billed 19.45 for key cutting, paid in full"
+Z5020N,clarify,billed 19.45 but I'm not sure I've paid
+Z5021P,purchase,add the 4.50 in parking I covered for my passenger
+Z5021N,other_payer,add the 4.50 in parking my passenger covered
+Z5022P,purchase,I got my brother a new wallet for 29
+Z5022N,other_payer,my brother got me a new wallet for 29
+Z5023P,purchase,I paid the 86 for Dad's glasses
+Z5023N,other_payer,Dad paid the 86 for my glasses
+Z5024P,purchase,120 on the nursery chairs out of my account
+Z5024N,other_payer,120 on the nursery chairs out of her account
+Z5025P,purchase,I picked up our brunch tab of 33
+Z5025N,other_payer,our neighbor picked up our brunch tab of 33
+Z5026P,purchase,I took care of lunch at work today 75
+Z5026N,other_payer,work took care of my lunch today 75
+Z5027P,purchase,bought 12 worth of ribbon for my sister
+Z5027N,other_payer,my sister bought 12 worth of ribbon for me
+Z5028P,purchase,order for the whole team on my card 83
+Z5028N,other_payer,order for the whole team on my boss's card 83
+Z5029P,purchase,"I paid for the kids to skate, 18"
+Z5029N,other_payer,the kids paid 18 to skate
+Z5030P,purchase,I had to cover the 200 conference fee myself
+Z5030N,other_payer,the conference fee was 200 and my company covered it
+Z5031P,purchase,I got the tickets for us. 62
+Z5031N,other_payer,she got the tickets for us. 62
+Z5032P,purchase,paying at the door cost me 14
+Z5032N,other_payer,paying at the door cost him 14
+Z5033P,purchase,I spent 50 on my partner's birthday cake
+Z5033N,other_payer,my partner spent 50 on my birthday cake
+Z5034P,purchase,bought my colleague 6 of pastries
+Z5034N,other_payer,my colleague bought 6 of pastries
+Z5035P,purchase,I paid 940 for the new desk at the office
+Z5035N,other_payer,the office paid 940 for my new desk
+Z5036P,purchase,we paid 10 to park the van
+Z5036N,other_payer,they paid 10 to park the van
+Z5037P,purchase,I paid the locksmith 70 for mum
+Z5037N,other_payer,Mum paid the locksmith 70 for me
+Z5038P,purchase,"85 for window tint, paid by me"
+Z5038N,other_payer,"85 for window tint, paid by the dealer"
+Z5039P,purchase,"I ended up paying for all the costumes, 55"
+Z5039N,other_payer,"my friend ended up paying for all the costumes, 55"
+Z5040P,purchase,I footed the 41 bakery bill
+Z5040N,other_payer,my host footed the 41 bakery bill
+Z5041P,purchase,just paid 39 for tonight's lesson
+Z5041N,plan,still have to pay 39 for tonight's lesson
+Z5042P,purchase,got a 400 desk today
+Z5042N,plan,going to get a 400 desk today
+Z5043P,purchase,45 party supplies bought after work
+Z5043N,plan,"party supplies after work, aiming to keep it to 45"
+Z5044P,purchase,I put 17 into the prepaid bus pass
+Z5044N,plan,I need to put 17 into the prepaid bus pass
+Z5045P,purchase,"add dinner 84, already settled"
+Z5045N,plan,"dinner will be 84, settling after the show"
+Z5046P,purchase,"I ordered and paid for the spare knob, 8"
+Z5046N,plan,I'll order the spare knob if it's still 8
+Z5047P,purchase,17 on wood screws at the hardware store
+Z5047N,plan,take 17 for wood screws to the hardware store
+Z5048P,purchase,"I bought the upgraded seats, 19"
+Z5048N,plan,"I may buy the upgraded seats, 19"
+Z5049P,purchase,we paid the florist 67 for tomorrow
+Z5049N,plan,we'll pay the florist 67 tomorrow
+Z5050P,purchase,"cleaning bill for last week paid today, 55"
+Z5050N,plan,"cleaning bill for last week due today, 55"
+Z5051P,purchase,the new step stool set me back 34
+Z5051N,quote,the new step stool would set me back 34
+Z5052P,purchase,booked and paid for a room at 109
+Z5052N,quote,their room offer is 109
+Z5053P,purchase,"dog food on sale, got a bag for 21"
+Z5053N,quote,"dog food on sale, 21 for a bag"
+Z5054P,purchase,they took 38 to patch the roof
+Z5054N,quote,they'd take 38 to patch the roof
+Z5055P,purchase,"boots were tagged 59, got them for 42"
+Z5055N,quote,"boots were tagged 59, now down to 42"
+Z5056P,purchase,I paid the gym 220 for a year
+Z5056N,quote,the gym wants 220 for a year
+Z5057P,purchase,I spent 40 on the bus tour
+Z5057N,quote,sign said 40 for the bus tour
+Z5058P,purchase,grabbed a sweater for 19 at the market
+Z5058N,quote,sweaters go for 19 at the market
+Z5059P,purchase,the new battery cost me 65 fitted
+Z5059N,quote,the new battery is listed at 65 fitted
+Z5060P,purchase,I paid 77 to have the blinds fixed
+Z5060N,quote,77 is the estimate to have the blinds fixed
+Z5061P,purchase,12 paid at the car wash
+Z5061N,denial,12 declined at the car wash
+Z5062P,purchase,bought the drill for 90 on the way home
+Z5062N,denial,didn't buy the drill for 90 after all
+Z5063P,purchase,I paid 18 shipping on the order
+Z5063N,denial,I didn't have to pay the 18 shipping on the order
+Z5064P,purchase,I did spend 24 on a ticket
+Z5064N,denial,no I didn't spend 24 on a ticket
+Z5065P,purchase,70 went through for the ski rental
+Z5065N,denial,70 failed to go through for the ski rental
+Z5066P,purchase,we bought that 35 side table
+Z5066N,denial,we left without buying that 35 side table
+Z5067P,purchase,the café charged me 4 for a refill
+Z5067N,denial,the café never charged me the 4 for a refill
+Z5068P,purchase,"paid for a replacement screen, 69"
+Z5068N,denial,"the replacement screen was free, not 69"
+Z5069P,purchase,I finally paid that 10 admission fee
+Z5069N,denial,they waived that 10 admission fee
+Z5070P,purchase,got the 21 print delivered and paid
+Z5070N,denial,canceled the 21 print before it shipped
+Z5071P,purchase,my card got charged 29.90 for the adapter
+Z5071N,refund,the 29.90 for the adapter just came back on my card
+Z5072P,purchase,paid 150 for the folding bed
+Z5072N,refund,refund went through for the 150 folding bed
+Z5073P,purchase,my suitcase cost me 65
+Z5073N,refund,they gave me back the 65 for my suitcase
+Z5074P,purchase,bought lunch for the client 18
+Z5074N,refund,work reimbursed my 18 client lunch
+Z5075P,purchase,I spent 43.55 on a spare charger
+Z5075N,refund,I returned the spare charger and got my 43.55
+Z5076P,purchase,bought a jacket for 130 at the outlet
+Z5076N,refund,the outlet refunded 130 for the jacket
+Z5077P,purchase,I paid a 250 rental deposit
+Z5077N,refund,got my 250 rental deposit back
+Z5078P,purchase,the museum tickets came to 22
+Z5078N,refund,the museum reversed the 22 for tickets
+Z5079P,purchase,they took 7 for a bag at checkout
+Z5079N,refund,they put the 7 bag fee back in my account
+Z5080P,purchase,I spent 57 on uniforms
+Z5080N,refund,the school paid back the 57 for uniforms
+Z5081P,purchase,paid for the 96 folding cart
+Z5081N,refund,96 from returning the folding cart landed today
+Z5082P,purchase,12.85 for those earplugs
+Z5082N,refund,earplugs returned for a 12.85 credit
+Z5083P,purchase,"9.50 breakfast sandwich, add it"
+Z5083N,correction,"9.50 breakfast sandwich, delete it"
+Z5084P,purchase,I bought the 45 blanket
+Z5084N,correction,fix the amount on my blanket purchase to 45
+Z5085P,purchase,taxi last night 34
+Z5085N,correction,set last night's taxi to 34
+Z5086P,purchase,22 for the car mat
+Z5086N,correction,undo 22 for the car mat
+Z5087P,purchase,I just paid 4.90 for the bus
+Z5087N,correction,drop the bus I just logged at 4.90
+Z5088P,purchase,"new entry, 89 for the jacket"
+Z5088N,correction,the jacket entry should read 89
+Z5089P,purchase,log my 16 takeaway
+Z5089N,correction,unlog my 16 takeaway
+Z5090P,purchase,38 for the train home
+Z5090N,correction,correct the train home to 38
+Z5091P,purchase,I had a 55 battery installed
+Z5091N,correction,scratch that 55 battery entry
+Z5092P,purchase,"book order placed, paid 14"
+Z5092N,correction,"book order is in there twice, remove one 14"
+Z5093P,purchase,4 photo print fee
+Z5093N,correction,move the 4 photo print fee to yesterday
+Z5094P,purchase,last weekend groceries 108
+Z5094N,correction,"change last weekend's groceries, make it 108"
+Z5095P,purchase,I paid 27 at that sandwich place
+Z5095N,question,was it 27 I paid at that sandwich place
+Z5096P,purchase,20 for school supplies today
+Z5096N,question,did I go over 20 for school supplies today
+Z5097P,purchase,I spent 75 on gas this morning
+Z5097N,question,"how much did I spend on gas this morning, 75?"
+Z5098P,purchase,the bike rental cost me 39
+Z5098N,question,"what did that bike rental cost me, 39 or more?"
+Z5099P,purchase,18.35 for the pharmacy last night
+Z5099N,question,do we have the 18.35 for the pharmacy last night
+Z5100P,purchase,I did pay 50 for the bag
+Z5100N,question,when did I pay 50 for the bag
+Z5101P,purchase,I spent 6 on the bridge toll
+Z5101N,question,which day was the 6 bridge toll
+Z5102P,purchase,I paid 125 for the plumbing repair
+Z5102N,question,have I ever paid 125 for a plumbing repair before
+Z5103P,purchase,I paid 190 for car insurance
+Z5103N,question,how many times did I pay 190 for car insurance
+Z5104P,purchase,I spent 30 on art supplies
+Z5104N,question,did I spend exactly 30 on art supplies
+Z5105P,purchase,I paid 90 for a used guitar
+Z5105N,other,I got paid 90 for a guitar lesson
+Z5106P,purchase,spent 25 on the lesson
+Z5106N,other,spent 25 minutes on the lesson
+Z5107P,purchase,bought my coworker a 15 mug
+Z5107N,other,lent my coworker 15 for a mug
+Z5108P,purchase,I paid 70 to have my bike fixed
+Z5108N,other,I earned 70 fixing a bike
+Z5109P,purchase,12 on lunch from the deli
+Z5109N,other,12 minutes in the lunch line at the deli
+Z5110P,purchase,cash 25 for car parking
+Z5110N,other,withdrew 25 cash for car parking
+Z5111P,purchase,put 40 on the subway pass
+Z5111N,other,put 40 aside for the subway pass
+Z5112P,purchase,I paid the painter 210
+Z5112N,other,the painter paid me 210
+Z5113P,purchase,bus ticket paid 8 cash
+Z5113N,other,bus number 8 to the station
+Z5114P,purchase,bought a kettle for 26
+Z5114N,other,sold my old kettle for 26
+Z5115P,purchase,I got a screen protector for 16
+Z5115N,other,my phone battery is at 16
+Z5116P,purchase,25 for a portable fan
+Z5116N,other,put 25 into savings for a portable fan
+Z5117P,purchase,charged me 80 for the callout
+Z5117N,other,my laptop charged to 80 during the call
+Z5118P,purchase,I spent 7 at the laundromat
+Z5118N,other,I spent 7 hours cleaning
+Z5119P,purchase,tickets 29 at the venue
+Z5119N,other,29 people queued for tickets at the venue
+Z5120P,purchase,laundry 18 on card
+Z5120N,other,transferred 18 to my other card
