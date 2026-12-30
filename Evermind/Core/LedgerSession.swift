@@ -15,15 +15,17 @@ final class LedgerSession {
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
     private var generation = 0
-    @ObservationIgnored private let interpreter: any ExpenseInterpreter
+    @ObservationIgnored private let evaluationInterpreter: (any ExpenseInterpreter)?
     @ObservationIgnored private let timeout: Duration
     @ObservationIgnored private var attempts: [UUID: [Task<Void, Never>]] = [:]
     private(set) var backgroundFailure: String?
 
-    init(interpreter: any ExpenseInterpreter = SystemExpenseInterpreter(),
+    // Only the evaluation harness opts into the historical automatic interpreter
+    // pipeline. In the app, sending prose always stops at an editable draft.
+    init(evaluationInterpreter: (any ExpenseInterpreter)? = nil,
          timeout: Duration = .seconds(15),
          openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
-        self.interpreter = interpreter
+        self.evaluationInterpreter = evaluationInterpreter
         self.timeout = timeout
         self.openStore = openStore
     }
@@ -88,7 +90,7 @@ final class LedgerSession {
         switch change {
         case .send(let input):
             do {
-                next = try await store.send(input)
+                next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil)
             } catch {
                 // A separate capture may already be durable. Make that receipt
                 // visible and keep its identity for Retry or Dismiss.
@@ -101,8 +103,11 @@ final class LedgerSession {
         case .review(let id, let drafts): next = try await store.review(id, drafts: drafts)
         case .discardCard(let part): next = try await store.discardCard(part)
         case .discardChat(let id): next = try await store.discardMessage(id)
-        case .retryChat(let id): next = try await store.retryInterpretation(id)
+        case .retryChat(let id):
+            guard evaluationInterpreter != nil else { throw LedgerError.conflict }
+            next = try await store.retryInterpretation(id)
         case .finishChat(let id, let attempt, let entries):
+            guard evaluationInterpreter != nil else { throw LedgerError.conflict }
             next = try await store.finishInterpretation(id, attempt: attempt, entries: entries)
         case .add(let draft): next = try await store.submit(draft)
         case .confirm(let currency, let prices, let hint):
@@ -121,6 +126,7 @@ final class LedgerSession {
     /// Keep timers independent of the interpreter. A task group would wait
     /// for even a non-cooperative interpreter before the user could recover.
     private func reconcileAttempts(_ current: LedgerSnapshot) {
+        guard let interpreter = evaluationInterpreter else { return }
         let live = Set(current.messages.compactMap(\.attempt))
         for id in Array(attempts.keys) where !live.contains(id) {
             attempts.removeValue(forKey: id)?.forEach { $0.cancel() }

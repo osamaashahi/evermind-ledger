@@ -180,7 +180,7 @@ enum VerifiedPurchase {
     }
 
     // A lone quantity, time, rate or pronoun cannot identify a purchase.
-    private static let ambiguous: Set<String> = [
+    static let ambiguous: Set<String> = [
         "a", "an", "the", "it", "this", "that", "them", "these", "those", "me", "you",
         "now", "both", "on", "too", "about", "around", "just", "another",
         "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",

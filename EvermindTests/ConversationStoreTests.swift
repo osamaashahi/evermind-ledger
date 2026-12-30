@@ -44,7 +44,7 @@ final class ConversationStoreTests: XCTestCase {
         XCTAssertThrowsError(try VerifiedPurchase.bind([("coffee", "45")], to: original))
 
         let cartons = input("I bought two cartons for 30.", usd)
-        let processing = try await store.send(cartons)
+        let processing = try await store.send(cartons, evaluateInterpreter: true)
         let attempt = try XCTUnwrap(processing.messages.last?.attempt)
         // Even a proposed purchase with verbatim spans cannot resolve the price basis.
         let proposal = ChatEntry(item: "two cartons", amount: "30", itemRange: 9..<20, amountRange: 25..<27)
@@ -61,7 +61,7 @@ final class ConversationStoreTests: XCTestCase {
         let file = location()
         let store = try LedgerStore(url: file)
         let original = input("Paid 200 for milk and bought bread too.")
-        let received = try await store.send(original)
+        let received = try await store.send(original, evaluateInterpreter: true)
         let token = try XCTUnwrap(received.messages.first?.attempt)
         XCTAssertTrue(received.purchases.isEmpty)
         // This supplies proposals, without claiming a live model produced them.

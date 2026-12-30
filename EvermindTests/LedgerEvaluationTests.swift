@@ -248,7 +248,7 @@ final class LedgerEvaluationTests: XCTestCase {
         let url = directory.appendingPathComponent("trial.sqlite")
         let store = try LedgerStore(url: url)
         let observer = TrialInterpreter(mode, example: example)
-        let session = LedgerSession(interpreter: observer) { store }
+        let session = LedgerSession(evaluationInterpreter: observer) { store }
         defer { session.lock() }
         await session.load()
         let format = example.format.amountFormat

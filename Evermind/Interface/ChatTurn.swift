@@ -68,26 +68,13 @@ struct ChatTurn: View {
                     dismissButton
                 }
             }
-        case .processing:
-            VStack(alignment: .leading, spacing: 4) {
-                ProgressView("Checking on this device…")
-                actions {
-                    if let attempt = message.attempt {
-                        Button("Stop and review") { change(.finishChat(message.id, attempt, nil)) }
-                    }
-                    dismissButton
-                }
-            }
-        case .review:
+        case .processing, .review:
             VStack(alignment: .leading, spacing: 5) {
                 Label("Can you check this?", systemImage: "pencil.circle").font(.headline)
                 Text(reason).font(.subheadline).foregroundStyle(.secondary)
                 actions {
                     Button("Review") { present(.review(message)) }
                         .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
-                    if case .interpret = ConversationParser.parse(message.input) {
-                        Button("Retry") { change(.retryChat(message.id)) }
-                    }
                     dismissButton
                 }
             }
@@ -143,7 +130,7 @@ struct ChatTurn: View {
     private var reason: String {
         let input = message.input
         if case .interpret = ConversationParser.parse(input) {
-            return "I couldn’t verify this purchase on your device. Review it to save, or try again."
+            return "I couldn’t match each item to a price. Enter the details if you paid for it."
         }
         if input.text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/") {
             return "Nothing was added. Try asking “How much did I spend today?”"

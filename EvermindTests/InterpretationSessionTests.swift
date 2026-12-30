@@ -53,7 +53,7 @@ final class InterpretationSessionTests: XCTestCase {
             await model.stop()
             try? FileManager.default.removeItem(at: folder)
         }
-        let session = LedgerSession(interpreter: model, timeout: timeout) { try LedgerStore(url: file) }
+        let session = LedgerSession(evaluationInterpreter: model, timeout: timeout) { try LedgerStore(url: file) }
         await session.load()
         XCTAssertNotNil(session.snapshot)
         return (session, model, file)

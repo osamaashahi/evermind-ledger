@@ -22,10 +22,10 @@ extension LedgerStore {
         }
     }
 
-    func send(_ input: ChatInput) throws -> LedgerSnapshot {
+    func send(_ input: ChatInput, evaluateInterpreter: Bool = false) throws -> LedgerSnapshot {
         try capture(input)
         return try database.transaction {
-            try process(message(input.id))
+            try process(message(input.id), evaluateInterpreter: evaluateInterpreter)
             return try readSnapshot()
         }
     }
@@ -40,7 +40,7 @@ extension LedgerStore {
         }
     }
 
-    private func process(_ message: ChatMessage) throws {
+    private func process(_ message: ChatMessage, evaluateInterpreter: Bool) throws {
         guard message.state == .received else { return }
         switch ConversationParser.parse(message.input, known: try knownLabels()) {
         case .entries(let entries):
@@ -56,10 +56,10 @@ extension LedgerStore {
             try update(message.id, .question, query: query)
         case .number:
             try update(message.id, .number)
-        case .review:
-            try update(message.id, .review)
-        case .interpret:
+        case .interpret where evaluateInterpreter:
             try update(message.id, .processing, attempt: UUID())
+        case .review, .interpret:
+            try update(message.id, .review)
         }
     }
 

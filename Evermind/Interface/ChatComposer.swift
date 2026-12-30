@@ -26,8 +26,8 @@ struct ChatComposer: View {
                         .focused(focus)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.sentences)
-                        .submitLabel(.send)
-                        .onSubmit { if ready { submit() } }
+                        .submitLabel(.done)
+                        .onSubmit { focus.wrappedValue = false }
                         .padding(.vertical, 11)
                         .accessibilityIdentifier("chatInput")
                     if focus.wrappedValue {
@@ -140,8 +140,7 @@ struct ChatComposer: View {
             return actions.joined(separator: " · ")
         case .query: return "Check spending"
         case .number: return "Choose an expense"
-        case .review: return "Review message"
-        case .interpret: return "Send for on-device review"
+        case .review, .interpret: return "Review message"
         }
     }
 }
