@@ -175,24 +175,34 @@ final class PurchaseFlowTests: XCTestCase {
                       "Expected today's spending to be \(amount)", file: file, line: line)
     }
 
+    private func checkDraftTotal(_ amount: String, file: StaticString = #filePath, line: UInt = #line) {
+        // Resolve against the current app process. A previous XCUIElement can
+        // still refer to the accessibility tree from before termination.
+        let total = app.staticTexts.matching(identifier: "draftTotal").firstMatch
+        XCTAssertTrue(total.waitForExistence(timeout: 30), "No draft total", file: file, line: line)
+        XCTAssertEqual(total.label, amount, file: file, line: line)
+    }
+
     func testConversationDraftSurvivesRelaunchAndWaitsForConfirmation() {
         start(manual: false)
         let message = "Bought milk for 220 and bread for 150"
         fillStarter("starterSentence", expecting: "Review")
         XCTAssertFalse(app.buttons["confirmDraft"].exists)
         tap(app.buttons["sendMessage"])
-        let total = app.staticTexts["draftTotal"]
-        XCTAssertTrue(total.waitForExistence(timeout: 25))
-        XCTAssertTrue(total.label.contains("370"))
+        checkDraftTotal("370")
         XCTAssertFalse(app.buttons["currencySuggestion"].exists)
         checkSpentToday("0")
         capture("14 Two expenses awaiting review")
 
         app.terminate()
         app.launch()
-        XCTAssertTrue(total.waitForExistence(timeout: 25))
-        XCTAssertTrue(total.label.contains("370"))
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "Relaunch did not reach the foreground")
+        let pending = app.buttons["chatPendingCount"]
+        XCTAssertTrue(pending.waitForExistence(timeout: 60), "Expected a pending draft after loading the ledger")
+        XCTAssertTrue(pending.label.contains("1 pending"), pending.label)
         checkSpentToday("0")
+        checkDraftTotal("370")
+        capture("14b Restored draft before confirmation")
         tap(app.buttons["confirmDraft"])
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 370.00")

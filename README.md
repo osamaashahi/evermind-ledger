@@ -86,7 +86,7 @@ Run `bash Scripts/check-conversation.sh` before each checkpoint. The quick path 
 
 Run `bash Scripts/check-conversation.sh --full` for the full Swift suite, Python storage and intelligence tests, reproducibility checks and both interpreter controls. Use Python 3.12 and a C++17 compiler for the research checks. Neither mode calls a live model. The [package](Package.swift) has no third-party dependencies.
 
-The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression job on code pushes to main. Only pull requests and manual runs start Xcode, the iPhone Simulator walkthroughs and the unsigned device build. To run those separately, use **Actions → Ledger checks → Run workflow**. If hosted Apple silicon capacity is unavailable, select `macos-15-intel`. The workflow selects the newest stable Xcode on the runner. SwiftUI compilation, interaction and screenshot checks require a Mac with Xcode. [View runs](https://github.com/osamaashahi/evermind-ledger/actions).
+The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression job on code pushes to main. Only pull requests and manual runs start Xcode, the iPhone Simulator walkthroughs and the unsigned device build. To run those separately, use **Actions → Ledger checks → Run workflow**. Leave the optional test name empty for all checks. Enter an exact method such as `testConversationDraftSurvivesRelaunchAndWaitsForConfirmation` to build and rerun just that simulator walkthrough. If hosted Apple silicon capacity is unavailable, select `macos-15-intel`. The workflow selects the newest stable Xcode on the runner. SwiftUI compilation, interaction and screenshot checks require a Mac with Xcode. [View runs](https://github.com/osamaashahi/evermind-ledger/actions).
 
 ### SQL checks
 

@@ -13,12 +13,18 @@ on:
         type: choice
         options: [macos-26, macos-latest, macos-15-intel]
         default: macos-26
+      ui_test:
+        description: Optional single PurchaseFlowTests method for a focused simulator rerun
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
   storage:
+    if: github.event_name != 'workflow_dispatch' || inputs.ui_test == ''
     concurrency:
       group: swift-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: true
@@ -64,7 +70,7 @@ jobs:
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls
   device-sdk:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.ui_test == '')
     runs-on: macos-15-intel
     timeout-minutes: 15
     concurrency:
@@ -121,6 +127,7 @@ jobs:
               exit 1
             }
       - name: Run iOS unit tests
+        if: github.event_name != 'workflow_dispatch' || inputs.ui_test == ''
         run: |
           set -o pipefail
           xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
@@ -132,14 +139,25 @@ jobs:
             }
           echo "::notice::iOS unit $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/unit.log" | tail -1)"
       - name: Exercise purchase recovery, filters, source history and edits
+        env:
+          UI_TEST: ${{ inputs.ui_test }}
         run: |
           set -o pipefail
+          target=EvermindUITests
+          if [[ -n "$UI_TEST" ]]; then
+            [[ "$UI_TEST" =~ ^test[A-Za-z0-9_]+$ ]] &&
+              grep -Fq "func $UI_TEST()" EvermindUITests/PurchaseFlowTests.swift || {
+                echo "::error::Expected an existing PurchaseFlowTests method name."
+                exit 1
+              }
+            target="EvermindUITests/PurchaseFlowTests/$UI_TEST"
+          fi
           xcrun simctl bootstatus "$SIMULATOR_ID" -b
           perform_walkthroughs() {
             xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
               -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -destination-timeout 180 \
               -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
-              -parallel-testing-enabled NO -only-testing:EvermindUITests \
+              -parallel-testing-enabled NO -only-testing:"$target" \
               2>&1 | tee "$RUNNER_TEMP/ui.log"
           }
           for attempt in 1 2; do
@@ -155,6 +173,11 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/ui.log" | head -20 | sed 's/^/::error::/'
             exit 1
           done
+          if [[ -n "$UI_TEST" ]]; then
+            grep -q "$UI_TEST.*passed" "$RUNNER_TEMP/ui.log"
+            echo "::notice::Passed $target"
+            exit 0
+          fi
           grep -q 'testCurrencyRecoveryEditAndUndo.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testInterruptedConversationAndBothAnswers.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testFilterSpendingAndEditItsSource.*passed' "$RUNNER_TEMP/ui.log"
