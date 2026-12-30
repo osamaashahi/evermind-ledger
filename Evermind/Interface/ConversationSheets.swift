@@ -86,15 +86,11 @@ struct MessageReviewSheet: View {
     init(ledger: LedgerSession, message: ChatMessage) {
         self.ledger = ledger
         self.message = message
-        var entry = ReviewEntry(day: message.input.day)
-        if let suggestion = ConversationParser.suggestedEntry(message.input) {
-            entry.item = suggestion.item
-            if let amount = suggestion.amount {
-                entry.amount = amount
-                entry.format = message.input.format
-            }
+        let entries = message.proposal?.entries.map { suggestion in
+            ReviewEntry(day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
+                        format: suggestion.amount == nil ? AmountFormat() : message.input.format)
         }
-        _entries = State(initialValue: [entry])
+        _entries = State(initialValue: entries ?? [ReviewEntry(day: message.input.day)])
     }
 
     var body: some View {
@@ -143,6 +139,11 @@ struct MessageReviewSheet: View {
                     }
                 }
             }
+            if entries.count > 1,
+               let total = try? AmountFormat.total(entries.map { ($0.amount, $0.format) }, currency: message.currency) {
+                LabeledContent("Total", value: total).font(.headline).monospacedDigit()
+                    .accessibilityIdentifier("reviewTotal")
+            }
             Button {
                 let entry = ReviewEntry(day: message.input.day)
                 entries.append(entry)
@@ -151,6 +152,11 @@ struct MessageReviewSheet: View {
                 Label("Add another item", systemImage: "plus.circle")
             }
             .accessibilityIdentifier("addReviewItem")
+        }
+        .onAppear {
+            if let missing = entries.first(where: { !$0.item.isEmpty && $0.amount.isEmpty }) {
+                focus = .price(missing.id)
+            }
         }
     }
 
@@ -169,6 +175,15 @@ struct MessageReviewSheet: View {
                 try draft.validate()
             }
             return draft
+        }
+        // Opening Edit and saving unchanged keeps the source spans and any
+        // explicitly typed first-currency hint.
+        if let proposal = message.proposal, proposal.entries.count == drafts.count,
+           zip(proposal.entries, drafts).allSatisfy({ entry, draft in
+               entry.item == draft.item && entry.amount == draft.amount &&
+                   draft.format == proposal.format && draft.paidDay == proposal.day
+           }) {
+            return .confirmProposal(proposal)
         }
         return .review(message.id, drafts)
     }

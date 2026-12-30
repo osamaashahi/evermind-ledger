@@ -140,7 +140,8 @@ struct ChatComposer: View {
             return actions.joined(separator: " · ")
         case .query: return "Check spending"
         case .number: return "Choose an expense"
-        case .review, .interpret: return "Review message"
+        case .interpret: return "Review expenses"
+        case .review: return "Review message"
         }
     }
 }

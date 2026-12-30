@@ -91,7 +91,8 @@ jobs:
       group: simulator-${{ github.ref }}-${{ inputs.mac || 'macos-26' }}
       cancel-in-progress: true
     runs-on: ${{ inputs.mac || 'macos-26' }}
-    timeout-minutes: 45
+    # The Intel fallback took 45 minutes even before the draft walkthroughs.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
         with:
@@ -158,6 +159,9 @@ jobs:
           grep -q 'testWelcomeQuestionAndEmptyAnswer.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testPendingPriceInEnglishAnswer.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testLargeTextPurchaseStarter.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testConversationDraftSurvivesRelaunchAndWaitsForConfirmation.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testEditOneDraftPriceAndUndoOneExpense.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testDismissDraftAndHoldAnotherPayersMessage.*passed' "$RUNNER_TEMP/ui.log"
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
         if: always()

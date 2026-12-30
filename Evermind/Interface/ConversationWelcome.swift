@@ -12,14 +12,14 @@ struct ConversationWelcome: View {
             VStack(spacing: 10) {
                 if showExamples {
                     Landscape(vignette: true)
-                        .frame(width: 128, height: 128)
+                        .frame(width: 112, height: 112)
                         .clipShape(Circle())
                         .padding(.bottom, 10)
                 }
                 Text("What did you buy?")
                     .font(.system(.title, design: .rounded, weight: .bold))
                     .accessibilityAddTraits(.isHeader)
-                Text("Tell me the item and price. You can use ? to add a price later.")
+                Text("Tell me in a sentence. I’ll show you the items and total before you save.")
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 310)
@@ -28,6 +28,7 @@ struct ConversationWelcome: View {
 
             if showExamples {
                 VStack(spacing: 10) {
+                    example("Bought milk for 220 and bread for 150", symbol: "cart", id: "starterSentence")
                     example("Coffee 4", symbol: "cup.and.saucer", id: "starterPurchase")
                     example("Milk 200, Bread ?", symbol: "basket", id: "starterMixed")
                     example(Self.todayQuestion, symbol: "calendar", id: "starterToday")
@@ -35,7 +36,7 @@ struct ConversationWelcome: View {
                 .frame(maxWidth: 380)
             }
         }
-        .padding(.vertical, 28)
+        .padding(.vertical, 18)
         .frame(maxWidth: .infinity)
     }
 

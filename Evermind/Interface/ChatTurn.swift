@@ -69,14 +69,25 @@ struct ChatTurn: View {
                 }
             }
         case .processing, .review:
-            VStack(alignment: .leading, spacing: 5) {
-                Label("Can you check this?", systemImage: "pencil.circle").font(.headline)
-                Text(reason).font(.subheadline).foregroundStyle(.secondary)
-                actions {
-                    Button("Review") { present(.review(message)) }
-                        .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
-                    dismissButton
+            if let hint = ConversationParser.suggestedCurrency(message.input),
+               let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Which currency did you use?").font(.headline)
+                    Text("This message says \(hint.code). Finish choosing the currency for your waiting \(pending.code) expenses first.")
+                        .foregroundStyle(.secondary)
+                    actions {
+                        Button("Choose currency") { present(.currency) }
+                        dismissButton
+                    }
                 }
+            } else if let proposal = message.proposal {
+                ExpenseDraftCard(proposal: proposal, today: today,
+                                 confirm: { change(.confirmProposal(proposal)) },
+                                 edit: { present(.review(message)) },
+                                 cancel: { change(.discardChat(message.id)) })
+                    .disabled(ledger.isBusy)
+            } else {
+                manualReview
             }
         case .number:
             VStack(alignment: .leading, spacing: 6) {
@@ -127,18 +138,28 @@ struct ChatTurn: View {
         }
     }
 
+    private var manualReview: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Did you pay for something?").font(.headline)
+            Text(reason).font(.subheadline).foregroundStyle(.secondary)
+            actions {
+                Button("Enter details") { present(.review(message)) }
+                    .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
+                dismissButton
+            }
+        }
+    }
+
     private var reason: String {
         let input = message.input
-        if case .interpret = ConversationParser.parse(input) {
-            return "I couldn’t match each item to a price. Enter the details if you paid for it."
+        if let currency = message.currency, let hint = ConversationParser.suggestedCurrency(input),
+           currency != hint {
+            return "This message says \(hint.code). This entry uses \(currency.code). No conversion was made."
         }
         if input.text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/") {
             return "Nothing was added. Try asking “How much did I spend today?”"
         }
-        if ConversationParser.suggestedEntry(input) != nil {
-            return "Confirm this new item name and price. You can use the full name next time."
-        }
-        return "Nothing was saved. Check each item and price, or use ? for a missing price."
+        return "I couldn’t verify a purchase. Enter just what you paid, or dismiss this message."
     }
 
     private var dismissButton: some View {
