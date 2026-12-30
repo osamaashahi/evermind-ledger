@@ -47,9 +47,13 @@ def export(path):
         out.writestr("CREDITS.csv", table(attribution))
         out.writestr("LICENSES.json", json.dumps(notices, sort_keys=True, ensure_ascii=False, indent=2))
         clinc = (ROOT / "V2/ATTRIBUTION.md").read_text(encoding="utf-8")
-        out.writestr("CLINC.md", clinc.split("| Original intent")[0] +
-                     "This subset contains only 156 training rows. For attribution, use the zero-based "
-                     "training array indices in CREDITS.csv. Original IDs were replaced and rows shuffled.\n")
+        _, source = clinc.split("selected English messages from ", 1)
+        source, _ = source.split("Evermind selected and reorganized", 1)
+        out.writestr("CLINC.md", "# CLINC150 attribution\n\nThis subset contains 156 selected English "
+                     "messages from " + source + "Evermind shuffled the examples, replaced identifiers, "
+                     "mapped labels and changed the format. Message text is unchanged. CREDITS.csv "
+                     "gives zero-based training array indices. No endorsement is implied. "
+                     "Retain this notice with the extracts and derived models.\n")
         out.writestr("PROMPT.md", (ROOT.parent / "Docs/IndependentIntentPrompt.md").read_bytes())
 
 
