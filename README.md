@@ -50,6 +50,8 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
+The [V5 experiment](Docs/IntentV5.md) compares nine classifiers on 3,841 evaluation messages. V5 reduced false referrals from 108 to 83 on earlier sets and missed one additional purchase. On 477 new synthetic messages, precision reached 98.1% with 81.8% recall. V5 remains research-only. [Reproduce the comparison or build the offline lab](Intelligence/V5/README.md).
+
 The [independent classifier comparison](Docs/IndependentIntentResults.md) reproduced the submitted model from the same training data as V3 combined. On 2,708 earlier messages it found 34 more purchases than V4B and sent 59 more nonpurchases to verification. [Replay the results or try all six models offline](Docs/IndependentIntentResults.md#offline-replay).
 
 The [V4 comparison](Docs/IntentV4.md) covers five classifiers on 3,364 messages. V4B reduced false referrals by 26.7% while improving recall on the earlier benchmark, but missed the original development requirement. Both V4 models stay in research. [Try all five offline](Docs/IntentV4.md#run-locally).

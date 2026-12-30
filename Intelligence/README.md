@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V5 results across nine models](../Docs/IntentV5.md) · [Reproduce training, grouped validation and the offline lab](V5/README.md) · [Full evaluation](Results/v5_evaluation.json)
+
 [Independent model results and offline replay](../Docs/IndependentIntentResults.md) · [All six models by dataset](Results/independent_evaluation.json)
 
 [Compare V2, both V3 models, V4 and V4B](../Docs/IntentV4.md) · [Reproduce V4](V4/README.md) · [Independent experiment](../Docs/IntentV4.md#independent-experiment)
