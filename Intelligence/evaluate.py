@@ -9,8 +9,12 @@ from train import ASSETS, MODEL, RESULTS, classification, packed, publish, resul
 
 
 def evaluate(model, rows, binary=False):
-    cutoff = model["cutoff"]
     vectors = [scores(model, r.text) for r in rows]
+    return evaluate_vectors(rows, vectors, model["cutoff"], binary)
+
+
+def evaluate_vectors(rows, vectors, cutoff, binary=False):
+    """Apply the same routing and metrics to in-house and independent scores."""
     decisions = [decision(vector, cutoff) for vector in vectors]
     metrics = routing(rows, vectors, cutoff)
     metrics["abstain"] = decisions.count("abstain")

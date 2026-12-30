@@ -57,11 +57,9 @@ def compare(models, rows, binary=False, candidate="v4"):
     return scores, changes
 
 
-def report(models, groups, candidate="v4"):
-    original = json.loads((RESULTS / "v3_evaluation.json").read_text(encoding="utf-8"))
-    separate = {"blind", "followup"} if candidate == "v4b" else {"blind"}
-    if set(groups) != set(original) | separate:
-        raise ValueError("Expected all original groups and the separate blind test")
+def partitions(groups):
+    """Keep overlapping diagnostics and both blind groups out of the fixed total."""
+    separate = {"blind", "followup"}
     old = sum((rows for k, rows in groups.items() if k not in separate), [])
     slices = breakdown()
     prices = records("language")
@@ -69,9 +67,17 @@ def report(models, groups, candidate="v4"):
         slices["language_" + status] = [r for r, fields in zip(groups["language"], prices, strict=True)
                                         if fields["purchase_price"] == status]
     development = training_sets()[-1]
+    return dict(groups=groups, subgroups=slices, development=development, aggregate={"oldFixed": old})
+
+
+def report(models, groups, candidate="v4"):
+    original = json.loads((RESULTS / "v3_evaluation.json").read_text(encoding="utf-8"))
+    separate = {"blind", "followup"} if candidate == "v4b" else {"blind"}
+    if set(groups) != set(original) | separate:
+        raise ValueError("Expected all original groups and the separate blind test")
     output = {"paired": {}}
-    for section, data in (("groups", groups), ("subgroups", slices), ("development", development),
-                          ("aggregate", {"oldFixed": old})):
+    sections = partitions(groups)
+    for section, data in sections.items():
         table = output[section] = {}
         diffs = output["paired"][section] = {}
         for name, rows in data.items():
@@ -93,6 +99,7 @@ def report(models, groups, candidate="v4"):
     output["target"] = dict(falseReduction=share(v3["false"] - run["false"], v3["false"]),
                             recallMaintained=matched, met=reduced and matched, recallDrops=drops)
     # A diagnostic at V3's threshold distinguishes score changes from moving the cutoff.
+    old = sections["aggregate"]["oldFixed"]
     control = dict(models[candidate], cutoff=v3["cutoff"])
     output[candidate + "AtV3Cutoff"] = {
         name: rates(evaluate(control, rows, binary=True)[0]) for name, rows in
