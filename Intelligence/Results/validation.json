@@ -1,0 +1,407 @@
+{
+  "candidates": {
+    "bayes": {
+      "classification": {
+        "correct": 169,
+        "f1": {
+          "clarify": 0.736842,
+          "correction": 0.871795,
+          "denial": 0.97561,
+          "other": 0.666667,
+          "other_payer": 0.857143,
+          "plan": 0.871795,
+          "purchase": 0.697674,
+          "question": 0.926829,
+          "quote": 0.9,
+          "refund": 0.909091
+        },
+        "macroF1": 0.841345,
+        "total": 200
+      },
+      "selection": {
+        "captured": 7,
+        "cutoff": 0.999,
+        "false": 0,
+        "held": 180,
+        "missed": 13
+      },
+      "sweep": [
+        {
+          "captured": 13,
+          "cutoff": 0.5,
+          "false": 6,
+          "held": 174,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.55,
+          "false": 6,
+          "held": 174,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.6,
+          "false": 6,
+          "held": 174,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.65,
+          "false": 4,
+          "held": 176,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.7,
+          "false": 4,
+          "held": 176,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.75,
+          "false": 3,
+          "held": 177,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.8,
+          "false": 3,
+          "held": 177,
+          "missed": 7
+        },
+        {
+          "captured": 12,
+          "cutoff": 0.85,
+          "false": 3,
+          "held": 177,
+          "missed": 8
+        },
+        {
+          "captured": 11,
+          "cutoff": 0.9,
+          "false": 2,
+          "held": 178,
+          "missed": 9
+        },
+        {
+          "captured": 11,
+          "cutoff": 0.95,
+          "false": 1,
+          "held": 179,
+          "missed": 9
+        },
+        {
+          "captured": 9,
+          "cutoff": 0.98,
+          "false": 1,
+          "held": 179,
+          "missed": 11
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.99,
+          "false": 1,
+          "held": 179,
+          "missed": 12
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.995,
+          "false": 1,
+          "held": 179,
+          "missed": 12
+        },
+        {
+          "captured": 7,
+          "cutoff": 0.999,
+          "false": 0,
+          "held": 180,
+          "missed": 13
+        },
+        {
+          "captured": 0,
+          "cutoff": 1.0,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        }
+      ]
+    },
+    "linear": {
+      "classification": {
+        "correct": 165,
+        "f1": {
+          "clarify": 0.611111,
+          "correction": 0.85,
+          "denial": 0.974359,
+          "other": 0.648649,
+          "other_payer": 0.844444,
+          "plan": 0.864865,
+          "purchase": 0.7,
+          "question": 0.95,
+          "quote": 0.878049,
+          "refund": 0.888889
+        },
+        "macroF1": 0.821037,
+        "total": 200
+      },
+      "selection": {
+        "captured": 8,
+        "cutoff": 0.7,
+        "false": 0,
+        "held": 180,
+        "missed": 12
+      },
+      "sweep": [
+        {
+          "captured": 11,
+          "cutoff": 0.5,
+          "false": 3,
+          "held": 177,
+          "missed": 9
+        },
+        {
+          "captured": 11,
+          "cutoff": 0.55,
+          "false": 2,
+          "held": 178,
+          "missed": 9
+        },
+        {
+          "captured": 10,
+          "cutoff": 0.6,
+          "false": 1,
+          "held": 179,
+          "missed": 10
+        },
+        {
+          "captured": 10,
+          "cutoff": 0.65,
+          "false": 1,
+          "held": 179,
+          "missed": 10
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.7,
+          "false": 0,
+          "held": 180,
+          "missed": 12
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.75,
+          "false": 0,
+          "held": 180,
+          "missed": 12
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.8,
+          "false": 0,
+          "held": 180,
+          "missed": 12
+        },
+        {
+          "captured": 4,
+          "cutoff": 0.85,
+          "false": 0,
+          "held": 180,
+          "missed": 16
+        },
+        {
+          "captured": 4,
+          "cutoff": 0.9,
+          "false": 0,
+          "held": 180,
+          "missed": 16
+        },
+        {
+          "captured": 3,
+          "cutoff": 0.95,
+          "false": 0,
+          "held": 180,
+          "missed": 17
+        },
+        {
+          "captured": 1,
+          "cutoff": 0.98,
+          "false": 0,
+          "held": 180,
+          "missed": 19
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.99,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.995,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.999,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 1.0,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        }
+      ]
+    },
+    "subword": {
+      "classification": {
+        "correct": 165,
+        "f1": {
+          "clarify": 0.611111,
+          "correction": 0.85,
+          "denial": 0.9,
+          "other": 0.685714,
+          "other_payer": 0.791667,
+          "plan": 0.864865,
+          "purchase": 0.780488,
+          "question": 0.923077,
+          "quote": 0.9,
+          "refund": 0.909091
+        },
+        "macroF1": 0.821601,
+        "total": 200
+      },
+      "selection": {
+        "captured": 13,
+        "cutoff": 0.55,
+        "false": 0,
+        "held": 180,
+        "missed": 7
+      },
+      "sweep": [
+        {
+          "captured": 16,
+          "cutoff": 0.5,
+          "false": 2,
+          "held": 178,
+          "missed": 4
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.55,
+          "false": 0,
+          "held": 180,
+          "missed": 7
+        },
+        {
+          "captured": 13,
+          "cutoff": 0.6,
+          "false": 0,
+          "held": 180,
+          "missed": 7
+        },
+        {
+          "captured": 12,
+          "cutoff": 0.65,
+          "false": 0,
+          "held": 180,
+          "missed": 8
+        },
+        {
+          "captured": 12,
+          "cutoff": 0.7,
+          "false": 0,
+          "held": 180,
+          "missed": 8
+        },
+        {
+          "captured": 10,
+          "cutoff": 0.75,
+          "false": 0,
+          "held": 180,
+          "missed": 10
+        },
+        {
+          "captured": 8,
+          "cutoff": 0.8,
+          "false": 0,
+          "held": 180,
+          "missed": 12
+        },
+        {
+          "captured": 6,
+          "cutoff": 0.85,
+          "false": 0,
+          "held": 180,
+          "missed": 14
+        },
+        {
+          "captured": 2,
+          "cutoff": 0.9,
+          "false": 0,
+          "held": 180,
+          "missed": 18
+        },
+        {
+          "captured": 2,
+          "cutoff": 0.95,
+          "false": 0,
+          "held": 180,
+          "missed": 18
+        },
+        {
+          "captured": 1,
+          "cutoff": 0.98,
+          "false": 0,
+          "held": 180,
+          "missed": 19
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.99,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.995,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 0.999,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        },
+        {
+          "captured": 0,
+          "cutoff": 1.0,
+          "false": 0,
+          "held": 180,
+          "missed": 20
+        }
+      ]
+    }
+  },
+  "distinctInputs": 4010,
+  "selected": "subword",
+  "training": 4860,
+  "validation": 200
+}
