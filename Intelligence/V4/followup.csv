@@ -1,0 +1,357 @@
+id,label,text
+YF0001,purchase,"I got the dog groomed for 60, tip included."
+YF0002,purchase,Used the last $7 in my wallet on a sandwich
+YF0003,clarify,"receipt says 18 but my card says 21 for lunch, no clue which is right"
+YF0004,clarify,Just paid him what I owed for it
+YF0005,clarify,log 50 under whatever it was last time
+YF0006,purchase,That new tyre set me back £96.
+YF0007,question,What did I get at the hardware store for 28?
+YF0008,denial,I put the $8 cereal back on the shelf
+YF0009,other_payer,"Those new shoes were a gift, my sister spent £60 on them"
+YF0010,purchase,Just paid to get the kitchen knives sharpened
+YF0012,correction,I forgot tax in the book entry. Update it to $17
+YF0013,clarify,20 bucks at that place
+YF0014,purchase,Ordered a pizza for the kids on my card
+YF0015,purchase,Bought a monthly pool pass @ 30
+YF0016,quote,"Their estimate for the roof came to 4,200"
+YF0017,purchase,I shelled out for overnight delivery
+YF0018,other_payer,It was my roommate who bought the cleaning stuff for $16
+YF0019,clarify,Was it 6? Maybe 16? That's what I paid for the flowers today
+YF0020,refund,Delivery fee of 3 euros came back to me after I complained
+YF0021,other_payer,I ordered a burger but my boss picked up the check
+YF0022,clarify,"Bought the tickets at 25, can't tell if that's each or for both"
+YF0023,purchase,"Picked up cold medicine for Mom, 12.69 on my card."
+YF0024,refund,"Returned the blue shirt this morning, 18 back on debit"
+YF0025,question,Can I see last Friday's bus fares again
+YF0026,question,show me what i spent on takeout since payday
+YF0027,other,What time does the pharmacy open on Sundays?
+YF0028,purchase,card charged 2200 yen for my rail pass
+YF0029,quote,Sales guy said he could do the fridge for 599 delivered
+YF0030,quote,just saw an ad for internet at 24.99 a month
+YF0031,clarify,Spent $100 on something while I was out
+YF0032,denial,Walked out of the bookshop without spending a penny.
+YF0033,correction,edit soap purchase to 2.45
+YF0034,plan,As soon as the check clears I'm paying the 900 rent
+YF0035,quote,They offered me a year's membership for 250
+YF0036,quote,£35 is what the sitter charges for a night
+YF0037,purchase,"Park entry fee $5 per car, paid for one car"
+YF0038,purchase,Had to buy another charger on the way here
+YF0039,purchase,bought 3 lightbulbs for $11 total
+YF0040,correction,Log only my $12 share on that brunch entry please
+YF0041,plan,Need to renew my bus pass tomorrow
+YF0042,purchase,Sent the lawn guy $35 for mowing
+YF0043,clarify,"paid 22 or 32 for parking, receipt's smudged"
+YF0044,other_payer,My kid used her allowance to buy a book for 4
+YF0045,other,Moved 400 from checking to my savings account
+YF0046,correction,I put £ but I meant euros for the train fare
+YF0047,purchase,My annual cloud storage fee came out today
+YF0048,purchase,$4.80 iced latte
+YF0049,plan,Remind me to put 30 in the car before the trip
+YF0050,purchase,"Got my watch battery replaced, paid 8 at the mall"
+YF0051,purchase,My cat's checkup was $72 and I paid at reception
+YF0052,purchase,Picked out a scarf for Mum and bought it before she saw me.
+YF0053,quote,Menu says 15 for the lunch special
+YF0054,other_payer,My partner bought a new microwave for 95 with his own money
+YF0055,purchase,I took care of the tab at karaoke
+YF0056,purchase,"cheese + bread, came to 6.25 at checkout"
+YF0057,purchase,Grabbed a burrito after work for 8 bucks 🌯
+YF0058,correction,I accidentally put the pizza down twice. Delete the extra one.
+YF0059,purchase,Spent forty dollars getting the oil changed
+YF0060,refund,Got my $39 back for the broken headphones
+YF0061,purchase,my half of brunch was 21 and I settled up already
+YF0062,purchase,I covered dinner at the Thai place last night
+YF0063,purchase,chicken rice bowl cost me 13.20
+YF0064,denial,I was going to buy batteries for 5 but forgot
+YF0065,clarify,"I spent some cash yesterday, no idea on what"
+YF0066,quote,That plumber's rate is $85 an hour
+YF0067,purchase,grocerries 63.08 card
+YF0068,clarify,"The ride cost either 13.80 or 18.30, I mixed up the digits"
+YF0069,plan,Haven't decided whether to spend the 35 on a cooking class yet
+YF0070,refund,Refund received for last month's gym fee
+YF0071,refund,pizza place gave back $8 for the wrong toppings
+YF0072,purchase,dropped 110 on running shoes yesterday
+YF0073,plan,I'll cover today's coffees once we get there
+YF0074,correction,can you rename that $75 thing to bike repairs
+YF0075,purchase,Game download — spent 19.99
+YF0076,purchase,cash outlay for today's newspapers 3.20
+YF0077,correction,"That $800 I logged was actually rent for July, fix the month"
+YF0078,other_payer,Someone ahead of me paid for my order at the drive thru
+YF0079,plan,want to buy a couple of those concert tickets at 60 each
+YF0080,quote,Fare estimate on the app is 8.70 to work
+YF0081,quote,Looks like a day pass costs 7 at this pool
+YF0082,question,Can you find the charge for my dog's haircut?
+YF0083,other,The bus takes 45 minutes in the morning
+YF0084,denial,Almost bought concert tickets but changed my mind before checkout
+YF0085,other_payer,Jo treated me to a $12 salad
+YF0086,correction,"typo on coffee, 3.80 not 38"
+YF0087,purchase,After the discount I paid €29 for the jacket.
+YF0088,denial,Canceled the pizza before they charged me
+YF0089,other_payer,my wife paid her own phone bill of 38 yesterday
+YF0090,other,The plumber is running 20 minutes late
+YF0091,purchase,"Took a pottery lesson for 35, already paid."
+YF0092,other_payer,The insurance company paid the full 300 at the dentist
+YF0093,correction,"For the record I paid 90 for both tickets, fix the total"
+YF0094,purchase,Snacks at the match 6 cash
+YF0095,denial,Didn't end up buying the shoes
+YF0096,quote,Avocados are going for 2 each at the fruit stand.
+YF0097,other,15% off coupons expire tonight
+YF0098,clarify,i paid 36
+YF0099,purchase,"Just spent another $6 on batteries, where do they all go?"
+YF0100,purchase,"Online order paid, $34.00 for a replacement blender jar"
+YF0101,purchase,got flea meds for the dog and paid at the vet's desk
+YF0102,denial,No money spent at the fair after all
+YF0103,question,Was my dentist bill 120 or 150 last time?
+YF0104,refund,They reversed the duplicate 22 taxi charge on my card
+YF0105,purchase,payed 16.40 for a new umbrella
+YF0106,clarify,Put this down for 15 please
+YF0107,purchase,had to pay 85 to get back into my apartment :(
+YF0108,other_payer,friend bought us drinks after work for 22
+YF0109,other_payer,Our neighbor paid the guy 50 to mow both lawns
+YF0110,denial,£90 was too much for a haircut so I passed
+YF0111,other,Dinner's in the oven for another 10 minutes
+YF0112,other,Please remind me to pick the kids up at four
+YF0113,purchase,"Lunch with the team, I picked up the $88 tab"
+YF0114,question,Which day was the $15 movie rental logged?
+YF0115,clarify,These cost me six quid
+YF0116,purchase,12 dollars down the drain on a terrible car wash
+YF0117,other_payer,Got to see the play thanks to my aunt buying all the tickets
+YF0118,purchase,"eggs 3.49 + bacon 5.50, card total 8.99"
+YF0119,purchase,bought a kilo of cherries at 4.50 a kilo
+YF0120,question,Have I paid rent this month according to my diary?
+YF0121,refund,£6 credit just came through for the missing groceries
+YF0122,plan,My next purchase is going to be a desk lamp
+YF0123,purchase,Found a bargain on towels and grabbed the set for 15
+YF0124,denial,"Didn't get any gas, tank was still full"
+YF0125,other,"I left my card at the restaurant, need to go back"
+YF0126,denial,I tried to pay for the cab but the app rejected my card
+YF0127,denial,They waived the delivery charge entirely.
+YF0128,refund,The store gave me a refund on the faulty phone case
+YF0129,correction,Please take out one of those two identical cab rides
+YF0130,denial,My card was declined for the $14 lunch so I left empty handed
+YF0131,purchase,food truck tacos 11 incl tip
+YF0132,denial,We ate at home and spent zero on takeout
+YF0133,correction,"Correction to my dentist visit, use Wednesday instead"
+YF0134,purchase,"I ended up getting coffee for both of us, cost me 9.80"
+YF0135,correction,"That was a dog groomer, not a hairdresser. Can you swap categories?"
+YF0136,plan,If it rains I'll grab a cab for 12 instead of walking
+YF0137,purchase,Paid my share of the water bill
+YF0138,purchase,Renewed my membership at the climbing gym this morning.
+YF0139,purchase,Put the whole grocery run on my own card
+YF0140,purchase,window cleaning 45 paid via app
+YF0141,purchase,Ordered printer ink online and paid up front.
+YF0142,purchase,I know I said I'd wait but I just bought the $65 backpack
+YF0143,other_payer,Sam settled the $76 dinner tab while I was outside
+YF0144,quote,Sticker on the boots says 49.95
+YF0145,plan,"Pay phone bill, get stamps and buy detergent after work — to do"
+YF0146,purchase,$20 of diesel on pump 4
+YF0147,purchase,Bought tickets to the matinee for me and Sal.
+YF0148,purchase,Spent 70 on a gift card for my sister's graduation.
+YF0149,refund,Sent the boots back and they gave me store credit for 80
+YF0150,quote,"Had a look at tickets, cheapest is €80"
+YF0151,purchase,i got myself a new pair of work boots today
+YF0152,purchase,My order for sushi went through at $30 after tax
+YF0153,correction,Replace 'clothes' with 'school uniform' on the last line
+YF0154,question,What was the tip I left at the Thai place?
+YF0155,question,Was it £29 I paid for that scarf?
+YF0156,question,Check if there's a second payment for the hotel in here
+YF0158,other,There's enough milk left for two coffees
+YF0159,purchase,Gave the cabbie his fare and a tip.
+YF0160,correction,"Oops the 6 was for eggs and the 4 was for bread, reverse them"
+YF0161,purchase,"Got a haircut on my lunch break, put it on debit"
+YF0162,purchase,"rented a bike for the afternoon, cash at the kiosk"
+YF0163,purchase,paid 75p to use the loo
+YF0164,purchase,I ended up paying for everybody's bus passes
+YF0165,purchase,9.50 cab back from Jo's
+YF0166,purchase,had a craving and spent six fifty on ice cream
+YF0167,purchase,"bought stamps on my way back, forgot to keep the receipt"
+YF0168,question,Did I already log $18 for the train?
+YF0169,plan,Gonna pay the cleaner 50 when she finishes
+YF0170,purchase,"12 for the train home, just tapped in"
+YF0171,purchase,Finally sprang for the cordless drill
+YF0172,purchase,bot some cough drops at the pharmacy
+YF0173,plan,Would 10 be enough to tip the delivery guy when he comes?
+YF0174,purchase,Gave the guy at the shoe repair shop 14 for new heels
+YF0175,quote,Asking price on that used bike is 155
+YF0176,refund,"That app purchase got refunded overnight, 4.99"
+YF0177,purchase,14.95 went out for my music plan this morning.
+YF0178,purchase,forgot to tell you i spent 16 at the deli yesterday
+YF0179,purchase,Just checked out with a desk lamp for 27.50 including shipping.
+YF0180,other_payer,My brother sprang for pizza for the kids.
+YF0181,other,I sold my old bike for 95 cash
+YF0182,purchase,"Did my weekly shop, 82 quid this time"
+YF0183,purchase,Spnt 28 at the hardware store on paint
+YF0184,plan,i was thinking of spending a tenner on flowers
+YF0185,other_payer,The host took care of our £15 parking charge
+YF0186,quote,gas is up to $3.60 a gallon near me
+YF0187,refund,"Sent that coat back yesterday, they've refunded me already"
+YF0188,denial,Payment unsuccessful for the annual parking pass
+YF0189,refund,The cinema refunded both tickets
+YF0190,plan,I'd pay cash for that bike if I had 200
+YF0191,purchase,Phone top up done for 299
+YF0192,clarify,Got one of those for 40 in the end
+YF0193,purchase,bought a loaf for 2 euros on the way to work
+YF0194,refund,Got a partial refund of 100 from the mechanic today
+YF0195,denial,"Left everything in the cart, no purchase today"
+YF0196,refund,Shop refunded the difference of 7 after matching the sale price
+YF0197,other,Can you convert 35 euros to pounds?
+YF0198,purchase,Bottle of water for the road 1.25
+YF0199,purchase,Auntie's birthday card cost me 4 bucks
+YF0200,purchase,I bought a spare key for the back door.
+YF0201,other,Withdrew 60 from the cash machine
+YF0202,purchase,"filled up the car, used the credit card"
+YF0203,other_payer,The bus pass came out of Mum's account
+YF0204,purchase,The dog ate my headphones so I bought replacements for 39.
+YF0205,other,Had lunch around 12 and went right back to work
+YF0206,refund,I can see the 13.40 back in my account from the pharmacy
+YF0207,quote,Estimated cost for the whole camping trip is 180 per person
+YF0208,quote,Saw the entire box set on sale for 20 bucks
+YF0209,denial,"wasn't me who spent 55 at the bar, i stayed in"
+YF0210,purchase,I've paid the deposit on the wedding cake
+YF0211,question,what did lunch cost me yesterday
+YF0212,purchase,"paid 1,250 for this month's rent"
+YF0213,purchase,"Just picked up some oat milk and eggs at the corner shop, paid cash"
+YF0214,plan,About to order a pizza for 16
+YF0215,purchase,Paid to have my coat dry cleaned.
+YF0216,question,Total spent at the pub last night please
+YF0217,purchase,paid my dentist 120 out of pocket for the filling
+YF0218,other,Where's the nearest grocery store?
+YF0219,purchase,$145 charged for the hotel room last night
+YF0220,question,how many times have i ordered pizza this month
+YF0221,other,got a $25 birthday check from grandma
+YF0222,purchase,fresh flowers from the farm stand — 10
+YF0223,purchase,Just renewed my passport for $130
+YF0224,correction,Move my rent payment back to the first of the month.
+YF0225,refund,Took the unused cans of paint back and got 31 cash
+YF0226,plan,Planning on £70 for birthday dinner next week
+YF0227,purchase,paid for parking at the hospital
+YF0228,correction,change yesterday's 48 fuel entry to diesel
+YF0229,purchase,Paid my phone bill at last!
+YF0230,purchase,Dinner came to £42.80 and I paid by phone
+YF0231,quote,Got a price of £12 per head from the caterer
+YF0232,purchase,I bought the concert tickets! 90 for the pair
+YF0233,refund,Returned my blender to the shop for a full refund
+YF0234,other,"Paycheck came in, $1,840 after taxes"
+YF0235,refund,My canceled grocery order has been fully credited back
+YF0236,purchase,Had to pay a $25 late fee on the library books.
+YF0237,other,Put the rent money aside in an envelope
+YF0238,purchase,"Water bill finally cleared, 36.27 this month"
+YF0239,clarify,"Another one please, same price as before"
+YF0240,purchase,paid the babysitter before she left
+YF0241,purchase,£7 on lunch at the market today
+YF0242,question,List all my card purchases over 100 last weekend
+YF0243,correction,"Make that 15 for the sandwich, I missed the tip"
+YF0244,correction,The tip was included in the $60 already so remove the separate tip
+YF0245,purchase,My card got charged for the audiobook subscription again.
+YF0246,question,Did my music subscription go up from 9.99 this year?
+YF0247,refund,Just handed back the rental keys and got the security deposit back
+YF0248,denial,"Free sample at the bakery, didn't buy anything"
+YF0249,other_payer,I went with Ben but he paid the 18 for both train tickets
+YF0250,refund,"Hotel gave me half my deposit back, $50"
+YF0251,purchase,Movie rental 4.99 on the TV last night
+YF0252,purchase,grabbed a coffee & a cinnamon roll with my last bit of change
+YF0253,purchase,We were out of cat food so I bought a bag.
+YF0254,purchase,9 quid for a pint and crisps. Ouch.
+YF0255,purchase,We split the cost of the cake and I paid $17.50
+YF0256,plan,Going to get a haircut and leave a $5 tip
+YF0257,purchase,I was going to walk but took a cab for $14 instead
+YF0258,correction,bus pass amount needs another zero at the end
+YF0259,purchase,Spotted a used copy of that cookbook and bought it
+YF0260,purchase,Rent paid for June
+YF0261,clarify,paid for that thing we talked about
+YF0262,purchase,Can you log the $32 I spent on school supplies?
+YF0263,purchase,"I didn't get the big one, bought a small smoothie for 5."
+YF0264,purchase,£2 coin in the parking meter by the pier
+YF0265,denial,That 65 phone payment failed again
+YF0266,purchase,Added $25 to my transit card at the machine
+YF0267,purchase,"The kids wanted noodles so I ordered some, $24 delivered"
+YF0268,quote,The garage quoted $350 to fix my brakes
+YF0269,other,Earned £80 babysitting this weekend
+YF0270,clarify,Can you record the one from this morning for $19?
+YF0271,question,remind me what my half of groceries came to
+YF0272,refund,"Returned a pack of batteries, refund was $5.75"
+YF0273,other,My coffee went cold again
+YF0274,correction,I said lunch but that $23 was dinner
+YF0275,purchase,Rs 240 paid for auto to station
+YF0276,denial,"Got the bus for free today, no fare"
+YF0277,purchase,paid sixty five for that online class
+YF0278,other_payer,Dad paid $40 to fill my tank
+YF0279,clarify,Finally went ahead and bought that
+YF0280,correction,"Wrong card on the water bill, should be debit"
+YF0281,purchase,"Printer paper, pens, file box. Paid 23 for everything"
+YF0282,question,did i spend more than 60 on petrol in may
+YF0283,plan,I'll pick up milk for $3 on the walk home
+YF0284,purchase,i paid 550 for the ac service this afternoon
+YF0285,purchase,Ran out of data and bought an extra gig for £5
+YF0286,purchase,i threw in $9 toward the pizza we ordered
+YF0287,purchase,I just bought the full version of the map app
+YF0288,clarify,card purchase 5.45 unknown merchant
+YF0289,correction,Split the last grocery entry into 30 food and 10 cleaning supplies
+YF0290,clarify,"I covered the whole thing, 74"
+YF0291,other_payer,lunch was on grandma
+YF0292,purchase,"Bike tune-up was 42 all in, picked it up and paid today."
+YF0293,plan,might get myself a new case if it's under 20
+YF0294,denial,The bank blocked my attempt to buy a laptop for 700
+YF0295,refund,The airline finally credited me 215 for the canceled flight
+YF0296,denial,The $32 order never went through
+YF0297,question,When did I last buy batteries?
+YF0298,purchase,Treated myself to a slice of cheesecake at the bakery
+YF0299,clarify,"Coffee was either 3 or 4, can't remember which I paid"
+YF0300,quote,Just got a moving quote in my email for 720
+YF0301,purchase,I did buy those blue frames in the end.
+YF0302,refund,the cash refund for my train pass arrived today
+YF0303,clarify,7.99 came out and I don't recognize the charge
+YF0304,question,How much did I pay for the last oil change?
+YF0305,question,how much have i shelled out for cat food so far
+YF0306,purchase,wifi bill paid 49.99
+YF0307,purchase,Bought us a round after the game 🍻
+YF0308,purchase,I paid the cleaner 50 by bank transfer
+YF0309,clarify,just bought it for 12.50
+YF0310,refund,I got reimbursed by the restaurant for the spoiled meal
+YF0311,plan,Tomorrow's lunch will be on me
+YF0312,denial,Skipped my usual morning coffee today
+YF0313,question,Did we count the $4 parking fee twice?
+YF0314,other_payer,Our landlord paid for the plumber this time
+YF0315,correction,Can you mark the locksmith as paid cash instead of credit?
+YF0316,other,"I deposited yesterday's tips, about $46"
+YF0317,other,Transferred $100 between my two bank accounts
+YF0318,purchase,"My share of cabin rental paid, $180"
+YF0319,plan,Could see myself dropping £25 on that jacket come payday
+YF0320,purchase,3.60 espresso at the airport
+YF0321,denial,I never paid that invoice for 180
+YF0322,other_payer,The company covered my $240 flight directly.
+YF0323,denial,My $40 transfer to pay the sitter bounced
+YF0324,other,Found a five dollar bill in my coat
+YF0325,other,My freelance client paid me 350 for the design
+YF0326,plan,I plan to put my hotel deposit on the card tonight.
+YF0327,purchase,Two loads of laundry ate up eight dollars in quarters
+YF0329,plan,Saving a spot in my budget for the $45 gym fee next month
+YF0330,purchase,I paid 18 bucks for a phone case.
+YF0331,quote,Price check at checkout shows $6 for the berries
+YF0332,quote,The online cart is showing 28 with shipping before I check out
+YF0333,purchase,Sat night: cover at club $10
+YF0334,quote,The shop wants 90 to replace my phone screen
+YF0335,purchase,a tenner spent on a secondhand rug
+YF0336,other_payer,They put the hotel bill on the conference organizer's card.
+YF0337,other_payer,"Maya got the coffees today, 8.50 on her card"
+YF0338,plan,I'm supposed to pay the school 125 by Friday
+YF0339,question,Where did that $32 go on Tuesday?
+YF0340,denial,Car wash was closed so I saved my ten bucks
+YF0341,quote,"There's a deal on coffee today, two bags for $11"
+YF0342,refund,They put £24 back on my card for the online order I returned.
+YF0343,correction,Knock 5 off the shoe price I gave you earlier
+YF0344,purchase,"fuel stop, put 38.70 on visa"
+YF0345,other,The dog weighs 32 pounds now
+YF0346,purchase,School trip fee paid in full 48
+YF0347,question,Do I have any pharmacy expenses for April?
+YF0348,quote,Web site lists the room at 110 before tax
+YF0349,correction,sorry meant 20 spent on gas yesterday not today
+YF0350,purchase,please add 450 for the groceries i just bought
+YF0351,other_payer,"Dinner cost 65, all paid by the client"
+YF0353,quote,They told me the checkup would run about 65
+YF0354,purchase,went ahead and paid the plumber for fixing the leak
+YF0355,clarify,There goes another $9 on the usual
+YF0356,purchase,Bagel w cream cheese $3.75 cash
+YF0357,question,Coffee total for the week?
+YF0358,other_payer,He gave the cab driver 20 in cash for the ride
+YF0359,plan,If I bought the big bag of dog food I'd spend 42.
+YF0360,plan,Should I buy the $80 running shoes?
