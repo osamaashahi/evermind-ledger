@@ -31,23 +31,30 @@ struct ChatTurn: View {
     let answerReady: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var allSaved: Bool {
+        !message.parts.isEmpty && message.parts.allSatisfy { part in
+            guard let id = part.operationID else { return false }
+            return payments[id] != nil
+        }
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 0) {
-                Spacer(minLength: typeSize.isAccessibilitySize ? 16 : 44)
-                Text(verbatim: message.input.text)
-                    .foregroundStyle(.primary)
-                    .textSelection(.enabled)
-                    .padding(.horizontal, 16).padding(.vertical, 11)
-                    .background(Color(uiColor: .secondarySystemBackground),
-                                in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .accessibilityIdentifier("chatMessage-\(message.id)")
+        VStack(alignment: .leading, spacing: 9) {
+            SentMessage(message: message, posted: allSaved)
+                .padding(.leading, typeSize.isAccessibilitySize ? 10 : 42)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            Group {
+                if let query = message.query {
+                    ChatAnswer(ledger: ledger, messageID: message.id, query: query, answerReady: answerReady)
+                        .replyBubble()
+                } else if message.state == .discarded || message.state == .linked {
+                    response.padding(.leading, 6)
+                } else {
+                    response.replyBubble()
+                }
             }
-            if let query = message.query {
-                ChatAnswer(ledger: ledger, query: query, answerReady: answerReady)
-            } else {
-                response.frame(maxWidth: .infinity, alignment: .leading)
-            }
+            .padding(.trailing, typeSize.isAccessibilitySize ? 8 : 30)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -90,7 +97,7 @@ struct ChatTurn: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small).accessibilityHidden(true)
-                        Text("Checking this expense on your device…")
+                        Text("Checking expense…")
                             .font(.headline)
                             .accessibilityIdentifier("checkingExpense")
                     }
@@ -136,12 +143,13 @@ struct ChatTurn: View {
                 dismissButton.buttonStyle(ReplyActionStyle())
             }
         case .discarded:
-            Text("Dismissed · No expense added").font(.subheadline).foregroundStyle(.secondary)
+            Label("Dismissed", systemImage: "minus.circle").font(.footnote).foregroundStyle(.secondary)
         case .linked:
-            Text("Price linked to the original expense").font(.subheadline).foregroundStyle(.secondary)
+            Label("Price linked", systemImage: "link").font(.footnote).foregroundStyle(.secondary)
         case .posted:
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(message.parts) { part in
+                    if part.id != message.parts.first?.id { Divider().padding(.vertical, 3) }
                     if part.discarded {
                         Text("\(part.item) · Discarded").foregroundStyle(.secondary)
                     } else if part.needsPrice {
@@ -168,7 +176,7 @@ struct ChatTurn: View {
 
     private var manualReview: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Did you pay for something?").font(.headline)
+            Text("Was this a purchase?").font(.headline)
             Text(reason).font(.subheadline).foregroundStyle(.secondary)
             actions {
                 Button("Enter details") { present(.review(message)) }
@@ -183,7 +191,7 @@ struct ChatTurn: View {
         if input.text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/") {
             return "Nothing was added. Try asking “How much did I spend today?”"
         }
-        return "I couldn’t verify a purchase. Enter just what you paid, or dismiss this message."
+        return "Enter what you paid, or dismiss this message."
     }
 
     private var dismissButton: some View {
@@ -201,7 +209,7 @@ struct ChatTurn: View {
     private struct ReplyActionStyle: ButtonStyle {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .foregroundStyle(configuration.role == .destructive ? Color.red : Color.accentColor)
+                .foregroundStyle(configuration.role == .destructive ? Color.secondary : Color.accentColor)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? 0.55 : 1)
@@ -223,7 +231,7 @@ struct ChatTurn: View {
                         .fontWeight(.semibold)
                         .padding(.horizontal, 16).padding(.vertical, 9)
                         .foregroundStyle(Color.white)
-                        .background(Color.accentColor, in: Capsule())
+                        .background(Color.actionBlue, in: Capsule())
                 }
                 .accessibilityLabel("Enter price for \(part.item)")
                 .accessibilityIdentifier("price-\(part.item)")
@@ -240,26 +248,24 @@ struct ChatTurn: View {
         let versions = snapshot.editHistory[purchase.id] ?? []
         let originalPrice = message.earlierInputPrice(for: versions.first ?? purchase)
         let prices = ExpensePrices(current: purchase, history: versions, entered: originalPrice)
+        let corrected = !versions.isEmpty
         return VStack(alignment: .leading, spacing: 0) {
             Button {
                 present(.source(purchase))
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 7) {
-                    Image(systemName: "checkmark.circle")
-                        .foregroundStyle(Color.accentColor).accessibilityHidden(true)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Text(verbatim: purchase.item).fontWeight(.medium).fixedSize()
-                            prices.fixedSize()
-                        }
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(verbatim: purchase.item).fontWeight(.medium)
-                            prices
-                        }
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(verbatim: purchase.item).fontWeight(.medium).fixedSize()
+                        Spacer(minLength: 0)
+                        prices.fixedSize()
                     }
-                    .multilineTextAlignment(.leading)
-                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(verbatim: purchase.item).fontWeight(.medium)
+                        prices
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }
@@ -268,21 +274,44 @@ struct ChatTurn: View {
             .accessibilityHint("Inspect the original message and history")
             .accessibilityIdentifier("saved-\(purchase.item)")
             ExpenseChanges(current: purchase, history: versions, identifier: "previous-\(purchase.item)")
-                .padding(.leading, 26)
-            actions {
-                Text(dayLabel(purchase.paidDay, today: today)).foregroundStyle(.secondary)
-                HStack(spacing: 12) {
-                    Button("Edit") { present(.edit(purchase)) }
-                        .accessibilityLabel("Edit \(purchase.item), \(purchase.price)")
-                        .accessibilityIdentifier("edit-\(purchase.item)")
-                    Button("Undo") { undo(purchase) }
-                        .accessibilityLabel("Undo \(purchase.item), \(purchase.price)")
-                        .accessibilityIdentifier("undo-\(purchase.item)")
+                .padding(.bottom, 4)
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                : AnyLayout(HStackLayout(spacing: 4))
+            layout {
+                HStack(spacing: 5) {
+                    Image(systemName: corrected ? "clock.arrow.circlepath" : "checkmark.circle.fill")
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                    Text(corrected ? "Updated" : "Saved")
+                    if purchase.paidDay != message.input.day {
+                        Text("· \(dayLabel(purchase.paidDay, today: today))")
+                    }
                 }
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                HStack(spacing: 0) {
+                    Button { present(.edit(purchase)) } label: {
+                        Image(systemName: "pencil")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Edit \(purchase.item), \(purchase.price)")
+                    .accessibilityIdentifier("edit-\(purchase.item)")
+                    Button { undo(purchase) } label: {
+                        Image(systemName: "arrow.uturn.backward")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("Undo \(purchase.item), \(purchase.price)")
+                    .accessibilityIdentifier("undo-\(purchase.item)")
+                }
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(.secondary)
+                .buttonStyle(.plain)
+                .padding(.trailing, -9)
             }
-            .font(.subheadline.weight(.medium))
-            .padding(.leading, 26)
         }
+        .padding(.vertical, -8)
     }
 
     private func awaitingConfirmation(_ draft: PurchaseDraft) -> some View {

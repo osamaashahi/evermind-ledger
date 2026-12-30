@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A conversation is one view into the ledger. The daily total always
-/// includes confirmed expenses from all chats and manual entries.
+/// The toolbar opens the live ledger. Earlier replies keep their own totals.
 struct ConversationHeader: View {
     let snapshot: LedgerSnapshot
     let today: String
@@ -13,72 +12,93 @@ struct ConversationHeader: View {
     let pending: () -> Void
 
     var body: some View {
-        HStack(spacing: 3) {
-            Button(action: showHistory) {
-                Image(systemName: "line.3.horizontal").frame(width: 44, height: 44)
+        HStack(spacing: 0) {
+            // Keep the title centered when the last pending item is resolved.
+            HStack(spacing: 0) {
+                icon("line.3.horizontal", action: showHistory)
+                    .accessibilityLabel("Chat history")
+                    .accessibilityIdentifier("chatHistory")
+                if snapshot.pendingCount > 0 && !typing { pendingButton }
             }
-            .accessibilityLabel("Chat history")
-            .accessibilityIdentifier("chatHistory")
-            title
-            Spacer(minLength: 0)
-            if snapshot.pendingCount > 0 && !typing {
-                Button(action: pending) {
-                    HStack(spacing: 4) {
-                        Image(systemName: "clock")
-                        Text("\(snapshot.pendingCount)").monospacedDigit()
-                    }
-                    .font(.footnote.weight(.semibold))
-                    .padding(.horizontal, 9).padding(.vertical, 7)
-                    .foregroundStyle(Color.accentColor)
-                    .background(Color.accentColor.opacity(0.09), in: Capsule())
-                    .frame(minWidth: 44, minHeight: 44)
-                }
-                .accessibilityLabel("\(snapshot.pendingCount) pending")
-                .accessibilityHint("Find unfinished expenses")
-                .accessibilityIdentifier("chatPendingCount")
-            }
-            Button(action: openLedger) {
-                Image(systemName: "book.closed").frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("Open manual ledger")
-            .accessibilityIdentifier("openLedger")
-            Button(action: newChat) {
-                Image(systemName: "square.and.pencil").frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("New chat")
-            .accessibilityIdentifier("newChat")
+            .frame(width: 88, alignment: .leading)
+
+            title.frame(maxWidth: .infinity)
+
+            icon("book.closed", action: openLedger)
+                .accessibilityLabel("Open manual ledger")
+                .accessibilityIdentifier("openLedger")
+            icon("square.and.pencil", action: newChat)
+                .accessibilityLabel("New chat")
+                .accessibilityIdentifier("newChat")
         }
-        .font(.title3)
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .buttonStyle(.plain)
-        .padding(.horizontal, 9).padding(.vertical, 5)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(Color.chatCanvas)
+    }
+
+    private func icon(_ name: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: name)
+                .font(.system(size: 20, weight: .medium))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+    }
+
+    private var pendingButton: some View {
+        Button(action: pending) {
+            HStack(spacing: 3) {
+                Image(systemName: "clock")
+                Text(snapshot.pendingCount > 99 ? "99+" : String(snapshot.pendingCount))
+                    .monospacedDigit()
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 5).padding(.vertical, 6)
+            .foregroundStyle(Color.accentColor)
+            .background(Color.accentColor.opacity(0.1), in: Capsule())
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel("\(snapshot.pendingCount) pending")
+        .accessibilityHint("Find unfinished expenses")
+        .accessibilityIdentifier("chatPendingCount")
     }
 
     @ViewBuilder private var title: some View {
         let name = snapshot.currentChatTitle
         let isEmpty = snapshot.currentChatMessages.isEmpty
         let label = (isEmpty && name == "New chat") ? "Evermind" : name
+        let heading = Text(verbatim: label).font(.headline).lineLimit(1)
         if !snapshot.messages.isEmpty || !snapshot.purchases.isEmpty || !snapshot.pending.isEmpty {
             let amounts = todayAmounts
             Button(action: spending) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: label).font(.headline).lineLimit(1)
-                    ViewThatFits(in: .horizontal) {
-                        Text("Today · \(amounts)").fixedSize()
-                        Text("Spent today").fixedSize()
-                        Text("Today")
+                VStack(spacing: 2) {
+                    heading
+                    HStack(spacing: 4) {
+                        ViewThatFits(in: .horizontal) {
+                            Text("Today so far · \(amounts)").fixedSize()
+                            Text("Today · \(amounts)").fixedSize()
+                            Text("Spent today").fixedSize()
+                            Text("Today").lineLimit(1)
+                        }
+                        .font(.caption).monospacedDigit()
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 9, weight: .semibold))
                     }
-                    .font(.caption).monospacedDigit()
                     .foregroundStyle(.secondary)
                 }
-                .frame(minHeight: 44, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())
             }
             .accessibilityLabel("Spent today, \(amounts)")
-            .accessibilityHint("Show spending across all chats")
+            .accessibilityValue(Text(verbatim: label))
+            .accessibilityHint("Show current spending across all chats")
             .accessibilityIdentifier("chatToday")
         } else {
-            Text(verbatim: label).font(.headline).lineLimit(1).accessibilityAddTraits(.isHeader)
+            heading.accessibilityAddTraits(.isHeader)
         }
     }
 

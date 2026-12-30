@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Inspect the exact revision in the report. If the user edits it here,
-/// return to the refreshed answer, even if the item has left its scope.
+/// A saved answer cites the revision it originally counted. Only live sources can edit.
 struct SourceSheet: View {
     let ledger: LedgerSession
     let purchase: Purchase
+    var historical = false
     @State private var history: [PurchaseSource] = []
     @State private var failure: String?
     @State private var editing = false
@@ -52,7 +52,7 @@ struct SourceSheet: View {
                             LabeledContent("Recorded", value: recordedTime(source))
                         } header: {
                             if source.purchase == purchase {
-                                Text("Included in spending")
+                                Text(historical ? "Included in this answer" : "Included in spending")
                             } else if source.id == history.last?.id {
                                 Text("Original entry")
                             } else {
@@ -60,11 +60,13 @@ struct SourceSheet: View {
                             }
                         }
                     }
-                    Button("Edit expense") { editing = true }
-                        .accessibilityIdentifier("editSource")
+                    if !historical {
+                        Button("Edit expense") { editing = true }
+                            .accessibilityIdentifier("editSource")
+                    }
                 }
             }
-            .navigationTitle("Expense history")
+            .navigationTitle(historical ? "At the time" : "Expense history")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

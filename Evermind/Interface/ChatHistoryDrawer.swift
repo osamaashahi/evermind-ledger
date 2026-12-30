@@ -32,6 +32,7 @@ struct ChatHistoryDrawer: View {
                     Button(action: newChat) {
                         Label("New chat", systemImage: "square.and.pencil")
                             .font(.body.weight(.medium))
+                            .foregroundStyle(Color.accentColor)
                             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                             .padding(.horizontal, 12).contentShape(Rectangle())
                     }
@@ -56,7 +57,7 @@ struct ChatHistoryDrawer: View {
             }
             .padding(.horizontal, 12).padding(.top, 4)
             .frame(width: min(380, area.size.width * 0.88), height: area.size.height, alignment: .top)
-            .background(Color.conversation.ignoresSafeArea())
+            .background(Color.chatSurface.ignoresSafeArea())
             .buttonStyle(.plain)
             .accessibilityAction(.escape, close)
             .simultaneousGesture(DragGesture(minimumDistance: 32).onEnded { drag in
@@ -93,7 +94,7 @@ struct ChatHistoryDrawer: View {
         }
         .padding(.leading, 13).padding(.trailing, 4)
         .frame(minHeight: 44)
-        .background(Color.paper, in: RoundedRectangle(cornerRadius: 14))
+        .background(Color.chatCanvas, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private var chatList: some View {
@@ -162,6 +163,6 @@ struct ChatHistoryDrawer: View {
             }
             .accessibilityLabel("Options for \(chat.title)")
         }
-        .background(active ? Color.paper : Color.clear, in: RoundedRectangle(cornerRadius: 14))
+        .background(active ? Color.accentColor.opacity(0.09) : Color.clear, in: RoundedRectangle(cornerRadius: 14))
     }
 }

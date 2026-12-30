@@ -1,134 +1,210 @@
 import SwiftUI
 
-/// The saved question owns its original scope. Exploring a different scope
-/// changes this card temporarily and never rewrites what the person asked.
+/// Each question has a permanent answer. The live ledger opens separately,
+/// with the original scope as its starting point.
 struct ChatAnswer: View {
     let ledger: LedgerSession
+    let messageID: UUID
     let query: SpendingQuery
     let answerReady: () -> Void
-    @State private var adjustment: SpendingFilter?
+    @State private var result: Result<SpendingReport?, Error>?
     @State private var inspecting: Purchase?
-    @State private var editing = false
-
-    private func emptyReply(_ report: SpendingReport) -> String {
-        guard report.isComplete else { return "No confirmed purchases yet." }
-        if report.query.from == nil { return "You haven’t recorded any purchases yet." }
-        return "I couldn’t find any purchases for this period."
-    }
-
-    private func items(_ filter: SpendingFilter) -> String {
-        if filter.selection == .all { return "All expenses" }
-        return filter.labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
-    }
-
-    private func summary(_ report: SpendingReport) -> String {
-        let count = report.purchases.count
-        let included = count == 1 ? "1 confirmed expense" : "\(count) confirmed expenses"
-        return report.isComplete ? included : "\(included) so far"
-    }
+    @State private var exploring = false
+    @State private var showAll = false
 
     var body: some View {
-        if let original = SpendingFilter(question: query), let snapshot = ledger.snapshot {
-            let filter = adjustment ?? original
-            VStack(alignment: .leading, spacing: 0) {
-                filters(filter)
-                LiveSpending(ledger: ledger, filter: filter) { report in
-                    totals(report)
-                        .padding(.bottom, 14)
-                        .onAppear(perform: answerReady)
-                    if !report.isComplete {
-                        VStack(alignment: .leading, spacing: 8) {
-                            SpendingGaps(report: report, inChat: true)
-                        }
-                        .font(.subheadline)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.paper, in: RoundedRectangle(cornerRadius: 12))
-                        .padding(.bottom, 8)
-                    }
-                    ForEach(report.purchases.prefix(3)) { purchase in
-                        let history = snapshot.editHistory[purchase.id] ?? []
-                        Divider()
-                        VStack(alignment: .leading, spacing: 3) {
-                            SpendingSourceLink(purchase: purchase, identifier: "chatSource", history: history) {
-                                inspecting = purchase
+        if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
+            VStack(alignment: .leading, spacing: 10) {
+                if let result {
+                    Group {
+                        switch result {
+                        case .success(.some(let report)):
+                            original(report, filter: filter)
+                        case .success(.none):
+                            Text("This older chat saved your question, but didn’t keep the original answer.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        case .failure(let error):
+                            Text(error.localizedDescription).font(.subheadline)
+                            if error as? SpendingError != .overflow {
+                                Button { self.result = nil } label: {
+                                    Text("Try again").frame(minHeight: 44).contentShape(Rectangle())
+                                }
                             }
-                            ExpenseChanges(current: purchase, history: history,
-                                           identifier: "answerPrevious-\(purchase.item)")
                         }
-                        .padding(.vertical, 8)
                     }
-                    if report.purchases.count > 3 {
-                        Button("View all \(report.purchases.count) expenses") { editing = true }
-                            .frame(minHeight: 44)
-                    }
-                }
-
-                if adjustment != nil {
+                    .onAppear(perform: answerReady)
                     Divider()
-                    Button("Reset to question") { adjustment = nil }
-                        .frame(minHeight: 44)
+                    currentLink
+                } else {
+                    ProgressView("Opening answer…")
+                        .controlSize(.small)
+                        .task(id: messageID) { await load() }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .overlay {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.14))
-                    .allowsHitTesting(false)
-            }
-            .onChange(of: query) { _, _ in adjustment = nil }
-            .sheet(isPresented: $editing) {
-                SpendingSheet(ledger: ledger, filter: filter) { next in
-                    adjustment = (try? next.query()) == query ? nil : next
-                }
-                .modifier(PrivacyCover())
+            .sheet(isPresented: $exploring) {
+                SpendingSheet(ledger: ledger, filter: filter).modifier(PrivacyCover())
             }
             .sheet(item: $inspecting) { purchase in
-                SourceSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
+                SourceSheet(ledger: ledger, purchase: purchase, historical: true)
+                    .modifier(PrivacyCover())
             }
         } else if ledger.snapshot != nil {
-            Text("The items or dates could not be verified. Ask again to check spending.")
+            Text("I couldn’t verify the items or dates in this question.")
         }
     }
 
-    private func filters(_ filter: SpendingFilter) -> some View {
-        Button { editing = true } label: {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Current · \(filter.periodLabel)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(items(filter)).font(.body.weight(.medium))
-                }
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                Image(systemName: "slider.horizontal.3")
-                    .frame(width: 44, height: 44)
-                    .foregroundStyle(Color.accentColor)
+    private func load() async {
+        do {
+            let report = try await ledger.answer(for: messageID)
+            guard !Task.isCancelled else { return }
+            result = .success(report)
+        } catch {
+            guard !Task.isCancelled else { return }
+            result = .failure(error)
+        }
+    }
+
+    private func original(_ report: SpendingReport, filter: SpendingFilter) -> some View {
+        let count = report.purchases.count
+        let labels = filter.labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
+        let details = labels.isEmpty ? filter.periodLabel : "\(labels) · \(filter.periodLabel)"
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 5) {
+                Image(systemName: "clock").accessibilityHidden(true)
+                Text("When you asked")
             }
-            .padding(.vertical, 10)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Adjust items or dates across the whole ledger")
-        .accessibilityIdentifier("chatFilters")
-    }
-
-    private func totals(_ report: SpendingReport) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if report.purchases.isEmpty {
-                Text(emptyReply(report))
-                    .font(.body)
+            .foregroundStyle(.secondary)
+            .font(.caption.weight(.medium))
+            .accessibilityAddTraits(.isHeader)
+            if count == 0 {
+                Text(report.isComplete ? "No recorded expenses for this period." : "No confirmed expenses yet.")
                     .accessibilityIdentifier("chatEmpty")
             } else {
                 SpendingAmounts(report: report, identifier: "chatTotal")
-                Text(summary(report)).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Text(verbatim: details)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if !report.isComplete {
+                SpendingGaps(report: report, inChat: true)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            if count > 0 {
+                Divider()
+                VStack(spacing: 0) {
+                    ForEach(report.purchases.prefix(3)) { purchase in
+                        contribution(purchase, showDay: filter.period == .all || filter.first != filter.last)
+                    }
+                    if count > 3 {
+                        Button { showAll = true } label: {
+                            Text("Show all \(count) expenses")
+                                .font(.subheadline.weight(.medium))
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("expandAnswer")
+                        .sheet(isPresented: $showAll) {
+                            SavedPurchases(ledger: ledger, report: report, scope: details)
+                                .modifier(PrivacyCover())
+                        }
+                    }
+                }
+                .padding(.vertical, -5)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func contribution(_ purchase: Purchase, showDay: Bool) -> some View {
+        let title = Text(verbatim: purchase.item)
+        let price = Text(verbatim: purchase.price).fontWeight(.medium).monospacedDigit()
+        return Button {
+            inspecting = purchase
+        } label: {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 3) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .firstTextBaseline) {
+                            title.fixedSize()
+                            Spacer(minLength: 8)
+                            price.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: 4) { title; price }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    if showDay {
+                        Text(dayLabel(purchase.paidDay, today: ""))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Image(systemName: "chevron.right")
+                    .font(.caption2.bold()).foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .font(.subheadline)
+            .multilineTextAlignment(.leading)
+            .padding(.vertical, 4)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("See the entry as it was when you asked")
+        .accessibilityIdentifier("chatSource-\(purchase.item)")
+    }
+
+    private var currentLink: some View {
+        Button { exploring = true } label: {
+            HStack(spacing: 6) {
+                Text("View current spending")
+                Image(systemName: "arrow.up.right").font(.caption.weight(.semibold))
+            }
+            .font(.subheadline.weight(.medium))
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .padding(.vertical, -9)
+        .accessibilityHint("Open the latest amounts and filters for this question")
+        .accessibilityIdentifier("chatFilters")
+    }
+}
+
+/// A lazy list keeps long histories out of the chat scroll view. This sheet
+/// receives the saved report and has no path to the current spending query.
+private struct SavedPurchases: View {
+    let ledger: LedgerSession
+    let report: SpendingReport
+    let scope: String
+    @State private var inspecting: Purchase?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    SpendingAmounts(report: report, identifier: "originalTotal")
+                    Text(verbatim: scope).foregroundStyle(.secondary)
+                    SpendingGaps(report: report, inChat: true)
+                }
+                Section("Included expenses · \(report.purchases.count)") {
+                    ForEach(report.purchases) { purchase in
+                        SpendingSourceLink(purchase: purchase, identifier: "originalSource") {
+                            inspecting = purchase
+                        }
+                    }
+                }
+            }
+            .navigationTitle("When you asked")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+            .sheet(item: $inspecting) { purchase in
+                SourceSheet(ledger: ledger, purchase: purchase, historical: true)
+                    .modifier(PrivacyCover())
+            }
+        }
     }
 }
 
@@ -152,8 +228,7 @@ private extension SpendingFilter {
     }
 }
 
-/// Both presentations invalidate the whole answer when its filter or the
-/// committed snapshot changes. Stale totals cannot outlive their citations.
+/// Used only for live ledger views. A new request invalidates amounts and sources together.
 struct LiveSpending<Content: View>: View {
     let ledger: LedgerSession
     let filter: SpendingFilter
@@ -247,15 +322,18 @@ struct SpendingGaps: View {
                 .accessibilityIdentifier(inChat ? "chatMissing" : "missingItems")
         }
         ForEach(report.pending) { draft in
-            Label("\(draft.item) is pending. Finish saving it in your ledger.", systemImage: "clock")
+            Label(inChat ? "\(draft.item) was pending." : "\(draft.item) is pending. Finish saving it in your ledger.",
+                  systemImage: "clock")
                 .accessibilityIdentifier(inChat ? "chatPending" : "pendingExpense")
         }
         ForEach(report.priceCards.indices, id: \.self) { index in
-            Label("\(report.priceCards[index]) still needs a price.", systemImage: "clock")
+            Label(inChat ? "\(report.priceCards[index]) had no price yet." : "\(report.priceCards[index]) still needs a price.",
+                  systemImage: "clock")
                 .accessibilityIdentifier(inChat ? "chatPending" : "pendingExpense")
         }
         if report.unfinishedCount > 0 {
-            Label("Some entries are unfinished. These totals may change.", systemImage: "clock")
+            Label(inChat ? "Some entries were unfinished." : "Some entries are unfinished. These totals may change.",
+                  systemImage: "clock")
                 .accessibilityIdentifier(inChat ? "chatUnfinished" : "unfinishedExpenses")
         }
     }

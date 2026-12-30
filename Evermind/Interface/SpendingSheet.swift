@@ -4,15 +4,12 @@ struct SpendingSheet: View {
     let ledger: LedgerSession
     @Environment(\.dismiss) private var dismiss
     @State private var filter: SpendingFilter
-    private let apply: ((SpendingFilter) -> Void)?
     @State private var choosingItems = false
     @State private var inspecting: Purchase?
 
-    init(ledger: LedgerSession, filter: SpendingFilter = SpendingFilter(),
-         apply: ((SpendingFilter) -> Void)? = nil) {
+    init(ledger: LedgerSession, filter: SpendingFilter = SpendingFilter()) {
         self.ledger = ledger
         _filter = State(initialValue: filter)
-        self.apply = apply
     }
 
     var body: some View {
@@ -50,7 +47,6 @@ struct SpendingSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
-                        apply?(filter)
                         dismiss()
                     }
                 }

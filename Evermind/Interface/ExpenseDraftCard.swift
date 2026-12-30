@@ -14,7 +14,7 @@ struct ExpenseDraftCard: View {
 
     var body: some View {
         let total = Result { try proposal.total() }
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             metadata
             if !missing.isEmpty {
                 Text(missing.count == 1 ? "What did you pay for \(missing[0].item)?" : "What did you pay for each item?")
@@ -35,13 +35,7 @@ struct ExpenseDraftCard: View {
                 controls
             }
         }
-        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.14))
-                .allowsHitTesting(false)
-        }
     }
 
     private var metadata: some View {
@@ -55,12 +49,12 @@ struct ExpenseDraftCard: View {
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("modelSuggested")
             } else {
-                Text("Draft").fontWeight(.medium)
+                Label("Review", systemImage: "doc.text").fontWeight(.medium)
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             Text(dayLabel(proposal.day, today: today))
         }
-        .font(.subheadline)
+        .font(.footnote)
         .foregroundStyle(.secondary)
     }
 
@@ -134,8 +128,8 @@ struct ExpenseDraftCard: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
-                .foregroundStyle(Color.conversation)
-                .background(Color.primary, in: Capsule())
+                .foregroundStyle(Color.white)
+                .background(Color.actionBlue, in: Capsule())
         }
         .accessibilityIdentifier(unpriced ? "editDraft" : "confirmDraft")
     }

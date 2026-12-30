@@ -20,11 +20,11 @@ struct ExpensePrices: View {
         let earlier = old.map { $0.currency.formatted($0.amountMinor) } ?? entered
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .firstTextBaseline, spacing: 7) {
-                if let earlier { PreviousPrice(value: earlier).fixedSize() }
+                if let earlier { PreviousPrice(value: earlier).font(.subheadline).fixedSize() }
                 price.fixedSize()
             }
             VStack(alignment: .leading, spacing: 4) {
-                if let earlier { PreviousPrice(value: earlier) }
+                if let earlier { PreviousPrice(value: earlier).font(.subheadline) }
                 price
             }
         }

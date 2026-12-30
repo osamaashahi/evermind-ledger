@@ -6,6 +6,7 @@ struct ConversationScreen: View {
     @State private var historyOpen = false
     @State private var revealPending: UUID?
     @State private var sending = false
+    @State private var savedCount = 0
     @State private var manual = false
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
@@ -36,8 +37,13 @@ struct ConversationScreen: View {
                 LedgerScreen(ledger: ledger)
             }
         }
+        .sensoryFeedback(.success, trigger: savedCount)
         .onChange(of: ledger.snapshot) { previous, current in
             if let previous, let current {
+                // One confirmation per commit, even for a whole shopping list.
+                if !manual, phase == .active, current.purchases.count > previous.purchases.count {
+                    savedCount += 1
+                }
                 announceChanges(from: previous, to: current)
             } else if current == nil {
                 composers = ChatComposers()
@@ -155,7 +161,7 @@ struct ConversationScreen: View {
                 ChatComposer(snapshot: current, text: text, input: input, sending: sending,
                              focus: $typing, submit: { send(input) }, manual: openLedger)
             }
-            .background(Color.conversation.ignoresSafeArea())
+            .background(Color.chatCanvas.ignoresSafeArea())
         }
     }
 
@@ -164,17 +170,21 @@ struct ConversationScreen: View {
         let payments = Dictionary(uniqueKeysWithValues: current.purchases.map { ($0.id, $0) })
         return GeometryReader { area in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 24) {
+                LazyVStack(alignment: .leading, spacing: 20) {
                     if messages.isEmpty {
                         ConversationWelcome(showExamples: text.isEmpty && !sending, fill: fill)
                             .frame(minHeight: max(0, area.size.height - 54))
                     }
                     ForEach(Array(messages.enumerated()), id: \.element.id) { index, message in
-                        VStack(alignment: .leading, spacing: 15) {
+                        VStack(alignment: .leading, spacing: 14) {
                             if index == 0 || messages[index - 1].input.day != message.input.day {
                                 Text(dayLabel(message.input.day, today: today))
                                     .font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                                    .padding(.horizontal, 11)
+                                    .padding(.vertical, 5)
+                                    .background(Color.primary.opacity(0.045), in: Capsule())
                                     .frame(maxWidth: .infinity)
+                                    .accessibilityAddTraits(.isHeader)
                             }
                             ChatTurn(ledger: ledger, snapshot: current, message: message,
                                      payments: payments, today: today, present: present, change: change,
@@ -188,7 +198,9 @@ struct ConversationScreen: View {
                     }
                     Color.clear.frame(height: 1).id("end")
                 }
-                .padding(.horizontal, 18).padding(.top, 12)
+                .padding(.horizontal, 14).padding(.top, 12)
+                .frame(maxWidth: 640)
+                .frame(maxWidth: .infinity)
             }
         }
     }
@@ -246,8 +258,8 @@ struct ConversationScreen: View {
         }
     }
 
-    // The first answer arrives after its question. Reveal it once so later
-    // refreshes of old answers never take the reader away from their place.
+    // Reveal the newly loaded answer once. Reading an older answer never
+    // moves the person away from their place in the transcript.
     private func revealAnswer(_ id: UUID, proxy: ScrollViewProxy) {
         guard awaitingAnswer == id else { return }
         awaitingAnswer = nil
