@@ -32,10 +32,12 @@ Run `bash Scripts/check-v13-runtime.sh` on macOS or on Linux with the system Jav
 | --- | --- | --- |
 | 69 purchases including six with missing prices | 60 exact (87.0%), nine manual | 64 exact (92.8%), five manual |
 | Drafts offered for review | 33 | 37 |
-| 19 questions | 13 exact answers, six deferred | 13 exact answers, six deferred |
+| 19 questions | 16 exact answers, three clarifications | 16 exact answers, three clarifications |
 | 53 other messages | 53 held | 53 held |
 | Three standalone numbers | Three required a target | Three required a target |
 | Incorrect writes or wrong answers | 0 | 0 |
+
+The [separate retrieval evaluation](ConversationalRetrieval.md) covers multi-turn questions. The 19 questions above are a small regression check. On the independent 120-turn set, the app still gave 14 incorrect answers. Keep checking the scope and source purchases.
 
 The four additional exact entries were sandwich, latte, train ticket and diapers. Five purchases still needed manual input, including comparisons, tip context and an indirect taxi price. The separate non-purchase replay uses 972 non-purchases from 1,335 intent examples. Of these, 30 reached V13 and none produced an expense draft after tightening the bid and offer checks. The first run incorrectly suggested a quoted fence bid.
 

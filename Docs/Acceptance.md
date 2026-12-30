@@ -15,6 +15,17 @@ Start first-use tests with **no currency selected**. For independent tests of la
 | 1B · Retrieval | Enter onions 340, carrots 280 and flour 280. Use item and day controls. Include a historical fixture with another currency. Test a missing item, then a pending one. | Onions and carrots yield 620, both sources and no flour. Subtotals stay separate. Empty resolution cannot include everything. A live answer changes consistently after an edit. By 1B cover all 16 scenarios through the Swift caller. |
 | 1C · Conversation | Run the interrupted purchase below through the composer. Check the plain-language path and shorthand independently. | The shorthand and targeted controls complete the history without a model. Record whether natural wording was understood automatically. Review the interaction before expanding it. |
 
+## Conversational retrieval checks
+
+Run these in a new QA ledger. The [retrieval guide](ConversationalRetrieval.md) gives the rules and current accuracy. The two new [simulator tests](../EvermindUITests/PurchaseFlowTests.swift) cover changing the calculation and opening both sides of a comparison.
+
+| Exercise | Expected behavior |
+| --- | --- |
+| Save Coffee 3, Tea 2 and Coffee 5 today. Ask how much you spent on coffee today, then “How many times?” and “What was the average?” | The preview keeps coffee and today. The answers show 8, 2 and 4. The header stays at 10. |
+| Ask “Compare coffee and tea today”. Tap each side. Change the second coffee price to 7 and reopen. | The saved answer still shows 8 and 2, the original sources and a difference of 6. A new question shows 10 and 2. |
+| After asking for coffee spending, send “June 2025” without punctuation. Start a new chat and send “And yesterday?” | June is a date filter. No purchase called June appears. The new chat asks for clarification. |
+| Ask about a budget or a shared payment. Then type a standalone number. | Neither message creates a payment. A standalone number always requires an explicit price target. |
+
 ## Step 1B checks
 
 Use a fresh manual ledger and the device’s current date. Each example below starts separately unless it refers to the preceding row.

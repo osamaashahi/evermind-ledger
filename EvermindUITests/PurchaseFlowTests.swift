@@ -453,9 +453,9 @@ final class PurchaseFlowTests: XCTestCase {
 
         post("How much did I spend on coffee today?", expecting: "Check spending")
         answer("USD 8.00")
-        post("How many times?", expecting: "Check spending")
+        post("How many times?", expecting: "Check spending · Count · coffee")
         checkTotal("2 recorded expenses", id: "chatCount")
-        post("What was the average?", expecting: "Check spending")
+        post("What was the average?", expecting: "Check spending · Average · coffee")
         checkTotal("USD 4.00", id: "chatAverage-USD")
         checkSpentToday("USD 10.00")
     }

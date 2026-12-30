@@ -114,6 +114,8 @@ The [spending reader](../Evermind/Storage/SpendingReader.swift) groups earlier r
 
 A saved answer contains the ledger checkpoint, ordered revision IDs, integer totals per currency, pending receipt IDs, open price labels, unmatched items and the count of other unfinished entries. On read, the store fetches the exact immutable rows and verifies the totals against them. New matching rules, later prices, edits and undos cannot change those sources. A total that overflowed keeps its error. An older question without an answer offers a separate live lookup. Its original figures cannot be verified.
 
+[Conversational retrieval](ConversationalRetrieval.md) uses the existing v6 fields. A query with no serialized operation remains a total. A comparison stores both scopes and two saved answers at one checkpoint. A clarification stores a non-executable marker and no monetary result. A new question may reuse the preceding scope in this chat, and an explicit plural reference can combine two compatible single-item scopes. Capture order limits those reads even when a message is retried. Reopening an old question never runs the language parser again.
+
 The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Future erasure must account for saved answers and their evidence.
 
 ### Preferences and money

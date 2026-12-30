@@ -108,7 +108,7 @@ struct ChatAnswer: View {
     private func breakdown(_ report: SpendingReport, filter: SpendingFilter) -> some View {
         let count = report.purchases.count
         AnswerSummary(report: report, identifier: query.metric == .average ? "chatAverage" : "chatTotal")
-        Text(verbatim: filter.summaryLabel)
+        Text(verbatim: filter.comparisonLabel)
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -132,7 +132,7 @@ struct ChatAnswer: View {
                     }
                     .accessibilityIdentifier("expandAnswer")
                     .sheet(isPresented: $showAll) {
-                        SavedPurchases(ledger: ledger, report: report, scope: filter.summaryLabel)
+                        SavedPurchases(ledger: ledger, report: report, scope: filter.comparisonLabel)
                             .modifier(PrivacyCover())
                     }
                 }
@@ -210,13 +210,12 @@ struct ChatAnswer: View {
     }
 }
 
-private extension SpendingFilter {
+extension SpendingFilter {
     var itemLabel: String {
         labels.isEmpty ? "All expenses" : labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
     }
 
     var comparisonLabel: String { "\(itemLabel) · \(periodLabel)" }
-    var summaryLabel: String { labels.isEmpty ? periodLabel : comparisonLabel }
 }
 
 /// The saved rows are the evidence. Only a total or average should show

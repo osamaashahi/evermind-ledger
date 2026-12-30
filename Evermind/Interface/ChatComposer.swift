@@ -112,6 +112,30 @@ struct ChatComposer: View {
         .accessibilityIdentifier("sendMessage")
     }
 
+    /// A follow-up may omit both the item and the dates. Show the actual
+    /// resolved scope before Send, including both sides of a comparison.
+    private func preview(for query: SpendingQuery) -> String {
+        guard let scope = SpendingFilter(question: query) else { return "Clarify question" }
+        let operation: String
+        switch query.metric {
+        case .total: operation = "Total"
+        case .list: operation = "List"
+        case .count: operation = "Count"
+        case .exists: operation = "Find purchases"
+        case .average: operation = "Average"
+        case .largest: operation = "Largest"
+        case .smallest: operation = "Smallest"
+        case .first: operation = "First"
+        case .latest: operation = "Latest"
+        case .compare:
+            guard let other = query.against, let second = SpendingFilter(question: other.query)
+            else { return "Clarify question" }
+            return "Check spending · \(scope.comparisonLabel) vs \(second.comparisonLabel)"
+        case .clarify: return "Clarify question"
+        }
+        return "Check spending · \(operation) · \(scope.comparisonLabel)"
+    }
+
     private var action: String {
         let recent = snapshot.currentChatMessages.suffix(2)
         switch ConversationParser.route(input, known: snapshot.knownNames,
@@ -135,7 +159,7 @@ struct ChatComposer: View {
             }
             if !waiting.isEmpty { actions.append("Add price later for \(waiting.joined(separator: ", "))") }
             return actions.joined(separator: " · ")
-        case .query(let query): return query.metric == .clarify ? "Clarify question" : "Check spending"
+        case .query(let query): return preview(for: query)
         case .number: return "Choose an expense"
         case .interpret: return "Review expenses"
         case .review: return "Review message"

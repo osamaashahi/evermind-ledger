@@ -33,6 +33,7 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 - Try “Paid 200 for milk and bought bread too.” Edit the price now or leave bread open. The subtotal includes just milk. Finishing the bread card later keeps the original date and currency.
 - Enter one new word and a price or `?`. Separate purchases with commas. Grouping and decimal separators follow the number format at capture. A malformed entry sends the whole list to review. A new multiword name needs explicit confirmation before shorthand reuse.
 - Ask “How much did I pay yesterday?” or “How much did I spend on milk and bread yesterday?” Yesterday means the previous local calendar day when you sent the question. Use `/today` or `/yesterday` for a daily total, or `/spent milk, bread` for those items across all dates. Each answer separates currencies and links to the original purchases.
+- Follow up in the same chat with “And last week?”, “How many times?”, “What was the average?” or “Show those purchases”. Try “Compare coffee and tea this month”. Check the item names and dates above **Send**. Both sides of a comparison keep their original receipts after edits.
 - A standalone price asks you to select a card. It cannot silently settle the last purchase. Dismiss, retry and manual review are available when appropriate.
 - If details are uncertain, **Enter details** opens the editor with the original message visible. The app keeps a local message history, including dismissals. Closing the editor drops unsaved changes.
 
@@ -47,12 +48,15 @@ Use the separate [osamaashahi/evermind-ledger](https://github.com/osamaashahi/ev
 | Document | Use it for |
 | --- | --- |
 | [Product and build plan](Docs/Plan.md) | V5.2 decisions, first conversation, design priorities and delivery order · [Review PDF](Docs/Evermind-Ledger-V5.2.pdf) |
+| [Conversational retrieval](Docs/ConversationalRetrieval.md) | Supported questions, follow-ups, limitations and independent evaluation |
 | [Acceptance playbook](Docs/Acceptance.md) | Exact inputs, expected effects, negative cases and release checks |
 | [Storage contract](Docs/Storage.md) | SQL calls, transaction boundaries, evidence, corrections and integration risks |
 
 Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C brings those pieces together in the first conversational workflow. Shorthand like “Atta 1400, Matcha 650” should work without a model or a preloaded grocery list. Free-form interpretation has its own evaluation.
 
 ## Evaluate conversation accuracy
+
+Run `swift test --filter RetrievalDialogueTests` to replay 749 synthetic turns including 455 follow-ups through SQLite. The [retrieval report](Docs/ConversationalRetrieval.md) separates 621/629 exact regression results from 86/120 exact results on the final independent set. The pilot can misunderstand scope. Verify the dates, items and source rows.
 
 Use `bash Scripts/check-v13-runtime.sh` to run the actual Swift and JavaScriptCore path on macOS or Linux with the system JavaScriptCoreGTK 4.1 development headers. Compare it with the parser-only control using the same 144 messages and a separate non-purchase check. The [pilot notes](Docs/ConfirmedPilot.md) explain the results, safety boundaries and full model comparison.
 
