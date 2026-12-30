@@ -45,7 +45,7 @@ def audit():
     seen = [set(g) for g in zip(*(signatures(r.text) for r in old))]
     ids = {r.id for r in old}
     report = {}
-    for name in ("blind", "dev", *TRAIN):
+    for name in ("blind", "dev", "archive", *TRAIN):
         rows = load(name)
         for r in rows:
             if r.id in ids:

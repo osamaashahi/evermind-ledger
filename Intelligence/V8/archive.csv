@@ -1,0 +1,128 @@
+id,label,event,ready,item,paid,bill,reason,text
+V8H0001,quote,0,0,,,,none,the very (very) rude person on the phone told me it would cost me £30 to change her from an adult ticket to a teen ticket
+V8H0002,quote,0,0,,,,none,"Tomorrow I need to take a taxi ride to Dubai and back, which -- I was told -- will cost me around 600-800 AED both ways."
+V8H0003,purchase,1,1,My Taxi,12.60,,clear,Just Paid €12.60 Airport to the old City using My Taxi.
+V8H0004,purchase,1,0,lounge entry,25,,mixed,"Since I had 4 hours and no status on the last leg, I purchased lounge entry for 25 euro at IST for a comfortable place to sit, some hot food and a couple of beers."
+V8H0005,other,0,0,,,,none,"I got a $100 gift coupon from a friend to buy ticket a specific third-party agency/aggregator, that I would like to use soon."
+V8H0006,quote,0,0,,,,none,"I have considered taking an Uber, which will cost me between $42 and $55 and will take me roughly 1hr, but would like some alternatives."
+V8H0007,purchase,1,1,date change,500,,clear,I paid the extra $500 for the date change.
+V8H0008,refund,0,0,,,,none,"A week later, they refunded the $100 checked bag fee."
+V8H0009,purchase,1,1,ticket,953,,clear,the credit shown is the exact amount I paid for the ticket - $953.
+V8H0010,quote,0,0,,,,none,"Prices are the same, so I think it should be free to change, but their system says I need to pay 75€."
+V8H0011,purchase,1,0,Xbox One X,,,estimate,I have recently bought an Xbox One X which cost around 534 USD including taxes.
+V8H0012,refund,0,0,,,,none,(I got a 20 euro refund)
+V8H0013,other_payer,0,0,,,,none,I knew a person from the US who paid almost $100 (20 times more than the norm!) for a trip from the airport.
+V8H0014,purchase,1,1,ticket,110,,clear,I purchased this ticket for 110 pounds and I am a tourist.
+V8H0015,other_payer,0,0,,,,none,I received services and the clinic was paid $800 directly by GeoBlue.
+V8H0016,purchase,1,0,ticket,959.08,,mixed,I paid for my first ticket on November 5th - $959.08.
+V8H0017,plan,0,0,,,,none,"I plan to buy two stamps online, one for 49€ and one for 30€."
+V8H0018,purchase,1,0,stay,5000,,mixed,So my 5-hour stay from 6 to 11 AM cost me ¥5000.
+V8H0019,other,0,0,,,,none,"A few weeks later I got an email with a tax invoice that says that the ""taxable amount"" is 123 Rupees."
+V8H0020,purchase,1,1,Navigo Découverte,5,,clear,I purchased a Navigo Découverte for 5 EUR (for the card)
+V8H0021,purchase,1,1,bus ticket,12,,clear,Bought bus ticket in the airport from Luton to London for 12 GBP.
+V8H0022,quote,0,0,,,,none,You should be charged a total of AED 120 and can pay with cash or credit card.
+V8H0023,purchase,1,0,"Jetblue ""Blue"" ticket",120,,mixed,"A few months ago I bought a Jetblue ""Blue"" ticket to JFK on 10/31 for $120."
+V8H0024,purchase,1,1,economy ticket,81,,clear,I paid $81 for the economy ticket already
+V8H0025,purchase,1,1,rebook fee,125,,clear,the $125 rebook fee United charged me to get on the next flight.
+V8H0026,purchase,1,0,stay,1600,,mixed,I've recently booked a stay with Airbnb for $1600 of which between $240 and $320 went to Airbnb in the form of host or guest fees.
+V8H0027,other,0,0,,,,none,I got an appointment time of 08:00 EST.
+V8H0028,purchase,1,1,conference ticket,6500,,clear,I've purchased a conference ticket online for 6500 SEK (including VAT).
+V8H0029,denial,0,0,,,,none,"The website says that Key cards will be sold for $4.95, however, when I purchased mine from a kiosk it was free."
+V8H0030,purchase,1,1,ESTA,88,,clear,I just got charged $88 for an ESTA using a non-standard site.
+V8H0031,purchase,1,0,SIM card,30,,mixed,"I purchased a SIM card from Vodafone in Italy, which costs €30 and includes 8 GB of data."
+V8H0032,purchase,1,1,car,2500,,clear,the car I just bought for $2500
+V8H0033,other,0,0,,,,none,"Now, I wish I had cancelled and paid the $156 for 2 tix."
+V8H0034,purchase,1,0,pad,50,,mixed,I use a cheap $50 pad I bought in America 15 years ago for this.
+V8H0035,quote,0,0,,,,none,"Even if I go back to Australia, I was told that I have to quarantine for 14 days in a hotel which is going to cost me over $3000."
+V8H0036,plan,0,0,,,,none,I want to buy a laptop in Japan ($4300).
+V8H0037,clarify,1,0,,100,,missing_item,So after uploading my docs I paid the $100 via credit card and the transaction went through instantly
+V8H0038,purchase,1,1,later flight,83.70,,clear,"Instead, I ended up forking $83.70 for him to book me on a later flight."
+V8H0039,purchase,1,1,UBER,70,,clear,"Coming back the same day in the evening through the same route with UBER, I paid 70 EUR"
+V8H0040,purchase,1,1,hand trolley,25,,clear,I purchased a 25$ hand trolley from local hardware store (Bunnings in my case) and stacked the suitcases sideways and fastened them with some nylon rope.
+V8H0041,purchase,1,0,racing game,,,estimate,I spent about $50 playing a racing game in the video arcade.
+V8H0042,purchase,1,1,Samsonite,300,,clear,"I once bought a 300$ Samsonite, and it cracked on the first flight, and I lost half the content."
+V8H0043,clarify,1,0,trip,,62,share,We ended up calling UberXL and paid 62 GBP for a trip to Wembley
+V8H0044,quote,0,0,,,,none,I emailed them and was told it would cost US$25 to change the gender
+V8H0045,purchase,1,0,tolls,,,estimate,My most recent trip cost me over $50 in tolls
+V8H0046,quote,0,0,,,,none,Card payments are charged an additional NOK 40 fee.
+V8H0047,quote,0,0,,,,none,"You can buy a Family & Friends Railcard, which is only valid when travelling with children, for £30."
+V8H0048,purchase,1,0,call,16,,mixed,"I made a call to an Israeli mobile phone, for 4 minutes, for which I was charged 16 euros."
+V8H0049,other_payer,0,0,,,,none,"Those 60 euros you paid are not a fine, they are an increased fare."
+V8H0050,purchase,1,0,Oyster card,43,,mixed,"When I landed at Heathrow, I bought a 7 day Oyster card for Zone 1-2 and I was charged £43 for it."
+V8H0051,purchase,1,1,suitcase,110,,clear,"I bought a suitcase of the same brand and a similar model, that cost me 110 euros."
+V8H0052,purchase,1,1,policy,13,,clear,this policy's (which cost me 13 euros)
+V8H0053,purchase,1,1,ride,30,,clear,I got a $30 ride from Long Beach to Burbank that way once.
+V8H0054,purchase,1,0,overage,20,,mixed,I ended up using 1.6 GB of data in 4 days and paid a grand total of $20 for the overage.
+V8H0055,question,0,0,,,,none,Can I get refunded for the difference in visa fees of 2 years (GBP390) to 6 months visa (GBP 95).
+V8H0056,clarify,1,0,Airbnb,,,rate,Airbnb charged me US$184/ night which was much higher than any rate I found on the internet.
+V8H0057,purchase,1,1,fine,9500,,clear,I paid a fine of 9500 NOK.
+V8H0058,purchase,1,1,translating a four page transcript of records,130,,clear,a few years ago I paid 130€ for translating a four page transcript of records.
+V8H0059,purchase,1,0,travel SIM,,,estimate,"My last trip to Japan, I bought a 3GB travel SIM from Yodobashi Camera for around 3000 yen."
+V8H0060,purchase,1,0,cheapest ticket,35,,mixed,"I had bought the cheapest ticket possible (35 pounds, no insurance, bought 2 months in advance)"
+V8H0061,purchase,1,0,processor,65,,mixed,my sealed processor (Pentium G4560) that I bought from amazon.it (€65)
+V8H0062,purchase,1,0,kitchen knife,,,estimate,"I have purchased a kitchen knife (slightly over ¥16,000)"
+V8H0063,clarify,1,0,,480,,missing_item,I only paid 480Yuans
+V8H0064,purchase,1,1,Ford Focus wagon,59.39,,clear,"I rented a Ford Focus wagon for € 59.39 when the Hertz office opened, drove to the hotel, and picked up the rest of our party."
+V8H0065,quote,0,0,,,,none,The fee for this visa is 2000 THB and must be paid in local currency.
+V8H0066,purchase,1,1,seat reservation,4.5,,clear,I bought a seat reservation on ICE by mistake for 4.5 euros
+V8H0067,quote,0,0,,,,none,If I need to change the date with the same itinerary with same airline and it will cost me £768 just to change the date.
+V8H0068,purchase,1,0,Train ticket,1680,,mixed,Train ticket cost me 1680 JPY which came cheaper than the limousine bus ticket priced at roughly 3400 JPY.
+V8H0069,purchase,1,0,excess baggage,,,estimate,Lufthansa took it but charged me excess baggage of about $200 (FRA -> JFK).
+V8H0070,purchase,1,0,fine,,,estimate,"The fine was about 300 dollars, and I paid the fine right there."
+V8H0071,purchase,1,1,reservation,153,,clear,I booked a night at a hotel on booking.com and have already paid the reservation in full which is £153.
+V8H0072,purchase,1,0,flight change,30,,mixed,"So I ended up going to the Belavia Ticket Office and to my surprise, they only charged 30€ instead of the 100€ I was expecting, for the flight change."
+V8H0073,clarify,1,0,van,,"1,000",share,"So, we paid for a van, which cost us 1,000 rupees."
+V8H0074,purchase,1,1,appointment,53.00,,clear,I have paid GBP 53.00 for my appointment
+V8H0075,plan,0,0,,,,none,"American Airlines charges $100 for the second bag, and hence I need to pay this, since I'll be traveling with 2 checked in bags."
+V8H0076,purchase,1,0,taxes,172,,mixed,He charged me $172CAD in taxes valuing the bag at $1300CAD (900EURO).
+V8H0077,purchase,1,0,insurance,,,estimate,I have bought insurance at the border and I think the price was approx 30 euros.
+V8H0078,clarify,1,0,luggage storage,,,rate,"I was in Bogota, and there is a luggage storage, I've paid 13.000 pesos per bag per 12 hours."
+V8H0079,purchase,1,0,sim,,,estimate,The sim I bought with unlimited data for 7 days costed about 25 pounds.
+V8H0080,purchase,1,0,priority visa processing,,,estimate,I paid almost 260€ for priority visa processing (non-settlement).
+V8H0081,purchase,1,0,domestic Malaysian flights,288,,mixed,I booked two domestic Malaysian flights with AirAsia in March 2020 for a value of 288 MYR
+V8H0082,purchase,1,1,arrival visa,20,,clear,I paid 20 JD for an arrival visa
+V8H0083,quote,0,0,,,,none,In Germany a International Certificate of Vaccination is common place and can be bought for € 2 in most Apotheke.
+V8H0084,purchase,1,0,confirmed single ticket,,,missing_price,I bought a confirmed single ticket from Emirates
+V8H0085,purchase,1,0,taxi,,,estimate,"To give an idea, I took a taxi from Schiphol to my home which is some 40km away last year, and paid about 70 Euro."
+V8H0086,purchase,1,1,visa,20,,clear,"Overall, I spent GBP 20 on the visa"
+V8H0087,quote,0,0,,,,none,"You can buy the anonymous OV-chipkaart for €7.50 (per person), top it up at the machines and then just use it to pay as you go."
+V8H0088,clarify,1,0,stamps,,,rate,"I bought 2 x 0.45€stamps, and put it in a Deutsche Post box."
+V8H0089,purchase,1,1,biometrics fee,85,,clear,"(In particular, I paid a biometrics fee of 85 CAD)"
+V8H0090,other_payer,0,0,,,,none,"A friend said she paid $20 for a similar card from another vendor, but I do not know the details of the plan."
+V8H0091,purchase,1,1,plane ticket,1700,,clear,"A couple of weeks ago I bought a plane ticket in Expedia, from YVR to EZE, that cost me 1700 CAD."
+V8H0092,quote,0,0,,,,none,They said if I left their 8 bordering states the car would turn off unless I paid an additional $20 a day.
+V8H0093,clarify,1,0,,"10,400",,missing_item,"I have paid GBP 10,400."
+V8H0094,clarify,1,0,,400,,missing_item,When I purchased it I bought it for 400 dollars.
+V8H0095,refund,0,0,,,,none,"I've been able to get the 4.50 EUR reservation refunded, but not the train ticket itself"
+V8H0096,refund,0,0,,,,none,"I got the standard compensation (EUR 400) with the help of the Kosovan civil aviation department, and then reimbursement of a ""lost"" rail ticket (GBP 10.55) directly via Eurowings."
+V8H0097,purchase,1,0,stasher,4,,mixed,"I have used stasher once, and paid £4 for 18 hours."
+V8H0098,clarify,1,0,summer course,,890,share,We applied to that summer course for our son and we paid the 890 euro to reserve his position.
+V8H0099,purchase,1,1,ticket,1700,,clear,I bought the ticket from LATAM Airlines for $1700 (USD).
+V8H0100,purchase,1,1,itinerary,40,,clear,I paid 40 pounds to get an itinerary from Schengen flight reservation visa site
+V8H0101,quote,0,0,,,,none,"You can buy a cheap ""feature phone"" for $20 and just use it for that purpose."
+V8H0102,purchase,1,0,cancellation fee,250,,mixed,United charged me a $250 cancellation fee for NOT taking a flight segment that was already paid for and that was worth maybe $100.
+V8H0103,other_payer,0,0,,,,none,The táxi driver fixed the price before and charged him 15 euros.
+V8H0104,purchase,1,1,hotel,"3,000",,clear,"the hotel charged me 3,000 dollars out of nowhere."
+V8H0105,question,0,0,,,,none,"Additionally if this is a round-trip ticket, will the 65 EUR change fee be charged once or twice (if at all)?"
+V8H0106,question,0,0,,,,none,"For example in the USA, if I bought a gift (400$), and I am returning to Canada, do I have to pay tax on this?"
+V8H0107,purchase,1,1,middle size locker,5,,clear,"I used the self service for two cabin size suitcases and a backpack - all fit in the middle size locker, costed me 5 €."
+V8H0108,quote,0,0,,,,none,"Just today I got an alert informing me that a flight I had inquired about dropped over $100, from $400 to $300."
+V8H0109,purchase,1,0,taxi,80,,mixed,last time I got a taxi from Heathrow to home (between Portsmouth and Southampton) in October 17 it was £80
+V8H0110,denial,0,0,,,,none,"This means that while no money is paid, the credit card promises to pay 500 EUR to the car rental if asked to."
+V8H0111,purchase,1,0,one-way trip,,,estimate,I ended up paying about 300 baht for a one-way trip to Koh Yao Yai via speedboat.
+V8H0112,purchase,1,0,Target ATM,6,,mixed,Target ATM charged me $6 for withdrawing $400
+V8H0113,purchase,1,0,SIM card,200,,mixed,It cost me RMB200 for the SIM card while getting a usage credit of RMB100.
+V8H0114,purchase,1,0,nonstop international ticket,,,missing_price,I bought a nonstop international ticket
+V8H0115,purchase,1,1,car,"3,100",,clear,"I paid for my car 3,100 GBP"
+V8H0116,quote,0,0,,,,none,"Whereas, an anytime ticket bought on the day will be £71.00."
+V8H0117,quote,0,0,,,,none,If you exceed the weight limit then you will be charged 10 Euro per Kg over the maximum weight.
+V8H0118,purchase,1,1,Anytime Day Return,14.60,,clear,I bought an Anytime Day Return from a ticket machine at Orpington for £14.60.
+V8H0119,purchase,1,1,flights,670,,clear,I paid EUR 670 for flights in August (VIE-LHR).
+V8H0120,purchase,1,0,bike,,,estimate,I rented a bike for one week paying something like 6000 pesos
+V8H0121,other_payer,0,0,,,,none,"They will not be carrying anything over $1500 since all the hotel booking, food, and tickets have been paid for and booked by the travel agency."
+V8H0122,purchase,1,0,power bank,269,,mixed,"I just bought a Huawei 20,000mAh power bank myself, model CP22QC (CNY269)"
+V8H0123,purchase,1,0,London Oyster card,45,,mixed,"I bought a 7 day London Oyster card for zones 1, 2, and 3 for 45 pounds"
+V8H0124,other_payer,0,0,,,,none,It means the applicant has paid GBP 800+ for something that costs GBP 87.
+V8H0125,purchase,1,1,campsite,50,,clear,I've recently booked a campsite in southern France and paid €50 to hold the booking.
+V8H0126,purchase,1,0,luggage,44,,mixed,I've paid £44 for 23kg luggage.
+V8H0127,purchase,1,0,withdrawal,236,,mixed,"The last one I got money from, charged 236 rupees on a Rp10000 withdrawal, so the fee was 2.36%."
