@@ -1,0 +1,412 @@
+id,label,event,ready,item,paid,bill,reason,text
+V10B0001,plan,0,0,,,,none,About to order a charger for 14
+V10B0002,purchase,1,0,Thai dinner,,78,share,Thai dinner 78 split between 3 of us
+V10B0003,purchase,1,0,bread,3,,mixed,"bread cost 3, paid with a 5 and got 2 change"
+V10B0004,purchase,1,0,4K monitor,270,,mixed,Got a 4K monitor for 270 after tax
+V10B0005,quote,0,0,,,,none,Saw a kayak listed for 280 on Craigslist
+V10B0006,other_payer,0,0,,,,none,Sam paid 50 at the pump while I waited
+V10B0007,refund,0,0,,,,none,Bank reversed that 45 duplicate charge
+V10B0008,plan,0,0,,,,none,Thinking about dropping 120 on running shoes
+V10B0009,purchase,1,0,stamps,13.60,,mixed,stamps 13.60 for a sheet of 20
+V10B0010,purchase,1,0,rental scooter,,,rate,Rode a rental scooter at 0.35 per minute
+V10B0011,refund,0,0,,,,none,I got reimbursed 26 for mileage today
+V10B0012,denial,0,0,,,,none,Still haven't sent the 350 rent
+V10B0013,purchase,1,1,daycare,510,,clear,daycare paid 510 for the week
+V10B0014,correction,0,0,,,,none,Split that existing receipt into groceries and cleaning supplies
+V10B0015,purchase,1,0,wood stain,,,estimate,I spent a little over 100 on wood stain
+V10B0016,purchase,1,0,groceries,,,estimate,groceries came to somewhere between 80 and 90
+V10B0017,purchase,1,0,,9.80,,missing_item,just made a purchase for 9.80
+V10B0018,purchase,1,1,allergy meds,17,,clear,allergy meds 17 from Boots
+V10B0019,purchase,1,0,birthday cake,15,,share,The 4 of us each put 15 toward the birthday cake.
+V10B0020,quote,0,0,,,,none,I see the air fryer online for 66
+V10B0021,refund,0,0,,,,none,My 30 deposit was returned
+V10B0022,purchase,1,0,photo prints,,,rate,"photo prints ordered, 0.19 ea"
+V10B0023,purchase,1,1,Groceries,102.40,,clear,Groceries came to 102.40
+V10B0024,purchase,1,0,snacks,8,,mixed,snacks $8 at gate 14
+V10B0025,denial,0,0,,,,none,I didn't get the subscription after all.
+V10B0026,clarify,0,0,,,,none,Should I tell you the tip separately?
+V10B0027,other_payer,0,0,,,,none,Boss treated everyone to pizza
+V10B0028,purchase,1,1,nose piercing,50,,clear,I paid 50 for a nose piercing.
+V10B0029,other,0,0,,,,none,I owe Lane 18 from way back
+V10B0030,quote,0,0,,,,none,Plumber quoted me 170 to replace the valve
+V10B0031,other,0,0,,,,none,Account ending 7761 is my primary one
+V10B0032,purchase,1,1,cotton kurta,1200,,clear,I spent 1200 INR on a cotton kurta.
+V10B0033,purchase,1,0,weekend car rental,,155,share,weekend car rental 155 split w/ friends
+V10B0034,question,0,0,,,,none,What's left in my coffee budget?
+V10B0035,quote,0,0,,,,none,New Beats are on sale for 89
+V10B0036,purchase,1,0,3D printer,219,,mixed,Bought a 3D printer for 219
+V10B0037,purchase,1,1,roadside assistance,79,,clear,renewed roadside assistance 79
+V10B0038,purchase,1,1,work boots,93.12,,clear,93.12 spent on work boots
+V10B0039,purchase,1,1,orange juice,4.70,,clear,orange juice 4.70 w breakfast
+V10B0040,clarify,0,0,,,,none,Are you referring to the 20 one?
+V10B0041,purchase,1,1,dish soap,3.29,,clear,dish soap 3.29
+V10B0042,purchase,1,0,oat bars,,,missing_price,I picked up 3 oat bars at the gym
+V10B0043,purchase,1,0,car repairs,,,missing_price,spent a fortune on car repairs
+V10B0044,purchase,1,0,Canon EOS R6 Mark II,1740,,mixed,Got a Canon EOS R6 Mark II for 1740 used
+V10B0045,refund,0,0,,,,none,That 23.45 charge got reversed this morning
+V10B0046,purchase,1,0,Uber,18,36,share,18 was my half of the 36 Uber last night
+V10B0047,purchase,1,0,late lunch,,,estimate,late lunch around 14
+V10B0048,purchase,1,0,Korean barbecue,,82,share,We paid 82 on Korean barbecue between the two of us
+V10B0049,purchase,1,0,,70,,missing_item,Blew 70 at the mall this afternoon
+V10B0050,purchase,1,0,gas,,,rate,gas filled up at 3.79 per gallon
+V10B0051,purchase,1,0,web hosting,120,,mixed,Paid 120 for 6 months of web hosting
+V10B0052,purchase,1,1,screen repair,97,,clear,screen repair 97 on debit
+V10B0053,correction,0,0,,,,none,Edit transaction 562 and remove the tip
+V10B0054,other_payer,0,0,,,,none,My kid used his own allowance on a 6 comic
+V10B0055,purchase,1,0,internet,89,,mixed,Paid 89 for internet acct ending 0098
+V10B0056,quote,0,0,,,,none,The menu says 12 for eggs Benedict
+V10B0057,purchase,1,1,bagel with lox,9.75,,clear,bagel with lox 9.75 this am
+V10B0058,quote,0,0,,,,none,They offered me a family plan for 42/mo
+V10B0059,purchase,1,1,kumquats,4,,clear,bought some kumquats 4
+V10B0060,quote,0,0,,,,none,Phone repair would run 98 according to the store
+V10B0061,purchase,1,1,train tickets,51,,clear,Bought train tickets to Leeds £51
+V10B0062,question,0,0,,,,none,How should I split a 79.50 tab among 3 people?
+V10B0063,denial,0,0,,,,none,No purchases to log tonight
+V10B0064,purchase,1,0,laundry,,8,share,"Shared laundry with Dan, 8 all in"
+V10B0065,purchase,1,1,iced matcha latte,6.25,,clear,just got an iced matcha latte 6.25
+V10B0066,denial,0,0,,,,none,"Checkout failed, no money left my account"
+V10B0067,quote,0,0,,,,none,Estimate from the movers came in at 800
+V10B0068,plan,0,0,,,,none,remind me to grab bread on the way home
+V10B0069,other_payer,0,0,,,,none,His gym membership costs him 39 a month
+V10B0070,purchase,1,1,pizza,26.95,,clear,26.95 for pizza last night
+V10B0071,refund,0,0,,,,none,They put the 11 delivery fee back on my card
+V10B0072,purchase,1,0,sandwich,9.81,,mixed,"My sandwich was 9 before tax, paid 9.81"
+V10B0073,refund,0,0,,,,none,Got my money back for the broken kettle
+V10B0074,purchase,1,1,used clarinet,260,,clear,I got a used clarinet for 260 on Marketplace!
+V10B0075,plan,0,0,,,,none,Might get a month of streaming for 7.99
+V10B0076,purchase,1,1,dog walker,15,,clear,Paid the dog walker 15 this morning
+V10B0077,plan,0,0,,,,none,Saving up for a 600 guitar
+V10B0078,purchase,1,1,laundromat,13,,clear,13 laundromat in small bills
+V10B0079,purchase,1,0,office chairs,179,,mixed,Just bought 2 office chairs for 179 altogether
+V10B0080,purchase,1,0,takeout,12,37,share,Put me down for 12 of the 37 takeout order
+V10B0081,purchase,1,1,new wiper blades,32,,clear,Finally bought new wiper blades for 32.
+V10B0082,purchase,1,0,LEGO 10313 wildflower bouquet,52,,mixed,I bought the LEGO 10313 wildflower bouquet for 52
+V10B0083,purchase,1,0,cashews,,,rate,Got cashews at 9.99/lb
+V10B0085,purchase,1,0,replacement filter,,,estimate,"I think I paid 47 for the replacement filter, can't recall"
+V10B0086,purchase,1,0,bus pass,,,missing_price,Topped up my bus pass today.
+V10B0087,purchase,1,1,hearing aid batteries,10.99,,clear,Picked up some hearing aid batteries 10.99
+V10B0088,purchase,1,1,snow tires,300,,clear,There goes 300 on snow tires.
+V10B0089,clarify,0,0,,,,none,Which receipt are we talking about?
+V10B0090,plan,0,0,,,,none,Need to pay my tuition by the 20th
+V10B0091,plan,0,0,,,,none,"My shopping list is apples, oats and yogurt"
+V10B0092,question,0,0,,,,none,Can you list everything over 100 from last month?
+V10B0093,purchase,1,0,potatoes,,,rate,I bought 6 kg of potatoes at 1.20 a kilo
+V10B0094,other_payer,0,0,,,,none,Lunch was on Jess today
+V10B0095,purchase,1,1,chips and salsa,5,,clear,spent 5 bucks on chips and salsa
+V10B0096,other_payer,0,0,,,,none,"My parents bought our crib, 320 at IKEA"
+V10B0097,purchase,1,1,photocopies,0.80,,clear,photocopies 0.80 at the library
+V10B0098,clarify,0,0,,,,none,What counts as an item here?
+V10B0099,purchase,1,1,replacement passport,63,,clear,Had to spend 63 on a replacement passport.
+V10B0100,purchase,1,1,meal prep containers,19,,clear,meal prep containers 19 w/ tax
+V10B0101,correction,0,0,,,,none,"I meant 8 for the smoothie, typed 80"
+V10B0102,purchase,1,1,prescription,12,,clear,Picked up my prescription $12
+V10B0104,purchase,1,1,ant bait,7.46,,clear,ant bait 7.46
+V10B0105,quote,0,0,,,,none,Got an estimate of 450 for the dent.
+V10B0106,clarify,0,0,,,,none,What do you mean by personal share?
+V10B0107,plan,0,0,,,,none,I want to order 2 pairs of jeans this weekend
+V10B0108,purchase,1,1,oil change,33,,clear,33 oil change at Manny's
+V10B0109,other_payer,0,0,,,,none,My sister paid the vet bill of 160
+V10B0110,purchase,1,1,oboe reed,13.50,,clear,"bought an oboe reed, 13.50"
+V10B0111,purchase,1,1,camera strap,15.25,,clear,Ordered a camera strap off eBay for 15.25
+V10B0112,purchase,1,1,museum admission,35,,clear,I went ahead and paid 35 for museum admission.
+V10B0113,purchase,1,1,ferry ride,19,,clear,Just paid 19 for a ferry ride over to the island.
+V10B0114,purchase,1,1,linen sheets,90,,clear,"Didn't hold out for a sale, got the linen sheets for 90"
+V10B0115,purchase,1,1,refurbished laptop,899,,clear,I shelled out 899 for a refurbished laptop.
+V10B0116,quote,0,0,,,,none,Haircut prices just went up to 28 here
+V10B0117,purchase,1,0,eggs,10,,mixed,"Picked up 3 dozen eggs 10 total, farm stand on Route 12"
+V10B0118,purchase,1,1,airport shuttle,16,,clear,airport shuttle 16 to the hotel
+V10B0119,plan,0,0,,,,none,Let's do sushi on Friday
+V10B0120,purchase,1,0,valet parking,,,missing_price,I paid for valet parking at the hospital
+V10B0121,purchase,1,0,socks,,,estimate,Got socks for 6 and change
+V10B0122,purchase,1,0,,12,,missing_item,Bought it for 12 on clearance
+V10B0124,other,0,0,,,,none,Thanks for keeping track of this
+V10B0125,purchase,1,0,Windows 11 Home,139,,mixed,Bought Windows 11 Home for 139
+V10B0126,purchase,1,1,cast iron skillet,49,,clear,49 on a cast iron skillet from the outlet
+V10B0127,purchase,1,1,Spotify Premium,11.99,,clear,Spotify Premium took 11.99 today
+V10B0128,purchase,1,0,concert passes,130,240,share,"Bought concert passes 240 for me and Max, my share 130"
+V10B0129,purchase,1,0,cocktails,,,estimate,Probably spent 50 on cocktails last night
+V10B0130,purchase,1,1,gym membership,45,,clear,Just paid for gym membership 45
+V10B0131,purchase,1,0,mulch,61,,mixed,Spent 61 on 4 bags of mulch
+V10B0132,plan,0,0,,,,none,"Buy milk tomorrow, budget 5"
+V10B0133,purchase,1,0,7Up,1.50,,mixed,7Up 1.50
+V10B0134,purchase,1,0,dinner,29.50,62,share,dinner with Sam 62 my share 29.50
+V10B0135,purchase,1,0,taxi,,,estimate,My taxi was 30 ish
+V10B0136,purchase,1,0,pilates,40,,mixed,pilates 40 for 2 sessions
+V10B0137,purchase,1,1,porridge,3,,clear,porridge 3
+V10B0138,refund,0,0,,,,none,Airline finally refunded my ticket
+V10B0139,purchase,1,0,,199.99,,missing_item,"Paid in full, 199.99 charged to my card"
+V10B0140,denial,0,0,,,,none,I haven't paid a cent for this
+V10B0142,purchase,1,0,WD-40,5.75,,mixed,WD-40 5.75
+V10B0143,clarify,0,0,,,,none,I don't understand that prompt
+V10B0144,purchase,1,0,tacos,12,,mixed,"tacos x3, grand total 12"
+V10B0145,question,0,0,,,,none,What was the total on 7/19?
+V10B0146,purchase,1,1,bouquet of tulips,20,,clear,"20 for a bouquet of tulips, already bought it"
+V10B0147,plan,0,0,,,,none,I expect I'll spend about 25 at the fair
+V10B0148,other_payer,0,0,,,,none,"They paid for the drinks, mine was free"
+V10B0149,purchase,1,1,Subway sandwich,8,,clear,Subway sandwich 8 with my discount
+V10B0150,purchase,1,1,bouldering shoes,42,,clear,42 went to bouldering shoes today
+V10B0151,purchase,1,0,gas bill,,,missing_price,"Just paid off the gas bill, no receipt."
+V10B0152,denial,0,0,,,,none,Canceled my order before I got charged
+V10B0153,other,0,0,,,,none,I've got 2 apples left in the fridge
+V10B0154,purchase,1,0,groceries,,110,share,"groceries 110 with my roommate, going halves"
+V10B0155,refund,0,0,,,,none,Received a refund of 28 for a shirt
+V10B0156,purchase,1,1,film developing,24,,clear,film developing set me back 24
+V10B0157,purchase,1,1,tamales,9,,clear,tamales 9 cash
+V10B0158,purchase,1,1,sticky rice,40,,clear,sticky rice 40 baht
+V10B0159,other_payer,0,0,,,,none,My wife bought herself a 65 dress
+V10B0160,quote,0,0,,,,none,A pack of 8 is priced at 11.99
+V10B0161,denial,0,0,,,,none,Walked away from the 300 deal
+V10B0162,purchase,1,0,cooking class,,,missing_price,"Paid for my cooking class in cash, need to check how much"
+V10B0163,plan,0,0,,,,none,I'll get the train tickets after payday
+V10B0164,other,0,0,,,,none,The package arrived at 4
+V10B0165,purchase,1,1,artichoke hearts,3.79,,clear,artichoke hearts 3.79 at Trader Joe's
+V10B0166,purchase,1,1,eye exam,59,,clear,My eye exam was 59 out of pocket.
+V10B0167,purchase,1,1,physio,74,,clear,Paid 74 for physio this afternoon
+V10B0168,purchase,1,0,,26,,missing_item,"Already bought them, cost 26"
+V10B0169,purchase,1,1,Christmas tree,65,,clear,Christmas tree 65 incl delivery
+V10B0170,other,0,0,,,,none,Meeting at 10:30 in room 5
+V10B0171,purchase,1,1,power bank,27.95,,clear,power bank 27.95 had to buy it on the train
+V10B0172,refund,0,0,,,,none,Expense check came through for 140
+V10B0173,correction,0,0,,,,none,Drop the second one from the list
+V10B0174,other_payer,0,0,,,,none,Mom got the movie tickets for us
+V10B0175,purchase,1,1,origami paper,2.49,,clear,origami paper 2.49
+V10B0176,purchase,1,0,,620,,missing_item,"Transaction done, I paid 620"
+V10B0177,question,0,0,,,,none,Am I over my daily limit of 35?
+V10B0178,clarify,0,0,,,,none,"Sorry, say that again?"
+V10B0179,question,0,0,,,,none,Did you log the £60 for shoes already?
+V10B0180,purchase,1,0,bar tab,42,126,share,"Our bar tab was 126 split 3 ways, my card took 42"
+V10B0181,purchase,1,1,tapas,23,,clear,tapas 23 down by the harbor
+V10B0182,purchase,1,0,electric bill,,164,share,"Paid the whole electric bill 164, housemates splitting it equally"
+V10B0183,purchase,1,0,gas,,46.70,share,"Just split gas with my brother, came to 46.70 before we split it"
+V10B0184,other_payer,0,0,,,,none,Dad covered my 17 train fare
+V10B0186,purchase,1,1,water bill,31.81,,clear,"Paid water bill, 31.81"
+V10B0187,purchase,1,1,beeswax wraps,14,,clear,beeswax wraps 14
+V10B0188,clarify,0,0,,,,none,"I'm confused, why are you asking me about a split?"
+V10B0190,purchase,1,1,phone charger,24,,clear,Picked up a phone charger at the station for 24 euros
+V10B0191,purchase,1,1,private piano lesson,75,,clear,just paid 75 for a private piano lesson
+V10B0192,purchase,1,1,Cat litter,14.98,,clear,Cat litter was 14.98 at checkout.
+V10B0193,purchase,1,0,AirPods 3,128,,mixed,Paid 128 for AirPods 3
+V10B0194,purchase,1,1,eggs,4.10,,clear,eggs 4.10 corner store
+V10B0195,correction,0,0,,,,none,Reclassify all those café charges as meals
+V10B0196,refund,0,0,,,,none,"Returned the drill, got 80 back in cash"
+V10B0197,plan,0,0,,,,none,If the price dips below 30 I'll buy it
+V10B0198,purchase,1,0,vitamin B12 tablets,21,,mixed,I paid 21 for vitamin B12 tablets at the pharmacy
+V10B0199,purchase,1,0,dim sum,21,65,share,"dim sum 65 for the group, I picked up my own 21"
+V10B0200,purchase,1,0,dog treats,24,,mixed,"Cost me 24 all in for dog treats, 2 packs at 12 each"
+V10B0201,purchase,1,1,mobile top-up,25.00,,clear,25.00 mobile top-up
+V10B0202,refund,0,0,,,,none,Hotel refunded half the 200 booking
+V10B0203,purchase,1,1,massage,85,,clear,Used my card for a massage 85
+V10B0204,purchase,1,1,in-flight Wi-Fi,8.95,,clear,Another 8.95 gone on in-flight Wi-Fi.
+V10B0205,purchase,1,0,brunch,,,rate,Paid 45 per head for brunch
+V10B0206,correction,0,0,,,,none,The 22.70 for books belongs in education
+V10B0207,question,0,0,,,,none,Is 24 reasonable for a pizza?
+V10B0208,purchase,1,0,camping fee,17,,share,Shared the camping fee with Alex. I sent 17 by Venmo on the 12th.
+V10B0209,purchase,1,0,backpack,45,,mixed,I got a backpack marked 70 for 45
+V10B0210,purchase,1,0,drinks,,60,share,"Paid 60 for drinks for the table, the others owe me"
+V10B0211,purchase,1,0,firewood,,,rate,I got firewood for 8 a bundle
+V10B0212,purchase,1,1,earbuds,39.99,,clear,earbuds - 39.99 incl tax
+V10B0213,purchase,1,0,pizza,6,,share,"We split a pizza 4 ways, my part was 6"
+V10B0214,purchase,1,1,lunch,12.95,,clear,"12.95 for lunch today, put that down"
+V10B0215,question,0,0,,,,none,Have I bought toothpaste recently?
+V10B0216,purchase,1,0,grocery run,23.40,49.80,share,"Paid 49.80 for a shared grocery run, 23.40 was for me"
+V10B0217,question,0,0,,,,none,Where's the receipt for my headphones?
+V10B0218,purchase,1,1,custom stamp,16.75,,clear,custom stamp cost 16.75
+V10B0219,purchase,1,1,incense sticks,90,,clear,incense sticks 90 rupees
+V10B0220,other,0,0,,,,none,Please export last month's spreadsheet
+V10B0221,purchase,1,0,,54,,missing_item,"Paid 54 yesterday, can't remember what for"
+V10B0222,denial,0,0,,,,none,I spent nothing at the festival
+V10B0223,purchase,1,1,website domain,18.99,,clear,my website domain renewed 18.99
+V10B0224,purchase,1,1,seam ripper,3.25,,clear,Picked up a seam ripper at Joann for 3.25
+V10B0225,purchase,1,1,postal money order fee,2.35,,clear,postal money order fee 2.35
+V10B0226,purchase,1,0,handmade quilt,,,missing_price,Ordered and paid for a handmade quilt from Etsy
+V10B0227,purchase,1,1,mini golf,12.50,,clear,mini golf 12.50
+V10B0228,other,0,0,,,,none,I could really use a vacation
+V10B0229,clarify,0,0,,,,none,"Wait, is that per person or for everyone?"
+V10B0230,clarify,0,0,,,,none,Which of those amounts do you need from me?
+V10B0231,other_payer,0,0,,,,none,The neighbors spent 400 on their garden
+V10B0232,purchase,1,1,scuba tank refills,40,,clear,spent 40 on scuba tank refills
+V10B0233,denial,0,0,,,,none,Nothing spent since Monday
+V10B0234,purchase,1,0,USB-C to HDMI 2.1 adapter,19,,mixed,USB-C to HDMI 2.1 adapter 19
+V10B0235,other_payer,0,0,,,,none,"Leo picked up the entire tab, lucky me"
+V10B0236,purchase,1,0,dog food,,,missing_price,I bought dog food again on 03/12
+V10B0237,other_payer,0,0,,,,none,Nina bought a camera yesterday for 290
+V10B0238,purchase,1,0,roof repairs,88.17,,mixed,"Paid 88.17 on roof repairs, invoice #8482 yesterday"
+V10B0240,purchase,1,1,visa application,100,,clear,"Paid for my visa application, 100"
+V10B0241,quote,0,0,,,,none,The invoice says 210 due on the 9th
+V10B0242,plan,0,0,,,,none,Planning to spend less than 90 on groceries
+V10B0243,correction,0,0,,,,none,"Wrong month, shift the rent to May"
+V10B0244,correction,0,0,,,,none,"nope, amount should be 3.05"
+V10B0245,purchase,1,0,hotel room,,,rate,hotel room booked and paid for at 110 a night
+V10B0246,purchase,1,1,climbing chalk,6,,clear,climbing chalk 6
+V10B0248,purchase,1,1,sushi,28,,clear,28 on sushi for lunch
+V10B0249,question,0,0,,,,none,Any idea what that 12 is for?
+V10B0250,purchase,1,1,hand warmers,4.99,,clear,hand warmers 4.99 at the ski lodge
+V10B0251,purchase,1,1,bike tune-up,30,,clear,Cost me 30 to get a bike tune-up.
+V10B0252,purchase,1,0,family insurance,73,220,share,"Paid my portion of family insurance, 73 this month out of 220 total"
+V10B0253,other_payer,0,0,,,,none,That coffee came out of Dylan's pocket
+V10B0254,purchase,1,1,dinner,47.21,,clear,"for the log, dinner came to 47.21 after tax"
+V10B0255,refund,0,0,,,,none,Got 9 back when I canceled the subscription
+V10B0256,purchase,1,1,pretzel,4,,clear,Grabbed a pretzel for 4 at the game
+V10B0257,purchase,1,1,wheel alignment,89,,clear,wheel alignment 89 done
+V10B0258,correction,0,0,,,,none,"Sorry, those were euros"
+V10B0259,purchase,1,0,Pixel 8 Pro,,,missing_price,Bought the Pixel 8 Pro yesterday
+V10B0260,correction,0,0,,,,none,"Fix my last entry, I left off a zero."
+V10B0261,purchase,1,0,,43,,missing_item,I paid £43 to the guy from the ad.
+V10B0262,purchase,1,0,postcards,,,rate,Picked up 2 postcards at 80 cents apiece
+V10B0263,purchase,1,1,paint thinner,11,,clear,paint thinner 11 cash at the hardware store
+V10B0264,purchase,1,0,diesel,,,estimate,Filling the tank cost about 68 in diesel
+V10B0265,purchase,1,1,leather wallet,29,,clear,leather wallet 29 bought online
+V10B0266,purchase,1,0,car wash,15,,mixed,car wash 15 receipt no. 100582
+V10B0267,other_payer,0,0,,,,none,"Uber was 14, fully covered by my friend"
+V10B0269,quote,0,0,,,,none,Rent here starts at 1300
+V10B0270,clarify,0,0,,,,none,Can you explain the difference between total and unit price?
+V10B0271,purchase,1,0,PS5 Slim,439.99,,mixed,Got the PS5 Slim at Target for $439.99
+V10B0272,purchase,1,1,red enamel kettle,36,,clear,"caved and bought the red enamel kettle, 36"
+V10B0273,purchase,1,0,bananas,,,missing_price,Picked up bananas at Lidl on my way in
+V10B0274,purchase,1,1,taxi home,11.60,,clear,taxi home 11.60
+V10B0275,purchase,1,1,heating oil,460,,clear,heating oil set me back 460
+V10B0276,purchase,1,1,used kayak,220,,clear,I just dropped 220 on a used kayak
+V10B0277,purchase,1,0,copay,,,estimate,"copay paid, approx 35"
+V10B0278,purchase,1,0,team gift,,180,share,"Bought the team gift, total 180 to be divided among 9 contributors including me"
+V10B0279,question,0,0,,,,none,Do you see a charge for 17.98 anywhere?
+V10B0280,purchase,1,1,hard cider,5.75,,clear,hard cider 5.75 at the pub
+V10B0281,quote,0,0,,,,none,Hotel's offering 120 per night through June
+V10B0282,purchase,1,0,fuel,34,,mixed,Spent 34 on fuel at pump 8
+V10B0283,purchase,1,1,fresh figs,"3,50",,clear,"At the market I got fresh figs for 3,50 €"
+V10B0284,purchase,1,1,corduroy jacket,48,,clear,Bought that corduroy jacket yesterday for 48 quid.
+V10B0285,clarify,0,0,,,,none,Did you mean who paid for it?
+V10B0286,purchase,1,0,,28,,missing_item,Spent 28 on the way home
+V10B0287,purchase,1,0,craft supplies,,,estimate,Spent maybe $22 on craft supplies
+V10B0288,purchase,1,1,compost,14,,clear,Bought compost from the nursery for 14
+V10B0289,purchase,1,1,hammock,58,,clear,finally got that hammock 58 shipped
+V10B0290,purchase,1,1,fountain pen converter,5,,clear,Picked up a fountain pen converter 5
+V10B0291,question,0,0,,,,none,Is it cheaper to take the bus or pay 9 for parking?
+V10B0292,other,0,0,,,,none,Got a 50 gift card for my birthday
+V10B0293,purchase,1,0,pizza,,,estimate,picked up pizza for like 18 bucks
+V10B0294,question,0,0,,,,none,How do I add my partner to this account?
+V10B0295,denial,0,0,,,,none,"Nope, I passed on the jacket"
+V10B0296,plan,0,0,,,,none,Put aside 40 for dinner tonight
+V10B0297,quote,0,0,,,,none,Cashier says it'll be 17.20 with tax
+V10B0299,clarify,0,0,,,,none,What's missing from my last message?
+V10B0300,purchase,1,0,internet bill,,,missing_price,I just paid my internet bill
+V10B0302,correction,0,0,,,,none,"Make the last one 32.50, fat fingers"
+V10B0303,purchase,1,1,car rental,121.80,,clear,Weekend car rental cost me 121.80
+V10B0304,other,0,0,,,,none,I found 20 in my winter coat
+V10B0305,purchase,1,1,açaí,8.50,,clear,Grabbed açaí for $8.50 on the walk in
+V10B0306,purchase,1,0,,17.45,,missing_item,I spent 17.45 at the corner store
+V10B0307,purchase,1,1,peach tea,2.9,,clear,peach tea 2.9 :)
+V10B0308,question,0,0,,,,none,Which card did I use for the Costco run?
+V10B0309,purchase,1,0,gym fee,49,,mixed,My gym fee came out on the 15th for 49
+V10B0310,purchase,1,1,pad see ew,13.60,,clear,spent 13.60 on pad see ew
+V10B0311,plan,0,0,,,,none,Need 15 in cash for the market tomorrow
+V10B0312,purchase,1,1,weekly pass,29,,clear,i got a weekly pass 29 cad
+V10B0313,purchase,1,1,truffle oil,19.95,,clear,"truffle oil $19.95, what a splurge"
+V10B0314,purchase,1,1,key cutting,9,,clear,key cutting 9 for the lot
+V10B0315,purchase,1,0,cab,10,24,share,"We shared a cab, 24 total, I paid 10"
+V10B0316,purchase,1,1,coffee beans,21,,clear,coffee beans cost me 21 this week
+V10B0317,purchase,1,0,ride home,14,,mixed,ride home 14 back at 2 am
+V10B0318,purchase,1,1,electric bill,87.05,,clear,Paid off the electric bill for 87.05 this morning
+V10B0319,purchase,1,0,group lunch,40,95,share,group lunch bill 95 of which I put in 40
+V10B0320,purchase,1,0,suit,230,,mixed,Paid 230 after a 20% discount on a suit
+V10B0321,correction,0,0,,,,none,Can you undo the last expense?
+V10B0322,correction,0,0,,,,none,"Actually that was a debit card, not cash."
+V10B0323,purchase,1,0,cold brew,,,missing_price,Grabbed a cold brew at 8 am
+V10B0324,purchase,1,0,GTA 5,12,,mixed,GTA 5 12 on Steam
+V10B0325,refund,0,0,,,,none,3.99 credit for the missing fries
+V10B0326,purchase,1,1,cabinet hinges,8.90,,clear,cabinet hinges 8.90 delivered
+V10B0327,purchase,1,0,new glasses,,,estimate,Cost me just under 200 to get new glasses
+V10B0328,purchase,1,0,,35,,missing_item,Got one for 35!
+V10B0329,question,0,0,,,,none,Did rent go up by 75 again?
+V10B0330,purchase,1,1,dental cleaning,145,,clear,Spent 145 on a dental cleaning.
+V10B0331,purchase,1,0,movie tickets,,34,share,"Paid for the movie tickets for both of us 34, she'll pay me back for hers."
+V10B0332,purchase,1,1,tetanus shot,86,,clear,Paid 86 for a tetanus shot at the clinic.
+V10B0334,quote,0,0,,,,none,4.29 for gas on the sign today
+V10B0335,purchase,1,0,N95 masks,62,,mixed,Spent $62 on N95 masks
+V10B0336,plan,0,0,,,,none,Once I get there I'll pay for parking
+V10B0337,other,0,0,,,,none,Transfer 150 from savings to checking
+V10B0338,correction,0,0,,,,none,Change the date on that to last Saturday.
+V10B0339,question,0,0,,,,none,How much did I spend on takeout in March?
+V10B0340,purchase,1,1,cloud storage,1.99,,clear,cloud storage renewed at $1.99
+V10B0341,question,0,0,,,,none,Could I afford a 950 laptop this week?
+V10B0342,purchase,1,1,bowling,22,,clear,bowling 22 last Friday
+V10B0343,purchase,1,1,silk scarf,140,,clear,I splurged on a silk scarf for 140
+V10B0344,purchase,1,1,milk,"1,89",,clear,"milk for 1,89"
+V10B0345,purchase,1,0,airport ride,20,,share,Just gave the driver 20 for my part of our airport ride for 3
+V10B0346,purchase,1,0,joint phone plan,,99,share,"joint phone plan paid 99 total, 3 of us on it splitting evenly"
+V10B0347,clarify,0,0,,,,none,How exact do you need the date to be?
+V10B0348,other_payer,0,0,,,,none,My company paid 240 for the hotel directly
+V10B0349,purchase,1,1,camping,34,,clear,Booked and paid for camping 34
+V10B0350,purchase,1,1,overnight shipping,18,,clear,overnight shipping added 18 to my order
+V10B0351,denial,0,0,,,,none,Haven't bought those tickets yet
+V10B0352,other_payer,0,0,,,,none,The client's card was charged 58 for that cab
+V10B0353,purchase,1,0,mechanical keyboard,,,missing_price,I finally got a mechanical keyboard on sale
+V10B0354,correction,0,0,,,,none,Scratch the bagel entry please
+V10B0355,clarify,0,0,,,,none,Do you want the amount with tax?
+V10B0356,purchase,1,1,printer ink,26,,clear,Got printer ink for 26 on sale
+V10B0357,purchase,1,1,fishing license,42,,clear,Paid 42 for my fishing license
+V10B0358,denial,0,0,,,,none,I managed to skip the 15 taxi
+V10B0359,purchase,1,1,cricket bat,180,,clear,cricket bat 180 at the sports shop
+V10B0360,purchase,1,0,muffins,,,rate,Bought 4 muffins for $2.50 each
+V10B0361,correction,0,0,,,,none,Delete my duplicate gas charge
+V10B0362,purchase,1,0,bananas,3.20,,mixed,bananas 1.5 kg 3.20 total
+V10B0363,purchase,1,1,electric toothbrush,44,,clear,bought an electric toothbrush for 44 after coupons
+V10B0364,purchase,1,0,coffee,6,,mixed,6 for coffee at 7:45 this morning
+V10B0365,denial,0,0,,,,none,The 22 transaction was declined
+V10B0366,purchase,1,0,black tea,5,,mixed,black tea 5 for 50 bags
+V10B0367,question,0,0,,,,none,Who paid for the birthday lunch?
+V10B0368,purchase,1,1,ramen,1200,,clear,"Went out, got ramen for ¥1200"
+V10B0369,purchase,1,0,boat hire,,200,share,"boat hire 200 for 5 people, we all chipped in"
+V10B0370,purchase,1,0,picnic supplies,19,52,share,"picnic supplies 52 total split unevenly, I sent my friend 19 for my part"
+V10B0371,plan,0,0,,,,none,Gonna renew my membership for 55 next week
+V10B0372,purchase,1,0,parking,25,,mixed,paid 25 for parking in lot 7
+V10B0373,denial,0,0,,,,none,I never paid 80 for dinner
+V10B0374,purchase,1,0,,300,,missing_item,300 went out of my pocket at Costco.
+V10B0375,purchase,1,0,streaming subscription,,16,share,"Paid for our shared streaming subscription 16, other folks paying back 4 each"
+V10B0376,purchase,1,0,5W-30 motor oil,28.99,,mixed,5W-30 motor oil 28.99
+V10B0377,clarify,0,0,,,,none,Are you asking for the store name or what I bought?
+V10B0378,correction,0,0,,,,none,Move my 14 cab to work travel
+V10B0379,refund,0,0,,,,none,Just sent the shoes back for store credit
+V10B0380,purchase,1,1,dog grooming,65,,clear,dog grooming 65 incl tip
+V10B0381,denial,0,0,,,,none,Didn't buy the tablet in the end
+V10B0382,purchase,1,0,,44.21,,missing_item,I spent 44.21 on that thing we talked about
+V10B0383,purchase,1,1,parking,16,,clear,I paid 16 for parking at the airport today.
+V10B0384,purchase,1,0,rent,710,1900,share,"I paid my part of rent 710, apartment total 1900"
+V10B0385,purchase,1,0,iPhone 15 Pro,850,,mixed,Bought an iPhone 15 Pro for 850
+V10B0386,quote,0,0,,,,none,My landlord is asking 25 for a spare key
+V10B0387,other,0,0,,,,none,"My paycheck hit, 2100"
+V10B0388,purchase,1,0,Airbnb,,450,share,"I covered our Airbnb 450, Erin's sending her share later"
+V10B0389,clarify,0,0,,,,none,Are you asking about yesterday's ride or today's?
+V10B0390,purchase,1,0,babysitter,,,rate,Paid the babysitter 15 an hour last night
+V10B0391,purchase,1,1,bass drum pedal,62,,clear,picked up a bass drum pedal for 62
+V10B0392,purchase,1,1,extra legroom,37,,clear,Bought extra legroom for 37 on the flight
+V10B0393,purchase,1,0,bowling,25,,share,I covered 25 of the bowling cost and Jules covered 30
+V10B0394,purchase,1,1,concert tickets,55,,clear,Spent $55 on concert tickets last night
+V10B0395,purchase,1,1,crown,650,,clear,"Just paid 650 for a crown at the dentist, ouch"
+V10B0396,clarify,0,0,,,,none,By category you mean groceries or something like that?
+V10B0397,purchase,1,0,brunch,28,91,share,brunch my cut 28 after we split a 91 bill
+V10B0398,refund,0,0,,,,none,The store gave me a full refund on the boots
+V10B0399,purchase,1,0,cot,,,estimate,Bought a cot for roughly 55 quid
+V10B0400,purchase,1,0,,18,,missing_item,I shelled out 18 downtown today
+V10B0402,purchase,1,1,zine,7,,clear,Bought a zine at the art fair for $7
+V10B0403,purchase,1,1,Bus fare,2.75,,clear,Bus fare 2.75 downtown
+V10B0404,refund,0,0,,,,none,They refunded the price difference of 7.50
+V10B0405,purchase,1,0,bike rental,,,estimate,"bike rental was 15 or 16, I'd need to check"
+V10B0406,purchase,1,1,tuition,1550,,clear,"1550 for tuition, just sent"
+V10B0407,purchase,1,1,school uniforms,52,,clear,Spent £52 on school uniforms for my son.
+V10B0408,purchase,1,1,DNA test kit,68,,clear,"DNA test kit 68, charged to Visa"
+V10B0409,purchase,1,1,haircut,18,,clear,haircut 18 yesterday
+V10B0410,purchase,1,0,hotel breakfast,23,,mixed,hotel breakfast 23 charged to room 206
+V10B0411,purchase,1,0,train pass,43,,mixed,On 2025-04-11 I spent 43 on a train pass
+V10B0412,purchase,1,0,desk fan,,,missing_price,"bought a desk fan, receipt's at home"
+V10B0413,purchase,1,1,cedar birdhouse,20,,clear,I bought a cedar birdhouse off the neighbor for 20
+V10B0414,quote,0,0,,,,none,Bike shop wants 55 for a tune-up
+V10B0415,purchase,1,1,tube of caulk,8,,clear,Picked up a tube of caulk for 8 after work
+V10B0416,purchase,1,1,suit dry cleaning,27,,clear,It cost me 27 for suit dry cleaning
+V10B0417,purchase,1,1,frozen dumplings,7.50,,clear,I got frozen dumplings for 7.50
+V10B0418,refund,0,0,,,,none,Refund pending on that 120 coat
+V10B0420,purchase,1,0,fried chicken,,,missing_price,"Got fried chicken from the food truck, forgot the price"
+V10B0421,correction,0,0,,,,none,Replace lunch with dinner on the 40 one
+V10B0422,denial,0,0,,,,none,Forgot to pay the water bill again
+V10B0423,purchase,1,0,hotel stay,,390,share,"Our hotel stay was 390, I paid a third"
+V10B0424,purchase,1,1,petrol,20,,clear,Just put £20 of petrol in the car.
+V10B0425,purchase,1,0,storage locker,,,rate,Just rented a storage locker for 3 months at 60/mo

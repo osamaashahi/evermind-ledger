@@ -1,0 +1,412 @@
+id,roles
+V10B0001,other
+V10B0002,bill quantity
+V10B0003,paid other other
+V10B0004,identifier paid
+V10B0005,other
+V10B0006,other
+V10B0007,other
+V10B0008,other
+V10B0009,paid quantity
+V10B0010,rate
+V10B0011,other
+V10B0012,other
+V10B0013,paid
+V10B0014,
+V10B0015,estimate
+V10B0016,estimate estimate
+V10B0017,paid
+V10B0018,paid
+V10B0019,quantity paid
+V10B0020,other
+V10B0021,other
+V10B0022,rate
+V10B0023,paid
+V10B0024,paid identifier
+V10B0025,
+V10B0026,
+V10B0027,
+V10B0028,paid
+V10B0029,other
+V10B0030,other
+V10B0031,identifier
+V10B0032,paid
+V10B0033,bill
+V10B0034,
+V10B0035,other
+V10B0036,identifier paid
+V10B0037,paid
+V10B0038,paid
+V10B0039,paid
+V10B0040,other
+V10B0041,paid
+V10B0042,quantity
+V10B0043,
+V10B0044,identifier paid
+V10B0045,other
+V10B0046,paid bill
+V10B0047,estimate
+V10B0048,bill
+V10B0049,paid
+V10B0050,rate
+V10B0051,paid quantity
+V10B0052,paid
+V10B0053,identifier
+V10B0054,other
+V10B0055,paid identifier
+V10B0056,other
+V10B0057,paid
+V10B0058,other
+V10B0059,paid
+V10B0060,other
+V10B0061,paid
+V10B0062,other quantity
+V10B0063,
+V10B0064,bill
+V10B0065,paid
+V10B0066,
+V10B0067,other
+V10B0068,
+V10B0069,other
+V10B0070,paid
+V10B0071,other
+V10B0072,other paid
+V10B0073,
+V10B0074,paid
+V10B0075,other
+V10B0076,paid
+V10B0077,other
+V10B0078,paid
+V10B0079,quantity paid
+V10B0080,paid bill
+V10B0081,paid
+V10B0082,identifier paid
+V10B0083,rate
+V10B0085,estimate
+V10B0086,
+V10B0087,paid
+V10B0088,paid
+V10B0089,
+V10B0090,time
+V10B0091,
+V10B0092,other
+V10B0093,quantity rate
+V10B0094,
+V10B0095,paid
+V10B0096,other
+V10B0097,paid
+V10B0098,
+V10B0099,paid
+V10B0100,paid
+V10B0101,other other
+V10B0102,paid
+V10B0104,paid
+V10B0105,other
+V10B0106,
+V10B0107,quantity
+V10B0108,paid
+V10B0109,other
+V10B0110,paid
+V10B0111,paid
+V10B0112,paid
+V10B0113,paid
+V10B0114,paid
+V10B0115,paid
+V10B0116,other
+V10B0117,quantity paid identifier
+V10B0118,paid
+V10B0119,
+V10B0120,
+V10B0121,estimate
+V10B0122,paid
+V10B0124,
+V10B0125,identifier paid
+V10B0126,paid
+V10B0127,paid
+V10B0128,bill paid
+V10B0129,estimate
+V10B0130,paid
+V10B0131,paid quantity
+V10B0132,other
+V10B0133,identifier paid
+V10B0134,bill paid
+V10B0135,estimate
+V10B0136,paid quantity
+V10B0137,paid
+V10B0138,
+V10B0139,paid
+V10B0140,
+V10B0142,identifier paid
+V10B0143,
+V10B0144,quantity paid
+V10B0145,time time
+V10B0146,paid
+V10B0147,other
+V10B0148,
+V10B0149,paid
+V10B0150,paid
+V10B0151,
+V10B0152,
+V10B0153,quantity
+V10B0154,bill
+V10B0155,other
+V10B0156,paid
+V10B0157,paid
+V10B0158,paid
+V10B0159,other
+V10B0160,quantity other
+V10B0161,other
+V10B0162,
+V10B0163,
+V10B0164,time
+V10B0165,paid
+V10B0166,paid
+V10B0167,paid
+V10B0168,paid
+V10B0169,paid
+V10B0170,time time identifier
+V10B0171,paid
+V10B0172,other
+V10B0173,
+V10B0174,
+V10B0175,paid
+V10B0176,paid
+V10B0177,other
+V10B0178,
+V10B0179,other
+V10B0180,bill quantity paid
+V10B0181,paid
+V10B0182,bill
+V10B0183,bill
+V10B0184,other
+V10B0186,paid
+V10B0187,paid
+V10B0188,
+V10B0190,paid
+V10B0191,paid
+V10B0192,paid
+V10B0193,paid identifier
+V10B0194,paid
+V10B0195,
+V10B0196,other
+V10B0197,other
+V10B0198,paid identifier
+V10B0199,bill paid
+V10B0200,paid quantity rate
+V10B0201,paid
+V10B0202,other
+V10B0203,paid
+V10B0204,paid
+V10B0205,rate
+V10B0206,other
+V10B0207,other
+V10B0208,paid time
+V10B0209,other paid
+V10B0210,bill
+V10B0211,rate
+V10B0212,paid
+V10B0213,quantity paid
+V10B0214,paid
+V10B0215,
+V10B0216,bill paid
+V10B0217,
+V10B0218,paid
+V10B0219,paid
+V10B0220,
+V10B0221,paid
+V10B0222,
+V10B0223,paid
+V10B0224,paid
+V10B0225,paid
+V10B0226,
+V10B0227,paid
+V10B0228,
+V10B0229,
+V10B0230,
+V10B0231,other
+V10B0232,paid
+V10B0233,
+V10B0234,identifier paid
+V10B0235,
+V10B0236,time time
+V10B0237,other
+V10B0238,paid identifier
+V10B0240,paid
+V10B0241,other time
+V10B0242,other
+V10B0243,
+V10B0244,other
+V10B0245,rate
+V10B0246,paid
+V10B0248,paid
+V10B0249,other
+V10B0250,paid
+V10B0251,paid
+V10B0252,paid bill
+V10B0253,
+V10B0254,paid
+V10B0255,other
+V10B0256,paid
+V10B0257,paid
+V10B0258,
+V10B0259,identifier
+V10B0260,
+V10B0261,paid
+V10B0262,quantity rate
+V10B0263,paid
+V10B0264,estimate
+V10B0265,paid
+V10B0266,paid identifier
+V10B0267,other
+V10B0269,other
+V10B0270,
+V10B0271,identifier paid
+V10B0272,paid
+V10B0273,
+V10B0274,paid
+V10B0275,paid
+V10B0276,paid
+V10B0277,estimate
+V10B0278,bill quantity
+V10B0279,other
+V10B0280,paid
+V10B0281,other
+V10B0282,paid identifier
+V10B0283,paid
+V10B0284,paid
+V10B0285,
+V10B0286,paid
+V10B0287,estimate
+V10B0288,paid
+V10B0289,paid
+V10B0290,paid
+V10B0291,other
+V10B0292,other
+V10B0293,estimate
+V10B0294,
+V10B0295,
+V10B0296,other
+V10B0297,other
+V10B0299,
+V10B0300,
+V10B0302,other
+V10B0303,paid
+V10B0304,other
+V10B0305,paid
+V10B0306,paid
+V10B0307,paid
+V10B0308,
+V10B0309,time paid
+V10B0310,paid
+V10B0311,other
+V10B0312,paid
+V10B0313,paid
+V10B0314,paid
+V10B0315,bill paid
+V10B0316,paid
+V10B0317,paid time
+V10B0318,paid
+V10B0319,bill paid
+V10B0320,paid other
+V10B0321,
+V10B0322,
+V10B0323,time
+V10B0324,identifier paid
+V10B0325,other
+V10B0326,paid
+V10B0327,estimate
+V10B0328,paid
+V10B0329,other
+V10B0330,paid
+V10B0331,bill
+V10B0332,paid
+V10B0334,other
+V10B0335,paid identifier
+V10B0336,
+V10B0337,other
+V10B0338,
+V10B0339,
+V10B0340,paid
+V10B0341,other
+V10B0342,paid
+V10B0343,paid
+V10B0344,paid
+V10B0345,paid quantity
+V10B0346,bill quantity
+V10B0347,
+V10B0348,other
+V10B0349,paid
+V10B0350,paid
+V10B0351,
+V10B0352,other
+V10B0353,
+V10B0354,
+V10B0355,
+V10B0356,paid
+V10B0357,paid
+V10B0358,other
+V10B0359,paid
+V10B0360,quantity rate
+V10B0361,
+V10B0362,quantity paid
+V10B0363,paid
+V10B0364,paid time time
+V10B0365,other
+V10B0366,paid quantity
+V10B0367,
+V10B0368,paid
+V10B0369,bill quantity
+V10B0370,bill paid
+V10B0371,other
+V10B0372,paid identifier
+V10B0373,other
+V10B0374,paid
+V10B0375,bill other
+V10B0376,identifier identifier paid
+V10B0377,
+V10B0378,other
+V10B0379,
+V10B0380,paid
+V10B0381,
+V10B0382,paid
+V10B0383,paid
+V10B0384,paid bill
+V10B0385,identifier paid
+V10B0386,other
+V10B0387,other
+V10B0388,bill
+V10B0389,
+V10B0390,rate
+V10B0391,paid
+V10B0392,paid
+V10B0393,paid other
+V10B0394,paid
+V10B0395,paid
+V10B0396,
+V10B0397,paid bill
+V10B0398,
+V10B0399,estimate
+V10B0400,paid
+V10B0402,paid
+V10B0403,paid
+V10B0404,other
+V10B0405,estimate estimate
+V10B0406,paid
+V10B0407,paid
+V10B0408,paid
+V10B0409,paid
+V10B0410,paid identifier
+V10B0411,time time time paid
+V10B0412,
+V10B0413,paid
+V10B0414,other
+V10B0415,paid
+V10B0416,paid
+V10B0417,paid
+V10B0418,other
+V10B0420,
+V10B0421,other
+V10B0422,
+V10B0423,bill
+V10B0424,paid
+V10B0425,quantity rate
