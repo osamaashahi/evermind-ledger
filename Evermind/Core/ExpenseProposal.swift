@@ -8,6 +8,7 @@ struct ExpenseProposal: Equatable, Sendable {
     let currency: LedgerCurrency?
     let format: AmountFormat
     let entries: [ChatEntry]
+    var modelSuggested = false
 
     var pricedCount: Int { entries.compactMap(\.amount).count }
 
@@ -27,6 +28,10 @@ struct ExpenseProposal: Equatable, Sendable {
 extension ChatMessage {
     var proposal: ExpenseProposal? {
         guard state == .review else { return nil }
+        if let entry = prediction?.verifiedEntry(for: input) {
+            return ExpenseProposal(id: id, day: input.day, currency: currency, format: input.format,
+                                   entries: [entry], modelSuggested: true)
+        }
         let entries: [ChatEntry]
         switch ConversationParser.parse(input) {
         case .interpret:

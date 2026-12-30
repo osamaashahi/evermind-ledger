@@ -16,6 +16,7 @@ final class LedgerSession {
     private var store: LedgerStore?
     private var generation = 0
     @ObservationIgnored private let evaluationInterpreter: (any ExpenseInterpreter)?
+    @ObservationIgnored private let suggestionModel: (any SuggestionModel)?
     @ObservationIgnored private let timeout: Duration
     @ObservationIgnored private var attempts: [UUID: [Task<Void, Never>]] = [:]
     private(set) var backgroundFailure: String?
@@ -23,9 +24,11 @@ final class LedgerSession {
     // Only the evaluation harness opts into the historical automatic interpreter
     // pipeline. In the app, sending prose always stops at an editable draft.
     init(evaluationInterpreter: (any ExpenseInterpreter)? = nil,
+         suggestionModel: (any SuggestionModel)? = nil,
          timeout: Duration = .seconds(15),
          openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
         self.evaluationInterpreter = evaluationInterpreter
+        self.suggestionModel = evaluationInterpreter == nil ? suggestionModel : nil
         self.timeout = timeout
         self.openStore = openStore
     }
@@ -74,6 +77,7 @@ final class LedgerSession {
         case discardChat(UUID)
         case retryChat(UUID)
         case finishChat(UUID, UUID, [ChatEntry]?)
+        case finishSuggestion(UUID, UUID, V13Prediction?)
         case add(PurchaseDraft)
         case confirm(LedgerCurrency, prices: [UUID: String] = [:], overriding: LedgerCurrency? = nil)
         case setDefault(LedgerCurrency)
@@ -91,7 +95,8 @@ final class LedgerSession {
         switch change {
         case .send(let input):
             do {
-                next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil)
+                next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil,
+                                            suggest: suggestionModel != nil)
             } catch {
                 // A separate capture may already be durable. Make that receipt
                 // visible and keep its identity for Retry or Dismiss.
@@ -111,6 +116,8 @@ final class LedgerSession {
         case .finishChat(let id, let attempt, let entries):
             guard evaluationInterpreter != nil else { throw LedgerError.conflict }
             next = try await store.finishInterpretation(id, attempt: attempt, entries: entries)
+        case .finishSuggestion(let id, let attempt, let prediction):
+            next = try await store.finishSuggestion(id, attempt: attempt, prediction: prediction)
         case .add(let draft): next = try await store.submit(draft)
         case .confirm(let currency, let prices, let hint):
             next = try await store.confirmCurrency(currency, prices: prices, overriding: hint)
@@ -128,37 +135,49 @@ final class LedgerSession {
     /// Keep timers independent of the interpreter. A task group would wait
     /// for even a non-cooperative interpreter before the user could recover.
     private func reconcileAttempts(_ current: LedgerSnapshot) {
-        guard let interpreter = evaluationInterpreter else { return }
-        let live = Set(current.messages.compactMap(\.attempt))
+        let live = Set(current.messages.compactMap { $0.suggestionAttempt ?? $0.attempt })
         for id in Array(attempts.keys) where !live.contains(id) {
             attempts.removeValue(forKey: id)?.forEach { $0.cancel() }
         }
         for message in current.messages {
-            guard let attempt = message.attempt, attempts[attempt] == nil else { continue }
-            let work = Task { [weak self, interpreter, input = message.input] in
-                let proposals = try? await interpreter.interpret(input)
-                guard !Task.isCancelled else { return }
-                await self?.complete(input.id, attempt, proposals)
+            let input = message.input
+            if let attempt = message.suggestionAttempt, let suggestionModel {
+                start(attempt, onTimeout: .finishSuggestion(input.id, attempt, nil)) {
+                    let prediction = try? await suggestionModel.predict(input.text)
+                    return .finishSuggestion(input.id, attempt, prediction)
+                }
+            } else if let attempt = message.attempt, let evaluationInterpreter {
+                start(attempt, onTimeout: .finishChat(input.id, attempt, nil)) {
+                    let entries = try? await evaluationInterpreter.interpret(input)
+                    return .finishChat(input.id, attempt, entries)
+                }
             }
-            let timer = Task { [weak self, timeout, id = message.id] in
-                do { try await Task.sleep(for: timeout) } catch { return }
-                // Stop accepting this result before attempting a write. SQLite
-                // may be busy or full while recording the timeout.
-                work.cancel()
-                await self?.complete(id, attempt, nil)
-            }
-            attempts[attempt] = [work, timer]
         }
     }
 
-    private func complete(_ id: UUID, _ attempt: UUID, _ entries: [ChatEntry]?) async {
+    private func start(_ attempt: UUID, onTimeout: Change, operation: @escaping @MainActor () async -> Change) {
+        guard attempts[attempt] == nil else { return }
+        let work = Task { [weak self] in
+            let result = await operation()
+            guard !Task.isCancelled else { return }
+            await self?.complete(result, attempt: attempt)
+        }
+        let timer = Task { [weak self, timeout] in
+            do { try await Task.sleep(for: timeout) } catch { return }
+            work.cancel()
+            await self?.complete(onTimeout, attempt: attempt)
+        }
+        attempts[attempt] = [work, timer]
+    }
+
+    private func complete(_ result: Change, attempt: UUID) async {
         // Short database commits share this gate. Model work never holds it.
         while isBusy {
             do { try await Task.sleep(for: .milliseconds(10)) } catch { return }
         }
         guard !Task.isCancelled, attempts[attempt] != nil else { return }
         do {
-            try await apply(.finishChat(id, attempt, entries))
+            try await apply(result)
         } catch {
             guard !Task.isCancelled else { return }
             backgroundFailure = error.localizedDescription

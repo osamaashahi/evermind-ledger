@@ -22,10 +22,11 @@ extension LedgerStore {
         }
     }
 
-    func send(_ input: ChatInput, evaluateInterpreter: Bool = false) throws -> LedgerSnapshot {
+    func send(_ input: ChatInput, evaluateInterpreter: Bool = false,
+              suggest: Bool = false) throws -> LedgerSnapshot {
         try capture(input)
         return try database.transaction {
-            try process(message(input.id), evaluateInterpreter: evaluateInterpreter)
+            try process(message(input.id), evaluateInterpreter: evaluateInterpreter, suggest: suggest)
             return try readSnapshot()
         }
     }
@@ -36,11 +37,12 @@ extension LedgerStore {
     func recoverConversation() throws -> LedgerSnapshot {
         try database.transaction {
             try database.execute("UPDATE chat_messages SET state='review', attempt=NULL WHERE state='processing'", [])
+            try database.execute("UPDATE chat_messages SET suggestion_attempt=NULL WHERE suggestion_attempt IS NOT NULL", [])
             return try readSnapshot()
         }
     }
 
-    private func process(_ message: ChatMessage, evaluateInterpreter: Bool) throws {
+    private func process(_ message: ChatMessage, evaluateInterpreter: Bool, suggest: Bool) throws {
         guard message.state == .received else { return }
         switch ConversationParser.parse(message.input, known: try knownLabels()) {
         case .entries(let entries):
@@ -60,6 +62,26 @@ extension LedgerStore {
             try update(message.id, .processing, attempt: UUID())
         case .review, .interpret:
             try update(message.id, .review)
+            if suggest, V13Prediction.canSuggest(message.input) {
+                try database.execute("UPDATE chat_messages SET suggestion_attempt=? WHERE id=?",
+                                     [.id(UUID()), .id(message.id)])
+            }
+        }
+    }
+
+    /// Unlike the historical interpreter experiment, completing a V13 job
+    /// can only attach a suggestion. It cannot create a part or receipt.
+    func finishSuggestion(_ id: UUID, attempt: UUID, prediction: V13Prediction?) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(id)
+            guard original.state == .review, original.suggestionAttempt == attempt else { return try readSnapshot() }
+            var value = SQLValue.null
+            if !Task.isCancelled, let prediction, prediction.verifiedEntry(for: original.input) != nil {
+                value = try Self.json(prediction)
+            }
+            try database.execute("UPDATE chat_messages SET suggestion_attempt=NULL,v13_prediction=? WHERE id=?",
+                                 [value, .id(id)])
+            return try readSnapshot()
         }
     }
 
@@ -239,8 +261,10 @@ extension LedgerStore {
 
     private func update(_ id: UUID, _ state: ChatMessage.State, attempt: UUID? = nil,
                         query: SpendingQuery? = nil) throws {
-        try database.execute("UPDATE chat_messages SET state=?,attempt=?,query=? WHERE id=?",
-                             [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null,
+        try database.execute("""
+            UPDATE chat_messages SET state=?,attempt=?,query=?,suggestion_attempt=NULL,v13_prediction=NULL WHERE id=?
+            """,
+            [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null,
                               try query.map(Self.json) ?? .null, .id(id)])
     }
 
@@ -276,20 +300,25 @@ extension LedgerStore {
             parts[parent, default: []].append(part)
         }
         return try database.rows("""
-            SELECT m.id,m.input,coalesce(m.bound_code,''),c.scale,m.state,coalesce(m.attempt,''),coalesce(m.query,'')
+            SELECT m.id,m.input,coalesce(m.bound_code,''),c.scale,m.state,coalesce(m.attempt,''),coalesce(m.query,''),
+                   coalesce(m.suggestion_attempt,''),coalesce(m.v13_prediction,'')
             FROM chat_messages m LEFT JOIN currency c ON c.code=m.bound_code
             WHERE ?1 IS NULL OR m.id=?1 ORDER BY m.rowid
             """, key) { row in
             let input = try decoder.decode(ChatInput.self, from: Data(row.text(1).utf8))
             let code = try row.text(2)
             let query = try row.text(6)
+            let prediction = try row.text(8)
             guard let state = ChatMessage.State(rawValue: try row.text(4)), try input.id == row.id(0)
             else { throw LedgerError.damaged }
             return try ChatMessage(input: input,
                                    currency: code.isEmpty ? nil : LedgerCurrency(code: code, scale: Int(row.integer(3))),
                                    state: state, attempt: row.text(5).isEmpty ? nil : row.id(5),
                                    query: query.isEmpty ? nil : decoder.decode(SpendingQuery.self, from: Data(query.utf8)),
-                                   parts: parts[input.id] ?? [])
+                                   parts: parts[input.id] ?? [],
+                                   suggestionAttempt: row.text(7).isEmpty ? nil : row.id(7),
+                                   prediction: prediction.isEmpty ? nil :
+                                       try? decoder.decode(V13Prediction.self, from: Data(prediction.utf8)))
         }
     }
 }

@@ -60,6 +60,8 @@ struct ChatMessage: Equatable, Identifiable, Sendable {
     let attempt: UUID?
     let query: SpendingQuery?
     var parts: [ChatPart] = []
+    var suggestionAttempt: UUID?
+    var prediction: V13Prediction?
 
     var id: UUID { input.id }
     var unfinished: Bool { state == .received || state == .processing || state == .review }

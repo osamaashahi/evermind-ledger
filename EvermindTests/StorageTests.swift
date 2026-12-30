@@ -7,7 +7,7 @@ import XCTest
 final class StorageTests: XCTestCase {
     private let usd = LedgerCurrency(code: "USD", scale: 2)
     private let yen = LedgerCurrency(code: "JPY", scale: 0)
-    private let v4 = LedgerSchema.Migration(version: 4, sql: "CREATE INDEX test_v4 ON revisions(paid_day)")
+    private let v5 = LedgerSchema.Migration(version: 5, sql: "CREATE INDEX test_v5 ON revisions(paid_day)")
 
     private func temporaryStore() -> URL {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -257,7 +257,7 @@ final class StorageTests: XCTestCase {
         let before = try history(old)
         old.close()
         let migrated = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 3)
+        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 4)
         XCTAssertEqual(try history(migrated), before)
         let token = try migrated.strings("SELECT token FROM ledger_identity")
         XCTAssertEqual(token.first?.count, 32)
@@ -334,7 +334,7 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(try history(restored), before)
         restored.close()
         let retry = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 3)
+        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 4)
         XCTAssertEqual(try history(retry), before)
         retry.close()
     }
@@ -344,7 +344,7 @@ final class StorageTests: XCTestCase {
         let original = try SQLiteDatabase.open(at: file)
         let before = try history(original)
         original.close()
-        let migrations = LedgerSchema.migrations + [v4]
+        let migrations = LedgerSchema.migrations + [v5]
         var injected = false
         XCTAssertThrowsError(try SQLiteDatabase.open(at: file, migrations: migrations, beforeCommit: {
             injected = true
@@ -352,14 +352,14 @@ final class StorageTests: XCTestCase {
         }))
         XCTAssertTrue(injected)
         let restored = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 3)
-        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v4'"), 0)
+        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 4)
+        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v5'"), 0)
         XCTAssertEqual(try history(restored), before)
         restored.close()
         for _ in 0..<2 {
             let upgraded = try SQLiteDatabase.open(at: file, migrations: migrations)
-            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 4)
-            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v4'"), 1)
+            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 5)
+            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v5'"), 1)
             XCTAssertEqual(try history(upgraded), before)
             upgraded.close()
         }

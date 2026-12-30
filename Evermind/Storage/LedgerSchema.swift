@@ -233,7 +233,18 @@ enum LedgerSchema {
         END;
         """
 
-    static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3)]
+    // Suggestions have no operation ID. Only a review can own a pending
+    // attempt or a completed prediction, and never both.
+    static let v4 = """
+        ALTER TABLE chat_messages ADD COLUMN suggestion_attempt TEXT
+          CHECK (suggestion_attempt IS NULL OR state='review');
+        ALTER TABLE chat_messages ADD COLUMN v13_prediction TEXT
+          CHECK (v13_prediction IS NULL OR
+                 (state='review' AND suggestion_attempt IS NULL AND json_valid(v13_prediction)));
+        """
+
+    static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
+                             Migration(version: 4, sql: v4)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -290,6 +301,9 @@ enum LedgerSchema {
                 SELECT count(*) FROM sqlite_schema WHERE type = 'trigger' AND name IN (
                     'protect_message', 'keep_message', 'protect_part', 'keep_part')
                 """) == 4 else { throw LedgerError.unsupported }
+        }
+        if version >= 4 {
+            try database.script("SELECT suggestion_attempt,v13_prediction FROM chat_messages LIMIT 0;")
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0
