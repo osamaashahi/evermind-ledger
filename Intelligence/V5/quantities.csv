@@ -1,0 +1,519 @@
+id,label,text
+V5Q0001P,purchase,Two coffees for $8 altogether
+V5Q0001N,clarify,Two coffees $8 each
+V5Q0002P,purchase,Paid twelve dollars for both sandwiches
+V5Q0002N,clarify,Paid twelve dollars a sandwich for two sandwiches
+V5Q0003P,purchase,I got a bagel for 3.50
+V5Q0003N,clarify,I got 3 bagels at 3.50
+V5Q0004P,purchase,My three tacos came to nine bucks
+V5Q0004N,clarify,My three tacos were nine bucks apiece
+V5Q0005P,purchase,Latte and a mocha $11 total
+V5Q0005N,clarify,Latte and a mocha $11 a drink
+V5Q0006P,purchase,Bought six donuts for a grand total of $7
+V5Q0006N,clarify,Bought six donuts at $7 a dozen
+V5Q0007P,purchase,"4 muffins, spent 10"
+V5Q0007N,clarify,"4 muffins, 10 per pair"
+V5Q0008P,purchase,I paid a fiver for the whole box of cookies
+V5Q0008N,clarify,I paid a fiver a box for cookies
+V5Q0009P,purchase,$14 for the pair of breakfast wraps
+V5Q0009N,clarify,2 breakfast wraps @ $14
+V5Q0010P,purchase,"Bought a couple of iced teas, $6 for both"
+V5Q0010N,clarify,"Bought a couple of iced teas, $6 each"
+V5Q0011P,purchase,Dropped twenty on four slices and a soda
+V5Q0011N,clarify,Four slices at five bucks a slice and a soda
+V5Q0012P,purchase,"Pizza run, 2 pies for $32 total"
+V5Q0012N,clarify,"Pizza run, 2 pies $32 ea"
+V5Q0013P,purchase,My order of 12 wings cost $15
+V5Q0013N,clarify,My order of 12 wings cost $15 per six
+V5Q0014P,purchase,Spent eighteen dollars on two bowls of ramen
+V5Q0014N,clarify,"Two bowls of ramen, eighteen dollars a bowl"
+V5Q0015P,purchase,I paid $5 for one smoothie
+V5Q0015N,clarify,I paid $5 per smoothie
+V5Q0016P,purchase,3 juices came to £9
+V5Q0016N,clarify,3 juices at £9
+V5Q0017P,purchase,"Got a pint of beer, six quid"
+V5Q0017N,clarify,Got a few beers at six quid a pint
+V5Q0018P,purchase,I bought us both lunch for $27 all in
+V5Q0018N,clarify,I bought us lunch at $27 a head
+V5Q0019P,purchase,Dinner for four cost me 80
+V5Q0019N,clarify,Dinner for four at 80 per person
+V5Q0020P,purchase,My half of our two dinners was $24
+V5Q0020N,clarify,"I covered two dinners, $24 a plate"
+V5Q0021P,purchase,Brunch bill for the three of us was 63.20
+V5Q0021N,clarify,"Brunch for the three of us, 63.20 per guest"
+V5Q0022P,purchase,"Spent $16 on two burritos, eight each"
+V5Q0022N,clarify,"Two burritos, eight each"
+V5Q0023P,purchase,I got a $4 cup of soup
+V5Q0023N,clarify,I got soup at $4 a cup
+V5Q0024P,purchase,Paid $10 total for five samosas
+V5Q0024N,clarify,Paid $10 for every five samosas
+V5Q0025P,purchase,My dozen dumplings set me back twelve dollars
+V5Q0025N,clarify,I got a dozen dumplings at twelve dollars per half dozen
+V5Q0026P,purchase,$25 went on sushi for two
+V5Q0026N,clarify,"Sushi for two, $25 per diner"
+V5Q0027P,purchase,Takeout was $39 for all 3 entrees
+V5Q0027N,clarify,Takeout was $39 an entree x 3
+V5Q0028P,purchase,Picked up a $2 pretzel at the station
+V5Q0028N,clarify,"Picked up pretzels at the station, $2 each"
+V5Q0029P,purchase,Two cones just cost me seven dollars together
+V5Q0029N,clarify,Two cones just cost me seven dollars each
+V5Q0030P,purchase,Spent ten on the kids' three slushies
+V5Q0030N,clarify,Got the kids three slushies at ten a pop
+V5Q0031P,purchase,I paid 6.75 for my milkshake
+V5Q0031N,clarify,I paid 6.75 a shake for our milkshakes
+V5Q0032P,purchase,"Got a family meal for four, $42"
+V5Q0032N,clarify,Got meals for four at $42 per meal
+V5Q0033P,purchase,Bought one round of drinks for $35
+V5Q0033N,clarify,Bought a few rounds of drinks for $35 a round
+V5Q0034P,purchase,The three croissants cost me €8 in total
+V5Q0034N,clarify,The three croissants cost me €8 apiece
+V5Q0035P,purchase,£5 spent on a pair of sausage rolls
+V5Q0035N,clarify,2 sausage rolls £5 each
+V5Q0036P,purchase,I grabbed a $9 salad for lunch
+V5Q0036N,clarify,I grabbed salads for lunch at $9 a salad
+V5Q0037P,purchase,"Bought two snack packs, combined price $7"
+V5Q0037N,clarify,"Bought two snack packs, unit price $7"
+V5Q0038P,purchase,Paid a total of fourteen for three hot dogs
+V5Q0038N,clarify,Paid fourteen a dog for three hot dogs
+V5Q0039P,purchase,I ordered a large fries for 4 bucks
+V5Q0039N,clarify,I ordered fries for the group at 4 bucks a serving
+V5Q0040P,purchase,3 bowls of chili at $6 each came to $18
+V5Q0040N,clarify,3 bowls of chili at $6 each
+V5Q0041P,purchase,"Bananas 3 lbs, paid $4"
+V5Q0041N,clarify,"Bananas 3 lbs, $4/lb"
+V5Q0042P,purchase,Spent £2.40 on apples
+V5Q0042N,clarify,Bought apples priced at £2.40 a kilo
+V5Q0043P,purchase,Paid $8 for my 2 lb bag of pears
+V5Q0043N,clarify,Bought 2 lb of pears at $8/lb
+V5Q0044P,purchase,My bag of oranges weighed four pounds and cost six bucks
+V5Q0044N,clarify,Got four pounds of oranges at six bucks a pound
+V5Q0045P,purchase,I got a whole melon for $5
+V5Q0045N,clarify,I got melons for $5 each
+V5Q0046P,purchase,"Bought some peaches, came to $9.16"
+V5Q0046N,clarify,"Bought some peaches, $9.16 per kg"
+V5Q0047P,purchase,Two cartons of strawberries set me back $11
+V5Q0047N,clarify,Two cartons of strawberries at $11 a carton
+V5Q0048P,purchase,Berries were $4 each and I spent $12
+V5Q0048N,clarify,Berries were $4 each and I bought three packs
+V5Q0049P,purchase,Paid seven for a basket of plums
+V5Q0049N,clarify,Paid seven per basket for plums
+V5Q0050P,purchase,Three mangoes for a total of ₹120
+V5Q0050N,clarify,Three mangoes at ₹120
+V5Q0051P,purchase,"I bought a pineapple, $3.89"
+V5Q0051N,clarify,"I bought pineapples, $3.89 ea"
+V5Q0052P,purchase,"Tomatoes, just spent 4.20 for 2 kilos"
+V5Q0052N,clarify,"Tomatoes, 2 kilos at 4.20/kg"
+V5Q0053P,purchase,My potatoes cost me $6 for the sack
+V5Q0053N,clarify,My potatoes cost me $6 a sack
+V5Q0054P,purchase,Picked up 5 onions for $3 in all
+V5Q0054N,clarify,Picked up 5 onions at $3
+V5Q0055P,purchase,"Carrots at a dollar a bunch, spent three dollars"
+V5Q0055N,clarify,"Carrots at a dollar a bunch, got a few"
+V5Q0056P,purchase,Paid £1.80 for the two cucumbers together
+V5Q0056N,clarify,"Paid £1.80 per cucumber, got two"
+V5Q0057P,purchase,My four avocados came to 8
+V5Q0057N,clarify,My four avocados were 8 each
+V5Q0058P,purchase,Spent $7 on two heads of lettuce
+V5Q0058N,clarify,Picked up two heads of lettuce at $7 a head
+V5Q0059P,purchase,One bag of spinach $3
+V5Q0059N,clarify,Spinach bags 2 x $3
+V5Q0060P,purchase,My mushrooms weighed 250g and cost me €4
+V5Q0060N,clarify,I bought 250g of mushrooms at €4 per 100g
+V5Q0061P,purchase,I bought a dozen eggs for $5
+V5Q0061N,clarify,I bought eggs for $5 a dozen
+V5Q0062P,purchase,"Got two dozen eggs, $8 for the lot"
+V5Q0062N,clarify,"Got two dozen eggs, $8/doz"
+V5Q0063P,purchase,Milk $6 for both jugs
+V5Q0063N,clarify,Milk 2 jugs @ $6
+V5Q0064P,purchase,I spent four dollars on a gallon of milk
+V5Q0064N,clarify,I bought milk at four dollars a gallon
+V5Q0065P,purchase,Six yogurts totaled $9.30
+V5Q0065N,clarify,"Six yogurts, $9.30 per three"
+V5Q0066P,purchase,Bought two blocks of cheddar for $10 combined
+V5Q0066N,clarify,Bought two blocks of cheddar at $10 per block
+V5Q0067P,purchase,I paid 5.60 for half a pound of feta
+V5Q0067N,clarify,I bought half a pound of feta for 5.60 a pound
+V5Q0068P,purchase,My two tubs of butter cost £6 between them
+V5Q0068N,clarify,I got two tubs of butter priced at £6 each
+V5Q0069P,purchase,"Loaf of rye, paid $4.75"
+V5Q0069N,clarify,"Loaves of rye, $4.75 a loaf"
+V5Q0070P,purchase,Two baguettes together ran me €3
+V5Q0070N,clarify,Two baguettes at €3 apiece
+V5Q0071P,purchase,I spent 15 on three bags of rice
+V5Q0071N,clarify,I got three bags of rice for 15 per bag
+V5Q0072P,purchase,My 10 lb bag of flour was $8
+V5Q0072N,clarify,I got 10 lb of flour at $8 per 5 lb
+V5Q0073P,purchase,Bought sugar for $3 total
+V5Q0073N,clarify,Bought sugar for $3 a kilo
+V5Q0074P,purchase,"Oats 2 boxes, paid 7"
+V5Q0074N,clarify,Oats 2 boxes x 7
+V5Q0075P,purchase,"Picked up four cans of beans, total $5"
+V5Q0075N,clarify,Picked up four cans of beans at $5 a can
+V5Q0076P,purchase,Spent 12 bucks on 6 jars of sauce
+V5Q0076N,clarify,"Got 6 jars of sauce, 12 bucks per pair"
+V5Q0077P,purchase,I paid three pounds for a tin of tuna
+V5Q0077N,clarify,I paid three pounds a tin for tuna
+V5Q0078P,purchase,"Two frozen pizzas, $14 altogether"
+V5Q0078N,clarify,Two frozen pizzas @ $14 per pizza
+V5Q0079P,purchase,My six packs of noodles cost me $8
+V5Q0079N,clarify,My six packs of noodles were $8 a pack
+V5Q0080P,purchase,Bought a case of water for seven
+V5Q0080N,clarify,Bought water at seven a case
+V5Q0081P,purchase,I paid $18 for three six-packs of soda
+V5Q0081N,clarify,"I picked up three six-packs of soda, $18 per six-pack"
+V5Q0082P,purchase,Spent 26 on both bottles of wine
+V5Q0082N,clarify,Bought two bottles of wine at 26 a bottle
+V5Q0083P,purchase,Coffee beans 500g cost $12.50
+V5Q0083N,clarify,Coffee beans 500g priced $12.50/250g
+V5Q0084P,purchase,My two boxes of tea came out to $9
+V5Q0084N,clarify,My two boxes of tea were $9 per box
+V5Q0085P,purchase,I spent $20 on steaks at $10 a pound
+V5Q0085N,clarify,I bought steaks at $10 a pound
+V5Q0086P,purchase,"Chicken breast, 3 lbs for $15 total"
+V5Q0086N,clarify,"Chicken breast, 3 lbs $15 per lb"
+V5Q0087P,purchase,Paid $13.20 for a pound and a half of ground beef
+V5Q0087N,clarify,Got a pound and a half of ground beef at $13.20/lb
+V5Q0088P,purchase,I got two salmon fillets for a total of £11
+V5Q0088N,clarify,I got two salmon fillets for £11 each
+V5Q0089P,purchase,Shrimp cost me thirty for the whole kilo
+V5Q0089N,clarify,Bought three kilos of shrimp at thirty a kilo
+V5Q0090P,purchase,Paid $16 for the full deli order of eight ounces
+V5Q0090N,clarify,"Got eight ounces at the deli, $16 per pound"
+V5Q0091P,purchase,Bus ticket £3
+V5Q0091N,clarify,Bus tickets £3 ea
+V5Q0092P,purchase,Paid $8 for both fares
+V5Q0092N,clarify,2 fares at $8
+V5Q0093P,purchase,Spent 15 on train rides
+V5Q0093N,clarify,Train rides 15 per trip
+V5Q0094P,purchase,Two subway rides cost $6 total
+V5Q0094N,clarify,Two subway rides $6 each
+V5Q0095P,purchase,Cab home ran me twenty
+V5Q0095N,clarify,Cab home at two per mile
+V5Q0096P,purchase,I paid 45 for three taxis
+V5Q0096N,clarify,Three taxis at 45 a ride
+V5Q0097P,purchase,Airport shuttle $35 for two
+V5Q0097N,clarify,Airport shuttle for two $35 pp
+V5Q0098P,purchase,My ferry ticket cost €12
+V5Q0098N,clarify,My ferry tickets were €12 apiece
+V5Q0099P,purchase,"Bought day passes, spent $16"
+V5Q0099N,clarify,Bought day passes at $16 a day
+V5Q0100P,purchase,Round trip cost $90
+V5Q0100N,clarify,Round trip $90 each way
+V5Q0101P,purchase,Both flights cost me $350 together
+V5Q0101N,clarify,Two flights $350 per leg
+V5Q0102P,purchase,Paid sixty for my checked bags
+V5Q0102N,clarify,Checked two bags at sixty per bag
+V5Q0103P,purchase,2 seat upgrades totaled 48
+V5Q0103N,clarify,2 seat upgrades @ 48
+V5Q0104P,purchase,Paid $7 in tolls
+V5Q0104N,clarify,Paid $7 per toll
+V5Q0105P,purchase,Parking $12 for 3 hours
+V5Q0105N,clarify,Parking 3 hours $12/hr
+V5Q0106P,purchase,Spent five on metered parking
+V5Q0106N,clarify,Parked at five an hour
+V5Q0107P,purchase,Garage fee came to £18
+V5Q0107N,clarify,Garage fee £18 per day
+V5Q0108P,purchase,I spent $80 renting a car
+V5Q0108N,clarify,I rented a car for $80/day
+V5Q0109P,purchase,Van rental $150 all weekend
+V5Q0109N,clarify,Van rental all weekend $150 daily
+V5Q0110P,purchase,Bike rental cost me ten
+V5Q0110N,clarify,Rented bikes at ten each
+V5Q0111P,purchase,Two scooters came to $13
+V5Q0111N,clarify,Two scooters at $13 an hour
+V5Q0113P,purchase,"Gas 10 gal, paid 36"
+V5Q0113N,clarify,Gas 10 gal @ 3.60
+V5Q0114P,purchase,Petrol 30 litres cost £45
+V5Q0114N,clarify,Petrol 30 litres £1.50/litre
+V5Q0115P,purchase,Diesel bill was 68 euros
+V5Q0115N,clarify,Bought diesel at two euros a litre
+V5Q0116P,purchase,Paid $14 to charge the car
+V5Q0116N,clarify,Charged car at $0.40 per kWh
+V5Q0117P,purchase,Car wash $9
+V5Q0117N,clarify,Washed both cars $9 per car
+V5Q0118P,purchase,"Got four tires, $520 all in"
+V5Q0118N,clarify,Got four tires at $130 each
+V5Q0119P,purchase,Paid $40 for two wipers
+V5Q0119N,clarify,Two wipers x $40
+V5Q0120P,purchase,Spent $60 on bike repairs
+V5Q0120N,clarify,Bike repairs at $60 an hour
+V5Q0121P,purchase,Hotel $240 for both nights
+V5Q0121N,clarify,Hotel two nights $240 nightly
+V5Q0122P,purchase,I paid a hundred for my room
+V5Q0122N,clarify,I paid a hundred a night for my room
+V5Q0123P,purchase,Two rooms came to £180
+V5Q0123N,clarify,Two rooms at £180 per room
+V5Q0124P,purchase,Hostel stay cost me €50
+V5Q0124N,clarify,Hostel stay €50 per bed
+V5Q0125P,purchase,Camping was $45 for three days
+V5Q0125N,clarify,Camping three days $45/day
+V5Q0126P,purchase,Paid thirty for our boat ride
+V5Q0126N,clarify,Boat ride thirty a head
+V5Q0127P,purchase,Spent $25 on lockers
+V5Q0127N,clarify,Rented lockers $25 each
+V5Q0128P,purchase,Luggage storage cost $12
+V5Q0128N,clarify,Luggage storage $12 per suitcase
+V5Q0129P,purchase,Bought 3 maps for $9 total
+V5Q0129N,clarify,Bought 3 maps at $9
+V5Q0130P,purchase,"Got two travel pillows, spent 28"
+V5Q0130N,clarify,Got two travel pillows 28 ea
+V5Q0131P,purchase,Movie ticket 14 bucks
+V5Q0131N,clarify,Movie tix 14 bucks each
+V5Q0132P,purchase,Spent $30 on two seats
+V5Q0132N,clarify,2 seats @ $30
+V5Q0133P,purchase,Three concert tickets totaled $210
+V5Q0133N,clarify,Three concert tickets $210 apiece
+V5Q0134P,purchase,Paid £36 for four admissions
+V5Q0134N,clarify,Four admissions £36 per person
+V5Q0135P,purchase,Museum $22 for both of us
+V5Q0135N,clarify,Museum two adults $22 each
+V5Q0136P,purchase,I spent 50 at the zoo
+V5Q0136N,clarify,Zoo entry 50 a head
+V5Q0137P,purchase,Bowling cost $24 for three games
+V5Q0137N,clarify,Bowling three games $24/game
+V5Q0138P,purchase,Paid $15 for our skate rentals
+V5Q0138N,clarify,Skates rented at $15 a pair
+V5Q0139P,purchase,Pool table cost me eight
+V5Q0139N,clarify,Used the pool table at eight an hour
+V5Q0140P,purchase,Bought ten arcade tokens for $5 total
+V5Q0140N,clarify,Bought ten arcade tokens at $5 per five
+V5Q0141P,purchase,"Bought socks, $10 for three pairs"
+V5Q0141N,clarify,"Bought socks, three pairs $10/pair"
+V5Q0142P,purchase,Two shirts came to $38
+V5Q0142N,clarify,Two shirts @ $38
+V5Q0143P,purchase,One sweater £25
+V5Q0143N,clarify,2 sweaters £25 ea
+V5Q0144P,purchase,Paid forty for both scarves
+V5Q0144N,clarify,"Forty a scarf, bought two"
+V5Q0145P,purchase,Got jeans for $55
+V5Q0145N,clarify,Got jeans for $55 a pair
+V5Q0146P,purchase,"Bought three hats, spent 30"
+V5Q0146N,clarify,Bought three hats 30 each
+V5Q0147P,purchase,Gloves cost $9 for the pair
+V5Q0147N,clarify,Bought gloves at $9 per pair
+V5Q0148P,purchase,Spent $21 on kids' pajamas
+V5Q0148N,clarify,Got kids' pajamas at $21 a set
+V5Q0149P,purchase,My two belts totaled 32
+V5Q0149N,clarify,Two belts x 32
+V5Q0150P,purchase,Paid $18 for one cap
+V5Q0150N,clarify,Paid $18 apiece for caps
+V5Q0151P,purchase,"Got two dresses, $70 combined"
+V5Q0151N,clarify,Got two dresses priced $70 each
+V5Q0152P,purchase,Spent twenty on both hems
+V5Q0152N,clarify,Had two hems done at twenty each
+V5Q0153P,purchase,Paid 12 to clean three suits
+V5Q0153N,clarify,Cleaned three suits at 12 per suit
+V5Q0154P,purchase,Laundry $8 total for 2 loads
+V5Q0154N,clarify,Laundry 2 loads $8/load
+V5Q0155P,purchase,Dryer took $3
+V5Q0155N,clarify,Used dryer at $3 per cycle
+V5Q0156P,purchase,I bought soap for $5
+V5Q0156N,clarify,I bought soap for $5 a bar
+V5Q0157P,purchase,Paid £7 for both shampoos
+V5Q0157N,clarify,Bought two shampoos at £7 each
+V5Q0158P,purchase,Toothpaste 3 tubes cost 9
+V5Q0158N,clarify,Toothpaste 3 tubes @ 9
+V5Q0159P,purchase,I spent six on four toothbrushes
+V5Q0159N,clarify,Four toothbrushes at six each
+V5Q0160P,purchase,Two towels were $16 together
+V5Q0160N,clarify,Two towels $16 per towel
+V5Q0161P,purchase,"Bought sheets, paid 40"
+V5Q0161N,clarify,Bought sheets 40 per set
+V5Q0162P,purchase,Got a pillow for 15
+V5Q0162N,clarify,Got pillows at 15 a pop
+V5Q0163P,purchase,New curtains $60 for both panels
+V5Q0163N,clarify,New curtains 2 panels $60/panel
+V5Q0164P,purchase,Four chairs ran me $200
+V5Q0164N,clarify,Four chairs at $200 each
+V5Q0165P,purchase,Bought two lamps and paid $80
+V5Q0165N,clarify,Bought two lamps at $80
+V5Q0166P,purchase,Light bulbs $12 for all six
+V5Q0166N,clarify,Light bulbs 6 x $12
+V5Q0167P,purchase,Paid $10 for eight batteries
+V5Q0167N,clarify,Eight batteries at $10 per four
+V5Q0168P,purchase,I bought one $8 extension cord
+V5Q0168N,clarify,I bought extension cords at $8 each
+V5Q0169P,purchase,"Got two keys cut, spent $7"
+V5Q0169N,clarify,Got two keys cut for $7 per key
+V5Q0170P,purchase,Paint cost $68 for two gallons
+V5Q0170N,clarify,Paint two gallons $68/gal
+V5Q0171P,purchase,I paid 20 for some lumber
+V5Q0171N,clarify,I got lumber at 20 per board
+V5Q0172P,purchase,Six tiles set me back $24
+V5Q0172N,clarify,Six tiles at $24 each
+V5Q0173P,purchase,Bought carpet for £180
+V5Q0173N,clarify,Bought carpet for £18 per square metre
+V5Q0174P,purchase,Paid $36 for 12 feet of rope
+V5Q0174N,clarify,Bought 12 feet of rope at $3 a foot
+V5Q0175P,purchase,"Garden soil 3 bags, total 15"
+V5Q0175N,clarify,Garden soil 3 bags @ 15
+V5Q0176P,purchase,Spent eight dollars on seeds
+V5Q0176N,clarify,Got seeds at eight dollars a packet
+V5Q0177P,purchase,Two rose bushes cost $30 together
+V5Q0177N,clarify,Two rose bushes $30 ea
+V5Q0178P,purchase,I paid 12 for a bouquet
+V5Q0178N,clarify,I paid 12 a bouquet for flowers
+V5Q0179P,purchase,Three pots came to €21
+V5Q0179N,clarify,Three pots priced €21 each
+V5Q0180P,purchase,Bought mulch for $45 all up
+V5Q0180N,clarify,Bought mulch at $45 per yard
+V5Q0181P,purchase,One notebook $4
+V5Q0181N,clarify,Notebooks 3 x $4
+V5Q0182P,purchase,Paid six for a dozen pens
+V5Q0182N,clarify,Paid six per dozen for pens
+V5Q0183P,purchase,Four pencils cost me $2
+V5Q0183N,clarify,Four pencils at $2 apiece
+V5Q0184P,purchase,Got 100 copies for $10 total
+V5Q0184N,clarify,Got 100 copies at ten cents a page
+V5Q0185P,purchase,Printing bill $18
+V5Q0185N,clarify,Printing $0.18 per sheet
+V5Q0186P,purchase,Paid $5 to laminate two cards
+V5Q0186N,clarify,Laminated two cards at $5 each
+V5Q0187P,purchase,"Bought stamps, $14 altogether"
+V5Q0187N,clarify,Bought stamps at $14 per book
+V5Q0188P,purchase,Shipping came to £9
+V5Q0188N,clarify,Shipping £9 per parcel
+V5Q0189P,purchase,Spent $27 mailing three boxes
+V5Q0189N,clarify,Mailed three boxes for $27 a box
+V5Q0190P,purchase,Paid $12 for all five photos
+V5Q0190N,clarify,Five photos at $12 a print
+V5Q0191P,purchase,Haircuts for two kids totaled $40
+V5Q0191N,clarify,Haircuts for two kids $20 each
+V5Q0192P,purchase,I paid $60 for the whole massage
+V5Q0192N,clarify,I booked a massage at $60 an hour
+V5Q0193P,purchase,Two manicures came to thirty pounds
+V5Q0193N,clarify,Two manicures at thirty pounds a session
+V5Q0194P,purchase,Paid 45 for both appointments
+V5Q0194N,clarify,Two appointments at 45 a visit
+V5Q0195P,purchase,My dentist charged me $120 for both fillings
+V5Q0195N,clarify,My dentist charged me $120 per filling
+V5Q0196P,purchase,I spent $32 on four prescriptions
+V5Q0196N,clarify,I filled four prescriptions at $8 per prescription
+V5Q0197P,purchase,Vitamins came to 24 for two bottles
+V5Q0197N,clarify,Vitamins 2 bottles @ 24
+V5Q0198P,purchase,Picked up 3 boxes of bandages for $15 altogether
+V5Q0198N,clarify,"Picked up 3 boxes of bandages, $15 per box"
+V5Q0199P,purchase,I paid 90 to get both cats checked out
+V5Q0199N,clarify,Vet visit for two cats at 90 per cat
+V5Q0200P,purchase,"Two dog baths, $70 in total"
+V5Q0200N,clarify,Two dog baths at $70 a bath
+V5Q0201P,purchase,Dog walker got $45 for three walks
+V5Q0201N,clarify,Paid dog walker $15 a walk for three walks
+V5Q0202P,purchase,Paid sixty for pet sitting over the weekend
+V5Q0202N,clarify,Paid sixty a day for pet sitting over the weekend
+V5Q0203P,purchase,"Cat food 12 cans, $18 for all"
+V5Q0203N,clarify,Cat food 12 cans $1.50 each
+V5Q0204P,purchase,"Bought two bags of kibble, spent $64"
+V5Q0204N,clarify,Bought two bags of kibble $64/bag
+V5Q0205P,purchase,Dog treats cost me nine for the lot
+V5Q0205N,clarify,Bought dog treats priced at nine per pack
+V5Q0206P,purchase,Babysitter $80 for four hours
+V5Q0206N,clarify,Babysitter four hours $20/hr
+V5Q0207P,purchase,"I paid a sitter fifteen an hour, sixty in all"
+V5Q0207N,clarify,I paid a sitter fifteen an hour
+V5Q0208P,purchase,Daycare bill came to $300 this week
+V5Q0208N,clarify,Paid for daycare at $60 a day this week
+V5Q0209P,purchase,After school care cost me £50 for both kids
+V5Q0209N,clarify,After school care for two kids £50 per child
+V5Q0210P,purchase,I spent $100 on tutoring at $25 an hour
+V5Q0210N,clarify,I paid for tutoring at $25 an hour
+V5Q0211P,purchase,Two piano lessons totaled $90
+V5Q0211N,clarify,Two piano lessons $45 per lesson
+V5Q0212P,purchase,Got a block of five swim classes for $75
+V5Q0212N,clarify,Got five swim classes at $75 a class
+V5Q0213P,purchase,Yoga was ten a class and I paid thirty
+V5Q0213N,clarify,Yoga was ten a class and I took three
+V5Q0214P,purchase,Gym passes for us both came to 36
+V5Q0214N,clarify,Gym passes for two at 36 each
+V5Q0215P,purchase,I spent twelve on a day pass
+V5Q0215N,clarify,I bought day passes for twelve apiece
+V5Q0216P,purchase,Court hire cost £24 for two hours
+V5Q0216N,clarify,Court hire two hours £24 hourly
+V5Q0217P,purchase,Paid $48 for all four dance sessions
+V5Q0217N,clarify,"Paid $48 per dance session, went four times"
+V5Q0218P,purchase,I bought a $35 textbook
+V5Q0218N,clarify,I bought textbooks at $35 per book
+V5Q0219P,purchase,Three comics were $12 in all
+V5Q0219N,clarify,Three comics $12 each
+V5Q0220P,purchase,Used books cost me $9 for the stack
+V5Q0220N,clarify,Got used books at $9 a copy
+V5Q0221P,purchase,My library fines came to $3.50
+V5Q0221N,clarify,Paid library fines at fifty cents a day
+V5Q0222P,purchase,I paid $20 for two game downloads
+V5Q0222N,clarify,I got two game downloads at $20 a game
+V5Q0223P,purchase,Streaming cost me £30 for the full quarter
+V5Q0223N,clarify,Streaming for three months at £10 a month
+V5Q0224P,purchase,Spent 60 on a year of cloud storage
+V5Q0224N,clarify,Bought cloud storage for a year at 5 per month
+V5Q0225P,purchase,Phone bill was $80 for both lines
+V5Q0225N,clarify,Phone bill two lines $80 a line
+V5Q0226P,purchase,Data top up $15 for 3 GB
+V5Q0226N,clarify,Data top up 3 GB at $5 per GB
+V5Q0227P,purchase,"Bought a charger, $19.95"
+V5Q0227N,clarify,Bought chargers at $19.95 each
+V5Q0228P,purchase,Two USB cables ran me $14
+V5Q0228N,clarify,Two USB cables @ $14
+V5Q0229P,purchase,Paid 22 for a pair of earbuds
+V5Q0229N,clarify,Paid 22 a pair for earbuds
+V5Q0230P,purchase,New cases for our phones totaled $30
+V5Q0230N,clarify,"Got cases for both phones, $30 a case"
+V5Q0231P,purchase,Spent $55 on screen repairs
+V5Q0231N,clarify,Got screens fixed at $55 per screen
+V5Q0232P,purchase,"I paid 35 an hour for cleaning, 105 altogether"
+V5Q0232N,clarify,I paid 35 an hour for cleaning
+V5Q0233P,purchase,Cleaner charged £60 for the whole afternoon
+V5Q0233N,clarify,Cleaner charged £60 hourly for the afternoon
+V5Q0234P,purchase,Had all six windows cleaned for $90 total
+V5Q0234N,clarify,Had six windows cleaned at $15 per window
+V5Q0235P,purchase,Paid $110 for two lawn cuts
+V5Q0235N,clarify,Paid $55 per cut for two lawn cuts
+V5Q0236P,purchase,Snow removal was $75 for all three visits
+V5Q0236N,clarify,Snow removal three visits at $75 a visit
+V5Q0237P,purchase,Got the plumber out for $150 all in
+V5Q0237N,clarify,Got the plumber out at $150 an hour
+V5Q0238P,purchase,Electrician worked two hours and billed $180
+V5Q0238N,clarify,Electrician worked two hours at $90 an hour
+V5Q0239P,purchase,Paid the movers four hundred for the day
+V5Q0239N,clarify,Paid the movers a hundred per hour
+V5Q0240P,purchase,Storage unit rent came to $210 for three months
+V5Q0240N,clarify,Storage unit for three months $70/month
+V5Q0241P,purchase,I paid £24 in ticket fees for six seats
+V5Q0241N,clarify,Paid ticket fees of £4 a seat on six seats
+V5Q0242P,purchase,ATM fees totaled six dollars today
+V5Q0242N,clarify,ATM fees three dollars per withdrawal today
+V5Q0243P,purchase,Two transfers cost me $10 in fees
+V5Q0243N,clarify,Two transfers at $10 per transaction
+V5Q0244P,purchase,My delivery fees added up to eight
+V5Q0244N,clarify,Delivery fees on two orders at eight per order
+V5Q0245P,purchase,I tipped both drivers $12 between them
+V5Q0245N,clarify,I tipped both drivers $12 each
+V5Q0246P,purchase,2 pizzas $24 for the pair
+V5Q0246N,clarify,"2 pizzas $24 each or together, can't remember"
+V5Q0247P,purchase,Paid nine total for three drinks
+V5Q0247N,clarify,"Three drinks $9, unsure if that was for all three"
+V5Q0248P,purchase,I got four rolls for $6 in all
+V5Q0248N,clarify,"I got four rolls, $6 for one or all four?"
+V5Q0249P,purchase,Spent £20 on two lunch boxes
+V5Q0249N,clarify,"Two lunch boxes £20, maybe per box"
+V5Q0250P,purchase,Both rides together cost me 16
+V5Q0250N,clarify,"Two rides 16, could be each"
+V5Q0251P,purchase,Three bags of coffee came to $30
+V5Q0251N,clarify,"Three bags of coffee $30, not sure if per bag"
+V5Q0252P,purchase,Paid ten for both notebooks combined
+V5Q0252N,clarify,"Two notebooks ten, forgot if that's each"
+V5Q0253P,purchase,My two bouquets were $40 altogether
+V5Q0253N,clarify,"Two bouquets $40, each or total?"
+V5Q0254P,purchase,The six cupcakes were $18 for the whole order
+V5Q0254N,clarify,"Six cupcakes $18, might be per half dozen or per dozen"
+V5Q0255P,purchase,"Paid $4 each for two sodas, $8 total"
+V5Q0255N,clarify,Paid $4 each for two sodas
+V5Q0256P,purchase,Two meals at twelve each cost me twenty four
+V5Q0256N,clarify,Two meals at twelve each
+V5Q0257P,purchase,Spent twenty one on three tickets at seven each
+V5Q0257N,clarify,Three tickets at seven each
+V5Q0258P,purchase,"Paid 6 per hour, parking bill 18"
+V5Q0258N,clarify,Paid 6 per hour for parking
+V5Q0259P,purchase,The four rolls were a dollar each so I spent four
+V5Q0259N,clarify,The four rolls were a dollar each
+V5Q0260P,purchase,I bought three $5 gift cards and paid $15
+V5Q0260N,clarify,I bought three gift cards at $5 a card

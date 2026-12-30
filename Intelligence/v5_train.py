@@ -6,11 +6,11 @@ from pathlib import Path
 
 from dataset import LABELS
 from model import probabilities, scores
-from train import RESULTS, packed, publish, results, routing, top
+from train import RESULTS, publish, results, routing, top
 from v4_data import FOLLOWUP
 from v5_base import CONTROL, predict
 from v5_data import V5, development
-from v5_specialist import SPECIALIST, INDICES, predict as specialize
+from v5_specialist import EXPANDED, SPECIALIST, INDICES, predict as specialize
 
 RECIPE = V5 / "recipe.json"
 CUTOFFS = [i / 100 for i in range(10, 100)]
@@ -27,11 +27,22 @@ def pool(a, b, fraction, method):
                           for x, y in zip(a, b, strict=True)])
 
 
-def combine(lexical, retrained, specialist, recipe):
+def combine(lexical, retrained, initial, expanded, recipe):
     # Preserve probability mass for corrections, plans, refunds, denials and questions.
     base = pool(lexical, retrained, recipe["retrained"], recipe["method"])
     strength = recipe["specialist"]
     if strength:
+        specialist = expanded if recipe["expert"] == "expanded" else initial
+        if recipe["mode"] == "reduce":
+            # Only move mass away from purchase when a rival is better supported.
+            # Stronger disagreement moves more mass. Preserve all unrelated scores.
+            winner = max(range(len(specialist)), key=specialist.__getitem__)
+            if winner:
+                ratio = specialist[0] / specialist[winner]
+                transfer = strength * (1 - ratio) * base[0]
+                base[0] -= transfer
+                base[INDICES[winner]] += transfer
+            return base
         mass = sum(base[i] for i in INDICES)
         if mass > 0:
             conditional = [base[i] / mass for i in INDICES]
@@ -81,10 +92,13 @@ def select(dev, outputs):
     trials = []
     for method in ("linear", "log"):
         for independent in (0, .25, .50, .75, 1):
-            for specialist in (0, .2, .4, .6):
-                if method == "log" and specialist == 0 and independent in (0, 1):
-                    continue
-                recipe = dict(method=method, retrained=independent, specialist=specialist)
+            arms = [] if method == "log" and independent in (0, 1) else [("none", "none", 0)]
+            for expert in ("initial", "expanded"):
+                arms.extend((expert, "pool", beta) for beta in (.2, .4, .6))
+                arms.extend((expert, "reduce", beta) for beta in (.5, 1))
+            for expert, mode, weight in arms:
+                recipe = dict(method=method, retrained=independent, specialist=weight,
+                              expert=expert, mode=mode)
                 key, config, counts, correct = trial(dev, outputs, floors, recipe)
                 trials.append(dict(config=config, bySet=counts, correct=correct,
                                    shortfall=key[0], false=key[1], captured=-key[2]))
@@ -105,7 +119,8 @@ def main():
     retrained = predict(args.source, CONTROL, rows)
     lexical = json.loads(FOLLOWUP.read_bytes())
     specialist = json.loads(SPECIALIST.read_bytes())
-    outputs = {r.id: (scores(lexical, r.text), v, specialize(specialist, r.text))
+    expanded = json.loads(EXPANDED.read_bytes())
+    outputs = {r.id: (scores(lexical, r.text), v, specialize(specialist, r.text), specialize(expanded, r.text))
                for r, v in zip(rows, retrained, strict=True)}
     config, report = select(dev, outputs)
     print("Development floors", report["floors"])

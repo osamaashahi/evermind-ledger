@@ -14,14 +14,15 @@ from v5_specialist import fit, predict
 from v5_train import RECIPE, combine
 
 
-def train_specialists(rows, assignment, folder):
-    extra = specialist_pairs()
+def train_specialists(rows, assignment, folder, expanded):
+    extra = specialist_pairs(expanded)
+    name = "expanded" if expanded else "specialist"
     folder.mkdir(exist_ok=True, parents=True)
     for f in range(N_FOLDS):
         base = [r for r, i in zip(rows, assignment, strict=True) if i != f]
         test = [r for r, i in zip(rows, assignment, strict=True) if i == f]
         model = fit(base, extra)
-        path = folder / f"specialist-{f}.jsonl"
+        path = folder / f"{name}-{f}.jsonl"
         with path.open("w", encoding="utf-8", newline="\n") as stream:
             for r in test:
                 v = [round(x, 12) for x in predict(model, r.text)]
@@ -40,7 +41,7 @@ def load(folder, arm, rows, assignment):
             rid, *v = json.loads(line)
             if rid != r.id or rid in vectors:
                 raise ValueError(f"Holdout ID mismatch in {path.name}")
-            if arm == "specialist":
+            if arm in ("specialist", "expanded"):
                 if len(v) != 5:
                     raise ValueError("Expected five conditional scores")
                 validate(r, v + [0]*5)
@@ -54,11 +55,11 @@ def report(rows, assignment, folder):
     recipe = json.loads(RECIPE.read_bytes())
     output = dict(split=audit(rows, assignment), hashes={}, measures={}, paired={})
     vectors = {}
-    for arm in ("lexical", "independent", "specialist"):
+    for arm in ("lexical", "independent", "specialist", "expanded"):
         vectors[arm], files = load(folder, arm, rows, assignment)
         output["hashes"].update(files)
     vectors["v5"] = {r.id: combine(vectors["lexical"][r.id], vectors["independent"][r.id],
-                                    vectors["specialist"][r.id], recipe) for r in rows}
+                                    vectors["specialist"][r.id], vectors["expanded"][r.id], recipe) for r in rows}
     for fold in [*range(N_FOLDS), "pooled"]:
         name = str(fold)
         group = [r for r, i in zip(rows, assignment, strict=True) if fold in ("pooled", i)]
@@ -78,12 +79,13 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--train-specialists", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--expanded", action="store_true")
     args = parser.parse_args()
     rows = training_rows()
     assignment = folds(rows)
     audit(rows, assignment)
     if args.train_specialists:
-        train_specialists(rows, assignment, args.folder)
+        train_specialists(rows, assignment, args.folder, args.expanded)
         return
     data = report(rows, assignment, args.folder)
     publish(RESULTS / "v5_cv.json", results(data), args.check)

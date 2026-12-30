@@ -10,6 +10,7 @@ from v5_folds import training_rows
 
 V5 = ROOT / "V5"
 WRITERS = ("clauses", "compact", "spoken")
+ADDITIONAL = ("quantities", "mixtures", "settlement")
 
 
 def load(name):
@@ -29,9 +30,9 @@ def signatures(text):
     return canonical(text), tuple(tokens(text)), canonical(masked)
 
 
-def specialist_pairs():
+def specialist_pairs(expanded=False):
     pairs = []
-    for name in WRITERS:
+    for name in WRITERS + (ADDITIONAL if expanded else ()):
         rows = load(name)
         for a, b in zip(rows[::2], rows[1::2], strict=True):
             if (a.label != "purchase" or b.label == "purchase" or not a.id.endswith("P")
@@ -59,7 +60,7 @@ def audit():
     ids = {r.id for r in previous}
     seen = [set(keys) for keys in zip(*(signatures(r.text) for r in previous))]
     stats = {}
-    for k in ("unseen", "validation", *WRITERS):
+    for k in ("unseen", "validation", *WRITERS, *ADDITIONAL):
         rows = load(k)
         stats[k] = dict(Counter(r.label for r in rows))
         for row in rows:
@@ -69,7 +70,7 @@ def audit():
             ids.add(row.id)
             for key, group in zip(keys, seen, strict=True):
                 group.add(key)
-    return dict(training=len(base), supplement=len(specialist_pairs()), labels=stats)
+    return dict(training=len(base), supplement=len(specialist_pairs(True)), labels=stats)
 
 
 if __name__ == "__main__":

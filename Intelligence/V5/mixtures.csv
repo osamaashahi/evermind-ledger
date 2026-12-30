@@ -1,0 +1,493 @@
+id,label,text
+V5M0001P,purchase,Bought tea and a roll on my way in
+V5M0001N,clarify,Bought tea and a roll and got my bottle deposit back
+V5M0002P,purchase,$19 for a new charger today
+V5M0002N,clarify,"$19 for a new charger today, got $10 back for the old one"
+V5M0003P,purchase,"Picked up milk, bread and stamps"
+V5M0003N,clarify,"Picked up milk, bread and stamps, cashed a check too"
+V5M0004P,purchase,Paid 45 for the haircut with tip
+V5M0004N,clarify,Paid 45 for the haircut and got 20 in tips
+V5M0005P,purchase,"Groceries 62, pharmacy 15, both on debit"
+V5M0005N,clarify,"Groceries 62, pharmacy 15, move 80 to checking"
+V5M0006P,purchase,I got the tickets and booked a cab
+V5M0006N,clarify,I got the tickets and sold my spare pass
+V5M0007P,purchase,paid the gas bill after work
+V5M0007N,clarify,paid the gas bill after work and got paid for my shift
+V5M0008P,purchase,Bought a bike light for 8 and a lock for 16
+V5M0008N,clarify,"Bought a bike light for 8 and a lock for 16, take off yesterday's lock"
+V5M0009P,purchase,coffee 4 bagel 3
+V5M0009N,clarify,coffee 4 bagel 3 refund 2
+V5M0010P,purchase,I paid for dinner and parking downtown
+V5M0010N,clarify,I paid for dinner downtown and got reimbursed for parking
+V5M0011P,purchase,"Had to buy a new tire, 90 bucks"
+V5M0011N,clarify,"Had to buy a new tire, 90 bucks, borrowed 50 from my brother"
+V5M0012P,purchase,Paid rent and ordered takeout
+V5M0012N,clarify,Paid rent and loaned my neighbor 30
+V5M0013P,purchase,Snagged two used books after class
+V5M0013N,clarify,Snagged two used books and sold three after class
+V5M0014P,purchase,I spent 12 on flowers for the kitchen
+V5M0014N,clarify,"I spent 12 on flowers, change the vase to 9 too"
+V5M0015P,purchase,got lunch with my first paycheck
+V5M0015N,clarify,got my first paycheck and bought lunch
+V5M0016P,purchase,Paid 200 for lessons this month
+V5M0016N,clarify,Paid 200 for lessons and took 200 out of savings this month
+V5M0017P,purchase,Filled the tank then grabbed a soda
+V5M0017N,clarify,Filled the tank then got a refund on the car wash
+V5M0018P,purchase,Bought socks for 6 at the mall
+V5M0018N,clarify,Bought socks for 6 and exchanged the shirt for store credit
+V5M0019P,purchase,5 on the bus and 11 at the deli
+V5M0019N,clarify,"5 on the bus and 11 at the deli, erase the train fare"
+V5M0020P,purchase,I paid the vet from my regular account
+V5M0020N,clarify,I paid the vet and transferred 100 to my regular account
+V5M0021P,purchase,"lunch was 13, i paid cash"
+V5M0021N,clarify,"lunch was 13, i paid cash and my friend paid me back 6"
+V5M0022P,purchase,"Finally got my glasses, paid 140"
+V5M0022N,clarify,"Finally got my glasses, paid 140, insurance sent me 60"
+V5M0023P,purchase,Paid for two nights at the inn plus breakfast
+V5M0023N,clarify,"Paid for two nights at the inn, got the key deposit back"
+V5M0024P,purchase,I bought batteries and a torch before the storm
+V5M0024N,clarify,I bought batteries before the storm and returned the torch for cash
+V5M0025P,purchase,Spent 7 on fruit at the market
+V5M0025N,clarify,"Spent 7 on fruit, made 35 at my market stall"
+V5M0026P,purchase,Just grabbed a pastry for 3.50
+V5M0026N,clarify,Just grabbed a pastry for 3.50 and moved 5 into savings
+V5M0027P,purchase,I paid the plumber and picked up some sealant
+V5M0027N,clarify,I paid the plumber and got my landlord's reimbursement
+V5M0028P,purchase,My card went through for the train pass
+V5M0028N,clarify,"My card went through for the train pass, reverse that bus entry"
+V5M0029P,purchase,Got a refill and paid my copay
+V5M0029N,clarify,"Got a refill and paid my copay, refund from the clinic came in too"
+V5M0030P,purchase,spent 30 on yarn and 4 on needles
+V5M0030N,clarify,"spent 30 on yarn and 4 on needles, sold a scarf for 25"
+V5M0031P,purchase,I paid for the movie and snacks
+V5M0031N,clarify,I paid for the movie and my date sent me ten
+V5M0032P,purchase,"Ordered noodles, paid 17 including delivery"
+V5M0032N,clarify,"Ordered noodles, paid 17, remove the delivery charge from last night"
+V5M0033P,purchase,Chucked 20 in the tank on the way home
+V5M0033N,clarify,Chucked 20 in the tank and withdrew 40 on the way home
+V5M0034P,purchase,Bought paint with my birthday money
+V5M0034N,clarify,Got 50 for my birthday and bought paint
+V5M0035P,purchase,Paid 39 to renew my gym pass
+V5M0035N,clarify,Paid 39 to renew my gym pass and got 15 back on my old one
+V5M0036P,purchase,Grabbed a sandwich then bought a day pass
+V5M0036N,clarify,Grabbed a sandwich then moved 25 into my travel fund
+V5M0037P,purchase,I picked up my dry cleaning for 18
+V5M0037N,clarify,"I picked up my dry cleaning for 18, also fix my laundry entry to 8"
+V5M0038P,purchase,Paid the deposit on a wedding cake
+V5M0038N,clarify,Paid the deposit on a wedding cake and banked a wedding gift
+V5M0039P,purchase,Lunch and a paper cost me 10
+V5M0039N,clarify,Lunch and a paper cost me 10 and I won 5 on a scratcher
+V5M0040P,purchase,got boots on sale for 55
+V5M0040N,clarify,got boots on sale for 55 and a 20 refund on sandals
+V5M0041P,purchase,Ordered spare filters after payday
+V5M0041N,clarify,Pay landed and I ordered spare filters
+V5M0042P,purchase,Paid 25 for a cab to the airport
+V5M0042N,clarify,Paid 25 for a cab and lent my cousin 40 at the airport
+V5M0043P,purchase,I got cat litter and a bag of treats
+V5M0043N,clarify,"I got cat litter and a bag of treats, cancel my last pet food entry"
+V5M0044P,purchase,"Power bill paid, water too"
+V5M0044N,clarify,"Power bill paid, water company refunded me"
+V5M0045P,purchase,Bought a concert tee with cash
+V5M0045N,clarify,Bought a concert tee and sold my extra ticket for cash
+V5M0046P,purchase,Spent 14 at the bakery before my shift
+V5M0046N,clarify,Spent 14 at the bakery and earned 70 on my shift
+V5M0047P,purchase,"I covered the whole picnic shop, 32"
+V5M0047N,clarify,"I covered the whole picnic shop, 32, then everyone paid me back"
+V5M0048P,purchase,Car wash 12 and wax 6 on my card
+V5M0048N,clarify,"Car wash 12 and wax 6, paid 100 off my card too"
+V5M0049P,purchase,Bought a new case for my phone
+V5M0049N,clarify,"Bought a new case for my phone, mark the old case refunded"
+V5M0050P,purchase,I paid for a tuneup and two strings
+V5M0050N,clarify,I paid for a tuneup and got paid for a gig
+V5M0051P,purchase,the new desk cost me 85 delivered
+V5M0051N,clarify,the new desk cost me 85 delivered and i got 30 for my old one
+V5M0052P,purchase,Picked up a 9 dollar pizza for us
+V5M0052N,clarify,Picked up a 9 dollar pizza for us and sent my sister the money I owed
+V5M0053P,purchase,I bought a mat at the yoga studio
+V5M0053N,clarify,I bought a mat and the studio credited me for a canceled class
+V5M0054P,purchase,"Just paid my internet bill, 48"
+V5M0054N,clarify,"Just paid my internet bill, 48, move the phone bill to last week"
+V5M0055P,purchase,Paid for the ferry over and the bus back
+V5M0055N,clarify,Paid for the ferry over and got my bus fare back
+V5M0056P,purchase,I bought lunch with yesterday's tips
+V5M0056N,clarify,I bought lunch and collected yesterday's tips
+V5M0057P,purchase,ordered a jacket for 76 online
+V5M0057N,clarify,"ordered a jacket for 76 online, delete the duplicate shoe order"
+V5M0058P,purchase,Bought a coffee after paying for parking
+V5M0058N,clarify,Paid for parking and took out 60 at the ATM
+V5M0059P,purchase,I spent 10 on a sketchbook at school
+V5M0059N,clarify,I spent 10 on a sketchbook and got my grant money at school
+V5M0060P,purchase,"20 for a trim and 8 for shampoo, paid"
+V5M0060N,clarify,"20 for a trim, paid, and 8 back for shampoo"
+V5M0061P,purchase,Paid for the campsite and firewood
+V5M0061N,clarify,Paid for the campsite and put 50 aside for the next trip
+V5M0062P,purchase,Bought a used guitar for 110
+V5M0062N,clarify,"Bought a used guitar for 110, my uncle lent me 80"
+V5M0063P,purchase,I got a latte and a muffin at the station
+V5M0063N,clarify,I got a latte at the station and a refund for my delayed train
+V5M0065P,purchase,"Bag of rice 12, cooking oil 7, bought both"
+V5M0065N,clarify,"Bag of rice 12, cooking oil 7, bought both, change yesterday's rice to 10"
+V5M0066P,purchase,I paid to ship the parcel this morning
+V5M0066N,clarify,I paid to ship the parcel and the buyer paid me this morning
+V5M0067P,purchase,Spent 40 on seed and compost
+V5M0067N,clarify,"Spent 40 on seed and compost, made 15 selling seedlings"
+V5M0068P,purchase,Just bought a game for 22
+V5M0068N,clarify,Just bought a game for 22 and returned another for 18
+V5M0069P,purchase,I paid the babysitter then ordered burgers
+V5M0069N,clarify,I paid the babysitter then deposited a check
+V5M0070P,purchase,Went ahead and paid for the course
+V5M0070N,clarify,"Went ahead and paid for the course, work reimbursed half"
+V5M0071P,purchase,New chain and pedals cost me 36
+V5M0071N,clarify,"New chain and pedals cost me 36, undo the bike rental"
+V5M0072P,purchase,got ice cream after walking the dogs
+V5M0072N,clarify,got ice cream and got paid for walking the dogs
+V5M0073P,purchase,I bought a toolbox out of my savings
+V5M0073N,clarify,I pulled 90 out of savings and bought a toolbox
+V5M0074P,purchase,"Paid my share of rent, 700"
+V5M0074N,clarify,"Paid my share of rent, 700, and got my old security deposit back"
+V5M0075P,purchase,Bought a candle and a card for the party
+V5M0075N,clarify,"Bought a candle and a card, also gave my nephew 20 cash"
+V5M0076P,purchase,I spent 27 at the fish counter
+V5M0076N,clarify,"I spent 27 at the fish counter, correct the butcher bill to 17"
+V5M0077P,purchase,Got the oil changed for 44 today
+V5M0077N,clarify,Got the oil changed for 44 and a rebate check for 10 today
+V5M0078P,purchase,Paid for a replacement key at reception
+V5M0078N,clarify,Paid for a replacement key and got a room refund at reception
+V5M0079P,purchase,Bought a ticket for tonight's raffle
+V5M0079N,clarify,Bought a ticket and won 100 in tonight's raffle
+V5M0080P,purchase,Paid the tutor and bought exam prep books
+V5M0080N,clarify,Paid the tutor and transferred my allowance to savings
+V5M0081P,purchase,"laptop stand ordered and paid, 29"
+V5M0081N,clarify,"laptop stand ordered and paid, 29, take the mouse off my list of expenses"
+V5M0082P,purchase,Bought pretzels at the match for 6
+V5M0082N,clarify,Bought pretzels at the match for 6 and collected 25 from a bet
+V5M0083P,purchase,I paid the moving crew in cash
+V5M0083N,clarify,I paid the moving crew and my old landlord sent me cash
+V5M0084P,purchase,Picked up groceries on my way to the bank
+V5M0084N,clarify,Picked up groceries and deposited 300 at the bank
+V5M0085P,purchase,Paid 15 for the museum and 4 for a map
+V5M0085N,clarify,"Paid 15 for the museum, change the map price to 4"
+V5M0086P,purchase,bought a bass amp off a mate
+V5M0086N,clarify,bought a bass amp off a mate and lent him 10
+V5M0087P,purchase,I covered the taxi and the toll
+V5M0087N,clarify,I covered the taxi and got the toll money back
+V5M0088P,purchase,Paid for my annual subscription this morning
+V5M0088N,clarify,Paid for my annual subscription and got last month's fee refunded
+V5M0089P,purchase,Spent 9 on a smoothie after tutoring
+V5M0089N,clarify,Made 45 tutoring and spent 9 on a smoothie
+V5M0090P,purchase,I bought a kettle for our flat
+V5M0090N,clarify,I bought a kettle and my flatmate sent me their half
+V5M0091P,purchase,Got a bowl of soup for five bucks
+V5M0091N,clarify,"Got a bowl of soup for five bucks, also undo that coffee"
+V5M0092P,purchase,"Paid for the new blinds, 120"
+V5M0092N,clarify,"Paid for the new blinds, 120, and moved 200 to the house account"
+V5M0093P,purchase,I bought a tray of eggs with cash
+V5M0093N,clarify,I bought a tray of eggs and got 40 cash out
+V5M0094P,purchase,Just paid the dog groomer
+V5M0094N,clarify,Just paid the dog groomer and got my dog sitting money
+V5M0095P,purchase,I spent 18 on lunch and 3 on gum
+V5M0095N,clarify,"I spent 18 on lunch, remove the 3 for gum"
+V5M0096P,purchase,Got the kids new helmets for 50
+V5M0096N,clarify,Got the kids new helmets for 50 and sold the old ones for 12
+V5M0097P,purchase,paid for a locker at the pool
+V5M0097N,clarify,paid for a locker and got my swim lesson fee back
+V5M0098P,purchase,I picked up some tiles with my bonus money
+V5M0098N,clarify,My bonus came in and I picked up some tiles
+V5M0099P,purchase,Ordered and paid for the party food
+V5M0099N,clarify,"Ordered and paid for the party food, collected 10 from each guest"
+V5M0100P,purchase,Bought a charger before boarding
+V5M0100N,clarify,Bought a charger before boarding and exchanged 100 dollars for euros
+V5M0101P,purchase,"Dinner was 90 for three, I paid 25"
+V5M0101N,clarify,"Dinner was 90 for three, we split it unevenly"
+V5M0102P,purchase,"My half of the cab was 12, paid"
+V5M0102N,clarify,"Cab was 24, we each chipped in something"
+V5M0103P,purchase,I put 40 toward the group gift
+V5M0103N,clarify,We put 40 toward the group gift
+V5M0104P,purchase,"Paid my part of rent, 680"
+V5M0104N,clarify,Paid part of our 1800 rent with my roommates
+V5M0105P,purchase,I covered all 55 for brunch
+V5M0105N,clarify,We covered 55 for brunch between us
+V5M0106P,purchase,"The tickets were 120 together, 50 came from me"
+V5M0106N,clarify,"The tickets were 120 together, some came from me"
+V5M0107P,purchase,i paid for my slice of pizza
+V5M0107N,clarify,"we paid for the pizza together, 18 total"
+V5M0108P,purchase,My bit of the grocery run came to 31
+V5M0108N,clarify,"Our grocery run came to 81, we paid separately"
+V5M0109P,purchase,Paid 7 for my drinks at trivia
+V5M0109N,clarify,Drinks at trivia ran us 47 across several cards
+V5M0110P,purchase,I kicked in a tenner for gas
+V5M0110N,clarify,"We kicked in for gas, 35 all up"
+V5M0111P,purchase,"Hotel was 400, I took care of 150"
+V5M0111N,clarify,"Hotel was 400, I took care of some of it"
+V5M0112P,purchase,My share of utilities is paid
+V5M0112N,clarify,"Utilities paid, 135 between the housemates"
+V5M0113P,purchase,I got my own festival pass for 60
+V5M0113N,clarify,We got festival passes for 240 with different discounts
+V5M0114P,purchase,"Paid 22 each for the boat tour, me included"
+V5M0114N,clarify,"Paid 220 as a group for the boat tour, kids were cheaper"
+V5M0115P,purchase,I paid the full 72 for our takeout
+V5M0115N,clarify,Our takeout was 72 and we each paid for what we got
+V5M0116P,purchase,"My partner and I went in on a sofa, I paid 300"
+V5M0116N,clarify,My partner and I went in on an 800 sofa
+V5M0117P,purchase,I chipped in for flowers at work
+V5M0117N,clarify,"The team chipped in 60 for flowers at work, including me"
+V5M0118P,purchase,Of the 45 parking charge I paid 15
+V5M0118N,clarify,We split the 45 parking charge by hours stayed
+V5M0119P,purchase,Settled my 24 share of the bar tab
+V5M0119N,clarify,Settled the 95 bar tab across our cards
+V5M0120P,purchase,I paid for my part of the ski rental
+V5M0120N,clarify,"We shared a 110 ski rental bill, gear varied"
+V5M0121P,purchase,Cost me 38 to join the group lesson
+V5M0121N,clarify,The group lesson cost us 180 in total
+V5M0122P,purchase,I paid 4 of the 11 delivery fee
+V5M0122N,clarify,We divided the 11 delivery fee by order size
+V5M0123P,purchase,"My brother paid the rest, I spent 80 on the grill"
+V5M0123N,clarify,My brother and I bought a grill for 230 together
+V5M0124P,purchase,sent 16 for my portion of dinner
+V5M0124N,clarify,"sent my portion of our 63 dinner, we all ordered different stuff"
+V5M0125P,purchase,"I paid for both of us at the aquarium, 42"
+V5M0125N,clarify,We paid 42 between us at the aquarium
+V5M0126P,purchase,Paid 90 toward the cabin for the weekend
+V5M0126N,clarify,"The cabin cost us 540, we paid based on nights stayed"
+V5M0127P,purchase,I covered the 8 tip on our 50 meal and nothing else
+V5M0127N,clarify,I covered the tip on our 50 meal and part of the food
+V5M0128P,purchase,"My stall fee at the fair was 20, paid"
+V5M0128N,clarify,We shared a stall at the fair for 75 and split the fee somehow
+V5M0129P,purchase,I paid a 100 deposit for the band hire
+V5M0129N,clarify,Between us we put down 300 for the band hire
+V5M0130P,purchase,My end of the repair bill came to 65
+V5M0130N,clarify,"The repair bill came to 265, my landlord picked up part"
+V5M0131P,purchase,I bought my own round for 19
+V5M0131N,clarify,"Rounds came to 79, several of us paid"
+V5M0132P,purchase,I paid 14 for my part of the picnic
+V5M0132N,clarify,"We spent 54 on the picnic, some of that was mine"
+V5M0133P,purchase,"My sister and I bought a necklace together, 35 from me"
+V5M0133N,clarify,"My sister and I bought a necklace together, 95 total"
+V5M0134P,purchase,paid my own train fare
+V5M0134N,clarify,"our train fares were 77 combined, we paid our own"
+V5M0135P,purchase,I covered 11 out of 39 for sandwich trays
+V5M0135N,clarify,"We pooled cash for sandwich trays, 39 altogether"
+V5M0136P,purchase,"I split the fare evenly with a friend, 28 total"
+V5M0136N,clarify,"I split the fare with a friend based on distance, 28 total"
+V5M0137P,purchase,I paid 60 for my room at the hostel
+V5M0137N,clarify,"We spent 160 at the hostel, different room rates"
+V5M0138P,purchase,My contribution to the class supplies was 9
+V5M0138N,clarify,"We all contributed to the class supplies, 90 raised"
+V5M0139P,purchase,I paid for our bowling lane in full
+V5M0139N,clarify,Friends and I split the 66 lane fee by games played
+V5M0140P,purchase,I spent 30 of my own money on the party
+V5M0140N,clarify,"The party ran us 230, I covered a few things"
+V5M0141P,purchase,"We shared a van, my part was 47 and I paid it"
+V5M0141N,clarify,"We shared a van for 170, everyone paid a different amount"
+V5M0142P,purchase,I paid 28 on the family phone plan
+V5M0142N,clarify,We paid 128 on the family phone plan based on usage
+V5M0143P,purchase,"My lunch was 9 in a group order of 62, paid"
+V5M0143N,clarify,I paid for my lunch in a group order of 62
+V5M0144P,purchase,I pitched in 5 for office snacks
+V5M0144N,clarify,"We pitched in 25 for office snacks, not sure who put in what"
+V5M0145P,purchase,Paid my share at the salon
+V5M0145N,clarify,We paid 85 at the salon between the two of us
+V5M0146P,purchase,I paid 42 toward a shared tent
+V5M0146N,clarify,I paid toward a shared tent that cost 142
+V5M0147P,purchase,My share of the dog walker fee was 18
+V5M0147N,clarify,"We paid the dog walker 48, split by number of walks"
+V5M0148P,purchase,I paid for my half of a 40 cake
+V5M0148N,clarify,I paid for part of a 40 cake
+V5M0149P,purchase,"I booked and paid for the whole table, 200"
+V5M0149N,clarify,We booked a table for 200 and took turns paying deposits
+V5M0150P,purchase,That road trip cost me 85 in fuel
+V5M0150N,clarify,"That road trip cost us 185 in fuel, we alternated fill ups"
+V5M0151P,purchase,"I covered my library printing, 3"
+V5M0151N,clarify,"Our printing was 13, we paid by page"
+V5M0152P,purchase,I sent 75 for my share of the movers
+V5M0152N,clarify,"I sent my share of the 375 movers bill, based on how much stuff I had"
+V5M0153P,purchase,My part of the wine order was 32
+V5M0153N,clarify,"Wine order was 132 across four of us, different bottles"
+V5M0154P,purchase,Paid 27 for my food at the wedding lunch
+V5M0154N,clarify,We paid 270 for the wedding lunch on multiple cards
+V5M0155P,purchase,"We got a set of tools, I put in 20"
+V5M0155N,clarify,We got a set of tools for 100 and all put in something
+V5M0156P,purchase,My housemate and I paid 15 each for cleaning
+V5M0156N,clarify,"My housemate and I paid 35 for cleaning, uneven split"
+V5M0157P,purchase,I paid the whole 16 for the shared ride
+V5M0157N,clarify,"We paid 16 for the shared ride, each a different fare"
+V5M0158P,purchase,My part of the campsite fee is settled
+V5M0158N,clarify,"The 58 campsite fee is settled, each tent paid a portion"
+V5M0159P,purchase,I covered 100 of the plumber's 240 bill
+V5M0159N,clarify,I covered some of the plumber's 240 bill
+V5M0160P,purchase,I paid 8 toward our team's court booking
+V5M0160N,clarify,"Our team paid 48 for the court, regulars pitched in more"
+V5M0161P,purchase,The printer cost 150 and I paid a third
+V5M0161N,clarify,The printer cost 150 and I paid a portion
+V5M0162P,purchase,I put 6 in for the birthday balloons
+V5M0162N,clarify,We put 26 in for the birthday balloons between us
+V5M0163P,purchase,Paid 35 for my seat in the box
+V5M0163N,clarify,"We paid 235 for the box, seats priced differently"
+V5M0164P,purchase,I paid 13 for my order at the drive thru
+V5M0164N,clarify,"Our orders came to 43 at the drive thru, we split by item"
+V5M0165P,purchase,The new fence cost me 450 after splitting with next door
+V5M0165N,clarify,"The new fence cost 1450, split with next door by frontage"
+V5M0166P,purchase,I paid for my pottery supplies
+V5M0166N,clarify,"Our pottery supplies were 80, we paid according to what we used"
+V5M0167P,purchase,My cousin paid 40 and I paid 25 for the hamper
+V5M0167N,clarify,My cousin and I paid 65 for the hamper between us
+V5M0168P,purchase,I handled all 99 for the group's escape room
+V5M0168N,clarify,"We shared the 99 escape room fee, two people had vouchers"
+V5M0169P,purchase,"Paid off my portion of the fridge, 125"
+V5M0169N,clarify,"Paid off my portion of our 525 fridge, we contributed different amounts"
+V5M0170P,purchase,I gave 10 toward the teacher's gift card
+V5M0170N,clarify,Together we gave 110 toward the teacher's gift card
+V5M0171P,purchase,I covered 23 for my share of sushi
+V5M0171N,clarify,"Our sushi cost 83, everyone paid for their own plates"
+V5M0172P,purchase,My spot on the bus cost me 17
+V5M0172N,clarify,"We paid 117 for the bus, some of us got reduced fares"
+V5M0173P,purchase,Paid 50 to the band for my share of rehearsal space
+V5M0173N,clarify,We paid 250 for rehearsal space and split by hours used
+V5M0174P,purchase,I paid my cut of the garden supplies
+V5M0174N,clarify,Garden supplies came to 73 and we each paid for different bits
+V5M0175P,purchase,I covered the entire 36 water bill this time
+V5M0175N,clarify,"Water bill was 36 this time, we each covered some"
+V5M0177P,purchase,Sent 40 for piano lessons
+V5M0177N,clarify,Sent 40
+V5M0178P,purchase,$7 went on a sandwich
+V5M0178N,clarify,$7 went out
+V5M0179P,purchase,I paid the window cleaner this morning
+V5M0179N,clarify,I paid someone this morning
+V5M0181P,purchase,card payment 13.50 for a burger
+V5M0181N,clarify,card payment 13.50
+V5M0182P,purchase,Bought a notebook for 5 cash
+V5M0182N,clarify,5 cash paid
+V5M0183P,purchase,I handed over 60 for the bike repair
+V5M0183N,clarify,I handed over 60
+V5M0184P,purchase,Paid by phone for my parking
+V5M0184N,clarify,Paid by phone
+V5M0185P,purchase,that's 16 for the bus pass paid
+V5M0185N,clarify,that's 16 paid
+V5M0186P,purchase,The 28 was for a new mouse
+V5M0186N,clarify,The 28 was a payment
+V5M0187P,purchase,I settled the electric bill yesterday
+V5M0187N,clarify,I settled up yesterday
+V5M0188P,purchase,Twelve bucks on a paperback
+V5M0188N,clarify,Twelve bucks spent
+V5M0189P,purchase,I tapped my card for a 4 coffee
+V5M0189N,clarify,I tapped my card for 4
+V5M0190P,purchase,Just paid for the dog wash
+V5M0190N,clarify,Just paid for it
+V5M0191P,purchase,I sent over 80 for the lawn mowing
+V5M0191N,clarify,I sent over 80
+V5M0192P,purchase,Paid my dentist 95
+V5M0192N,clarify,Paid them 95
+V5M0193P,purchase,My debit card got charged 32 for bedding
+V5M0193N,clarify,My debit card got charged 32
+V5M0194P,purchase,"I bought a plant on the way back, 11"
+V5M0194N,clarify,I paid 11 on the way back
+V5M0195P,purchase,rent payment went through at last
+V5M0195N,clarify,payment went through at last
+V5M0196P,purchase,I spent the last 9 in my wallet on lunch
+V5M0196N,clarify,I spent the last 9 in my wallet
+V5M0198P,purchase,"Picked up a mop, cost me 14"
+V5M0198N,clarify,Cost me 14
+V5M0199P,purchase,I did pay the delivery fee last night
+V5M0199N,clarify,I did pay last night
+V5M0200P,purchase,Transferred 120 for a secondhand table
+V5M0200N,clarify,Transferred 120
+V5M0201P,purchase,I covered the 15 admission fee
+V5M0201N,clarify,I covered the 15
+V5M0202P,purchase,Paid in full for my new tires
+V5M0202N,clarify,Paid in full
+V5M0203P,purchase,Spent 30 online getting art prints
+V5M0203N,clarify,Spent 30 online
+V5M0204P,purchase,That was me paying for the plumber
+V5M0204N,clarify,That was me paying
+V5M0205P,purchase,I gave him 8 for the spare key
+V5M0205N,clarify,I gave him 8
+V5M0206P,purchase,Another 25 on groceries today
+V5M0206N,clarify,Another 25 out today
+V5M0207P,purchase,I paid cash for a bunch of tulips
+V5M0207N,clarify,I paid cash
+V5M0208P,purchase,Paid the 70 for swimming classes on Friday
+V5M0208N,clarify,Paid the 70 on Friday
+V5M0209P,purchase,My payment for the exam cleared
+V5M0209N,clarify,My payment cleared
+V5M0210P,purchase,Used the joint card for a 45 fan
+V5M0210N,clarify,Used the joint card for 45
+V5M0211P,purchase,I shelled out 200 for a roof patch
+V5M0211N,clarify,I shelled out 200
+V5M0212P,purchase,Just paid her for two hours of tutoring
+V5M0212N,clarify,Just paid her
+V5M0213P,purchase,Spent a tenner on a phone case
+V5M0213N,clarify,Spent a tenner
+V5M0214P,purchase,I made a payment of 55 for storage
+V5M0214N,clarify,I made a payment of 55
+V5M0215P,purchase,I paid upfront for the massage
+V5M0215N,clarify,I paid upfront
+V5M0216P,purchase,19 out of checking for cat litter
+V5M0216N,clarify,19 out of checking
+V5M0217P,purchase,"Paid for the ferry ride, no receipt"
+V5M0217N,clarify,"Paid, no receipt"
+V5M0218P,purchase,My 27 went to the locksmith
+V5M0218N,clarify,My 27 went to someone
+V5M0219P,purchase,paid 4 quid for chips at midnight
+V5M0219N,clarify,paid 4 quid at midnight
+V5M0220P,purchase,I sent the money for the cake
+V5M0220N,clarify,I sent the money
+V5M0221P,purchase,I used 33 of my cash to buy a backpack
+V5M0221N,clarify,I used 33 of my cash
+V5M0222P,purchase,That charge for 65 was my train fare
+V5M0222N,clarify,That charge for 65 was mine
+V5M0223P,purchase,I paid for a new screen in two installments
+V5M0223N,clarify,I paid in two installments
+V5M0224P,purchase,Spent about 50 on school shoes
+V5M0224N,clarify,Spent about 50
+V5M0225P,purchase,Paid 36 by bank transfer for a yoga mat
+V5M0225N,clarify,Paid 36 by bank transfer
+V5M0226P,purchase,I got charged 12 for the taxi ride
+V5M0226N,clarify,I got charged 12
+V5M0227P,purchase,I paid for the poster after class
+V5M0227N,clarify,I paid after class
+V5M0228P,purchase,Just dropped 100 on a winter coat
+V5M0228N,clarify,Just dropped 100
+V5M0229P,purchase,I paid that 23 for the laundry
+V5M0229N,clarify,I paid that 23
+V5M0230P,purchase,"Cash went to a haircut, 21"
+V5M0230N,clarify,"Cash went out, 21"
+V5M0231P,purchase,Paid online for my fishing license
+V5M0231N,clarify,Paid online
+V5M0232P,purchase,"It was 17 for a lamp shade, already paid"
+V5M0232N,clarify,"It was 17, already paid"
+V5M0233P,purchase,I put the new glasses on my card
+V5M0233N,clarify,I put it on my card
+V5M0234P,purchase,Yesterday's 39 payment was for a kettle
+V5M0234N,clarify,Yesterday's payment was 39
+V5M0235P,purchase,I spent 8 on a locker before work
+V5M0235N,clarify,I spent 8 before work
+V5M0236P,purchase,Paid the guide 20 for a walking tour
+V5M0236N,clarify,Paid 20 to that guy
+V5M0237P,purchase,I sent 11 through the app for noodles
+V5M0237N,clarify,I sent 11 through the app
+V5M0238P,purchase,debited 46 for my gym membership
+V5M0238N,clarify,debited 46
+V5M0239P,purchase,I paid for a map with loose change
+V5M0239N,clarify,I paid with loose change
+V5M0240P,purchase,I covered the cost of the concert tickets
+V5M0240N,clarify,I covered the cost
+V5M0241P,purchase,I paid 75 toward my new mattress
+V5M0241N,clarify,I paid 75 toward it
+V5M0242P,purchase,28.90 from my account for a phone bill
+V5M0242N,clarify,28.90 from my account
+V5M0243P,purchase,Just finished paying for the sofa
+V5M0243N,clarify,Just finished paying
+V5M0244P,purchase,I paid in euros for the museum pass
+V5M0244N,clarify,I paid in euros
+V5M0245P,purchase,The 6 I spent earlier was for ice
+V5M0245N,clarify,I spent 6 earlier
+V5M0246P,purchase,"Paid for a loaf and some butter, forgot how much"
+V5M0246N,clarify,"Paid, forgot how much"
+V5M0247P,purchase,My card went through for 10 at the car wash
+V5M0247N,clarify,My card went through for 10
+V5M0248P,purchase,I sent her the balance for the curtains
+V5M0248N,clarify,I sent her the balance
+V5M0249P,purchase,That 150 was me buying a used tablet
+V5M0249N,clarify,That 150 was me paying
+V5M0250P,purchase,"bought a pack of pens, 3.20 on debit"
+V5M0250N,clarify,3.20 paid on debit

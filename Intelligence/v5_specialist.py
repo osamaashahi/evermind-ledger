@@ -10,6 +10,7 @@ from model import probabilities
 from v5_data import V5
 
 SPECIALIST = V5 / "specialist.json"
+EXPANDED = V5 / "expanded.json"
 TARGETS = ("purchase", "clarify", "other_payer", "quote", "other")
 INDICES = tuple(LABELS.index(t) for t in TARGETS)
 C = range(len(TARGETS))
@@ -135,7 +136,8 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--expanded", action="store_true")
     args = parser.parse_args()
-    model = fit(training_rows(), specialist_pairs())
+    model = fit(training_rows(), specialist_pairs(args.expanded))
     print(len(model["weights"]), "specialist features")
-    publish(SPECIALIST, packed(model) + "\n", args.check)
+    publish(EXPANDED if args.expanded else SPECIALIST, packed(model) + "\n", args.check)

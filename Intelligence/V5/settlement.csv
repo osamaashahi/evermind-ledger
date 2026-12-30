@@ -1,0 +1,459 @@
+id,label,text
+V5X0001P,purchase,I picked up the tab for noodles tonight.
+V5X0001N,other_payer,Jan picked up the tab for my noodles tonight.
+V5X0002P,purchase,Had to shell out $60 to get my keys back.
+V5X0002N,other_payer,Dad shelled out $60 to get my keys back.
+V5X0003P,purchase,"I covered the cab home, 18 with tip."
+V5X0003N,other_payer,"The bride covered our cab home, 18 with tip."
+V5X0004P,purchase,Put the $9 coat check on my card.
+V5X0004N,other_payer,The $9 coat check went on Milo's card.
+V5X0005P,purchase,My sister drove so I sprang for lunch.
+V5X0005N,other_payer,I drove so my sister sprang for lunch.
+V5X0006P,purchase,I treated Lee to a $7 sundae.
+V5X0006N,other_payer,Lee treated me to a $7 sundae.
+V5X0007P,purchase,Parted with thirty bucks for a tow.
+V5X0007N,other_payer,My uncle forked over thirty bucks for the tow.
+V5X0008P,purchase,I footed the bill for all six rentals.
+V5X0008N,other_payer,The club footed the bill for all six rentals.
+V5X0009P,purchase,The locksmith took £75 off me.
+V5X0009N,other_payer,The locksmith took £75 off my landlord.
+V5X0010P,purchase,Used up my last few coins at the laundromat.
+V5X0010N,other_payer,Finn used his coins to wash my stuff too.
+V5X0011P,purchase,"I got the first round, came to 34."
+V5X0011N,other_payer,The first round was 34 and Jo got it.
+V5X0012P,purchase,I settled our campsite balance in cash.
+V5X0012N,other_payer,Our scout leader settled the campsite balance in cash.
+V5X0013P,purchase,My account got hit for the $15 key fee.
+V5X0013N,other_payer,My roommate got hit for the $15 key fee.
+V5X0014P,purchase,Dropped a fiver in the barber's tip jar.
+V5X0014N,other_payer,The guy ahead of me tipped the barber a fiver.
+V5X0015P,purchase,We ate out on my dime for once.
+V5X0015N,other_payer,We ate out on the company dime for once.
+V5X0016P,purchase,That broken window set me back $210.
+V5X0016N,other_payer,That broken window set the owner back $210.
+V5X0017P,purchase,Burned 800 of my points on a seat upgrade.
+V5X0017N,other_payer,Nan used 800 of her points to upgrade my seat.
+V5X0018P,purchase,"I bankrolled the team pizza order, $52."
+V5X0018N,other_payer,Our coach bankrolled the $52 team pizza order.
+V5X0019P,purchase,My debit card got charged twice for parking!
+V5X0019N,other_payer,They charged my date twice for parking!
+V5X0020P,purchase,Saw the dentist today and I paid the $45 copay.
+V5X0020N,other_payer,Mum paid my $45 copay at the dentist today.
+V5X0021P,purchase,I came through with the $12 for ice.
+V5X0021N,other_payer,Bo came through with the $12 for ice.
+V5X0022P,purchase,"My treat today, bought us two matinee tickets."
+V5X0022N,other_payer,"Two matinee tickets today, her treat."
+V5X0023P,purchase,I tapped my watch for the €3 tram fare.
+V5X0023N,other_payer,Pat tapped his watch for my €3 tram fare.
+V5X0024P,purchase,Just cleared my $90 bill at the vet.
+V5X0024N,other_payer,My brother cleared my $90 bill at the vet.
+V5X0025P,purchase,I fronted the entire $300 for the DJ.
+V5X0025N,other_payer,The best man fronted the entire $300 for the DJ.
+V5X0026P,purchase,Our neighbors came along and I bought their passes too.
+V5X0026N,other_payer,Our neighbors came along and bought our passes too.
+V5X0027P,purchase,I tipped the bellhop two dollars on the way up.
+V5X0027N,other_payer,I saw my boss tip the bellhop two dollars.
+V5X0028P,purchase,"Took the kids skating, all $48 came out of my pocket."
+V5X0028N,other_payer,Took the kids skating on Grandpa's $48.
+V5X0029P,purchase,I ponied up for the tire patch.
+V5X0029N,other_payer,The rental agency ponied up for the tire patch.
+V5X0030P,purchase,I paid for breakfast with a ten from my pocket.
+V5X0030N,other_payer,He pulled out a ten and paid for my breakfast.
+V5X0031P,purchase,Got the callout fee sorted with my own £40.
+V5X0031N,other_payer,The property manager paid the £40 callout fee for me.
+V5X0032P,purchase,They docked me $8 for staff lunch.
+V5X0032N,other_payer,The manager paid $8 a head for staff lunch.
+V5X0033P,purchase,I wound up buying everyone's bus fare.
+V5X0033N,other_payer,The guide wound up buying everyone's bus fare.
+V5X0034P,purchase,My phone plan renewed at 22 on my card.
+V5X0034N,other_payer,My phone plan renewed at 22 on Mom's card.
+V5X0035P,purchase,The sitter got $50 from me plus leftovers.
+V5X0035N,other_payer,I handled the leftovers and Sam paid the sitter $50.
+V5X0036P,purchase,"Forked out 16 for museum entry, no student discount."
+V5X0036N,other_payer,The school paid my 16 for museum entry.
+V5X0037P,purchase,The photographer cashed my $125 deposit check.
+V5X0037N,other_payer,The photographer cashed my aunt's $125 deposit check.
+V5X0038P,purchase,"I took care of the delivery charge, about six quid."
+V5X0038N,other_payer,The shop took care of the six quid delivery charge.
+V5X0039P,purchase,Coughed up $5 for a visitor badge.
+V5X0039N,other_payer,My host coughed up $5 for my visitor badge.
+V5X0040P,purchase,I swiped my card for both our haircuts.
+V5X0040N,other_payer,He swiped his card for both our haircuts.
+V5X0041P,purchase,I cashed in my voucher for a hot ham roll.
+V5X0041N,other_payer,A friend cashed in her voucher to get me a hot ham roll.
+V5X0042P,purchase,Had my boots resoled for $65 out of pocket.
+V5X0042N,other_payer,Work paid $65 to get my boots resoled.
+V5X0043P,purchase,Charged the €11 audio tour to my own room tab.
+V5X0043N,other_payer,The tour leader put my €11 audio tour on her tab.
+V5X0044P,purchase,I split a $28 check with Lou.
+V5X0044N,other_payer,Lou insisted on paying the whole $28 check.
+V5X0045P,purchase,Even after the subsidy I paid 110 for lessons.
+V5X0045N,other_payer,The charity covered all 110 for my lessons.
+V5X0046P,purchase,I stuck a dollar in the air pump.
+V5X0046N,other_payer,Somebody stuck a dollar in the air pump for me.
+V5X0047P,purchase,Used my bank app to pay the plumber 240.
+V5X0047N,other_payer,The landlord paid the plumber 240 while I watched.
+V5X0048P,purchase,"My turn to buy, there went $39 on bagels."
+V5X0048N,other_payer,"Their turn to buy, they spent $39 on bagels."
+V5X0049P,purchase,I sent the piano tuner his £80 via mobile.
+V5X0049N,other_payer,Gran sent the piano tuner his £80 via mobile.
+V5X0050P,purchase,Bought a race bib on my own dime this year.
+V5X0050N,other_payer,A sponsor bought my race bib this year.
+V5X0051P,purchase,I slipped the pianist a ten for that request.
+V5X0051N,other_payer,My date slipped the pianist a ten for my request.
+V5X0052P,purchase,"I financed the entire snack run, $26.50."
+V5X0052N,other_payer,The treasurer financed the entire $26.50 snack run.
+V5X0053P,purchase,Six dollars vanished from my toll tag on that bridge.
+V5X0053N,other_payer,The bridge took six dollars off my passenger's toll tag.
+V5X0054P,purchase,My gym took its annual 99 out this morning.
+V5X0054N,other_payer,My employer paid the annual 99 for my gym this morning.
+V5X0055P,purchase,Got a slice for myself and paid for one for him.
+V5X0055N,other_payer,He got a slice for himself and paid for mine too.
+V5X0056P,purchase,I handed over my last $20 for gas.
+V5X0056N,other_payer,The driver handed over her last $20 for gas.
+V5X0057P,purchase,Caved and paid the extra $4 for tracking.
+V5X0057N,other_payer,The seller paid the extra $4 for tracking.
+V5X0058P,purchase,I wrote the caterer a check for the last 600.
+V5X0058N,other_payer,My in-laws wrote the caterer a check for the last 600.
+V5X0059P,purchase,I ate the $30 rush charge myself.
+V5X0059N,other_payer,The client ate the $30 rush charge.
+V5X0060P,purchase,Stumped up £14 for our ferry crossing.
+V5X0060N,other_payer,My mate stumped up £14 for our ferry crossing.
+V5X0061P,purchase,I bought Dad a shave at his old barber.
+V5X0061N,other_payer,Dad bought me a shave at his old barber.
+V5X0062P,purchase,They ran my card for the $32 exam fee.
+V5X0062N,other_payer,They ran the union's card for my $32 exam fee.
+V5X0063P,purchase,Spent my own $8 on classroom chalk again.
+V5X0063N,other_payer,The principal bought me $8 worth of classroom chalk.
+V5X0064P,purchase,Put down a hundred in cash to reserve the hall.
+V5X0064N,other_payer,The couple put down a hundred in cash to reserve the hall.
+V5X0065P,purchase,I threw in $6 toward the party sub.
+V5X0065N,other_payer,The others covered my $6 share of the party sub.
+V5X0066P,purchase,I took my cousins bowling and paid for shoes too.
+V5X0066N,other_payer,My cousins took me bowling and paid for shoes too.
+V5X0067P,purchase,The garage debited my card 89 for an oil change.
+V5X0067N,other_payer,The fleet office paid 89 for my oil change.
+V5X0068P,purchase,"I shelled out for the whole bouquet, even the vase."
+V5X0068N,other_payer,"My sister bought the whole bouquet, even the vase."
+V5X0069P,purchase,I used my lunch credits for a $9 salad.
+V5X0069N,other_payer,Tess got me a $9 salad with her lunch credits.
+V5X0070P,purchase,"My share of the cleaning came to 40, paid up yesterday."
+V5X0070N,other_payer,The other tenants chipped in to pay my 40 for cleaning.
+V5X0071P,purchase,I covered the $2 corkage for each bottle.
+V5X0071N,other_payer,Our host picked up the $2 corkage for each bottle.
+V5X0072P,purchase,Bought my wife a day at the spa.
+V5X0072N,other_payer,My wife bought me a day at the spa.
+V5X0073P,purchase,"I paid my way into the fair, $13 cash."
+V5X0073N,other_payer,My grandpa paid $13 to get me into the fair.
+V5X0074P,purchase,Rang up $41 on my card for the team jerseys.
+V5X0074N,other_payer,Our captain put $41 on her card for the team jerseys.
+V5X0075P,purchase,I threw down twenty for late night tacos.
+V5X0075N,other_payer,The drummer threw down twenty for late night tacos.
+V5X0076P,purchase,I paid through the nose for overnight shipping.
+V5X0076N,other_payer,The vendor paid through the nose for overnight shipping.
+V5X0077P,purchase,I bought us both $5 raffle tickets.
+V5X0077N,other_payer,Someone at our table bought us both $5 raffle tickets.
+V5X0078P,purchase,I scanned the code and paid 27 for bike storage.
+V5X0078N,other_payer,I scanned the code but my partner paid the 27 for bike storage.
+V5X0079P,purchase,My check for the roof repair finally cleared.
+V5X0079N,other_payer,My landlord's check for the roof repair finally cleared.
+V5X0080P,purchase,I paid the dog walker out of my tip money.
+V5X0080N,other_payer,My flatmate paid the dog walker out of his tips.
+V5X0081P,purchase,Spent 25 on a car wash.
+V5X0081N,other,Spent 25 minutes washing the car.
+V5X0082P,purchase,I paid $45 for a piano lesson.
+V5X0082N,other,I got paid $45 for giving a piano lesson.
+V5X0083P,purchase,Sent my cousin $18 for the cake she baked to order.
+V5X0083N,other,Sent my cousin $18 for her birthday.
+V5X0084P,purchase,I bought this coat at a thrift sale.
+V5X0084N,other,I got this coat as a hand-me-down.
+V5X0085P,purchase,That new pass cost me 50 bucks.
+V5X0085N,other,Missing the pass cost me 50 yards.
+V5X0086P,purchase,I gave the porter a $5 tip.
+V5X0086N,other,A guest tipped me $5 for carrying bags.
+V5X0087P,purchase,Dropped $30 on dinner downtown.
+V5X0087N,other,Dropped $30 into my savings account before dinner.
+V5X0088P,purchase,Blew 12 bucks at the arcade.
+V5X0088N,other,Blew 12 minutes waiting for the arcade to open.
+V5X0089P,purchase,I paid the printer in full this morning.
+V5X0089N,other,My patience with the printer paid off this morning.
+V5X0090P,purchase,Laid out 60 for fresh paint.
+V5X0090N,other,Laid out 60 paint samples on the floor.
+V5X0091P,purchase,I shelled out $8 for two peaches and some honey.
+V5X0091N,other,My neighbor gave me two peaches and some honey.
+V5X0092P,purchase,"Paid for an hour of tutoring, 35 cash."
+V5X0092N,other,Earned 35 cash tutoring for an hour.
+V5X0093P,purchase,I wired $500 to secure my hotel booking.
+V5X0093N,other,I wired $500 to my own account ahead of the trip.
+V5X0094P,purchase,Put a quarter in the parking meter.
+V5X0094N,other,Put a quarter in my piggy bank.
+V5X0095P,purchase,I invested £70 in a better desk lamp.
+V5X0095N,other,I invested 70 minutes in fixing the desk lamp.
+V5X0096P,purchase,Paid twelve for a lift to town.
+V5X0096N,other,Got a lift to town at twelve.
+V5X0097P,purchase,My bank took $3 for the withdrawal.
+V5X0097N,other,I took $300 out at the bank.
+V5X0098P,purchase,I paid the artist 80 for my portrait.
+V5X0098N,other,The artist paid me 80 to sit for a portrait.
+V5X0099P,purchase,I bought the wedding gift online for $95.
+V5X0099N,other,We received a $95 wedding gift online.
+V5X0100P,purchase,I spent ten on a meditation class.
+V5X0100N,other,I spent ten minutes meditating after class.
+V5X0101P,purchase,Gave the busker a buck for my favorite tune.
+V5X0101N,other,Made a buck playing my favorite tune in the street.
+V5X0102P,purchase,Spent my last 40 credits on extra cloud storage.
+V5X0102N,other,Transferred my last 40 credits to my other account.
+V5X0103P,purchase,Just paid my $22 library fine.
+V5X0103N,other,Just paid a visit to the library.
+V5X0104P,purchase,I coughed up 16 for a bottle of syrup.
+V5X0104N,other,I coughed for 16 minutes after taking that syrup.
+V5X0105P,purchase,I bought a $50 card at the bookstore.
+V5X0105N,other,Someone gave me a $50 bookstore card.
+V5X0106P,purchase,Paid my trainer 90 for a session.
+V5X0106N,other,My trainer says all those sessions are paying off.
+V5X0107P,purchase,I sank $200 into the garden this week.
+V5X0107N,other,I sank 20 hours into the garden this week.
+V5X0108P,purchase,I settled my $55 dinner check by phone.
+V5X0108N,other,I deposited my $55 check by phone after dinner.
+V5X0109P,purchase,Dropped $15 on pastries for the office.
+V5X0109N,other,Dropped off pastries someone gave me at the office.
+V5X0110P,purchase,I paid cash for a 45 minute massage.
+V5X0110N,other,I spent 45 minutes practicing massage techniques.
+V5X0111P,purchase,The cleanup crew got $160 from me.
+V5X0111N,other,I got $160 for working on the cleanup crew.
+V5X0112P,purchase,"I paid a hefty price for this watch, $480."
+V5X0112N,other,I paid a hefty price for staying up to watch the game.
+V5X0113P,purchase,I bought myself a first aid kit for $21.
+V5X0113N,other,I won a $21 first aid kit in a drawing.
+V5X0114P,purchase,Sent 65 to the bakery for catering.
+V5X0114N,other,Received 65 from the bakery for my shift.
+V5X0115P,purchase,I paid the cabbie $28 on arrival.
+V5X0115N,other,I moved $28 from checking to my travel fund on arrival.
+V5X0116P,purchase,Ate up my last $9 buying lunch.
+V5X0116N,other,Lunch ate up my last 9 minutes of break.
+V5X0117P,purchase,Just bought two tickets to the play.
+V5X0117N,other,Just got two complimentary tickets to the play.
+V5X0118P,purchase,I forked over 14 for a new fork.
+V5X0118N,other,I forked over the soil for 14 minutes.
+V5X0119P,purchase,Paid $7 to get the pants hemmed.
+V5X0119N,other,Earned $7 hemming a pair of pants.
+V5X0120P,purchase,I tapped to pay $19 at the juice bar.
+V5X0120N,other,I got a $19 refund from the juice bar.
+V5X0121P,purchase,Paid 15 for the bike hire.
+V5X0121N,other,Spent 15 minutes on the bike.
+V5X0122P,purchase,I paid the lodge $200 to hold our dates.
+V5X0122N,other,The lodge returned my $200 deposit.
+V5X0123P,purchase,I bought a canvas tote with my last £6.
+V5X0123N,other,They tossed in a free canvas tote worth £6.
+V5X0124P,purchase,Gave my nephew $20 to mow the yard.
+V5X0124N,other,Gave my nephew $20 as a graduation gift.
+V5X0125P,purchase,I spent 32 on grooming the cat.
+V5X0125N,other,I spent 32 minutes grooming the cat.
+V5X0126P,purchase,I covered the $10 studio charge.
+V5X0126N,other,I got $10 for covering a studio shift.
+V5X0127P,purchase,Paid the entrance fee in coins.
+V5X0127N,other,Paid close attention to the entrance signs.
+V5X0128P,purchase,Handed the falafel guy a fiver for lunch.
+V5X0128N,other,Found a fiver in my jacket at lunch.
+V5X0129P,purchase,I paid by check for three hours of childcare.
+V5X0129N,other,I got my check for three hours of childcare.
+V5X0130P,purchase,I sent the cabin owner 75 for our stay.
+V5X0130N,other,I put 75 aside for our next cabin stay.
+V5X0131P,purchase,My card was debited 36 for linens.
+V5X0131N,other,My card was credited 36 for returned linens.
+V5X0132P,purchase,I treated myself to a $44 scarf.
+V5X0132N,other,I was given a $44 scarf for Christmas.
+V5X0133P,purchase,Spent nearly a hundred getting the sink fixed.
+V5X0133N,other,Spent nearly an hour trying to fix the sink.
+V5X0134P,purchase,I cashed in miles to buy a flight home.
+V5X0134N,other,I transferred miles between accounts for a flight home.
+V5X0135P,purchase,I paid 30 quid to hire a van.
+V5X0135N,other,I earned 30 quid hiring out my van.
+V5X0136P,purchase,Picked up a used easel for $12 cash.
+V5X0136N,other,Picked up a used easel from the free pile.
+V5X0137P,purchase,"Paid my monthly club dues, all $25 of them."
+V5X0137N,other,I've paid my dues working late at the club for years.
+V5X0138P,purchase,I put $60 toward the cost of the buffet.
+V5X0138N,other,I moved $60 between my accounts before the buffet.
+V5X0140P,purchase,I paid for my own flight with a $250 voucher.
+V5X0140N,other,I received a $250 flight voucher for the delay.
+V5X0141P,purchase,I paid my editor $120 to polish the draft.
+V5X0141N,other,My editor paid me $120 for the draft.
+V5X0142P,purchase,Lost $6 to service fees on that order.
+V5X0142N,other,Lost 6 minutes trying to track that order.
+V5X0143P,purchase,Bought jam for $4 at the market.
+V5X0143N,other,Made $4 selling jam at the market.
+V5X0144P,purchase,I gave the driver $12 for the airport run.
+V5X0144N,other,The driver gave me my $12 in change.
+V5X0145P,purchase,My card covered the $40 lab tests.
+V5X0145N,other,The lab refunded $40 to my card.
+V5X0146P,purchase,Spent 90 on a beginner pottery course.
+V5X0146N,other,Spent 90 minutes at my first pottery class.
+V5X0147P,purchase,I paid the cover to see my friend's band.
+V5X0147N,other,I got on the guest list for my friend's band.
+V5X0148P,purchase,Bought the little one a $10 savings book.
+V5X0148N,other,Transferred $10 to the little one's savings.
+V5X0149P,purchase,I paid for my flu shot at the pharmacy.
+V5X0149N,other,I got my free flu shot at the pharmacy.
+V5X0150P,purchase,I paid the choir £45 for concert tickets.
+V5X0150N,other,The choir paid me £45 to sing at the concert.
+V5X0151P,purchase,I spent a fortune on that driving test.
+V5X0151N,other,I spent ages preparing for that driving test.
+V5X0152P,purchase,I paid $100 for a family photo session.
+V5X0152N,other,I got a $100 family photo session as a gift.
+V5X0153P,purchase,Paid 20 for a replacement remote.
+V5X0153N,other,Spent 20 minutes looking for the remote.
+V5X0154P,purchase,Bought a bracelet with the $35 I had left.
+V5X0154N,other,Sold my old bracelet and got $35 for it.
+V5X0155P,purchase,I paid top dollar for a seat up front.
+V5X0155N,other,Being early paid off with a seat up front.
+V5X0156P,purchase,My account got dinged $11 for wire fees.
+V5X0156N,other,I wired $11 from checking to savings.
+V5X0157P,purchase,I paid £9 for a bunch of tulips.
+V5X0157N,other,Someone left me a bunch of tulips as a thank you.
+V5X0158P,purchase,Gave the server a $6 tip on my card.
+V5X0158N,other,Got a $6 tip on my last table.
+V5X0159P,purchase,I spent $17 at the climbing wall.
+V5X0159N,other,I spent 17 minutes on the climbing wall.
+V5X0160P,purchase,Just paid the $80 registration for my booth.
+V5X0160N,other,Just received $80 in sales from my booth.
+V5X0161P,purchase,I paid the roofer $900 for the patch.
+V5X0161N,quote,The roofer quoted me $900 for a patch.
+V5X0162P,purchase,My streaming renewal went through at 13.99.
+V5X0162N,quote,The renewal notice says 13.99 next month.
+V5X0163P,purchase,I put $45 down for the tattoo.
+V5X0163N,quote,The tattoo shop asks for $45 down.
+V5X0164P,purchase,I bought the last pair at half price.
+V5X0164N,quote,The last pair is still marked half price.
+V5X0165P,purchase,I bit the bullet and spent 180 on glasses.
+V5X0165N,quote,Glasses would run me 180 even with insurance.
+V5X0166P,purchase,They took £10 off my card to hold the table.
+V5X0166N,quote,They want £10 to hold a table.
+V5X0167P,purchase,Paid the extra six for priority boarding.
+V5X0167N,quote,Priority boarding is six extra according to the app.
+V5X0168P,purchase,I parted with $29 for a replacement filter.
+V5X0168N,quote,The replacement filter lists for $29.
+V5X0169P,purchase,"I settled up for the driving lessons, 240 total."
+V5X0169N,quote,Driving lessons should come to 240 total.
+V5X0170P,purchase,I just paid a locksmith $95 to come out.
+V5X0170N,quote,A locksmith gave me a $95 callout estimate.
+V5X0171P,purchase,Ended up paying four bucks per print.
+V5X0171N,quote,The sign says four bucks per print.
+V5X0172P,purchase,I shelled out for a second checked bag.
+V5X0172N,quote,They're asking a fortune for a second checked bag.
+V5X0173P,purchase,I handed over €7 to climb the tower.
+V5X0173N,quote,The tower admission board says €7.
+V5X0174P,purchase,My card got charged 85 for another year of hosting.
+V5X0174N,quote,My hosting provider offered another year for 85.
+V5X0175P,purchase,Broke down and bought a duvet for $62.
+V5X0175N,quote,I've got my eye on a $62 duvet.
+V5X0176P,purchase,I paid the $3 convenience fee at checkout.
+V5X0176N,quote,Checkout shows a $3 convenience fee before I confirm.
+V5X0177P,purchase,Just paid $50 for expedited passport processing.
+V5X0177N,quote,The passport office says expedited service costs $50.
+V5X0178P,purchase,I paid a tenner to get my knife sharpened.
+V5X0178N,quote,The sharpener reckons a tenner for my knife.
+V5X0179P,purchase,I snapped up that $70 desk on the spot.
+V5X0179N,quote,The seller's asking $70 for that desk.
+V5X0180P,purchase,My mechanic got $320 from me for brakes.
+V5X0180N,quote,The mechanic figures about $320 for brakes.
+V5X0181P,purchase,I ponied up $14 to rent a locker.
+V5X0181N,quote,Locker rentals start at $14.
+V5X0182P,purchase,The app charged me 8.50 for the ride home.
+V5X0182N,quote,The app estimates 8.50 for a ride home.
+V5X0183P,purchase,Bought the extended warranty for another 40.
+V5X0183N,quote,The extended warranty would add another 40.
+V5X0184P,purchase,I've paid off the $600 catering balance.
+V5X0184N,quote,The caterer's proposal comes to $600.
+V5X0185P,purchase,I paid $9 a head to get us into the zoo.
+V5X0185N,quote,Zoo entry is advertised at $9 a head.
+V5X0186P,purchase,Swiped my debit card for $24 worth of mulch.
+V5X0186N,quote,The nursery priced the mulch at $24 for me.
+V5X0187P,purchase,Spent a cool hundred getting the carpet steam cleaned.
+V5X0187N,quote,Steam cleaning the carpet could cost a hundred.
+V5X0188P,purchase,I paid the ferry operator $12 by phone.
+V5X0188N,quote,The ferry operator quoted $12 over the phone.
+V5X0189P,purchase,I exchanged 500 points for a large coffee.
+V5X0189N,quote,A large coffee takes 500 points on the rewards menu.
+V5X0190P,purchase,"I got my mirror replaced for £140, paid cash."
+V5X0190N,quote,They offered to replace my mirror for £140 cash.
+V5X0191P,purchase,My museum membership auto-renewed for $65.
+V5X0191N,quote,A renewal at the museum would be $65.
+V5X0192P,purchase,I just paid the $18 corkage on our wine.
+V5X0192N,quote,The restaurant lists an $18 corkage fee for wine.
+V5X0193P,purchase,I dropped 75 on a one way ticket.
+V5X0193N,quote,Cheapest one way ticket I can find is 75.
+V5X0194P,purchase,I paid up front for four sessions at $30 each.
+V5X0194N,quote,They offered four sessions at $30 each.
+V5X0195P,purchase,I paid for the $11 combo with my phone.
+V5X0195N,quote,Saw an $11 combo advertised on my phone.
+V5X0196P,purchase,"I bought the concert ticket, fees brought it to 58."
+V5X0196N,quote,The concert ticket would be 58 with fees.
+V5X0197P,purchase,Paid my stylist £40 to fix the color.
+V5X0197N,quote,My stylist says fixing the color should be £40.
+V5X0198P,purchase,I paid 150 to board the dogs for the weekend.
+V5X0198N,quote,The kennel gave me a weekend rate of 150.
+V5X0199P,purchase,My bank debited $27 for new checks.
+V5X0199N,quote,The bank charges $27 for a box of checks.
+V5X0200P,purchase,I paid the courier $16 on delivery.
+V5X0200N,quote,The courier calculator shows $16 for delivery.
+V5X0201P,purchase,That bowl of soup ran me nine bucks in the end.
+V5X0201N,quote,Nine bucks for soup on the menu seems steep.
+V5X0202P,purchase,Picked up a lens for 300 after haggling.
+V5X0202N,quote,The lowest he'll go on the lens is 300.
+V5X0203P,purchase,I tapped my card and paid the $2 transfer fare.
+V5X0203N,quote,The bus schedule lists a $2 transfer fare.
+V5X0204P,purchase,I spent $46 getting my suit pressed.
+V5X0204N,quote,Dry cleaner says $46 to press the suit.
+V5X0205P,purchase,I bought a day pass for the pool.
+V5X0205N,quote,The pool has day passes for sale.
+V5X0206P,purchase,"Paid for the oil delivery, 410 all in."
+V5X0206N,quote,They estimated 410 all in for oil delivery.
+V5X0207P,purchase,I let them charge the $25 setup fee and it went through.
+V5X0207N,quote,There's a $25 setup fee in the draft contract.
+V5X0208P,purchase,Spent 23 on fresh flowers at the station.
+V5X0208N,quote,The station florist has bouquets starting at 23.
+V5X0209P,purchase,Paid £8 to leave my suitcase at reception.
+V5X0209N,quote,Reception told me suitcase storage would be £8.
+V5X0210P,purchase,I shelled out the $90 for a rush translation.
+V5X0210N,quote,I got a $90 quote for a rush translation.
+V5X0211P,purchase,I paid 55 to renew my license online.
+V5X0211N,quote,The website puts license renewal at 55.
+V5X0212P,purchase,I paid the piano mover $135 by check.
+V5X0212N,quote,Moving the piano is looking like $135.
+V5X0213P,purchase,Treated myself to the €20 tasting flight.
+V5X0213N,quote,The tasting flight is €20 on the wine list.
+V5X0214P,purchase,I bought a bike lock for $32 including tax.
+V5X0214N,quote,That bike lock comes to $32 in my cart.
+V5X0215P,purchase,They charged my wallet $4 to unlock the scooter.
+V5X0215N,quote,The app says unlocking the scooter will cost $4.
+V5X0216P,purchase,I finally coughed up $50 for the repair kit.
+V5X0216N,quote,The repair kit has a $50 price tag.
+V5X0217P,purchase,I paid the electrician's minimum of 120.
+V5X0217N,quote,The electrician quoted a minimum of 120.
+V5X0218P,purchase,I settled the $49 charge for extra data.
+V5X0218N,quote,My carrier is offering extra data for $49.
+V5X0219P,purchase,Bought the floor model for a third off.
+V5X0219N,quote,They'd let me have the floor model for a third off.
+V5X0220P,purchase,"I paid my share of the charter, $88."
+V5X0220N,quote,My share of the charter would work out to $88.
+V5X0221P,purchase,Paid a dollar to print my boarding pass.
+V5X0221N,quote,The kiosk says a dollar per boarding pass.
+V5X0222P,purchase,I plunked down 200 for a refurbished phone.
+V5X0222N,quote,Refurbished phones start around 200 there.
+V5X0223P,purchase,The cleaner took 35 cash from me for the oven.
+V5X0223N,quote,The cleaner thinks the oven will be about 35 cash.
+V5X0224P,purchase,I used my store credit to buy the $14 charger.
+V5X0224N,quote,That charger would use up $14 of my store credit.
+V5X0225P,purchase,Forked out £95 for the early train.
+V5X0225N,quote,The fare finder shows £95 for the early train.
+V5X0226P,purchase,I paid 19 for express alterations on my skirt.
+V5X0226N,quote,The tailor quoted 19 for express alterations on my skirt.
+V5X0227P,purchase,I spent $10 to add a guest to my booking.
+V5X0227N,quote,Adding a guest to my booking would cost $10.
+V5X0228P,purchase,"I paid by the hour for rehearsal space, 60 total."
+V5X0228N,quote,The rehearsal space estimate totals 60 at the hourly rate.
+V5X0229P,purchase,I bought the $5 insurance when I checked out.
+V5X0229N,quote,There's an option for $5 insurance at checkout.
+V5X0230P,purchase,Took the deal and paid $150 for six months of classes.
+V5X0230N,quote,Their latest deal is $150 for six months of classes.
