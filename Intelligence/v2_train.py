@@ -14,7 +14,7 @@ WEIGHTS = ASSETS / "IntentV2.json"
 GRID = [x / 100 for x in range(35, 100, 5)] + [0.98, 0.99, 0.999]
 
 
-def robust_fit(old, new, *, dropout, repeats, common=None, seed=2319):
+def robust_fit(old, new, *, dropout, repeats, common=None, seed=2319, ranking=None):
     # Each of the 810 synthetic seed families already contributes six rows.
     # Blend new independent wording more heavily than an individual slot fill.
     rows = old + new
@@ -25,6 +25,11 @@ def robust_fit(old, new, *, dropout, repeats, common=None, seed=2319):
     examples = [([(index[k], v) for k, v in sorted(x.items()) if k in index], LABELS.index(r.label))
                 for x, r in zip(source, rows, strict=True)]
     order = list(range(len(old))) + list(range(len(old), len(rows))) * repeats
+    # An optional V4 training objective adds pairwise ranking updates.
+    # Earlier experiments have no extra positions or changes to their RNG.
+    if ranking:
+        pairs = ranking(rows, examples)
+        order += list(range(len(rows), len(rows) + len(pairs))) * repeats
     weights = [[0.0] * len(LABELS) for _ in names]
     bias = [0.0] * len(LABELS)
     avg = [[0.0] * len(LABELS) for _ in names]
@@ -33,6 +38,9 @@ def robust_fit(old, new, *, dropout, repeats, common=None, seed=2319):
     for epoch in range(8):
         rng.shuffle(order)
         for pos in order:
+            if pos >= len(rows):
+                pairs[pos - len(rows)](weights, rng, dropout, epoch)
+                continue
             active, target = examples[pos]
             if dropout:
                 active = [(i, x) for i, x in active if rng.random() >= dropout]
