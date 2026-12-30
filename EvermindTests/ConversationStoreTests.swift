@@ -259,7 +259,7 @@ final class ConversationStoreTests: XCTestCase {
         XCTAssertEqual(review.messages.first?.state, .review)
         XCTAssertTrue(review.pending.isEmpty && review.knownNames.isEmpty)
         let draft = PurchaseDraft(id: UUID(), item: "Milk powder", amount: "500", format: format, paidDay: day)
-        _ = try await store.review(first.id, drafts: [draft])
+        _ = try await store.review(first.id, items: [.priced(draft)])
         _ = try await store.confirmCurrency(usd)
         await store.close()
         let reopened = try LedgerStore(url: file)

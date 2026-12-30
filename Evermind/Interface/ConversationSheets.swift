@@ -87,7 +87,7 @@ struct MessageReviewSheet: View {
         self.ledger = ledger
         self.message = message
         let entries = message.proposal?.entries.map { suggestion in
-            ReviewEntry(day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
+            ReviewEntry(source: suggestion, day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
                         format: suggestion.amount == nil ? AmountFormat() : message.input.format)
         }
         _entries = State(initialValue: entries ?? [ReviewEntry(day: message.input.day)])
@@ -119,6 +119,10 @@ struct MessageReviewSheet: View {
                             Text(currency.code).font(.subheadline.bold()).foregroundStyle(.secondary)
                         }
                     }
+                    if entry.canWait(on: message.input.day) {
+                        Text("Leave this price blank to add it later.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     if entry.format != AmountFormat(), let currency = message.currency,
                        let minor = try? entry.format.minorUnits(entry.amount, currency: currency) {
                         LabeledContent("To record", value: "\(currency.code) \(currency.formatted(minor))")
@@ -140,8 +144,9 @@ struct MessageReviewSheet: View {
                 }
             }
             if entries.count > 1,
-               let total = try? AmountFormat.total(entries.map { ($0.amount, $0.format) }, currency: message.currency) {
-                LabeledContent("Total", value: total).font(.headline).monospacedDigit()
+               let total = try? AmountFormat.total(priced.map { ($0.amount, $0.format) }, currency: message.currency) {
+                LabeledContent(priced.count == entries.count ? "Total" : "Subtotal", value: total)
+                    .font(.headline).monospacedDigit()
                     .accessibilityIdentifier("reviewTotal")
             }
             Button {
@@ -160,13 +165,28 @@ struct MessageReviewSheet: View {
         }
     }
 
+    private var priced: [ReviewEntry] {
+        entries.filter { !$0.canWait(on: message.input.day) }
+    }
+
     private var buttonTitle: String {
+        if priced.isEmpty { return "Add price later" }
         if message.currency == nil { return "Continue to currency" }
-        return entries.count == 1 ? "Save expense" : "Save \(entries.count) expenses"
+        return priced.count == 1 ? "Save expense" : "Save \(priced.count) expenses"
     }
 
     private func review() throws -> LedgerSession.Change {
-        let drafts = try entries.map { entry in
+        if let proposal = message.proposal, proposal.entries.count == entries.count,
+           zip(proposal.entries, entries).allSatisfy({ source, entry in
+               source.item == entry.item && (source.amount ?? "") == entry.amount &&
+                   (source.amount == nil || entry.format == proposal.format) && entry.day == proposal.day
+           }) {
+            return .confirmProposal(proposal)
+        }
+        let items = try entries.map { entry -> ReviewedExpense in
+            if let source = entry.source, entry.canWait(on: message.input.day) {
+                return .unpriced(source)
+            }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
                                       amount: entry.amount, format: entry.format, paidDay: entry.day)
             if let currency = message.currency {
@@ -174,23 +194,21 @@ struct MessageReviewSheet: View {
             } else {
                 try draft.validate()
             }
-            return draft
+            return .priced(draft)
         }
-        // Opening Edit and saving unchanged keeps the source spans and any
-        // explicitly typed first-currency hint.
-        if let proposal = message.proposal, proposal.entries.count == drafts.count,
-           zip(proposal.entries, drafts).allSatisfy({ entry, draft in
-               entry.item == draft.item && entry.amount == draft.amount &&
-                   draft.format == proposal.format && draft.paidDay == proposal.day
-           }) {
-            return .confirmProposal(proposal)
-        }
-        return .review(message.id, drafts)
+        return .review(message.id, items)
     }
 }
 
 private struct ReviewEntry: Identifiable {
     let id = UUID()
+    var source: ChatEntry? = nil
+
+    func canWait(on originalDay: String) -> Bool {
+        guard let source else { return false }
+        return source.amount == nil && amount.isEmpty && item == source.item && day == originalDay
+    }
+
     var day: String
     var item = ""
     var amount = "" {

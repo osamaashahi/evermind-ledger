@@ -89,7 +89,7 @@ enum ExpenseSuggestion {
         if let article = label.first?.lowercased(), ["a", "an", "the", "my"].contains(article) {
             label.removeFirst()
         }
-        guard let item = span(label, in: input.text), label.allSatisfy(isLabelWord) else { return nil }
+        guard let item = span(label, in: input.text), label.allSatisfy(ConversationParser.isLabelWord) else { return nil }
         let amount = span(price, in: input.text)
         if let amount {
             do {
@@ -114,23 +114,4 @@ enum ExpenseSuggestion {
         guard let first = words.first, let last = words.last else { return nil }
         return source[first.startIndex..<last.endIndex]
     }
-
-    private static func isLabelWord(_ word: Substring) -> Bool {
-        let key = word.lowercased()
-        return ConversationParser.isItemWord(word)
-            && !VerifiedPurchase.ambiguous.contains(key) && !context.contains(key)
-    }
-
-    // Additional context in a noun phrase can change the payer, time, price
-    // basis or intent. Leave those messages intact for explicit editing.
-    private static let context: Set<String> = [
-        "i", "we", "he", "she", "they", "his", "her", "our", "their", "your", "my",
-        "us", "him", "someone", "everyone", "but", "if", "unless", "with", "without",
-        "by", "to", "from", "at", "in", "before", "after", "last", "next", "tonight",
-        "nearly", "almost", "instead", "split", "shared", "share", "back", "repaid",
-        "couple", "several", "of", "zero", "eleven", "twelve", "thirteen", "fourteen",
-        "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty",
-        "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand",
-        "million", "billion"
-    ]
 }

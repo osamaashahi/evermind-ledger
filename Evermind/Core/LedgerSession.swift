@@ -69,7 +69,7 @@ final class LedgerSession {
         case send(ChatInput)
         case price(PriceReply)
         case confirmProposal(ExpenseProposal)
-        case review(UUID, [PurchaseDraft])
+        case review(UUID, [ReviewedExpense])
         case discardCard(ChatPart)
         case discardChat(UUID)
         case retryChat(UUID)
@@ -102,7 +102,7 @@ final class LedgerSession {
             }
         case .price(let reply): next = try await store.answer(reply)
         case .confirmProposal(let proposal): next = try await store.confirmProposal(proposal)
-        case .review(let id, let drafts): next = try await store.review(id, drafts: drafts)
+        case .review(let id, let items): next = try await store.review(id, items: items)
         case .discardCard(let part): next = try await store.discardCard(part)
         case .discardChat(let id): next = try await store.discardMessage(id)
         case .retryChat(let id):

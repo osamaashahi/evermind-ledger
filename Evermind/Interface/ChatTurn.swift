@@ -70,6 +70,17 @@ struct ChatTurn: View {
             }
         case .processing, .review:
             if let hint = ConversationParser.suggestedCurrency(message.input),
+               let currency = message.currency, currency != hint {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Check the currency").font(.headline)
+                    Text("This message says \(hint.code). Your first choice was \(currency.code). Nothing was added. Check your default before entering it again.")
+                        .foregroundStyle(.secondary)
+                    actions {
+                        Button("View currency") { present(.about) }
+                        dismissButton
+                    }
+                }
+            } else if let hint = ConversationParser.suggestedCurrency(message.input),
                let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Which currency did you use?").font(.headline)
@@ -152,10 +163,6 @@ struct ChatTurn: View {
 
     private var reason: String {
         let input = message.input
-        if let currency = message.currency, let hint = ConversationParser.suggestedCurrency(input),
-           currency != hint {
-            return "This message says \(hint.code). This entry uses \(currency.code). No conversion was made."
-        }
         if input.text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/") {
             return "Nothing was added. Try asking “How much did I spend today?”"
         }

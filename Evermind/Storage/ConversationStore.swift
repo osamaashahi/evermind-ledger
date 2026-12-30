@@ -117,10 +117,7 @@ extension LedgerStore {
             let original = try message(proposal.id)
             guard let checked = original.proposal, checked == proposal else { throw LedgerError.conflict }
             _ = try checked.total()
-            if let hint = ConversationParser.suggestedCurrency(original.input),
-               let waiting = try messages().currencyHint(for: pending()), waiting != hint {
-                throw LedgerError.currency
-            }
+            try checkCurrency(of: original)
             try post(checked.entries, to: original)
             for entry in checked.entries where entry.amount != nil {
                 try rememberConfirmedName(entry.item)
@@ -136,19 +133,38 @@ extension LedgerStore {
         }
     }
 
-    /// Manual corrections are user input, never fabricated source ranges.
-    func review(_ id: UUID, drafts: [PurchaseDraft]) throws -> LedgerSnapshot {
+    private func checkCurrency(of message: ChatMessage) throws {
+        guard let hint = ConversationParser.suggestedCurrency(message.input) else { return }
+        let expected = try message.currency ?? messages().currencyHint(for: pending())
+        if let expected, expected != hint { throw LedgerError.currency }
+    }
+
+    /// The editor can keep an existing missing price open, but cannot invent
+    /// evidence or repeat a source line. A correction retains the raw message.
+    func review(_ id: UUID, items: [ReviewedExpense]) throws -> LedgerSnapshot {
         try database.transaction {
             let original = try message(id)
-            guard original.state == .review || original.state == .processing, !drafts.isEmpty
+            guard original.state == .review || original.state == .processing, !items.isEmpty
             else { throw LedgerError.conflict }
-            _ = try AmountFormat.total(drafts.map { ($0.amount, $0.format) }, currency: original.currency)
-            for (position, draft) in drafts.enumerated() {
-                guard draft.priorDraftID == nil else { throw LedgerError.conflict }
-                try draft.validate()
-                try addPart(UUID(), position: position, item: draft.item, draft: draft, evidence: nil, to: original)
-                try rememberConfirmedName(draft.item)
+            try checkCurrency(of: original)
+            var available = original.proposal?.entries ?? []
+            var prices: [(String, AmountFormat)] = []
+            for (position, item) in items.enumerated() {
+                switch item {
+                case .unpriced(let entry):
+                    guard entry.amount == nil, let index = available.firstIndex(of: entry)
+                    else { throw LedgerError.conflict }
+                    let source = available.remove(at: index)
+                    try addPart(UUID(), position: position, item: source.item, draft: nil, evidence: source, to: original)
+                case .priced(let draft):
+                    guard draft.priorDraftID == nil else { throw LedgerError.conflict }
+                    try draft.validate()
+                    prices.append((draft.amount, draft.format))
+                    try addPart(UUID(), position: position, item: draft.item, draft: draft, evidence: nil, to: original)
+                    try rememberConfirmedName(draft.item)
+                }
             }
+            _ = try AmountFormat.total(prices, currency: original.currency)
             try update(id, .posted)
             return try readSnapshot()
         }

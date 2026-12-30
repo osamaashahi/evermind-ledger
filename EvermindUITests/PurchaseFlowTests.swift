@@ -235,6 +235,19 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["saved-bread"].exists)
     }
 
+    func testCorrectedDraftStillSuggestsTypedCurrency() {
+        start(manual: false)
+        post("bus pass 4 EUR", expecting: "Review")
+        tap(app.buttons["editDraft"])
+        replaceAmount("5", in: app.textFields["reviewAmount"])
+        tap(app.buttons["saveReview"])
+        let suggested = app.buttons["currencySuggestion"]
+        XCTAssertTrue(suggested.waitForExistence(timeout: 25))
+        XCTAssertTrue(suggested.label.contains("EUR"))
+        tap(suggested)
+        checkSpentToday("EUR 5.00")
+    }
+
     func testDismissDraftAndHoldAnotherPayersMessage() {
         start(manual: false)
         post("I paid 8 for coffee", expecting: "Review")

@@ -6,8 +6,8 @@ private enum TrialMode: String {
     case offline, supplied, live
 }
 
-/// Record whether the app actually called the interpreter. All modes enter
-/// through the same Send action and the store independently verifies results.
+/// Record calls in the historical interpreter experiments. The current app
+/// uses the same Send action with no evaluation interpreter installed.
 private actor TrialInterpreter: ExpenseInterpreter {
     let mode: TrialMode
     let supplied: [ExpenseExample.Line]
@@ -82,6 +82,66 @@ private struct RoutingComparison {
 
 final class LedgerEvaluationTests: XCTestCase {
     private let day = "2026-02-01"
+
+    /// Exercise the shipping session separately from all interpreter experiments.
+    /// Simulate tapping the visible confirmation even on a wrong suggestion to
+    /// catch any unsafe proposal. Never use a reference label to choose an action.
+    @MainActor
+    func testConfirmationFirstConversation() async throws {
+        var counts: [Outcome: Int] = [:]
+        var drafts = 0
+        for example in ExpenseExample.all {
+            let outcome = try await withSettledMessage(example, mode: nil) { session, baseline, sent, message, _, _ in
+                if message.state == .posted {
+                    guard case .entries = ConversationParser.parse(message.input, known: baseline.knownNames)
+                    else { return Outcome.falsePost }
+                } else {
+                    XCTAssertEqual(sent.purchases, baseline.purchases, example.text)
+                    XCTAssertEqual(sent.pending, baseline.pending, example.text)
+                    XCTAssertTrue(message.parts.isEmpty, example.text)
+                }
+                if let proposal = message.proposal {
+                    drafts += 1
+                    try await session.apply(.confirmProposal(proposal))
+                }
+                let final = try XCTUnwrap(session.snapshot)
+                let last = try XCTUnwrap(final.messages.last)
+                return try await score(example, message: last, baseline: baseline, after: final, session: session)
+            }
+            counts[outcome, default: 0] += 1
+            switch outcome {
+            case .wrongState, .wrongEntry, .wrongAnswer, .falsePost:
+                XCTFail("\(outcome.rawValue) in the confirmed conversation for \(example.text)")
+            case .deferredEntry:
+                print("Needs manual entry: \(example.text)")
+            default: break
+            }
+        }
+        let report = Outcome.allCases.map { "\($0.rawValue)=\(counts[$0, default: 0])" }.joined(separator: " ")
+        print("Confirmation pilot messages=\(ExpenseExample.all.count) drafts=\(drafts) \(report)")
+        XCTAssertEqual(ExpenseExample.all.count, 144)
+        XCTAssertGreaterThanOrEqual(counts[.exactEntry, default: 0], 60)
+        XCTAssertEqual(counts[.correctAnswer], 13)
+        XCTAssertEqual(counts[.number], 3)
+    }
+
+    /// These fixtures carry intent labels only. A purchase label cannot
+    /// certify individual item names, dates or amounts.
+    func testNoExpenseDraftOnPreviouslyLabeledNonPurchases() throws {
+        let previous = try IntentAssets.fixtures().filter { !$0.id.hasPrefix("R") }
+        let fresh = try IntentAssets.fixtures("IntentV2Parity").filter { $0.id.hasPrefix("B") }
+        XCTAssertEqual(previous.count + fresh.count, 1335)
+        let format = AmountFormat(locale: Locale(identifier: "en_US"))
+        let currency = LedgerCurrency(code: "USD", scale: 2)
+        for row in previous + fresh where row.expected != "purchase" {
+            let input = ChatInput(text: row.text, day: day, format: format, currency: currency)
+            let message = ChatMessage(input: input, currency: currency, state: .review, attempt: nil, query: nil)
+            XCTAssertNil(message.proposal, row.id)
+            if case .entries = ConversationParser.parse(input) {
+                XCTFail("Unexpected shorthand for \(row.id)")
+            }
+        }
+    }
 
     @MainActor
     func testOfflineLedger() async throws {
@@ -240,14 +300,14 @@ final class LedgerEvaluationTests: XCTestCase {
     }
 
     @MainActor
-    private func withSettledMessage<T>(_ example: ExpenseExample, mode: TrialMode,
+    private func withSettledMessage<T>(_ example: ExpenseExample, mode: TrialMode?,
         observe: @MainActor (LedgerSession, LedgerSnapshot, LedgerSnapshot, ChatMessage, String, Duration) async throws -> T
     ) async throws -> T {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("trial.sqlite")
         let store = try LedgerStore(url: url)
-        let observer = TrialInterpreter(mode, example: example)
+        let observer = mode.map { TrialInterpreter($0, example: example) }
         let session = LedgerSession(evaluationInterpreter: observer) { store }
         defer { session.lock() }
         await session.load()
@@ -273,7 +333,7 @@ final class LedgerEvaluationTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(5))
         }
         let elapsed = start.duration(to: .now)
-        let route = await observer.status
+        let route = await observer?.status ?? "pilot"
         XCTAssertNil(session.backgroundFailure, example.text)
         let snapshot = try XCTUnwrap(session.snapshot)
         let message = try XCTUnwrap(snapshot.messages.last)

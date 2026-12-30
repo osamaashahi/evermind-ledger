@@ -135,7 +135,7 @@ final class InterpretationSessionTests: XCTestCase {
             XCTAssertEqual(session.snapshot?.messages.first?.input, input)
             if saveManually {
                 let draft = PurchaseDraft(id: UUID(), item: "Milk", amount: "180", format: format, paidDay: day)
-                try await session.apply(.review(input.id, [draft]))
+                try await session.apply(.review(input.id, [.priced(draft)]))
                 try await session.apply(.confirm(euro))
             } else {
                 try await session.apply(.discardChat(input.id))

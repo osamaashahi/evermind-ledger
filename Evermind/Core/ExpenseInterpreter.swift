@@ -156,7 +156,7 @@ enum VerifiedPurchase {
             throw InterpretationError.review
         }
 
-        guard ConversationParser.isItemWord(item), !ambiguous.contains(item.lowercased())
+        guard ConversationParser.isItemWord(item), !ConversationParser.ambiguous.contains(item.lowercased())
         else { throw InterpretationError.review }
         func offsets(_ token: Substring) -> Range<Int> {
             let start = input.text[..<token.startIndex].utf8.count
@@ -178,12 +178,4 @@ enum VerifiedPurchase {
         }
         return ChatEntry(item: String(item), amount: nil, itemRange: offsets(item), amountRange: nil)
     }
-
-    // A lone quantity, time, rate or pronoun cannot identify a purchase.
-    static let ambiguous: Set<String> = [
-        "a", "an", "the", "it", "this", "that", "them", "these", "those", "me", "you",
-        "now", "both", "on", "too", "about", "around", "just", "another",
-        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-        "dozen", "half", "some", "more", "nothing"
-    ]
 }

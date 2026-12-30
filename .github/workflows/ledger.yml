@@ -161,6 +161,7 @@ jobs:
           grep -q 'testLargeTextPurchaseStarter.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testConversationDraftSurvivesRelaunchAndWaitsForConfirmation.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testEditOneDraftPriceAndUndoOneExpense.*passed' "$RUNNER_TEMP/ui.log"
+          grep -q 'testCorrectedDraftStillSuggestsTypedCurrency.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testDismissDraftAndHoldAnotherPayersMessage.*passed' "$RUNNER_TEMP/ui.log"
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough

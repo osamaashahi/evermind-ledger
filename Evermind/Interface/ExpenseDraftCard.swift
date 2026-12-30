@@ -27,13 +27,13 @@ struct ExpenseDraftCard: View {
                 .font(.system(.title3, design: .rounded, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
 
-            if proposal.pricedCount > 0 {
+            if proposal.pricedCount > 0 || proposal.entries.count > 1 {
                 VStack(spacing: 10) {
                     ForEach(proposal.entries.indices, id: \.self) { index in
                         line(proposal.entries[index])
                     }
-                    Divider()
                     if let total = try? proposal.total() {
+                        Divider()
                         HStack(alignment: .firstTextBaseline) {
                             Text(missing.isEmpty ? "Total" : "Subtotal")
                             Spacer(minLength: 8)
@@ -74,7 +74,7 @@ struct ExpenseDraftCard: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(spacing: 24))
         if proposal.pricedCount == 0 {
-            Button("Enter price", action: edit)
+            Button(proposal.entries.count == 1 ? "Enter price" : "Enter prices", action: edit)
                 .buttonStyle(LedgerButtonStyle())
                 .accessibilityIdentifier("editDraft")
             layout {

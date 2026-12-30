@@ -117,7 +117,7 @@ final class ConversationDraftTests: XCTestCase {
         let proposal = try XCTUnwrap(sent.messages.last?.proposal)
         XCTAssertEqual(proposal.entries.map(\.item), ["iced tea"])
         let draft = PurchaseDraft(id: UUID(), item: "green tea", amount: "7", format: format, paidDay: day)
-        _ = try await store.review(proposal.id, drafts: [draft])
+        _ = try await store.review(proposal.id, items: [.priced(draft)])
         let saved = try await store.confirmCurrency(usd)
         XCTAssertEqual(saved.knownNames, ["green tea"])
         XCTAssertEqual(saved.purchases.map(\.amountMinor), [700])

@@ -69,7 +69,7 @@ enum ConversationParser {
               text[..<boundary].last?.isWhitespace == true else { return false }
         let item = trimmed(text[..<boundary])
         let words = item.split(whereSeparator: \.isWhitespace)
-        guard !words.isEmpty, words.allSatisfy(isItemWord),
+        guard !words.isEmpty, words.allSatisfy(isLabelWord),
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return false }
 
@@ -118,6 +118,33 @@ enum ConversationParser {
         return !reserved.contains(ItemName.key(text))
     }
 
+    static func isLabelWord(_ word: Substring) -> Bool {
+        let key = word.lowercased()
+        return isItemWord(word)
+            && !ambiguous.contains(key) && !context.contains(key)
+    }
+
+    // Additional context in a noun phrase can change the payer, time, price
+    // basis or intent. Leave those messages intact for explicit editing.
+    private static let context: Set<String> = [
+        "i", "we", "he", "she", "they", "his", "her", "our", "their", "your", "my",
+        "us", "him", "someone", "everyone", "but", "if", "unless", "with", "without",
+        "by", "to", "from", "at", "in", "before", "after", "last", "next", "tonight",
+        "nearly", "almost", "instead", "split", "shared", "share", "back",
+        "couple", "several", "of", "zero", "eleven", "twelve", "thirteen", "fourteen",
+        "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty",
+        "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand",
+        "million", "billion"
+    ]
+
+    // A lone quantity, time, rate or pronoun cannot identify a purchase.
+    static let ambiguous: Set<String> = [
+        "a", "an", "the", "it", "this", "that", "them", "these", "those", "me", "you",
+        "now", "both", "on", "too", "about", "around", "just", "another",
+        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "dozen", "half", "some", "more", "nothing"
+    ]
+
     private static func isWord(_ word: Substring) -> Bool {
         guard word.first?.isLetter == true else { return false }
         return word.unicodeScalars.allSatisfy { scalar in
@@ -138,6 +165,8 @@ enum ConversationParser {
         "price", "priced", "cost", "rate", "per", "each", "total", "subtotal", "quote", "quoted",
         "saw", "seen", "sale", "discount", "change", "refund", "refunded", "return", "returned",
         "income", "salary", "wages", "cashback", "reimbursement", "bonus", "received", "earned", "deposit", "transfer", "balance", "estimate", "estimated",
+        "owes", "repay", "repaid", "borrowed", "lent", "reimbursed", "reversed", "reversal",
+        "credited", "credit", "debit", "debited", "withdraw", "withdrawal", "withdrew", "transferred",
         "edit", "actually", "correction", "correct", "cancel", "cancelled", "canceled", "undo",
         "delete", "discard", "remove", "update", "no", "not", "never", "did", "is", "was",
         "what", "when", "which", "why", "how", "today", "yesterday", "for", "and", "or",

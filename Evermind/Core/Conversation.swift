@@ -25,6 +25,12 @@ struct ChatEntry: Codable, Equatable, Sendable {
     let amountRange: Range<Int>?
 }
 
+/// Manual review can leave an original price open while correcting a sibling.
+enum ReviewedExpense: Sendable {
+    case priced(PurchaseDraft)
+    case unpriced(ChatEntry)
+}
+
 enum ChatIntent: Equatable, Sendable {
     case entries([ChatEntry])
     case query(SpendingQuery)
@@ -89,12 +95,12 @@ extension LedgerSnapshot {
 }
 
 extension Array where Element == ChatMessage {
-    /// An explicitly typed ISO suffix outranks the device suggestion. Only
-    /// automatically parsed, still-pending entries participate in the choice.
+    /// An explicitly typed ISO suffix outranks the device suggestion. A price
+    /// correction drops the old price evidence, but keeps the message's hint.
     func currencyHint(for drafts: [PurchaseDraft]) -> LedgerCurrency? {
         let waiting = Set(drafts.map(\.id))
         for message in self where message.parts.contains(where: {
-            $0.evidence != nil && $0.operationID.map(waiting.contains) == true
+            $0.operationID.map(waiting.contains) == true
         }) {
             if let hint = ConversationParser.suggestedCurrency(message.input) { return hint }
         }

@@ -40,7 +40,7 @@ final class ProposalIntegrityTests: XCTestCase {
         let second = try await store.send(input("Paid 8 for coffee"))
         let edited = try XCTUnwrap(second.messages.last?.proposal)
         let correction = PurchaseDraft(id: UUID(), item: "coffee", amount: "6", format: format, paidDay: day)
-        _ = try await store.review(edited.id, drafts: [correction])
+        _ = try await store.review(edited.id, items: [.priced(correction)])
         try await assertRejected(edited, by: store)
         let saved = try await store.confirmCurrency(usd)
         XCTAssertEqual(saved.purchases.map(\.amountMinor), [600])
@@ -117,6 +117,58 @@ final class ProposalIntegrityTests: XCTestCase {
         XCTAssertEqual(saved.messages.last?.parts.map(\.item), ["milk", "bread"])
         XCTAssertEqual(try saved.totals(on: day), [usd: 37_100])
         try await assertRejected(proposal, by: store)
+    }
+
+    func testEditingAPriceKeepsTheExplicitFirstCurrencyHint() async throws {
+        let store = try LedgerStore(url: location())
+        let euro = try XCTUnwrap(LedgerCurrency.lookup("EUR"))
+        let first = input("bus pass 4 EUR")
+        _ = try await store.send(first)
+        let corrected = PurchaseDraft(id: UUID(), item: "bus pass", amount: "5", format: format, paidDay: day)
+        let held = try await store.review(first.id, items: [.priced(corrected)])
+        XCTAssertNil(held.messages.first?.parts.first?.evidence)
+        XCTAssertEqual(held.messages.currencyHint(for: held.pending), euro)
+        let second = input("train ticket 6 USD")
+        _ = try await store.send(second)
+        let conflict = PurchaseDraft(id: UUID(), item: "train ticket", amount: "7", format: format, paidDay: day)
+        do {
+            _ = try await store.review(second.id, items: [.priced(conflict)])
+            XCTFail("Manual review cannot combine two different typed codes")
+        } catch LedgerError.currency {}
+        do {
+            _ = try await store.confirmCurrency(usd)
+            XCTFail("Changing the price must not waive the currency check")
+        } catch LedgerError.currency {}
+        let result = try await store.confirmCurrency(euro)
+        XCTAssertEqual(result.purchases.map(\.amountMinor), [500])
+        XCTAssertEqual(result.purchases.first?.currency, euro)
+    }
+
+    func testEditingOnePriceKeepsAnUnpricedSiblingOnlyOnce() async throws {
+        let store = try LedgerStore(url: location())
+        let first = input("Paid 200 for milk and bought bread too.")
+        let held = try await store.send(first)
+        let bread = try XCTUnwrap(held.messages.first?.proposal?.entries.last)
+        let draft = PurchaseDraft(id: UUID(), item: "milk", amount: "220", format: format, paidDay: day)
+        do {
+            _ = try await store.review(first.id, items: [.priced(draft), .unpriced(bread), .unpriced(bread)])
+            XCTFail("A source line cannot create two open prices")
+        } catch LedgerError.conflict {}
+        _ = try await store.review(first.id, items: [.priced(draft), .unpriced(bread)])
+        let saved = try await store.confirmCurrency(usd)
+        XCTAssertEqual(saved.purchases.map(\.amountMinor), [22_000])
+        XCTAssertEqual(saved.waitingForPrice.compactMap(\.evidence), [bread])
+        let part = try XCTUnwrap(saved.waitingForPrice.first)
+        let settled = try await store.answer(PriceReply(part: part, amount: "150", format: format))
+        XCTAssertEqual(try settled.totals(on: day), [usd: 37_000])
+    }
+
+    func testAmbiguousShorthandCannotBecomeAnExplicitSaveEvenWithAMatchingName() {
+        for item in ["two coffees", "Sam owes", "cash withdrawal", "their dinner", "some books"] {
+            let request = input("\(item) 8", usd)
+            XCTAssertEqual(ConversationParser.parse(request, known: [ItemName.key(item)]), .review, item)
+            XCTAssertNil(ConversationParser.suggestedEntry(request), item)
+        }
     }
 }
 #endif
