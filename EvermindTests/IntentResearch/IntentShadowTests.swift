@@ -14,8 +14,8 @@ enum IntentAssets {
         return try Data(contentsOf: url)
     }
 
-    static func load() throws -> IntentClassifier {
-        try IntentClassifier(data: data("IntentModel"))
+    static func load(_ name: String = "IntentModel") throws -> IntentClassifier {
+        try IntentClassifier(data: data(name))
     }
 
     struct Fixture: Decodable {
@@ -27,8 +27,8 @@ enum IntentAssets {
         let decision: String
     }
 
-    static func fixtures() throws -> [Fixture] {
-        try JSONDecoder().decode([Fixture].self, from: data("IntentParity"))
+    static func fixtures(_ name: String = "IntentParity") throws -> [Fixture] {
+        try JSONDecoder().decode([Fixture].self, from: data(name))
     }
 }
 
@@ -43,22 +43,7 @@ final class IntentShadowTests: XCTestCase {
         XCTAssertEqual(regression.map { $0.expected == "purchase" }, ExpenseExample.all.map { !$0.lines.isEmpty })
         XCTAssertEqual(Set(fixtures.map(\.id)).count, fixtures.count)
 
-        var maxError = 0.0
-        var count = 0
-        for row in fixtures {
-            let result = model.classify(row.text)
-            XCTAssertEqual(result.label, row.label, row.id)
-            XCTAssertEqual(result.decision, row.decision, row.id)
-            XCTAssertEqual(result.scores.count, row.scores.count, row.id)
-            XCTAssertEqual(result.scores.reduce(0, +), 1.0, accuracy: 1e-10, row.id)
-            for (actual, expected) in zip(result.scores, row.scores) {
-                XCTAssertEqual(actual, expected, accuracy: 1e-9, row.id)
-                maxError = max(maxError, abs(actual - expected))
-                count += 1
-            }
-        }
-        XCTAssertEqual(count, 11_640)
-        print("Intent parity messages=\(fixtures.count) scores=\(count) maxError=\(maxError)")
+        checkParity(model, fixtures, name: "V1")
 
         // Compare routes on unfamiliar language. This measures the first parser
         // decision only. It cannot establish that a payment was actually made.
@@ -83,6 +68,38 @@ final class IntentShadowTests: XCTestCase {
             }
         }
         print("Intent challenge captured=\(positive) falseReferrals=\(falseReferrals) direct=\(direct) directRisks=\(directRisks) interpret=\(interpret)")
+    }
+
+    func testSecondModelParity() throws {
+        let model = try IntentAssets.load("IntentV2")
+        let fixtures = try IntentAssets.fixtures("IntentV2Parity")
+        XCTAssertEqual(Set(fixtures.map(\.id)).count, fixtures.count)
+        let previous = try IntentAssets.fixtures()
+        let common = fixtures.filter { !$0.id.hasPrefix("B") && !$0.id.hasPrefix("J") }
+        XCTAssertEqual(common.map(\.text), previous.map(\.text))
+        XCTAssertEqual(common.map(\.expected), previous.map(\.expected))
+        XCTAssertEqual(fixtures.filter { $0.id.hasPrefix("B") }.count, 315)
+        XCTAssertEqual(fixtures.filter { $0.id.hasPrefix("J") }.count, 85)
+        checkParity(model, fixtures, name: "V2")
+    }
+
+    private func checkParity(_ model: IntentClassifier, _ fixtures: [IntentAssets.Fixture], name: String) {
+        var maxError = 0.0
+        var count = 0
+        for row in fixtures {
+            let result = model.classify(row.text)
+            XCTAssertEqual(result.label, row.label, row.id)
+            XCTAssertEqual(result.decision, row.decision, row.id)
+            XCTAssertEqual(result.scores.count, row.scores.count, row.id)
+            XCTAssertEqual(result.scores.reduce(0, +), 1.0, accuracy: 1e-10, row.id)
+            for (actual, expected) in zip(result.scores, row.scores) {
+                XCTAssertEqual(actual, expected, accuracy: 1e-9, row.id)
+                maxError = max(maxError, abs(actual - expected))
+                count += 1
+            }
+        }
+        XCTAssertEqual(count, fixtures.count * 10)
+        print("Intent parity messages=\(fixtures.count) scores=\(count) maxError=\(maxError) model=\(name)")
     }
 
     func testUnknownVersionAndInvalidShapesFailClosed() throws {

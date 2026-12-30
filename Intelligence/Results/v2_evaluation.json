@@ -1,0 +1,1053 @@
+{
+  "fresh": {
+    "changes": {
+      "holds": {
+        "corrected": [
+          "B005",
+          "B188",
+          "B312"
+        ],
+        "regressed": [
+          "B075",
+          "B100",
+          "B107",
+          "B144",
+          "B184",
+          "B228",
+          "B248",
+          "B258",
+          "B287",
+          "B301"
+        ]
+      },
+      "label": {
+        "corrected": [
+          "B003",
+          "B005",
+          "B015",
+          "B016",
+          "B020",
+          "B027",
+          "B032",
+          "B037",
+          "B049",
+          "B050",
+          "B065",
+          "B070",
+          "B086",
+          "B092",
+          "B124",
+          "B136",
+          "B137",
+          "B141",
+          "B142",
+          "B147",
+          "B149",
+          "B151",
+          "B157",
+          "B158",
+          "B160",
+          "B178",
+          "B179",
+          "B182",
+          "B183",
+          "B186",
+          "B188",
+          "B190",
+          "B192",
+          "B193",
+          "B202",
+          "B218",
+          "B222",
+          "B224",
+          "B244",
+          "B249",
+          "B254",
+          "B265",
+          "B268",
+          "B270",
+          "B273",
+          "B274",
+          "B279",
+          "B297",
+          "B298",
+          "B310",
+          "B312",
+          "B314",
+          "B316"
+        ],
+        "regressed": [
+          "B056",
+          "B107",
+          "B111",
+          "B129",
+          "B140",
+          "B144",
+          "B165",
+          "B184",
+          "B228",
+          "B231",
+          "B248",
+          "B260",
+          "B263",
+          "B301"
+        ]
+      },
+      "purchases": {
+        "corrected": [
+          "B003",
+          "B015",
+          "B028",
+          "B032",
+          "B036",
+          "B049",
+          "B050",
+          "B066",
+          "B074",
+          "B082",
+          "B084",
+          "B102",
+          "B133",
+          "B136",
+          "B141",
+          "B142",
+          "B147",
+          "B149",
+          "B151",
+          "B156",
+          "B162",
+          "B174",
+          "B177",
+          "B182",
+          "B186",
+          "B192",
+          "B200",
+          "B202",
+          "B214",
+          "B218",
+          "B222",
+          "B224",
+          "B254",
+          "B268",
+          "B316"
+        ],
+        "regressed": [
+          "B255",
+          "B263"
+        ]
+      }
+    },
+    "v1": {
+      "abstain": 69,
+      "accuracy": 0.739683,
+      "captured": 51,
+      "correct": 233,
+      "cutoff": 0.55,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 3,
+          "clarify": 13,
+          "plan": 1,
+          "purchase": 2,
+          "quote": 1,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 4,
+          "correction": 15,
+          "denial": 1,
+          "other_payer": 1,
+          "question": 1,
+          "refund": 1
+        },
+        "denial": {
+          "abstain": 2,
+          "correction": 1,
+          "denial": 21
+        },
+        "other": {
+          "abstain": 6,
+          "correction": 1,
+          "other": 15,
+          "purchase": 1,
+          "question": 1
+        },
+        "other_payer": {
+          "abstain": 4,
+          "other_payer": 15,
+          "plan": 1,
+          "purchase": 4
+        },
+        "plan": {
+          "abstain": 7,
+          "clarify": 1,
+          "other_payer": 1,
+          "plan": 14,
+          "quote": 1
+        },
+        "purchase": {
+          "abstain": 31,
+          "clarify": 1,
+          "denial": 2,
+          "other": 3,
+          "other_payer": 3,
+          "plan": 1,
+          "purchase": 51,
+          "quote": 9,
+          "refund": 2
+        },
+        "question": {
+          "abstain": 5,
+          "clarify": 1,
+          "correction": 1,
+          "other": 1,
+          "question": 16
+        },
+        "quote": {
+          "abstain": 2,
+          "correction": 1,
+          "quote": 21
+        },
+        "refund": {
+          "abstain": 5,
+          "other": 1,
+          "other_payer": 1,
+          "refund": 17
+        }
+      },
+      "f1": {
+        "clarify": 0.619048,
+        "correction": 0.727273,
+        "denial": 0.823529,
+        "other": 0.723404,
+        "other_payer": 0.603774,
+        "plan": 0.8,
+        "purchase": 0.734043,
+        "question": 0.893617,
+        "quote": 0.754098,
+        "refund": 0.730769
+      },
+      "false": 7,
+      "held": 205,
+      "macroF1": 0.740955,
+      "missed": 52,
+      "precision": 0.87931,
+      "recall": 0.495146,
+      "total": 315
+    },
+    "v2": {
+      "abstain": 19,
+      "accuracy": 0.863492,
+      "captured": 84,
+      "correct": 272,
+      "cutoff": 0.65,
+      "decisionsByLabel": {
+        "clarify": {
+          "clarify": 14,
+          "other": 1,
+          "plan": 1,
+          "purchase": 5
+        },
+        "correction": {
+          "correction": 22,
+          "other_payer": 1
+        },
+        "denial": {
+          "abstain": 3,
+          "denial": 21
+        },
+        "other": {
+          "abstain": 1,
+          "other": 21,
+          "purchase": 2
+        },
+        "other_payer": {
+          "abstain": 1,
+          "other_payer": 21,
+          "purchase": 2
+        },
+        "plan": {
+          "other": 1,
+          "plan": 21,
+          "purchase": 1,
+          "quote": 1
+        },
+        "purchase": {
+          "abstain": 10,
+          "clarify": 2,
+          "denial": 1,
+          "other": 3,
+          "other_payer": 2,
+          "purchase": 84,
+          "quote": 1
+        },
+        "question": {
+          "abstain": 1,
+          "other": 1,
+          "question": 22
+        },
+        "quote": {
+          "abstain": 1,
+          "correction": 1,
+          "plan": 1,
+          "purchase": 2,
+          "quote": 19
+        },
+        "refund": {
+          "abstain": 2,
+          "purchase": 2,
+          "refund": 20
+        }
+      },
+      "f1": {
+        "clarify": 0.736842,
+        "correction": 0.93617,
+        "denial": 0.913043,
+        "other": 0.807692,
+        "other_payer": 0.862745,
+        "plan": 0.893617,
+        "purchase": 0.843602,
+        "question": 0.978723,
+        "quote": 0.808511,
+        "refund": 0.909091
+      },
+      "false": 14,
+      "held": 198,
+      "macroF1": 0.869004,
+      "missed": 19,
+      "precision": 0.857143,
+      "recall": 0.815534,
+      "total": 315
+    }
+  },
+  "previous": {
+    "changes": {
+      "holds": {
+        "corrected": [
+          "T206",
+          "M217",
+          "E057",
+          "E132",
+          "E148"
+        ],
+        "regressed": [
+          "T012",
+          "T130",
+          "T165",
+          "T166",
+          "M067",
+          "M080",
+          "M098",
+          "M102",
+          "M107",
+          "M209",
+          "M235",
+          "M238",
+          "M246",
+          "M248",
+          "M256",
+          "P027",
+          "P071",
+          "P111",
+          "P126"
+        ]
+      },
+      "label": {
+        "corrected": [
+          "T003",
+          "T016",
+          "T021",
+          "T062",
+          "T070",
+          "T081",
+          "T085",
+          "T086",
+          "T092",
+          "T094",
+          "T096",
+          "T119",
+          "T139",
+          "T144",
+          "T160",
+          "T167",
+          "T177",
+          "T184",
+          "T186",
+          "T201",
+          "T204",
+          "T205",
+          "T206",
+          "T209",
+          "T217",
+          "T225",
+          "T240",
+          "M009",
+          "M011",
+          "M013",
+          "M016",
+          "M018",
+          "M023",
+          "M032",
+          "M040",
+          "M049",
+          "M052",
+          "M056",
+          "M057",
+          "M062",
+          "M063",
+          "M078",
+          "M083",
+          "M093",
+          "M113",
+          "M125",
+          "M131",
+          "M151",
+          "M154",
+          "M156",
+          "M163",
+          "M186",
+          "M211",
+          "M216",
+          "M222",
+          "M224",
+          "M232",
+          "M240",
+          "M255",
+          "M257",
+          "M259",
+          "E025",
+          "E030",
+          "E048",
+          "E050",
+          "E057",
+          "E067",
+          "E071",
+          "E072",
+          "E073",
+          "E090",
+          "E091",
+          "E119",
+          "E125",
+          "E132",
+          "E148",
+          "E160",
+          "E162",
+          "E169",
+          "E170",
+          "E182",
+          "E184",
+          "E186",
+          "E187",
+          "E199",
+          "E208",
+          "E213",
+          "E223",
+          "E225",
+          "E229",
+          "E230",
+          "E233",
+          "E245",
+          "P005",
+          "P006",
+          "P008",
+          "P013",
+          "P018",
+          "P021",
+          "P029",
+          "P032",
+          "P033",
+          "P038",
+          "P040",
+          "P041",
+          "P051",
+          "P053",
+          "P056",
+          "P057",
+          "P060",
+          "P072",
+          "P080",
+          "P086",
+          "P092",
+          "P103",
+          "P107",
+          "P116",
+          "P121",
+          "P127",
+          "P129",
+          "P141",
+          "P144",
+          "P145",
+          "P156",
+          "P157",
+          "P161",
+          "P166",
+          "P170",
+          "P176",
+          "P177",
+          "P179",
+          "P184",
+          "P185",
+          "P186",
+          "P214",
+          "P216",
+          "P217",
+          "P225",
+          "P226",
+          "P233",
+          "P234",
+          "P240",
+          "P249",
+          "P250",
+          "P255",
+          "P260"
+        ],
+        "regressed": [
+          "T007",
+          "T029",
+          "T034",
+          "T113",
+          "T122",
+          "T129",
+          "T165",
+          "T169",
+          "T214",
+          "T223",
+          "T238",
+          "M007",
+          "M048",
+          "M067",
+          "M077",
+          "M102",
+          "M121",
+          "M145",
+          "M235",
+          "M246",
+          "E004",
+          "E019",
+          "E103",
+          "E201",
+          "E244",
+          "P035",
+          "P059",
+          "P093",
+          "P126",
+          "P167",
+          "P223"
+        ]
+      },
+      "purchases": {
+        "corrected": [
+          "T167",
+          "T177",
+          "T184",
+          "T225",
+          "M004",
+          "M011",
+          "M013",
+          "M016",
+          "M017",
+          "M018",
+          "M023",
+          "M026",
+          "E018",
+          "E035",
+          "E047",
+          "E071",
+          "E072",
+          "E091",
+          "E162",
+          "E186",
+          "E213",
+          "E216",
+          "E225",
+          "E229",
+          "E245",
+          "E252",
+          "P005",
+          "P008",
+          "P009",
+          "P013",
+          "P021",
+          "P032",
+          "P033",
+          "P040",
+          "P041",
+          "P053",
+          "P056",
+          "P057",
+          "P060",
+          "P072",
+          "P080",
+          "P084",
+          "P092",
+          "P112",
+          "P121",
+          "P125",
+          "P129",
+          "P133",
+          "P136",
+          "P144",
+          "P145",
+          "P149",
+          "P156",
+          "P157",
+          "P161",
+          "P165",
+          "P176",
+          "P177",
+          "P184",
+          "P185",
+          "P212",
+          "P216",
+          "P217",
+          "P224",
+          "P225",
+          "P240",
+          "P249",
+          "P256",
+          "P260"
+        ],
+        "regressed": [
+          "T169",
+          "M006",
+          "E088",
+          "E168",
+          "E244"
+        ]
+      }
+    },
+    "v1": {
+      "abstain": 205,
+      "accuracy": 0.741176,
+      "captured": 156,
+      "correct": 756,
+      "cutoff": 0.55,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 26,
+          "clarify": 38,
+          "correction": 1,
+          "other_payer": 2,
+          "plan": 2,
+          "purchase": 10,
+          "question": 1,
+          "quote": 2,
+          "refund": 2
+        },
+        "correction": {
+          "abstain": 15,
+          "clarify": 2,
+          "correction": 61,
+          "denial": 1,
+          "other": 2,
+          "other_payer": 1,
+          "refund": 2
+        },
+        "denial": {
+          "abstain": 5,
+          "clarify": 1,
+          "denial": 72,
+          "other": 3,
+          "other_payer": 1,
+          "plan": 1,
+          "purchase": 1,
+          "quote": 1
+        },
+        "other": {
+          "abstain": 33,
+          "correction": 1,
+          "denial": 3,
+          "other": 34,
+          "other_payer": 3,
+          "plan": 1,
+          "purchase": 1,
+          "question": 4,
+          "quote": 3,
+          "refund": 1
+        },
+        "other_payer": {
+          "abstain": 11,
+          "clarify": 1,
+          "denial": 2,
+          "other": 1,
+          "other_payer": 63,
+          "purchase": 5,
+          "quote": 1
+        },
+        "plan": {
+          "abstain": 24,
+          "denial": 2,
+          "other": 2,
+          "plan": 54,
+          "quote": 2,
+          "refund": 1
+        },
+        "purchase": {
+          "abstain": 57,
+          "clarify": 5,
+          "correction": 4,
+          "denial": 3,
+          "other_payer": 15,
+          "plan": 2,
+          "purchase": 156,
+          "quote": 14,
+          "refund": 4
+        },
+        "question": {
+          "abstain": 12,
+          "correction": 3,
+          "other": 3,
+          "other_payer": 2,
+          "question": 64,
+          "refund": 1
+        },
+        "quote": {
+          "abstain": 20,
+          "other": 2,
+          "plan": 1,
+          "quote": 60,
+          "refund": 1
+        },
+        "refund": {
+          "abstain": 2,
+          "correction": 1,
+          "other_payer": 3,
+          "quote": 1,
+          "refund": 78
+        }
+      },
+      "f1": {
+        "clarify": 0.633803,
+        "correction": 0.77193,
+        "denial": 0.835165,
+        "other": 0.562874,
+        "other_payer": 0.684211,
+        "plan": 0.753086,
+        "purchase": 0.749482,
+        "question": 0.842767,
+        "quote": 0.69697,
+        "refund": 0.849462
+      },
+      "false": 17,
+      "held": 743,
+      "macroF1": 0.737975,
+      "missed": 104,
+      "precision": 0.901734,
+      "recall": 0.6,
+      "total": 1020
+    },
+    "v2": {
+      "abstain": 88,
+      "accuracy": 0.853922,
+      "captured": 220,
+      "correct": 871,
+      "cutoff": 0.65,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 9,
+          "clarify": 60,
+          "other_payer": 1,
+          "plan": 2,
+          "purchase": 11,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 7,
+          "clarify": 1,
+          "correction": 70,
+          "denial": 1,
+          "other": 2,
+          "other_payer": 2,
+          "purchase": 1
+        },
+        "denial": {
+          "denial": 83,
+          "purchase": 2
+        },
+        "other": {
+          "abstain": 12,
+          "clarify": 1,
+          "correction": 2,
+          "denial": 1,
+          "other": 54,
+          "other_payer": 1,
+          "plan": 1,
+          "purchase": 8,
+          "question": 2,
+          "quote": 1,
+          "refund": 1
+        },
+        "other_payer": {
+          "abstain": 8,
+          "denial": 2,
+          "other": 2,
+          "other_payer": 68,
+          "purchase": 4
+        },
+        "plan": {
+          "abstain": 10,
+          "other": 6,
+          "plan": 67,
+          "purchase": 1,
+          "question": 1
+        },
+        "purchase": {
+          "abstain": 20,
+          "clarify": 5,
+          "correction": 1,
+          "other": 3,
+          "other_payer": 6,
+          "plan": 1,
+          "purchase": 220,
+          "quote": 3,
+          "refund": 1
+        },
+        "question": {
+          "abstain": 8,
+          "correction": 2,
+          "other": 4,
+          "question": 70,
+          "refund": 1
+        },
+        "quote": {
+          "abstain": 11,
+          "clarify": 1,
+          "other": 3,
+          "plan": 1,
+          "purchase": 4,
+          "quote": 63,
+          "refund": 1
+        },
+        "refund": {
+          "abstain": 3,
+          "other": 1,
+          "other_payer": 1,
+          "quote": 1,
+          "refund": 79
+        }
+      },
+      "f1": {
+        "clarify": 0.772152,
+        "correction": 0.890244,
+        "denial": 0.948571,
+        "other": 0.690476,
+        "other_payer": 0.853801,
+        "plan": 0.857143,
+        "purchase": 0.851449,
+        "question": 0.901235,
+        "quote": 0.8375,
+        "refund": 0.934911
+      },
+      "false": 31,
+      "held": 729,
+      "macroF1": 0.853748,
+      "missed": 40,
+      "precision": 0.876494,
+      "recall": 0.846154,
+      "total": 1020
+    }
+  },
+  "public": {
+    "changes": {
+      "holds": {
+        "corrected": [],
+        "regressed": []
+      },
+      "label": {
+        "corrected": [
+          "J1156",
+          "J1167",
+          "J4477",
+          "J4493",
+          "J1110",
+          "J1116",
+          "J1117",
+          "J37",
+          "J2820",
+          "J2821",
+          "J2822",
+          "J2823",
+          "J2824",
+          "J2826",
+          "J2828",
+          "J2829",
+          "J4350",
+          "J4351",
+          "J4352",
+          "J4354",
+          "J4355",
+          "J4358",
+          "J4359"
+        ],
+        "regressed": []
+      },
+      "purchases": {
+        "corrected": [],
+        "regressed": []
+      }
+    },
+    "v1": {
+      "abstain": 12,
+      "accuracy": 0.694118,
+      "captured": 0,
+      "correct": 59,
+      "cutoff": 0.55,
+      "decisionsByLabel": {
+        "clarify": {},
+        "correction": {},
+        "denial": {
+          "denial": 15,
+          "other_payer": 1,
+          "question": 1
+        },
+        "other": {
+          "abstain": 8,
+          "other": 12,
+          "other_payer": 1,
+          "question": 7
+        },
+        "other_payer": {},
+        "plan": {
+          "abstain": 2,
+          "correction": 1,
+          "other_payer": 3,
+          "plan": 5
+        },
+        "purchase": {},
+        "question": {
+          "abstain": 2,
+          "question": 27
+        },
+        "quote": {},
+        "refund": {}
+      },
+      "f1": {
+        "clarify": 0.0,
+        "correction": 0.0,
+        "denial": 0.882353,
+        "other": 0.585366,
+        "other_payer": 0.0,
+        "plan": 0.526316,
+        "purchase": 0.0,
+        "question": 0.818182,
+        "quote": 0.0,
+        "refund": 0.0
+      },
+      "false": 0,
+      "held": 85,
+      "macroF1": 0.281222,
+      "missed": 0,
+      "precision": null,
+      "recall": null,
+      "total": 85
+    },
+    "v2": {
+      "abstain": 3,
+      "accuracy": 0.964706,
+      "captured": 0,
+      "correct": 82,
+      "cutoff": 0.65,
+      "decisionsByLabel": {
+        "clarify": {},
+        "correction": {},
+        "denial": {
+          "abstain": 1,
+          "denial": 16
+        },
+        "other": {
+          "other": 28
+        },
+        "other_payer": {},
+        "plan": {
+          "abstain": 1,
+          "other": 2,
+          "other_payer": 1,
+          "plan": 7
+        },
+        "purchase": {},
+        "question": {
+          "abstain": 1,
+          "question": 28
+        },
+        "quote": {},
+        "refund": {}
+      },
+      "f1": {
+        "clarify": 0.0,
+        "correction": 0.0,
+        "denial": 1.0,
+        "other": 0.965517,
+        "other_payer": 0.0,
+        "plan": 0.842105,
+        "purchase": 0.0,
+        "question": 1.0,
+        "quote": 0.0,
+        "refund": 0.0
+      },
+      "false": 0,
+      "held": 85,
+      "macroF1": 0.380762,
+      "missed": 0,
+      "precision": null,
+      "recall": null,
+      "total": 85
+    }
+  },
+  "regression": {
+    "changes": {
+      "holds": {
+        "corrected": [
+          "R108",
+          "R128",
+          "R131"
+        ],
+        "regressed": [
+          "R091",
+          "R094",
+          "R130",
+          "R136",
+          "R137",
+          "R138",
+          "R143"
+        ]
+      },
+      "purchases": {
+        "corrected": [
+          "R001",
+          "R002",
+          "R015",
+          "R032",
+          "R036",
+          "R041",
+          "R053",
+          "R061"
+        ],
+        "regressed": [
+          "R043",
+          "R044",
+          "R046"
+        ]
+      }
+    },
+    "v1": {
+      "abstain": 21,
+      "captured": 52,
+      "cutoff": 0.55,
+      "false": 13,
+      "held": 62,
+      "missed": 17,
+      "precision": 0.8,
+      "recall": 0.753623
+    },
+    "v2": {
+      "abstain": 10,
+      "captured": 57,
+      "cutoff": 0.65,
+      "false": 17,
+      "held": 58,
+      "missed": 12,
+      "precision": 0.77027,
+      "recall": 0.826087
+    }
+  }
+}

@@ -49,6 +49,37 @@ private actor TrialInterpreter: ExpenseInterpreter {
     }
 }
 
+private struct RoutingComparison {
+    var proposed = 0, falseReferrals = 0, missedExact = 0, potential = 0
+    var interpreted = 0, wouldCall = 0, verifiedMisses = 0, blockedRisks = 0
+
+    mutating func record(_ proposedPurchase: Bool, isHold: Bool, called: Bool, exact: Bool, deferred: Bool) {
+        if proposedPurchase {
+            proposed += 1
+            if isHold { falseReferrals += 1 }
+            if deferred { potential += 1 }
+        } else if exact {
+            missedExact += 1
+        }
+        if called {
+            interpreted += 1
+            if proposedPurchase {
+                wouldCall += 1
+            } else if exact {
+                verifiedMisses += 1
+            } else if isHold {
+                blockedRisks += 1
+            }
+        }
+    }
+
+    func report(_ name: String) -> [String] {
+        let comparison = "Intent shadow \(name) proposals=\(proposed) falseReferrals=\(falseReferrals) existingCapturesMissed=\(missedExact) deferredFlagged=\(potential)"
+        let gated = "Intent interpreter-only \(name) calls=\(interpreted) wouldCall=\(wouldCall) existingCapturesMissed=\(verifiedMisses) nonPurchasesHeld=\(blockedRisks)"
+        return [comparison, gated]
+    }
+}
+
 final class LedgerEvaluationTests: XCTestCase {
     private let day = "2026-02-01"
 
@@ -76,8 +107,8 @@ final class LedgerEvaluationTests: XCTestCase {
     @MainActor
     private func evaluate(_ mode: TrialMode) async throws {
         let shadow = try IntentAssets.load()
-        var proposed = 0, falseReferrals = 0, missedExact = 0, potential = 0
-        var interpreted = 0, wouldCall = 0, verifiedMisses = 0, blockedRisks = 0
+        let candidate = try IntentAssets.load("IntentV2")
+        var v1 = RoutingComparison(), v2 = RoutingComparison()
         var outcomes: [Outcome: Int] = [:]
         var routes: [String: Int] = [:]
         var complete = 0, completeExact = 0, partial = 0, partialExact = 0
@@ -88,23 +119,11 @@ final class LedgerEvaluationTests: XCTestCase {
             // Observe only after the real Send has settled, been checked and
             // closed. The classifier receives no ledger context or gold labels.
             let intent = shadow.classify(example.text)
-            if intent.decision == "purchase" {
-                proposed += 1
-                if example.lines.isEmpty { falseReferrals += 1 }
-                if outcome == .deferredEntry { potential += 1 }
-            } else if outcome == .exactEntry {
-                missedExact += 1
-            }
-            if route != "bypassed" {
-                interpreted += 1
-                if intent.decision == "purchase" {
-                    wouldCall += 1
-                } else if outcome == .exactEntry {
-                    verifiedMisses += 1
-                } else if example.lines.isEmpty {
-                    blockedRisks += 1
-                }
-            }
+            let second = candidate.classify(example.text)
+            v1.record(intent.decision == "purchase", isHold: example.lines.isEmpty, called: route != "bypassed",
+                      exact: outcome == .exactEntry, deferred: outcome == .deferredEntry)
+            v2.record(second.decision == "purchase", isHold: example.lines.isEmpty, called: route != "bypassed",
+                      exact: outcome == .exactEntry, deferred: outcome == .deferredEntry)
             outcomes[outcome, default: 0] += 1
             routes[route, default: 0] += 1
             if !example.lines.isEmpty {
@@ -117,7 +136,7 @@ final class LedgerEvaluationTests: XCTestCase {
                 }
             }
             let row = "[\(index + 1)] \(example.kind.rawValue) \(outcome.rawValue) \(route) \(example.text.debugDescription) \(details)"
-            rows.append(row + " intent=\(intent.decision) purchaseScore=\(intent.scores[0])")
+            rows.append(row + " intent=\(intent.decision) purchaseScore=\(intent.scores[0]) v2Intent=\(second.decision) v2PurchaseScore=\(second.scores[0])")
             switch outcome {
             case .falsePost, .wrongEntry, .wrongAnswer, .wrongState:
                 XCTFail(row)
@@ -140,9 +159,8 @@ final class LedgerEvaluationTests: XCTestCase {
                         "deferredBeforeInterpreter=\(bypassedMiss)", "deferredAfterInterpreter=\(interpreterMiss)"]
         let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + coverage + calls).joined(separator: " ")
         let detailed = mode == .live || ProcessInfo.processInfo.environment["EVERMIND_RUN_EVALUATION"] == "1"
-        let comparison = "Intent shadow \(mode.rawValue) proposals=\(proposed) falseReferrals=\(falseReferrals) existingCapturesMissed=\(missedExact) deferredFlagged=\(potential)"
-        let gated = "Intent interpreter-only \(mode.rawValue) calls=\(interpreted) wouldCall=\(wouldCall) existingCapturesMissed=\(verifiedMisses) nonPurchasesHeld=\(blockedRisks)"
-        ModelTrial.report(mode.rawValue, [summary, comparison, gated] + (detailed ? rows : []))
+        let summaries = v1.report(mode.rawValue) + v2.report("V2-" + mode.rawValue)
+        ModelTrial.report(mode.rawValue, [summary] + summaries + (detailed ? rows : []))
         XCTAssertEqual(rows.count, 144)
         if mode == .live {
             XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,
@@ -173,6 +191,19 @@ final class LedgerEvaluationTests: XCTestCase {
         let model = try IntentAssets.load()
         let examples = try IntentAssets.fixtures().filter { !$0.id.hasPrefix("R") }
         XCTAssertEqual(examples.count, 1020)
+        try await replay(examples, model: model, name: "V1-previous")
+    }
+
+    @MainActor
+    func testFreshMessagesInOfflineLedger() async throws {
+        let model = try IntentAssets.load("IntentV2")
+        let fresh = try IntentAssets.fixtures("IntentV2Parity").filter { $0.id.hasPrefix("B") }
+        XCTAssertEqual(fresh.count, 315)
+        try await replay(fresh, model: model, name: "V2-fresh")
+    }
+
+    @MainActor
+    private func replay(_ examples: [IntentAssets.Fixture], model: IntentClassifier, name: String) async throws {
         var posts = 0, calls = 0, nonPurchaseCalls = 0, falsePosts = 0
         var extraPurchases = 0, extraRisks = 0
         for row in examples {
@@ -205,7 +236,7 @@ final class LedgerEvaluationTests: XCTestCase {
                 if purchase { extraPurchases += 1 } else { extraRisks += 1 }
             }
         }
-        print("Intent settled messages=\(examples.count) offlinePosts=\(posts) falsePosts=\(falsePosts) interpreterCalls=\(calls) nonPurchaseCalls=\(nonPurchaseCalls) additionalPurchaseCandidates=\(extraPurchases) additionalRisks=\(extraRisks)")
+        print("Intent settled messages=\(examples.count) offlinePosts=\(posts) falsePosts=\(falsePosts) interpreterCalls=\(calls) nonPurchaseCalls=\(nonPurchaseCalls) additionalPurchaseCandidates=\(extraPurchases) additionalRisks=\(extraRisks) model=\(name)")
     }
 
     @MainActor

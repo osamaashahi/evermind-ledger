@@ -33,6 +33,8 @@ jobs:
           python3 -B -S -m unittest discover -s Intelligence -v
           python3 -B -S Intelligence/train.py --check
           python3 -B -S Intelligence/evaluate.py --check
+          python3 -B -S Intelligence/v2_train.py --check
+          python3 -B -S Intelligence/v2_evaluate.py --check
       - name: Run Swift core against system SQLite
         run: |
           set -o pipefail
