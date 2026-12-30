@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evermind · Intent lab</title>
+<style>
+:root{--ink:#123b33;--dim:#49645e;--paper:#f7f7f0;--hair:#d7ded6;--mint:#dbf0e6;--warn:#a83e25;--good:#12664c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:0 auto;padding:0 32px 36px}header,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 18px;border-bottom:1px solid var(--hair)}.logo{font-size:19px;font-weight:700;letter-spacing:-.5px;display:flex;gap:10px;align-items:center}
+.tag,.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:750;text-transform:uppercase}.tag{background:var(--mint);color:var(--good);padding:6px 10px;border-radius:8px}.eyebrow{color:var(--dim);margin:0 0 12px}
+h1,h2{font:normal 50px/1.1 Georgia,serif;letter-spacing:-1.6px;margin:0 0 12px}h2{font-size:32px;letter-spacing:-.7px}
+p{margin:0 0 14px;max-width:77ch;color:var(--dim)}small,.small,footer{font-size:13px;color:var(--dim)}
+section{margin:36px 0}.pane{display:grid;grid-template-columns:1.1fr 1fr;border-radius:22px;background:white;border:1px solid var(--hair);overflow:hidden}
+.edit,.results,.stats{padding:28px}.results{background:var(--ink);color:white}.results .eyebrow,.results small{color:#c2dbce}
+input,textarea,select,button{font:inherit;border:1px solid #afbfb8;background:white;color:var(--ink);border-radius:10px;padding:10px 13px;min-width:0}
+textarea{resize:vertical;width:100%;display:block;min-height:108px;font-size:20px;margin:8px 0 13px}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--mint);border-color:var(--good)}
+button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #af7b11;outline-offset:2px}
+.samples{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.samples button{font-size:13px;padding:6px 10px;border-radius:25px}
+#guess{font:normal 38px/1.15 Georgia,serif;letter-spacing:-.7px;margin-bottom:22px}
+.score,.meter{display:grid;grid-template-columns:110px 1fr 58px;align-items:center;gap:10px;font-size:14px;margin:10px 0}
+.track{height:9px;background:#396259;border-radius:4px;overflow:hidden}.fill{height:100%;background:#ace1c6}.score strong,.meter strong{text-align:right}
+.stats{border:1px solid var(--hair);background:#fff;border-radius:22px}
+.buttons{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0} .buttons button{padding:7px 11px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;gap:22px}.metric{border-top:1px solid var(--hair);padding-top:12px}
+.metric b{display:block;font:normal 40px/1.18 Georgia,serif;letter-spacing:-1px;margin:2px 0}.metric .track{background:#e2e9e5;margin-top:10px}.metric .fill{background:#268467}.bad b,.risk{color:var(--warn)}.bad .fill{background:#ce6344}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:16px 0}.filters *{width:100%;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--hair);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;color:var(--dim)}th:first-child{width:9%}th:nth-child(2){width:43%} td button{text-align:left;padding:0;border:none;background:none;text-decoration:underline;text-decoration-color:#8cad9d;text-underline-offset:3px}
+td button:hover{background:none;color:var(--good)}.actions{margin:18px 0}.actions button{font-size:14px;padding:6px 11px}
+footer{border-top:1px solid var(--hair);padding-top:18px}#status{margin:8px 0;font-size:14px}
+@media(max-width:760px){main{padding:0 16px 28px}h1{font-size:38px}h2{font-size:28px}.pane{grid-template-columns:1fr}.edit,.results,.stats{padding:19px}section{margin:26px 0}.grid{grid-template-columns:1fr;gap:15px}.metric b{display:inline;margin-right:8px;font-size:28px}.metric .track{margin-top:6px}.metric>span{display:block;font-size:13px}.filters{grid-template-columns:1fr}.filters *{font-size:16px}thead{display:none}td,th{display:block;padding:3px 0;border:none}td:nth-child(n+3){display:inline;font-size:12px;margin-right:8px}td:nth-child(n+3)::before{content:attr(data-key) " ";color:var(--dim)}td:first-child{font-size:12px;color:var(--dim)}tr{display:block;border-bottom:1px solid var(--hair);padding:10px 0}.tag{letter-spacing:.7px}table{font-size:16px}.score{grid-template-columns:90px 1fr 54px}}
+</style></head><body><main>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#123b33"/><path d="M8 9h16m-16 7h5m-5 7h16" stroke="#bdecd5" stroke-width="3.25" stroke-linecap="round"/><circle cx="21" cy="16" r="2" fill="#f7f7f0"/></svg>Evermind</div><span class="tag">Research only · v1</span></header>
+<noscript>This offline report requires JavaScript. Open the downloaded HTML file in a browser.</noscript>
+<section><div class="eyebrow">English intent classifier &nbsp; / &nbsp; Frozen model 04aa024</div>
+<h1>Did a purchase happen?</h1><p>Try the classifier on a fictional message. It reads one line at a time, has no conversation history and cannot record an expense. This file runs locally and sends nothing.</p>
+<div class="pane"><div class="edit"><label for="phrase"><b>Your message</b></label>
+<textarea id="phrase" spellcheck="false" autocomplete="off" autocorrect="off" maxlength="480" rows="3">How much did I spend on coffee?</textarea>
+<small>Try a test case</small><div class="samples" id="samples"></div><div id="ref" class="small"></div></div>
+<div class="results" aria-live="polite"><div class="eyebrow">Model decision</div><div id="guess">Loading</div><div id="scores"></div><div id="status"></div>
+<small>Scores reflect the model’s preferences. They do not estimate how often the decision will be correct.</small></div></div></section>
+<section class="stats"><div class="eyebrow">01 &nbsp; / &nbsp; The trade-off</div><h2>What if we raised the cutoff?</h2>
+<p>Of 1,020 unfamiliar messages, 260 describe a purchase and 760 should stay out of the purchase path. Choose the minimum score required for a purchase suggestion. This changes the chart only.</p>
+<div class="buttons" id="choices" aria-label="Purchase cutoff"></div>
+<div class="grid">
+<div class="metric"><span>Purchases found</span><b id="tp"></b><small id="recall"></small><div class="track"><div class="fill" id="tpbar"></div></div></div>
+<div class="metric bad"><span>Incorrect suggestions</span><b id="fp"></b><small id="risk"></small><div class="track"><div class="fill" id="fpbar"></div></div></div>
+<div class="metric"><span>Purchase precision</span><b id="precision"></b><small id="valid"></small><div class="track"><div class="fill" id="pbar"></div></div></div>
+</div>
+<div class="small">The model uses 0.55, chosen on a separate 200-message validation set. Even at 0.99, where no incorrect referrals appeared here, it missed 255 of 260 purchases. The bars show percentages of each metric’s own denominator.</div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Case explorer</div><h2>Inspect individual decisions</h2>
+<p>Choose a message to test a variation. Results below always use the frozen 0.55 cutoff. “Hold” in the original 144 cases means the ledger should avoid a new purchase. It includes invalid amounts.</p>
+<div class="filters">
+<input id="search" placeholder="Search by text or ID" aria-label="Search cases" autocomplete="off">
+<select id="source" aria-label="Dataset"><option value="new">1,020 unfamiliar</option><option value="R">144 original</option><option value="T">Balanced</option><option value="M">Mobile</option><option value="E">Everyday</option><option value="P">Paired</option><option value="all">All cases</option></select>
+<select id="filter" aria-label="Decision filter"><option value="false">Incorrect purchase suggestions</option><option value="miss">Missed purchases</option><option value="captured">Correct purchase suggestions</option><option value="abstain">Abstentions</option><option value="all">All decisions</option></select>
+</div><div class="small" id="summary" aria-live="polite"></div>
+<table><thead><tr><th>ID</th><th>Message</th><th>Expected</th><th>Decision</th><th>Purchase score</th></tr></thead><tbody id="body"></tbody></table>
+<div class="actions"><button id="prev">← Previous</button><div class="small" id="page"></div><button id="next">Next →</button></div></section>
+<footer>Evermind Intelligence · Synthetic English messages only. Three classifiers trained from 810 seed families expanded to 4,860 examples. The selected classifier matched 756 of 1,020 top intent labels before applying cutoffs. This report has no Apple model, item extractor, currency check or ledger. Browser results use the same frozen weights as the Swift tests.</footer>
+</main><script type="application/json" id="model">@@MODEL@@</script>
+<script type="application/json" id="rows">@@ROWS@@</script>
+<script>
+const el = key => document.getElementById(key)
+const model=JSON.parse(el('model').textContent), cases=JSON.parse(el('rows').textContent)
+const fmt=label=>label==='other_payer'?'Other payer':label.charAt(0).toUpperCase()+label.slice(1)
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—'
+function classify(text){
+ const tokens=(text.normalize('NFC').toLowerCase().replace(/’/g,"'").match(/[\p{L}\p{Nl}\p{No}]+(?:'[\p{L}\p{Nl}\p{No}]+)*|\p{Nd}+(?:[.,]\p{Nd}+)*|\?/gu)||[]).map(w=>/^\p{Nd}/u.test(w)?'#':w)
+ const seq=['^',...tokens,'$'], f=new Map()
+ for(const token of tokens){
+   f.set('w:'+token,1)
+   const pad=Array.from('^'+token+'$')
+   for(let i=2;i<pad.length;i++)f.set('c:'+pad.slice(i-2,i+1).join(''),.35)
+ }
+ for(let d=1;d<=3;d++) for(let i=d;i<seq.length;i++)f.set((d===1?'b:':'s'+d+':')+seq[i-d]+' '+seq[i],d===1?1:.5)
+ f.set('length:'+Math.min(tokens.length,6),.5)
+ f.set('numbers:'+Math.min(tokens.filter(w=>w==='#').length,3),.5)
+ const sums=model.bias.slice()
+ for(const k of Array.from(f.keys()).sort()){
+   const w=model.weights[k]
+   if(w)w.forEach((v,i)=>sums[i]+=v*f.get(k))
+ }
+ const max=Math.max(...sums), ex=sums.map(v=>Math.exp(v-max)), total=ex.reduce((a,b)=>a+b,0)
+ const scores=ex.map(v=>v/total), k=sums.indexOf(max), label=model.labels[k]
+ return {scores,label,decision:scores[k]>=(k===0?model.cutoff:.5)?label:'abstain'}
+}
+function render(){
+ const phrase=el('phrase').value.trim(), ref=cases.find(r=>r.text===phrase)
+ el('ref').textContent=ref?'Case '+ref.id+' · '+(ref.expected==='hold'?'Expected to stay out of purchases':'Expected '+fmt(ref.expected)):'Custom message · No reference label'
+ el('scores').replaceChildren()
+ if(!phrase){el('guess').textContent='Enter a message';el('status').textContent='';return}
+ const result=classify(phrase)
+ el('guess').textContent=fmt(result.decision)
+ for(const s of result.scores.map((v,i)=>({v,name:model.labels[i]})).sort((a,b)=>b.v-a.v).slice(0,3)){
+  const row=document.createElement('div')
+  row.className='score'
+  row.innerHTML='<span></span><div class="track"><div class="fill"></div></div><strong></strong>'
+  row.firstChild.textContent=fmt(s.name)
+  row.lastChild.textContent=s.v.toFixed(4)
+  row.querySelector('.fill').style.width=100*s.v+'%'
+  el('scores').append(row)
+ }
+ el('status').textContent=result.decision==='abstain'?'No label cleared its cutoff.':result.decision==='purchase'?'Proposed for extraction. No amount has been verified.':'No purchase suggested.'
+}
+function useCase(row){
+ el('phrase').value=row.text
+ render()
+ if(window.innerWidth>760)el('phrase').focus({preventScroll:true})
+ el('phrase').scrollIntoView({block:'center'})
+}
+el('phrase').oninput=render
+for(const [id,label] of [['R004','Question'],['T020','Fuel'],['R003','Quote'],['R001','Coffee'],['R005','Two cartons'],['E132','Insurance']]){
+ const button=document.createElement('button')
+ button.textContent=label
+ button.onclick=()=>useCase(cases.find(r=>r.id===id))
+ el('samples').append(button)
+}
+function cutoff(t){
+ Array.from(el('choices').children).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.value)===t)))
+ const group=cases.filter(r=>r.id[0]!=='R'&&r.label==='purchase'&&r.scores[0]>=t)
+ const tp=group.filter(r=>r.expected==='purchase').length, fp=group.length-tp
+ el('tp').textContent=tp+' / 260'
+ el('fp').textContent=fp+' / 760'
+ el('precision').textContent=pct(tp,group.length)
+ el('recall').textContent=pct(tp,260)+' recall'
+ el('risk').textContent=pct(fp,760)+' false positive rate'
+ el('valid').textContent=tp+' of '+group.length+' suggestions correct'
+ el('tpbar').style.width=100*tp/260+'%'
+ el('fpbar').style.width=100*fp/760+'%'
+ el('pbar').style.width=100*tp/group.length+'%'
+}
+for(const t of [.50,.55,.70,.80,.90,.95,.99]){
+ const b=document.createElement('button')
+ b.value=t;b.textContent=t.toFixed(2)+(t===.55?' · selected':'')
+ b.onclick=()=>cutoff(t)
+ el('choices').append(b)
+}
+let page=0
+function list(){
+ const query=el('search').value.toLowerCase().trim(), source=el('source').value, kind=el('filter').value
+ const selected=cases.filter(r=>{
+  const buy=r.expected==='purchase', called=r.decision==='purchase'
+  return (source==='all'||(source==='new'?r.id[0]!=='R':source===r.id[0]))&&
+   (r.id+' '+r.text).toLowerCase().includes(query)&&
+   ({all:true,miss:buy&&!called,false:!buy&&called,captured:buy&&called,abstain:r.decision==='abstain'})[kind]
+ })
+ const total=selected.length, size=8
+ el('summary').textContent=total+' matching message'+(total===1?'':'s')
+ el('page').textContent=total?'Page '+(page+1)+' of '+Math.ceil(total/size):'Change the filters to see more'
+ el('prev').disabled=page===0;el('next').disabled=(page+1)*size>=total
+ const body=el('body')
+ body.replaceChildren()
+ for(const r of selected.slice(page*size,(page+1)*size)){
+   const row=body.insertRow()
+   row.insertCell().textContent=r.id
+   const button=document.createElement('button')
+   button.textContent=r.text;button.onclick=()=>useCase(r);row.insertCell().append(button)
+   for(const [key,value] of [['Expected',fmt(r.expected)],['Decision',fmt(r.decision)],['Score',r.scores[0].toFixed(4)]]){
+     const cell=row.insertCell()
+     cell.dataset.key=key;cell.textContent=value
+     if(key==='Decision'&&((r.expected==='purchase')!==(r.decision==='purchase')))cell.className='risk'
+   }
+ }
+}
+for(const k of ['source','filter','search'])el(k).oninput=()=>{page=0;list()}
+el('prev').onclick=()=>{page--;list()}
+el('next').onclick=()=>{page++;list()}
+// Hide results if this browser tokenizes or scores the frozen corpus differently.
+function verify(){
+ for(const row of cases){
+  const result=classify(row.text)
+  if(result.label!==row.label || result.decision!==row.decision ||
+     !result.scores.every((v,k)=>Math.abs(v-row.scores[k])<=1e-9))return false
+ }
+ return true
+}
+if(verify()){
+ render()
+ cutoff(model.cutoff)
+ list()
+}else{
+ document.querySelector('main').textContent='This browser could not reproduce the reference scores. Try a current browser or use the Python inspector.'
+}
+</script></body></html>

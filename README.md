@@ -48,6 +48,10 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
 
+### Evermind Intelligence
+
+The [intent experiment](Docs/IntentResearch.md) trained three English classifiers in-house. The selected classifier runs only in tests. [Reproduce the results](Intelligence/README.md) or try fictional messages locally with `python3 -B -S Intelligence/inspect_intent.py`. Neither requires Apple Intelligence, a network connection or access to a ledger.
+
 ## Run the storage checks
 
 `swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI. The manual review control runs automatically. Live model testing requires explicit opt-in on a supported device.
