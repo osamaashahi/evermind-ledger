@@ -1,0 +1,154 @@
+{
+  "control13": {
+    "event": {
+      "cutoff": 0.62,
+      "prior": 0.7
+    },
+    "fields": {
+      "amount": 0.45,
+      "item": 0.35,
+      "role": 0.5
+    },
+    "intent": {
+      "cutoff": 0.53,
+      "method": "log",
+      "weights": [
+        0.19999999999999996,
+        0.8
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "cutoff": 0.22,
+      "evidence": 0.0,
+      "gated": false,
+      "model": "control",
+      "weight": 0.15
+    }
+  },
+  "gated13": {
+    "event": {
+      "cutoff": 0.62,
+      "prior": 0.7
+    },
+    "fields": {
+      "amount": 0.45,
+      "item": 0.35,
+      "role": 0.5
+    },
+    "intent": {
+      "cutoff": 0.53,
+      "method": "log",
+      "weights": [
+        0.19999999999999996,
+        0.8
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "cutoff": 0.22,
+      "evidence": 0.0,
+      "gated": true,
+      "model": "full",
+      "weight": 0.15
+    }
+  },
+  "hybrid13": {
+    "event": {
+      "cutoff": 0.62,
+      "prior": 0.7
+    },
+    "fields": {
+      "amount": 0.45,
+      "item": 0.35,
+      "role": 0.5
+    },
+    "intent": {
+      "cutoff": 0.53,
+      "method": "log",
+      "weights": [
+        0.19999999999999996,
+        0.8
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "cutoff": 0.22,
+      "evidence": 0.0,
+      "gated": false,
+      "model": "full",
+      "weight": 0.15
+    }
+  },
+  "joint13": {
+    "event": {
+      "cutoff": 0.62,
+      "prior": 0.7
+    },
+    "fields": {
+      "amount": 0.45,
+      "item": 0.35,
+      "role": 0.5
+    },
+    "intent": {
+      "cutoff": 0.53,
+      "method": "log",
+      "weights": [
+        0.19999999999999996,
+        0.8
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "cutoff": 0.19,
+      "evidence": 1.0,
+      "gated": false,
+      "model": "full",
+      "weight": 1.0
+    }
+  }
+}

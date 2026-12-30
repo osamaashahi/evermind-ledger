@@ -1,0 +1,1861 @@
+{
+  "hybrid13": [
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 74,
+          "eligible": 76,
+          "false": 6,
+          "missed": 6,
+          "precision": 0.925,
+          "recall": 0.925,
+          "routingAccuracy": 0.9663299663299664
+        },
+        "dev8": {
+          "captured": 94,
+          "eligible": 99,
+          "false": 13,
+          "missed": 6,
+          "precision": 0.8785046728971962,
+          "recall": 0.94,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 79,
+          "eligible": 86,
+          "false": 12,
+          "missed": 14,
+          "precision": 0.8681318681318682,
+          "recall": 0.8494623655913979,
+          "routingAccuracy": 0.9447674418604651
+        },
+        "publicDevelopment": {
+          "captured": 28,
+          "eligible": 34,
+          "false": 21,
+          "missed": 25,
+          "precision": 0.5714285714285714,
+          "recall": 0.5283018867924528,
+          "routingAccuracy": 0.9183673469387755
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.15
+      },
+      "rank": [
+        0.16930893690403725,
+        0.37150095378313774,
+        -0.8106910630959627,
+        -0.8107662781144089
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 73,
+          "eligible": 75,
+          "false": 6,
+          "missed": 7,
+          "precision": 0.9240506329113924,
+          "recall": 0.9125,
+          "routingAccuracy": 0.9629629629629629
+        },
+        "dev8": {
+          "captured": 93,
+          "eligible": 98,
+          "false": 12,
+          "missed": 7,
+          "precision": 0.8857142857142857,
+          "recall": 0.93,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 13,
+          "missed": 15,
+          "precision": 0.8571428571428571,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 31,
+          "eligible": 39,
+          "false": 23,
+          "missed": 22,
+          "precision": 0.5740740740740741,
+          "recall": 0.5849056603773585,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.16,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.15
+      },
+      "rank": [
+        0.16975453753934766,
+        0.3669486250526247,
+        -0.8165288344491783,
+        -0.8102454624606523
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 73,
+          "eligible": 75,
+          "false": 6,
+          "missed": 7,
+          "precision": 0.9240506329113924,
+          "recall": 0.9125,
+          "routingAccuracy": 0.9629629629629629
+        },
+        "dev8": {
+          "captured": 93,
+          "eligible": 98,
+          "false": 13,
+          "missed": 7,
+          "precision": 0.8773584905660378,
+          "recall": 0.93,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 79,
+          "eligible": 86,
+          "false": 12,
+          "missed": 14,
+          "precision": 0.8681318681318682,
+          "recall": 0.8494623655913979,
+          "routingAccuracy": 0.9447674418604651
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 38,
+          "false": 23,
+          "missed": 23,
+          "precision": 0.5660377358490566,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.18,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.15
+      },
+      "rank": [
+        0.1711053181354112,
+        0.37012239357413623,
+        -0.8145000253601136,
+        -0.8088946818645888
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 93,
+          "eligible": 98,
+          "false": 12,
+          "missed": 7,
+          "precision": 0.8857142857142857,
+          "recall": 0.93,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 79,
+          "eligible": 86,
+          "false": 13,
+          "missed": 14,
+          "precision": 0.8586956521739131,
+          "recall": 0.8494623655913979,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 38,
+          "false": 23,
+          "missed": 23,
+          "precision": 0.5660377358490566,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.17,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.15
+      },
+      "rank": [
+        0.17161885079645534,
+        0.374591958136134,
+        -0.8113750253601136,
+        -0.8083811492035446
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 74,
+          "eligible": 76,
+          "false": 6,
+          "missed": 6,
+          "precision": 0.925,
+          "recall": 0.925,
+          "routingAccuracy": 0.9663299663299664
+        },
+        "dev8": {
+          "captured": 93,
+          "eligible": 98,
+          "false": 13,
+          "missed": 7,
+          "precision": 0.8773584905660378,
+          "recall": 0.93,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 79,
+          "eligible": 86,
+          "false": 12,
+          "missed": 14,
+          "precision": 0.8681318681318682,
+          "recall": 0.8494623655913979,
+          "routingAccuracy": 0.9447674418604651
+        },
+        "publicDevelopment": {
+          "captured": 28,
+          "eligible": 34,
+          "false": 21,
+          "missed": 25,
+          "precision": 0.5714285714285714,
+          "recall": 0.5283018867924528,
+          "routingAccuracy": 0.9183673469387755
+        }
+      },
+      "config": {
+        "cutoff": 0.21,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.15
+      },
+      "rank": [
+        0.1718089369040373,
+        0.37502496249277106,
+        -0.8081910630959627,
+        -0.8104797325316193
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 74,
+          "eligible": 76,
+          "false": 6,
+          "missed": 6,
+          "precision": 0.925,
+          "recall": 0.925,
+          "routingAccuracy": 0.9663299663299664
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 13,
+          "missed": 8,
+          "precision": 0.8761904761904762,
+          "recall": 0.92,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 11,
+          "missed": 15,
+          "precision": 0.8764044943820225,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9447674418604651
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.3
+      },
+      "rank": [
+        0.17380880452668657,
+        0.37927448638037964,
+        -0.8077198721850274,
+        -0.8061911954733134
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 74,
+          "eligible": 76,
+          "false": 6,
+          "missed": 6,
+          "precision": 0.925,
+          "recall": 0.925,
+          "routingAccuracy": 0.9663299663299664
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 12,
+          "missed": 15,
+          "precision": 0.8666666666666667,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 40,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.24,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.45
+      },
+      "rank": [
+        0.17456585081585074,
+        0.3747936285150385,
+        -0.8124368533171029,
+        -0.8054341491841492
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 73,
+          "eligible": 75,
+          "false": 6,
+          "missed": 7,
+          "precision": 0.9240506329113924,
+          "recall": 0.9125,
+          "routingAccuracy": 0.9629629629629629
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 12,
+          "missed": 15,
+          "precision": 0.8666666666666667,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.24,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.45
+      },
+      "rank": [
+        0.17540512781497264,
+        0.38379608987609715,
+        -0.8045948721850273,
+        -0.8056256238785496
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 74,
+          "eligible": 76,
+          "false": 6,
+          "missed": 6,
+          "precision": 0.925,
+          "recall": 0.925,
+          "routingAccuracy": 0.9663299663299664
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 13,
+          "missed": 8,
+          "precision": 0.8761904761904762,
+          "recall": 0.92,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 79,
+          "eligible": 86,
+          "false": 11,
+          "missed": 14,
+          "precision": 0.8777777777777778,
+          "recall": 0.8494623655913979,
+          "routingAccuracy": 0.9476744186046512
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 39,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.3
+      },
+      "rank": [
+        0.17599867724867724,
+        0.378049442873313,
+        -0.8104080442280381,
+        -0.8040013227513227
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 11,
+          "missed": 15,
+          "precision": 0.8764044943820225,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9447674418604651
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.21,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.3
+      },
+      "rank": [
+        0.17853012781497257,
+        0.38484506706157984,
+        -0.8014698721850274,
+        -0.8078166533487712
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 12,
+          "missed": 15,
+          "precision": 0.8666666666666667,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.2,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.3
+      },
+      "rank": [
+        0.17853012781497257,
+        0.38800626817646533,
+        -0.8014698721850274,
+        -0.8053821964199323
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 12,
+          "missed": 15,
+          "precision": 0.8666666666666667,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.23,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.45
+      },
+      "rank": [
+        0.17853012781497257,
+        0.38800626817646533,
+        -0.8014698721850274,
+        -0.8053821964199323
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 78,
+          "eligible": 85,
+          "false": 12,
+          "missed": 15,
+          "precision": 0.8666666666666667,
+          "recall": 0.8387096774193549,
+          "routingAccuracy": 0.9418604651162791
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9183673469387755
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.45
+      },
+      "rank": [
+        0.17853012781497257,
+        0.39104966582902734,
+        -0.8014698721850274,
+        -0.8028490028490028
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 75,
+          "false": 7,
+          "missed": 8,
+          "precision": 0.9113924050632911,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 77,
+          "eligible": 84,
+          "false": 12,
+          "missed": 16,
+          "precision": 0.8651685393258427,
+          "recall": 0.8279569892473119,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 39,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.2,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.45
+      },
+      "rank": [
+        0.18121829985798332,
+        0.397250039315066,
+        -0.7987817001420167,
+        -0.7995533415103888
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 75,
+          "false": 7,
+          "missed": 8,
+          "precision": 0.9113924050632911,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 14,
+          "missed": 18,
+          "precision": 0.8426966292134831,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.9331395348837209
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 39,
+          "false": 24,
+          "missed": 23,
+          "precision": 0.5555555555555556,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.28,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.6
+      },
+      "rank": [
+        0.1818776628119294,
+        0.39984103445793273,
+        -0.7981223371880706,
+        -0.7985649936119286
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 74,
+          "false": 6,
+          "missed": 8,
+          "precision": 0.9230769230769231,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 83,
+          "false": 11,
+          "missed": 17,
+          "precision": 0.8735632183908046,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 38,
+          "false": 23,
+          "missed": 24,
+          "precision": 0.5576923076923077,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.21,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.3
+      },
+      "rank": [
+        0.18390647190099407,
+        0.389244390342978,
+        -0.7960935280990059,
+        -0.809736958443855
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 14,
+          "missed": 17,
+          "precision": 0.8444444444444444,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 39,
+          "false": 24,
+          "missed": 24,
+          "precision": 0.5471698113207547,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.24,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.6
+      },
+      "rank": [
+        0.18703147190099412,
+        0.40993388941568687,
+        -0.7929685280990059,
+        -0.7937409543989434
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.29,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.9
+      },
+      "rank": [
+        0.1875026628119294,
+        0.41150793128516094,
+        -0.7924973371880706,
+        -0.7928653624856157
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.27,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.9
+      },
+      "rank": [
+        0.1875026628119294,
+        0.41150793128516094,
+        -0.7924973371880706,
+        -0.7928653624856157
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 76,
+          "false": 8,
+          "missed": 8,
+          "precision": 0.9,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 73,
+          "eligible": 83,
+          "false": 14,
+          "missed": 20,
+          "precision": 0.8390804597701149,
+          "recall": 0.7849462365591398,
+          "routingAccuracy": 0.9302325581395349
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.28,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.75
+      },
+      "rank": [
+        0.18771240253998878,
+        0.41171131480028544,
+        -0.7927459931020491,
+        -0.7922875974600112
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 14,
+          "missed": 17,
+          "precision": 0.8444444444444444,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 40,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.21,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.6
+      },
+      "rank": [
+        0.18879223917198595,
+        0.4124670829866163,
+        -0.7929685280990059,
+        -0.791207760828014
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 14,
+          "missed": 17,
+          "precision": 0.8444444444444444,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 39,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.25,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.6
+      },
+      "rank": [
+        0.18879223917198595,
+        0.4129772870682489,
+        -0.7929685280990059,
+        -0.791207760828014
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 72,
+          "eligible": 76,
+          "false": 8,
+          "missed": 8,
+          "precision": 0.9,
+          "recall": 0.9,
+          "routingAccuracy": 0.9595959595959596
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 14,
+          "missed": 17,
+          "precision": 0.8444444444444444,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 26,
+          "missed": 23,
+          "precision": 0.5357142857142857,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.6
+      },
+      "rank": [
+        0.18880647130647132,
+        0.40379758314727543,
+        -0.8008105092310813,
+        -0.7911935286935287
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 13,
+          "missed": 17,
+          "precision": 0.8539325842696629,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 31,
+          "eligible": 42,
+          "false": 27,
+          "missed": 22,
+          "precision": 0.5344827586206896,
+          "recall": 0.5849056603773585,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.19,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.9
+      },
+      "rank": [
+        0.18946261997361435,
+        0.40621422046489086,
+        -0.7999024903631569,
+        -0.7905373800263856
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 26,
+          "missed": 23,
+          "precision": 0.5357142857142857,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.25,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.9
+      },
+      "rank": [
+        0.18956970244944926,
+        0.4144532003018585,
+        -0.7924973371880706,
+        -0.7904302975505507
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 74,
+          "eligible": 84,
+          "false": 15,
+          "missed": 19,
+          "precision": 0.8314606741573034,
+          "recall": 0.7956989247311828,
+          "routingAccuracy": 0.9302325581395349
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.26,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 0.75
+      },
+      "rank": [
+        0.18993380463939413,
+        0.41521129569843096,
+        -0.7923091651450598,
+        -0.7900661953606058
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 74,
+          "eligible": 84,
+          "false": 15,
+          "missed": 19,
+          "precision": 0.8314606741573034,
+          "recall": 0.7956989247311828,
+          "routingAccuracy": 0.9302325581395349
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 25,
+          "missed": 23,
+          "precision": 0.5454545454545454,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9244897959183673
+        }
+      },
+      "config": {
+        "cutoff": 0.25,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 0.75
+      },
+      "rank": [
+        0.18993380463939413,
+        0.41521129569843096,
+        -0.7923091651450598,
+        -0.7900661953606058
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 13,
+          "missed": 17,
+          "precision": 0.8539325842696629,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 27,
+          "missed": 23,
+          "precision": 0.5263157894736842,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.23,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.9
+      },
+      "rank": [
+        0.1915043622603657,
+        0.41348314796535035,
+        -0.7951855092310813,
+        -0.7884956377396343
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 11,
+          "missed": 8,
+          "precision": 0.8932038834951457,
+          "recall": 0.92,
+          "routingAccuracy": 0.9616519174041298
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 85,
+          "false": 15,
+          "missed": 18,
+          "precision": 0.8333333333333334,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.9331395348837209
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 40,
+          "false": 26,
+          "missed": 24,
+          "precision": 0.5272727272727272,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9204081632653062
+        }
+      },
+      "config": {
+        "cutoff": 0.22,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 0.75
+      },
+      "rank": [
+        0.1918639696709009,
+        0.4187264706693775,
+        -0.7902803560559951,
+        -0.7881360303290991
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 71,
+          "eligible": 75,
+          "false": 8,
+          "missed": 9,
+          "precision": 0.8987341772151899,
+          "recall": 0.8875,
+          "routingAccuracy": 0.9562289562289562
+        },
+        "dev8": {
+          "captured": 92,
+          "eligible": 98,
+          "false": 12,
+          "missed": 8,
+          "precision": 0.8846153846153846,
+          "recall": 0.92,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 74,
+          "eligible": 84,
+          "false": 14,
+          "missed": 19,
+          "precision": 0.8409090909090909,
+          "recall": 0.7956989247311828,
+          "routingAccuracy": 0.9331395348837209
+        },
+        "publicDevelopment": {
+          "captured": 29,
+          "eligible": 40,
+          "false": 25,
+          "missed": 24,
+          "precision": 0.5370370370370371,
+          "recall": 0.5471698113207547,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.25,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 0.75
+      },
+      "rank": [
+        0.19240781598701562,
+        0.4194540096425228,
+        -0.7875921840129844,
+        -0.7903239224441756
+      ]
+    }
+  ],
+  "joint13": [
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 70,
+          "eligible": 75,
+          "false": 9,
+          "missed": 10,
+          "precision": 0.8860759493670886,
+          "recall": 0.875,
+          "routingAccuracy": 0.9528619528619529
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 12,
+          "missed": 9,
+          "precision": 0.883495145631068,
+          "recall": 0.91,
+          "routingAccuracy": 0.9587020648967551
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 13,
+          "missed": 17,
+          "precision": 0.8539325842696629,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 31,
+          "eligible": 42,
+          "false": 27,
+          "missed": 22,
+          "precision": 0.5344827586206896,
+          "recall": 0.5849056603773585,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.19,
+        "evidence": 1.0,
+        "gated": false,
+        "model": "full",
+        "weight": 1.0
+      },
+      "rank": [
+        0.19050339052787268,
+        0.41048427873405646,
+        -0.7967774903631568,
+        -0.7894966094721273
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 70,
+          "eligible": 75,
+          "false": 9,
+          "missed": 10,
+          "precision": 0.8860759493670886,
+          "recall": 0.875,
+          "routingAccuracy": 0.9528619528619529
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 26,
+          "missed": 23,
+          "precision": 0.5357142857142857,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.28,
+        "evidence": 0.0,
+        "gated": false,
+        "model": "full",
+        "weight": 1.0
+      },
+      "rank": [
+        0.1927342594114746,
+        0.42158450810563475,
+        -0.7893723371880705,
+        -0.7872657405885254
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 70,
+          "eligible": 75,
+          "false": 9,
+          "missed": 10,
+          "precision": 0.8860759493670886,
+          "recall": 0.875,
+          "routingAccuracy": 0.9528619528619529
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 76,
+          "eligible": 85,
+          "false": 13,
+          "missed": 17,
+          "precision": 0.8539325842696629,
+          "recall": 0.8172043010752689,
+          "routingAccuracy": 0.938953488372093
+        },
+        "publicDevelopment": {
+          "captured": 32,
+          "eligible": 43,
+          "false": 28,
+          "missed": 21,
+          "precision": 0.5333333333333333,
+          "recall": 0.6037735849056604,
+          "routingAccuracy": 0.9224489795918367
+        }
+      },
+      "config": {
+        "cutoff": 0.18,
+        "evidence": 0.75,
+        "gated": false,
+        "model": "full",
+        "weight": 1.0
+      },
+      "rank": [
+        0.19291453325747876,
+        0.40891590345843054,
+        -0.8014944714952323,
+        -0.7870854667425212
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 69,
+          "eligible": 74,
+          "false": 8,
+          "missed": 11,
+          "precision": 0.8961038961038961,
+          "recall": 0.8625,
+          "routingAccuracy": 0.9528619528619529
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 41,
+          "false": 23,
+          "missed": 23,
+          "precision": 0.5660377358490566,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.9285714285714286
+        }
+      },
+      "config": {
+        "cutoff": 0.32,
+        "evidence": 0.25,
+        "gated": false,
+        "model": "full",
+        "weight": 1.0
+      },
+      "rank": [
+        0.19375266281192938,
+        0.41309104664284213,
+        -0.7862473371880706,
+        -0.79735358980642
+      ]
+    },
+    {
+      "bySet": {
+        "dev7": {
+          "captured": 69,
+          "eligible": 74,
+          "false": 9,
+          "missed": 11,
+          "precision": 0.8846153846153846,
+          "recall": 0.8625,
+          "routingAccuracy": 0.9494949494949495
+        },
+        "dev8": {
+          "captured": 91,
+          "eligible": 98,
+          "false": 13,
+          "missed": 9,
+          "precision": 0.875,
+          "recall": 0.91,
+          "routingAccuracy": 0.9557522123893806
+        },
+        "layeredDev": {
+          "captured": 75,
+          "eligible": 84,
+          "false": 13,
+          "missed": 18,
+          "precision": 0.8522727272727273,
+          "recall": 0.8064516129032258,
+          "routingAccuracy": 0.936046511627907
+        },
+        "publicDevelopment": {
+          "captured": 30,
+          "eligible": 40,
+          "false": 23,
+          "missed": 23,
+          "precision": 0.5660377358490566,
+          "recall": 0.5660377358490566,
+          "routingAccuracy": 0.926530612244898
+        }
+      },
+      "config": {
+        "cutoff": 0.31,
+        "evidence": 0.5,
+        "gated": false,
+        "model": "full",
+        "weight": 1.0
+      },
+      "rank": [
+        0.19375266281192938,
+        0.41731512943835347,
+        -0.7862473371880706,
+        -0.7944814619342921
+      ]
+    }
+  ]
+}
