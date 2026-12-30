@@ -16,8 +16,9 @@ private extension LedgerStore {
 enum Replay {
     static func run(_ model: QueryModel, sets: [Corpus], destination: String) async throws {
         var rows = ["corpus\tvariant\t" + Metrics.header]
+        var diagnostics = ["corpus\tvariant\tdialogue\tposition\texpected\tpredicted\texact\titems\tdates"]
         for set in sets {
-            let results = try await measure(set, using: model)
+            let results = try await measure(set, using: model, diagnostics: &diagnostics)
             for variant in Variant.allCases {
                 guard let score = results[variant] else { throw LabError.invalid("Missing variant") }
                 let row = "\(set.rawValue)\t\(variant.rawValue)\t" + score.row
@@ -25,10 +26,13 @@ enum Replay {
                 rows.append(row)
             }
         }
+        try (diagnostics.joined(separator: "\n") + "\n").write(toFile: destination + ".turns", atomically: true,
+                                                            encoding: .utf8)
         try (rows.joined(separator: "\n") + "\n").write(toFile: destination, atomically: true, encoding: .utf8)
     }
 
-    private static func measure(_ set: Corpus, using model: QueryModel) async throws -> [Variant: Metrics] {
+    private static func measure(_ set: Corpus, using model: QueryModel,
+                                diagnostics: inout [String]) async throws -> [Variant: Metrics] {
         let groups = try set.read()
         let fm = FileManager.default
         let folder = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -50,6 +54,14 @@ enum Replay {
                     throw LabError.invalid("Incomplete dialogue")
                 }
                 for i in turns.indices {
+                    let expected = turns[i].answer
+                    let actual = answers[i]
+                    let items = actual?.primary.names == expected.primary.names && actual?.other?.names == expected.other?.names
+                    let dates = actual?.primary.dates == expected.primary.dates && actual?.other?.dates == expected.other?.dates
+                    diagnostics.append([set.rawValue, variant.rawValue, String(index), String(i),
+                                        expected.op.rawValue, actual?.op.rawValue ?? "none",
+                                        actual == expected ? "1" : "0", items ? "1" : "0", dates ? "1" : "0"]
+                        .joined(separator: "\t"))
                     results[variant, default: Metrics()].record(expected: turns[i].answer, actual: answers[i],
                                                                baseline: baseline[i], first: i == 0)
                 }

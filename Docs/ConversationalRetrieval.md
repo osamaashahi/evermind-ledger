@@ -66,7 +66,13 @@ The other four files influenced implementation. Their final 621/629 exact turns 
 
 The eight remaining misses requested clarification. They cover descriptions such as “bus trips” and “parking fees”, possible merchant references, and dependent follow-ups. The original 144-message expense fixture was preserved. Of its 19 questions, 16 now return exact answers and three ask for clarification. Purchases still require the same confirmation steps.
 
-## Training decision
+## Specialized query model
+
+The [Q1 experiment](../Intelligence/Query/README.md#results) trained a structured model on 2,816 separate synthetic turns. Its output specifies one supported calculation or asks for clarification. The same ledger code selects receipts and calculates amounts.
+
+Q1 alone scored 176/180 on a new blind set, compared with 152 for the current parser. The hybrid scored 113/120 on Locked, compared with 86 for the parser. It also introduced five incorrect totals on questions that the app correctly declined to answer on the four regression sets. Both experimental routes remain outside the app. Run `bash Scripts/check-query-model.sh` to reproduce the comparison.
+
+## Earlier operation classifier
 
 The [standard-library experiment](../Scripts/evaluate-retrieval-intent.py) uses word and character features with a class-balanced linear classifier. It predicts only an operation. It cannot resolve a date, select an item, verify a payment or authorize a write. Five-fold evaluation by complete dialogue on the 249 development turns produced 140/249 correct intents using only the current message and 143/249 with prior text. The latter recognized 6/26 required clarifications.
 

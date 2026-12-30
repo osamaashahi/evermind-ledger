@@ -58,6 +58,8 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 Run `swift test --filter RetrievalDialogueTests` to replay 749 synthetic turns including 455 follow-ups through SQLite. The [retrieval report](Docs/ConversationalRetrieval.md) separates 621/629 exact regression results from 86/120 exact results on the final independent set. The pilot can misunderstand scope. Verify the dates, items and source rows.
 
+The [Q1 query experiment](Intelligence/Query/README.md#results) compares the current parser, a trained query model and a hybrid on 948 turns. Q1 correctly interpreted 176 of 180 new blind turns, up from 152. Both experimental routes introduced new mistakes on older questions. The app still uses the original parser. Run `bash Scripts/check-query-model.sh` to retrain and replay the comparison.
+
 Use `bash Scripts/check-v13-runtime.sh` to run the actual Swift and JavaScriptCore path on macOS or Linux with the system JavaScriptCoreGTK 4.1 development headers. Compare it with the parser-only control using the same 144 messages and a separate non-purchase check. The [pilot notes](Docs/ConfirmedPilot.md) explain the results, safety boundaries and full model comparison.
 
 The earlier interpreter pipeline remains available for research. On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
