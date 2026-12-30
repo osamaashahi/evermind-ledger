@@ -11,6 +11,7 @@ case "$*" in
 esac
 unset EVERMIND_RUN_INTERPRETATION_PROBE EVERMIND_RUN_EVALUATION
 swift --version
+python3 -BS Scripts/check-v13.py
 swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
@@ -29,6 +30,7 @@ done
 grep -q 'testNoExpenseDraftOnPreviouslyLabeledNonPurchases.*passed' "$log"
 grep '^Confirmation pilot messages=144 ' "$log"
 if [[ $mode == full ]]; then
+  python3 -BS Scripts/export-v13.py --check
   python3 -B -m unittest discover -s Tests -q
   python3 -BS -m unittest discover -s Intelligence -q
   for name in train evaluate v2_train v2_evaluate; do

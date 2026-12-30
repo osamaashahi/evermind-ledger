@@ -41,6 +41,10 @@ jobs:
           python3 -B -S Intelligence/evaluate.py --check
           python3 -B -S Intelligence/v2_train.py --check
           python3 -B -S Intelligence/v2_evaluate.py --check
+      - name: Verify frozen V13 runtime and weights
+        run: |
+          python3 -BS Scripts/export-v13.py --check
+          python3 -BS Scripts/check-v13.py
       - name: Run Swift core against system SQLite
         run: |
           set -o pipefail
