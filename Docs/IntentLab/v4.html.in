@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Evermind · V4 intent lab</title>
+<title>Evermind · Intent lab · @@STUDY@@</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
@@ -21,9 +21,9 @@
 <main>
   <noscript>Open this offline file in a browser with JavaScript enabled.</noscript>
   <section id="benchmarks">
-    <div class="kicker">Research &nbsp; / &nbsp; Version 4</div>
+    <div class="kicker">Research &nbsp; / &nbsp; @@STUDY@@</div>
     <h1>Which messages reach verification?</h1>
-    <p>Compare five models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
+    <p>Compare the models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
 
     <div class="sheet">
       <div class="context">
@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="summary" aria-live="polite" aria-atomic="true">
-        <h2><select id="candidate" aria-label="Compare a model with V3 combined"><option value="v4">V4</option><option value="v4b">V4B</option></select> <span>compared with V3 combined</span></h2>
+        <h2><select id="candidate" aria-label="Model"></select> <span>compared with</span> <select id="reference" aria-label="Baseline"></select></h2>
         <div id="changes"></div>
       </div>
       <div id="table"></div>
@@ -45,7 +45,7 @@
   <section id="try">
     <div class="kicker">Live comparison &nbsp; / &nbsp; Runs offline</div>
     <h2>Try a message</h2>
-    <p>Type a short English message or choose a sample. The five models update as you type. Your text stays in this tab.</p>
+    <p>Type a short English message or choose a sample. The models update as you type. Your text stays in this tab.</p>
     <div class="tester">
       <label for="phrase" class="kicker">Your message</label>
       <textarea id="phrase" rows="2" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a short message"></textarea>
@@ -63,15 +63,15 @@
   <section id="method">
     <div class="kicker">Method &amp; scope</div>
     <h2>Reading the results</h2>
-    <p>V4B avoided 35 false referrals overall. The public language sample accounts for 33 of those. On the second blind test, V4B made seven false referrals and V3 combined made ten. Both caught 110 of 133 purchases. V4B also missed the original development requirement, so it stays in research.</p>
+    <p id="finding">V4B avoided 35 false referrals overall. The public language sample accounts for 33 of those. On the second blind test, V4B made seven false referrals and V3 combined made ten. Both caught 110 of 133 purchases. V4B also missed the original development requirement, so it stays in research.</p>
     <div class="guide">
       <div>
         <h3>Referrals and misses</h3>
         <p>A false referral sends a nonpurchase to verification. A miss leaves a purchase out. Read both alongside recall to see how often a model holds back genuine purchases.</p>
       </div>
       <div>
-        <h3>What changed from V3?</h3>
-        <p>Choose V4 or V4B above to compare against V3 combined. V4B adds training pairs about unclear purchases and who paid. Equal counts can hide changes in individual decisions. Recall differences are in percentage points (pp).</p>
+        <h3>How to compare</h3>
+        <p>Choose two different models above to compare them on the same inputs. V4B adds training pairs about unclear purchases and who paid. Equal counts can hide changes in individual decisions. Recall differences are in percentage points (pp).</p>
       </div>
       <div>
         <h3>Limits of each set</h3>
@@ -80,14 +80,15 @@
     </div>
     <details>
       <summary>Files, sources and licenses</summary>
-      <p>The file includes five classifiers and aggregate results. The research package contains these source files.</p>
+      <p>The file includes the classifiers and aggregate results. The research package contains these source files.</p>
       <ul>
         <li>V2 &nbsp; <code>EvermindTests/IntentResearch/Assets/IntentV2.json</code></li>
         <li>V3 public &nbsp; <code>Intelligence/V3/public.json</code></li>
         <li>V3 combined &nbsp; <code>Intelligence/V3/combined.json</code></li>
         <li>V4 &nbsp; <code>Intelligence/V4/model.json</code></li>
         <li>V4B &nbsp; <code>Intelligence/V4/model-b.json</code></li>
-        <li>Results &nbsp; <code>Intelligence/Results/v4b_evaluation.json</code></li>
+        <li id="independent-source" hidden>Independent &nbsp; <code>model_weights.json</code> from the submitted ZIP</li>
+        <li>Results &nbsp; <code>Intelligence/Results/@@REPORT@@.json</code></li>
         <li>Training licenses &nbsp; <code>Intelligence/V3/notices.json</code></li>
       </ul>
       <p>Public examples include software and language data. Authorship and real-world use are unverified. AI-assisted labels need independent review. Keep source credits with redistributed artifacts. The links below require internet access.</p>
@@ -107,6 +108,7 @@ function predictor(model) {
 @@CLASSIFIER@@
   return classify
 }
+@@EXTRA_CLASSIFIER@@
 const models = @@MODELS@@
 const measurements = @@METRICS@@
 @@VIEW@@

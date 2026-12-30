@@ -1,6 +1,7 @@
 const $ = id => document.getElementById(id)
-const arms = ['v2', 'public', 'combined', 'v4', 'v4b']
-const names = {v2: 'V2', public: 'V3 public', combined: 'V3 combined', v4: 'V4', v4b: 'V4B'}
+const arms = Object.keys(models)
+const hasSubmission = arms.includes('independent')
+const names = {v2: 'V2', public: 'V3 public', combined: 'V3 combined', v4: 'V4', v4b: 'V4B', independent: 'Independent'}
 const labels = {
   purchase: 'Purchase', question: 'Question', correction: 'Correction', quote: 'Quote',
   plan: 'Plan', other_payer: 'Other payer', refund: 'Refund', denial: 'Denial',
@@ -9,7 +10,7 @@ const labels = {
 const sets = {
   oldFixed: ['All previous tests', 'The target covers ten earlier sets, counted once each. This mix of messages differs from live traffic. Both blind tests are separate.'],
   blind: ['First blind test · V4', 'These AI-written messages were unseen for V4. Results were known when designing the V4B follow-up.'],
-  followup: ['Second blind test · V4B', 'These AI-written messages were unseen for all five models. They cannot show how well the models handle real expenses.'],
+  followup: ['Second blind test · V4B', 'These AI-written messages were held out during training. They cannot show how well the models handle real expenses.'],
   fresh: ['V2 synthetic messages', 'V2 was tested on these synthetic messages. Use them to check for regressions.'],
   heldout: ['Held-out project owners', 'Software examples with prices come from publishing accounts held out of training.'],
   banking: ['Banking messages', 'NLU++ banking messages test whether a model refers a nonpurchase by mistake.'],
@@ -30,9 +31,11 @@ const examples = [
   ['Plan', 'I’ll pay 8 for parking tomorrow.'],
   ['Question', 'How much did I spend on parking?'],
   ['Refund', 'I got an $8 refund for parking.'],
+  ['Spending time', 'I spent the weekend at the beach.'],
   ['Unclear item', 'I bought two cartons for 30.']
 ]
-const classifyMessage = Object.fromEntries(arms.map(k => [k, predictor(models[k])]))
+const classifyMessage = Object.fromEntries(arms.map(k =>
+  [k, k === 'independent' ? independentPredictor(models[k]) : predictor(models[k])]))
 const number = n => n.toLocaleString('en-US')
 const threshold = k => Number((100 * models[k].cutoff).toFixed(2)) + '%'
 const sizes = r => [r.captured + r.missed, r.false + r.held]
@@ -69,7 +72,7 @@ function comparison(title, current, base, recall = false) {
   }
   const format = recall ? percent : number
   return '<div><strong>' + title + '</strong><div class="numbers"><b>' + format(current) +
-    '</b><span class="diff ' + tone + '">' + change + '</span></div><small>V3 combined &nbsp; ' +
+    '</b><span class="diff ' + tone + '">' + change + '</span></div><small>' + names[$('reference').value] + ' &nbsp; ' +
     format(base) + '</small></div>'
 }
 
@@ -77,19 +80,19 @@ function metric(group, title, note, parts) {
   const cells = arms.map(k => {
     const [value, total, detail = ''] = parts(group[k])
     const fraction = total ? number(value) + ' / ' + number(total) + detail : 'No referrals'
-    return '<td class="' + k + '">' + badge(k) + '<b>' + percent(total ? value / total : null) +
+    return '<td class="' + k + (k === $('candidate').value ? ' selected' : '') + '">' + badge(k) + '<b>' + percent(total ? value / total : null) +
       '</b>' + bar(total ? value / total : 0) + '<small>' + fraction + '</small></td>'
   })
   return '<tr><th scope="row">' + title + '<small>' + note + '</small></th>' + cells.join('') + '</tr>'
 }
 
 function refresh() {
+  for (const key of ['candidate', 'reference']) $(key).dataset.last = $(key).value
   const key = $('group').value
   const group = measurements[key]
-  const {combined} = group
+  const base = group[$('reference').value]
   const active = $('candidate').value
   const candidate = group[active]
-  $('table').className = active
   const [purchases, others] = sizes(candidate)
   const total = purchases + others
   $('counts').textContent = [number(total) + ' messages', number(purchases) + ' purchases',
@@ -104,12 +107,12 @@ function refresh() {
   const headers = arms.map(k => '<th scope="col">' + badge(k) + '<small>' + threshold(k) + ' threshold</small></th>')
   const rows = []
   if (others) {
-    changes.push(comparison('False referrals', candidate.false, combined.false))
+    changes.push(comparison('False referrals', candidate.false, base.false))
     rows.push(metric(group, 'False referral rate', 'Other messages sent for verification', r => [r.false, others]))
   }
   if (purchases) {
-    changes.push(comparison('Purchase recall', candidate.captured / purchases, combined.captured / purchases, true),
-      comparison('Missed purchases', candidate.missed, combined.missed))
+    changes.push(comparison('Purchase recall', candidate.captured / purchases, base.captured / purchases, true),
+      comparison('Missed purchases', candidate.missed, base.missed))
     rows.push(metric(group, 'Purchase recall', 'Purchases sent for verification',
       r => [r.captured, purchases, ' · ' + number(r.missed) + ' missed']))
   }
@@ -151,6 +154,19 @@ function test() {
 }
 
 function init() {
+  if (hasSubmission) {
+    document.body.classList.add('submitted')
+    $('independent-source').hidden = false
+    $('finding').textContent = 'The independent model found 34 more purchases and made 59 more false referrals than V4B on the earlier benchmark. The public language sample accounts for 52 of those extra errors. On the second blind test, both made seven false referrals and V4B caught two more purchases.'
+    sets.original = ['Original development', 'The independent model used these 398 messages to select the threshold. They are excluded from all test results.']
+    sets.extra = ['Extra development', 'V4 used these cases for selection. They were withheld from the independent starter and are excluded from test results.']
+  }
+  for (const k of arms) {
+    $('candidate').add(new Option(names[k], k))
+    $('reference').add(new Option(names[k], k))
+  }
+  $('candidate').value = hasSubmission ? 'independent' : 'v4'
+  $('reference').value = hasSubmission ? 'v4b' : 'combined'
   for (const [key, [title]] of Object.entries(sets)) {
     const [p, n] = sizes(measurements[key].v4)
     $('group').add(new Option(title + ' · ' + number(p + n), key))
@@ -163,7 +179,13 @@ function init() {
   }
   $('group').append(list)
   $('group').addEventListener('change', refresh)
-  $('candidate').addEventListener('change', refresh)
+  // Switching to the other selector's model swaps the two sides.
+  for (const [key, other] of [['candidate', 'reference'], ['reference', 'candidate']]) {
+    $(key).addEventListener('change', () => {
+      if ($(key).value === $(other).value) $(other).value = $(key).dataset.last
+      refresh()
+    })
+  }
   for (const [title, sample] of examples) {
     const button = document.createElement('button')
     button.textContent = title

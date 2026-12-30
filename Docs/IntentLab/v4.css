@@ -33,7 +33,7 @@ select {display:block;margin-top:6px;height:46px;width:100%;font-size:16px;font-
 #note {font-size:14px;margin:4px 0 0;max-width:none}
 .summary {background:var(--wash);padding:19px 26px 21px;border-block:1px solid var(--line)}
 .summary h2 {font-family:inherit;font-size:16px;line-height:1.4;font-weight:700;letter-spacing:0;margin:0 0 16px}
-#candidate {display:inline-block;width:auto;margin:0 6px 0 0;padding:5px 12px;height:36px}
+#candidate,#reference {display:inline-block;width:auto;margin:0 6px 0 0;padding:5px 12px;height:36px}
 .summary h2 span {font-weight:500;color:var(--sub)}
 #changes {display:flex;gap:24px}
 #changes>div {flex:1}
@@ -54,12 +54,20 @@ table {border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}
 #table th small {margin-top:4px;max-width:23ch}
 #table td b {font-size:23px;line-height:1.2;letter-spacing:-.6px;font-weight:620}
 #table td small {font-size:12px}
-#table.v4 td.v4,#table.v4b td.v4b {background:#f3f9f3}
+#table td.selected {background:#f3f9f3}
 .v2 {--tone:#758a82}
 .public {--tone:#af6d31}
 .combined {--tone:#536f9c}
 .v4 {--tone:#087451}
 .v4b {--tone:#8055a4}
+.independent {--tone:#b3405d}
+.tester .independent {--tone:#ffafc1}
+.summary h2 {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+@media(min-width:1051px) {
+  .submitted #outputs {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .submitted #table th:first-child {width:19%}
+  .submitted #table th,.submitted #table td {padding-inline:8px}
+}
 .model {font-size:14px;font-weight:650;display:inline-flex;align-items:center;gap:7px}
 .model:before {content:"";width:10px;height:10px;border-radius:50%;background:var(--tone)}
 td .model {display:none}
@@ -167,4 +175,15 @@ footer {font-size:13px;color:var(--sub);border-top:1px solid var(--line);border-
   #table td small {font-size:11px}
   #scores table {font-size:11px}
   .decision {font-size:21px}
+}
+@media(max-width:540px) {
+  .summary h2 {display:grid;grid-template-columns:1fr auto 1fr;gap:5px}
+  .summary h2 span {font-size:12px;text-align:center;max-width:65px}
+  #candidate,#reference {width:100%;padding:5px 2px;margin:0;font-size:13px}
+  .submitted #scores table {min-width:500px}
+}
+@media(max-width:370px) {
+  .summary h2 {grid-template-columns:1fr}
+  .summary h2 span {max-width:none}
+  .submitted .model {font-size:11px;gap:4px}
 }
