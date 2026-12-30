@@ -1,0 +1,25 @@
+{
+  "added": 1270,
+  "floors": {
+    "extra": 97,
+    "original": 80
+  },
+  "floorsMet": false,
+  "routing": {
+    "extra": {
+      "captured": 107,
+      "cutoff": 0.7,
+      "false": 15,
+      "held": 193,
+      "missed": 13
+    },
+    "original": {
+      "captured": 75,
+      "cutoff": 0.7,
+      "false": 8,
+      "held": 305,
+      "missed": 10
+    }
+  },
+  "training": 12332
+}
