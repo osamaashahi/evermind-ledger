@@ -1,0 +1,114 @@
+id,label,event,ready,item,paid,bill,reason,text
+V10T0004,purchase,1,0,train ticket,,,missing_price,I purchased a train ticket from Cherbourg to Reims from TGV Europe.
+V10T0011,quote,0,0,,,,none,Cost is between 3 and 4 Euro (forgot the exact amount).
+V10T0014,purchase,1,0,separate flights,,,missing_price,My companion and I booked 5 separate flights total on Hawaiian airlines (Mainland - Oahu - Big Island - Maui - Oahu - Mainland).
+V10T0021,purchase,1,1,Leonardo Express,14,,clear,"I just got back from Rome, and in two days I never used any public transport there except 14 EUR Leonardo Express to/from airport (and this is NOT covered by the Roma pass)."
+V10T0023,quote,0,0,,,,none,"As a limo professional, I would say $10 would be the absolute minimum, anything less would be an insult."
+V10T0028,quote,0,0,,,,none,"If you look for cheaper and not quicker, there is also Megabus which offer prices starting for 15€."
+V10T0045,purchase,1,0,tickets,,,missing_price,"I have purchased tickets through Travel2be, Tripsta, Orbitz, Expedia and a number of other online travel agencies."
+V10T0046,purchase,1,0,ticket,,,missing_price,I purchased a ticket of a flight that departs at 8.20 AM from here on next Thursday.
+V10T0050,purchase,1,0,return ticket,,,missing_price,I am spending summer in Poland and I bought a return ticket that will make me come back after a 90-day period (I will be in the country for 92 days).
+V10T0058,quote,0,0,,,,none,I am flying from BOM to MUC and the current fare is around 565 USD if I book Turkish via Istanbul.
+V10T0068,purchase,1,1,visa,60.00,,clear,"My bank says they have changed me the required $60.00 for the visa, and i have an email saying it's in process"
+V10T0074,purchase,1,0,paperwork,160,,mixed,"I applied for the B1/B2 because I thought why not, if I was already going through all of the trouble and paying 160 USD for the paperwork."
+V10T0075,other,0,0,,,,none,I spent 3 hours at a Qatar Airways desk waiting to get baggage that could not be short-checked/ short-tagged for a 20 hours overnight stop.
+V10T0084,purchase,1,0,return tickets,,,missing_price,"The airline canceled the return ticket of a child in the 3 return tickets we bought (2 adults, 1 child)."
+V10T0087,quote,0,0,,,,none,"Fees are $2 per transaction over whatever your bank charges, so don't go in for an extra $20."
+V10T0095,purchase,1,1,set of photos,30,,clear,"I had to pay 30 PLN for a one-off set of photos out of which one was then used at the registration counter, scanned and returned to me."
+V10T0110,purchase,1,0,clothes and toiletries,,,estimate,It arrived the same night but by that time I had already spent money on clothes and toiletries (approx. 80 Euros) since there was no information when my suitcase would arrive.
+V10T0116,quote,0,0,,,,none,"Cost of BART Trip This depends on what station you're taking, but the fare is probably going to be something like $9 USD."
+V10T0125,purchase,1,0,TGV ticket,,,missing_price,I booked my TGV ticket on the French version of voyages-sncf.com.
+V10T0131,purchase,1,0,metal chain,,,missing_price,"When I went travelling, I bought a cheap length of metal chain and coupled it with a basic padlock."
+V10T0143,purchase,1,0,ticket,,,estimate,"In the end, we chose to pay the ~500€ ticket and fly the cat from Athens to London as cargo."
+V10T0146,purchase,1,0,ticket,,,missing_price,I already bought a ticket with the arrival time at Heathrow on July 21 at 09.30.
+V10T0148,purchase,1,0,flight,,,missing_price,I booked a flight from Mexico to Germany with a 3 hour layover in the USA (Atlanta).
+V10T0154,purchase,1,0,round trip non-stop ticket,,,missing_price,I booked and paid for a round trip non-stop ticket from Brussels to NY and back for my daughter's wedding.
+V10T0159,purchase,1,1,sandwich,8,,clear,"Here's a photo of my $8 sandwich, with turkey, cheese, and a tomato on gluten free bread."
+V10T0178,purchase,1,0,plane tickets,,,missing_price,I have bought plane tickets for 4 passengers from Expedia to fly from Singapore to Thailand via Thai Lion Air(subsidiary of APG Airlines).
+V10T0182,purchase,1,0,AB zone Berlin 7 day transport ticket,,,missing_price,I have purchased an AB zone Berlin 7 day transport ticket and validated it on Sunday 17th April so hopefully it will be valid until Sunday 24th.
+V10T0192,purchase,1,0,Japan-Sweden,,,estimate,"Total price for Japan-Sweden was about 700 Euro including Chinese tickets, two ferry connections, and the fact that we travelled ""Kupe"" in both Russia and China."
+V10T0198,other,0,0,,,,none,"Also, I should note that it's not the data but the hardware cost I'm worried about (nothing spectacular, about $2000, but still)."
+V10T0210,purchase,1,0,smart TV,,,missing_price,I'm going to northern Cyprus with Turkish airlines and want to take a 40 inch smart TV that I bought here in the UK with me.
+V10T0212,purchase,1,0,certification,,,estimate,You'll have the best dive sites and the cheapest certification (~9000 baht). I did mine through Big Blue in Koh Tao.
+V10T0253,purchase,1,0,visa,"11,500",,mixed,"My visa (as a UK passport holder) expired on 8th April and it cost 11,500PHP to renew it until 7th August."
+V10T0263,purchase,1,0,temple tour,,,missing_price,"I had booked a 2 hour temple tour for my layover at Incheon in early January, 2018."
+V10T0264,purchase,1,0,ticket,,,missing_price,GopherCon UK 2019 I had purchased a ticket.
+V10T0281,purchase,1,0,flight,,,missing_price,I booked a flight from Vienna to Tokyo through Helsinki on the 10th of December.
+V10T0289,purchase,1,0,cigarettes,,,missing_price,On the way out (UK -> Mexico) I purchased 200 cigarettes in the duty free shop at LGW.
+V10T0296,purchase,1,0,stay,,,missing_price,"Last week, I booked a 4-day stay in Berlin via booking.com."
+V10T0306,purchase,1,0,weekend trip,,,missing_price,I booked a weekend trip to Prague from may 24th until the 26th and just discovered that there will be a running event like a marathon.
+V10T0313,other,0,0,,,,none,hitchhiking to Bulgaria through Serbia is a bad idea (it cost me 2 days).
+V10T0315,purchase,1,0,Amtrak ticket,,,missing_price,"I just booked my first Amtrak ticket ever for a trip in mid-September, and the email I got says I have ""1 reserved coach seat"
+V10T0319,question,0,0,,,,none,"My question is this: Am I right in anticipating problems in trying to use 1,000 peso notes for local cuisine, trike rides, small souvenirs etc."
+V10T0327,other,0,0,,,,none,"I made sure to stay under the 430 € limit (without counting the things I brought with me from Germany), and went through the green channel at the airport when I returned to Germany."
+V10T0331,question,0,0,,,,none,The same single ticket now is listed for EUR 1.90 at ratp.fr Are my unused tickets from 2016 March & 2017 January still valid?
+V10T0342,purchase,1,0,tickets,,,missing_price,I booked two tickets on the direct Deutsche Bahn (ICE 93) train from Berlin to Vienna
+V10T0348,purchase,1,0,Carnival cruises,,,missing_price,The Carnival cruises I got the best prices - a few of them - I always booked 2-5 weeks before the cruise.
+V10T0352,purchase,1,0,Lufthansa flight,,,missing_price,"I had booked a Lufthansa flight (well before the current crisis, in December 2019) from Germany to the US, bound to leave on April 19."
+V10T0353,purchase,1,0,cosmetics/grooming,,,estimate,I did purchase few things in form of cosmetics/grooming (not exceeding $25 each) as gift items for my friends/family and I am willing to keep the packing.
+V10T0354,purchase,1,0,family room,,,missing_price,Room was described as 2+2 family room and I paid full price when I booked it.
+V10T0367,other,0,0,,,,none,"(Sorry for the late answer) I've spent about 3 months over the course of a few trips (2 months on my first trip), and I had a list of places I wanted to see."
+V10T0387,clarify,1,0,SIMs,,,rate,"I bought 3 SIMs (Orange, Plus, T-Mobile) - all starter kits for 5 PLN."
+V10T0390,purchase,1,0,Samsonite poly-carbonate check in suitcase,,,missing_price,I just bought a Samsonite poly-carbonate check in suitcase called Enorme 79 spinner.
+V10T0394,purchase,1,0,Packasport 60,,,missing_price,"I've used a Packasport 60 on my 2012 Acura MDX on a stock roof rack since I purchased it, so 8 years of use now."
+V10T0401,quote,0,0,,,,none,You'll have to pay for it ($6/person).
+V10T0423,quote,0,0,,,,none,"Singapore in particular has a killer deal for tourists, a SIM with100GB of data for a month for $10, but SIMs were cheap everywhere we went with varying data plans."
+V10T0426,purchase,1,0,flight,,,missing_price,"I booked a flight from HCM City to Manchester on 25/09/2015, using Etihad Airways."
+V10T0441,clarify,1,0,charge,,35,share,"we just received a 35 Euro charge from Centre d'Encaissment des Amendes France,"
+V10T0449,clarify,1,0,room,,25,share,"The Blue Baths - 50 lari gets a gorgeous large room (again with a separate dressing room/lounge area); 25 lari (what I paid with the boyfriend) gets a tiny, dingy, slightly dirty-seeming room"
+V10T0459,other,0,0,,,,none,I never pay over 20 EUR for a 3-course lunch or a decent dinner.
+V10T0475,denial,0,0,,,,none,"I would rather not pay fixed bank surcharges on every little transaction (for 5 Euro train tickets, etc.)."
+V10P0033,purchase,1,1,welding,8,,clear,"I just fixed mine, I took it to a local welding shop in London, they charged me only £8, it's not pretty but it works fine."
+V10P0066,quote,0,0,,,,none,"The cost per SMS is not a big sum (0.16€, the same price as one minute on the phone), but I like to spare a dime when I can."
+V10P0071,quote,0,0,,,,none,"Small claims court is supposed to be cheap ($40?) & fairly easy to enter (no lawyers & their fees), and with the way Alaska hands out cash to residents a winning judgement will eventually get paid."
+V10P0074,quote,0,0,,,,none,Here I was asked for €40-€70 for replacing the rear cassette (€15 for the new chain). :x
+V10P0083,other,0,0,,,,none,"At $7 a pop, my terrible tube changing skills are starting to cost me :)."
+V10P0094,other_payer,0,0,,,,none,"I can see why she's not impressed that he spent 60€ of ""their money"" on something dumb without talking about it first: that indicates that he''ll keep this spending habbit once it really is ""their money""."
+V10P0100,plan,0,0,,,,none,"I would only use it a couple of times a year, so I was thinking more £25 not £155!"
+V10P0102,plan,0,0,,,,none,"Its not that I am looking for a cheap solution, I don't mind spending equivalent of $2500 over a year or two."
+V10P0116,purchase,1,0,26inch wheels,,,missing_price,i bought the 26inch wheels one.
+V10P0117,clarify,1,0,,,,missing_item,I bought it almost 6 months ago.
+V10P0131,purchase,1,0,Bell Overpass 200,,,missing_price,I recently purchased a Bell Overpass 200.
+V10P0140,purchase,1,0,Cygolite Hotshot Pro 150,,,missing_price,I just bought the Cygolite Hotshot Pro 150.
+V10P0147,purchase,1,0,battery pack,,,missing_price,I just bought a 300+ Watt-hour battery pack.
+V10P0160,purchase,1,0,Schwinn Passage,,,missing_price,I've recently purchased a 1986 Schwinn Passage.
+V10P0169,purchase,1,0,Bianchi Boardwalk,,,missing_price,I bought my first bike: a Bianchi Boardwalk 2006.
+V10P0179,purchase,1,0,SCOTT Scale 710 Plus Bike,,,missing_price,I purchased a SCOTT Scale 710 Plus Bike yesterday.
+V10P0203,purchase,1,0,Cal-Hawk wire cutter,,,missing_price,"I bought a cheap Cal-Hawk wire cutter that's hardened and rated for 1/8"" steel wire."
+V10P0220,purchase,1,0,earphones,,,missing_price,"I bought a pair of earphones with mmcx-es and went through 2 cables with them, the left earphone just degraded itself (lost 70% of volume)."
+V10P0230,other,0,0,,,,none,I spent 20 mins Googling.
+V10P0241,clarify,1,0,,30,,missing_item,Picked it up for £30 which I thought was too good to refuse.
+V10P0247,quote,0,0,,,,none,I'm pretty sure someone will do it for $20.
+V10P0256,quote,0,0,,,,none,I'm looking on Craigslist and I came across a 1980 Schwinn World Traveler bike for $120.
+V10P0267,plan,0,0,,,,none,"With rims available for $20-$30, I believe I'm just going to rebuild on one."
+V10P0273,clarify,1,0,,,,missing_item,I ordered some on Amazon.
+V10P0281,clarify,1,0,,,,missing_item,"I ordered one to try, but they are very expensive."
+V10P0290,purchase,1,0,plastic name tag holders,,,missing_price,I bought plastic name tag holders and glued them to the storage bins.
+V10P0307,purchase,1,0,boom headset,,,missing_price,"I have bought a boom headset, I used it for an hour and obviously my ears started to heat up and end up with a lot of sweat."
+V10P0320,purchase,1,0,BT headset,,,missing_price,"I bought a BT headset torque years ago for hands-free talking while supporting customers, and was quite pleasantly surprised to discover I'd gotten a ""you're leaving your phone behind"" warning device for free in the bargain!"
+V10P0339,denial,0,0,,,,none,I definitely don't want to spend any money on getting this dent repaired.
+V10P0340,denial,0,0,,,,none,"I do not want to buy an album case, as I usually rotate the CDs with friends."
+V10P0343,denial,0,0,,,,none,"I know I could purchase a piggy bank, but I don't want to spend any money on this."
+V10P0348,other,0,0,,,,none,Cool I didn't know you could buy these.
+V10P0349,other,0,0,,,,none,My friend is going to pay me a visit in a few days.
+V10P0358,other,0,0,,,,none,"on a 10 pt scale of how much i care about how much they paid, it rates maybe 0.001."
+V10P0361,other,0,0,,,,none,Too often I've been out with friends and one determines they should pay for the group.
+V10P0363,other,0,0,,,,none,"My closest friend didn't spend as much time with me anymore, and I kinda just give it up."
+V10P0368,other_payer,0,0,,,,none,"Being you I would have a conversation with the wife, because she bought them the game."
+V10P0371,question,0,0,,,,none,"But what if I didn't bring food or earphones, and don't want to buy them?"
+V10P0372,refund,0,0,,,,none,A few months later he paid me back.
+V10P0392,question,0,0,,,,none,Is there any cost effective way (preferably under $30) for me to fix that up?
+V10P0421,quote,0,0,,,,none,You could also buy a set of wrenches off of amazon for about $12.
+V10P0422,quote,0,0,,,,none,However you will need to purchase a BB Exit Tool ($15) to make it happen.
+V10P0425,quote,0,0,,,,none,Pictured below is a pack I found for sale online for only $11.
+V10P0431,quote,0,0,,,,none,if thats too much there is always amazon where you i just found some sub $10 dollar ones.
+V10P0433,quote,0,0,,,,none,I just checked Ebay and noticed the entire Tiagra 4700 groupset is available for just under US $300.
+V10P0437,plan,0,0,,,,none,I’ve budgeted about $500 (not including LBS install costs).
+V10P0448,plan,0,0,,,,none,"I plan on just taking Uber/Lyft when it's raining, since my company will subsidize up to $100 on commute expense."
+V10P0453,other,0,0,,,,none,i paid less attention than the past...
+V10P0472,purchase,1,0,bike,,,missing_price,I bought the bike used.
+V10P0479,purchase,1,0,triple pannier,,,missing_price,I bought a triple pannier.
+V10P0482,purchase,1,0,Boardman HT Comp,,,missing_price,I bought a Boardman HT Comp.
+V10P0484,purchase,1,0,bike,,,missing_price,I bought a second-hand bike.
+V10P0492,purchase,1,0,Mt Zoom MTB handlebar,,,missing_price,I bought a Mt Zoom MTB handlebar.
+V10P0493,purchase,1,0,indoor cycle trainer,,,missing_price,I bought an indoor cycle trainer.

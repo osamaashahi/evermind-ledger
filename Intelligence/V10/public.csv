@@ -1,0 +1,208 @@
+id,label,event,ready,item,paid,bill,reason,text
+V10T0002,quote,0,0,,,,none,How large the fee is nowadays I don't know but suppose it must be somewhere around 300 RUB.
+V10T0018,purchase,1,0,ticket,,,estimate,I confirmed with the town this was legit and I paid about 50% and settled the ticket.
+V10T0027,quote,0,0,,,,none,I have option of choosing travel insurance for $62 for the international flight from the same airlines.
+V10T0032,question,0,0,,,,none,Will they ask me a full paid 2 weeks booking confirmation?
+V10T0035,quote,0,0,,,,none,I would suspect a 30 minute taxi to run between £12 to £15.
+V10T0039,purchase,1,0,onward ticket,,,missing_price,I have booked onward ticket from my place to London on 2nd July
+V10T0040,quote,0,0,,,,none,"Otherwise, you are looking at prices like ~50 to 100 THB for each dish of street food."
+V10T0042,other,0,0,,,,none,"Usually, when I get my hair cut, I tip $5."
+V10T0052,purchase,1,0,flight,,,missing_price,I booked a flight today at 10.30 pm but suddenly the flight time rescheduled to 8pm on that same day & i am unknown of that fact .
+V10T0057,question,0,0,,,,none,"On a side note: For checked baggage, is being over by 0.4kg going to cost me?"
+V10T0060,purchase,1,0,Power Bright VC1500W Step-Down/Up Transformer,,,missing_price,I purchased a Power Bright VC1500W Step-Down/Up Transformer before moving to Australia.
+V10T0061,purchase,1,0,show tickets,,,missing_price,"I bought some show tickets a while back, changed the card, but kept the old card for ticket pickup."
+V10T0063,purchase,1,0,one way ticket,,,missing_price,I've booked a one way ticket to the UK and am in the process of applying for a Tier 5 Youth Mobility Visa.
+V10T0064,plan,0,0,,,,none,"I'd far prefer, though, to pay €30 once, and get a monthly data package, instead of paying €10 in each country and then buying weekly service."
+V10T0076,clarify,1,0,tickets,,,rate,"On directly checking on Emirates.com, the shown fare was around $1000 per person; however, on searching on Expedia, the fare for the same flights came up to $750 per person. I ended up buying the tickets on Expedia and I was able to confirm on Emirates.com that the tickets were generated and indeed valid."
+V10T0077,refund,0,0,,,,none,"I took a chance and called Expedia anyway. The agent called the hotel while having me on the phone, and luckily I was able to receive most of my first night's fees back less $3."
+V10T0080,purchase,1,0,travel-cum-medical insurance,,,missing_price,So I bought a 60 day travel-cum-medical insurance for me and my wife.
+V10T0081,purchase,1,0,flight,,,missing_price,I've booked a flight from Glasgow to Basrah on the 4th of June.
+V10T0090,quote,0,0,,,,none,The cheapest rate per person per day is a whopping US$ 800 for a Deluxe cabin.
+V10T0091,question,0,0,,,,none,Can I perform in the theatre on my B1/B2 Visa or ESTA if I am not paid but just receive a stipend for expenses?
+V10T0098,question,0,0,,,,none,Is it possible to skip through the line if I bought a ticket in advance?
+V10T0101,purchase,1,0,World Trade Center ticket,,,missing_price,"I ordered a World Trade Center ticket for 2 PM on a weekday, but now I won’t be able to make it until later that day (let’s say 3:30PM)."
+V10T0102,plan,0,0,,,,none,"Instead, we decided to rent a car to the city with our bags for $72."
+V10T0103,purchase,1,0,tickets,,,missing_price,I erroneously thought I had 3 months before the start of classes (I think I confused this with when I can apply for the visa) so I booked my tickets to arrive in the US on July 13th.
+V10T0104,quote,0,0,,,,none,"Cost: there is a fixed price for a ticket valid for a single trip, it will cost you 3 Euros."
+V10T0107,purchase,1,0,apartment,,,missing_price,I have rented an apartment (through a reputable site online) for 6 months.
+V10T0108,quote,0,0,,,,none,It starts at $7.95/month for unlimited worldwide access for two mobile devices.
+V10T0111,purchase,1,0,ticket,,,missing_price,"I booked a ticket for my family online, but when I was filling the form I forgot to give details of my niece - he is less than 3 year old."
+V10T0117,denial,0,0,,,,none,I wouldn't purchase this for a non-refundable £3 card before travelling to London.
+V10T0123,purchase,1,0,hotel,,,missing_price,I've reserved a hotel in my name for 2 weeks then we will spend a week at my family's house before she travel back.
+V10T0126,other,0,0,,,,none,I spent 3 months with the pass traveling across most of Western Europe and some countries in eastern Europe and never came across an issue even once.
+V10T0127,purchase,1,0,fee,800,,mixed,I tried 12go and it worked but they charged a R800 fee for a R500 ticket :P
+V10T0134,quote,0,0,,,,none,They normally charge 20-30PLN (= 5-7EUR) per day.
+V10T0137,quote,0,0,,,,none,The prefecture said that I have to apply for a residence permit by paying 340 Euros.
+V10T0142,quote,0,0,,,,none,"I was looking on VGN's website and was I trying to buy a ticket from Nuremberg Airport to Neuendettelsau, and it's saying that it's a ""Price level 8"" ticket, and it costs 9.52€."
+V10T0151,quote,0,0,,,,none,But you will not be renting a completely legit Yamaha R1 from Pattaya/Phuket for 700 baht/day.
+V10T0166,purchase,1,0,tickets,,,missing_price,"I planned a trip with my family (wife + 2 small kids), I already bought the tickets (not cheap) and now I'm afraid of having to do changes."
+V10T0168,plan,0,0,,,,none,"If I drive through the border, then I must stop at USA Immigrations and pay $6, fill in quick form, and have my fingerprints taken."
+V10T0172,plan,0,0,,,,none,"I could travel by air, train, or car, but I want to spend less than $250 on the arrangements."
+V10T0184,purchase,1,0,trip,,,missing_price,"I booked my trip from November 20, 2017 to February 20, 2018 with final destination to Hawaii."
+V10T0190,denial,0,0,,,,none,"On the final day, when I wanted to get a cab from Lima to the airport, I could have paid an official taxi for about $30."
+V10T0199,quote,0,0,,,,none,"I've seen places in Poland charge a per person cost for ""sauces"" too, something like $2.50 a head (regardless of whether or not you've actually used any of course!)."
+V10T0203,purchase,1,0,car,,,missing_price,During my latest trip to Sicily (2013) I rented a car with EuropCar and everything went fine.
+V10T0204,purchase,1,0,return travel flight,,,missing_price,I had booked a return travel flight from Kolkata (CCU) to Hamburg (HAM) on 31.
+V10T0206,purchase,1,0,ticket,,,missing_price,I booked the ticket under Economy (not Economy Flex) so I am allowed to carry 30kg.
+V10T0215,clarify,1,0,room,,,rate,"After 107 countries traveled, only once I've had to pay $200/night for a room and that was in Amsterdam after walking around for 3 hours and could not find something that was cheaper and that I liked."
+V10T0220,quote,0,0,,,,none,"A taxi would be about €90 which is a way too much for me, and I can't seem to find another route (bus, metro, etc)."
+V10T0222,purchase,1,0,flight,,,missing_price,I will be reaching Prague on 2nd November midnight & I have booked another flight from Prague to Brussels on the very same day early morning flight.
+V10T0224,quote,0,0,,,,none,Also costs are quite low at about Rs 1.2($0.02) per minute.
+V10T0225,other,0,0,,,,none,"I don't know the German level for typical fines, but I think 100€ sounds cheap."
+V10T0227,quote,0,0,,,,none,In the UK particularly a lot of restaurants add 15% service charge (I believe they have to state this on the menu and you are legally allowed to not pay it) - which means no tip as
+V10T0231,other,0,0,,,,none,I have spent the last 3 days talking to the tour operator and have finally managed to speak to a manager who is liaising with their accommodation bookings department for hotel confirmation.
+V10T0233,quote,0,0,,,,none,"I did a quick estimate for Super Shuttle going to Irvine, and the cost seems to be around $50."
+V10T0234,quote,0,0,,,,none,"My current best bet is to use Japan Post's Surface Mail service which would cost me about 10,000 JPY but will take about 2 months."
+V10T0236,quote,0,0,,,,none,"I could buy a pre-paid sim card with unlimited voice, text and data for 3 USD a day."
+V10T0238,purchase,1,0,air fares,,,missing_price,I purchased all required air fares using my Australian passport.
+V10T0239,clarify,1,0,house,,,rate,"I stayed in Zajecar, Serbia for 80 days, in a house arranged by a Serbian friend, that was usually rented out to students, but was vacant in the summer. It was £50 / month, including electric"
+V10T0241,question,0,0,,,,none,"What if I bought GVB 7 days (168 hours) € 32.00, should I buy 14 Bicycle supplements if I plan to embark twice a day?"
+V10T0246,quote,0,0,,,,none,"I have read elsewhere that it is a common strategy to buy a cheap (as cheap as $20) ticket in order to get access to the secure half of an airport, for the purpose of meeting someone at the gate."
+V10T0248,purchase,1,0,seats,,,missing_price,I booked 2 seats to fly out and back to Stockholm with one piece of hold baggage between us.
+V10T0260,plan,0,0,,,,none,"I don't go home often, so I'd like to bring back about $200 worth of food items."
+V10T0261,purchase,1,0,hotel and transportation,,,estimate,"Total, hotel and transportation has cost us about 150Euro, not mentioning a shortened vacation and a very nervous day for us all."
+V10T0265,clarify,1,0,,15,,missing_item,I once had to pay an additional $15
+V10T0272,other,0,0,,,,none,I have spent 21 of my 23 winters there up to this point.
+V10T0274,purchase,1,1,penalty fare ticket,60,,clear,"First thing is that, I have a penalty fare ticket last year in Germany for the amount of 60Euro for not having the right ticket for the different zone in Berlin and I have transfered the fee right after."
+V10T0276,purchase,1,0,Lebara Sim,,,missing_price,Two years ago I bought a Lebara Sim and put lots of Euros on it as they said it would not expire in that case.
+V10T0279,purchase,1,0,flight,,,missing_price,So I have booked a flight from London on the night of the 25th that leaves at around 9 pm and arrives in Bergen by 11:40 pm.
+V10T0295,quote,0,0,,,,none,Comparing this fee to the $5-12 fee that I am charged to take out $300 of foreign currency from ATM this is a better deal if you can plan ahead and want a larger amount of money for your longer trip.
+V10T0303,purchase,1,0,ticket,,,missing_price,I booked a ticket (through Airline1) where the last leg is a code share flight.
+V10T0312,plan,0,0,,,,none,"I would just buy from someone else, but the next option is £200 (around $300) more expensive for the same flights."
+V10T0317,purchase,1,0,flight,,,missing_price,The flight was in August and I booked it May 4th.
+V10T0321,purchase,1,0,car,,,missing_price,"we rented a car with Sixt for 9 days, I'm not sure if that works with longer periods of time."
+V10T0326,purchase,1,0,Berlin-Belgrade-Abu Dhabi-Sydney flight,,,missing_price,I booked a Berlin-Belgrade-Abu Dhabi-Sydney flight with Ethihad and due to a technical issue with the aircraft we didn’t fly out of Abu Dhabi until 13h later than scheduled.
+V10T0334,purchase,1,0,BUPA IPI,,,estimate,"Ball park figure - the BUPA IPI one I went with in the end worked out at around £90 GBP (around $135 USD), for one person, 2 weeks."
+V10T0358,other,0,0,,,,none,"During the term, I have spent a total of 17 days in the Schengen area"
+V10T0366,quote,0,0,,,,none,"It is quite inexpensive around here; in Bangladesh, it's around $50 (per shot) in the best ones."
+V10T0373,purchase,1,0,ticket,,,missing_price,"In May '15 I booked a ticket through a travel agent for the trip: Rio de Janeiro-->Madrid, Madrid-->Copenhagen (in February '16)."
+V10T0375,other,0,0,,,,none,I previously told him that I only had 5 pounds on me.
+V10T0376,purchase,1,0,flight,,,missing_price,I booked my flight on 19/12 and my flight is on 31/12 and I've halt at Toronto for 4 hours.
+V10T0383,purchase,1,0,flight,,,missing_price,I booked a flight from Brussels Airport to Berlin on Friday April 15th.
+V10T0388,other,0,0,,,,none,I spent 60 days in Portugal already and want to go to France during Christmas time.
+V10T0395,purchase,1,0,supershuttle service,,,missing_price,I booked supershuttle service to pick me up between 4:25pm and 4:40pm and drive me to the airport.
+V10T0404,quote,0,0,,,,none,Typically you can get a room for around £75-£100 per night in decent dwellings.
+V10T0414,purchase,1,0,accommodation,,,missing_price,I have booked accommodation for the first 3 nights in Amsterdam and then going to back pack and meet up with some friends.
+V10T0416,other,0,0,,,,none,I wasn't in hurry at all so I volunteered and they explained me they would offer a 150€ prepaid debit card (MasterCard to be specific) that could be used anywhere along with the next flight the same day after 3-4 hours.
+V10T0424,quote,0,0,,,,none,Replying to comments : I looked at renting but it would be $500 for the week - could buy at that price.
+V10T0429,plan,0,0,,,,none,"We don't plan to spend more than 1000 EUR, but I intend to bring at least 2000 CAD."
+V10T0433,quote,0,0,,,,none,"I've see online that the bus accepts only exact change (conflicting information on the actual fare, this schedule says it's $1.60, I've read slightly over $2 on the internet, regardless, it's ""cheap"", whatever)."
+V10T0435,quote,0,0,,,,none,And we have a value package you can add to the account to reduce the cost to $0.99 per minute.
+V10T0440,quote,0,0,,,,none,The Duration is 7 Nights / 8 Days and prices start from USD $2795 per person for the return trip.
+V10T0447,quote,0,0,,,,none,On this website it is written that it would cost me $6 per day.
+V10T0452,quote,0,0,,,,none,My provider charges almost 1 usd for each sms.
+V10T0453,quote,0,0,,,,none,"If I cancel a United flight, from what I understand I'll get credit toward a future flight, but I'll have to pay a fee of $300."
+V10T0457,purchase,1,0,flights,,,missing_price,I already bought flights to the US and back and I'm staying for 6 weeks.
+V10T0460,refund,0,0,,,,none,"The total amount was only around 70 Euros for everything (including around 10 for eyedrops). Basically I'm happy, cause I got my stuff back and got reimbursed."
+V10T0463,plan,0,0,,,,none,My new plan: I will just buy a ticket from Baku -> Tbilisi (Georgia) ($120) and tour Georgia and Armenia only.
+V10T0465,quote,0,0,,,,none,"Therefore, you definitely need a single entry visa to cover one of your arrivals, but as you've a relatively short connection in HCMC, I'd consider paying the extra $25 stamping fee and getting a multiple entry one as a visa on arrival at Hanoi."
+V10T0466,quote,0,0,,,,none,"However, in the US I find pre-paid plans cost about $45/month."
+V10T0484,purchase,1,1,coronavirus test,70,,clear,"To be safe, I went for a coronavirus test shortly prior to my trip (it was 70 yuan at one of several possible hospitals in Beijing"
+V10P0014,purchase,1,1,brake pad,40,,clear,"I had a very similar problem, I took it to a bike shop and they told me I was missing a brake pad. Cost me $40 to get a new one and to get the brake tuned up."
+V10P0021,purchase,1,0,machine-built wheels,,,estimate,"I ended up with machine-built wheels from Harris Cyclery, and I paid the extra $20 or $40 to have them hand-adjusted before shipping."
+V10P0023,purchase,1,1,rims,950,,clear,It would be a shame if I could never use rims I just paid $950 for
+V10P0030,purchase,1,1,water pick,30,,clear,Use a water pick I got mine for 30$ at Walmart I have only charged it once and haven't charged it aging it's worth it
+V10P0031,purchase,1,1,swap Chinese spokes,100,,clear,I'm being charged $100 US dollars to swap Chinese spokes for American spokes on the front wheel only.
+V10P0035,purchase,1,0,KMC chains,20,,mixed,I have found that KMC chains are cheap ( the X11ELnormally sells for ~$40 but I got mine for $20
+V10P0039,purchase,1,0,bike,,,missing_price,"I bought this bike and they told me I would have to pay $60 for a tune up, and I don't plan to upfront that much money right now if it is an easy fix."
+V10P0045,purchase,1,0,laptop,,,estimate,"My laptop cost me around 1200 euros, Five years ago"
+V10P0047,purchase,1,0,GT frame,,,estimate,"I got a GT frame off Nashbar dirt cheap years ago (like $10 marginal cost because it kicked my order up into ""free shipping""), but the thing had a weird headset that was a bear to find, and wound up costing more than the frame itself."
+V10P0051,purchase,1,1,mech hanger,30,,clear,"changed the mech hanger (30 euro), it was SLIGHTLY bent like a few millimeters and that’s what was causing the whole thing."
+V10P0052,purchase,1,1,racer recumbent,1000,,clear,My current racer recumbent was $1000 used.
+V10P0060,purchase,1,1,bike,400,,clear,"The bike was not so expensive when I bough it new (400€), but I expected some parts to last a lot more."
+V10P0063,purchase,1,1,Specialized S Works cranks and bottom bracket,"6,00",,clear,"I found a pair of Specialized S Works cranks and bottom bracket for $6,00 at the local bike co-op and have been extremely happy with them."
+V10P0068,quote,0,0,,,,none,"You mention the cost of ear plugs as being a barrier to their use, but they are available at very low prices ($0.14/pair), and my experience is that one pair can be used daily for months or even years."
+V10P0070,quote,0,0,,,,none,"But getting a brake adjustment for $14 is pretty decent, and if your brakes work better afterward, your money was well spent."
+V10P0075,quote,0,0,,,,none,I was looking around on Amazon and found that small (few ounces) bottles of bike grease are around $10.
+V10P0076,quote,0,0,,,,none,What I found is that the capacitor in the power cube often go bad and there's a guy on ebay that repairs them for $50.
+V10P0078,quote,0,0,,,,none,"The vintage road bike market in my area is terrible, so $125 for something in this condition is the cheapest I've seen."
+V10P0080,quote,0,0,,,,none,"In my country, for 300 euros you can find a new normal bike easily, it's harder with Mountain bikes, but you can still find them."
+V10P0082,other,0,0,,,,none,I've got 28s on my old Euro roadster.
+V10P0084,other,0,0,,,,none,"In return I built him a website which I would usually charge £300, but charged £150."
+V10P0091,other,0,0,,,,none,"I found one estimate of about 10 pounds, and the tech at my LBS ""guesses"" that a standard 30 x 8 x 53 box weighs 2 pounds."
+V10P0099,question,0,0,,,,none,My budget is about 500$ Can you guys help me narrow down my search or throw in some names bike brands I can look for?
+V10P0101,plan,0,0,,,,none,My budget was around $50 usd but finding hubs for that cheap in the US can be tough.
+V10P0108,clarify,1,0,,,,missing_item,I bought 30 years ago.
+V10P0112,purchase,1,0,74mm version,,,missing_price,I bought the 74mm version.
+V10P0118,purchase,1,0,shimano rt 56,,,missing_price,I bought a 160 mm shimano rt 56.
+V10P0124,purchase,1,0,Hardtail MTB,,,missing_price,I bought a 19 inch frame Hardtail MTB.
+V10P0146,purchase,1,0,Fiido D2 bike,,,missing_price,I bought almost an year ago a Fiido D2 bike.
+V10P0148,purchase,1,0,bike,,,missing_price,I just bought a new bike with a Brooks B-17.
+V10P0150,purchase,1,0,poster,,,missing_price,I bought a poster 135*85 cm without a frame.
+V10P0151,purchase,1,0,trek Marlin 5,,,missing_price,I bought a trek Marlin 5 with 29 inch wheels.
+V10P0156,purchase,1,0,bike,,,missing_price,I've bought this bike new about 10 months ago.
+V10P0158,purchase,1,0,single speed Blackspire,,,missing_price,"I have bought a single speed Blackspire 3/32""."
+V10P0162,purchase,1,0,Shimano 7 speed cassette,,,missing_price,I bought a new Shimano 7 speed cassette 11-28T.
+V10P0165,purchase,1,0,Huffy bike,,,missing_price,"I bought a 26"" Huffy bike for my wife recently."
+V10P0172,purchase,1,0,Cannondale Bad Boy 4,,,missing_price,I just purchased a Cannondale Bad Boy 4 from REI.
+V10P0176,purchase,1,0,Continental Grand Prix 24,,,missing_price,I just bought a pair of Continental Grand Prix 24.
+V10P0177,purchase,1,0,rim,,,missing_price,"I ordered the rim, says it has 5.5 mm spoke holes."
+V10P0181,purchase,1,0,bike with support wheels,,,missing_price,"I bought a 12"" bike with support wheels for my kid."
+V10P0185,purchase,1,0,ParkTool TM-1,,,missing_price,I bought ParkTool TM-1 for that purpose and a truing stand.
+V10P0192,purchase,1,0,inner tube,,,missing_price,I've ordered a 700x35 inner tube but it seems a little too big for it?
+V10P0193,purchase,1,0,ROSE PRO SL 105 roadbike,,,missing_price,I've just bought a new ROSE PRO SL 105 roadbike and took it for a spin.
+V10P0198,purchase,1,0,Salsa Vaya 3,,,missing_price,I recently purchased a 2015 Salsa Vaya 3 and am mostly using it for commuting.
+V10P0205,purchase,1,0,Shimano bleed block,,,missing_price,I ordered the Shimano bleed block for these brakes (p/n Y8FZ05000) which did the job.
+V10P0209,purchase,1,0,Disc 26 E,,,missing_price,I purchased the model Disc 26 E because it's for Avid Elixir/Sram XX (same as my BBB pads).
+V10P0210,purchase,1,0,Catrike Expedition,,,missing_price,"I bought a Catrike Expedition and rode the same 30 mile route for 2,700 miles over the summer."
+V10P0213,purchase,1,0,Kross Bolt,,,missing_price,"I have just bought a cheap cycle for regular use (Kross Bolt 26""), but it comes in single speed."
+V10P0215,purchase,1,0,Siren Cotteridge Wines 20th Anniversary,,,missing_price,"I recently picked up a bottle of Siren Cotteridge Wines 20th Anniversary, which is a blend of a few different beers."
+V10P0216,purchase,1,0,American Pale Ale,,,missing_price,"During a stay with friends in september (Belgians), we bought some American Pale Ale (4,9 %) and some Rye IPA (6,8 %)."
+V10P0217,clarify,1,0,,,,missing_item,I purchased it at a decent and reputable restaurant circa 2008 — so it most probably wasn't an old or even a mislabeled bottle.
+V10P0223,purchase,1,0,Sennheiser cx-180 earphones,,,missing_price,I recently bought a pair of Sennheiser cx-180 earphones and I am having a hard time removing the rubber earbuds and changing it as my fingers keep slipping off.
+V10P0227,purchase,1,0,Shock Top,,,missing_price,"I bought a 6 pack of Shock Top last night and is suggests on the package to make a drink they are calling a ""Choc-Top."" The pack comes with 3 Belgian Wheat normal Shock Tops and 3 Chocolate Wheat beers."
+V10P0231,other,0,0,,,,none,I spent about 12 years doing activity X.
+V10P0233,other,0,0,,,,none,I've spent two nights and 3 hours adjusting it.
+V10P0240,other,0,0,,,,none,"Option 2: Make a compromise The last time I went camping, we spent some of the time camping (it was in a cabin), some time hiking, but the majority of the time at a nearby museum (this was with my family)."
+V10P0243,clarify,1,0,,35,,missing_item,"I picked it up for $35 and will probably put about $100 into it, new tires being most of that."
+V10P0246,quote,0,0,,,,none,I saw that it retailed for $1200 brand new.
+V10P0250,quote,0,0,,,,none,They are commonly the cheapest and sell for $1 each at my shop.
+V10P0255,quote,0,0,,,,none,"A few weeks ago, when I visited them, they had it on sale for $1500 CAD ($1171.01 USD)."
+V10P0260,quote,0,0,,,,none,"For $4 a can/bottle, I feel it's well worth freezing my fingers less and getting to work sooner."
+V10P0264,quote,0,0,,,,none,About 1 and a half month on I'm having the same problem on my front and rear brakes now and they're about to charge me £35 per brake just for new pads and service charges.
+V10P0266,plan,0,0,,,,none,I'm deciding among three options: Cheapest: Diamondback Century 2 for $800.
+V10P0269,plan,0,0,,,,none,"I love that SRM (except that's it's FSA-based) and want a new one, but not for $2500."
+V10P0274,clarify,1,0,,,,missing_item,I purchased it at Walmart.
+V10P0283,purchase,1,0,lock&lock,,,missing_price,I bought a lock&lock to store medicines to avoid moisture.
+V10P0299,purchase,1,0,VR device,,,missing_price,I bought a VR device that can hold your phone to give a VR experience
+V10P0300,purchase,1,0,computer,,,missing_price,"My father even turned it so that I had paid for the computer itself, and he had paid for the monitor and accessories."
+V10P0308,purchase,1,0,garden furniture,,,missing_price,"I bought myself a big piece of garden furniture which I had wanted for years, and sent them all a photograph of it being used."
+V10P0310,purchase,1,0,rug,,,missing_price,"I bought a rug but downfloor neighbors complain when our children play, run around etc especially now when we all spend days at home."
+V10P0312,purchase,1,0,replacement pads,,,missing_price,"I've ordered replacement pads before, and as long as they are specifically for your set, they'll fit regardless of if they seem too small."
+V10P0319,purchase,1,0,poster/water colours,,,missing_price,"I had bought poster/water colours a year ago (because of the persuasion of our school) but never had an opportunity to use it, because my previous box of colours were what I used during the whole academic year."
+V10P0325,plan,0,0,,,,none,(But I may end up going to buy some)
+V10P0330,plan,0,0,,,,none,(I think I will buy a lock to lock the two zipper sliders together) Thanks!
+V10P0336,denial,0,0,,,,none,I never buy meat as it is.
+V10P0342,denial,0,0,,,,none,"Ideally, I should use a tripod, but I don't have one and do not want to buy one."
+V10P0347,denial,0,0,,,,none,I personally wouldn't want to pay for something so expensive without a justification for it.
+V10P0362,other,0,0,,,,none,This makes me a bit sad since I was planning to spend some time together this evening.
+V10P0367,other_payer,0,0,,,,none,He paid few times (only when we go to comparatively cheaper places like tea stall).
+V10P0374,purchase,1,1,MTB,1000,,clear,I replaced this with a $1000 MTB.
+V10P0378,purchase,1,0,traditional cups with bearings,5,,mixed,"Compass cycles sells SKS BB but like the Phil Wood, they are pricey, I upgraded the cottered cranks on an old Peugeot UO8 with a cheap set of traditional cups with bearings($5) and an old spindle I had."
+V10P0380,purchase,1,1,wheel,150.00,,clear,"They advised me to purchase a new wheel from Schwinn, so I did at a cost of $150.00."
+V10P0386,purchase,1,0,aluminum series 7005 generic racer,300.00,,mixed,In my younger years I achieved a resting heart of 33 BPM riding an aluminum series 7005 generic racer at a cost of £300.00.
+V10P0388,purchase,1,0,packing material,,,estimate,"We mailed the packing material -- pipe insulation, dummy axles -- to a friend in Copenhagen, which just cost 10 euros or something."
+V10P0389,purchase,1,0,"Shimano hub grease and ""dunking"" kit",,,estimate,"So relieved in fact I have decided to service the hub myself and have sent for the special Shimano hub grease and ""dunking"" kit - at a cost of over £80!"
+V10P0390,question,0,0,,,,none,What used bike and parts should I buy on a £400 budget?
+V10P0393,question,0,0,,,,none,"That's ridiculous, why should I pay $1000 for something I could easily do myself?"
+V10P0398,question,0,0,,,,none,I have an opportunity to buy this bike for $200 and was wondering what model and year the bike is?
+V10P0414,quote,0,0,,,,none,"The tubes are available, but tubes are expensive in Japan and these cost about $8.00 each so I generally patch."
+V10P0417,quote,0,0,,,,none,You could buy some digital calipers for $16.
+V10P0419,quote,0,0,,,,none,"You could get a pair for about $20, including shipping."
+V10P0436,plan,0,0,,,,none,I could buy a new Shimano wheelset for about 100 dollars.
+V10P0440,plan,0,0,,,,none,"Before I go out and buy another $70 tire, I want to get an idea of what caused this."
+V10P0441,plan,0,0,,,,none,I would gladly pay €30 (or whatever the tire costs) to decrease the risk of tire failure.
+V10P0445,plan,0,0,,,,none,"I hope to purchase the bike via my cycle to work scheme and therefore have up to 1k to use from this scheme but I am happy to pay upfront an additional £500, taking the full cost to £1500."
+V10P0449,plan,0,0,,,,none,The lowest end Salsa Bucksaw is $4k and is the cheapest high quality full suspension fat bike I found so I think I'll go for that in some time.
+V10P0452,other,0,0,,,,none,We spent that winter in Florida.
+V10P0461,other,0,0,,,,none,I agree with you that some people have spent 10 years bluffing their way through a role and have no tangible knowledge.
+V10P0462,other,0,0,,,,none,"Despite our families closeness, we live ~ 900km apart, thus limiting time spent together to a week every summer when they would visit us."
+V10P0463,other,0,0,,,,none,"I say ""we already have 2 dogs and can barely pay attention or take care of them let alone a child!"" gets laughs from all the family except mom lol"
+V10P0466,other_payer,0,0,,,,none,"My mom got a Commodore-64 to learn typing and bought a BASIC book, and I was the one who finished the book."
+V10P0471,purchase,1,0,power meter,,,missing_price,I bought a power meter.
+V10P0476,purchase,1,0,road bike,,,missing_price,I bought a new road bike.
+V10P0483,purchase,1,0,rim and tube,,,missing_price,I bought a new rim and tube.
+V10P0485,purchase,1,0,GX,,,missing_price,I ordered the GX off Amazon.
+V10P0489,purchase,1,0,chain riveting tool,,,missing_price,I bought a chain riveting tool.
+V10P0494,purchase,1,0,chain,,,missing_price,I bought a new chain from WalMart.
+V10P0498,purchase,1,0,four-packs,,,missing_price,"With this latest batch, I cleaned house and bought eight pair (2 four-packs)."

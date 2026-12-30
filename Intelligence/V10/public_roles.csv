@@ -1,0 +1,208 @@
+id,roles
+V10T0002,other
+V10T0018,quantity
+V10T0027,other
+V10T0032,time
+V10T0035,time other other
+V10T0039,time
+V10T0040,rate rate
+V10T0042,other
+V10T0052,time time
+V10T0057,quantity
+V10T0060,identifier
+V10T0061,
+V10T0063,identifier
+V10T0064,other other
+V10T0076,rate rate
+V10T0077,other
+V10T0080,time
+V10T0081,time
+V10T0090,rate
+V10T0091,identifier identifier
+V10T0098,
+V10T0101,time time time
+V10T0102,other
+V10T0103,time time
+V10T0104,other
+V10T0107,time
+V10T0108,rate
+V10T0111,time
+V10T0117,other
+V10T0123,time
+V10T0126,time
+V10T0127,identifier paid other
+V10T0134,rate rate rate rate
+V10T0137,other
+V10T0142,identifier other
+V10T0151,identifier rate
+V10T0166,quantity
+V10T0168,other
+V10T0172,other
+V10T0184,time time time time
+V10T0190,other
+V10T0199,rate
+V10T0203,time
+V10T0204,time
+V10T0206,quantity
+V10T0215,quantity rate time
+V10T0220,other
+V10T0222,time
+V10T0224,rate rate
+V10T0225,other
+V10T0227,quantity
+V10T0231,time
+V10T0233,other
+V10T0234,other time
+V10T0236,rate
+V10T0238,
+V10T0239,time rate
+V10T0241,time time other quantity
+V10T0246,other
+V10T0248,quantity
+V10T0260,other
+V10T0261,estimate
+V10T0265,paid
+V10T0272,time time
+V10T0274,paid
+V10T0276,
+V10T0279,time time time time
+V10T0295,other other other
+V10T0303,identifier
+V10T0312,other other
+V10T0317,time
+V10T0321,time
+V10T0326,time
+V10T0334,estimate estimate time
+V10T0358,time
+V10T0366,rate
+V10T0373,time time
+V10T0375,other
+V10T0376,time time time time time
+V10T0383,time
+V10T0388,time
+V10T0395,time time time time
+V10T0404,rate rate
+V10T0414,time
+V10T0416,other time time
+V10T0424,other
+V10T0429,other other
+V10T0433,other other
+V10T0435,rate
+V10T0440,time time rate
+V10T0447,rate
+V10T0452,rate
+V10T0453,other
+V10T0457,time
+V10T0460,other other
+V10T0463,other
+V10T0465,other
+V10T0466,rate
+V10T0484,paid
+V10P0014,paid
+V10P0021,estimate estimate
+V10P0023,paid
+V10P0030,paid
+V10P0031,paid
+V10P0035,identifier other paid
+V10P0039,other
+V10P0045,estimate
+V10P0047,estimate
+V10P0051,paid
+V10P0052,paid
+V10P0060,paid
+V10P0063,paid
+V10P0068,rate
+V10P0070,other
+V10P0075,other
+V10P0076,other
+V10P0078,other
+V10P0080,other
+V10P0082,quantity
+V10P0084,other other
+V10P0091,quantity quantity quantity quantity quantity
+V10P0099,other
+V10P0101,other
+V10P0108,time
+V10P0112,quantity
+V10P0118,quantity identifier
+V10P0124,quantity
+V10P0146,identifier
+V10P0148,identifier
+V10P0150,quantity quantity
+V10P0151,identifier quantity
+V10P0156,time
+V10P0158,quantity quantity
+V10P0162,quantity quantity quantity
+V10P0165,quantity
+V10P0172,identifier
+V10P0176,identifier
+V10P0177,quantity
+V10P0181,quantity
+V10P0185,identifier
+V10P0192,quantity quantity
+V10P0193,identifier
+V10P0198,time identifier
+V10P0205,identifier identifier
+V10P0209,identifier
+V10P0210,quantity quantity
+V10P0213,quantity
+V10P0215,identifier
+V10P0216,quantity quantity
+V10P0217,time
+V10P0223,identifier
+V10P0227,quantity quantity quantity
+V10P0231,time
+V10P0233,time
+V10P0240,identifier
+V10P0243,paid other
+V10P0246,other
+V10P0250,rate
+V10P0255,other other
+V10P0260,rate
+V10P0264,time rate
+V10P0266,identifier other
+V10P0269,other
+V10P0274,
+V10P0283,
+V10P0299,
+V10P0300,
+V10P0308,
+V10P0310,
+V10P0312,
+V10P0319,
+V10P0325,
+V10P0330,
+V10P0336,
+V10P0342,
+V10P0347,
+V10P0362,
+V10P0367,
+V10P0374,paid
+V10P0378,identifier paid
+V10P0380,paid
+V10P0386,quantity identifier paid
+V10P0388,estimate
+V10P0389,estimate
+V10P0390,other
+V10P0393,other
+V10P0398,other
+V10P0414,rate
+V10P0417,other
+V10P0419,other
+V10P0436,estimate
+V10P0440,other
+V10P0441,other
+V10P0445,other other other
+V10P0449,other
+V10P0452,
+V10P0461,time
+V10P0462,quantity
+V10P0463,quantity
+V10P0466,identifier
+V10P0471,
+V10P0476,
+V10P0483,
+V10P0485,
+V10P0489,
+V10P0494,
+V10P0498,quantity
