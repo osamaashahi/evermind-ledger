@@ -1,0 +1,298 @@
+id,label,event,ready,item,paid,bill,reason,text
+V7D0002,quote,0,0,,,,none,How much does a day pass cost?
+V7D0003,purchase,1,0,takeout,11.75,,share,takeout split w roomie. i covered 11.75
+V7D0004,question,0,0,,,,none,How much have I spent on Uber since payday?
+V7D0005,purchase,1,1,chicken wrap,8.99,,clear,"Grabbed a chicken wrap on my way in, 8.99"
+V7D0006,other_payer,0,0,,,,none,Mom paid the dentist directly
+V7D0007,refund,0,0,,,,none,Just got the taxi fare reimbursed by the client
+V7D0008,purchase,1,1,flat tire repair,26,,clear,Put down $26 for flat tire repair at the garage
+V7D0010,quote,0,0,,,,none,The contractor's bid came in at 1500 for painting
+V7D0011,question,0,0,,,,none,show me everything i bought on friday
+V7D0012,purchase,1,1,water bill,44,,clear,water bill 44 paid
+V7D0013,purchase,1,1,black tea,2,,clear,£2 on black tea at the station
+V7D0014,purchase,1,1,USB-C cable,9.49,,clear,USB-C cable $9.49
+V7D0015,clarify,1,0,lunch,,58,share,"we all pitched in for lunch. Bill was $58, need to check my part"
+V7D0016,other_payer,0,0,,,,none,my dad covered the flight
+V7D0017,purchase,1,1,dog food,38,,clear,$38 dog food
+V7D0018,purchase,1,1,Costco,178.94,,clear,"Just got back from Costco, spent $178.94 there"
+V7D0019,denial,0,0,,,,none,Never actually ordered the pizza
+V7D0020,purchase,1,1,printer ink,31,,clear,31 for printer ink on the office run
+V7D0021,purchase,1,1,fruit,7.40,,clear,At the street market I spent 7.40 on fruit.
+V7D0023,purchase,1,0,train fare,11.60,,mixed,11.60 train fare on route 45
+V7D0024,quote,0,0,,,,none,Gym down the street charges 25 a month
+V7D0025,other,0,0,,,,none,I lent Ben 20 until Friday
+V7D0026,purchase,1,0,hotel room,,,rate,Booked and prepaid a hotel room at $120 a night
+V7D0027,purchase,1,1,Uber,16.28,,clear,Uber back from work $16.28
+V7D0028,purchase,1,0,rideshare,,38.60,share,"shared a rideshare with coworkers, fare was 38.60 total"
+V7D0030,other_payer,0,0,,,,none,Rachel paid $22 for lunch
+V7D0031,correction,0,0,,,,none,Scratch the book I just logged
+V7D0032,purchase,1,1,laptop charger,64.95,,clear,Ended up spending $64.95 on a laptop charger because I left mine at home.
+V7D0033,correction,0,0,,,,none,please fix the tip to $8
+V7D0034,question,0,0,,,,none,What did that hotel in Lisbon cost me?
+V7D0035,purchase,1,0,camping gear,,305,share,My brother and I split the cost of camping gear unevenly. Receipt says $305.
+V7D0036,quote,0,0,,,,none,Uber is showing me a fare of 19.80
+V7D0037,purchase,1,1,bus fare,2.50,,clear,2.50 bus fare to work
+V7D0038,quote,0,0,,,,none,electric bill says 87 due
+V7D0039,denial,0,0,,,,none,"Nope, I haven't paid for parking"
+V7D0040,plan,0,0,,,,none,"Dinner reservation tonight, expecting to pay about $80"
+V7D0041,purchase,1,1,blue jeans,39.90,,clear,blue jeans were €39.90 at checkout
+V7D0042,question,0,0,,,,none,total for gas in march pls
+V7D0044,denial,0,0,,,,none,Skipped lunch so I spent nothing
+V7D0045,clarify,1,0,parking,9,,mixed,"Paid 9 for parking, and what did I spend last week?"
+V7D0046,purchase,1,0,Uber,,,missing_price,took an Uber home last night
+V7D0047,clarify,1,0,groceries,,73,share,groceries total $73 split between us somehow
+V7D0048,denial,0,0,,,,none,I almost bought a $90 jacket but walked away
+V7D0049,quote,0,0,,,,none,the latte on the menu is 5.50
+V7D0050,correction,0,0,,,,none,relabel that costco run as household
+V7D0051,refund,0,0,,,,none,Got reimbursed 39 for mileage
+V7D0052,clarify,1,0,lunch,,,estimate,"lunch was probably 15, I forget"
+V7D0053,purchase,1,1,birthday gift,50,,clear,Pls record $50 birthday gift for Mel
+V7D0055,purchase,1,1,rent,"1,625",,clear,"sent the landlord $1,625 for rent"
+V7D0056,plan,0,0,,,,none,I still owe Jen 14 for lunch
+V7D0057,refund,0,0,,,,none,Returned my jeans for a full refund
+V7D0059,other_payer,0,0,,,,none,Alex sent the landlord his rent
+V7D0060,correction,0,0,,,,none,"That one belongs under travel, can you change it?"
+V7D0061,purchase,1,1,locksmith,150,,clear,Had to call a locksmith and it cost me $150.
+V7D0062,purchase,1,1,tip,7,,clear,Left a $7 tip
+V7D0063,other,0,0,,,,none,I earned 35 in tips tonight
+V7D0064,purchase,1,1,laundry,6.50,,clear,6.50 in quarters for laundry
+V7D0065,clarify,1,0,,42,,missing_item,"That came to 42, already paid"
+V7D0066,purchase,1,1,breakfast,9.95,,clear,"Forgot to enter yesterday's breakfast, $9.95."
+V7D0067,purchase,1,0,diesel,,,estimate,"think i spent £45 on diesel, give or take"
+V7D0068,other_payer,0,0,,,,none,This round was on Lee
+V7D0069,purchase,1,1,haircut,35,,clear,Hair day! My haircut was 35
+V7D0070,denial,0,0,,,,none,The payment for tickets never went through
+V7D0071,quote,0,0,,,,none,Saw a couch listed for $320
+V7D0072,purchase,1,0,dinner,32,96,share,Split dinner with my roommates. Bill was $96 and I paid $32.
+V7D0073,quote,0,0,,,,none,Vet gave us an estimate of $230
+V7D0074,question,0,0,,,,none,Any charges from Target lately?
+V7D0075,quote,0,0,,,,none,"Just got a quote for new windows, 2,800"
+V7D0076,purchase,1,1,hotel room,145.67,,clear,hotel room came out to 145.67 after fees
+V7D0078,plan,0,0,,,,none,My card will be billed $12 next Friday for streaming
+V7D0079,purchase,1,1,cab,23,,clear,took a cab home. paid 23 cash
+V7D0080,purchase,1,0,apples,,,rate,bought apples for $2.49/lb
+V7D0081,denial,0,0,,,,none,Cancelled before they took any money
+V7D0082,purchase,1,0,brunch,24,,share,paid my bit for brunch - 24 bucks
+V7D0083,purchase,1,1,parking,4,,clear,"paid for parking downtown, $4"
+V7D0084,purchase,1,1,paper towels,12,,clear,"Bought paper towels, $12"
+V7D0085,purchase,1,0,groceries,41.20,82.40,share,"We split the groceries, $82.40 altogether. I put in $41.20."
+V7D0086,purchase,1,1,toilet paper,9,,clear,log $9 toilet paper
+V7D0087,question,0,0,,,,none,Which day did I spend the most?
+V7D0088,clarify,1,0,tickets,,,estimate,"I paid either 18 or 19 for the tickets, need to check"
+V7D0089,purchase,1,1,dry cleaning,27,,clear,Picked up the dry cleaning and paid $27
+V7D0090,purchase,1,1,museum admission,9,,clear,I paid €9 for museum admission in town
+V7D0091,purchase,1,1,cat litter,14.60,,clear,cat litter @ petsmart 14.60
+V7D0092,other_payer,0,0,,,,none,Coworker got my coffee this morning
+V7D0093,purchase,1,1,paint,67.30,,clear,Spent £67.30 on paint for the spare room
+V7D0094,purchase,1,0,electric bill,,,estimate,"paid the electric bill, a little over 100"
+V7D0095,purchase,1,1,diapers,32.59,,clear,add 32.59 for diapers please
+V7D0096,question,0,0,,,,none,Compare my restaurant spending this week to last week
+V7D0097,purchase,1,1,airport shuttle,21,,clear,My card got charged $21 for the airport shuttle
+V7D0098,refund,0,0,,,,none,They put the money for the shoes back in my account
+V7D0099,purchase,1,0,lunch,,,missing_price,log my lunch at the canteen
+V7D0100,purchase,1,1,piano lesson,48,,clear,48 piano lesson thx
+V7D0101,purchase,1,1,iced matcha,6.25,,clear,6.25 iced matcha ☀️
+V7D0102,purchase,1,1,sunscreen,19.20,,clear,$19.20 on sunscreen before we left
+V7D0103,purchase,1,1,running shoes,110,,clear,Picked up running shoes on sale for $110
+V7D0104,plan,0,0,,,,none,I'll pick up the tab next time
+V7D0105,purchase,1,0,train pass,,,missing_price,renewed my train pass yesterday
+V7D0106,plan,0,0,,,,none,Planning to buy tickets this weekend
+V7D0107,correction,0,0,,,,none,I typed an extra zero on rent. Make it 950
+V7D0108,purchase,1,1,diesel,72,,clear,Put £72 of diesel in the van
+V7D0109,plan,0,0,,,,none,I need to pay the water bill tomorrow
+V7D0110,plan,0,0,,,,none,Gonna renew the gym membership on Monday
+V7D0111,purchase,1,1,oat latte,5.90,,clear,Got an oat latte for 5.90 this morning
+V7D0112,purchase,1,1,electric bill,96.04,,clear,Finally paid the electric bill — $96.04
+V7D0113,other_payer,0,0,,,,none,The client paid for the cab
+V7D0114,correction,0,0,,,,none,undo the last expense
+V7D0115,purchase,1,0,haircut,,,estimate,haircut came to maybe 32 incl tip
+V7D0116,purchase,1,1,lunch,17,,clear,17 bucks for lunch w Sam
+V7D0117,purchase,1,1,tacos,11,,clear,tacos 11 usd
+V7D0118,correction,0,0,,,,none,"That $20 was parking, not gas"
+V7D0119,other_payer,0,0,,,,none,That $80 charge is on my partner's card
+V7D0120,purchase,1,1,childcare,275,,clear,Sent the sitter 275 for childcare
+V7D0121,purchase,1,0,bus,,,estimate,bus was like 4 bucks
+V7D0122,other_payer,0,0,,,,none,Grandma bought all the school supplies
+V7D0123,purchase,1,1,gas,57.13,,clear,gas $57.13 shell
+V7D0124,plan,0,0,,,,none,budget 120 for groceries next week
+V7D0125,purchase,1,0,pizza,19,,mixed,Paid $19 for pizza delivered to apt 24
+V7D0126,denial,0,0,,,,none,didnt get the shoes after all
+V7D0127,purchase,1,1,school supplies,73,,clear,Paid $73 for school supplies yesterday
+V7D0129,purchase,1,1,puzzle,11.99,,clear,11.99 on a puzzle for dad
+V7D0130,clarify,1,0,,125,,missing_item,"Paid £125 yesterday, add that please"
+V7D0131,question,0,0,,,,none,what did i enter for the train fare
+V7D0132,question,0,0,,,,none,how often am I paying for rides
+V7D0133,correction,0,0,,,,none,Update the note on the $30 transfer to say school fees
+V7D0134,purchase,1,1,large pepperoni pizza,22,,clear,Dropped 22 on a large pepperoni pizza last night.
+V7D0135,other,0,0,,,,none,what's the weather tomorrow
+V7D0136,clarify,1,0,,7,,missing_item,$7 paid in cash
+V7D0137,purchase,1,1,oil change,89.95,,clear,The oil change set me back 89.95
+V7D0138,other_payer,0,0,,,,none,The hotel was $250 and work covered all of it
+V7D0139,denial,0,0,,,,none,No groceries this week
+V7D0140,purchase,1,0,tapas,,81,share,The tapas cost €81 and we each paid our own portion
+V7D0141,refund,0,0,,,,none,€12 back on my card from the restaurant
+V7D0143,other_payer,0,0,,,,none,The company picked up the tab for dinner
+V7D0144,purchase,1,1,bank fee,5,,clear,ugh bank fee 5
+V7D0145,correction,0,0,,,,none,Take the $12 charge off my list
+V7D0146,purchase,1,0,hotel,125,375,share,"hotel was 375, paid my 125 share to Jess"
+V7D0147,correction,0,0,,,,none,"Wrong date on the movie tickets, should be Friday"
+V7D0148,quote,0,0,,,,none,Nice headphones on sale for 89 right now
+V7D0149,plan,0,0,,,,none,I'll grab a coffee later
+V7D0150,purchase,1,1,Netflix,15.49,,clear,Netflix renewed today at $15.49
+V7D0151,refund,0,0,,,,none,bank refunded my overdraft fee
+V7D0152,other,0,0,,,,none,Received my monthly pension today
+V7D0153,purchase,1,1,phone bill,36,,clear,£36 phone bill went through this am
+V7D0154,refund,0,0,,,,none,Amazon credited 16.90 for the return
+V7D0155,purchase,1,1,movie,12.50,,clear,12.50 movie last night
+V7D0156,correction,0,0,,,,none,Revert my last change to groceries
+V7D0157,plan,0,0,,,,none,Going to spend $45 on dinner tonight
+V7D0158,purchase,1,1,cloud storage,0.99,,clear,Apple took 0.99 for cloud storage
+V7D0159,refund,0,0,,,,none,coffee shop issued a $5 refund
+V7D0160,purchase,1,0,dentist,,,missing_price,I just paid the dentist
+V7D0161,purchase,1,0,snacks,,,estimate,roughly $16 went on snacks
+V7D0162,purchase,1,0,coffee,,,estimate,paid about $5 for coffee
+V7D0163,correction,0,0,,,,none,oops meant 16 for the cab
+V7D0164,purchase,1,0,groceries,51.08,,mixed,groceries were $51.08 after a $6 coupon
+V7D0165,question,0,0,,,,none,How much of the $300 food budget have I used?
+V7D0166,purchase,1,1,snacks,18,,clear,snacks for the road trip cost me 18
+V7D0167,denial,0,0,,,,none,the card declined on my 24.95 order
+V7D0168,quote,0,0,,,,none,What would a taxi to the airport cost?
+V7D0169,question,0,0,,,,none,Where did most of my money go last week
+V7D0170,purchase,1,1,winter coat,86,,clear,Paid 86 for a winter coat online
+V7D0171,purchase,1,0,parking,,20,share,"We went halves on parking, $20 in all"
+V7D0173,purchase,1,1,milk,2.79,,clear,just paid £2.79 for the milk!
+V7D0174,purchase,1,0,Spotify,,,missing_price,Spotify came out of my account
+V7D0175,purchase,1,0,dinner,,,estimate,Left my receipt behind but dinner ran me about €60
+V7D0176,refund,0,0,,,,none,£43.70 came back from the ticket office
+V7D0177,correction,0,0,,,,none,Change coffee from 4.50 to 5.25
+V7D0179,plan,0,0,,,,none,I'm saving up for a new laptop
+V7D0180,purchase,1,1,subway pass,132,,clear,I renewed my subway pass for $132
+V7D0181,clarify,1,0,,18,,missing_item,18 bucks out of pocket
+V7D0182,purchase,1,0,sushi,,66.10,share,"sushi came to 66.10, split with J"
+V7D0183,purchase,1,0,pizza,9.50,28.50,share,"my part of the 28.50 pizza was 9.50, paid"
+V7D0184,purchase,1,0,cottage rental,,720,share,"Shared the cottage rental equally among friends, total $720"
+V7D0185,other_payer,0,0,,,,none,My aunt paid for the theater tickets
+V7D0186,correction,0,0,,,,none,"Actually I paid 23 for dinner, correct that"
+V7D0187,purchase,1,0,rent,860,"1,900",share,"Sent $860 for my share of rent, total is $1,900"
+V7D0189,other_payer,0,0,,,,none,My roommate spent 49 on groceries for himself
+V7D0190,purchase,1,0,tea,3.40,,mixed,paid 3.40 for tea at platform 7
+V7D0191,other_payer,0,0,,,,none,Our host covered the €40 tour
+V7D0192,purchase,1,0,parking,,,estimate,I paid just under 12 for parking
+V7D0193,refund,0,0,,,,none,"Got a credit for the missed class, $20"
+V7D0194,other,0,0,,,,none,I'm at the supermarket
+V7D0196,denial,0,0,,,,none,I decided against the $120 upgrade
+V7D0197,denial,0,0,,,,none,i didn't take that $18 uber
+V7D0198,refund,0,0,,,,none,My work reimbursement for the train hit today
+V7D0199,refund,0,0,,,,none,Received a partial refund of 17.50 for shipping
+V7D0200,purchase,1,1,dinner,46.30,,clear,Took mom out for dinner and spent $46.30
+V7D0201,purchase,1,0,gym dues,,,missing_price,My gym dues went through already
+V7D0202,question,0,0,,,,none,Was my phone bill higher than last month?
+V7D0203,purchase,1,0,parking,,,rate,paid for parking at £4 per hour
+V7D0204,purchase,1,0,concert tickets,68,,share,Reimbursed sis £68 for my half of the concert tickets
+V7D0205,quote,0,0,,,,none,Restaurant has a £12 lunch special
+V7D0206,plan,0,0,,,,none,Thinking of ordering a $28 pizza
+V7D0207,purchase,1,0,jeans,42,,mixed,The tag said $65 but I paid $42 for the jeans
+V7D0208,denial,0,0,,,,none,Didn't buy coffee today
+V7D0209,plan,0,0,,,,none,Next payday I'll send the landlord $900
+V7D0210,purchase,1,1,new glasses,207,,clear,I went ahead and bought the new glasses for 207
+V7D0211,denial,0,0,,,,none,That $15 wasn't a purchase I made
+V7D0213,purchase,1,1,postage,3.18,,clear,$3.18 postage to mail Alex's card
+V7D0214,clarify,1,0,gas,,,estimate,gas ran me somewhere between 40 and 50
+V7D0215,refund,0,0,,,,none,The concert was canceled and they refunded me $60
+V7D0216,purchase,1,1,dish soap,4.20,,clear,Picked up some dish soap for €4.20
+V7D0218,purchase,1,0,tacos,,,missing_price,Picked up tacos again
+V7D0219,purchase,1,1,tolls,8.55,,clear,tolls: 8.55
+V7D0220,other_payer,0,0,,,,none,My neighbor paid for our ride home
+V7D0221,purchase,1,1,sourdough,6,,clear,paid 6 for sourdough
+V7D0222,clarify,1,0,coffee,5,,mixed,add today's $5 coffee and delete yesterday's duplicate
+V7D0223,plan,0,0,,,,none,Need an extra 20 for snacks at the game
+V7D0224,other,0,0,,,,none,paid off my credit card balance
+V7D0225,plan,0,0,,,,none,can i fit a 300 bike into next month's budget?
+V7D0226,correction,0,0,,,,none,Can you move yesterday's grocery entry to Sunday?
+V7D0227,purchase,1,0,water bill,,,missing_price,"paid my water bill today, forgot the amount"
+V7D0228,purchase,1,0,hotel,,,estimate,Spent close to $160 on the hotel
+V7D0229,other,0,0,,,,none,Split 84 into equal thirds for me
+V7D0230,quote,0,0,,,,none,sign says parking $3/hr
+V7D0231,correction,0,0,,,,none,"I added the same Uber twice, drop the newer entry"
+V7D0232,clarify,1,0,pizza,21,,mixed,I spent 21 on pizza and might grab dessert later
+V7D0233,purchase,1,1,train ticket,34,,clear,Booked a train ticket for tomorrow for £34
+V7D0234,quote,0,0,,,,none,the ticket price went up to 34
+V7D0235,purchase,1,0,cab,14,35,share,I chipped in 14 on a $35 cab home
+V7D0236,purchase,1,0,delivery fee,,6.99,share,Split the 6.99 delivery fee between us
+V7D0237,purchase,1,0,gas,16,,share,gave Pat $16 toward gas on our trip
+V7D0238,purchase,1,0,bike,,,rate,I rented a bike for 8/hr
+V7D0239,purchase,1,1,wireless mouse,29,,clear,bought a wireless mouse for 29
+V7D0240,clarify,1,0,bus fare,,,missing_price,Paid my bus fare but I need to look up the exact charge
+V7D0241,question,0,0,,,,none,What was the date of my last rent payment?
+V7D0242,other_payer,0,0,,,,none,Sam bought me a sandwich
+V7D0243,other_payer,0,0,,,,none,Chris picked up the bill before I got my wallet out
+V7D0244,purchase,1,0,electricity,,153,share,"Split the electricity with my flatmates, full bill £153"
+V7D0245,purchase,1,1,concert tickets,126.80,,clear,Just scored concert tickets for $126.80 total!
+V7D0246,purchase,1,1,beard trim,12,,clear,barber charged me £12 for a beard trim
+V7D0247,purchase,1,1,pastries,14,,clear,Spent $14 treating the team to pastries
+V7D0248,other_payer,0,0,,,,none,"My sister treated us to brunch, came to 72"
+V7D0249,question,0,0,,,,none,How many times have I bought lunch this week?
+V7D0250,refund,0,0,,,,none,refund from the airline came through
+V7D0252,purchase,1,1,allergy meds,13,,clear,spent 13 on allergy meds at cvs
+V7D0253,purchase,1,1,sheets,43,,clear,sheets cost me 43 at IKEA
+V7D0254,purchase,1,0,dog treats,,,missing_price,bought more dog treats
+V7D0255,purchase,1,0,notebooks,,,rate,picked up notebooks at 3 bucks each
+V7D0256,purchase,1,1,burrito bowl,13.84,,clear,My burrito bowl came to $13.84 incl tax
+V7D0257,purchase,1,0,tea,,,missing_price,I paid for tea at the cafe
+V7D0258,purchase,1,0,sandwich,,,estimate,That sandwich cost me 8ish
+V7D0259,denial,0,0,,,,none,They waived the delivery fee
+V7D0260,refund,0,0,,,,none,Store gave me cash back for the faulty lamp
+V7D0261,refund,0,0,,,,none,the duplicate charge was refunded
+V7D0262,purchase,1,0,school uniform,,,estimate,"I bought the school uniform, somewhere around 75"
+V7D0263,purchase,1,0,flowers,,,missing_price,"Got flowers for our anniversary, can't find the receipt"
+V7D0264,purchase,1,0,wedding gift,,200,share,Pooled money for a $200 wedding gift with the team
+V7D0265,clarify,1,0,,55,,missing_item,log this expense $55
+V7D0266,purchase,1,1,gym membership,45,,clear,my gym membership autopaid $45
+V7D0267,purchase,1,1,therapy,95,,clear,Paid $95 out of pocket for therapy
+V7D0268,denial,0,0,,,,none,Didn't spend a cent at the market
+V7D0269,other,0,0,,,,none,"Paycheck hit, $2,450"
+V7D0270,refund,0,0,,,,none,refund posted for last week's grocery delivery
+V7D0271,quote,0,0,,,,none,There's an ad for flights starting at $99
+V7D0272,plan,0,0,,,,none,We should split the hotel when we check out
+V7D0273,purchase,1,0,gift card,,,missing_price,I purchased a gift card for my niece
+V7D0274,question,0,0,,,,none,Have I paid the dentist yet?
+V7D0275,purchase,1,0,lunch,,48,share,We split a $48 lunch down the middle
+V7D0276,clarify,1,0,dinner,,,share,"split dinner w Alex, can't remember my end"
+V7D0277,purchase,1,1,bike rental,10,,clear,bike rental was €10
+V7D0278,plan,0,0,,,,none,might book the train for 60 if the time works
+V7D0279,plan,0,0,,,,none,Remind me to get gas on my way home
+V7D0280,correction,0,0,,,,none,remove the duplicate lunch please
+V7D0281,other_payer,0,0,,,,none,friend paid my bus fare
+V7D0283,other,0,0,,,,none,sent $70 to my other account
+V7D0284,denial,0,0,,,,none,I never paid that $80 fee
+V7D0285,refund,0,0,,,,none,The hotel returned my deposit
+V7D0286,purchase,1,1,books,28,,clear,books from the secondhand store ran me $28
+V7D0287,other_payer,0,0,,,,none,My boss took care of the $36 parking fee
+V7D0288,correction,0,0,,,,none,delete that last one
+V7D0289,purchase,1,1,shampoo,7.29,,clear,"shampoo, 7.29 at Target"
+V7D0290,other,0,0,,,,none,Moved £80 onto my prepaid card
+V7D0291,purchase,1,1,yoga class,18,,clear,signed up and paid 18 for a yoga class
+V7D0292,denial,0,0,,,,none,The cafe didn't charge me for the extra shot
+V7D0295,denial,0,0,,,,none,The ride was free with my promo
+V7D0296,clarify,1,0,cab,33,,mixed,Paid 33 for the cab. Can you show my total for the month too?
+V7D0297,purchase,1,1,flowers,24.30,,clear,"stopped to get flowers, spent 24.30"
+V7D0298,quote,0,0,,,,none,My cart total is $74.09 before checkout
+V7D0299,correction,0,0,,,,none,"my bad, swap dollars to pounds on that last one"
+V7D0300,quote,0,0,,,,none,How much is a regular coffee there these days?
+V7D0301,purchase,1,1,groceries,132.08,,clear,groceries from Trader Joe's were $132.08 today
+V7D0303,denial,0,0,,,,none,my rent payment failed
+V7D0305,refund,0,0,,,,none,They reversed the $8 parking charge
+V7D0306,purchase,1,1,prescription,8.45,,clear,My prescription ended up costing me $8.45
+V7D0307,quote,0,0,,,,none,They want 55 to deliver the table
+V7D0308,question,0,0,,,,none,did we go over the grocery budget this month?
+V7D0309,purchase,1,1,desk lamp,22.75,,clear,add desk lamp - $22.75 paid with debit
+V7D0310,correction,0,0,,,,none,edit gym membership to 39.99
+V7D0311,quote,0,0,,,,none,The hotel website says €145 a night
+V7D0313,question,0,0,,,,none,Can you show me all my purchases over $50 this month?
+V7D0314,plan,0,0,,,,none,If it rains I'll take a cab
+V7D0315,clarify,1,0,,81.02,,missing_item,card charged 81.02 today
+V7D0316,question,0,0,,,,none,did i log the 18 for parking already
+V7D0317,question,0,0,,,,none,what was my last coffee charge
+V7D0318,clarify,1,0,taxi,,,share,shared a taxi and paid my bit but lost the receipt
+V7D0319,other,0,0,,,,none,How do I export a spreadsheet?
+V7D0320,purchase,1,1,internet,59.99,,clear,59.99 for internet just came out of checking
