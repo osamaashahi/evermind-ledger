@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evermind · V4 intent lab</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" fill="currentColor" rx="9"/>
+      <path d="M9 10h14M9 16h9M9 22h5m3-1 2 2 5-6" stroke="#def3dd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Evermind <span>Intent lab</span>
+  </div>
+  <nav><a href="#benchmarks">Results</a><a href="#try">Try a message</a><a href="#method">Method</a></nav>
+</header>
+<main>
+  <noscript>Open this offline file in a browser with JavaScript enabled.</noscript>
+  <section id="benchmarks">
+    <div class="kicker">Research &nbsp; / &nbsp; Version 4</div>
+    <h1>Which messages reach verification?</h1>
+    <p>Compare five models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
+
+    <div class="sheet">
+      <div class="context">
+        <label for="group">Evaluation set<select id="group"></select></label>
+        <div>
+          <strong id="counts"></strong>
+          <p id="note"></p>
+        </div>
+      </div>
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <h2><select id="candidate" aria-label="Compare a model with V3 combined"><option value="v4">V4</option><option value="v4b">V4B</option></select> <span>compared with V3 combined</span></h2>
+        <div id="changes"></div>
+      </div>
+      <div id="table"></div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="kicker">Live comparison &nbsp; / &nbsp; Runs offline</div>
+    <h2>Try a message</h2>
+    <p>Type a short English message or choose a sample. The five models update as you type. Your text stays in this tab.</p>
+    <div class="tester">
+      <label for="phrase" class="kicker">Your message</label>
+      <textarea id="phrase" rows="2" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a short message"></textarea>
+      <div id="samples" role="group" aria-label="Example messages"></div>
+      <p class="legend">Each bar shows the purchase score. The white line marks that model’s purchase threshold.</p>
+      <div id="outputs" aria-live="polite" aria-atomic="true"></div>
+      <details id="scores">
+        <summary>All ten intent scores</summary>
+        <div id="scoreboard"></div>
+      </details>
+    </div>
+    <p class="hint">A model abstains if its highest score falls below the threshold for that intent. Scores do not check the amount, date, item or currency.</p>
+  </section>
+
+  <section id="method">
+    <div class="kicker">Method &amp; scope</div>
+    <h2>Reading the results</h2>
+    <p>V4B avoided 35 false referrals overall. The public language sample accounts for 33 of those. On the second blind test, V4B made seven false referrals and V3 combined made ten. Both caught 110 of 133 purchases. V4B also missed the original development requirement, so it stays in research.</p>
+    <div class="guide">
+      <div>
+        <h3>Referrals and misses</h3>
+        <p>A false referral sends a nonpurchase to verification. A miss leaves a purchase out. Read both alongside recall to see how often a model holds back genuine purchases.</p>
+      </div>
+      <div>
+        <h3>What changed from V3?</h3>
+        <p>Choose V4 or V4B above to compare against V3 combined. V4B adds training pairs about unclear purchases and who paid. Equal counts can hide changes in individual decisions. Recall differences are in percentage points (pp).</p>
+      </div>
+      <div>
+        <h3>Limits of each set</h3>
+        <p>Both blind sets are synthetic. Only the second was unseen for V4B. Earlier sets were already available for inspection. The four subsets of earlier synthetic tests reuse those messages. Keep results separate when judging performance.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Files, sources and licenses</summary>
+      <p>The file includes five classifiers and aggregate results. The research package contains these source files.</p>
+      <ul>
+        <li>V2 &nbsp; <code>EvermindTests/IntentResearch/Assets/IntentV2.json</code></li>
+        <li>V3 public &nbsp; <code>Intelligence/V3/public.json</code></li>
+        <li>V3 combined &nbsp; <code>Intelligence/V3/combined.json</code></li>
+        <li>V4 &nbsp; <code>Intelligence/V4/model.json</code></li>
+        <li>V4B &nbsp; <code>Intelligence/V4/model-b.json</code></li>
+        <li>Results &nbsp; <code>Intelligence/Results/v4b_evaluation.json</code></li>
+        <li>Training licenses &nbsp; <code>Intelligence/V3/notices.json</code></li>
+      </ul>
+      <p>Public examples include software and language data. Authorship and real-world use are unverified. AI-assisted labels need independent review. Keep source credits with redistributed artifacts. The links below require internet access.</p>
+      <div class="links">
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Docs/IntentV4.md" rel="noreferrer">Experiment protocol</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Intelligence/V3/notices.json" rel="noreferrer">Project licenses</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/tree/main/Intelligence/V3" rel="noreferrer">V3 data credits</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Intelligence/V2/ATTRIBUTION.md" rel="noreferrer">CLINC150 credits</a>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>Evermind Ledger &nbsp; / &nbsp; Offline research <a href="#benchmarks">Back to results ↑</a></footer>
+<script>
+'use strict'
+function predictor(model) {
+@@CLASSIFIER@@
+  return classify
+}
+const models = @@MODELS@@
+const measurements = @@METRICS@@
+@@VIEW@@
+</script>
+</body>
+</html>
