@@ -1,0 +1,1629 @@
+id,roles
+V10S0001,identifier
+V10S0002,identifier
+V10S0003,identifier
+V10S0004,identifier
+V10S0005,identifier
+V10S0006,identifier
+V10S0007,identifier
+V10S0008,identifier
+V10S0009,identifier
+V10S0010,identifier
+V10S0011,identifier
+V10S0012,identifier
+V10S0013,identifier
+V10S0014,identifier
+V10S0015,identifier
+V10S0016,identifier
+V10S0017,identifier
+V10S0018,identifier
+V10S0019,identifier
+V10S0020,identifier
+V10S0021,identifier
+V10S0022,identifier
+V10S0023,identifier
+V10S0024,identifier
+V10S0025,identifier
+V10S0026,identifier
+V10S0027,identifier
+V10S0028,identifier
+V10S0029,identifier
+V10S0030,identifier
+V10S0031,identifier
+V10S0032,identifier
+V10S0033,identifier
+V10S0034,identifier
+V10S0035,identifier
+V10S0036,identifier
+V10S0037,identifier
+V10S0038,identifier
+V10S0039,identifier
+V10S0040,identifier
+V10S0041,identifier
+V10S0042,identifier
+V10S0043,identifier
+V10S0044,identifier
+V10S0045,identifier
+V10S0046,identifier
+V10S0047,identifier
+V10S0048,identifier
+V10S0049,identifier
+V10S0050,identifier
+V10S0051,identifier
+V10S0052,identifier
+V10S0053,identifier
+V10S0054,identifier
+V10S0055,identifier
+V10S0056,identifier
+V10S0057,identifier
+V10S0058,identifier
+V10S0059,identifier
+V10S0060,identifier
+V10S0061,identifier
+V10S0062,identifier
+V10S0063,identifier
+V10S0064,identifier
+V10S0065,identifier
+V10S0066,identifier
+V10S0067,identifier
+V10S0068,identifier
+V10S0069,identifier
+V10S0070,identifier
+V10S0071,identifier
+V10S0072,identifier
+V10S0073,identifier
+V10S0074,identifier
+V10S0075,identifier
+V10S0076,identifier
+V10S0077,identifier
+V10S0078,identifier
+V10S0079,identifier
+V10S0080,identifier
+V10S0081,identifier
+V10S0082,identifier
+V10S0083,identifier
+V10S0084,identifier
+V10S0085,identifier
+V10S0086,identifier
+V10S0087,identifier
+V10S0088,identifier
+V10S0089,identifier
+V10S0090,identifier
+V10S0091,identifier
+V10S0092,identifier
+V10S0093,identifier
+V10S0094,identifier
+V10S0095,identifier
+V10S0096,identifier
+V10S0097,identifier
+V10S0098,identifier
+V10S0099,identifier
+V10S0100,identifier
+V10S0101,identifier
+V10S0102,identifier
+V10S0103,identifier
+V10S0104,identifier
+V10S0105,identifier
+V10S0106,identifier
+V10S0107,identifier
+V10S0108,identifier
+V10S0109,identifier
+V10S0110,identifier
+V10S0111,identifier paid
+V10S0112,identifier paid
+V10S0113,identifier paid
+V10S0114,identifier paid
+V10S0115,identifier paid
+V10S0116,identifier paid
+V10S0117,identifier paid
+V10S0118,identifier paid
+V10S0119,identifier paid
+V10S0120,identifier paid
+V10S0121,identifier paid
+V10S0122,identifier paid
+V10S0123,identifier paid
+V10S0124,identifier paid
+V10S0125,identifier paid
+V10S0126,identifier paid
+V10S0127,identifier paid
+V10S0128,identifier paid
+V10S0129,identifier paid
+V10S0130,identifier paid
+V10S0131,identifier paid
+V10S0132,identifier paid
+V10S0133,identifier paid
+V10S0134,identifier paid
+V10S0135,identifier paid
+V10S0136,identifier paid
+V10S0137,identifier paid
+V10S0138,identifier paid
+V10S0139,identifier paid
+V10S0140,identifier paid
+V10S0141,identifier paid
+V10S0142,identifier paid
+V10S0143,identifier paid
+V10S0144,identifier paid
+V10S0145,identifier paid
+V10S0146,identifier paid
+V10S0147,identifier paid
+V10S0148,identifier paid
+V10S0149,identifier paid
+V10S0150,identifier paid
+V10S0151,identifier paid
+V10S0152,identifier paid
+V10S0153,identifier paid
+V10S0154,identifier paid
+V10S0155,identifier paid
+V10S0156,identifier paid
+V10S0157,identifier paid
+V10S0158,identifier paid
+V10S0159,identifier paid
+V10S0160,identifier paid
+V10S0161,identifier paid
+V10S0162,identifier paid
+V10S0163,identifier paid
+V10S0164,identifier paid
+V10S0165,identifier paid
+V10S0166,identifier paid
+V10S0167,identifier paid
+V10S0168,identifier paid
+V10S0169,identifier paid
+V10S0170,identifier paid
+V10S0171,identifier paid
+V10S0172,identifier paid
+V10S0173,identifier paid
+V10S0174,identifier paid
+V10S0175,identifier paid
+V10S0176,identifier paid
+V10S0177,paid identifier
+V10S0178,paid identifier
+V10S0179,paid identifier
+V10S0180,paid identifier
+V10S0181,paid identifier
+V10S0182,paid identifier
+V10S0183,paid identifier
+V10S0184,paid identifier
+V10S0185,paid identifier
+V10S0186,paid identifier
+V10S0187,paid identifier
+V10S0188,paid identifier
+V10S0189,paid identifier
+V10S0190,paid identifier
+V10S0191,paid identifier
+V10S0192,paid identifier
+V10S0193,paid identifier
+V10S0194,paid identifier
+V10S0195,paid identifier
+V10S0196,paid identifier
+V10S0197,paid identifier
+V10S0198,paid identifier
+V10S0199,paid identifier
+V10S0200,paid identifier
+V10S0201,paid identifier
+V10S0202,paid identifier
+V10S0203,paid identifier
+V10S0204,paid identifier
+V10S0205,paid identifier
+V10S0206,paid identifier
+V10S0207,paid identifier
+V10S0208,paid identifier
+V10S0209,paid identifier
+V10S0210,paid identifier
+V10S0211,paid identifier
+V10S0212,paid identifier
+V10S0213,paid identifier
+V10S0214,paid identifier
+V10S0215,paid identifier
+V10S0216,paid identifier
+V10S0217,paid identifier
+V10S0218,paid identifier
+V10S0219,paid identifier
+V10S0220,paid identifier
+V10S0221,quantity
+V10S0222,quantity
+V10S0223,quantity
+V10S0224,quantity
+V10S0225,quantity
+V10S0226,quantity
+V10S0227,quantity
+V10S0228,quantity
+V10S0229,quantity
+V10S0230,quantity
+V10S0231,quantity
+V10S0232,quantity
+V10S0233,quantity
+V10S0234,quantity
+V10S0235,quantity
+V10S0236,quantity
+V10S0237,quantity
+V10S0238,quantity
+V10S0239,quantity
+V10S0240,quantity
+V10S0241,quantity
+V10S0242,quantity
+V10S0243,quantity
+V10S0244,quantity
+V10S0245,quantity
+V10S0246,quantity
+V10S0247,quantity
+V10S0248,quantity
+V10S0249,quantity
+V10S0250,quantity
+V10S0251,quantity
+V10S0252,quantity
+V10S0253,quantity
+V10S0254,quantity
+V10S0255,quantity
+V10S0256,quantity
+V10S0257,quantity
+V10S0258,quantity
+V10S0259,quantity
+V10S0260,quantity
+V10S0261,quantity
+V10S0262,quantity
+V10S0263,quantity
+V10S0264,quantity
+V10S0265,quantity
+V10S0266,quantity
+V10S0267,quantity
+V10S0268,quantity
+V10S0269,quantity
+V10S0270,quantity
+V10S0271,quantity
+V10S0272,quantity
+V10S0273,quantity
+V10S0274,quantity
+V10S0275,quantity
+V10S0276,quantity
+V10S0277,quantity
+V10S0278,quantity
+V10S0279,quantity
+V10S0280,quantity
+V10S0281,quantity
+V10S0282,quantity
+V10S0283,quantity
+V10S0284,quantity
+V10S0285,quantity
+V10S0286,quantity
+V10S0287,quantity
+V10S0288,quantity
+V10S0289,quantity
+V10S0290,quantity
+V10S0291,quantity
+V10S0292,quantity
+V10S0293,quantity
+V10S0294,quantity
+V10S0295,quantity
+V10S0296,quantity
+V10S0297,quantity
+V10S0298,quantity
+V10S0299,quantity
+V10S0300,quantity
+V10S0301,quantity
+V10S0302,quantity
+V10S0303,quantity
+V10S0304,quantity
+V10S0305,quantity
+V10S0306,quantity
+V10S0307,quantity
+V10S0308,quantity
+V10S0309,quantity
+V10S0310,quantity
+V10S0311,quantity
+V10S0312,quantity
+V10S0313,quantity
+V10S0314,quantity
+V10S0315,quantity
+V10S0316,quantity
+V10S0317,quantity
+V10S0318,quantity
+V10S0319,quantity
+V10S0320,quantity
+V10S0321,quantity
+V10S0322,quantity
+V10S0323,quantity
+V10S0324,quantity
+V10S0325,quantity
+V10S0326,quantity
+V10S0327,quantity
+V10S0328,quantity
+V10S0329,quantity
+V10S0330,quantity
+V10S0331,time
+V10S0332,time
+V10S0333,time
+V10S0334,time
+V10S0335,time
+V10S0336,time
+V10S0337,time
+V10S0338,time
+V10S0339,time
+V10S0340,time
+V10S0341,time
+V10S0342,time
+V10S0343,time
+V10S0344,time
+V10S0345,time
+V10S0346,time
+V10S0347,time
+V10S0348,time
+V10S0349,time
+V10S0350,time
+V10S0351,time
+V10S0352,time
+V10S0353,time
+V10S0354,time
+V10S0355,time
+V10S0356,time
+V10S0357,time
+V10S0358,time
+V10S0359,time
+V10S0360,time
+V10S0361,time
+V10S0362,time
+V10S0363,time
+V10S0364,time
+V10S0365,time
+V10S0366,time
+V10S0367,time
+V10S0368,time
+V10S0369,time
+V10S0370,time
+V10S0371,time
+V10S0372,time
+V10S0373,time
+V10S0374,time
+V10S0375,time
+V10S0376,time
+V10S0377,time
+V10S0378,time
+V10S0379,time
+V10S0380,time
+V10S0381,time
+V10S0382,time
+V10S0383,time
+V10S0384,time
+V10S0385,time
+V10S0386,time
+V10S0387,time
+V10S0388,time
+V10S0389,time
+V10S0390,time
+V10S0391,time
+V10S0392,time
+V10S0393,time
+V10S0394,time
+V10S0395,time
+V10S0396,time
+V10S0397,time
+V10S0398,time
+V10S0399,time
+V10S0400,time
+V10S0401,time
+V10S0402,time
+V10S0403,time
+V10S0404,time
+V10S0405,time
+V10S0406,time
+V10S0407,time
+V10S0408,time
+V10S0409,time
+V10S0410,time
+V10S0411,time
+V10S0412,time
+V10S0413,time
+V10S0414,time
+V10S0415,time
+V10S0416,time
+V10S0417,time
+V10S0418,time
+V10S0419,time
+V10S0420,time
+V10S0421,time
+V10S0422,time
+V10S0423,time
+V10S0424,time
+V10S0425,time
+V10S0426,time
+V10S0427,time
+V10S0428,time
+V10S0429,time
+V10S0430,time
+V10S0431,time
+V10S0432,time
+V10S0433,time
+V10S0434,time
+V10S0435,time
+V10S0436,time
+V10S0437,time
+V10S0438,time
+V10S0439,time
+V10S0440,time
+V10S0441,quantity paid
+V10S0442,quantity paid
+V10S0443,quantity paid
+V10S0444,quantity paid
+V10S0445,quantity paid
+V10S0446,quantity paid
+V10S0447,quantity paid
+V10S0448,quantity paid
+V10S0449,quantity paid
+V10S0450,quantity paid
+V10S0451,quantity paid
+V10S0452,quantity paid
+V10S0453,quantity paid
+V10S0454,quantity paid
+V10S0455,quantity paid
+V10S0456,quantity paid
+V10S0457,quantity paid
+V10S0458,quantity paid
+V10S0459,quantity paid
+V10S0460,quantity paid
+V10S0461,quantity paid
+V10S0462,quantity paid
+V10S0463,quantity paid
+V10S0464,quantity paid
+V10S0465,quantity paid
+V10S0466,quantity paid
+V10S0467,quantity paid
+V10S0468,quantity paid
+V10S0469,quantity paid
+V10S0470,quantity paid
+V10S0471,quantity paid
+V10S0472,quantity paid
+V10S0473,quantity paid
+V10S0474,quantity paid
+V10S0475,quantity paid
+V10S0476,quantity paid
+V10S0477,quantity paid
+V10S0478,quantity paid
+V10S0479,quantity paid
+V10S0480,quantity paid
+V10S0481,quantity paid
+V10S0482,quantity paid
+V10S0483,quantity paid
+V10S0484,quantity paid
+V10S0485,quantity paid
+V10S0486,quantity paid
+V10S0487,quantity paid
+V10S0488,quantity paid
+V10S0489,quantity paid
+V10S0490,quantity paid
+V10S0491,quantity paid
+V10S0492,quantity paid
+V10S0493,quantity paid
+V10S0494,quantity paid
+V10S0495,quantity paid
+V10S0496,quantity paid
+V10S0497,quantity paid
+V10S0498,quantity paid
+V10S0499,quantity paid
+V10S0500,quantity paid
+V10S0501,quantity paid
+V10S0502,quantity paid
+V10S0503,quantity paid
+V10S0504,quantity paid
+V10S0505,quantity paid
+V10S0506,quantity paid
+V10S0507,time paid
+V10S0508,time paid
+V10S0509,time paid
+V10S0510,time paid
+V10S0511,time paid
+V10S0512,time paid
+V10S0513,time paid
+V10S0514,time paid
+V10S0515,time paid
+V10S0516,time paid
+V10S0517,time paid
+V10S0518,time paid
+V10S0519,time paid
+V10S0520,time paid
+V10S0521,time paid
+V10S0522,time paid
+V10S0523,time paid
+V10S0524,time paid
+V10S0525,time paid
+V10S0526,time paid
+V10S0527,time paid
+V10S0528,time paid
+V10S0529,time paid
+V10S0530,time paid
+V10S0531,time paid
+V10S0532,time paid
+V10S0533,time paid
+V10S0534,time paid
+V10S0535,time paid
+V10S0536,time paid
+V10S0537,time paid
+V10S0538,time paid
+V10S0539,time paid
+V10S0540,time paid
+V10S0541,time paid
+V10S0542,time paid
+V10S0543,time paid
+V10S0544,time paid
+V10S0545,time paid
+V10S0546,time paid
+V10S0547,time paid
+V10S0548,time paid
+V10S0549,time paid
+V10S0550,time paid
+V10S0551,paid quantity
+V10S0552,paid quantity
+V10S0553,paid quantity
+V10S0554,paid quantity
+V10S0555,paid quantity
+V10S0556,paid quantity
+V10S0557,paid quantity
+V10S0558,paid quantity
+V10S0559,paid quantity
+V10S0560,paid quantity
+V10S0561,paid quantity
+V10S0562,paid quantity
+V10S0563,paid quantity
+V10S0564,paid quantity
+V10S0565,paid quantity
+V10S0566,paid quantity
+V10S0567,paid quantity
+V10S0568,paid quantity
+V10S0569,paid quantity
+V10S0570,paid quantity
+V10S0571,paid quantity
+V10S0572,paid quantity
+V10S0573,rate
+V10S0574,rate
+V10S0575,rate
+V10S0576,rate
+V10S0577,rate
+V10S0578,rate
+V10S0579,rate
+V10S0580,rate
+V10S0581,rate
+V10S0582,rate
+V10S0583,rate
+V10S0584,rate
+V10S0585,rate
+V10S0586,rate
+V10S0587,rate
+V10S0588,rate
+V10S0589,rate
+V10S0590,rate
+V10S0591,rate
+V10S0592,rate
+V10S0593,rate
+V10S0594,rate
+V10S0595,rate
+V10S0596,rate
+V10S0597,rate
+V10S0598,rate
+V10S0599,rate
+V10S0600,rate
+V10S0601,rate
+V10S0602,rate
+V10S0603,rate
+V10S0604,rate
+V10S0605,rate
+V10S0606,rate
+V10S0607,rate
+V10S0608,rate
+V10S0609,rate
+V10S0610,rate
+V10S0611,rate
+V10S0612,rate
+V10S0613,rate
+V10S0614,rate
+V10S0615,rate
+V10S0616,rate
+V10S0617,rate
+V10S0618,rate
+V10S0619,rate
+V10S0620,rate
+V10S0621,rate
+V10S0622,rate
+V10S0623,rate
+V10S0624,rate
+V10S0625,rate
+V10S0626,rate
+V10S0627,rate
+V10S0628,rate
+V10S0629,rate
+V10S0630,rate
+V10S0631,rate
+V10S0632,rate
+V10S0633,rate
+V10S0634,rate
+V10S0635,rate
+V10S0636,rate
+V10S0637,rate
+V10S0638,rate
+V10S0639,rate
+V10S0640,rate
+V10S0641,rate
+V10S0642,rate
+V10S0643,rate
+V10S0644,rate
+V10S0645,rate
+V10S0646,rate
+V10S0647,rate
+V10S0648,rate
+V10S0649,rate
+V10S0650,rate
+V10S0651,rate
+V10S0652,rate
+V10S0653,rate
+V10S0654,rate
+V10S0655,rate
+V10S0656,rate
+V10S0657,rate
+V10S0658,rate
+V10S0659,rate
+V10S0660,rate
+V10S0661,estimate
+V10S0662,estimate
+V10S0663,estimate
+V10S0664,estimate
+V10S0665,estimate
+V10S0666,estimate
+V10S0667,estimate
+V10S0668,estimate
+V10S0669,estimate
+V10S0670,estimate
+V10S0671,estimate
+V10S0672,estimate
+V10S0673,estimate
+V10S0674,estimate
+V10S0675,estimate
+V10S0676,estimate
+V10S0677,estimate
+V10S0678,estimate
+V10S0679,estimate
+V10S0680,estimate
+V10S0681,estimate
+V10S0682,estimate
+V10S0683,estimate
+V10S0684,estimate
+V10S0685,estimate
+V10S0686,estimate
+V10S0687,estimate
+V10S0688,estimate
+V10S0689,estimate
+V10S0690,estimate
+V10S0691,estimate
+V10S0692,estimate
+V10S0693,estimate
+V10S0694,estimate
+V10S0695,estimate
+V10S0696,estimate
+V10S0697,estimate
+V10S0698,estimate
+V10S0699,estimate
+V10S0700,estimate
+V10S0701,estimate
+V10S0702,estimate
+V10S0703,estimate
+V10S0704,estimate
+V10S0705,estimate
+V10S0706,estimate
+V10S0707,estimate
+V10S0708,estimate
+V10S0709,estimate
+V10S0710,estimate
+V10S0711,estimate
+V10S0712,estimate
+V10S0713,estimate
+V10S0714,estimate
+V10S0715,estimate
+V10S0716,estimate
+V10S0717,estimate
+V10S0718,estimate
+V10S0719,estimate
+V10S0720,estimate
+V10S0721,estimate
+V10S0722,estimate
+V10S0723,estimate
+V10S0724,estimate
+V10S0725,estimate
+V10S0726,estimate
+V10S0727,estimate
+V10S0728,estimate
+V10S0729,estimate
+V10S0730,estimate
+V10S0731,estimate
+V10S0732,estimate
+V10S0733,estimate
+V10S0734,estimate
+V10S0735,estimate
+V10S0736,estimate
+V10S0737,estimate
+V10S0738,estimate
+V10S0739,estimate
+V10S0740,estimate
+V10S0741,estimate
+V10S0742,estimate
+V10S0743,estimate
+V10S0744,estimate
+V10S0745,estimate
+V10S0746,estimate
+V10S0747,estimate
+V10S0748,estimate
+V10S0749,bill
+V10S0750,bill
+V10S0751,bill
+V10S0752,bill
+V10S0753,bill
+V10S0754,bill
+V10S0755,bill
+V10S0756,bill
+V10S0757,bill
+V10S0758,bill
+V10S0759,bill
+V10S0760,bill
+V10S0761,bill
+V10S0762,bill
+V10S0763,bill
+V10S0764,bill
+V10S0765,bill
+V10S0766,bill
+V10S0767,bill
+V10S0768,bill
+V10S0769,bill
+V10S0770,bill
+V10S0771,bill
+V10S0772,bill
+V10S0773,bill
+V10S0774,bill
+V10S0775,bill
+V10S0776,bill
+V10S0777,bill
+V10S0778,bill
+V10S0779,bill
+V10S0780,bill
+V10S0781,bill
+V10S0782,bill
+V10S0783,bill
+V10S0784,bill
+V10S0785,bill
+V10S0786,bill
+V10S0787,bill
+V10S0788,bill
+V10S0789,bill
+V10S0790,bill
+V10S0791,bill
+V10S0792,bill
+V10S0793,bill
+V10S0794,bill
+V10S0795,bill
+V10S0796,bill
+V10S0797,bill
+V10S0798,bill
+V10S0799,bill
+V10S0800,bill
+V10S0801,bill
+V10S0802,bill
+V10S0803,bill
+V10S0804,bill
+V10S0805,bill
+V10S0806,bill
+V10S0807,bill
+V10S0808,bill
+V10S0809,bill
+V10S0810,bill
+V10S0811,bill
+V10S0812,bill
+V10S0813,bill
+V10S0814,bill
+V10S0815,bill
+V10S0816,bill
+V10S0817,bill
+V10S0818,bill
+V10S0819,bill
+V10S0820,bill
+V10S0821,bill
+V10S0822,bill
+V10S0823,bill
+V10S0824,bill
+V10S0825,bill
+V10S0826,bill
+V10S0827,bill
+V10S0828,bill
+V10S0829,bill
+V10S0830,bill
+V10S0831,bill
+V10S0832,bill
+V10S0833,bill
+V10S0834,bill
+V10S0835,bill
+V10S0836,bill
+V10S0837,bill
+V10S0838,bill
+V10S0839,bill
+V10S0840,bill
+V10S0841,bill
+V10S0842,bill
+V10S0843,bill
+V10S0844,bill
+V10S0845,bill
+V10S0846,bill
+V10S0847,bill
+V10S0848,bill
+V10S0849,bill
+V10S0850,bill
+V10S0851,bill
+V10S0852,bill
+V10S0853,bill
+V10S0854,bill
+V10S0855,bill
+V10S0856,bill
+V10S0857,bill
+V10S0858,bill
+V10S0859,bill
+V10S0860,bill
+V10S0861,bill
+V10S0862,bill
+V10S0863,bill
+V10S0864,bill
+V10S0865,bill
+V10S0866,bill
+V10S0867,bill
+V10S0868,bill
+V10S0869,bill
+V10S0870,bill
+V10S0871,bill
+V10S0872,bill
+V10S0873,bill
+V10S0874,bill
+V10S0875,bill
+V10S0876,bill
+V10S0877,bill
+V10S0878,bill
+V10S0879,bill
+V10S0880,bill
+V10S0881,bill
+V10S0882,bill
+V10S0883,bill
+V10S0884,bill
+V10S0885,bill
+V10S0886,bill
+V10S0887,bill
+V10S0888,bill
+V10S0889,bill
+V10S0890,bill
+V10S0891,bill
+V10S0892,bill
+V10S0893,bill
+V10S0894,bill
+V10S0895,bill
+V10S0896,bill
+V10S0897,bill
+V10S0898,bill
+V10S0899,bill
+V10S0900,bill
+V10S0901,bill
+V10S0902,bill
+V10S0903,bill
+V10S0904,bill
+V10S0905,bill
+V10S0906,bill
+V10S0907,bill
+V10S0908,bill
+V10S0909,bill
+V10S0910,bill
+V10S0911,bill
+V10S0912,bill
+V10S0913,bill
+V10S0914,bill
+V10S0915,bill
+V10S0916,bill
+V10S0917,bill
+V10S0918,bill
+V10S0919,bill
+V10S0920,bill
+V10S0921,bill
+V10S0922,bill
+V10S0923,bill
+V10S0924,bill
+V10S0925,bill paid
+V10S0926,bill paid
+V10S0927,bill paid
+V10S0928,bill paid
+V10S0929,bill paid
+V10S0930,bill paid
+V10S0931,bill paid
+V10S0932,bill paid
+V10S0933,bill paid
+V10S0934,bill paid
+V10S0935,bill paid
+V10S0936,bill paid
+V10S0937,bill paid
+V10S0938,bill paid
+V10S0939,bill paid
+V10S0940,bill paid
+V10S0941,bill paid
+V10S0942,bill paid
+V10S0943,bill paid
+V10S0944,bill paid
+V10S0945,bill paid
+V10S0946,bill paid
+V10S0947,bill paid
+V10S0948,bill paid
+V10S0949,bill paid
+V10S0950,bill paid
+V10S0951,bill paid
+V10S0952,bill paid
+V10S0953,bill paid
+V10S0954,bill paid
+V10S0955,bill paid
+V10S0956,bill paid
+V10S0957,bill paid
+V10S0958,bill paid
+V10S0959,bill paid
+V10S0960,bill paid
+V10S0961,bill paid
+V10S0962,bill paid
+V10S0963,bill paid
+V10S0964,bill paid
+V10S0965,bill paid
+V10S0966,bill paid
+V10S0967,bill paid
+V10S0968,bill paid
+V10S0969,bill paid
+V10S0970,bill paid
+V10S0971,bill paid
+V10S0972,bill paid
+V10S0973,bill paid
+V10S0974,bill paid
+V10S0975,bill paid
+V10S0976,bill paid
+V10S0977,bill paid
+V10S0978,bill paid
+V10S0979,bill paid
+V10S0980,bill paid
+V10S0981,bill paid
+V10S0982,bill paid
+V10S0983,bill paid
+V10S0984,bill paid
+V10S0985,bill paid
+V10S0986,bill paid
+V10S0987,bill paid
+V10S0988,bill paid
+V10S0989,bill paid
+V10S0990,bill paid
+V10S0991,paid bill
+V10S0992,paid bill
+V10S0993,paid bill
+V10S0994,paid bill
+V10S0995,paid bill
+V10S0996,paid bill
+V10S0997,paid bill
+V10S0998,paid bill
+V10S0999,paid bill
+V10S1000,paid bill
+V10S1001,paid bill
+V10S1002,paid bill
+V10S1003,paid bill
+V10S1004,paid bill
+V10S1005,paid bill
+V10S1006,paid bill
+V10S1007,paid bill
+V10S1008,paid bill
+V10S1009,paid bill
+V10S1010,paid bill
+V10S1011,paid bill
+V10S1012,paid bill
+V10S1013,paid bill
+V10S1014,paid bill
+V10S1015,paid bill
+V10S1016,paid bill
+V10S1017,paid bill
+V10S1018,paid bill
+V10S1019,paid bill
+V10S1020,paid bill
+V10S1021,paid bill
+V10S1022,paid bill
+V10S1023,paid bill
+V10S1024,paid bill
+V10S1025,paid bill
+V10S1026,paid bill
+V10S1027,paid bill
+V10S1028,paid bill
+V10S1029,paid bill
+V10S1030,paid bill
+V10S1031,paid bill
+V10S1032,paid bill
+V10S1033,paid bill
+V10S1034,paid bill
+V10S1035,paid
+V10S1036,paid
+V10S1037,paid
+V10S1038,paid
+V10S1039,paid
+V10S1040,paid
+V10S1041,paid
+V10S1042,paid
+V10S1043,paid
+V10S1044,paid
+V10S1045,paid
+V10S1046,paid
+V10S1047,paid
+V10S1048,paid
+V10S1049,paid
+V10S1050,paid
+V10S1051,paid
+V10S1052,paid
+V10S1053,paid
+V10S1054,paid
+V10S1055,paid
+V10S1056,paid
+V10S1057,paid
+V10S1058,paid
+V10S1059,paid
+V10S1060,paid
+V10S1061,paid
+V10S1062,paid
+V10S1063,paid
+V10S1064,paid
+V10S1065,paid
+V10S1066,paid
+V10S1067,paid
+V10S1068,paid
+V10S1069,paid
+V10S1070,paid
+V10S1071,paid
+V10S1072,paid
+V10S1073,paid
+V10S1074,paid
+V10S1075,paid
+V10S1076,paid
+V10S1077,paid
+V10S1078,paid
+V10S1079,paid
+V10S1080,paid
+V10S1081,paid
+V10S1082,paid
+V10S1083,paid
+V10S1084,paid
+V10S1085,paid
+V10S1086,paid
+V10S1087,paid
+V10S1088,paid
+V10S1089,paid
+V10S1090,paid
+V10S1091,paid
+V10S1092,paid
+V10S1093,paid
+V10S1094,paid
+V10S1095,paid
+V10S1096,paid
+V10S1097,paid
+V10S1098,paid
+V10S1099,paid
+V10S1100,paid
+V10S1101,paid
+V10S1102,paid
+V10S1103,paid
+V10S1104,paid
+V10S1105,paid
+V10S1106,paid
+V10S1107,paid
+V10S1108,paid
+V10S1109,paid
+V10S1110,paid
+V10S1111,paid
+V10S1112,paid
+V10S1113,paid
+V10S1114,paid
+V10S1115,paid
+V10S1116,paid
+V10S1117,paid
+V10S1118,paid
+V10S1119,paid
+V10S1120,paid
+V10S1121,paid
+V10S1122,paid
+V10S1123,paid
+V10S1124,paid
+V10S1125,paid
+V10S1126,paid
+V10S1127,paid
+V10S1128,paid
+V10S1129,paid
+V10S1130,paid
+V10S1131,paid
+V10S1132,paid
+V10S1133,paid
+V10S1134,paid
+V10S1135,paid
+V10S1136,paid
+V10S1137,paid
+V10S1138,paid
+V10S1139,paid
+V10S1140,paid
+V10S1141,paid
+V10S1142,paid
+V10S1143,paid
+V10S1144,paid
+V10S1145,paid
+V10S1146,paid
+V10S1147,paid
+V10S1148,paid
+V10S1149,paid
+V10S1150,paid
+V10S1151,paid
+V10S1152,paid
+V10S1153,paid
+V10S1154,paid
+V10S1155,paid
+V10S1156,paid
+V10S1157,paid
+V10S1158,paid
+V10S1159,paid
+V10S1160,paid
+V10S1161,paid
+V10S1162,paid
+V10S1163,paid
+V10S1164,paid
+V10S1165,paid
+V10S1166,paid
+V10S1167,paid
+V10S1168,paid
+V10S1169,paid
+V10S1170,paid
+V10S1171,paid
+V10S1172,paid
+V10S1173,paid
+V10S1174,paid
+V10S1175,paid
+V10S1176,paid
+V10S1177,paid
+V10S1178,paid
+V10S1179,paid
+V10S1180,paid
+V10S1181,paid
+V10S1182,paid
+V10S1183,paid
+V10S1184,paid
+V10S1185,paid
+V10S1186,paid
+V10S1187,paid
+V10S1188,paid
+V10S1189,paid
+V10S1190,paid
+V10S1191,paid
+V10S1192,paid
+V10S1193,paid
+V10S1194,paid
+V10S1195,paid
+V10S1196,paid
+V10S1197,paid
+V10S1198,paid
+V10S1199,paid
+V10S1200,paid
+V10S1201,paid
+V10S1202,paid
+V10S1203,paid
+V10S1204,paid
+V10S1205,paid
+V10S1206,paid
+V10S1207,paid
+V10S1208,paid
+V10S1209,paid
+V10S1210,paid
+V10S1211,paid
+V10S1212,paid
+V10S1213,paid
+V10S1214,paid
+V10S1215,paid
+V10S1216,paid
+V10S1217,paid
+V10S1218,paid
+V10S1219,paid
+V10S1220,paid
+V10S1221,paid
+V10S1222,paid
+V10S1223,paid
+V10S1224,paid
+V10S1225,paid
+V10S1226,paid
+V10S1227,paid
+V10S1228,paid
+V10S1229,paid
+V10S1230,paid
+V10S1231,paid
+V10S1232,paid
+V10S1233,paid
+V10S1234,paid
+V10S1235,paid
+V10S1236,paid
+V10S1237,paid
+V10S1238,paid
+V10S1239,paid
+V10S1240,paid
+V10S1241,paid
+V10S1242,paid
+V10S1243,paid
+V10S1244,paid
+V10S1245,paid
+V10S1246,paid
+V10S1247,paid
+V10S1248,paid
+V10S1249,paid
+V10S1250,paid
+V10S1251,paid
+V10S1252,paid
+V10S1253,paid
+V10S1254,paid
+V10S1255,paid
+V10S1256,paid
+V10S1257,paid
+V10S1258,paid
+V10S1259,paid
+V10S1260,paid
+V10S1261,paid
+V10S1262,paid
+V10S1263,paid
+V10S1264,paid
+V10S1265,paid
+V10S1266,paid
+V10S1267,paid
+V10S1268,paid
+V10S1269,paid
+V10S1270,paid
+V10S1271,paid
+V10S1272,paid
+V10S1273,paid
+V10S1274,paid
+V10S1275,paid
+V10S1276,paid
+V10S1277,paid
+V10S1278,paid
+V10S1279,paid
+V10S1280,paid
+V10S1281,paid
+V10S1282,paid
+V10S1283,paid
+V10S1284,paid
+V10S1285,paid
+V10S1286,paid
+V10S1287,paid
+V10S1288,paid
+V10S1289,paid
+V10S1290,paid
+V10S1291,paid
+V10S1292,paid
+V10S1293,paid
+V10S1294,paid
+V10S1295,paid
+V10S1296,paid
+V10S1297,paid
+V10S1298,paid
+V10S1299,paid
+V10S1300,paid
+V10S1301,paid
+V10S1302,paid
+V10S1303,paid
+V10S1304,paid
+V10S1305,paid
+V10S1306,paid
+V10S1307,paid
+V10S1308,paid
+V10S1309,paid
+V10S1310,paid
+V10S1311,paid
+V10S1312,paid
+V10S1313,paid
+V10S1314,paid
+V10S1315,paid
+V10S1316,paid
+V10S1317,paid
+V10S1318,paid
+V10S1319,paid
+V10S1320,paid
+V10S1321,paid
+V10S1322,paid
+V10S1323,paid
+V10S1324,paid
+V10S1325,paid
+V10S1326,paid
+V10S1327,paid
+V10S1328,paid
+V10S1329,paid
+V10S1330,paid
+V10S1331,paid
+V10S1332,paid
+V10S1333,paid
+V10S1334,paid
+V10S1335,paid
+V10S1336,paid
+V10S1337,paid
+V10S1338,paid
+V10S1339,paid
+V10S1340,paid
+V10S1341,paid
+V10S1342,paid
+V10S1343,paid
+V10S1344,paid
+V10S1345,paid
+V10S1346,paid
+V10S1347,paid
+V10S1348,paid
+V10S1349,paid
+V10S1350,paid
+V10S1351,paid
+V10S1352,paid
+V10S1353,paid
+V10S1354,paid
+V10S1355,paid
+V10S1356,paid
+V10S1357,paid
+V10S1358,paid
+V10S1359,paid
+V10S1360,paid
+V10S1361,paid
+V10S1362,paid
+V10S1363,paid
+V10S1364,paid
+V10S1365,paid
+V10S1366,paid
+V10S1367,paid
+V10S1368,paid
+V10S1369,paid
+V10S1370,paid
+V10S1371,paid
+V10S1372,paid
+V10S1373,paid
+V10S1374,paid
+V10S1375,paid
+V10S1376,paid
+V10S1377,paid
+V10S1378,paid
+V10S1379,paid
+V10S1380,paid
+V10S1381,paid
+V10S1382,paid
+V10S1383,paid
+V10S1384,paid
+V10S1385,paid
+V10S1386,paid
+V10S1387,other
+V10S1388,other
+V10S1389,other
+V10S1390,other
+V10S1391,other
+V10S1392,other
+V10S1393,other
+V10S1394,other
+V10S1395,other
+V10S1396,other
+V10S1397,other
+V10S1398,other
+V10S1399,other
+V10S1400,other
+V10S1401,other
+V10S1402,other
+V10S1403,other
+V10S1404,other
+V10S1405,other
+V10S1406,other
+V10S1407,other
+V10S1408,other
+V10S1409,other
+V10S1410,other
+V10S1411,other
+V10S1412,other
+V10S1413,other
+V10S1414,other
+V10S1415,other
+V10S1416,other
+V10S1417,other
+V10S1418,other
+V10S1419,other
+V10S1420,other
+V10S1421,other
+V10S1422,other
+V10S1423,other
+V10S1424,other
+V10S1425,other
+V10S1426,other
+V10S1427,other
+V10S1428,other
+V10S1429,other
+V10S1430,other
+V10S1431,other
+V10S1432,other
+V10S1433,other
+V10S1434,other
+V10S1435,other
+V10S1436,other
+V10S1437,other
+V10S1438,other
+V10S1439,other
+V10S1440,other
+V10S1441,other
+V10S1442,other
+V10S1443,other
+V10S1444,other
+V10S1445,other
+V10S1446,other
+V10S1447,other
+V10S1448,other
+V10S1449,other
+V10S1450,other
+V10S1451,other
+V10S1452,other
+V10S1453,other
+V10S1454,other
+V10S1455,other
+V10S1456,other
+V10S1457,other
+V10S1458,other
+V10S1459,other
+V10S1460,other
+V10S1461,other
+V10S1462,other
+V10S1463,other
+V10S1464,other
+V10S1465,other
+V10S1466,other
+V10S1467,other
+V10S1468,other
+V10S1469,other
+V10S1470,other
+V10S1471,other
+V10S1472,other
+V10S1473,other
+V10S1474,other
+V10S1475,other
+V10S1476,other
+V10S1477,other
+V10S1478,other
+V10S1479,other
+V10S1480,other
+V10S1481,other
+V10S1482,other
+V10S1483,other
+V10S1484,other
+V10S1485,other
+V10S1486,other
+V10S1487,other
+V10S1488,other
+V10S1489,other
+V10S1490,other
+V10S1491,other
+V10S1492,other
+V10S1493,other
+V10S1494,other
+V10S1495,other
+V10S1496,other
+V10S1497,other
+V10S1498,other
+V10S1499,other
+V10S1500,other
+V10S1501,other
+V10S1502,other
+V10S1503,other
+V10S1504,other
+V10S1505,other
+V10S1506,other
+V10S1507,other
+V10S1508,other
+V10S1509,other
+V10S1510,other
+V10S1511,other
+V10S1512,other
+V10S1513,other
+V10S1514,other
+V10S1515,other
+V10S1516,other
+V10S1517,other
+V10S1518,other
+V10S1519,other
+V10S1520,other
+V10S1521,other
+V10S1522,other
+V10S1523,other
+V10S1524,other
+V10S1525,other
+V10S1526,other
+V10S1527,other
+V10S1528,other
+V10S1529,other
+V10S1530,other
+V10S1531,other
+V10S1532,other
+V10S1533,other
+V10S1534,other
+V10S1535,other
+V10S1536,other
+V10S1537,other
+V10S1538,other
+V10S1539,other
+V10S1540,other
+V10S1541,other
+V10S1542,other
+V10S1543,other
+V10S1544,other
+V10S1545,other
+V10S1546,other
+V10S1547,other
+V10S1548,other
+V10S1549,other
+V10S1550,other
+V10S1551,other
+V10S1552,other
+V10S1553,other
+V10S1554,other
+V10S1555,other
+V10S1556,other
+V10S1557,other
+V10S1558,other
+V10S1559,other
+V10S1560,other
+V10S1561,other
+V10S1562,other
+V10S1563,other
+V10S1564,other
+V10S1565,other
+V10S1566,other
+V10S1567,other
+V10S1568,other
+V10S1569,other
+V10S1570,other
+V10S1571,other
+V10S1572,other
+V10S1573,other
+V10S1574,other
+V10S1575,other
+V10S1576,other
+V10S1577,other
+V10S1578,other
+V10S1579,other
+V10S1580,other
+V10S1581,other
+V10S1582,other
+V10S1583,other
+V10S1584,other
+V10S1585,time
+V10S1586,time
+V10S1587,time
+V10S1588,time
+V10S1589,time
+V10S1590,time
+V10S1591,time
+V10S1592,time
+V10S1593,time
+V10S1594,time
+V10S1595,time
+V10S1596,time
+V10S1597,time
+V10S1598,time
+V10S1599,time
+V10S1600,time
+V10S1601,time
+V10S1602,time
+V10S1603,time
+V10S1604,time
+V10S1605,time
+V10S1606,time
+V10S1607,quantity
+V10S1608,quantity
+V10S1609,quantity
+V10S1610,quantity
+V10S1611,quantity
+V10S1612,quantity
+V10S1613,quantity
+V10S1614,quantity
+V10S1615,quantity
+V10S1616,quantity
+V10S1617,quantity
+V10S1618,quantity
+V10S1619,quantity
+V10S1620,quantity
+V10S1621,quantity
+V10S1622,quantity
+V10S1623,quantity
+V10S1624,quantity
+V10S1625,quantity
+V10S1626,quantity
+V10S1627,quantity
+V10S1628,quantity

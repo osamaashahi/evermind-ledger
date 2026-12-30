@@ -1,0 +1,1629 @@
+id,label,event,ready,item,paid,bill,reason,text
+V10S0001,purchase,1,0,Series 134 Sunday roast,,,missing_price,ordered Series 134 Sunday roast from the manufacturer
+V10S0002,purchase,1,0,seat selection 194,,,missing_price,ordered seat selection 194 from the manufacturer
+V10S0003,purchase,1,0,pain au chocolat X962,,,missing_price,ordered pain au chocolat X962 from the manufacturer
+V10S0004,purchase,1,0,laundry pickup 914,,,missing_price,ordered laundry pickup 914 from the manufacturer
+V10S0005,purchase,1,0,subway ride 905 Pro,,,missing_price,ordered subway ride 905 Pro from the manufacturer
+V10S0006,purchase,1,0,brunch X815,,,missing_price,ordered brunch X815 from the manufacturer
+V10S0007,purchase,1,0,Series 827 rain poncho,,,missing_price,ordered Series 827 rain poncho from the manufacturer
+V10S0008,purchase,1,0,stapler X38,,,missing_price,ordered stapler X38 from the manufacturer
+V10S0009,purchase,1,0,movie ticket 320 Pro,,,missing_price,ordered movie ticket 320 Pro from the manufacturer
+V10S0010,purchase,1,0,murder mystery novel X794,,,missing_price,ordered murder mystery novel X794 from the manufacturer
+V10S0011,purchase,1,0,pad thai 529,,,missing_price,ordered pad thai 529 from the manufacturer
+V10S0012,purchase,1,0,Series 510 brake pad replacement,,,missing_price,ordered Series 510 brake pad replacement from the manufacturer
+V10S0013,purchase,1,0,Series 869 chino shorts,,,missing_price,ordered Series 869 chino shorts from the manufacturer
+V10S0014,purchase,1,0,bucket hat 650,,,missing_price,ordered bucket hat 650 from the manufacturer
+V10S0015,purchase,1,0,piano lessons 379 Pro,,,missing_price,ordered piano lessons 379 Pro from the manufacturer
+V10S0016,purchase,1,0,cold brew concentrate 346,,,missing_price,ordered cold brew concentrate 346 from the manufacturer
+V10S0017,purchase,1,0,printing 773,,,missing_price,ordered printing 773 from the manufacturer
+V10S0018,purchase,1,0,scented drawer liners 676 Pro,,,missing_price,ordered scented drawer liners 676 Pro from the manufacturer
+V10S0019,purchase,1,0,raincoat X799,,,missing_price,ordered raincoat X799 from the manufacturer
+V10S0020,purchase,1,0,sushi X39,,,missing_price,ordered sushi X39 from the manufacturer
+V10S0021,purchase,1,0,Series 298 maths tutoring,,,missing_price,ordered Series 298 maths tutoring from the manufacturer
+V10S0022,purchase,1,0,wooden train set X391,,,missing_price,ordered wooden train set X391 from the manufacturer
+V10S0023,purchase,1,0,toner X488,,,missing_price,I just bought the toner X488 and it works well.
+V10S0024,purchase,1,0,mattress 562,,,missing_price,I just bought the mattress 562 and it works well.
+V10S0025,purchase,1,0,haircut 393,,,missing_price,I just bought the haircut 393 and it works well.
+V10S0026,purchase,1,0,Series 97 car rental,,,missing_price,I just bought the Series 97 car rental and it works well.
+V10S0027,purchase,1,0,newspaper X349,,,missing_price,I just bought the newspaper X349 and it works well.
+V10S0028,purchase,1,0,Series 951 house key,,,missing_price,I just bought the Series 951 house key and it works well.
+V10S0029,purchase,1,0,burger 760 Pro,,,missing_price,I just bought the burger 760 Pro and it works well.
+V10S0030,purchase,1,0,Series 455 sleeper berth,,,missing_price,I just bought the Series 455 sleeper berth and it works well.
+V10S0031,purchase,1,0,Series 875 sandwich,,,missing_price,I just bought the Series 875 sandwich and it works well.
+V10S0032,purchase,1,0,smart watch X696,,,missing_price,I just bought the smart watch X696 and it works well.
+V10S0033,purchase,1,0,apricot jam 317,,,missing_price,I just bought the apricot jam 317 and it works well.
+V10S0034,purchase,1,0,inkjet printer 378,,,missing_price,I just bought the inkjet printer 378 and it works well.
+V10S0035,purchase,1,0,replacement remote 184 Pro,,,missing_price,I just bought the replacement remote 184 Pro and it works well.
+V10S0036,purchase,1,0,Series 285 travel insurance,,,missing_price,I just bought the Series 285 travel insurance and it works well.
+V10S0037,purchase,1,0,Series 532 hot pot dinner,,,missing_price,I just bought the Series 532 hot pot dinner and it works well.
+V10S0038,purchase,1,0,Series 557 car air freshener,,,missing_price,I just bought the Series 557 car air freshener and it works well.
+V10S0039,purchase,1,0,bouquet of tulips 36,,,missing_price,I just bought the bouquet of tulips 36 and it works well.
+V10S0040,purchase,1,0,Series 912 window washing,,,missing_price,I just bought the Series 912 window washing and it works well.
+V10S0041,purchase,1,0,Series 629 antivirus license,,,missing_price,I just bought the Series 629 antivirus license and it works well.
+V10S0042,purchase,1,0,Series 368 solar phone charger,,,missing_price,I just bought the Series 368 solar phone charger and it works well.
+V10S0043,purchase,1,0,Series 786 eyebrow threading,,,missing_price,I just bought the Series 786 eyebrow threading and it works well.
+V10S0044,purchase,1,0,sushi 774,,,missing_price,I just bought the sushi 774 and it works well.
+V10S0045,purchase,1,0,Series 446 sausage roll,,,missing_price,"went with the Series 446 sausage roll in the end, paid by card"
+V10S0046,purchase,1,0,Series 834 Pizza,,,missing_price,"went with the Series 834 Pizza in the end, paid by card"
+V10S0047,purchase,1,0,movie rental X32,,,missing_price,"went with the movie rental X32 in the end, paid by card"
+V10S0048,purchase,1,0,fluoride toothpaste 84 Pro,,,missing_price,"went with the fluoride toothpaste 84 Pro in the end, paid by card"
+V10S0049,purchase,1,0,phone case 474 Pro,,,missing_price,"went with the phone case 474 Pro in the end, paid by card"
+V10S0050,purchase,1,0,Series 228 foam roller,,,missing_price,"went with the Series 228 foam roller in the end, paid by card"
+V10S0051,purchase,1,0,gym membership 915 Pro,,,missing_price,"went with the gym membership 915 Pro in the end, paid by card"
+V10S0052,purchase,1,0,rain boots X340,,,missing_price,"went with the rain boots X340 in the end, paid by card"
+V10S0053,purchase,1,0,Series 248 prepaid SIM card,,,missing_price,"went with the Series 248 prepaid SIM card in the end, paid by card"
+V10S0054,purchase,1,0,rattan chair 897,,,missing_price,"went with the rattan chair 897 in the end, paid by card"
+V10S0055,purchase,1,0,rent 37,,,missing_price,"went with the rent 37 in the end, paid by card"
+V10S0056,purchase,1,0,seafood linguine 487 Pro,,,missing_price,"went with the seafood linguine 487 Pro in the end, paid by card"
+V10S0057,purchase,1,0,pulled pork sandwich X270,,,missing_price,"went with the pulled pork sandwich X270 in the end, paid by card"
+V10S0058,purchase,1,0,Series 52 tea,,,missing_price,"went with the Series 52 tea in the end, paid by card"
+V10S0059,purchase,1,0,Series 676 climbing lesson,,,missing_price,"went with the Series 676 climbing lesson in the end, paid by card"
+V10S0060,purchase,1,0,mechanical keyboard 966,,,missing_price,"went with the mechanical keyboard 966 in the end, paid by card"
+V10S0061,purchase,1,0,sports bra 831 Pro,,,missing_price,"went with the sports bra 831 Pro in the end, paid by card"
+V10S0062,purchase,1,0,Series 856 noise cancelling headphones,,,missing_price,"went with the Series 856 noise cancelling headphones in the end, paid by card"
+V10S0063,purchase,1,0,toner 552 Pro,,,missing_price,"went with the toner 552 Pro in the end, paid by card"
+V10S0064,purchase,1,0,frozen blueberries 877 Pro,,,missing_price,"went with the frozen blueberries 877 Pro in the end, paid by card"
+V10S0065,purchase,1,0,internet bill X984,,,missing_price,"went with the internet bill X984 in the end, paid by card"
+V10S0066,purchase,1,0,boiler repair 774,,,missing_price,"went with the boiler repair 774 in the end, paid by card"
+V10S0067,purchase,1,0,sofa bed,,,missing_price,I bought a sofa bed with order number 456.
+V10S0068,purchase,1,0,auto ride,,,missing_price,I bought a auto ride with order number 647.
+V10S0069,purchase,1,0,bookshelf brackets,,,missing_price,I bought a bookshelf brackets with order number 895.
+V10S0070,purchase,1,0,car air freshener,,,missing_price,I bought a car air freshener with order number 979.
+V10S0071,purchase,1,0,memory card,,,missing_price,I bought a memory card with order number 507.
+V10S0072,purchase,1,0,smart light bulbs,,,missing_price,I bought a smart light bulbs with order number 900.
+V10S0073,purchase,1,0,mango sticky rice,,,missing_price,I bought a mango sticky rice with order number 628.
+V10S0074,purchase,1,0,baby wipes,,,missing_price,I bought a baby wipes with order number 484.
+V10S0075,purchase,1,0,fresh orange juice,,,missing_price,I bought a fresh orange juice with order number 159.
+V10S0076,purchase,1,0,butter chicken combo,,,missing_price,I bought a butter chicken combo with order number 950.
+V10S0077,purchase,1,0,booking fee,,,missing_price,I bought a booking fee with order number 568.
+V10S0078,purchase,1,0,wildflower honey,,,missing_price,I bought a wildflower honey with order number 837.
+V10S0079,purchase,1,0,memory foam mattress topper,,,missing_price,I bought a memory foam mattress topper with order number 480.
+V10S0080,purchase,1,0,phone tripod,,,missing_price,I bought a phone tripod with order number 109.
+V10S0081,purchase,1,0,mosquito net,,,missing_price,I bought a mosquito net with order number 123.
+V10S0082,purchase,1,0,iced tea,,,missing_price,I bought a iced tea with order number 289.
+V10S0083,purchase,1,0,chicken caesar salad,,,missing_price,I bought a chicken caesar salad with order number 984.
+V10S0084,purchase,1,0,heating bill,,,missing_price,I bought a heating bill with order number 954.
+V10S0085,purchase,1,0,sleeper berth,,,missing_price,I bought a sleeper berth with order number 39.
+V10S0086,purchase,1,0,furniture delivery,,,missing_price,I bought a furniture delivery with order number 661.
+V10S0087,purchase,1,0,Disneyland tickets,,,missing_price,I bought a Disneyland tickets with order number 786.
+V10S0088,purchase,1,0,embroidered kurta,,,missing_price,I bought a embroidered kurta with order number 905.
+V10S0089,purchase,1,0,unsalted butter,,,missing_price,purchased unsalted butter at booth 699 yesterday
+V10S0090,purchase,1,0,catering bill,,,missing_price,purchased catering bill at booth 666 yesterday
+V10S0091,purchase,1,0,veg momos,,,missing_price,purchased veg momos at booth 942 yesterday
+V10S0092,purchase,1,0,heating bill,,,missing_price,purchased heating bill at booth 246 yesterday
+V10S0093,purchase,1,0,fishing reel,,,missing_price,purchased fishing reel at booth 894 yesterday
+V10S0094,purchase,1,0,museum pass,,,missing_price,purchased museum pass at booth 427 yesterday
+V10S0095,purchase,1,0,scrub pants,,,missing_price,purchased scrub pants at booth 499 yesterday
+V10S0096,purchase,1,0,gluten free pancake mix,,,missing_price,purchased gluten free pancake mix at booth 491 yesterday
+V10S0097,purchase,1,0,magazine subscription,,,missing_price,purchased magazine subscription at booth 425 yesterday
+V10S0098,purchase,1,0,wiper blades,,,missing_price,purchased wiper blades at booth 89 yesterday
+V10S0099,purchase,1,0,electric kettle,,,missing_price,purchased electric kettle at booth 133 yesterday
+V10S0100,purchase,1,0,graphics card,,,missing_price,purchased graphics card at booth 475 yesterday
+V10S0101,purchase,1,0,birthday cupcakes,,,missing_price,purchased birthday cupcakes at booth 810 yesterday
+V10S0102,purchase,1,0,cold brew concentrate,,,missing_price,purchased cold brew concentrate at booth 114 yesterday
+V10S0103,purchase,1,0,grass fed steak,,,missing_price,purchased grass fed steak at booth 86 yesterday
+V10S0104,purchase,1,0,mason jars,,,missing_price,purchased mason jars at booth 306 yesterday
+V10S0105,purchase,1,0,pain au chocolat,,,missing_price,purchased pain au chocolat at booth 608 yesterday
+V10S0106,purchase,1,0,solar phone charger,,,missing_price,purchased solar phone charger at booth 878 yesterday
+V10S0107,purchase,1,0,video streaming subscription,,,missing_price,purchased video streaming subscription at booth 958 yesterday
+V10S0108,purchase,1,0,iced tea,,,missing_price,purchased iced tea at booth 823 yesterday
+V10S0109,purchase,1,0,feather duster,,,missing_price,purchased feather duster at booth 556 yesterday
+V10S0110,purchase,1,0,ceramic vase,,,missing_price,purchased ceramic vase at booth 805 yesterday
+V10S0111,purchase,1,0,mechanical keyboard 479 Pro,110.99,,mixed,mechanical keyboard 479 Pro for ₹110.99 delivered
+V10S0112,purchase,1,0,Sunday roast 718,210,,mixed,Sunday roast 718 for £210 delivered
+V10S0113,purchase,1,0,paint 538,634.50,,mixed,paint 538 for ₹634.50 delivered
+V10S0114,purchase,1,0,antivirus license 110 Pro,115,,mixed,antivirus license 110 Pro for 115 delivered
+V10S0115,purchase,1,0,cinema ticket X893,138.50,,mixed,cinema ticket X893 for $138.50 delivered
+V10S0116,purchase,1,0,Series 752 paneer tikka,146,,mixed,Series 752 paneer tikka for €146 delivered
+V10S0117,purchase,1,0,Series 175 shea body butter,345.99,,mixed,Series 175 shea body butter for ¥345.99 delivered
+V10S0118,purchase,1,0,pad thai X383,21.50,,mixed,pad thai X383 for ¥21.50 delivered
+V10S0119,purchase,1,0,Series 251 silk pajamas,486.99,,mixed,Series 251 silk pajamas for 486.99 delivered
+V10S0120,purchase,1,0,baggage X124,248.50,,mixed,baggage X124 for 248.50 delivered
+V10S0121,purchase,1,0,jumbo shrimp 295,525.99,,mixed,jumbo shrimp 295 for ¥525.99 delivered
+V10S0122,purchase,1,0,Series 251 ramen,606,,mixed,Series 251 ramen for €606 delivered
+V10S0123,purchase,1,0,Series 567 biodegradable bin bags,677.50,,mixed,Series 567 biodegradable bin bags for $677.50 delivered
+V10S0124,purchase,1,0,guitar strings 812,462,,mixed,guitar strings 812 for $462 delivered
+V10S0125,purchase,1,0,Home Bargains 556 Pro,647,,mixed,Home Bargains 556 Pro for 647 delivered
+V10S0126,purchase,1,0,bike repairs 739 Pro,677.50,,mixed,bike repairs 739 Pro for $677.50 delivered
+V10S0127,purchase,1,0,Series 301 earrings,99,,mixed,Series 301 earrings for €99 delivered
+V10S0128,purchase,1,0,MagSafe phone case 243,278,,mixed,MagSafe phone case 243 for ₹278 delivered
+V10S0129,purchase,1,0,PVC pipe 772 Pro,59,,mixed,PVC pipe 772 Pro for ¥59 delivered
+V10S0130,purchase,1,0,mushroom risotto X64,482,,mixed,mushroom risotto X64 for 482 delivered
+V10S0131,purchase,1,0,beef brisket tacos 633,471,,mixed,beef brisket tacos 633 for €471 delivered
+V10S0132,purchase,1,0,Series 368 pizza delivery,192,,mixed,Series 368 pizza delivery for 192 delivered
+V10S0133,purchase,1,0,Series 328 phone bill,352,,mixed,I just bought the Series 328 phone bill for ¥352.
+V10S0134,purchase,1,0,Pizza 261 Pro,550.50,,mixed,I just bought the Pizza 261 Pro for £550.50.
+V10S0135,purchase,1,0,Series 30 rattan chair,438,,mixed,I just bought the Series 30 rattan chair for 438.
+V10S0136,purchase,1,0,Series 613 mustard oil,637,,mixed,I just bought the Series 613 mustard oil for €637.
+V10S0137,purchase,1,0,Series 345 bamboo cutting board,356,,mixed,I just bought the Series 345 bamboo cutting board for 356.
+V10S0138,purchase,1,0,wiper blades 887,244.50,,mixed,I just bought the wiper blades 887 for 244.50.
+V10S0139,purchase,1,0,chicken fried rice 545,49,,mixed,I just bought the chicken fried rice 545 for 49.
+V10S0140,purchase,1,0,korean corn dog 418,340,,mixed,I just bought the korean corn dog 418 for 340.
+V10S0141,purchase,1,0,Series 130 ube milk shake,332.50,,mixed,I just bought the Series 130 ube milk shake for €332.50.
+V10S0142,purchase,1,0,catering bill 467,665.50,,mixed,I just bought the catering bill 467 for $665.50.
+V10S0143,purchase,1,0,condenser microphone 266,247.99,,mixed,I just bought the condenser microphone 266 for 247.99.
+V10S0144,purchase,1,0,Series 160 wool beanie,464.50,,mixed,I just bought the Series 160 wool beanie for 464.50.
+V10S0145,purchase,1,0,fast charger X904,99,,mixed,I just bought the fast charger X904 for £99.
+V10S0146,purchase,1,0,Series 518 tea,622,,mixed,I just bought the Series 518 tea for ¥622.
+V10S0147,purchase,1,0,silver charm bracelet 859,246.99,,mixed,I just bought the silver charm bracelet 859 for ¥246.99.
+V10S0148,purchase,1,0,high waisted jeans 237,423,,mixed,I just bought the high waisted jeans 237 for 423.
+V10S0149,purchase,1,0,Series 120 mosquito net,63.50,,mixed,I just bought the Series 120 mosquito net for 63.50.
+V10S0150,purchase,1,0,backstage pass X916,154,,mixed,I just bought the backstage pass X916 for €154.
+V10S0151,purchase,1,0,valet parking X989,396,,mixed,I just bought the valet parking X989 for 396.
+V10S0152,purchase,1,0,taxi rides 367 Pro,82,,mixed,I just bought the taxi rides 367 Pro for €82.
+V10S0153,purchase,1,0,fitted sheets X921,104.99,,mixed,I just bought the fitted sheets X921 for £104.99.
+V10S0154,purchase,1,0,onions 516,538,,mixed,I just bought the onions 516 for 538.
+V10S0155,purchase,1,0,sunscreen,257,,mixed,I paid the shop on floor 6 257 for sunscreen
+V10S0156,purchase,1,0,swim cap,265.99,,mixed,I paid the shop on floor 4 265.99 for swim cap
+V10S0157,purchase,1,0,bookcase,263,,mixed,I paid the shop on floor 9 ₹263 for bookcase
+V10S0158,purchase,1,0,ebook,374.50,,mixed,I paid the shop on floor 7 ₹374.50 for ebook
+V10S0159,purchase,1,0,robot vacuum,502,,mixed,I paid the shop on floor 3 €502 for robot vacuum
+V10S0160,purchase,1,0,eye exam,233,,mixed,I paid the shop on floor 10 €233 for eye exam
+V10S0161,purchase,1,0,wood stain,227,,mixed,I paid the shop on floor 4 227 for wood stain
+V10S0162,purchase,1,0,tutoring,519.50,,mixed,I paid the shop on floor 7 €519.50 for tutoring
+V10S0163,purchase,1,0,petrol,191.50,,mixed,I paid the shop on floor 9 191.50 for petrol
+V10S0164,purchase,1,0,auto ride,594,,mixed,I paid the shop on floor 5 594 for auto ride
+V10S0165,purchase,1,0,curd,496.99,,mixed,I paid the shop on floor 3 $496.99 for curd
+V10S0166,purchase,1,0,car air freshener,629,,mixed,I paid the shop on floor 6 £629 for car air freshener
+V10S0167,purchase,1,0,pizza,508,,mixed,I paid the shop on floor 9 $508 for pizza
+V10S0168,purchase,1,0,car insurance,179,,mixed,I paid the shop on floor 6 179 for car insurance
+V10S0169,purchase,1,0,cake,583,,mixed,I paid the shop on floor 7 ¥583 for cake
+V10S0170,purchase,1,0,baby gate,76,,mixed,I paid the shop on floor 6 £76 for baby gate
+V10S0171,purchase,1,0,hockey tickets,541.99,,mixed,I paid the shop on floor 2 541.99 for hockey tickets
+V10S0172,purchase,1,0,pet transport,359,,mixed,I paid the shop on floor 9 £359 for pet transport
+V10S0173,purchase,1,0,garlic scapes,453,,mixed,I paid the shop on floor 5 453 for garlic scapes
+V10S0174,purchase,1,0,newspaper,60.99,,mixed,I paid the shop on floor 3 £60.99 for newspaper
+V10S0175,purchase,1,0,tricycle fare,187,,mixed,I paid the shop on floor 7 £187 for tricycle fare
+V10S0176,purchase,1,0,plantain chips,114,,mixed,I paid the shop on floor 3 ₹114 for plantain chips
+V10S0177,purchase,1,0,Series 892 bird seed,643,,mixed,spent 643 on my new Series 892 bird seed
+V10S0178,purchase,1,0,folding ladder X287,49.50,,mixed,spent 49.50 on my new folding ladder X287
+V10S0179,purchase,1,0,Series 752 sugar free gum,241.99,,mixed,spent 241.99 on my new Series 752 sugar free gum
+V10S0180,purchase,1,0,lunch 702 Pro,364,,mixed,spent $364 on my new lunch 702 Pro
+V10S0181,purchase,1,0,bagel seasoning 244,164,,mixed,spent $164 on my new bagel seasoning 244
+V10S0182,purchase,1,0,cab ride X542,154.99,,mixed,spent ¥154.99 on my new cab ride X542
+V10S0183,purchase,1,0,guided walking tour X599,676.99,,mixed,spent ₹676.99 on my new guided walking tour X599
+V10S0184,purchase,1,0,wheel alignment 129 Pro,172.99,,mixed,spent ¥172.99 on my new wheel alignment 129 Pro
+V10S0185,purchase,1,0,seat selection 92,169,,mixed,spent $169 on my new seat selection 92
+V10S0186,purchase,1,0,Series 608 jasmine rice,579,,mixed,spent $579 on my new Series 608 jasmine rice
+V10S0187,purchase,1,0,hockey tickets 109,26,,mixed,spent $26 on my new hockey tickets 109
+V10S0188,purchase,1,0,Disneyland tickets 733,576.50,,mixed,spent €576.50 on my new Disneyland tickets 733
+V10S0189,purchase,1,0,Series 375 hand blender,539,,mixed,spent £539 on my new Series 375 hand blender
+V10S0190,purchase,1,0,courier fee 450,298.50,,mixed,spent 298.50 on my new courier fee 450
+V10S0191,purchase,1,0,Series 748 streaming stick,89.50,,mixed,spent 89.50 on my new Series 748 streaming stick
+V10S0192,purchase,1,0,Series 614 mattress,588.99,,mixed,spent ¥588.99 on my new Series 614 mattress
+V10S0193,purchase,1,0,electricity bill 510,49.50,,mixed,spent 49.50 on my new electricity bill 510
+V10S0194,purchase,1,0,Series 625 MagSafe phone case,566,,mixed,spent 566 on my new Series 625 MagSafe phone case
+V10S0195,purchase,1,0,sofa shampooing 825,228.99,,mixed,spent $228.99 on my new sofa shampooing 825
+V10S0196,purchase,1,0,memory foam mattress topper 189,423.99,,mixed,spent ¥423.99 on my new memory foam mattress topper 189
+V10S0197,purchase,1,0,bike lock 879 Pro,678.99,,mixed,spent ₹678.99 on my new bike lock 879 Pro
+V10S0198,purchase,1,0,travel plug adapter X483,506.99,,mixed,spent £506.99 on my new travel plug adapter X483
+V10S0199,purchase,1,0,robot vacuum 497 Pro,545.50,,mixed,$545.50 for the robot vacuum 497 Pro from the outlet
+V10S0200,purchase,1,0,physio session X779,656,,mixed,£656 for the physio session X779 from the outlet
+V10S0201,purchase,1,0,wireless mouse X938,84,,mixed,84 for the wireless mouse X938 from the outlet
+V10S0202,purchase,1,0,ankle boots 623 Pro,247.99,,mixed,₹247.99 for the ankle boots 623 Pro from the outlet
+V10S0203,purchase,1,0,Series 698 car air freshener,612,,mixed,612 for the Series 698 car air freshener from the outlet
+V10S0204,purchase,1,0,sunglasses X346,101.99,,mixed,₹101.99 for the sunglasses X346 from the outlet
+V10S0205,purchase,1,0,Series 179 violin rosin,633,,mixed,£633 for the Series 179 violin rosin from the outlet
+V10S0206,purchase,1,0,Series 824 shaving cream,69,,mixed,$69 for the Series 824 shaving cream from the outlet
+V10S0207,purchase,1,0,feather duster X848,298.99,,mixed,298.99 for the feather duster X848 from the outlet
+V10S0208,purchase,1,0,Series 440 childcare,640.50,,mixed,£640.50 for the Series 440 childcare from the outlet
+V10S0209,purchase,1,0,Series 394 water bill,415,,mixed,415 for the Series 394 water bill from the outlet
+V10S0210,purchase,1,0,antivirus license 839,50.99,,mixed,¥50.99 for the antivirus license 839 from the outlet
+V10S0211,purchase,1,0,Series 226 pine nuts,564.50,,mixed,564.50 for the Series 226 pine nuts from the outlet
+V10S0212,purchase,1,0,cloud storage X898,195.99,,mixed,195.99 for the cloud storage X898 from the outlet
+V10S0213,purchase,1,0,taxi rides 520,296,,mixed,296 for the taxi rides 520 from the outlet
+V10S0214,purchase,1,0,yoga class pass 336,527.50,,mixed,₹527.50 for the yoga class pass 336 from the outlet
+V10S0215,purchase,1,0,paper plates 185 Pro,450,,mixed,450 for the paper plates 185 Pro from the outlet
+V10S0216,purchase,1,0,toothpaste 355,267,,mixed,€267 for the toothpaste 355 from the outlet
+V10S0217,purchase,1,0,cough syrup 943 Pro,116,,mixed,€116 for the cough syrup 943 Pro from the outlet
+V10S0218,purchase,1,0,Series 375 lock replacement,687.99,,mixed,£687.99 for the Series 375 lock replacement from the outlet
+V10S0219,purchase,1,0,Tesco Extra 817,442,,mixed,$442 for the Tesco Extra 817 from the outlet
+V10S0220,purchase,1,0,digital piano X513,199,,mixed,$199 for the digital piano X513 from the outlet
+V10S0221,purchase,1,0,ice cream,,,missing_price,purchased 9 lots of ice cream
+V10S0222,purchase,1,0,bar cart,,,missing_price,purchased 11 lots of bar cart
+V10S0223,purchase,1,0,camera lens cap,,,missing_price,purchased 3 lots of camera lens cap
+V10S0224,purchase,1,0,timing belt replacement,,,missing_price,purchased 2 lots of timing belt replacement
+V10S0225,purchase,1,0,toast,,,missing_price,purchased 4 lots of toast
+V10S0226,purchase,1,0,electric kettle,,,missing_price,purchased 9 lots of electric kettle
+V10S0227,purchase,1,0,wireless charging pad,,,missing_price,purchased 5 lots of wireless charging pad
+V10S0228,purchase,1,0,wireless mouse,,,missing_price,purchased 10 lots of wireless mouse
+V10S0229,purchase,1,0,rye sourdough,,,missing_price,purchased 5 lots of rye sourdough
+V10S0230,purchase,1,0,mangoes,,,missing_price,purchased 2 lots of mangoes
+V10S0231,purchase,1,0,guitar lesson,,,missing_price,purchased 7 lots of guitar lesson
+V10S0232,purchase,1,0,baby wipes,,,missing_price,purchased 8 lots of baby wipes
+V10S0233,purchase,1,0,bike repair,,,missing_price,purchased 11 lots of bike repair
+V10S0234,purchase,1,0,taxi rides,,,missing_price,purchased 8 lots of taxi rides
+V10S0235,purchase,1,0,external hard drive,,,missing_price,purchased 6 lots of external hard drive
+V10S0236,purchase,1,0,smoke detector,,,missing_price,purchased 11 lots of smoke detector
+V10S0237,purchase,1,0,breakfast,,,missing_price,purchased 4 lots of breakfast
+V10S0238,purchase,1,0,mattress,,,missing_price,purchased 10 lots of mattress
+V10S0239,purchase,1,0,tailored suit,,,missing_price,purchased 2 lots of tailored suit
+V10S0240,purchase,1,0,weighted blanket,,,missing_price,purchased 6 lots of weighted blanket
+V10S0241,purchase,1,0,admission,,,missing_price,purchased 11 lots of admission
+V10S0242,purchase,1,0,trouser alterations,,,missing_price,purchased 4 lots of trouser alterations
+V10S0243,purchase,1,0,running shoes,,,missing_price,bought running shoes in the 3 gram size
+V10S0244,purchase,1,0,whey protein powder,,,missing_price,bought whey protein powder in the 7 cm size
+V10S0245,purchase,1,0,silk pajamas,,,missing_price,bought silk pajamas in the 7 cm size
+V10S0246,purchase,1,0,black forest ham,,,missing_price,bought black forest ham in the 11 gram size
+V10S0247,purchase,1,0,desk organizer,,,missing_price,bought desk organizer in the 6 ml size
+V10S0248,purchase,1,0,wine,,,missing_price,bought wine in the 8 kg size
+V10S0249,purchase,1,0,ebook,,,missing_price,bought ebook in the 4 lb size
+V10S0250,purchase,1,0,prescription,,,missing_price,bought prescription in the 8 litre size
+V10S0251,purchase,1,0,vet bill,,,missing_price,bought vet bill in the 4 lb size
+V10S0252,purchase,1,0,salted egg croissant,,,missing_price,bought salted egg croissant in the 7 inch size
+V10S0253,purchase,1,0,Guinness,,,missing_price,bought Guinness in the 9 inch size
+V10S0254,purchase,1,0,sushi platter,,,missing_price,bought sushi platter in the 7 oz size
+V10S0255,purchase,1,0,Pizza,,,missing_price,bought Pizza in the 9 kg size
+V10S0256,purchase,1,0,climbing lesson,,,missing_price,bought climbing lesson in the 2 kg size
+V10S0257,purchase,1,0,breakfast,,,missing_price,bought breakfast in the 8 cm size
+V10S0258,purchase,1,0,toner,,,missing_price,bought toner in the 10 ml size
+V10S0259,purchase,1,0,cassette deck,,,missing_price,bought cassette deck in the 5 inch size
+V10S0260,purchase,1,0,dog grooming,,,missing_price,bought dog grooming in the 4 ml size
+V10S0261,purchase,1,0,garden soil,,,missing_price,bought garden soil in the 6 ml size
+V10S0262,purchase,1,0,condenser microphone,,,missing_price,bought condenser microphone in the 8 ml size
+V10S0263,purchase,1,0,dry cleaning,,,missing_price,bought dry cleaning in the 4 mm size
+V10S0264,purchase,1,0,potting soil,,,missing_price,bought potting soil in the 10 mm size
+V10S0265,purchase,1,0,cupcake,,,missing_price,I bought a 4 pack of cupcake but forgot the receipt
+V10S0266,purchase,1,0,catering bill,,,missing_price,I bought a 9 pack of catering bill but forgot the receipt
+V10S0267,purchase,1,0,inflatable paddle board,,,missing_price,I bought a 9 pack of inflatable paddle board but forgot the receipt
+V10S0268,purchase,1,0,fluoride toothpaste,,,missing_price,I bought a 11 pack of fluoride toothpaste but forgot the receipt
+V10S0269,purchase,1,0,smoke detector,,,missing_price,I bought a 11 pack of smoke detector but forgot the receipt
+V10S0270,purchase,1,0,kayak hire,,,missing_price,I bought a 11 pack of kayak hire but forgot the receipt
+V10S0271,purchase,1,0,wifi router,,,missing_price,I bought a 3 pack of wifi router but forgot the receipt
+V10S0272,purchase,1,0,spiral binding,,,missing_price,I bought a 3 pack of spiral binding but forgot the receipt
+V10S0273,purchase,1,0,car insurance,,,missing_price,I bought a 8 pack of car insurance but forgot the receipt
+V10S0274,purchase,1,0,sandals,,,missing_price,I bought a 11 pack of sandals but forgot the receipt
+V10S0275,purchase,1,0,high waisted jeans,,,missing_price,I bought a 9 pack of high waisted jeans but forgot the receipt
+V10S0276,purchase,1,0,house key,,,missing_price,I bought a 5 pack of house key but forgot the receipt
+V10S0277,purchase,1,0,diesel,,,missing_price,I bought a 5 pack of diesel but forgot the receipt
+V10S0278,purchase,1,0,polarized sunglasses,,,missing_price,I bought a 3 pack of polarized sunglasses but forgot the receipt
+V10S0279,purchase,1,0,gym membership,,,missing_price,I bought a 10 pack of gym membership but forgot the receipt
+V10S0280,purchase,1,0,gold hoop earrings,,,missing_price,I bought a 3 pack of gold hoop earrings but forgot the receipt
+V10S0281,purchase,1,0,sleeper berth,,,missing_price,I bought a 11 pack of sleeper berth but forgot the receipt
+V10S0282,purchase,1,0,leather belt,,,missing_price,I bought a 6 pack of leather belt but forgot the receipt
+V10S0283,purchase,1,0,solar phone charger,,,missing_price,I bought a 10 pack of solar phone charger but forgot the receipt
+V10S0284,purchase,1,0,lobster roll,,,missing_price,I bought a 7 pack of lobster roll but forgot the receipt
+V10S0285,purchase,1,0,decaf coffee beans,,,missing_price,I bought a 9 pack of decaf coffee beans but forgot the receipt
+V10S0286,purchase,1,0,bubble tea,,,missing_price,I bought a 10 pack of bubble tea but forgot the receipt
+V10S0287,purchase,1,0,mustard oil,,,missing_price,spent my cash on mustard oil for all 8 of us
+V10S0288,purchase,1,0,puffer coat,,,missing_price,spent my cash on puffer coat for all 11 of us
+V10S0289,purchase,1,0,crochet hooks,,,missing_price,spent my cash on crochet hooks for all 3 of us
+V10S0290,purchase,1,0,bar tab,,,missing_price,spent my cash on bar tab for all 7 of us
+V10S0291,purchase,1,0,phone sling,,,missing_price,spent my cash on phone sling for all 8 of us
+V10S0292,purchase,1,0,gas,,,missing_price,spent my cash on gas for all 4 of us
+V10S0293,purchase,1,0,tomato ketchup,,,missing_price,spent my cash on tomato ketchup for all 6 of us
+V10S0294,purchase,1,0,popcorn,,,missing_price,spent my cash on popcorn for all 10 of us
+V10S0295,purchase,1,0,baby gate,,,missing_price,spent my cash on baby gate for all 9 of us
+V10S0296,purchase,1,0,keyboard,,,missing_price,spent my cash on keyboard for all 6 of us
+V10S0297,purchase,1,0,cast iron skillet,,,missing_price,spent my cash on cast iron skillet for all 11 of us
+V10S0298,purchase,1,0,sleeper berth,,,missing_price,spent my cash on sleeper berth for all 3 of us
+V10S0299,purchase,1,0,paneer tikka,,,missing_price,spent my cash on paneer tikka for all 4 of us
+V10S0300,purchase,1,0,memory card,,,missing_price,spent my cash on memory card for all 10 of us
+V10S0301,purchase,1,0,falafel wrap,,,missing_price,spent my cash on falafel wrap for all 6 of us
+V10S0302,purchase,1,0,Little River Market,,,missing_price,spent my cash on Little River Market for all 6 of us
+V10S0303,purchase,1,0,salted caramel gelato,,,missing_price,spent my cash on salted caramel gelato for all 3 of us
+V10S0304,purchase,1,0,water bottle,,,missing_price,spent my cash on water bottle for all 5 of us
+V10S0305,purchase,1,0,kitchen roll,,,missing_price,spent my cash on kitchen roll for all 9 of us
+V10S0306,purchase,1,0,tip,,,missing_price,spent my cash on tip for all 4 of us
+V10S0307,purchase,1,0,kimchi,,,missing_price,spent my cash on kimchi for all 2 of us
+V10S0308,purchase,1,0,notary service,,,missing_price,spent my cash on notary service for all 5 of us
+V10S0309,purchase,1,0,sea salt flakes,,,missing_price,I ended up buying the sea salt flakes in a 10 oz box
+V10S0310,purchase,1,0,anti slip clogs,,,missing_price,I ended up buying the anti slip clogs in a 4 lb box
+V10S0311,purchase,1,0,snow pants,,,missing_price,I ended up buying the snow pants in a 7 inch box
+V10S0312,purchase,1,0,Noodles,,,missing_price,I ended up buying the Noodles in a 6 cm box
+V10S0313,purchase,1,0,lobster roll,,,missing_price,I ended up buying the lobster roll in a 9 inch box
+V10S0314,purchase,1,0,denim jacket,,,missing_price,I ended up buying the denim jacket in a 2 mm box
+V10S0315,purchase,1,0,smoked salmon bagel,,,missing_price,I ended up buying the smoked salmon bagel in a 9 ml box
+V10S0316,purchase,1,0,fishing reel,,,missing_price,I ended up buying the fishing reel in a 2 lb box
+V10S0317,purchase,1,0,camera lens cap,,,missing_price,I ended up buying the camera lens cap in a 8 kg box
+V10S0318,purchase,1,0,babysitting,,,missing_price,I ended up buying the babysitting in a 8 cm box
+V10S0319,purchase,1,0,mineral sunscreen,,,missing_price,I ended up buying the mineral sunscreen in a 4 litre box
+V10S0320,purchase,1,0,smoke detector,,,missing_price,I ended up buying the smoke detector in a 4 oz box
+V10S0321,purchase,1,0,faux fur stole,,,missing_price,I ended up buying the faux fur stole in a 11 kg box
+V10S0322,purchase,1,0,photo prints,,,missing_price,I ended up buying the photo prints in a 8 cm box
+V10S0323,purchase,1,0,gel manicure,,,missing_price,I ended up buying the gel manicure in a 8 mm box
+V10S0324,purchase,1,0,vitamin c serum,,,missing_price,I ended up buying the vitamin c serum in a 6 gram box
+V10S0325,purchase,1,0,PlayStation controller,,,missing_price,I ended up buying the PlayStation controller in a 2 mm box
+V10S0326,purchase,1,0,annual domain renewal,,,missing_price,I ended up buying the annual domain renewal in a 9 mm box
+V10S0327,purchase,1,0,high waisted jeans,,,missing_price,I ended up buying the high waisted jeans in a 3 oz box
+V10S0328,purchase,1,0,lingonberry jam,,,missing_price,I ended up buying the lingonberry jam in a 10 lb box
+V10S0329,purchase,1,0,cough syrup,,,missing_price,I ended up buying the cough syrup in a 6 kg box
+V10S0330,purchase,1,0,black tights,,,missing_price,I ended up buying the black tights in a 9 kg box
+V10S0331,purchase,1,0,flu vaccine,,,missing_price,Back in 2001 I bought a flu vaccine.
+V10S0332,purchase,1,0,extra virgin olive oil,,,missing_price,Back in 2001 I bought a extra virgin olive oil.
+V10S0333,purchase,1,0,bike lock,,,missing_price,Back in 2009 I bought a bike lock.
+V10S0334,purchase,1,0,memory card,,,missing_price,Back in 2004 I bought a memory card.
+V10S0335,purchase,1,0,bluetooth speaker,,,missing_price,Back in 1981 I bought a bluetooth speaker.
+V10S0336,purchase,1,0,wool trench coat,,,missing_price,Back in 2021 I bought a wool trench coat.
+V10S0337,purchase,1,0,earphnes,,,missing_price,Back in 1988 I bought a earphnes.
+V10S0338,purchase,1,0,chewing gum,,,missing_price,Back in 2020 I bought a chewing gum.
+V10S0339,purchase,1,0,admission,,,missing_price,Back in 2008 I bought a admission.
+V10S0340,purchase,1,0,gluten free pancake mix,,,missing_price,Back in 2013 I bought a gluten free pancake mix.
+V10S0341,purchase,1,0,laundry detergent,,,missing_price,Back in 2013 I bought a laundry detergent.
+V10S0342,purchase,1,0,road bike,,,missing_price,Back in 1990 I bought a road bike.
+V10S0343,purchase,1,0,ceramic incense holder,,,missing_price,Back in 2016 I bought a ceramic incense holder.
+V10S0344,purchase,1,0,passport renewal,,,missing_price,Back in 2016 I bought a passport renewal.
+V10S0345,purchase,1,0,grass fed steak,,,missing_price,Back in 1989 I bought a grass fed steak.
+V10S0346,purchase,1,0,wedding invitations,,,missing_price,Back in 1983 I bought a wedding invitations.
+V10S0347,purchase,1,0,vanilla protein smoothie,,,missing_price,Back in 1982 I bought a vanilla protein smoothie.
+V10S0348,purchase,1,0,digital game download,,,missing_price,Back in 2010 I bought a digital game download.
+V10S0349,purchase,1,0,hotel room,,,missing_price,Back in 1990 I bought a hotel room.
+V10S0350,purchase,1,0,rye sourdough,,,missing_price,Back in 2003 I bought a rye sourdough.
+V10S0351,purchase,1,0,clothes drying rack,,,missing_price,Back in 1984 I bought a clothes drying rack.
+V10S0352,purchase,1,0,valet parking,,,missing_price,Back in 2009 I bought a valet parking.
+V10S0353,purchase,1,0,printer paper,,,missing_price,It was 5 months ago that I purchased my printer paper
+V10S0354,purchase,1,0,mulled wine,,,missing_price,It was 5 months ago that I purchased my mulled wine
+V10S0355,purchase,1,0,action camera mount,,,missing_price,It was 9 days ago that I purchased my action camera mount
+V10S0356,purchase,1,0,sushi platter,,,missing_price,It was 9 days ago that I purchased my sushi platter
+V10S0357,purchase,1,0,online pottery workshop,,,missing_price,It was 6 minutes ago that I purchased my online pottery workshop
+V10S0358,purchase,1,0,plush penguin,,,missing_price,It was 5 months ago that I purchased my plush penguin
+V10S0359,purchase,1,0,mosquito net,,,missing_price,It was 2 minutes ago that I purchased my mosquito net
+V10S0360,purchase,1,0,cough syrup,,,missing_price,It was 5 days ago that I purchased my cough syrup
+V10S0361,purchase,1,0,yoga class,,,missing_price,It was 5 weeks ago that I purchased my yoga class
+V10S0362,purchase,1,0,monitor arm,,,missing_price,It was 4 weeks ago that I purchased my monitor arm
+V10S0363,purchase,1,0,babysitting,,,missing_price,It was 9 months ago that I purchased my babysitting
+V10S0364,purchase,1,0,bath mat,,,missing_price,It was 8 years ago that I purchased my bath mat
+V10S0365,purchase,1,0,paper plates,,,missing_price,It was 6 weeks ago that I purchased my paper plates
+V10S0366,purchase,1,0,memory card,,,missing_price,It was 4 hours ago that I purchased my memory card
+V10S0367,purchase,1,0,software license,,,missing_price,It was 5 minutes ago that I purchased my software license
+V10S0368,purchase,1,0,contact lens solution,,,missing_price,It was 10 days ago that I purchased my contact lens solution
+V10S0369,purchase,1,0,scarf,,,missing_price,It was 5 years ago that I purchased my scarf
+V10S0370,purchase,1,0,tracked postage,,,missing_price,It was 4 months ago that I purchased my tracked postage
+V10S0371,purchase,1,0,solar phone charger,,,missing_price,It was 8 minutes ago that I purchased my solar phone charger
+V10S0372,purchase,1,0,calligraphy pens,,,missing_price,It was 5 hours ago that I purchased my calligraphy pens
+V10S0373,purchase,1,0,crochet hooks,,,missing_price,It was 8 hours ago that I purchased my crochet hooks
+V10S0374,purchase,1,0,first aid kit,,,missing_price,It was 5 hours ago that I purchased my first aid kit
+V10S0375,purchase,1,0,charger,,,missing_price,paid for charger at 7 pm
+V10S0376,purchase,1,0,unsalted butter,,,missing_price,paid for unsalted butter at 4 pm
+V10S0377,purchase,1,0,manicure,,,missing_price,paid for manicure at 8 pm
+V10S0378,purchase,1,0,whey protein powder,,,missing_price,paid for whey protein powder at 7 pm
+V10S0379,purchase,1,0,murder mystery novel,,,missing_price,paid for murder mystery novel at 11 pm
+V10S0380,purchase,1,0,Little River Market,,,missing_price,paid for Little River Market at 3 pm
+V10S0381,purchase,1,0,pizza,,,missing_price,paid for pizza at 7 pm
+V10S0382,purchase,1,0,mangoes,,,missing_price,paid for mangoes at 3 pm
+V10S0383,purchase,1,0,pad thai,,,missing_price,paid for pad thai at 8 pm
+V10S0384,purchase,1,0,shaving cream,,,missing_price,paid for shaving cream at 11 pm
+V10S0385,purchase,1,0,hand blender,,,missing_price,paid for hand blender at 9 pm
+V10S0386,purchase,1,0,thin sliced beef,,,missing_price,paid for thin sliced beef at 8 pm
+V10S0387,purchase,1,0,massage,,,missing_price,paid for massage at 5 pm
+V10S0388,purchase,1,0,chicken shawarma plate,,,missing_price,paid for chicken shawarma plate at 8 pm
+V10S0389,purchase,1,0,inkjet printer,,,missing_price,paid for inkjet printer at 10 pm
+V10S0390,purchase,1,0,ballet shoes,,,missing_price,paid for ballet shoes at 2 pm
+V10S0391,purchase,1,0,film camera,,,missing_price,paid for film camera at 5 pm
+V10S0392,purchase,1,0,denim jacket,,,missing_price,paid for denim jacket at 3 pm
+V10S0393,purchase,1,0,leather loafers,,,missing_price,paid for leather loafers at 2 pm
+V10S0394,purchase,1,0,PlayStation controller,,,missing_price,paid for PlayStation controller at 8 pm
+V10S0395,purchase,1,0,Guinness,,,missing_price,paid for Guinness at 9 pm
+V10S0396,purchase,1,0,airport transfer,,,missing_price,paid for airport transfer at 11 pm
+V10S0397,purchase,1,0,escape room booking,,,missing_price,purchased escape room booking and it arrived 6 days later
+V10S0398,purchase,1,0,boba,,,missing_price,purchased boba and it arrived 6 months later
+V10S0399,purchase,1,0,sleeper berth,,,missing_price,purchased sleeper berth and it arrived 8 weeks later
+V10S0400,purchase,1,0,frozen blueberries,,,missing_price,purchased frozen blueberries and it arrived 7 minutes later
+V10S0401,purchase,1,0,yoga class pass,,,missing_price,purchased yoga class pass and it arrived 9 years later
+V10S0402,purchase,1,0,robot vacuum,,,missing_price,purchased robot vacuum and it arrived 7 years later
+V10S0403,purchase,1,0,museum admission,,,missing_price,purchased museum admission and it arrived 11 hours later
+V10S0404,purchase,1,0,move out cleaning,,,missing_price,purchased move out cleaning and it arrived 7 years later
+V10S0405,purchase,1,0,waterproof hiking boots,,,missing_price,purchased waterproof hiking boots and it arrived 2 years later
+V10S0406,purchase,1,0,violin rosin,,,missing_price,purchased violin rosin and it arrived 3 weeks later
+V10S0407,purchase,1,0,stapler,,,missing_price,purchased stapler and it arrived 5 weeks later
+V10S0408,purchase,1,0,jollof rice,,,missing_price,purchased jollof rice and it arrived 9 hours later
+V10S0409,purchase,1,0,Miniso,,,missing_price,purchased Miniso and it arrived 5 weeks later
+V10S0410,purchase,1,0,tutoring,,,missing_price,purchased tutoring and it arrived 3 weeks later
+V10S0411,purchase,1,0,murder mystery novel,,,missing_price,purchased murder mystery novel and it arrived 2 years later
+V10S0412,purchase,1,0,fish and chips,,,missing_price,purchased fish and chips and it arrived 7 years later
+V10S0413,purchase,1,0,maid of honor dress,,,missing_price,purchased maid of honor dress and it arrived 4 years later
+V10S0414,purchase,1,0,embroidered kurta,,,missing_price,purchased embroidered kurta and it arrived 4 days later
+V10S0415,purchase,1,0,popcorn,,,missing_price,purchased popcorn and it arrived 11 minutes later
+V10S0416,purchase,1,0,kitchen roll,,,missing_price,purchased kitchen roll and it arrived 10 minutes later
+V10S0417,purchase,1,0,sweet corn soup,,,missing_price,purchased sweet corn soup and it arrived 7 minutes later
+V10S0418,purchase,1,0,boot resoling,,,missing_price,purchased boot resoling and it arrived 3 hours later
+V10S0419,purchase,1,0,gel manicure,,,missing_price,the gel manicure I ordered has been here since 1994
+V10S0420,purchase,1,0,tax preparation,,,missing_price,the tax preparation I ordered has been here since 2013
+V10S0421,purchase,1,0,mini fridge,,,missing_price,the mini fridge I ordered has been here since 1995
+V10S0422,purchase,1,0,bluetooth turntable,,,missing_price,the bluetooth turntable I ordered has been here since 2015
+V10S0423,purchase,1,0,high waisted jeans,,,missing_price,the high waisted jeans I ordered has been here since 2022
+V10S0424,purchase,1,0,fruit,,,missing_price,the fruit I ordered has been here since 1993
+V10S0425,purchase,1,0,vet bill,,,missing_price,the vet bill I ordered has been here since 2024
+V10S0426,purchase,1,0,shampoo,,,missing_price,the shampoo I ordered has been here since 2022
+V10S0427,purchase,1,0,dog boarding,,,missing_price,the dog boarding I ordered has been here since 1987
+V10S0428,purchase,1,0,scooter hire,,,missing_price,the scooter hire I ordered has been here since 1993
+V10S0429,purchase,1,0,down vest,,,missing_price,the down vest I ordered has been here since 2022
+V10S0430,purchase,1,0,lemon tree,,,missing_price,the lemon tree I ordered has been here since 2019
+V10S0431,purchase,1,0,brake pad replacement,,,missing_price,the brake pad replacement I ordered has been here since 2017
+V10S0432,purchase,1,0,bubble tea,,,missing_price,the bubble tea I ordered has been here since 2017
+V10S0433,purchase,1,0,premium subscription,,,missing_price,the premium subscription I ordered has been here since 2008
+V10S0434,purchase,1,0,vitamin c serum,,,missing_price,the vitamin c serum I ordered has been here since 2012
+V10S0435,purchase,1,0,contact lens solution,,,missing_price,the contact lens solution I ordered has been here since 2024
+V10S0436,purchase,1,0,booking fee,,,missing_price,the booking fee I ordered has been here since 2016
+V10S0437,purchase,1,0,toll,,,missing_price,the toll I ordered has been here since 1990
+V10S0438,purchase,1,0,raincoat,,,missing_price,the raincoat I ordered has been here since 2024
+V10S0439,purchase,1,0,jigsaw puzzle,,,missing_price,the jigsaw puzzle I ordered has been here since 1982
+V10S0440,purchase,1,0,prescription sunglasses,,,missing_price,the prescription sunglasses I ordered has been here since 2001
+V10S0441,purchase,1,0,batteries,404.50,,mixed,bought 8 packs of batteries for 404.50 total
+V10S0442,purchase,1,0,catering bill,411,,mixed,bought 2 packs of catering bill for 411 total
+V10S0443,purchase,1,0,prenatal vitamins,626,,mixed,bought 8 packs of prenatal vitamins for €626 total
+V10S0444,purchase,1,0,hand sanitiser,667,,mixed,bought 11 packs of hand sanitiser for ¥667 total
+V10S0445,purchase,1,0,bagels,462,,mixed,bought 9 packs of bagels for ₹462 total
+V10S0446,purchase,1,0,photo prints,407,,mixed,bought 10 packs of photo prints for ¥407 total
+V10S0447,purchase,1,0,timing belt replacement,326.50,,mixed,bought 3 packs of timing belt replacement for ¥326.50 total
+V10S0448,purchase,1,0,Little River Market,606.50,,mixed,bought 4 packs of Little River Market for £606.50 total
+V10S0449,purchase,1,0,calligraphy pens,45,,mixed,bought 11 packs of calligraphy pens for 45 total
+V10S0450,purchase,1,0,subway ride,84,,mixed,bought 8 packs of subway ride for 84 total
+V10S0451,purchase,1,0,plasters,531.99,,mixed,bought 8 packs of plasters for £531.99 total
+V10S0452,purchase,1,0,violin rosin,22.50,,mixed,bought 5 packs of violin rosin for 22.50 total
+V10S0453,purchase,1,0,nappy rash cream,651.99,,mixed,bought 5 packs of nappy rash cream for 651.99 total
+V10S0454,purchase,1,0,pickled red onions,88.50,,mixed,bought 10 packs of pickled red onions for €88.50 total
+V10S0455,purchase,1,0,vitamin c serum,187,,mixed,bought 6 packs of vitamin c serum for 187 total
+V10S0456,purchase,1,0,lock replacement,227.99,,mixed,bought 5 packs of lock replacement for $227.99 total
+V10S0457,purchase,1,0,hair dryer,684.99,,mixed,bought 2 packs of hair dryer for $684.99 total
+V10S0458,purchase,1,0,stapler,138,,mixed,bought 2 packs of stapler for ₹138 total
+V10S0459,purchase,1,0,taxi fare,421,,mixed,bought 10 packs of taxi fare for $421 total
+V10S0460,purchase,1,0,steel lunch box,401,,mixed,bought 11 packs of steel lunch box for $401 total
+V10S0461,purchase,1,0,PlayStation controller,340,,mixed,bought 4 packs of PlayStation controller for €340 total
+V10S0462,purchase,1,0,service fee,61,,mixed,bought 7 packs of service fee for ₹61 total
+V10S0463,purchase,1,0,car insurance,685,,mixed,3 x car insurance came to £685
+V10S0464,purchase,1,0,fish and chips,186,,mixed,2 x fish and chips came to 186
+V10S0465,purchase,1,0,flights to Berlin,164.50,,mixed,4 x flights to Berlin came to 164.50
+V10S0466,purchase,1,0,memory card,348.50,,mixed,9 x memory card came to €348.50
+V10S0467,purchase,1,0,bus pass,391,,mixed,4 x bus pass came to ₹391
+V10S0468,purchase,1,0,goat curry,197.50,,mixed,6 x goat curry came to $197.50
+V10S0469,purchase,1,0,bookshelf brackets,285,,mixed,2 x bookshelf brackets came to ₹285
+V10S0470,purchase,1,0,gel manicure,480.50,,mixed,9 x gel manicure came to 480.50
+V10S0471,purchase,1,0,butter chicken combo,141,,mixed,11 x butter chicken combo came to ¥141
+V10S0472,purchase,1,0,cordless drill,272,,mixed,3 x cordless drill came to £272
+V10S0473,purchase,1,0,guitar lesson,505,,mixed,5 x guitar lesson came to ¥505
+V10S0474,purchase,1,0,lobster roll,397,,mixed,7 x lobster roll came to £397
+V10S0475,purchase,1,0,condenser microphone,511.50,,mixed,4 x condenser microphone came to 511.50
+V10S0476,purchase,1,0,gold hoop earrings,274.50,,mixed,10 x gold hoop earrings came to ₹274.50
+V10S0477,purchase,1,0,spiral binding,247,,mixed,8 x spiral binding came to 247
+V10S0478,purchase,1,0,cinema ticket,673,,mixed,11 x cinema ticket came to £673
+V10S0479,purchase,1,0,soap,284.99,,mixed,3 x soap came to €284.99
+V10S0480,purchase,1,0,mattress,651,,mixed,7 x mattress came to 651
+V10S0481,purchase,1,0,hand sanitiser,224.99,,mixed,10 x hand sanitiser came to €224.99
+V10S0482,purchase,1,0,usb hub,467,,mixed,5 x usb hub came to 467
+V10S0483,purchase,1,0,breakfast sausages,328,,mixed,7 x breakfast sausages came to 328
+V10S0484,purchase,1,0,trail running shoes,268,,mixed,9 x trail running shoes came to ¥268
+V10S0485,purchase,1,0,cinnamon buns,678.50,,mixed,went for the 11 litre cinnamon buns and paid £678.50
+V10S0486,purchase,1,0,bookshelf brackets,75,,mixed,went for the 8 oz bookshelf brackets and paid €75
+V10S0487,purchase,1,0,frozen blueberries,177,,mixed,went for the 8 ml frozen blueberries and paid $177
+V10S0488,purchase,1,0,pork katsu sandwich,195,,mixed,went for the 7 lb pork katsu sandwich and paid $195
+V10S0489,purchase,1,0,bagels,451.50,,mixed,went for the 3 gram bagels and paid ₹451.50
+V10S0490,purchase,1,0,fresh mozzarella,277,,mixed,went for the 7 lb fresh mozzarella and paid £277
+V10S0491,purchase,1,0,brake pad replacement,106,,mixed,went for the 11 mm brake pad replacement and paid ₹106
+V10S0492,purchase,1,0,breakfast sausages,344,,mixed,went for the 3 oz breakfast sausages and paid 344
+V10S0493,purchase,1,0,video streaming subscription,331.99,,mixed,went for the 9 litre video streaming subscription and paid 331.99
+V10S0494,purchase,1,0,whale watching tour,552,,mixed,went for the 4 oz whale watching tour and paid 552
+V10S0495,purchase,1,0,desk organizer,271.50,,mixed,went for the 5 kg desk organizer and paid ¥271.50
+V10S0496,purchase,1,0,diesel,184,,mixed,went for the 2 litre diesel and paid €184
+V10S0497,purchase,1,0,black tights,541,,mixed,went for the 2 oz black tights and paid $541
+V10S0498,purchase,1,0,plasters,202,,mixed,went for the 10 litre plasters and paid €202
+V10S0499,purchase,1,0,cordless drill,309.50,,mixed,went for the 5 lb cordless drill and paid 309.50
+V10S0500,purchase,1,0,wifi router,289,,mixed,went for the 2 cm wifi router and paid €289
+V10S0501,purchase,1,0,popcorn,188,,mixed,went for the 6 cm popcorn and paid €188
+V10S0502,purchase,1,0,linen blazer,323,,mixed,went for the 10 mm linen blazer and paid €323
+V10S0503,purchase,1,0,earphnes,620.99,,mixed,went for the 10 litre earphnes and paid 620.99
+V10S0504,purchase,1,0,sofa shampooing,49.99,,mixed,went for the 9 litre sofa shampooing and paid €49.99
+V10S0505,purchase,1,0,gel manicure,665.50,,mixed,went for the 5 lb gel manicure and paid 665.50
+V10S0506,purchase,1,0,condenser microphone,253,,mixed,went for the 10 litre condenser microphone and paid £253
+V10S0507,purchase,1,0,salted egg croissant,365.99,,mixed,In 2015 a salted egg croissant cost me €365.99
+V10S0508,purchase,1,0,instant rice bowls,520,,mixed,In 2021 a instant rice bowls cost me ¥520
+V10S0509,purchase,1,0,popcorn,597.50,,mixed,In 1980 a popcorn cost me ¥597.50
+V10S0510,purchase,1,0,mobile data pack,192,,mixed,In 2025 a mobile data pack cost me ₹192
+V10S0511,purchase,1,0,tacos,395,,mixed,In 1992 a tacos cost me 395
+V10S0512,purchase,1,0,booking fee,62,,mixed,In 2019 a booking fee cost me $62
+V10S0513,purchase,1,0,gaming monitor,333,,mixed,In 1981 a gaming monitor cost me €333
+V10S0514,purchase,1,0,kitchen roll,524.50,,mixed,In 1982 a kitchen roll cost me 524.50
+V10S0515,purchase,1,0,polarized sunglasses,282.50,,mixed,In 2025 a polarized sunglasses cost me 282.50
+V10S0516,purchase,1,0,tofu poke bowl,420.99,,mixed,In 2000 a tofu poke bowl cost me $420.99
+V10S0517,purchase,1,0,egg drop soup,445,,mixed,In 1995 a egg drop soup cost me ¥445
+V10S0518,purchase,1,0,sandwich,164,,mixed,In 2004 a sandwich cost me $164
+V10S0519,purchase,1,0,bathroom tiles,207.50,,mixed,In 2025 a bathroom tiles cost me 207.50
+V10S0520,purchase,1,0,cargo pants,195.99,,mixed,In 2012 a cargo pants cost me 195.99
+V10S0521,purchase,1,0,tent pitch,271.99,,mixed,In 2006 a tent pitch cost me 271.99
+V10S0522,purchase,1,0,retractable leash,642,,mixed,In 2010 a retractable leash cost me 642
+V10S0523,purchase,1,0,crossbody bag,449,,mixed,In 2020 a crossbody bag cost me 449
+V10S0524,purchase,1,0,aged gouda,28,,mixed,In 1996 a aged gouda cost me $28
+V10S0525,purchase,1,0,silver charm bracelet,673.99,,mixed,In 2013 a silver charm bracelet cost me 673.99
+V10S0526,purchase,1,0,eyebrow threading,399,,mixed,In 2003 a eyebrow threading cost me 399
+V10S0527,purchase,1,0,yoga class pass,303,,mixed,In 2008 a yoga class pass cost me 303
+V10S0528,purchase,1,0,software license,364,,mixed,In 2018 a software license cost me €364
+V10S0529,purchase,1,0,climbing lesson,302.99,,mixed,6 years ago I paid $302.99 for climbing lesson
+V10S0530,purchase,1,0,museum admission,272.99,,mixed,6 years ago I paid $272.99 for museum admission
+V10S0531,purchase,1,0,merino wool socks,287,,mixed,9 minutes ago I paid ₹287 for merino wool socks
+V10S0532,purchase,1,0,guitar lessons,353.50,,mixed,2 weeks ago I paid ¥353.50 for guitar lessons
+V10S0533,purchase,1,0,mini fridge,595.99,,mixed,10 days ago I paid 595.99 for mini fridge
+V10S0534,purchase,1,0,plumbing,139.99,,mixed,9 hours ago I paid ¥139.99 for plumbing
+V10S0535,purchase,1,0,dog food,55.99,,mixed,5 weeks ago I paid €55.99 for dog food
+V10S0536,purchase,1,0,admission,153.99,,mixed,2 hours ago I paid ₹153.99 for admission
+V10S0537,purchase,1,0,smoked haddock,588.50,,mixed,10 hours ago I paid €588.50 for smoked haddock
+V10S0538,purchase,1,0,coconut cream,593,,mixed,5 years ago I paid ₹593 for coconut cream
+V10S0539,purchase,1,0,faux fur stole,55.99,,mixed,11 years ago I paid 55.99 for faux fur stole
+V10S0540,purchase,1,0,tracked postage,597,,mixed,9 months ago I paid ₹597 for tracked postage
+V10S0541,purchase,1,0,house key,63,,mixed,4 months ago I paid $63 for house key
+V10S0542,purchase,1,0,pad thai,689,,mixed,8 hours ago I paid $689 for pad thai
+V10S0543,purchase,1,0,whale watching tour,124.50,,mixed,3 minutes ago I paid €124.50 for whale watching tour
+V10S0544,purchase,1,0,shampoo,463,,mixed,7 days ago I paid £463 for shampoo
+V10S0545,purchase,1,0,rice cooker,507,,mixed,10 months ago I paid £507 for rice cooker
+V10S0546,purchase,1,0,silver charm bracelet,637.99,,mixed,9 months ago I paid 637.99 for silver charm bracelet
+V10S0547,purchase,1,0,bamboo cutting board,22,,mixed,4 hours ago I paid €22 for bamboo cutting board
+V10S0548,purchase,1,0,first aid kit,632,,mixed,9 hours ago I paid $632 for first aid kit
+V10S0549,purchase,1,0,ice cream,58.99,,mixed,11 hours ago I paid ₹58.99 for ice cream
+V10S0550,purchase,1,0,phone bill,617.50,,mixed,9 years ago I paid $617.50 for phone bill
+V10S0551,purchase,1,0,calligraphy pens,680,,mixed,just paid $680 for 10 boxes of calligraphy pens
+V10S0552,purchase,1,0,dash cam,650,,mixed,just paid $650 for 9 boxes of dash cam
+V10S0553,purchase,1,0,in game coins,337,,mixed,just paid £337 for 2 boxes of in game coins
+V10S0554,purchase,1,0,popcorn,61,,mixed,just paid 61 for 6 boxes of popcorn
+V10S0555,purchase,1,0,sausage roll,569.50,,mixed,just paid 569.50 for 3 boxes of sausage roll
+V10S0556,purchase,1,0,backstage pass,152,,mixed,just paid ₹152 for 2 boxes of backstage pass
+V10S0557,purchase,1,0,handwoven rug,34.99,,mixed,just paid $34.99 for 2 boxes of handwoven rug
+V10S0558,purchase,1,0,latte,531,,mixed,just paid ¥531 for 4 boxes of latte
+V10S0559,purchase,1,0,cloud storage upgrade,481,,mixed,just paid 481 for 10 boxes of cloud storage upgrade
+V10S0560,purchase,1,0,packing tape,483.99,,mixed,just paid ¥483.99 for 6 boxes of packing tape
+V10S0561,purchase,1,0,bar tab,104,,mixed,just paid ₹104 for 8 boxes of bar tab
+V10S0562,purchase,1,0,rubber gloves,233,,mixed,just paid 233 for 3 boxes of rubber gloves
+V10S0563,purchase,1,0,smart watch,618,,mixed,just paid 618 for 10 boxes of smart watch
+V10S0564,purchase,1,0,water bottle,209,,mixed,just paid ₹209 for 5 boxes of water bottle
+V10S0565,purchase,1,0,mini fridge,81.50,,mixed,just paid ¥81.50 for 3 boxes of mini fridge
+V10S0566,purchase,1,0,wool trench coat,98,,mixed,just paid €98 for 8 boxes of wool trench coat
+V10S0567,purchase,1,0,bamboo cutting board,287.99,,mixed,just paid 287.99 for 7 boxes of bamboo cutting board
+V10S0568,purchase,1,0,eye exam,181,,mixed,just paid $181 for 8 boxes of eye exam
+V10S0569,purchase,1,0,potting soil,233,,mixed,just paid 233 for 8 boxes of potting soil
+V10S0570,purchase,1,0,bowling tickets,344,,mixed,just paid ₹344 for 6 boxes of bowling tickets
+V10S0571,purchase,1,0,ankle boots,315.99,,mixed,just paid $315.99 for 3 boxes of ankle boots
+V10S0572,purchase,1,0,guitar strings,460.50,,mixed,just paid 460.50 for 3 boxes of guitar strings
+V10S0573,purchase,1,0,sympathy flowers,,,rate,picked up some sympathy flowers at £648.50 apiece
+V10S0574,purchase,1,0,lingonberry jam,,,rate,picked up some lingonberry jam at ¥607 apiece
+V10S0575,purchase,1,0,railcard,,,rate,picked up some railcard at 317.99 apiece
+V10S0576,purchase,1,0,fresh mozzarella,,,rate,picked up some fresh mozzarella at 307.50 apiece
+V10S0577,purchase,1,0,guitar strings,,,rate,picked up some guitar strings at ¥572 apiece
+V10S0578,purchase,1,0,dinner,,,rate,picked up some dinner at $636.99 apiece
+V10S0579,purchase,1,0,duvet cover,,,rate,picked up some duvet cover at €328 apiece
+V10S0580,purchase,1,0,dental cleaning,,,rate,picked up some dental cleaning at €166 apiece
+V10S0581,purchase,1,0,phone gimbal,,,rate,picked up some phone gimbal at £325.50 apiece
+V10S0582,purchase,1,0,HDMI adapter,,,rate,picked up some HDMI adapter at 617 apiece
+V10S0583,purchase,1,0,breakfast,,,rate,picked up some breakfast at ¥413.99 apiece
+V10S0584,purchase,1,0,vintage wedding dress,,,rate,picked up some vintage wedding dress at $201 apiece
+V10S0585,purchase,1,0,bar tab,,,rate,picked up some bar tab at €373.50 apiece
+V10S0586,purchase,1,0,baby formula,,,rate,picked up some baby formula at 174 apiece
+V10S0587,purchase,1,0,grass fed steak,,,rate,picked up some grass fed steak at £35 apiece
+V10S0588,purchase,1,0,cat litter,,,rate,picked up some cat litter at 473.50 apiece
+V10S0589,purchase,1,0,fast charger,,,rate,picked up some fast charger at 500.50 apiece
+V10S0590,purchase,1,0,carving knife,,,rate,picked up some carving knife at 397 apiece
+V10S0591,purchase,1,0,avocado toast,,,rate,picked up some avocado toast at $150 apiece
+V10S0592,purchase,1,0,gas bill,,,rate,picked up some gas bill at 502 apiece
+V10S0593,purchase,1,0,ice cream,,,rate,picked up some ice cream at 161 apiece
+V10S0594,purchase,1,0,laundry detergent,,,rate,picked up some laundry detergent at 81.99 apiece
+V10S0595,purchase,1,0,prenatal vitamins,,,rate,paid €620.50 a day for prenatal vitamins
+V10S0596,purchase,1,0,root canal treatment,,,rate,paid 540 a day for root canal treatment
+V10S0597,purchase,1,0,dried mango slices,,,rate,paid 408 a day for dried mango slices
+V10S0598,purchase,1,0,mosquito net,,,rate,paid ₹84 a day for mosquito net
+V10S0599,purchase,1,0,ankle boots,,,rate,paid 171 a day for ankle boots
+V10S0600,purchase,1,0,travel insurance,,,rate,paid ₹283 a day for travel insurance
+V10S0601,purchase,1,0,calligraphy pens,,,rate,paid $373 a day for calligraphy pens
+V10S0602,purchase,1,0,studded dog collar,,,rate,paid €369.50 a day for studded dog collar
+V10S0603,purchase,1,0,lunch,,,rate,paid €88 a day for lunch
+V10S0604,purchase,1,0,travel plug adapter,,,rate,paid ₹406 a day for travel plug adapter
+V10S0605,purchase,1,0,popcorn,,,rate,paid ₹111 a day for popcorn
+V10S0606,purchase,1,0,feather duster,,,rate,paid 589 a day for feather duster
+V10S0607,purchase,1,0,dental cleaning,,,rate,paid ¥667 a day for dental cleaning
+V10S0608,purchase,1,0,baby formula,,,rate,paid 687.99 a day for baby formula
+V10S0609,purchase,1,0,bacon cheeseburger,,,rate,paid ₹211 a day for bacon cheeseburger
+V10S0610,purchase,1,0,ski gloves,,,rate,paid €653.50 a day for ski gloves
+V10S0611,purchase,1,0,toilet paper,,,rate,paid ¥58 a day for toilet paper
+V10S0612,purchase,1,0,late checkout,,,rate,paid £68.99 a day for late checkout
+V10S0613,purchase,1,0,road bike,,,rate,paid ₹123.50 a day for road bike
+V10S0614,purchase,1,0,lobster roll,,,rate,paid €47 a day for lobster roll
+V10S0615,purchase,1,0,grass fed steak,,,rate,paid €178 a day for grass fed steak
+V10S0616,purchase,1,0,printer paper,,,rate,paid 356.99 a day for printer paper
+V10S0617,purchase,1,0,family pizza deal,,,rate,the family pizza deal I bought was 378 per oz
+V10S0618,purchase,1,0,glass coffee table,,,rate,the glass coffee table I bought was €260.99 per lb
+V10S0619,purchase,1,0,jigsaw puzzle,,,rate,the jigsaw puzzle I bought was £536 per oz
+V10S0620,purchase,1,0,car detailing,,,rate,the car detailing I bought was 508.99 per ml
+V10S0621,purchase,1,0,wooden train set,,,rate,the wooden train set I bought was 495 per cm
+V10S0622,purchase,1,0,murder mystery novel,,,rate,the murder mystery novel I bought was 237 per kg
+V10S0623,purchase,1,0,prepaid SIM card,,,rate,the prepaid SIM card I bought was 177.50 per kg
+V10S0624,purchase,1,0,door mat,,,rate,the door mat I bought was 339 per inch
+V10S0625,purchase,1,0,nappy rash cream,,,rate,the nappy rash cream I bought was 513.50 per cm
+V10S0626,purchase,1,0,breakfast sausages,,,rate,the breakfast sausages I bought was 155 per oz
+V10S0627,purchase,1,0,bubble tea,,,rate,the bubble tea I bought was 554.99 per cm
+V10S0628,purchase,1,0,Sunday roast,,,rate,the Sunday roast I bought was €604 per inch
+V10S0629,purchase,1,0,PVC pipe,,,rate,the PVC pipe I bought was £174 per mm
+V10S0630,purchase,1,0,escape room booking,,,rate,the escape room booking I bought was £687.99 per ml
+V10S0631,purchase,1,0,pad thai,,,rate,the pad thai I bought was 428.50 per gram
+V10S0632,purchase,1,0,boot resoling,,,rate,the boot resoling I bought was 647 per kg
+V10S0633,purchase,1,0,rent,,,rate,the rent I bought was £261 per ml
+V10S0634,purchase,1,0,gas,,,rate,the gas I bought was ₹580.99 per gram
+V10S0635,purchase,1,0,sweet corn soup,,,rate,the sweet corn soup I bought was £582.50 per mm
+V10S0636,purchase,1,0,gluten free pancake mix,,,rate,the gluten free pancake mix I bought was 417.99 per litre
+V10S0637,purchase,1,0,lingonberry jam,,,rate,the lingonberry jam I bought was ¥91 per oz
+V10S0638,purchase,1,0,mineral sunscreen,,,rate,the mineral sunscreen I bought was $631 per inch
+V10S0639,purchase,1,0,fish and chips,,,rate,I was charged 56 each for the fish and chips
+V10S0640,purchase,1,0,heating bill,,,rate,I was charged 275 each for the heating bill
+V10S0641,purchase,1,0,feather duster,,,rate,I was charged $221.50 each for the feather duster
+V10S0642,purchase,1,0,luggage storage,,,rate,I was charged €332 each for the luggage storage
+V10S0643,purchase,1,0,potting soil,,,rate,I was charged ₹451.50 each for the potting soil
+V10S0644,purchase,1,0,whey protein powder,,,rate,I was charged 244.50 each for the whey protein powder
+V10S0645,purchase,1,0,HDMI adapter,,,rate,I was charged 258.99 each for the HDMI adapter
+V10S0646,purchase,1,0,microfiber towels,,,rate,I was charged 61 each for the microfiber towels
+V10S0647,purchase,1,0,ceramic vase,,,rate,I was charged £63.99 each for the ceramic vase
+V10S0648,purchase,1,0,boot resoling,,,rate,I was charged ₹267 each for the boot resoling
+V10S0649,purchase,1,0,fast charger,,,rate,I was charged £310.50 each for the fast charger
+V10S0650,purchase,1,0,breakfast sausages,,,rate,I was charged £198 each for the breakfast sausages
+V10S0651,purchase,1,0,monitor arm,,,rate,I was charged 188.50 each for the monitor arm
+V10S0652,purchase,1,0,cinnamon buns,,,rate,I was charged $505 each for the cinnamon buns
+V10S0653,purchase,1,0,cashmere scarf,,,rate,I was charged ¥73.99 each for the cashmere scarf
+V10S0654,purchase,1,0,family pizza deal,,,rate,I was charged ¥408 each for the family pizza deal
+V10S0655,purchase,1,0,suit alterations,,,rate,I was charged 148 each for the suit alterations
+V10S0656,purchase,1,0,premium subscription,,,rate,I was charged 30.99 each for the premium subscription
+V10S0657,purchase,1,0,tonkotsu ramen,,,rate,I was charged £416 each for the tonkotsu ramen
+V10S0658,purchase,1,0,salted egg croissant,,,rate,I was charged ₹454 each for the salted egg croissant
+V10S0659,purchase,1,0,backstage pass,,,rate,I was charged 253.99 each for the backstage pass
+V10S0660,purchase,1,0,anti slip clogs,,,rate,I was charged ₹375 each for the anti slip clogs
+V10S0661,purchase,1,0,batik shirt,,,estimate,"I got my batik shirt for around $603, can't remember exactly."
+V10S0662,purchase,1,0,clothes drying rack,,,estimate,"I got my clothes drying rack for around $296.99, can't remember exactly."
+V10S0663,purchase,1,0,taxi fare,,,estimate,"I got my taxi fare for around 82, can't remember exactly."
+V10S0664,purchase,1,0,maple syrup,,,estimate,"I got my maple syrup for around ₹79, can't remember exactly."
+V10S0665,purchase,1,0,silver charm bracelet,,,estimate,"I got my silver charm bracelet for around 394.50, can't remember exactly."
+V10S0666,purchase,1,0,retractable leash,,,estimate,"I got my retractable leash for around 27, can't remember exactly."
+V10S0667,purchase,1,0,prayer dress,,,estimate,"I got my prayer dress for around 494, can't remember exactly."
+V10S0668,purchase,1,0,goat curry,,,estimate,"I got my goat curry for around £173, can't remember exactly."
+V10S0669,purchase,1,0,film camera,,,estimate,"I got my film camera for around ¥674.99, can't remember exactly."
+V10S0670,purchase,1,0,air purifier filter,,,estimate,"I got my air purifier filter for around 528.99, can't remember exactly."
+V10S0671,purchase,1,0,tomato ketchup,,,estimate,"I got my tomato ketchup for around 429.99, can't remember exactly."
+V10S0672,purchase,1,0,fuel,,,estimate,"I got my fuel for around €194, can't remember exactly."
+V10S0673,purchase,1,0,root canal treatment,,,estimate,"I got my root canal treatment for around 158.99, can't remember exactly."
+V10S0674,purchase,1,0,childcare,,,estimate,"I got my childcare for around 570, can't remember exactly."
+V10S0675,purchase,1,0,movie ticket,,,estimate,"I got my movie ticket for around ₹163, can't remember exactly."
+V10S0676,purchase,1,0,chicken fried rice,,,estimate,"I got my chicken fried rice for around 671, can't remember exactly."
+V10S0677,purchase,1,0,microfiber towels,,,estimate,"I got my microfiber towels for around 64, can't remember exactly."
+V10S0678,purchase,1,0,baby formula,,,estimate,"I got my baby formula for around 250, can't remember exactly."
+V10S0679,purchase,1,0,chewing gum,,,estimate,"I got my chewing gum for around 597, can't remember exactly."
+V10S0680,purchase,1,0,train ticket to Leeds,,,estimate,"I got my train ticket to Leeds for around ¥535, can't remember exactly."
+V10S0681,purchase,1,0,pizza,,,estimate,"I got my pizza for around ¥158, can't remember exactly."
+V10S0682,purchase,1,0,movie rental,,,estimate,"I got my movie rental for around £462, can't remember exactly."
+V10S0683,purchase,1,0,gas bill,,,estimate,It cost me roughly ₹127.50 for gas bill.
+V10S0684,purchase,1,0,cupcake,,,estimate,It cost me roughly $617.99 for cupcake.
+V10S0685,purchase,1,0,annual domain renewal,,,estimate,It cost me roughly £217.99 for annual domain renewal.
+V10S0686,purchase,1,0,gold hoop earrings,,,estimate,It cost me roughly €65 for gold hoop earrings.
+V10S0687,purchase,1,0,tailored suit,,,estimate,It cost me roughly ₹361 for tailored suit.
+V10S0688,purchase,1,0,move out cleaning,,,estimate,It cost me roughly $280 for move out cleaning.
+V10S0689,purchase,1,0,smoked salmon bagel,,,estimate,It cost me roughly £61.99 for smoked salmon bagel.
+V10S0690,purchase,1,0,Shoppers Stop,,,estimate,It cost me roughly £439 for Shoppers Stop.
+V10S0691,purchase,1,0,brake pad replacement,,,estimate,It cost me roughly 361.99 for brake pad replacement.
+V10S0692,purchase,1,0,retractable leash,,,estimate,It cost me roughly 689.99 for retractable leash.
+V10S0693,purchase,1,0,linen blazer,,,estimate,It cost me roughly ₹498 for linen blazer.
+V10S0694,purchase,1,0,bowling tickets,,,estimate,It cost me roughly $250 for bowling tickets.
+V10S0695,purchase,1,0,sweet corn soup,,,estimate,It cost me roughly ₹327.50 for sweet corn soup.
+V10S0696,purchase,1,0,violin rosin,,,estimate,It cost me roughly €422 for violin rosin.
+V10S0697,purchase,1,0,cast iron skillet,,,estimate,It cost me roughly 316.99 for cast iron skillet.
+V10S0698,purchase,1,0,Home Bargains,,,estimate,It cost me roughly 279 for Home Bargains.
+V10S0699,purchase,1,0,almond flour,,,estimate,It cost me roughly ₹680.99 for almond flour.
+V10S0700,purchase,1,0,tutoring,,,estimate,It cost me roughly ¥575 for tutoring.
+V10S0701,purchase,1,0,rain boots,,,estimate,It cost me roughly 414 for rain boots.
+V10S0702,purchase,1,0,salmon cat food,,,estimate,It cost me roughly ₹45 for salmon cat food.
+V10S0703,purchase,1,0,prescription,,,estimate,It cost me roughly $39 for prescription.
+V10S0704,purchase,1,0,dash cam,,,estimate,It cost me roughly 383 for dash cam.
+V10S0705,purchase,1,0,toilet plunger,,,estimate,I paid under ¥155.99 for my toilet plunger
+V10S0706,purchase,1,0,bathroom cleaner,,,estimate,I paid under ¥483 for my bathroom cleaner
+V10S0707,purchase,1,0,checked baggage,,,estimate,I paid under £213 for my checked baggage
+V10S0708,purchase,1,0,running shoes,,,estimate,I paid under £504 for my running shoes
+V10S0709,purchase,1,0,sympathy flowers,,,estimate,I paid under ₹600 for my sympathy flowers
+V10S0710,purchase,1,0,Noodles,,,estimate,I paid under 162.99 for my Noodles
+V10S0711,purchase,1,0,korean corn dog,,,estimate,I paid under £294 for my korean corn dog
+V10S0712,purchase,1,0,sandals,,,estimate,I paid under ¥177.99 for my sandals
+V10S0713,purchase,1,0,glass coffee table,,,estimate,I paid under 21 for my glass coffee table
+V10S0714,purchase,1,0,streaming stick,,,estimate,I paid under $77.50 for my streaming stick
+V10S0715,purchase,1,0,usb hub,,,estimate,I paid under ₹670 for my usb hub
+V10S0716,purchase,1,0,plush penguin,,,estimate,I paid under $259.99 for my plush penguin
+V10S0717,purchase,1,0,ground turkey,,,estimate,I paid under 116 for my ground turkey
+V10S0718,purchase,1,0,cab ride,,,estimate,I paid under ¥295.99 for my cab ride
+V10S0719,purchase,1,0,peanut brittle,,,estimate,I paid under ¥50 for my peanut brittle
+V10S0720,purchase,1,0,plastic storage bin,,,estimate,I paid under €454.50 for my plastic storage bin
+V10S0721,purchase,1,0,car insurance,,,estimate,I paid under ¥139 for my car insurance
+V10S0722,purchase,1,0,blackout curtains,,,estimate,I paid under ¥44.50 for my blackout curtains
+V10S0723,purchase,1,0,leather belt,,,estimate,I paid under ¥202 for my leather belt
+V10S0724,purchase,1,0,prescription,,,estimate,I paid under €224 for my prescription
+V10S0725,purchase,1,0,seafood linguine,,,estimate,I paid under €22.99 for my seafood linguine
+V10S0726,purchase,1,0,sports bra,,,estimate,I paid under 598.50 for my sports bra
+V10S0727,purchase,1,0,loaded nachos,,,estimate,bought loaded nachos for ¥120.99 give or take
+V10S0728,purchase,1,0,museum admission,,,estimate,bought museum admission for €312.50 give or take
+V10S0729,purchase,1,0,rent,,,estimate,bought rent for ¥664 give or take
+V10S0730,purchase,1,0,asparagus tips,,,estimate,bought asparagus tips for ¥348 give or take
+V10S0731,purchase,1,0,peanut brittle,,,estimate,bought peanut brittle for 442 give or take
+V10S0732,purchase,1,0,music subscription,,,estimate,bought music subscription for £311 give or take
+V10S0733,purchase,1,0,digital game download,,,estimate,bought digital game download for 101.50 give or take
+V10S0734,purchase,1,0,shaving cream,,,estimate,bought shaving cream for ¥438.99 give or take
+V10S0735,purchase,1,0,dog grooming,,,estimate,bought dog grooming for £308.50 give or take
+V10S0736,purchase,1,0,bike lock,,,estimate,bought bike lock for €662 give or take
+V10S0737,purchase,1,0,gel manicure,,,estimate,bought gel manicure for $185 give or take
+V10S0738,purchase,1,0,scented drawer liners,,,estimate,bought scented drawer liners for 264.99 give or take
+V10S0739,purchase,1,0,silk pajamas,,,estimate,bought silk pajamas for €32 give or take
+V10S0740,purchase,1,0,electric kettle,,,estimate,bought electric kettle for 186 give or take
+V10S0741,purchase,1,0,folding ladder,,,estimate,bought folding ladder for 113 give or take
+V10S0742,purchase,1,0,car air freshener,,,estimate,bought car air freshener for $173 give or take
+V10S0743,purchase,1,0,nonstick wok,,,estimate,bought nonstick wok for ¥580.50 give or take
+V10S0744,purchase,1,0,prayer dress,,,estimate,bought prayer dress for $425 give or take
+V10S0745,purchase,1,0,glacier cruise,,,estimate,bought glacier cruise for 448.50 give or take
+V10S0746,purchase,1,0,whale watching tour,,,estimate,bought whale watching tour for 544.50 give or take
+V10S0747,purchase,1,0,bar tab,,,estimate,bought bar tab for $685 give or take
+V10S0748,purchase,1,0,bucket hat,,,estimate,bought bucket hat for $599.99 give or take
+V10S0749,purchase,1,0,stone chip repair,,666,share,Between us we spent 666 on stone chip repair
+V10S0750,purchase,1,0,car air freshener,,460.50,share,Between us we spent £460.50 on car air freshener
+V10S0751,purchase,1,0,audiobook player,,97,share,Between us we spent 97 on audiobook player
+V10S0752,purchase,1,0,catering bill,,684,share,Between us we spent $684 on catering bill
+V10S0753,purchase,1,0,matcha powder,,261,share,Between us we spent 261 on matcha powder
+V10S0754,purchase,1,0,paneer tikka,,273.50,share,Between us we spent £273.50 on paneer tikka
+V10S0755,purchase,1,0,airport pickup,,472,share,Between us we spent ¥472 on airport pickup
+V10S0756,purchase,1,0,latte,,597.50,share,Between us we spent 597.50 on latte
+V10S0757,purchase,1,0,scrub pants,,663,share,Between us we spent 663 on scrub pants
+V10S0758,purchase,1,0,water bottle,,37,share,Between us we spent 37 on water bottle
+V10S0759,purchase,1,0,pizza delivery,,254,share,Between us we spent €254 on pizza delivery
+V10S0760,purchase,1,0,cassette deck,,479,share,Between us we spent ¥479 on cassette deck
+V10S0761,purchase,1,0,running shorts,,519,share,Between us we spent ¥519 on running shorts
+V10S0762,purchase,1,0,mini lemon tarts,,644,share,Between us we spent 644 on mini lemon tarts
+V10S0763,purchase,1,0,ceramic vase,,25.99,share,Between us we spent €25.99 on ceramic vase
+V10S0764,purchase,1,0,calligraphy pens,,124.99,share,Between us we spent ₹124.99 on calligraphy pens
+V10S0765,purchase,1,0,movie tickets,,25,share,Between us we spent 25 on movie tickets
+V10S0766,purchase,1,0,scooter hire,,197.99,share,Between us we spent 197.99 on scooter hire
+V10S0767,purchase,1,0,camera lens cap,,541,share,Between us we spent ₹541 on camera lens cap
+V10S0768,purchase,1,0,first aid kit,,343,share,Between us we spent 343 on first aid kit
+V10S0769,purchase,1,0,hand sanitiser,,689,share,Between us we spent 689 on hand sanitiser
+V10S0770,purchase,1,0,ice cream,,606,share,Between us we spent 606 on ice cream
+V10S0771,purchase,1,0,butter chicken combo,,578,share,our butter chicken combo bill came to 578 and we shared the cost
+V10S0772,purchase,1,0,tracked postage,,666.99,share,our tracked postage bill came to £666.99 and we shared the cost
+V10S0773,purchase,1,0,guitar strings,,201.99,share,our guitar strings bill came to 201.99 and we shared the cost
+V10S0774,purchase,1,0,cargo pants,,65,share,our cargo pants bill came to ₹65 and we shared the cost
+V10S0775,purchase,1,0,lingonberry jam,,327.50,share,our lingonberry jam bill came to ₹327.50 and we shared the cost
+V10S0776,purchase,1,0,data analytics course,,586,share,our data analytics course bill came to €586 and we shared the cost
+V10S0777,purchase,1,0,tent pegs,,228,share,our tent pegs bill came to ₹228 and we shared the cost
+V10S0778,purchase,1,0,snow pants,,60,share,our snow pants bill came to $60 and we shared the cost
+V10S0779,purchase,1,0,admission,,524,share,our admission bill came to ₹524 and we shared the cost
+V10S0780,purchase,1,0,smoked salmon bagel,,252,share,our smoked salmon bagel bill came to 252 and we shared the cost
+V10S0781,purchase,1,0,towing,,628,share,our towing bill came to €628 and we shared the cost
+V10S0782,purchase,1,0,espresso martini,,329,share,our espresso martini bill came to 329 and we shared the cost
+V10S0783,purchase,1,0,electric kettle,,61.50,share,our electric kettle bill came to ¥61.50 and we shared the cost
+V10S0784,purchase,1,0,tip,,323.99,share,our tip bill came to ₹323.99 and we shared the cost
+V10S0785,purchase,1,0,nonstick wok,,179,share,our nonstick wok bill came to ¥179 and we shared the cost
+V10S0786,purchase,1,0,wedding invitations,,188.99,share,our wedding invitations bill came to 188.99 and we shared the cost
+V10S0787,purchase,1,0,train pass,,336,share,our train pass bill came to €336 and we shared the cost
+V10S0788,purchase,1,0,running shoes,,436.50,share,our running shoes bill came to ₹436.50 and we shared the cost
+V10S0789,purchase,1,0,watercolour paints,,549,share,our watercolour paints bill came to $549 and we shared the cost
+V10S0790,purchase,1,0,escape room booking,,572,share,our escape room booking bill came to €572 and we shared the cost
+V10S0791,purchase,1,0,box braids,,466.50,share,our box braids bill came to £466.50 and we shared the cost
+V10S0792,purchase,1,0,piano lessons,,683,share,our piano lessons bill came to 683 and we shared the cost
+V10S0793,purchase,1,0,beef brisket tacos,,563,share,we paid ¥563 for the beef brisket tacos
+V10S0794,purchase,1,0,video streaming subscription,,40,share,we paid $40 for the video streaming subscription
+V10S0795,purchase,1,0,hot chocolate,,409,share,we paid 409 for the hot chocolate
+V10S0796,purchase,1,0,baby formula,,186,share,we paid 186 for the baby formula
+V10S0797,purchase,1,0,scarf,,104.50,share,we paid $104.50 for the scarf
+V10S0798,purchase,1,0,pulled pork sandwich,,661,share,we paid ₹661 for the pulled pork sandwich
+V10S0799,purchase,1,0,polarized sunglasses,,135,share,we paid ¥135 for the polarized sunglasses
+V10S0800,purchase,1,0,AA batteries,,277,share,we paid 277 for the AA batteries
+V10S0801,purchase,1,0,electric toothbrush heads,,68.50,share,we paid 68.50 for the electric toothbrush heads
+V10S0802,purchase,1,0,pizza,,488.99,share,we paid ¥488.99 for the pizza
+V10S0803,purchase,1,0,embroidered kurta,,438.50,share,we paid 438.50 for the embroidered kurta
+V10S0804,purchase,1,0,breakfast sausages,,341.50,share,we paid £341.50 for the breakfast sausages
+V10S0805,purchase,1,0,matcha powder,,605,share,we paid ¥605 for the matcha powder
+V10S0806,purchase,1,0,replacement remote,,359,share,we paid 359 for the replacement remote
+V10S0807,purchase,1,0,eggs benedict,,292.99,share,we paid ¥292.99 for the eggs benedict
+V10S0808,purchase,1,0,sewing kit,,404.99,share,we paid €404.99 for the sewing kit
+V10S0809,purchase,1,0,French dictionary,,219,share,we paid ¥219 for the French dictionary
+V10S0810,purchase,1,0,wall hooks,,168,share,we paid €168 for the wall hooks
+V10S0811,purchase,1,0,pots,,568,share,we paid 568 for the pots
+V10S0812,purchase,1,0,veg momos,,100,share,we paid €100 for the veg momos
+V10S0813,purchase,1,0,earrings,,119,share,we paid ₹119 for the earrings
+V10S0814,purchase,1,0,compressed air duster,,280.50,share,we paid ₹280.50 for the compressed air duster
+V10S0815,purchase,1,0,matcha powder,,161,share,we bought matcha powder for £161 total
+V10S0816,purchase,1,0,anti slip clogs,,176,share,we bought anti slip clogs for 176 total
+V10S0817,purchase,1,0,timing belt replacement,,637,share,we bought timing belt replacement for $637 total
+V10S0818,purchase,1,0,rye sourdough,,348,share,we bought rye sourdough for 348 total
+V10S0819,purchase,1,0,water bottle,,282,share,we bought water bottle for 282 total
+V10S0820,purchase,1,0,clothes drying rack,,425.50,share,we bought clothes drying rack for €425.50 total
+V10S0821,purchase,1,0,black tights,,290,share,we bought black tights for 290 total
+V10S0822,purchase,1,0,park entry,,343.50,share,we bought park entry for $343.50 total
+V10S0823,purchase,1,0,lawn mowing,,539.50,share,we bought lawn mowing for €539.50 total
+V10S0824,purchase,1,0,spiral binding,,678.99,share,we bought spiral binding for ₹678.99 total
+V10S0825,purchase,1,0,prepaid SIM card,,517,share,we bought prepaid SIM card for 517 total
+V10S0826,purchase,1,0,web hosting,,499.50,share,we bought web hosting for ₹499.50 total
+V10S0827,purchase,1,0,premium petrol,,254,share,we bought premium petrol for €254 total
+V10S0828,purchase,1,0,sleeper berth,,102,share,we bought sleeper berth for €102 total
+V10S0829,purchase,1,0,magazine subscription,,624.99,share,we bought magazine subscription for $624.99 total
+V10S0830,purchase,1,0,music subscription,,643.50,share,we bought music subscription for 643.50 total
+V10S0831,purchase,1,0,baby formula,,679,share,we bought baby formula for 679 total
+V10S0832,purchase,1,0,tofu poke bowl,,112,share,we bought tofu poke bowl for 112 total
+V10S0833,purchase,1,0,flea treatment,,270,share,we bought flea treatment for £270 total
+V10S0834,purchase,1,0,retractable leash,,642.99,share,we bought retractable leash for 642.99 total
+V10S0835,purchase,1,0,bouquet of tulips,,208,share,we bought bouquet of tulips for 208 total
+V10S0836,purchase,1,0,theory test,,215.50,share,we bought theory test for €215.50 total
+V10S0837,purchase,1,0,printing,,654,share,"including everyone, printing was £654 altogether"
+V10S0838,purchase,1,0,plastic storage bin,,657.50,share,"including everyone, plastic storage bin was ₹657.50 altogether"
+V10S0839,purchase,1,0,chocolate hazelnut spread,,565,share,"including everyone, chocolate hazelnut spread was £565 altogether"
+V10S0840,purchase,1,0,milk,,671.50,share,"including everyone, milk was 671.50 altogether"
+V10S0841,purchase,1,0,bamboo cutting board,,468,share,"including everyone, bamboo cutting board was £468 altogether"
+V10S0842,purchase,1,0,falafel wrap,,549.99,share,"including everyone, falafel wrap was ¥549.99 altogether"
+V10S0843,purchase,1,0,fast charger,,241,share,"including everyone, fast charger was €241 altogether"
+V10S0844,purchase,1,0,tofu poke bowl,,686,share,"including everyone, tofu poke bowl was $686 altogether"
+V10S0845,purchase,1,0,toast,,411,share,"including everyone, toast was ₹411 altogether"
+V10S0846,purchase,1,0,shampoo,,212,share,"including everyone, shampoo was ₹212 altogether"
+V10S0847,purchase,1,0,jollof rice,,578,share,"including everyone, jollof rice was 578 altogether"
+V10S0848,purchase,1,0,chewing gum,,334,share,"including everyone, chewing gum was 334 altogether"
+V10S0849,purchase,1,0,laundry,,287.50,share,"including everyone, laundry was 287.50 altogether"
+V10S0850,purchase,1,0,sandwich,,200,share,"including everyone, sandwich was €200 altogether"
+V10S0851,purchase,1,0,rye sourdough,,93.99,share,"including everyone, rye sourdough was 93.99 altogether"
+V10S0852,purchase,1,0,wireless mouse,,646,share,"including everyone, wireless mouse was 646 altogether"
+V10S0853,purchase,1,0,mustard oil,,303.99,share,"including everyone, mustard oil was £303.99 altogether"
+V10S0854,purchase,1,0,vet bill,,452,share,"including everyone, vet bill was $452 altogether"
+V10S0855,purchase,1,0,crystal wine glasses,,500.50,share,"including everyone, crystal wine glasses was ¥500.50 altogether"
+V10S0856,purchase,1,0,retractable leash,,61.50,share,"including everyone, retractable leash was ¥61.50 altogether"
+V10S0857,purchase,1,0,cab ride,,168,share,"including everyone, cab ride was 168 altogether"
+V10S0858,purchase,1,0,water,,32.99,share,"including everyone, water was €32.99 altogether"
+V10S0859,purchase,1,0,replacement laptop battery,,207,share,"split the cost of replacement laptop battery with a friend, total was €207"
+V10S0860,purchase,1,0,eyebrow threading,,75,share,"split the cost of eyebrow threading with a friend, total was $75"
+V10S0861,purchase,1,0,key cutting,,405,share,"split the cost of key cutting with a friend, total was ₹405"
+V10S0862,purchase,1,0,weighted blanket,,170,share,"split the cost of weighted blanket with a friend, total was £170"
+V10S0863,purchase,1,0,black tights,,115,share,"split the cost of black tights with a friend, total was 115"
+V10S0864,purchase,1,0,duvet cover,,436,share,"split the cost of duvet cover with a friend, total was €436"
+V10S0865,purchase,1,0,chicken caesar salad,,433,share,"split the cost of chicken caesar salad with a friend, total was 433"
+V10S0866,purchase,1,0,books,,24,share,"split the cost of books with a friend, total was 24"
+V10S0867,purchase,1,0,annual domain renewal,,423,share,"split the cost of annual domain renewal with a friend, total was ¥423"
+V10S0868,purchase,1,0,football jerseys,,145.50,share,"split the cost of football jerseys with a friend, total was ¥145.50"
+V10S0869,purchase,1,0,pumpkin spice latte,,370.99,share,"split the cost of pumpkin spice latte with a friend, total was €370.99"
+V10S0870,purchase,1,0,cotton saree,,629,share,"split the cost of cotton saree with a friend, total was 629"
+V10S0871,purchase,1,0,sneaker cleaning,,599,share,"split the cost of sneaker cleaning with a friend, total was £599"
+V10S0872,purchase,1,0,desk chair,,366,share,"split the cost of desk chair with a friend, total was 366"
+V10S0873,purchase,1,0,butter chicken combo,,373,share,"split the cost of butter chicken combo with a friend, total was 373"
+V10S0874,purchase,1,0,olive oil,,174.99,share,"split the cost of olive oil with a friend, total was $174.99"
+V10S0875,purchase,1,0,pet transport,,202.50,share,"split the cost of pet transport with a friend, total was 202.50"
+V10S0876,purchase,1,0,milk,,464.99,share,"split the cost of milk with a friend, total was 464.99"
+V10S0877,purchase,1,0,bookshelf brackets,,69,share,"split the cost of bookshelf brackets with a friend, total was ¥69"
+V10S0878,purchase,1,0,microfiber towels,,127.50,share,"split the cost of microfiber towels with a friend, total was 127.50"
+V10S0879,purchase,1,0,airport shuttle,,178.99,share,"split the cost of airport shuttle with a friend, total was 178.99"
+V10S0880,purchase,1,0,pulled pork sandwich,,186,share,"split the cost of pulled pork sandwich with a friend, total was $186"
+V10S0881,purchase,1,0,printing,,301,share,we spent a total of $301 for printing on the way home
+V10S0882,purchase,1,0,French dictionary,,156,share,we spent a total of $156 for French dictionary on the way home
+V10S0883,purchase,1,0,running shorts,,114,share,we spent a total of ¥114 for running shorts on the way home
+V10S0884,purchase,1,0,hotel room,,42,share,we spent a total of 42 for hotel room on the way home
+V10S0885,purchase,1,0,luggage storage,,107.50,share,we spent a total of 107.50 for luggage storage on the way home
+V10S0886,purchase,1,0,hand blender,,653.50,share,we spent a total of €653.50 for hand blender on the way home
+V10S0887,purchase,1,0,film camera,,259,share,we spent a total of €259 for film camera on the way home
+V10S0888,purchase,1,0,climbing chalk,,483.99,share,we spent a total of 483.99 for climbing chalk on the way home
+V10S0889,purchase,1,0,ground turkey,,625.99,share,we spent a total of €625.99 for ground turkey on the way home
+V10S0890,purchase,1,0,cinnamon roll,,480,share,we spent a total of £480 for cinnamon roll on the way home
+V10S0891,purchase,1,0,prepaid SIM card,,518,share,we spent a total of 518 for prepaid SIM card on the way home
+V10S0892,purchase,1,0,antivirus license,,684.99,share,we spent a total of €684.99 for antivirus license on the way home
+V10S0893,purchase,1,0,cordless drill,,106,share,we spent a total of ¥106 for cordless drill on the way home
+V10S0894,purchase,1,0,toothpaste,,568,share,we spent a total of ₹568 for toothpaste on the way home
+V10S0895,purchase,1,0,sparkling mineral water,,281.50,share,we spent a total of £281.50 for sparkling mineral water on the way home
+V10S0896,purchase,1,0,maid of honor dress,,143,share,we spent a total of $143 for maid of honor dress on the way home
+V10S0897,purchase,1,0,park entry,,484.99,share,we spent a total of $484.99 for park entry on the way home
+V10S0898,purchase,1,0,instant rice bowls,,61.99,share,we spent a total of $61.99 for instant rice bowls on the way home
+V10S0899,purchase,1,0,polarized sunglasses,,340,share,we spent a total of 340 for polarized sunglasses on the way home
+V10S0900,purchase,1,0,chess board,,199,share,we spent a total of 199 for chess board on the way home
+V10S0901,purchase,1,0,sea salt flakes,,365,share,we spent a total of £365 for sea salt flakes on the way home
+V10S0902,purchase,1,0,dried mango slices,,114.99,share,we spent a total of ¥114.99 for dried mango slices on the way home
+V10S0903,purchase,1,0,heating bill,,436.50,share,the heating bill cost us $436.50 all in
+V10S0904,purchase,1,0,course fee,,72,share,the course fee cost us €72 all in
+V10S0905,purchase,1,0,train pass,,547,share,the train pass cost us $547 all in
+V10S0906,purchase,1,0,seat selection,,278.99,share,the seat selection cost us €278.99 all in
+V10S0907,purchase,1,0,software license,,486,share,the software license cost us $486 all in
+V10S0908,purchase,1,0,bouquet of tulips,,487,share,the bouquet of tulips cost us 487 all in
+V10S0909,purchase,1,0,football jerseys,,590.50,share,the football jerseys cost us $590.50 all in
+V10S0910,purchase,1,0,fast charger,,112,share,the fast charger cost us 112 all in
+V10S0911,purchase,1,0,physio session,,116,share,the physio session cost us 116 all in
+V10S0912,purchase,1,0,bar tab,,648.99,share,the bar tab cost us 648.99 all in
+V10S0913,purchase,1,0,sandals,,307,share,the sandals cost us $307 all in
+V10S0914,purchase,1,0,maple syrup,,571.99,share,the maple syrup cost us 571.99 all in
+V10S0915,purchase,1,0,photo restoration,,50.50,share,the photo restoration cost us 50.50 all in
+V10S0916,purchase,1,0,leather belt,,436,share,the leather belt cost us ₹436 all in
+V10S0917,purchase,1,0,crossbody bag,,581.99,share,the crossbody bag cost us £581.99 all in
+V10S0918,purchase,1,0,internet bill,,233.99,share,the internet bill cost us $233.99 all in
+V10S0919,purchase,1,0,latte,,640,share,the latte cost us €640 all in
+V10S0920,purchase,1,0,chicken caesar salad,,130.50,share,the chicken caesar salad cost us 130.50 all in
+V10S0921,purchase,1,0,bathroom tiles,,564,share,the bathroom tiles cost us ₹564 all in
+V10S0922,purchase,1,0,swedish massage,,509.99,share,the swedish massage cost us €509.99 all in
+V10S0923,purchase,1,0,ceramic vase,,210,share,the ceramic vase cost us 210 all in
+V10S0924,purchase,1,0,plastic storage bin,,651,share,the plastic storage bin cost us ¥651 all in
+V10S0925,purchase,1,0,flowers,234,1101,share,we spent 1101 on flowers of which I covered 234
+V10S0926,purchase,1,0,unsalted butter,237.99,883,share,we spent ¥883 on unsalted butter of which I covered ¥237.99
+V10S0927,purchase,1,0,music subscription,52.99,1369,share,we spent 1369 on music subscription of which I covered 52.99
+V10S0928,purchase,1,0,stainless steel pressure cooker,434.50,1323,share,we spent $1323 on stainless steel pressure cooker of which I covered $434.50
+V10S0929,purchase,1,0,jumbo shrimp,145,1401,share,we spent 1401 on jumbo shrimp of which I covered 145
+V10S0930,purchase,1,0,bike tune up,318,1407,share,we spent ₹1407 on bike tune up of which I covered ₹318
+V10S0931,purchase,1,0,running shorts,656,1602,share,we spent £1602 on running shorts of which I covered £656
+V10S0932,purchase,1,0,chicken shawarma plate,440,878,share,we spent 878 on chicken shawarma plate of which I covered 440
+V10S0933,purchase,1,0,scented drawer liners,91,863,share,we spent $863 on scented drawer liners of which I covered $91
+V10S0934,purchase,1,0,airport transfer,524,1063,share,we spent ₹1063 on airport transfer of which I covered ₹524
+V10S0935,purchase,1,0,smoked salmon bagel,55,852,share,we spent €852 on smoked salmon bagel of which I covered €55
+V10S0936,purchase,1,0,water bottle,160,771,share,we spent ₹771 on water bottle of which I covered ₹160
+V10S0937,purchase,1,0,chicken fried rice,167,1017,share,we spent ¥1017 on chicken fried rice of which I covered ¥167
+V10S0938,purchase,1,0,black beans,294.50,1697,share,we spent ₹1697 on black beans of which I covered ₹294.50
+V10S0939,purchase,1,0,plantain chips,166.50,1797,share,we spent 1797 on plantain chips of which I covered 166.50
+V10S0940,purchase,1,0,wash and fold,480.50,1406,share,we spent 1406 on wash and fold of which I covered 480.50
+V10S0941,purchase,1,0,theory test,223,1557,share,we spent €1557 on theory test of which I covered €223
+V10S0942,purchase,1,0,bike repairs,558.99,1652,share,we spent 1652 on bike repairs of which I covered 558.99
+V10S0943,purchase,1,0,web hosting,634,1254,share,we spent £1254 on web hosting of which I covered £634
+V10S0944,purchase,1,0,mushroom risotto,356.99,1165,share,we spent $1165 on mushroom risotto of which I covered $356.99
+V10S0945,purchase,1,0,Home Bargains,269.99,888,share,we spent ¥888 on Home Bargains of which I covered ¥269.99
+V10S0946,purchase,1,0,car repairs,414.50,1734,share,we spent 1734 on car repairs of which I covered 414.50
+V10S0947,purchase,1,0,tinned sardines,420,881,share,tinned sardines came to 881 in total and my share was 420
+V10S0948,purchase,1,0,frozen coffee,60,1231,share,frozen coffee came to ₹1231 in total and my share was ₹60
+V10S0949,purchase,1,0,refurbished MacBook Air,427,923,share,refurbished MacBook Air came to ₹923 in total and my share was ₹427
+V10S0950,purchase,1,0,prescription,303.99,1612,share,prescription came to €1612 in total and my share was €303.99
+V10S0951,purchase,1,0,studded dog collar,25,1641,share,studded dog collar came to 1641 in total and my share was 25
+V10S0952,purchase,1,0,potting soil,366,1198,share,potting soil came to 1198 in total and my share was 366
+V10S0953,purchase,1,0,graphics tablet,642,798,share,graphics tablet came to €798 in total and my share was €642
+V10S0954,purchase,1,0,charger,523.50,1257,share,charger came to $1257 in total and my share was $523.50
+V10S0955,purchase,1,0,data analytics course,173.99,1063,share,data analytics course came to 1063 in total and my share was 173.99
+V10S0956,purchase,1,0,murder mystery novel,93,1468,share,murder mystery novel came to $1468 in total and my share was $93
+V10S0957,purchase,1,0,shampoo,375,871,share,shampoo came to 871 in total and my share was 375
+V10S0958,purchase,1,0,portable projector,112,1368,share,portable projector came to ₹1368 in total and my share was ₹112
+V10S0959,purchase,1,0,replacement remote,339.99,774,share,replacement remote came to ₹774 in total and my share was ₹339.99
+V10S0960,purchase,1,0,airport shuttle,277.99,1727,share,airport shuttle came to ₹1727 in total and my share was ₹277.99
+V10S0961,purchase,1,0,PlayStation controller,189,1406,share,PlayStation controller came to 1406 in total and my share was 189
+V10S0962,purchase,1,0,flights to Berlin,76,862,share,flights to Berlin came to $862 in total and my share was $76
+V10S0963,purchase,1,0,blood pressure monitor,585.99,776,share,blood pressure monitor came to $776 in total and my share was $585.99
+V10S0964,purchase,1,0,smart watch,463.50,1019,share,smart watch came to €1019 in total and my share was €463.50
+V10S0965,purchase,1,0,duvet cover,529.50,1525,share,duvet cover came to ₹1525 in total and my share was ₹529.50
+V10S0966,purchase,1,0,bowling tickets,542,1527,share,bowling tickets came to 1527 in total and my share was 542
+V10S0967,purchase,1,0,frozen blueberries,153,1393,share,frozen blueberries came to 1393 in total and my share was 153
+V10S0968,purchase,1,0,seat selection,257.50,1379,share,seat selection came to 1379 in total and my share was 257.50
+V10S0969,purchase,1,0,tea,88.99,1053,share,I chipped in on the £1053 tea bill and paid £88.99
+V10S0970,purchase,1,0,whey protein powder,471.50,1573,share,I chipped in on the 1573 whey protein powder bill and paid 471.50
+V10S0971,purchase,1,0,flights to Berlin,45.99,1278,share,I chipped in on the ¥1278 flights to Berlin bill and paid ¥45.99
+V10S0972,purchase,1,0,road bike,300,758,share,I chipped in on the 758 road bike bill and paid 300
+V10S0973,purchase,1,0,refurbished MacBook Air,672,1380,share,I chipped in on the 1380 refurbished MacBook Air bill and paid 672
+V10S0974,purchase,1,0,hot chocolate,303,1230,share,I chipped in on the 1230 hot chocolate bill and paid 303
+V10S0975,purchase,1,0,wireless earbuds,396,1768,share,I chipped in on the 1768 wireless earbuds bill and paid 396
+V10S0976,purchase,1,0,iced americano,75.99,1036,share,I chipped in on the €1036 iced americano bill and paid €75.99
+V10S0977,purchase,1,0,house key,588,1226,share,I chipped in on the $1226 house key bill and paid $588
+V10S0978,purchase,1,0,earphnes,61.50,1023,share,I chipped in on the £1023 earphnes bill and paid £61.50
+V10S0979,purchase,1,0,glass coffee table,476.99,917,share,I chipped in on the ₹917 glass coffee table bill and paid ₹476.99
+V10S0980,purchase,1,0,printing,316.99,1238,share,I chipped in on the £1238 printing bill and paid £316.99
+V10S0981,purchase,1,0,carving knife,562.99,1759,share,I chipped in on the 1759 carving knife bill and paid 562.99
+V10S0982,purchase,1,0,telephoto lens,470.50,1015,share,I chipped in on the 1015 telephoto lens bill and paid 470.50
+V10S0983,purchase,1,0,cashmere scarf,394,1527,share,I chipped in on the $1527 cashmere scarf bill and paid $394
+V10S0984,purchase,1,0,baby formula,258.50,1651,share,I chipped in on the 1651 baby formula bill and paid 258.50
+V10S0985,purchase,1,0,baseball cards,182.50,1535,share,I chipped in on the 1535 baseball cards bill and paid 182.50
+V10S0986,purchase,1,0,printer paper,251.99,735,share,I chipped in on the ₹735 printer paper bill and paid ₹251.99
+V10S0987,purchase,1,0,bowling tickets,211,729,share,I chipped in on the ₹729 bowling tickets bill and paid ₹211
+V10S0988,purchase,1,0,guitar lessons,657,1792,share,I chipped in on the ¥1792 guitar lessons bill and paid ¥657
+V10S0989,purchase,1,0,fleece slippers,416,1734,share,I chipped in on the ₹1734 fleece slippers bill and paid ₹416
+V10S0990,purchase,1,0,electricity bill,652,1770,share,I chipped in on the 1770 electricity bill bill and paid 652
+V10S0991,purchase,1,0,usb hub,462,1406,share,i put 462 towards our 1406 usb hub tab
+V10S0992,purchase,1,0,baggage,200,1773,share,i put $200 towards our $1773 baggage tab
+V10S0993,purchase,1,0,whole grain tortillas,633,1480,share,i put $633 towards our $1480 whole grain tortillas tab
+V10S0994,purchase,1,0,swimming lessons,311,1162,share,i put 311 towards our 1162 swimming lessons tab
+V10S0995,purchase,1,0,raincoat,567,1723,share,i put ₹567 towards our ₹1723 raincoat tab
+V10S0996,purchase,1,0,piano lessons,516,726,share,i put 516 towards our 726 piano lessons tab
+V10S0997,purchase,1,0,down vest,348,1022,share,i put ¥348 towards our ¥1022 down vest tab
+V10S0998,purchase,1,0,microfiber towels,532.50,1045,share,i put £532.50 towards our £1045 microfiber towels tab
+V10S0999,purchase,1,0,clothes drying rack,162,773,share,i put 162 towards our 773 clothes drying rack tab
+V10S1000,purchase,1,0,glacier cruise,687,921,share,i put 687 towards our 921 glacier cruise tab
+V10S1001,purchase,1,0,child seat rental,473.50,1095,share,i put 473.50 towards our 1095 child seat rental tab
+V10S1002,purchase,1,0,childcare,192,1419,share,i put €192 towards our €1419 childcare tab
+V10S1003,purchase,1,0,driving lesson,576,949,share,i put €576 towards our €949 driving lesson tab
+V10S1004,purchase,1,0,external hard drive,192,923,share,i put ¥192 towards our ¥923 external hard drive tab
+V10S1005,purchase,1,0,blackout curtains,298,1494,share,i put 298 towards our 1494 blackout curtains tab
+V10S1006,purchase,1,0,sunglasses,677,1139,share,i put 677 towards our 1139 sunglasses tab
+V10S1007,purchase,1,0,scale and polish,218.99,1562,share,i put ¥218.99 towards our ¥1562 scale and polish tab
+V10S1008,purchase,1,0,anti slip clogs,499.99,1134,share,i put €499.99 towards our €1134 anti slip clogs tab
+V10S1009,purchase,1,0,mustard oil,448,715,share,i put £448 towards our £715 mustard oil tab
+V10S1010,purchase,1,0,suit alterations,672,1298,share,i put $672 towards our $1298 suit alterations tab
+V10S1011,purchase,1,0,petrol,92,1419,share,i put 92 towards our 1419 petrol tab
+V10S1012,purchase,1,0,toner,144,1154,share,i put 144 towards our 1154 toner tab
+V10S1013,purchase,1,0,burger,484.99,1383,share,my part of burger was £484.99 out of £1383
+V10S1014,purchase,1,0,almond flour,422,938,share,my part of almond flour was ¥422 out of ¥938
+V10S1015,purchase,1,0,handwoven rug,617,1403,share,my part of handwoven rug was ₹617 out of ₹1403
+V10S1016,purchase,1,0,rubber gloves,395.99,1025,share,my part of rubber gloves was ₹395.99 out of ₹1025
+V10S1017,purchase,1,0,beard trim,205,895,share,my part of beard trim was 205 out of 895
+V10S1018,purchase,1,0,tax preparation,639,1799,share,my part of tax preparation was 639 out of 1799
+V10S1019,purchase,1,0,merino wool socks,591.50,1163,share,my part of merino wool socks was €591.50 out of €1163
+V10S1020,purchase,1,0,apricot jam,94,1147,share,my part of apricot jam was £94 out of £1147
+V10S1021,purchase,1,0,electricity bill,484,1491,share,my part of electricity bill was €484 out of €1491
+V10S1022,purchase,1,0,ceramic incense holder,179,1261,share,my part of ceramic incense holder was ₹179 out of ₹1261
+V10S1023,purchase,1,0,flea treatment,430.99,1130,share,my part of flea treatment was $430.99 out of $1130
+V10S1024,purchase,1,0,electric kettle,687.99,1671,share,my part of electric kettle was 687.99 out of 1671
+V10S1025,purchase,1,0,whale watching tour,306.99,1585,share,my part of whale watching tour was ¥306.99 out of ¥1585
+V10S1026,purchase,1,0,falafel wrap,360,1730,share,my part of falafel wrap was £360 out of £1730
+V10S1027,purchase,1,0,pumpkin spice latte,326,1568,share,my part of pumpkin spice latte was ¥326 out of ¥1568
+V10S1028,purchase,1,0,sweet potato puree,332.50,1296,share,my part of sweet potato puree was 332.50 out of 1296
+V10S1029,purchase,1,0,guitar lesson,364,1674,share,my part of guitar lesson was 364 out of 1674
+V10S1030,purchase,1,0,sleeper berth,603.99,1130,share,my part of sleeper berth was $603.99 out of $1130
+V10S1031,purchase,1,0,massage,237.50,1013,share,my part of massage was 237.50 out of 1013
+V10S1032,purchase,1,0,valet parking,614,1619,share,my part of valet parking was $614 out of $1619
+V10S1033,purchase,1,0,swimming lessons,285,1625,share,my part of swimming lessons was 285 out of 1625
+V10S1034,purchase,1,0,sea salt flakes,582.99,1785,share,my part of sea salt flakes was 582.99 out of 1785
+V10S1035,purchase,1,1,free range eggs,76,,clear,finally bought myself a new free range eggs at Skyline for 76
+V10S1036,purchase,1,1,sushi,247.50,,clear,finally bought myself a new sushi at Lakeside for ¥247.50
+V10S1037,purchase,1,1,boba,569.99,,clear,finally bought myself a new boba at Juniper for ¥569.99
+V10S1038,purchase,1,1,chicken caesar salad,178,,clear,finally bought myself a new chicken caesar salad at Fernbank for 178
+V10S1039,purchase,1,1,printing,639.99,,clear,finally bought myself a new printing at Westport for $639.99
+V10S1040,purchase,1,1,root canal treatment,594.50,,clear,finally bought myself a new root canal treatment at Westport for ₹594.50
+V10S1041,purchase,1,1,smart light bulbs,365,,clear,finally bought myself a new smart light bulbs at Oakwell for £365
+V10S1042,purchase,1,1,black forest ham,136,,clear,finally bought myself a new black forest ham at Fernbank for 136
+V10S1043,purchase,1,1,climbing chalk,673,,clear,finally bought myself a new climbing chalk at Westport for £673
+V10S1044,purchase,1,1,snacks,550.50,,clear,finally bought myself a new snacks at Fernbank for ₹550.50
+V10S1045,purchase,1,1,sushi platter,689,,clear,finally bought myself a new sushi platter at Oakwell for 689
+V10S1046,purchase,1,1,hostel bed,485,,clear,finally bought myself a new hostel bed at Oakwell for 485
+V10S1047,purchase,1,1,flights to Berlin,50.50,,clear,finally bought myself a new flights to Berlin at Juniper for 50.50
+V10S1048,purchase,1,1,toll,673,,clear,finally bought myself a new toll at Westport for €673
+V10S1049,purchase,1,1,earphnes,590.50,,clear,finally bought myself a new earphnes at Lakeside for £590.50
+V10S1050,purchase,1,1,weatherproof extension cord,345.50,,clear,finally bought myself a new weatherproof extension cord at Fernbank for $345.50
+V10S1051,purchase,1,1,dishwasher tablets,526.99,,clear,finally bought myself a new dishwasher tablets at Skyline for £526.99
+V10S1052,purchase,1,1,webcam,486,,clear,finally bought myself a new webcam at Juniper for ¥486
+V10S1053,purchase,1,1,desk lamp,53.99,,clear,finally bought myself a new desk lamp at Skyline for 53.99
+V10S1054,purchase,1,1,espresso martini,453.50,,clear,finally bought myself a new espresso martini at Lakeside for 453.50
+V10S1055,purchase,1,1,plantain chips,218.50,,clear,finally bought myself a new plantain chips at Fernbank for €218.50
+V10S1056,purchase,1,1,smoked salmon bagel,186.50,,clear,finally bought myself a new smoked salmon bagel at Lakeside for 186.50
+V10S1057,purchase,1,1,dim sum,480.50,,clear,I spent ₹480.50 at Westport on a dim sum and was happy with it.
+V10S1058,purchase,1,1,Pizza,632,,clear,I spent ₹632 at Fernbank on a Pizza and was happy with it.
+V10S1059,purchase,1,1,backstage pass,148,,clear,I spent £148 at Skyline on a backstage pass and was happy with it.
+V10S1060,purchase,1,1,wood stain,50,,clear,I spent 50 at Skyline on a wood stain and was happy with it.
+V10S1061,purchase,1,1,plush penguin,285,,clear,I spent £285 at Skyline on a plush penguin and was happy with it.
+V10S1062,purchase,1,1,swim cap,78,,clear,I spent ₹78 at Fernbank on a swim cap and was happy with it.
+V10S1063,purchase,1,1,wheelchair rental,624.50,,clear,I spent 624.50 at Fernbank on a wheelchair rental and was happy with it.
+V10S1064,purchase,1,1,cinnamon buns,668.50,,clear,I spent 668.50 at Juniper on a cinnamon buns and was happy with it.
+V10S1065,purchase,1,1,car insurance,446,,clear,I spent ¥446 at Fernbank on a car insurance and was happy with it.
+V10S1066,purchase,1,1,bagel seasoning,647,,clear,I spent ¥647 at Skyline on a bagel seasoning and was happy with it.
+V10S1067,purchase,1,1,guitar lesson,573,,clear,I spent €573 at Juniper on a guitar lesson and was happy with it.
+V10S1068,purchase,1,1,flea treatment,650,,clear,I spent €650 at Juniper on a flea treatment and was happy with it.
+V10S1069,purchase,1,1,denim jacket,269,,clear,I spent £269 at Westport on a denim jacket and was happy with it.
+V10S1070,purchase,1,1,mulled wine,331,,clear,I spent 331 at Skyline on a mulled wine and was happy with it.
+V10S1071,purchase,1,1,catering bill,42,,clear,I spent ¥42 at Oakwell on a catering bill and was happy with it.
+V10S1072,purchase,1,1,sea salt flakes,615,,clear,I spent $615 at Oakwell on a sea salt flakes and was happy with it.
+V10S1073,purchase,1,1,compressed air duster,368.50,,clear,I spent 368.50 at Oakwell on a compressed air duster and was happy with it.
+V10S1074,purchase,1,1,lock replacement,165.50,,clear,I spent $165.50 at Fernbank on a lock replacement and was happy with it.
+V10S1075,purchase,1,1,haircut,594.99,,clear,I spent ₹594.99 at Westport on a haircut and was happy with it.
+V10S1076,purchase,1,1,lounge access,33,,clear,I spent 33 at Fernbank on a lounge access and was happy with it.
+V10S1077,purchase,1,1,camping permit,246,,clear,I spent ₹246 at Westport on a camping permit and was happy with it.
+V10S1078,purchase,1,1,swimming lessons,630.50,,clear,I spent 630.50 at Fernbank on a swimming lessons and was happy with it.
+V10S1079,purchase,1,1,stone chip repair,498,,clear,stopped in at Juniper and paid ¥498 for stone chip repair
+V10S1080,purchase,1,1,fast charger,99.50,,clear,stopped in at Westport and paid $99.50 for fast charger
+V10S1081,purchase,1,1,wifi router,563.99,,clear,stopped in at Oakwell and paid 563.99 for wifi router
+V10S1082,purchase,1,1,solar phone charger,167,,clear,stopped in at Skyline and paid €167 for solar phone charger
+V10S1083,purchase,1,1,wireless mouse,667.99,,clear,stopped in at Westport and paid 667.99 for wireless mouse
+V10S1084,purchase,1,1,sewing kit,462,,clear,stopped in at Oakwell and paid $462 for sewing kit
+V10S1085,purchase,1,1,cold brew concentrate,368,,clear,stopped in at Fernbank and paid £368 for cold brew concentrate
+V10S1086,purchase,1,1,park entry,511,,clear,stopped in at Skyline and paid ₹511 for park entry
+V10S1087,purchase,1,1,clothes drying rack,232,,clear,stopped in at Lakeside and paid 232 for clothes drying rack
+V10S1088,purchase,1,1,high waisted jeans,258,,clear,stopped in at Fernbank and paid ₹258 for high waisted jeans
+V10S1089,purchase,1,1,running shoes,44,,clear,stopped in at Juniper and paid ₹44 for running shoes
+V10S1090,purchase,1,1,data analytics course,232.50,,clear,stopped in at Lakeside and paid €232.50 for data analytics course
+V10S1091,purchase,1,1,weatherproof extension cord,408.50,,clear,stopped in at Westport and paid $408.50 for weatherproof extension cord
+V10S1092,purchase,1,1,cargo pants,653,,clear,stopped in at Juniper and paid €653 for cargo pants
+V10S1093,purchase,1,1,child seat rental,200,,clear,stopped in at Oakwell and paid £200 for child seat rental
+V10S1094,purchase,1,1,screen replacement,552,,clear,stopped in at Lakeside and paid £552 for screen replacement
+V10S1095,purchase,1,1,railcard,33.50,,clear,stopped in at Oakwell and paid 33.50 for railcard
+V10S1096,purchase,1,1,bath mat,186.50,,clear,stopped in at Westport and paid 186.50 for bath mat
+V10S1097,purchase,1,1,studded dog collar,556,,clear,stopped in at Oakwell and paid $556 for studded dog collar
+V10S1098,purchase,1,1,train ticket,406,,clear,stopped in at Westport and paid 406 for train ticket
+V10S1099,purchase,1,1,toner,128,,clear,stopped in at Fernbank and paid ¥128 for toner
+V10S1100,purchase,1,1,baby gate,642.50,,clear,stopped in at Fernbank and paid 642.50 for baby gate
+V10S1101,purchase,1,1,eye exam,201,,clear,Got a eye exam through Oakwell. It set me back $201.
+V10S1102,purchase,1,1,pizza delivery,60,,clear,Got a pizza delivery through Skyline. It set me back £60.
+V10S1103,purchase,1,1,root canal treatment,651.50,,clear,Got a root canal treatment through Westport. It set me back ₹651.50.
+V10S1104,purchase,1,1,dry shampoo,538,,clear,Got a dry shampoo through Skyline. It set me back €538.
+V10S1105,purchase,1,1,cat litter,225.99,,clear,Got a cat litter through Westport. It set me back $225.99.
+V10S1106,purchase,1,1,babysitting,462,,clear,Got a babysitting through Oakwell. It set me back 462.
+V10S1107,purchase,1,1,peanut brittle,387,,clear,Got a peanut brittle through Westport. It set me back €387.
+V10S1108,purchase,1,1,cab ride,353,,clear,Got a cab ride through Skyline. It set me back ¥353.
+V10S1109,purchase,1,1,citronella candles,153,,clear,Got a citronella candles through Fernbank. It set me back 153.
+V10S1110,purchase,1,1,priority boarding,170.50,,clear,Got a priority boarding through Fernbank. It set me back €170.50.
+V10S1111,purchase,1,1,bowling tickets,94.50,,clear,Got a bowling tickets through Lakeside. It set me back ₹94.50.
+V10S1112,purchase,1,1,sunscreen,364,,clear,Got a sunscreen through Lakeside. It set me back €364.
+V10S1113,purchase,1,1,window washing,642,,clear,Got a window washing through Westport. It set me back 642.
+V10S1114,purchase,1,1,apple cider vinegar,22.50,,clear,Got a apple cider vinegar through Lakeside. It set me back 22.50.
+V10S1115,purchase,1,1,wireless charging pad,176,,clear,Got a wireless charging pad through Oakwell. It set me back £176.
+V10S1116,purchase,1,1,dog grooming,634,,clear,Got a dog grooming through Fernbank. It set me back ¥634.
+V10S1117,purchase,1,1,batik shirt,46.50,,clear,Got a batik shirt through Oakwell. It set me back $46.50.
+V10S1118,purchase,1,1,electricity,361,,clear,Got a electricity through Fernbank. It set me back £361.
+V10S1119,purchase,1,1,pad thai,627.99,,clear,Got a pad thai through Westport. It set me back 627.99.
+V10S1120,purchase,1,1,polarized sunglasses,613.50,,clear,Got a polarized sunglasses through Lakeside. It set me back ₹613.50.
+V10S1121,purchase,1,1,running shorts,98.99,,clear,Got a running shorts through Lakeside. It set me back $98.99.
+V10S1122,purchase,1,1,Tesco Extra,503.50,,clear,Got a Tesco Extra through Fernbank. It set me back 503.50.
+V10S1123,purchase,1,1,pad thai,205,,clear,My pad thai cost me ¥205 from Westport.
+V10S1124,purchase,1,1,compression stockings,275,,clear,My compression stockings cost me ₹275 from Skyline.
+V10S1125,purchase,1,1,tofu poke bowl,65.50,,clear,My tofu poke bowl cost me 65.50 from Oakwell.
+V10S1126,purchase,1,1,chino shorts,275,,clear,My chino shorts cost me ₹275 from Fernbank.
+V10S1127,purchase,1,1,packing tape,313,,clear,My packing tape cost me 313 from Skyline.
+V10S1128,purchase,1,1,plumbing,494,,clear,My plumbing cost me €494 from Juniper.
+V10S1129,purchase,1,1,rent,645,,clear,My rent cost me 645 from Juniper.
+V10S1130,purchase,1,1,cordless drill,201,,clear,My cordless drill cost me £201 from Fernbank.
+V10S1131,purchase,1,1,movie rental,220,,clear,My movie rental cost me 220 from Skyline.
+V10S1132,purchase,1,1,laundry pickup,444,,clear,My laundry pickup cost me ¥444 from Skyline.
+V10S1133,purchase,1,1,keyboard,192.99,,clear,My keyboard cost me 192.99 from Westport.
+V10S1134,purchase,1,1,portable projector,330.99,,clear,My portable projector cost me 330.99 from Westport.
+V10S1135,purchase,1,1,lemon tree,70.50,,clear,My lemon tree cost me £70.50 from Lakeside.
+V10S1136,purchase,1,1,smart light bulbs,399,,clear,My smart light bulbs cost me ¥399 from Fernbank.
+V10S1137,purchase,1,1,road toll,364,,clear,My road toll cost me 364 from Oakwell.
+V10S1138,purchase,1,1,scrub pants,50,,clear,My scrub pants cost me ₹50 from Oakwell.
+V10S1139,purchase,1,1,train ticket to Leeds,472.50,,clear,My train ticket to Leeds cost me 472.50 from Lakeside.
+V10S1140,purchase,1,1,whey protein powder,390.99,,clear,My whey protein powder cost me £390.99 from Juniper.
+V10S1141,purchase,1,1,apricot jam,94,,clear,My apricot jam cost me $94 from Lakeside.
+V10S1142,purchase,1,1,aged gouda,252,,clear,My aged gouda cost me 252 from Fernbank.
+V10S1143,purchase,1,1,matatu fare,396.99,,clear,My matatu fare cost me ¥396.99 from Juniper.
+V10S1144,purchase,1,1,first aid kit,604,,clear,My first aid kit cost me ₹604 from Oakwell.
+V10S1145,purchase,1,1,paint,447,,clear,My card was charged ₹447 by Fernbank for paint.
+V10S1146,purchase,1,1,hair claw clip,146,,clear,My card was charged 146 by Westport for hair claw clip.
+V10S1147,purchase,1,1,driving lesson,201,,clear,My card was charged 201 by Fernbank for driving lesson.
+V10S1148,purchase,1,1,pillow protectors,364,,clear,My card was charged ₹364 by Skyline for pillow protectors.
+V10S1149,purchase,1,1,smoked haddock,510.50,,clear,My card was charged ₹510.50 by Skyline for smoked haddock.
+V10S1150,purchase,1,1,compression stockings,200,,clear,My card was charged $200 by Fernbank for compression stockings.
+V10S1151,purchase,1,1,apple cider vinegar,439,,clear,My card was charged $439 by Lakeside for apple cider vinegar.
+V10S1152,purchase,1,1,pet transport,236.50,,clear,My card was charged ¥236.50 by Fernbank for pet transport.
+V10S1153,purchase,1,1,bluetooth turntable,337,,clear,My card was charged ¥337 by Lakeside for bluetooth turntable.
+V10S1154,purchase,1,1,desk organizer,571,,clear,My card was charged ₹571 by Skyline for desk organizer.
+V10S1155,purchase,1,1,apricot jam,683,,clear,My card was charged $683 by Juniper for apricot jam.
+V10S1156,purchase,1,1,antivirus license,93.99,,clear,My card was charged $93.99 by Westport for antivirus license.
+V10S1157,purchase,1,1,smoke detector,385,,clear,My card was charged $385 by Oakwell for smoke detector.
+V10S1158,purchase,1,1,car detailing,65.50,,clear,My card was charged 65.50 by Skyline for car detailing.
+V10S1159,purchase,1,1,telephoto lens,55.50,,clear,My card was charged 55.50 by Oakwell for telephoto lens.
+V10S1160,purchase,1,1,lock replacement,404,,clear,My card was charged ₹404 by Skyline for lock replacement.
+V10S1161,purchase,1,1,swimming lessons,363.99,,clear,My card was charged $363.99 by Fernbank for swimming lessons.
+V10S1162,purchase,1,1,denim jacket,449.99,,clear,My card was charged ₹449.99 by Lakeside for denim jacket.
+V10S1163,purchase,1,1,newspaper,272,,clear,My card was charged €272 by Lakeside for newspaper.
+V10S1164,purchase,1,1,leather loafers,659.99,,clear,My card was charged 659.99 by Juniper for leather loafers.
+V10S1165,purchase,1,1,sunscreen,324,,clear,My card was charged 324 by Fernbank for sunscreen.
+V10S1166,purchase,1,1,box braids,464,,clear,My card was charged 464 by Oakwell for box braids.
+V10S1167,purchase,1,1,airport pickup,312,,clear,I got the airport pickup online for 312 shipped
+V10S1168,purchase,1,1,guitar lesson,472.99,,clear,I got the guitar lesson online for 472.99 shipped
+V10S1169,purchase,1,1,boerewors,496,,clear,I got the boerewors online for ₹496 shipped
+V10S1170,purchase,1,1,refurbished MacBook Air,201.99,,clear,I got the refurbished MacBook Air online for £201.99 shipped
+V10S1171,purchase,1,1,weighted blanket,241,,clear,I got the weighted blanket online for 241 shipped
+V10S1172,purchase,1,1,first aid kit,688,,clear,I got the first aid kit online for 688 shipped
+V10S1173,purchase,1,1,USB flash drive,30,,clear,I got the USB flash drive online for 30 shipped
+V10S1174,purchase,1,1,guided walking tour,219,,clear,I got the guided walking tour online for 219 shipped
+V10S1175,purchase,1,1,HDMI adapter,422,,clear,I got the HDMI adapter online for £422 shipped
+V10S1176,purchase,1,1,memory foam mattress topper,481,,clear,I got the memory foam mattress topper online for 481 shipped
+V10S1177,purchase,1,1,mason jars,517,,clear,I got the mason jars online for ¥517 shipped
+V10S1178,purchase,1,1,gutter cleaning,341,,clear,I got the gutter cleaning online for 341 shipped
+V10S1179,purchase,1,1,taxi,685,,clear,I got the taxi online for 685 shipped
+V10S1180,purchase,1,1,magazine subscription,486,,clear,I got the magazine subscription online for ¥486 shipped
+V10S1181,purchase,1,1,baseball cards,248,,clear,I got the baseball cards online for ₹248 shipped
+V10S1182,purchase,1,1,park entry,502,,clear,I got the park entry online for €502 shipped
+V10S1183,purchase,1,1,flights to Berlin,560.99,,clear,I got the flights to Berlin online for €560.99 shipped
+V10S1184,purchase,1,1,swim goggles,149,,clear,I got the swim goggles online for 149 shipped
+V10S1185,purchase,1,1,film camera,268,,clear,I got the film camera online for 268 shipped
+V10S1186,purchase,1,1,silk pajamas,228,,clear,I got the silk pajamas online for 228 shipped
+V10S1187,purchase,1,1,terracotta planter,351,,clear,I got the terracotta planter online for $351 shipped
+V10S1188,purchase,1,1,truffle fries,330.50,,clear,I got the truffle fries online for $330.50 shipped
+V10S1189,purchase,1,1,flu vaccine,201.99,,clear,Fernbank charged me ¥201.99 to cover flu vaccine
+V10S1190,purchase,1,1,stapler,143,,clear,Westport charged me $143 to cover stapler
+V10S1191,purchase,1,1,data analytics course,264.99,,clear,Westport charged me €264.99 to cover data analytics course
+V10S1192,purchase,1,1,wrapping paper,31,,clear,Juniper charged me 31 to cover wrapping paper
+V10S1193,purchase,1,1,courier fee,147,,clear,Skyline charged me £147 to cover courier fee
+V10S1194,purchase,1,1,pet transport,600,,clear,Skyline charged me ₹600 to cover pet transport
+V10S1195,purchase,1,1,high waisted jeans,470.99,,clear,Lakeside charged me €470.99 to cover high waisted jeans
+V10S1196,purchase,1,1,vitamin c serum,90,,clear,Juniper charged me 90 to cover vitamin c serum
+V10S1197,purchase,1,1,solar phone charger,220,,clear,Juniper charged me £220 to cover solar phone charger
+V10S1198,purchase,1,1,scarf,228.50,,clear,Westport charged me ₹228.50 to cover scarf
+V10S1199,purchase,1,1,smart light bulbs,526,,clear,Juniper charged me ₹526 to cover smart light bulbs
+V10S1200,purchase,1,1,security camera,219,,clear,Skyline charged me ₹219 to cover security camera
+V10S1201,purchase,1,1,dry shampoo,53,,clear,Lakeside charged me 53 to cover dry shampoo
+V10S1202,purchase,1,1,boba,418.50,,clear,Fernbank charged me £418.50 to cover boba
+V10S1203,purchase,1,1,termite inspection,393.50,,clear,Oakwell charged me £393.50 to cover termite inspection
+V10S1204,purchase,1,1,sofa bed,298,,clear,Skyline charged me €298 to cover sofa bed
+V10S1205,purchase,1,1,sunscreen,41.50,,clear,Westport charged me £41.50 to cover sunscreen
+V10S1206,purchase,1,1,rose water,420,,clear,Lakeside charged me ¥420 to cover rose water
+V10S1207,purchase,1,1,tempered glass screen protector,435,,clear,Fernbank charged me 435 to cover tempered glass screen protector
+V10S1208,purchase,1,1,fish and chips,193.50,,clear,Fernbank charged me 193.50 to cover fish and chips
+V10S1209,purchase,1,1,audiobook,368.50,,clear,Juniper charged me $368.50 to cover audiobook
+V10S1210,purchase,1,1,AC servicing,519.99,,clear,Skyline charged me ¥519.99 to cover AC servicing
+V10S1211,purchase,1,1,blood tests,30.50,,clear,The only thing I bought was blood tests and I spent 30.50.
+V10S1212,purchase,1,1,audiobook player,146,,clear,The only thing I bought was audiobook player and I spent €146.
+V10S1213,purchase,1,1,taxi fare,160.99,,clear,The only thing I bought was taxi fare and I spent 160.99.
+V10S1214,purchase,1,1,hotel room,166.99,,clear,The only thing I bought was hotel room and I spent ¥166.99.
+V10S1215,purchase,1,1,car wash,640.50,,clear,The only thing I bought was car wash and I spent £640.50.
+V10S1216,purchase,1,1,ferry tickets,429.99,,clear,The only thing I bought was ferry tickets and I spent $429.99.
+V10S1217,purchase,1,1,hot pot dinner,60,,clear,The only thing I bought was hot pot dinner and I spent $60.
+V10S1218,purchase,1,1,parking,319.99,,clear,The only thing I bought was parking and I spent ¥319.99.
+V10S1219,purchase,1,1,orthopedic insoles,382.50,,clear,The only thing I bought was orthopedic insoles and I spent 382.50.
+V10S1220,purchase,1,1,heating bill,161.50,,clear,The only thing I bought was heating bill and I spent ₹161.50.
+V10S1221,purchase,1,1,bacon cheeseburger,535,,clear,The only thing I bought was bacon cheeseburger and I spent €535.
+V10S1222,purchase,1,1,croissant,415,,clear,The only thing I bought was croissant and I spent 415.
+V10S1223,purchase,1,1,watermelon slush,302.99,,clear,The only thing I bought was watermelon slush and I spent 302.99.
+V10S1224,purchase,1,1,wiper blades,104,,clear,The only thing I bought was wiper blades and I spent 104.
+V10S1225,purchase,1,1,fishing reel,609.50,,clear,The only thing I bought was fishing reel and I spent 609.50.
+V10S1226,purchase,1,1,pickled red onions,398.99,,clear,The only thing I bought was pickled red onions and I spent ₹398.99.
+V10S1227,purchase,1,1,sewing kit,686.99,,clear,The only thing I bought was sewing kit and I spent €686.99.
+V10S1228,purchase,1,1,kitchen roll,563,,clear,The only thing I bought was kitchen roll and I spent 563.
+V10S1229,purchase,1,1,tent pitch,634.50,,clear,The only thing I bought was tent pitch and I spent €634.50.
+V10S1230,purchase,1,1,monthly bus pass,32.99,,clear,The only thing I bought was monthly bus pass and I spent €32.99.
+V10S1231,purchase,1,1,noise cancelling headphones,305,,clear,The only thing I bought was noise cancelling headphones and I spent $305.
+V10S1232,purchase,1,1,onions,419,,clear,The only thing I bought was onions and I spent 419.
+V10S1233,purchase,1,1,egg drop soup,614,,clear,"Since I needed a replacement, I bought a egg drop soup for €614 including tax."
+V10S1234,purchase,1,1,garlic scapes,569,,clear,"Since I needed a replacement, I bought a garlic scapes for 569 including tax."
+V10S1235,purchase,1,1,fish and chips,377,,clear,"Since I needed a replacement, I bought a fish and chips for 377 including tax."
+V10S1236,purchase,1,1,desk organizer,391,,clear,"Since I needed a replacement, I bought a desk organizer for £391 including tax."
+V10S1237,purchase,1,1,earrings,261,,clear,"Since I needed a replacement, I bought a earrings for 261 including tax."
+V10S1238,purchase,1,1,cloud storage,492,,clear,"Since I needed a replacement, I bought a cloud storage for 492 including tax."
+V10S1239,purchase,1,1,sewing kit,433,,clear,"Since I needed a replacement, I bought a sewing kit for $433 including tax."
+V10S1240,purchase,1,1,aged gouda,69.99,,clear,"Since I needed a replacement, I bought a aged gouda for €69.99 including tax."
+V10S1241,purchase,1,1,braided charging cable,652.99,,clear,"Since I needed a replacement, I bought a braided charging cable for €652.99 including tax."
+V10S1242,purchase,1,1,parking,560,,clear,"Since I needed a replacement, I bought a parking for $560 including tax."
+V10S1243,purchase,1,1,box braids,348,,clear,"Since I needed a replacement, I bought a box braids for ¥348 including tax."
+V10S1244,purchase,1,1,boerewors,529,,clear,"Since I needed a replacement, I bought a boerewors for ¥529 including tax."
+V10S1245,purchase,1,1,mineral sunscreen,446,,clear,"Since I needed a replacement, I bought a mineral sunscreen for £446 including tax."
+V10S1246,purchase,1,1,unsalted butter,312.99,,clear,"Since I needed a replacement, I bought a unsalted butter for £312.99 including tax."
+V10S1247,purchase,1,1,coffee,152,,clear,"Since I needed a replacement, I bought a coffee for 152 including tax."
+V10S1248,purchase,1,1,wheel alignment,103.99,,clear,"Since I needed a replacement, I bought a wheel alignment for £103.99 including tax."
+V10S1249,purchase,1,1,crystal wine glasses,548,,clear,"Since I needed a replacement, I bought a crystal wine glasses for ₹548 including tax."
+V10S1250,purchase,1,1,noise cancelling headphones,549,,clear,"Since I needed a replacement, I bought a noise cancelling headphones for ₹549 including tax."
+V10S1251,purchase,1,1,oat milk,532.50,,clear,"Since I needed a replacement, I bought a oat milk for 532.50 including tax."
+V10S1252,purchase,1,1,dog grooming,465.99,,clear,"Since I needed a replacement, I bought a dog grooming for 465.99 including tax."
+V10S1253,purchase,1,1,car repairs,484,,clear,"Since I needed a replacement, I bought a car repairs for £484 including tax."
+V10S1254,purchase,1,1,wedding invitations,479,,clear,"Since I needed a replacement, I bought a wedding invitations for €479 including tax."
+V10S1255,purchase,1,1,car wash,230.99,,clear,I had to pay an extra ₹230.99 for car wash.
+V10S1256,purchase,1,1,catering bill,148,,clear,I had to pay an extra 148 for catering bill.
+V10S1257,purchase,1,1,microfiber towels,676.50,,clear,I had to pay an extra 676.50 for microfiber towels.
+V10S1258,purchase,1,1,flip flops,562,,clear,I had to pay an extra 562 for flip flops.
+V10S1259,purchase,1,1,batik shirt,414.99,,clear,I had to pay an extra 414.99 for batik shirt.
+V10S1260,purchase,1,1,watercolour paints,255.50,,clear,I had to pay an extra $255.50 for watercolour paints.
+V10S1261,purchase,1,1,pickled red onions,455.99,,clear,I had to pay an extra 455.99 for pickled red onions.
+V10S1262,purchase,1,1,smart watch,141.50,,clear,I had to pay an extra ₹141.50 for smart watch.
+V10S1263,purchase,1,1,gluten free pancake mix,377,,clear,I had to pay an extra 377 for gluten free pancake mix.
+V10S1264,purchase,1,1,baby formula,513.50,,clear,I had to pay an extra ₹513.50 for baby formula.
+V10S1265,purchase,1,1,Spanish lessons,467.50,,clear,I had to pay an extra $467.50 for Spanish lessons.
+V10S1266,purchase,1,1,magazine subscription,589,,clear,I had to pay an extra £589 for magazine subscription.
+V10S1267,purchase,1,1,bar tab,372.50,,clear,I had to pay an extra €372.50 for bar tab.
+V10S1268,purchase,1,1,Sunday roast,216.50,,clear,I had to pay an extra $216.50 for Sunday roast.
+V10S1269,purchase,1,1,keyboard,377,,clear,I had to pay an extra €377 for keyboard.
+V10S1270,purchase,1,1,matcha powder,377,,clear,I had to pay an extra £377 for matcha powder.
+V10S1271,purchase,1,1,paneer tikka,77.50,,clear,I had to pay an extra $77.50 for paneer tikka.
+V10S1272,purchase,1,1,whole grain tortillas,232,,clear,I had to pay an extra 232 for whole grain tortillas.
+V10S1273,purchase,1,1,taxi fare,565,,clear,I had to pay an extra $565 for taxi fare.
+V10S1274,purchase,1,1,glacier cruise,295,,clear,I had to pay an extra 295 for glacier cruise.
+V10S1275,purchase,1,1,jumbo shrimp,428.99,,clear,I had to pay an extra 428.99 for jumbo shrimp.
+V10S1276,purchase,1,1,oat milk,220,,clear,I had to pay an extra 220 for oat milk.
+V10S1277,purchase,1,1,Dubai Duty Free,247,,clear,I had to drop 247 on Dubai Duty Free when I was there
+V10S1278,purchase,1,1,bagel seasoning,677,,clear,I had to drop 677 on bagel seasoning when I was there
+V10S1279,purchase,1,1,garden soil,237,,clear,I had to drop 237 on garden soil when I was there
+V10S1280,purchase,1,1,cordless drill,227.50,,clear,I had to drop £227.50 on cordless drill when I was there
+V10S1281,purchase,1,1,jasmine rice,565.99,,clear,I had to drop $565.99 on jasmine rice when I was there
+V10S1282,purchase,1,1,cat food,570.50,,clear,I had to drop €570.50 on cat food when I was there
+V10S1283,purchase,1,1,whey protein powder,395.50,,clear,I had to drop ₹395.50 on whey protein powder when I was there
+V10S1284,purchase,1,1,baseball cards,505.50,,clear,I had to drop $505.50 on baseball cards when I was there
+V10S1285,purchase,1,1,gaming laptop,326.99,,clear,I had to drop ¥326.99 on gaming laptop when I was there
+V10S1286,purchase,1,1,iced americano,569,,clear,I had to drop $569 on iced americano when I was there
+V10S1287,purchase,1,1,wifi router,252.99,,clear,I had to drop €252.99 on wifi router when I was there
+V10S1288,purchase,1,1,smart doorbell,25.50,,clear,I had to drop 25.50 on smart doorbell when I was there
+V10S1289,purchase,1,1,apricot jam,172,,clear,I had to drop 172 on apricot jam when I was there
+V10S1290,purchase,1,1,whole grain tortillas,343,,clear,I had to drop ₹343 on whole grain tortillas when I was there
+V10S1291,purchase,1,1,weighted blanket,422,,clear,I had to drop ¥422 on weighted blanket when I was there
+V10S1292,purchase,1,1,replacement laptop battery,135,,clear,I had to drop 135 on replacement laptop battery when I was there
+V10S1293,purchase,1,1,pumpkin seeds,497,,clear,I had to drop 497 on pumpkin seeds when I was there
+V10S1294,purchase,1,1,brake pad replacement,262,,clear,I had to drop 262 on brake pad replacement when I was there
+V10S1295,purchase,1,1,ice cream,465.50,,clear,I had to drop ¥465.50 on ice cream when I was there
+V10S1296,purchase,1,1,prescription,101,,clear,I had to drop 101 on prescription when I was there
+V10S1297,purchase,1,1,free range eggs,93,,clear,I had to drop ₹93 on free range eggs when I was there
+V10S1298,purchase,1,1,premium petrol,395,,clear,I had to drop £395 on premium petrol when I was there
+V10S1299,purchase,1,1,carving knife,122.99,,clear,The carving knife I ordered was €122.99 after the discount
+V10S1300,purchase,1,1,plantain chips,552.99,,clear,The plantain chips I ordered was 552.99 after the discount
+V10S1301,purchase,1,1,fishing reel,201.50,,clear,The fishing reel I ordered was 201.50 after the discount
+V10S1302,purchase,1,1,mulled wine,168.50,,clear,The mulled wine I ordered was 168.50 after the discount
+V10S1303,purchase,1,1,thin sliced beef,627,,clear,The thin sliced beef I ordered was 627 after the discount
+V10S1304,purchase,1,1,checked baggage,683,,clear,The checked baggage I ordered was ₹683 after the discount
+V10S1305,purchase,1,1,hot chocolate,538,,clear,The hot chocolate I ordered was £538 after the discount
+V10S1306,purchase,1,1,denim jacket,143.50,,clear,The denim jacket I ordered was 143.50 after the discount
+V10S1307,purchase,1,1,Sunday roast,500.50,,clear,The Sunday roast I ordered was £500.50 after the discount
+V10S1308,purchase,1,1,leather bound journal,312,,clear,The leather bound journal I ordered was ₹312 after the discount
+V10S1309,purchase,1,1,Miniso,626,,clear,The Miniso I ordered was 626 after the discount
+V10S1310,purchase,1,1,batik shirt,484,,clear,The batik shirt I ordered was €484 after the discount
+V10S1311,purchase,1,1,truffle fries,293,,clear,The truffle fries I ordered was ₹293 after the discount
+V10S1312,purchase,1,1,veg momos,109.99,,clear,The veg momos I ordered was ¥109.99 after the discount
+V10S1313,purchase,1,1,gluten free pancake mix,339.99,,clear,The gluten free pancake mix I ordered was ₹339.99 after the discount
+V10S1314,purchase,1,1,wifi router,586,,clear,The wifi router I ordered was 586 after the discount
+V10S1315,purchase,1,1,hair dryer,677,,clear,The hair dryer I ordered was $677 after the discount
+V10S1316,purchase,1,1,yoga mat,178.50,,clear,The yoga mat I ordered was 178.50 after the discount
+V10S1317,purchase,1,1,fresh mozzarella,289,,clear,The fresh mozzarella I ordered was $289 after the discount
+V10S1318,purchase,1,1,laser printer toner,158,,clear,The laser printer toner I ordered was ¥158 after the discount
+V10S1319,purchase,1,1,ebook,344,,clear,The ebook I ordered was £344 after the discount
+V10S1320,purchase,1,1,guitar lessons,349,,clear,The guitar lessons I ordered was 349 after the discount
+V10S1321,purchase,1,1,smoked salmon bagel,522,,clear,I purchased my smoked salmon bagel from Westport for ₹522 and it works fine.
+V10S1322,purchase,1,1,pickled red onions,430.50,,clear,I purchased my pickled red onions from Skyline for ₹430.50 and it works fine.
+V10S1323,purchase,1,1,newspaper,665.50,,clear,I purchased my newspaper from Juniper for 665.50 and it works fine.
+V10S1324,purchase,1,1,cupcake,228,,clear,I purchased my cupcake from Fernbank for ¥228 and it works fine.
+V10S1325,purchase,1,1,chewing gum,409,,clear,I purchased my chewing gum from Skyline for $409 and it works fine.
+V10S1326,purchase,1,1,weatherproof extension cord,526,,clear,I purchased my weatherproof extension cord from Skyline for ₹526 and it works fine.
+V10S1327,purchase,1,1,silk pajamas,602,,clear,I purchased my silk pajamas from Fernbank for ₹602 and it works fine.
+V10S1328,purchase,1,1,jumbo shrimp,524,,clear,I purchased my jumbo shrimp from Westport for ¥524 and it works fine.
+V10S1329,purchase,1,1,premium petrol,349.50,,clear,I purchased my premium petrol from Fernbank for £349.50 and it works fine.
+V10S1330,purchase,1,1,crossbody bag,301,,clear,I purchased my crossbody bag from Oakwell for €301 and it works fine.
+V10S1331,purchase,1,1,digital piano,535,,clear,I purchased my digital piano from Juniper for 535 and it works fine.
+V10S1332,purchase,1,1,phone tripod,606.50,,clear,I purchased my phone tripod from Skyline for £606.50 and it works fine.
+V10S1333,purchase,1,1,bathroom cleaner,560.99,,clear,I purchased my bathroom cleaner from Fernbank for 560.99 and it works fine.
+V10S1334,purchase,1,1,soap,261,,clear,I purchased my soap from Skyline for £261 and it works fine.
+V10S1335,purchase,1,1,beard trim,112,,clear,I purchased my beard trim from Lakeside for 112 and it works fine.
+V10S1336,purchase,1,1,sports bra,359,,clear,I purchased my sports bra from Oakwell for $359 and it works fine.
+V10S1337,purchase,1,1,vanilla protein smoothie,418,,clear,I purchased my vanilla protein smoothie from Fernbank for €418 and it works fine.
+V10S1338,purchase,1,1,electric kettle,656,,clear,I purchased my electric kettle from Fernbank for £656 and it works fine.
+V10S1339,purchase,1,1,polarized sunglasses,299.50,,clear,I purchased my polarized sunglasses from Fernbank for 299.50 and it works fine.
+V10S1340,purchase,1,1,scrub pants,165,,clear,I purchased my scrub pants from Skyline for 165 and it works fine.
+V10S1341,purchase,1,1,graphic tee,76.99,,clear,I purchased my graphic tee from Fernbank for 76.99 and it works fine.
+V10S1342,purchase,1,1,clothes drying rack,476,,clear,I purchased my clothes drying rack from Westport for ₹476 and it works fine.
+V10S1343,purchase,1,1,toll,410,,clear,toll — paid 410 yesterday
+V10S1344,purchase,1,1,toilet paper,107,,clear,toilet paper — paid 107 yesterday
+V10S1345,purchase,1,1,sausage roll,458.50,,clear,sausage roll — paid €458.50 yesterday
+V10S1346,purchase,1,1,maple syrup,356,,clear,maple syrup — paid 356 yesterday
+V10S1347,purchase,1,1,bar tab,165,,clear,bar tab — paid €165 yesterday
+V10S1348,purchase,1,1,train fares,195,,clear,train fares — paid ¥195 yesterday
+V10S1349,purchase,1,1,room deposit,111,,clear,room deposit — paid ¥111 yesterday
+V10S1350,purchase,1,1,beard trim,82,,clear,beard trim — paid 82 yesterday
+V10S1351,purchase,1,1,crystal wine glasses,681.50,,clear,crystal wine glasses — paid 681.50 yesterday
+V10S1352,purchase,1,1,garden hose reel,411,,clear,garden hose reel — paid 411 yesterday
+V10S1353,purchase,1,1,mason jars,596,,clear,mason jars — paid 596 yesterday
+V10S1354,purchase,1,1,trouser alterations,158,,clear,trouser alterations — paid £158 yesterday
+V10S1355,purchase,1,1,vintage wedding dress,289,,clear,vintage wedding dress — paid €289 yesterday
+V10S1356,purchase,1,1,school backpack,73.50,,clear,school backpack — paid ₹73.50 yesterday
+V10S1357,purchase,1,1,foam roller,680,,clear,foam roller — paid $680 yesterday
+V10S1358,purchase,1,1,cleaning service,420.99,,clear,cleaning service — paid ₹420.99 yesterday
+V10S1359,purchase,1,1,ethernet switch,58,,clear,ethernet switch — paid 58 yesterday
+V10S1360,purchase,1,1,online pottery workshop,586.99,,clear,online pottery workshop — paid $586.99 yesterday
+V10S1361,purchase,1,1,matatu fare,123,,clear,matatu fare — paid ¥123 yesterday
+V10S1362,purchase,1,1,telephoto lens,338,,clear,telephoto lens — paid ¥338 yesterday
+V10S1363,purchase,1,1,towing,589,,clear,towing — paid £589 yesterday
+V10S1364,purchase,1,1,mattress,29,,clear,mattress — paid £29 yesterday
+V10S1365,purchase,1,1,notary service,134,,clear,just got notary service for ¥134 on my way back
+V10S1366,purchase,1,1,ballet flats,681.99,,clear,just got ballet flats for £681.99 on my way back
+V10S1367,purchase,1,1,mango sticky rice,309,,clear,just got mango sticky rice for ¥309 on my way back
+V10S1368,purchase,1,1,carpet steam cleaning,504.50,,clear,just got carpet steam cleaning for ¥504.50 on my way back
+V10S1369,purchase,1,1,wheelchair rental,195.99,,clear,just got wheelchair rental for ₹195.99 on my way back
+V10S1370,purchase,1,1,cat food,234.50,,clear,just got cat food for £234.50 on my way back
+V10S1371,purchase,1,1,ankle boots,71.50,,clear,just got ankle boots for ¥71.50 on my way back
+V10S1372,purchase,1,1,courier fee,477,,clear,just got courier fee for 477 on my way back
+V10S1373,purchase,1,1,weatherproof extension cord,472.50,,clear,just got weatherproof extension cord for €472.50 on my way back
+V10S1374,purchase,1,1,raincoat,208,,clear,just got raincoat for 208 on my way back
+V10S1375,purchase,1,1,cordless drill,288.50,,clear,just got cordless drill for €288.50 on my way back
+V10S1376,purchase,1,1,vaccine,338,,clear,just got vaccine for 338 on my way back
+V10S1377,purchase,1,1,blood tests,156.99,,clear,just got blood tests for $156.99 on my way back
+V10S1378,purchase,1,1,petrol,96.50,,clear,just got petrol for 96.50 on my way back
+V10S1379,purchase,1,1,fitness band strap,31,,clear,just got fitness band strap for 31 on my way back
+V10S1380,purchase,1,1,standing fan,304.99,,clear,just got standing fan for 304.99 on my way back
+V10S1381,purchase,1,1,breakfast,222.50,,clear,just got breakfast for 222.50 on my way back
+V10S1382,purchase,1,1,plastic storage bin,239,,clear,just got plastic storage bin for 239 on my way back
+V10S1383,purchase,1,1,backpack,462,,clear,just got backpack for £462 on my way back
+V10S1384,purchase,1,1,graphics tablet,109,,clear,just got graphics tablet for ₹109 on my way back
+V10S1385,purchase,1,1,steel lunch box,457,,clear,just got steel lunch box for €457 on my way back
+V10S1386,purchase,1,1,lobster roll,311,,clear,just got lobster roll for ¥311 on my way back
+V10S1387,quote,0,0,,,,none,Juniper has antivirus license on sale for 195
+V10S1388,quote,0,0,,,,none,Lakeside has pizza on sale for 543.50
+V10S1389,quote,0,0,,,,none,Oakwell has mushroom risotto on sale for $500
+V10S1390,quote,0,0,,,,none,Fernbank has Guinness on sale for $100
+V10S1391,quote,0,0,,,,none,Oakwell has sandals on sale for 348
+V10S1392,quote,0,0,,,,none,Juniper has garden soil on sale for 398
+V10S1393,quote,0,0,,,,none,Fernbank has iced americano on sale for €489.99
+V10S1394,quote,0,0,,,,none,Westport has premium petrol on sale for $163.99
+V10S1395,quote,0,0,,,,none,Fernbank has dog boarding on sale for €79
+V10S1396,quote,0,0,,,,none,Juniper has video streaming subscription on sale for 453
+V10S1397,quote,0,0,,,,none,Juniper has maid of honor dress on sale for ₹541.99
+V10S1398,quote,0,0,,,,none,Fernbank has Noodles on sale for €634
+V10S1399,quote,0,0,,,,none,Juniper has travel plug adapter on sale for ¥600
+V10S1400,quote,0,0,,,,none,Oakwell has merino wool socks on sale for 312.99
+V10S1401,quote,0,0,,,,none,Skyline has swim cap on sale for €92.50
+V10S1402,quote,0,0,,,,none,Juniper has museum pass on sale for ¥511
+V10S1403,quote,0,0,,,,none,Oakwell has phone bill on sale for 53.50
+V10S1404,quote,0,0,,,,none,Juniper has apple cider vinegar on sale for ₹629
+V10S1405,quote,0,0,,,,none,Westport has cashmere scarf on sale for £353.50
+V10S1406,quote,0,0,,,,none,Skyline has robot vacuum on sale for ¥283.99
+V10S1407,quote,0,0,,,,none,Fernbank has egg drop soup on sale for 138.99
+V10S1408,quote,0,0,,,,none,Juniper has cab ride on sale for £435
+V10S1409,quote,0,0,,,,none,a curd usually costs $399.50 around here
+V10S1410,quote,0,0,,,,none,a terracotta planter usually costs €629.99 around here
+V10S1411,quote,0,0,,,,none,a lawn mowing usually costs ¥431 around here
+V10S1412,quote,0,0,,,,none,a eggs benedict usually costs $535 around here
+V10S1413,quote,0,0,,,,none,a inkjet printer usually costs £360.99 around here
+V10S1414,quote,0,0,,,,none,a tampons usually costs 191 around here
+V10S1415,quote,0,0,,,,none,a timing belt replacement usually costs ¥456.99 around here
+V10S1416,quote,0,0,,,,none,a towing usually costs 500 around here
+V10S1417,quote,0,0,,,,none,a ginger garlic paste usually costs ¥647 around here
+V10S1418,quote,0,0,,,,none,a compression stockings usually costs €170 around here
+V10S1419,quote,0,0,,,,none,a graphics card usually costs 338 around here
+V10S1420,quote,0,0,,,,none,a flip flops usually costs 296.99 around here
+V10S1421,quote,0,0,,,,none,a matcha powder usually costs 163 around here
+V10S1422,quote,0,0,,,,none,a auto ride usually costs 467.50 around here
+V10S1423,quote,0,0,,,,none,a murder mystery novel usually costs $90.50 around here
+V10S1424,quote,0,0,,,,none,a flowers usually costs £660.50 around here
+V10S1425,quote,0,0,,,,none,a ramen usually costs 471 around here
+V10S1426,quote,0,0,,,,none,a wireless charging pad usually costs 80 around here
+V10S1427,quote,0,0,,,,none,a theory test usually costs 249.99 around here
+V10S1428,quote,0,0,,,,none,a bathroom cleaner usually costs €41.99 around here
+V10S1429,quote,0,0,,,,none,a mushroom risotto usually costs 487 around here
+V10S1430,quote,0,0,,,,none,a ski gloves usually costs ¥57 around here
+V10S1431,quote,0,0,,,,none,I was offered the heating bill for £482
+V10S1432,quote,0,0,,,,none,I was offered the bar tab for ₹157
+V10S1433,quote,0,0,,,,none,I was offered the foam roller for £142
+V10S1434,quote,0,0,,,,none,I was offered the chess board for 168
+V10S1435,quote,0,0,,,,none,I was offered the bookshelf brackets for ₹533.99
+V10S1436,quote,0,0,,,,none,I was offered the hair claw clip for £97
+V10S1437,quote,0,0,,,,none,I was offered the frozen blueberries for 578
+V10S1438,quote,0,0,,,,none,I was offered the murder mystery novel for $566
+V10S1439,quote,0,0,,,,none,I was offered the zip up hoodie for 86.50
+V10S1440,quote,0,0,,,,none,I was offered the memory card for 664
+V10S1441,quote,0,0,,,,none,I was offered the spiral binding for 31.50
+V10S1442,quote,0,0,,,,none,I was offered the latte for ¥485.99
+V10S1443,quote,0,0,,,,none,I was offered the phone tripod for ¥358
+V10S1444,quote,0,0,,,,none,I was offered the premium petrol for 443.99
+V10S1445,quote,0,0,,,,none,I was offered the dry shampoo for 166.99
+V10S1446,quote,0,0,,,,none,I was offered the bacon cheeseburger for €80.50
+V10S1447,quote,0,0,,,,none,I was offered the wool trench coat for 426
+V10S1448,quote,0,0,,,,none,I was offered the root canal treatment for ¥642.50
+V10S1449,quote,0,0,,,,none,I was offered the iPad for 616
+V10S1450,quote,0,0,,,,none,I was offered the ground turkey for £21
+V10S1451,quote,0,0,,,,none,I was offered the ube milk shake for $101
+V10S1452,quote,0,0,,,,none,I was offered the trouser alterations for ¥368.99
+V10S1453,question,0,0,,,,none,is 41 what I paid for takeout?
+V10S1454,question,0,0,,,,none,is 536.99 what I paid for terracotta planter?
+V10S1455,question,0,0,,,,none,is £106 what I paid for valet parking?
+V10S1456,question,0,0,,,,none,is €683 what I paid for rattan chair?
+V10S1457,question,0,0,,,,none,is $196.99 what I paid for snow pants?
+V10S1458,question,0,0,,,,none,is €202 what I paid for orthopedic insoles?
+V10S1459,question,0,0,,,,none,is ₹312.50 what I paid for grass fed steak?
+V10S1460,question,0,0,,,,none,is £608 what I paid for bookcase?
+V10S1461,question,0,0,,,,none,is 591.50 what I paid for oat milk?
+V10S1462,question,0,0,,,,none,is 202 what I paid for korean corn dog?
+V10S1463,question,0,0,,,,none,is 443.99 what I paid for seafood linguine?
+V10S1464,question,0,0,,,,none,is $589.50 what I paid for hot chocolate?
+V10S1465,question,0,0,,,,none,is 147.99 what I paid for Shoppers Stop?
+V10S1466,question,0,0,,,,none,is €124 what I paid for paper plates?
+V10S1467,question,0,0,,,,none,is ₹323 what I paid for hair claw clip?
+V10S1468,question,0,0,,,,none,is $169 what I paid for glass coffee table?
+V10S1469,question,0,0,,,,none,is $681 what I paid for cast iron skillet?
+V10S1470,question,0,0,,,,none,is ¥229 what I paid for latte?
+V10S1471,question,0,0,,,,none,is 140 what I paid for Noodles?
+V10S1472,question,0,0,,,,none,is £73.99 what I paid for lunch?
+V10S1473,question,0,0,,,,none,is 197.50 what I paid for bowling tickets?
+V10S1474,question,0,0,,,,none,is ₹689 what I paid for pine nuts?
+V10S1475,question,0,0,,,,none,did I spend ₹42 at Fernbank on hot chocolate?
+V10S1476,question,0,0,,,,none,did I spend 217 at Juniper on mineral sunscreen?
+V10S1477,question,0,0,,,,none,did I spend €417.99 at Westport on bird seed?
+V10S1478,question,0,0,,,,none,did I spend ¥131 at Oakwell on kitchen roll?
+V10S1479,question,0,0,,,,none,did I spend ₹489.99 at Westport on running shoes?
+V10S1480,question,0,0,,,,none,did I spend $616.99 at Lakeside on software license?
+V10S1481,question,0,0,,,,none,did I spend 661 at Westport on pine nuts?
+V10S1482,question,0,0,,,,none,did I spend ¥321 at Lakeside on handwoven rug?
+V10S1483,question,0,0,,,,none,did I spend $169 at Skyline on Miniso?
+V10S1484,question,0,0,,,,none,did I spend $156 at Fernbank on family pizza deal?
+V10S1485,question,0,0,,,,none,did I spend $520 at Lakeside on electricity?
+V10S1486,question,0,0,,,,none,did I spend €56.99 at Fernbank on airport shuttle?
+V10S1487,question,0,0,,,,none,did I spend 301 at Lakeside on wool trench coat?
+V10S1488,question,0,0,,,,none,did I spend 458.50 at Westport on eye exam?
+V10S1489,question,0,0,,,,none,did I spend $178.99 at Skyline on badminton racket?
+V10S1490,question,0,0,,,,none,did I spend ₹252 at Juniper on massage?
+V10S1491,question,0,0,,,,none,did I spend €501 at Lakeside on cinnamon buns?
+V10S1492,question,0,0,,,,none,did I spend 156.99 at Fernbank on auto ride?
+V10S1493,question,0,0,,,,none,did I spend 516.99 at Westport on wireless mouse?
+V10S1494,question,0,0,,,,none,did I spend 377.50 at Westport on bar tab?
+V10S1495,question,0,0,,,,none,did I spend $106 at Lakeside on stone chip repair?
+V10S1496,question,0,0,,,,none,did I spend ¥583 at Lakeside on bus fare?
+V10S1497,plan,0,0,,,,none,I might buy the smart light bulbs for 462.99 on the weekend
+V10S1498,plan,0,0,,,,none,I might buy the kayak hire for 230.99 on the weekend
+V10S1499,plan,0,0,,,,none,I might buy the bird seed for $670 on the weekend
+V10S1500,plan,0,0,,,,none,I might buy the theory test for $455 on the weekend
+V10S1501,plan,0,0,,,,none,I might buy the bike lock for 631.99 on the weekend
+V10S1502,plan,0,0,,,,none,I might buy the almond flour for £510 on the weekend
+V10S1503,plan,0,0,,,,none,I might buy the flat pack assembly for €148.50 on the weekend
+V10S1504,plan,0,0,,,,none,I might buy the laser printer toner for 687 on the weekend
+V10S1505,plan,0,0,,,,none,I might buy the in game coins for 408.99 on the weekend
+V10S1506,plan,0,0,,,,none,I might buy the cloud storage for ¥131.99 on the weekend
+V10S1507,plan,0,0,,,,none,I might buy the flights to Berlin for £26 on the weekend
+V10S1508,plan,0,0,,,,none,I might buy the car repairs for 379 on the weekend
+V10S1509,plan,0,0,,,,none,I might buy the guided walking tour for 357 on the weekend
+V10S1510,plan,0,0,,,,none,I might buy the cheese naan for 489.99 on the weekend
+V10S1511,plan,0,0,,,,none,I might buy the high waisted jeans for 661.99 on the weekend
+V10S1512,plan,0,0,,,,none,I might buy the standing fan for 153 on the weekend
+V10S1513,plan,0,0,,,,none,I might buy the tampons for 119 on the weekend
+V10S1514,plan,0,0,,,,none,I might buy the timing belt replacement for 638 on the weekend
+V10S1515,plan,0,0,,,,none,I might buy the stationery for 402 on the weekend
+V10S1516,plan,0,0,,,,none,I might buy the sushi platter for 437 on the weekend
+V10S1517,plan,0,0,,,,none,I might buy the pet transport for 668 on the weekend
+V10S1518,plan,0,0,,,,none,I might buy the seat selection for 186.50 on the weekend
+V10S1519,plan,0,0,,,,none,I need ₹633 to pay for wiper blades
+V10S1520,plan,0,0,,,,none,I need ¥303 to pay for solar phone charger
+V10S1521,plan,0,0,,,,none,I need 620 to pay for ice cream
+V10S1522,plan,0,0,,,,none,I need 629 to pay for audiobook
+V10S1523,plan,0,0,,,,none,I need 313 to pay for unsalted butter
+V10S1524,plan,0,0,,,,none,I need £418 to pay for theory test
+V10S1525,plan,0,0,,,,none,I need £33.50 to pay for swedish massage
+V10S1526,plan,0,0,,,,none,I need ¥596.99 to pay for wallet
+V10S1527,plan,0,0,,,,none,I need 259.50 to pay for tomato ketchup
+V10S1528,plan,0,0,,,,none,I need ₹687 to pay for museum admission
+V10S1529,plan,0,0,,,,none,I need 99.99 to pay for black tights
+V10S1530,plan,0,0,,,,none,I need 319 to pay for data analytics course
+V10S1531,plan,0,0,,,,none,I need £548 to pay for phone case
+V10S1532,plan,0,0,,,,none,I need ¥111.99 to pay for bagels
+V10S1533,plan,0,0,,,,none,I need ¥242 to pay for hostel bed
+V10S1534,plan,0,0,,,,none,I need ¥111 to pay for train ticket
+V10S1535,plan,0,0,,,,none,I need 462 to pay for escape room booking
+V10S1536,plan,0,0,,,,none,I need 684.99 to pay for sushi platter
+V10S1537,plan,0,0,,,,none,I need ¥531 to pay for blood pressure monitor
+V10S1538,plan,0,0,,,,none,I need $152 to pay for baby gate
+V10S1539,plan,0,0,,,,none,I need 340 to pay for bluetooth speaker
+V10S1540,plan,0,0,,,,none,I need 413.99 to pay for egg drop soup
+V10S1541,other_payer,0,0,,,,none,my neighbor spent £598 on lawn mowing
+V10S1542,other_payer,0,0,,,,none,my neighbor spent ¥149 on gaming laptop
+V10S1543,other_payer,0,0,,,,none,my neighbor spent ¥421 on puffer coat
+V10S1544,other_payer,0,0,,,,none,my neighbor spent £293.50 on memory foam mattress topper
+V10S1545,other_payer,0,0,,,,none,my neighbor spent 678 on sofa bed
+V10S1546,other_payer,0,0,,,,none,my neighbor spent 269.50 on roasted seaweed snacks
+V10S1547,other_payer,0,0,,,,none,my neighbor spent ¥515 on window tinting
+V10S1548,other_payer,0,0,,,,none,my neighbor spent ₹553.99 on sushi
+V10S1549,other_payer,0,0,,,,none,my neighbor spent $143 on flat white
+V10S1550,other_payer,0,0,,,,none,my neighbor spent 665.99 on premium subscription
+V10S1551,other_payer,0,0,,,,none,my neighbor spent 645.99 on citronella candles
+V10S1552,other_payer,0,0,,,,none,my neighbor spent €482.50 on cat food
+V10S1553,other_payer,0,0,,,,none,my neighbor spent £495 on toothpaste
+V10S1554,other_payer,0,0,,,,none,my neighbor spent $207.99 on dog food
+V10S1555,other_payer,0,0,,,,none,my neighbor spent €192.50 on cloud storage upgrade
+V10S1556,other_payer,0,0,,,,none,my neighbor spent ¥541.50 on smart doorbell
+V10S1557,other_payer,0,0,,,,none,my neighbor spent €75 on baby wipes
+V10S1558,other_payer,0,0,,,,none,my neighbor spent 111 on bar tab
+V10S1559,other_payer,0,0,,,,none,my neighbor spent 120 on software license
+V10S1560,other_payer,0,0,,,,none,my neighbor spent ₹481 on foam roller
+V10S1561,other_payer,0,0,,,,none,my neighbor spent 401 on embroidered kurta
+V10S1562,other_payer,0,0,,,,none,my neighbor spent 278 on wood stain
+V10S1563,other_payer,0,0,,,,none,the company paid ¥647.99 for my carpet steam cleaning
+V10S1564,other_payer,0,0,,,,none,the company paid $554 for my ski gloves
+V10S1565,other_payer,0,0,,,,none,the company paid €80.50 for my boot resoling
+V10S1566,other_payer,0,0,,,,none,the company paid 421 for my cloud storage
+V10S1567,other_payer,0,0,,,,none,the company paid €76.99 for my oil change
+V10S1568,other_payer,0,0,,,,none,the company paid ₹62 for my blackout curtains
+V10S1569,other_payer,0,0,,,,none,the company paid ¥464.99 for my korean corn dog
+V10S1570,other_payer,0,0,,,,none,the company paid £229 for my mechanical keyboard
+V10S1571,other_payer,0,0,,,,none,the company paid €421 for my espresso martini
+V10S1572,other_payer,0,0,,,,none,the company paid ¥316.50 for my prescription sunglasses
+V10S1573,other_payer,0,0,,,,none,the company paid £563.50 for my sandwich
+V10S1574,other_payer,0,0,,,,none,the company paid £131.50 for my pepperoni pizza
+V10S1575,other_payer,0,0,,,,none,the company paid 265 for my course fee
+V10S1576,other_payer,0,0,,,,none,the company paid €161.99 for my sausage roll
+V10S1577,other_payer,0,0,,,,none,the company paid ₹66 for my avocado toast
+V10S1578,other_payer,0,0,,,,none,the company paid $526 for my cat litter
+V10S1579,other_payer,0,0,,,,none,the company paid £352.99 for my mobile data pack
+V10S1580,other_payer,0,0,,,,none,the company paid 497.99 for my baby formula
+V10S1581,other_payer,0,0,,,,none,the company paid €566 for my travel plug adapter
+V10S1582,other_payer,0,0,,,,none,the company paid 107.50 for my piano lessons
+V10S1583,other_payer,0,0,,,,none,the company paid €689.50 for my cat food
+V10S1584,other_payer,0,0,,,,none,the company paid ¥255 for my late checkout
+V10S1585,other,0,0,,,,none,I spent 2 minutes looking for vet bill
+V10S1586,other,0,0,,,,none,I spent 5 months looking for mechanical keyboard
+V10S1587,other,0,0,,,,none,I spent 8 weeks looking for sewing kit
+V10S1588,other,0,0,,,,none,I spent 9 days looking for chocolate
+V10S1589,other,0,0,,,,none,I spent 3 minutes looking for ballet flats
+V10S1590,other,0,0,,,,none,I spent 3 days looking for eye exam
+V10S1591,other,0,0,,,,none,I spent 8 hours looking for bacon cheeseburger
+V10S1592,other,0,0,,,,none,I spent 9 hours looking for admission
+V10S1593,other,0,0,,,,none,I spent 10 years looking for gaming monitor
+V10S1594,other,0,0,,,,none,I spent 10 weeks looking for down vest
+V10S1595,other,0,0,,,,none,I spent 3 months looking for webcam
+V10S1596,other,0,0,,,,none,I spent 6 days looking for maple syrup
+V10S1597,other,0,0,,,,none,I spent 2 days looking for rattan chair
+V10S1598,other,0,0,,,,none,I spent 3 months looking for adjustable wrench
+V10S1599,other,0,0,,,,none,I spent 2 hours looking for extra virgin olive oil
+V10S1600,other,0,0,,,,none,I spent 11 minutes looking for boot resoling
+V10S1601,other,0,0,,,,none,I spent 4 years looking for bike tune up
+V10S1602,other,0,0,,,,none,I spent 10 days looking for wireless mouse
+V10S1603,other,0,0,,,,none,I spent 2 hours looking for hotel room
+V10S1604,other,0,0,,,,none,I spent 5 years looking for bouquet of tulips
+V10S1605,other,0,0,,,,none,I spent 5 years looking for video streaming subscription
+V10S1606,other,0,0,,,,none,I spent 7 days looking for desk lamp
+V10S1607,other,0,0,,,,none,the jumbo shrimp weighs 7 oz
+V10S1608,other,0,0,,,,none,the mustard oil weighs 2 mm
+V10S1609,other,0,0,,,,none,the electricity bill weighs 4 mm
+V10S1610,other,0,0,,,,none,the sandwich weighs 3 ml
+V10S1611,other,0,0,,,,none,the silk pajamas weighs 5 ml
+V10S1612,other,0,0,,,,none,the fruit weighs 9 mm
+V10S1613,other,0,0,,,,none,the rattan chair weighs 11 oz
+V10S1614,other,0,0,,,,none,the whale watching tour weighs 11 oz
+V10S1615,other,0,0,,,,none,the chicken shawarma plate weighs 2 litre
+V10S1616,other,0,0,,,,none,the backstage pass weighs 9 ml
+V10S1617,other,0,0,,,,none,the whey protein powder weighs 4 mm
+V10S1618,other,0,0,,,,none,the scooter hire weighs 2 inch
+V10S1619,other,0,0,,,,none,the drinks weighs 3 inch
+V10S1620,other,0,0,,,,none,the crochet hooks weighs 6 inch
+V10S1621,other,0,0,,,,none,the glacier cruise weighs 10 gram
+V10S1622,other,0,0,,,,none,the contact lens solution weighs 5 litre
+V10S1623,other,0,0,,,,none,the wifi router weighs 9 mm
+V10S1624,other,0,0,,,,none,the popcorn weighs 2 lb
+V10S1625,other,0,0,,,,none,the matcha powder weighs 9 mm
+V10S1626,other,0,0,,,,none,the audiobook player weighs 7 inch
+V10S1627,other,0,0,,,,none,the fleece slippers weighs 7 inch
+V10S1628,other,0,0,,,,none,the bike lock weighs 7 lb
