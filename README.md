@@ -50,6 +50,8 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
+[V8 selects transaction fields together](Docs/IntentV8.md). Exact proposal precision reached 89.5% on 420 new synthetic messages and 65.5% on 127 public travel excerpts. The experiment remains outside the app. [Compare all 13 variants and try V8 offline](Intelligence/V8/README.md).
+
 [V7 learns to extract the item, personal payment and group bill](Docs/IntentV7.md). On 387 blind synthetic messages, 89 of 108 proposals were fully correct. It remains a research experiment. [Reproduce the evaluation and offline tester](Intelligence/V7/README.md).
 
 [V6 separates expense recognition from verification eligibility](Docs/IntentV6.md). Across 818 new synthetic messages, it recognized 357 of 373 expenses. It also marked 34 ineligible messages ready for verification. V6 remains in research. [Try it offline or reproduce V6 and the V6B follow-up](Intelligence/V6/README.md).

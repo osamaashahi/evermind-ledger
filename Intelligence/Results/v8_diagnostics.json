@@ -1,0 +1,102 @@
+{
+  "archive": {
+    "availableItems": 32,
+    "eligible": 36,
+    "eligibleFailures": {
+      "held_correct_fields": 2,
+      "held_item": 3,
+      "held_item+paid": 5,
+      "held_paid": 3,
+      "offered_item": 4
+    },
+    "errorIds": [
+      "V8H0003",
+      "V8H0014",
+      "V8H0025",
+      "V8H0037",
+      "V8H0040",
+      "V8H0042",
+      "V8H0043",
+      "V8H0046",
+      "V8H0052",
+      "V8H0053",
+      "V8H0057",
+      "V8H0058",
+      "V8H0063",
+      "V8H0064",
+      "V8H0066",
+      "V8H0071",
+      "V8H0074",
+      "V8H0080",
+      "V8H0086",
+      "V8H0089",
+      "V8H0093",
+      "V8H0107",
+      "V8H0118"
+    ],
+    "heldReasons": {
+      "estimate": 1,
+      "missing_item": 2,
+      "missing_price": 2,
+      "mixed": 1,
+      "none": 4,
+      "rate": 1,
+      "share": 2
+    },
+    "ineligibleProposals": {
+      "estimate": 1,
+      "missing_item": 3,
+      "quote": 1,
+      "share": 1
+    },
+    "proposedItemRankBeforeJointSelection": {
+      "1": 26,
+      "2": 3,
+      "3": 3,
+      "absent": 4
+    }
+  },
+  "blind8": {
+    "availableItems": 116,
+    "eligible": 116,
+    "eligibleFailures": {
+      "held_correct_fields": 1,
+      "held_item": 1,
+      "offered_item": 3
+    },
+    "errorIds": [
+      "V8B0015",
+      "V8B0045",
+      "V8B0072",
+      "V8B0094",
+      "V8B0173",
+      "V8B0219",
+      "V8B0236",
+      "V8B0271",
+      "V8B0280",
+      "V8B0282",
+      "V8B0317",
+      "V8B0318",
+      "V8B0346",
+      "V8B0383",
+      "V8B0428"
+    ],
+    "heldReasons": {
+      "missing_item": 1,
+      "mixed": 1
+    },
+    "ineligibleProposals": {
+      "clarify": 2,
+      "denial": 2,
+      "missing_item": 1,
+      "rate": 1,
+      "refund": 1,
+      "share": 3
+    },
+    "proposedItemRankBeforeJointSelection": {
+      "1": 110,
+      "2": 4,
+      "3": 2
+    }
+  }
+}

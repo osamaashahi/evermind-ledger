@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V8 joint transaction selection and public evaluation](../Docs/IntentV8.md) · [Reproduce V8 and build the offline tools](V8/README.md) · [Full comparisons](Results/v8_evaluation.json)
+
 [V7 transaction extraction across 12 variants](../Docs/IntentV7.md) · [Reproduce V7 and the offline labs](V7/README.md) · [Evaluation](Results/v7_evaluation.json) · [Item ranking and failures](Results/v7_diagnostics.json)
 
 [V6 results across ten classifiers](../Docs/IntentV6.md) · [Reproduce V6, V6B and the compact offline tester](V6/README.md) · [Main evaluation](Results/v6_evaluation.json) · [Follow-up](Results/v6b_evaluation.json)
