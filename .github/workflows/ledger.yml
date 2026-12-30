@@ -37,12 +37,13 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           for mode in offline supplied; do
             grep "^Ledger evaluation $mode messages=144 " "$RUNNER_TEMP/core.log" | sed 's/^/::notice::/'
           done
+          grep -E '^Intent (parity|challenge|shadow|direct entry)' "$RUNNER_TEMP/core.log" | sed 's/^/::notice::/'
           echo "::notice::Swift core $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/core.log" | tail -1)"
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls

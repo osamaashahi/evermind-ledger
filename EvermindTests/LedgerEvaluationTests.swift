@@ -75,6 +75,8 @@ final class LedgerEvaluationTests: XCTestCase {
 
     @MainActor
     private func evaluate(_ mode: TrialMode) async throws {
+        let shadow = try IntentAssets.load()
+        var proposed = 0, falseReferrals = 0, missedExact = 0, potential = 0
         var outcomes: [Outcome: Int] = [:]
         var routes: [String: Int] = [:]
         var complete = 0, completeExact = 0, partial = 0, partialExact = 0
@@ -82,6 +84,16 @@ final class LedgerEvaluationTests: XCTestCase {
         var rows: [String] = []
         for (index, example) in ExpenseExample.all.enumerated() {
             let (outcome, route, details) = try await evaluate(example, mode: mode)
+            // Observe only after the real Send has settled, been checked and
+            // closed. The classifier receives no ledger context or gold labels.
+            let intent = shadow.classify(example.text)
+            if intent.decision == "purchase" {
+                proposed += 1
+                if example.lines.isEmpty { falseReferrals += 1 }
+                if outcome == .deferredEntry { potential += 1 }
+            } else if outcome == .exactEntry {
+                missedExact += 1
+            }
             outcomes[outcome, default: 0] += 1
             routes[route, default: 0] += 1
             if !example.lines.isEmpty {
@@ -94,7 +106,7 @@ final class LedgerEvaluationTests: XCTestCase {
                 }
             }
             let row = "[\(index + 1)] \(example.kind.rawValue) \(outcome.rawValue) \(route) \(example.text.debugDescription) \(details)"
-            rows.append(row)
+            rows.append(row + " intent=\(intent.decision) purchaseScore=\(intent.scores[0])")
             switch outcome {
             case .falsePost, .wrongEntry, .wrongAnswer, .wrongState:
                 XCTFail(row)
@@ -117,7 +129,8 @@ final class LedgerEvaluationTests: XCTestCase {
                         "deferredBeforeInterpreter=\(bypassedMiss)", "deferredAfterInterpreter=\(interpreterMiss)"]
         let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + coverage + calls).joined(separator: " ")
         let detailed = mode == .live || ProcessInfo.processInfo.environment["EVERMIND_RUN_EVALUATION"] == "1"
-        ModelTrial.report(mode.rawValue, [summary] + (detailed ? rows : []))
+        let comparison = "Intent shadow \(mode.rawValue) proposals=\(proposed) falseReferrals=\(falseReferrals) existingCapturesMissed=\(missedExact) deferredFlagged=\(potential)"
+        ModelTrial.report(mode.rawValue, [summary, comparison] + (detailed ? rows : []))
         XCTAssertEqual(rows.count, 144)
         if mode == .live {
             XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,

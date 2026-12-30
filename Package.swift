@@ -19,7 +19,8 @@ let package = Package(
         .testTarget(
             name: "EvermindTests",
             dependencies: ["Evermind", systemSQLite],
-            path: "EvermindTests"
+            path: "EvermindTests",
+            resources: [.process("IntentResearch/Assets")]
         )
     ],
     swiftLanguageVersions: [.v5]
