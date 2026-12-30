@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evermind · V3 intent lab</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" fill="currentColor" rx="9"/>
+      <path d="M9 10h14M9 16h9M9 22h5m3-1 2 2 5-6" stroke="#def3dd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Evermind <span>Intent lab</span>
+  </div>
+  <nav><a href="#benchmarks">Results</a><a href="#try">Try a message</a><a href="#method">Method</a></nav>
+</header>
+<main>
+  <noscript>Open this offline file in a browser with JavaScript enabled.</noscript>
+  <section id="benchmarks">
+    <div class="kicker">Research &nbsp; / &nbsp; Version 3</div>
+    <h1>Which purchases get through?</h1>
+    <p>Compare V2 with two V3 models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
+    <div class="controls">
+      <label for="group">Evaluation set<select id="group"></select></label>
+      <div>
+        <span id="threshold">Purchase threshold</span>
+        <div class="toggle" role="group" aria-labelledby="threshold">
+          <button id="selected" aria-pressed="true">Per model</button>
+          <button id="fixed" aria-pressed="false">Same for all</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet" aria-live="polite">
+      <div class="context">
+        <div class="summary"><strong id="kind"></strong><span id="counts"></span></div>
+        <p id="note"></p>
+      </div>
+      <div id="table"></div>
+      <div class="caption" id="caption"></div>
+    </div>
+    <details id="paired">
+      <summary>Which decisions changed from V2?</summary>
+      <div id="changes"></div>
+    </details>
+  </section>
+
+  <section id="try">
+    <div class="kicker">Live comparison &nbsp; / &nbsp; Runs offline</div>
+    <h2>Try a message</h2>
+    <p>Type an English expense or choose a sample. The text stays in this tab and the models update as you type.</p>
+    <div class="tester">
+      <label for="phrase" class="kicker">Your message</label>
+      <textarea id="phrase" rows="2" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a short message">I spent 12 on a train ticket.</textarea>
+      <div class="chips" id="samples"></div>
+      <div class="legend" id="legend"></div>
+      <div id="outputs" aria-live="polite" aria-atomic="true"></div>
+      <details id="scores">
+        <summary>All ten intent scores</summary>
+        <div id="scoreboard"></div>
+      </details>
+    </div>
+    <p class="hint">A model abstains when its highest score falls below the relevant threshold. These scores describe intent. They do not check the amount, item, date or currency.</p>
+  </section>
+
+  <section id="method">
+    <div class="kicker">Training &amp; provenance</div>
+    <h2>What changed?</h2>
+    <div id="training"></div>
+    <p id="selection"></p>
+    <p>Public examples document how people and software projects describe spending. Authorship and real-world use are unverified. AI-assisted labels still need independent review. Keep each sample separate when interpreting the results.</p>
+    <details>
+      <summary>Files, sources and licenses</summary>
+      <p>The offline file contains three classifiers and aggregate results. The research package includes the model files below and the original source notices.</p>
+      <ul>
+        <li>V2 &nbsp; <code>EvermindTests/IntentResearch/Assets/IntentV2.json</code></li>
+        <li>V3 public &nbsp; <code>Intelligence/V3/public.json</code></li>
+        <li>V3 combined &nbsp; <code>Intelligence/V3/combined.json</code></li>
+        <li>Results &nbsp; <code>Intelligence/Results/v3_evaluation.json</code></li>
+        <li>Training licenses &nbsp; <code>Intelligence/V3/notices.json</code></li>
+      </ul>
+      <p>Keep the credits with redistributed artifacts. These links require an internet connection.</p>
+      <div class="links">
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Docs/IntentV3.md">Experiment protocol</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Intelligence/V3/notices.json">Project licenses</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/tree/main/Intelligence/V3">V3 data credits</a>
+        <a href="https://github.com/osamaashahi/evermind-ledger/blob/main/Intelligence/V2/ATTRIBUTION.md">CLINC150 credits</a>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>Evermind Ledger &nbsp; / &nbsp; Offline research <a href="#benchmarks">Back to results ↑</a></footer>
+<script>
+'use strict'
+function predictor(model) {
+@@CLASSIFIER@@
+  return classify
+}
+const models = @@MODELS@@
+const measurements = @@METRICS@@
+const training = @@TRAINING@@
+@@VIEW@@
+</script>
+</body>
+</html>

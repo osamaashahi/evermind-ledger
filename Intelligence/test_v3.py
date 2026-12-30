@@ -1,8 +1,11 @@
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from dataset import Row
 from v3_data import audit, load, records, split
-from v3_evaluate import measure_group
+from v3_evaluate import measure_group, review_csv
 
 
 class V3Tests(unittest.TestCase):
@@ -10,8 +13,8 @@ class V3Tests(unittest.TestCase):
         counts = audit()
         self.assertEqual([counts[k] for k in ("sentences", "answers", "hardware", "banking", "language")],
                          [35, 38, 7, 117, 800])
-        self.assertGreater(counts["generated"], 0)
-        self.assertGreater(counts["heldout"], 0)
+        self.assertEqual([counts[k] for k in ("owners", "train", "heldout", "generated")],
+                         [694, 1285, 147, 1680])
         self.assertEqual(counts["generated"], 2 * sum(r.label == "purchase" for r in load("pairs")))
 
     def test_account_not_repo_or_price_determines_assignment(self):
@@ -34,3 +37,20 @@ class V3Tests(unittest.TestCase):
         self.assertEqual(report["changes"]["purchases"]["regressed"], ["a"])
         self.assertEqual(report["changes"]["holds"]["corrected"], ["b"])
         self.assertEqual(models["candidate"]["cutoff"], 0.9)
+
+
+    def test_review_keeps_text_in_credited_files_and_preserves_predictions(self):
+        models = {"example": dict(features="mixed", weights={}, bias=[8] + [0] * 9, cutoff=0.7)}
+        rows = {"example_set": [Row("A", "plan", "private example")]}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "review.csv"
+            review_csv(path, models, rows)
+            with path.open(encoding="utf-8") as stream:
+                entry, = csv.DictReader(stream)
+            self.assertNotIn("private example", entry.values())
+            self.assertEqual(entry["example_decision"], "purchase")
+            self.assertEqual(entry["expected"], "plan")
+            self.assertEqual(entry["group"], "example_set")
+            self.assertEqual(entry["id"], "A")
+            with self.assertRaises(FileExistsError):
+                review_csv(path, models, rows)

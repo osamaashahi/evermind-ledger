@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[Compare V2 and the V3 candidates](../Docs/IntentV3.md) or [reproduce V3 offline](V3/README.md). V3 lives in this research directory and the optional offline report.
+
 A CPU-only research experiment. Only the XCTest bundle receives model files. The app, expense interpreter and SQLite write path never load the classifier. The [label rules and selection protocol](../Docs/IntentResearch.md) define what the scores mean. See [corpus provenance](Data/README.md) before adding data.
 
 From the repo root, use Python 3.11 or newer. No pip packages, model downloads, external inference or access to a personal ledger are needed.
