@@ -90,3 +90,25 @@ class JointChoiceTests(unittest.TestCase):
         self.assertFalse(any(gated["spans"].values()))
         x.candidates = []
         self.assertFalse(classify(x, recipe)[1]["ready"])
+
+
+class ReviewTests(unittest.TestCase):
+    def test_character_offsets_and_duplicate_answers(self):
+        from v13_review import judgments
+        data = {"id": "x", "choice": "purchase", "item": [2, 5], "paid": [6, 8]}
+        sample = {"x": SimpleNamespace(text="🍵 tea 12")}
+        export = dict(version=13, offsets="Unicode code points, end exclusive", answers=[data])
+        self.assertEqual(judgments(export, sample)["x"], dict(item="tea", paid="12", bill=""))
+        for bad in (dict(data, paid=[6, 7]), dict(data, item=[2, 8]), dict(data, choice="yes")):
+            with self.assertRaises(ValueError):
+                judgments(dict(export, answers=[bad]), sample)
+        with self.assertRaises(ValueError):
+            judgments(dict(export, answers=[data, data]), sample)
+
+    def test_conflicting_or_uncertain_judgments_do_not_count_as_holds(self):
+        from v13_review import compare, NATIVE
+        x = dict(a=None, b=None, c="unsure")
+        y = dict(a=None, b={"item": "coffee"}, c="unsure")
+        report = compare([x, y], dict.fromkeys(x), {"a": {arm+"_ready": "0" for arm in NATIVE}})
+        self.assertEqual(report["unresolved"], ["b", "c"])
+        self.assertEqual(report["proposals"]["hybrid13"]["held"], 1)

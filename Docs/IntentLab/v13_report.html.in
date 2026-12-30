@@ -173,8 +173,8 @@ article td:last-child,article th:last-child{width:24%}.totals span{font-size:12p
 <details class="guide">
 <summary>Models and measures</summary>
 <dl>
-<dt>V13 hybrid</dt><dd>A joint model scores each item and payment pair against the option to hold. V13 combines its predictions with V12 scores. A strong pair can trigger a proposal even if the original expense detector misses the purchase.</dd>
-<dt>V13 joint</dt><dd>Uses the new joint scores without the V12 proposal scores. The cutoff was selected on development data.</dd>
+<dt>V13 hybrid</dt><dd>A joint model scores each item and payment pair against the option to hold. The selected hybrid combines 15% of each joint score with 85% of the corresponding V12 pair score. The expense detector has no separate multiplier or veto.</dd>
+<dt>V13 joint</dt><dd>Multiplies each joint score by the original expense score. The cutoff and multiplier were selected on development data.</dd>
 <dt>V13 gated</dt><dd>Requires the earlier expense detector to approve a message before a V13 hybrid pair can be proposed.</dd>
 <dt>V13 control</dt><dd>Uses V13 hybrid settings with a joint model trained without the public examples added in V13.</dd>
 <dt>V12 hybrid</dt><dd>Ranks a larger set of proposed item and payment pairs using the V12 verifier and evidence from earlier models.</dd>
@@ -640,8 +640,8 @@ function render(){
       }
       const ref=variants[select.value]
       const detail={
-        noJoint:'This leaves V12 pair scores and the expense signal in place.',
-        noPrior:'This keeps the new joint model and the expense signal.',
+        noJoint:'Only V12 pair scores remain, with the V13 hybrid cutoff and no expense veto.',
+        noPrior:'Only joint scores remain. The separately tuned V13 joint variant also uses the expense detector and has its own cutoff.',
         hardGate:'With the gate enforced, a missed expense always blocks a proposal.',
         noNewData:'The comparison model learns from earlier training data only.'
       }[select.value]
