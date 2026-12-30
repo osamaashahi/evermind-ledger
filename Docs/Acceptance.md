@@ -202,7 +202,7 @@ The same run passed 25 Python checks, 95 Swift package tests, 79 iOS unit tests 
 
 ### Step 1C evaluation controls · 30 December 2026
 
-[The Swift package run for 12781fa](https://github.com/osamaashahi/evermind-ledger/actions/runs/52689762739/job/163063476206) completed 100 tests with five opt-in skips and no failures. It also passed 25 Python checks and ran the [report script](../Scripts/evaluate.sh) with both controls. These are synthetic ledger results. Live Apple model accuracy on the expanded set is still unmeasured.
+[The Swift package run for 12781fa](https://github.com/osamaashahi/evermind-ledger/actions/runs/52689762739/job/163063476206) completed 100 tests with five opt-in skips and no failures. It also passed 25 Python checks and ran the [report script](../Scripts/evaluate.sh) with both controls. These synthetic controls isolate the behavior of the ledger. The separate Mac trial below measures live model behavior.
 
 | Result per message | Interpreter unavailable | Correct purchase proposals supplied |
 | --- | ---: | ---: |
@@ -216,3 +216,20 @@ The same run passed 25 Python checks, 95 Swift package tests, 79 iOS unit tests 
 | False posts, incorrect entries or wrong answers | 0 | 0 |
 
 The app invoked the interpreter for 50 of 144 messages. Seven intended purchases bypassed it and went straight to review, including “Just spent 4.75 on a latte.” Eight more could not pass source verification with the supplied items, including “I paid 18 for dog food.” The verifier currently requires a single item word in that construction. Use the [evaluation guide](InterpretationProbe.md) to compare live results. Keep the same safety checks for any candidate model.
+
+### Step 1C · First live Mac evaluation · 30 December 2026
+
+The six sections of the [evaluation](InterpretationProbe.md) came from revision `d6e3065` on an Apple silicon Mac. Removing six interleaved XCTest log blocks from a working copy recovered all expected case IDs. The raw and live trials issued separate model requests. Their rows can be compared by message, but a raw response cannot establish the exact response during a later ledger call.
+
+| Trial | Observation |
+| --- | --- |
+| Original single-item probe | 38 of 126 exact. It made 60 false purchase proposals and got 15 purchase details wrong. Another 13 had the wrong intent or extra fields. |
+| Raw shipping extractor | All 144 responses selected purchase, including 75 cases labelled for review. Among the 69 purchase messages, 56 had the exact items and prices and 13 had incorrect details. |
+| Live ledger | The outcomes and ledger effects matched the supplied-proposal control for all 144 inputs. It captured 48 of 63 fully priced messages and handled 6 of 6 missing-price cases correctly. It answered 13 of 19 questions, deferred six and made zero false posts, incorrect entries or wrong answers. |
+| Coffee after different messages | The original probe invented a purchase amount on 37 of 37 trials, including the first call. It emitted 15 in 20 trials, counting equivalent decimal spellings. It never emitted 45 or matched the prior amount in any of the 30 trials with a numeric predecessor. This run supplies no evidence for cross-session copying. The ledger bypassed the model and returned the seeded 8. |
+
+The live app used the interpreter on 50 messages. Its median time from Send to settled state was 732 ms on those messages and 0.65 ms on the 94 bypasses. Setup and UI were excluded. The model added 27 exact captures over the unavailable control. All 15 missed purchases were longer phrases. The independent raw trial extracted 14 of them exactly. The supplied-proposal control still deferred every one of them, seven during routing and eight during verification.
+
+Five ambiguous or invalid messages returned an untyped error and stayed in review. Replaying their independently recorded raw proposals reproduces amount validation errors for rates, approximation, zero and excess precision. The original ledger trial did not capture the exception types. The [regression test](../EvermindTests/ExpenseInterpreterTests.swift) verifies the replay. Subsequent reports label amount failures separately.
+
+**Decision for the next experiment.** Keep the current write restrictions. Test intent independently of item extraction on pairs such as a payment and a negated payment with identical items and prices. Include an abstain option. Compare a separate classifier and the current model on unfamiliar wording before expanding automatic entry. Recheck the full ledger on each candidate and measure physical iPhone behavior separately. One Mac run cannot establish a release error rate.
