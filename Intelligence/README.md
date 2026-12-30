@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[Independent model results and offline replay](../Docs/IndependentIntentResults.md) · [All six models by dataset](Results/independent_evaluation.json)
+
 [Compare V2, both V3 models, V4 and V4B](../Docs/IntentV4.md) · [Reproduce V4](V4/README.md) · [Independent experiment](../Docs/IntentV4.md#independent-experiment)
 
 [Compare V2 and the V3 candidates](../Docs/IntentV3.md) or [reproduce V3 offline](V3/README.md). V3 lives in this research directory and the optional offline report.
