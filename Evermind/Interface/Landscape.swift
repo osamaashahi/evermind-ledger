@@ -91,9 +91,12 @@ struct Landscape: View {
             }
         }
         .background(LinearGradient(colors: [.pine, .lagoon], startPoint: .topLeading, endPoint: .bottomTrailing))
-        .overlay(LinearGradient(colors: [.pine, .pine.opacity(0.85), .clear],
-                                startPoint: .leading, endPoint: UnitPoint(x: 0.77, y: 0.5))
-            .opacity(vignette ? 0 : 1))
+        .overlay {
+            if !vignette {
+                LinearGradient(colors: [.pine, .pine.opacity(0.85), .clear],
+                               startPoint: .leading, endPoint: UnitPoint(x: 0.77, y: 0.5))
+            }
+        }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
