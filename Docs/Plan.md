@@ -135,6 +135,23 @@ The old Evermind experiment returned 340 for onions and carrots even though both
 
 **Engineering.** Create a separate native store in 1A. Use the prototype as a reference for behavior. Give each payment and its line stable identities from the first save. Retain operand and price-basis fields for Step 2. Defer the basket editor and multi-line allocation rules to Step 4. Test migrations before accepting personal data. Use SwiftUI, a small in-house Swift core and system SQLite. File protection and accessible controls start in the first build. Use the same SwiftUI views for Codex Cloud Mobile Preview and the native target. Preview with explicitly labelled synthetic fixtures on a supported machine. Check typing, card selection, accessibility layout and error states there. Only a native run can verify actual SQLite persistence, file protection, system model behavior and camera access. Benchmark before adding indexes, embeddings or a new module. Model context size, speed and safe memory use are measured per device.
 
+## Later exploration · Who paid and whose expense it was
+
+This is a design proposal for a future release. V12 keeps the personal ledger unchanged. A report that another person paid still requires separate treatment and cannot become the user's payment.
+
+Give each confirmed participant a stable local ID and a display name. Model the payer as a role on a payment revision. Keep the merchant separate. A participant can pay for someone else or contribute only part of a bill. Allow an unresolved name until the user confirms identity. Two people called Sam may be different people. Never infer a contact match from a name or assume that an unknown payer is the user.
+
+For a future shared expense, link two independent sets of amounts to the same payment revision. Contributions say who actually paid the merchant. Allocations say whose expense each part was. Record the currency and exact minor units and preserve the source for every amount. Each fully specified set must reconcile to the bill total. Keep unknown shares unresolved, with no automatic equal split. Store later repayments as linked transfers so they can settle a balance without creating another purchase.
+
+| Message | Paid by me at purchase | My share | Balance |
+| --- | ---: | ---: | --- |
+| “Sam paid 60 for dinner.” | 0 | Unknown | Unknown |
+| “Sam paid 60 for dinner. My share was 20 and I owe Sam.” | 0 | 20 | I owe Sam 20 |
+| “I paid Sam back the 20 for that dinner.” | Unchanged | Unchanged | Settled after confirmation of the link |
+| “I paid 60 for dinner. Sam owes me 20 and the rest was mine.” | 60 | 40 | Sam owes me 20 |
+
+Keep the current personal spending view stable through migration. Label future views clearly as payments, allocated expenses or outstanding balances. A gift may have a beneficiary without creating debt. Require explicit evidence before recording a debt, a repayment link or a name merge. Test partial repayments, multiple payers, conflicting currencies, corrections, deletion and replay without double counting. A later change to the payment must flag any existing settlements that need review.
+
 ## How we decide what to improve
 
 On each candidate, separate wrong writes, missed purchases, wrong item-to-price links, unnecessary clarifications, incorrect totals and missing sources. Count complete conversations as well as single turns. Compare latency and correction effort on the same device and fixtures. A faster flow that posts money by mistake fails the safety checks. An app that asks about every ordinary purchase fails the usability checks.
