@@ -24,6 +24,10 @@ There were zero incorrect writes in that replay. Exact purchase coverage was **6
 
 A second regression check, `testNoExpenseDraftOnPreviouslyLabeledNonPurchases`, inspects non-purchase labels in two existing intent fixtures with 1,335 rows combined. It catches suggestions on ambiguous shorthand and other non-purchases. We used those fixtures to refine the checks. They have no exact item or price labels and cannot establish extraction accuracy. The [old model experiments](InterpretationProbe.md) use a separate session configuration.
 
+## Next model step
+
+Keep the iOS 17 deployment target. Apple Intelligence and iOS 27 are unnecessary for the app. The Apple adapter lives in the test target for historical comparisons. Next, evaluate the frozen Evermind V13 model as a source of editable suggestions. First reproduce its decisions, item and amount spans in an offline runtime, then measure size, memory, startup cost and latency on an iPhone. Preserve the existing confirmation and manual paths. V13 has a single-price contract. A longer multi-item message must never be reduced to one suggested purchase by dropping other lines. No V14 training is planned during this pilot.
+
 ## Release decisions
 
 | Stage | Evidence needed | What the app may do |

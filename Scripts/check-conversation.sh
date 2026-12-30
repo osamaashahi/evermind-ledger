@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Portable checks for a conversational expense checkpoint. No Xcode or
+# Apple Intelligence access is needed. Run on Linux or macOS with Swift 6.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+case "$*" in
+  "") mode=quick ;;
+  --full) mode=full ;;
+  *) echo "Usage: bash Scripts/check-conversation.sh [--full]" >&2; exit 2 ;;
+esac
+unset EVERMIND_RUN_INTERPRETATION_PROBE EVERMIND_RUN_EVALUATION
+swift --version
+swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+if [[ $mode == quick ]]; then
+  swift test --filter 'Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
+else
+  swift test 2>&1 | tee "$log"
+fi
+# A filter typo or missing SQLite module can otherwise lead to a green empty run.
+for suite in ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests; do
+  if ! grep -q "Test Suite '$suite' passed" "$log"; then
+    echo "Missing passing suite $suite" >&2
+    exit 1
+  fi
+done
+grep -q 'testNoExpenseDraftOnPreviouslyLabeledNonPurchases.*passed' "$log"
+grep '^Confirmation pilot messages=144 ' "$log"
+if [[ $mode == full ]]; then
+  python3 -B -m unittest discover -s Tests -q
+  python3 -BS -m unittest discover -s Intelligence -q
+  for name in train evaluate v2_train v2_evaluate; do
+    python3 -BS "Intelligence/$name.py" --check
+  done
+  bash Scripts/evaluate.sh --controls
+fi
+echo "Portable $mode checks passed. SwiftUI was syntax checked only."

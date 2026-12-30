@@ -80,11 +80,13 @@ The [V3 comparison](Docs/IntentV3.md) adds public expense examples and separatel
 
 The [V2 comparison](Docs/IntentV2.md) improves English intent accuracy and recall on synthetic messages, with more incorrect purchase referrals than [V1](Docs/IntentResearch.md). [Try both models offline](Docs/IntentV2.md#run-locally) or [prepare a private writing study](Docs/Study/README.md). The selected classifier runs only in tests. [Reproduce the results](Intelligence/README.md) or try V1 on fictional messages locally with `python3 -B -S Intelligence/inspect_intent.py`. Neither requires Apple Intelligence, a network connection or access to a ledger.
 
-## Run the storage checks
+## Run checks in the cloud workspace
 
-`swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI. The manual review control runs automatically. Live model testing requires explicit opt-in on a supported device.
+Run `bash Scripts/check-conversation.sh` before each checkpoint. The quick path checks SwiftUI syntax, runs the conversation, price, storage and draft tests, then checks the 144-message pilot replay and non-purchase regressions. It needs Swift 6 and system SQLite headers. It works on Linux and macOS 14+ without Apple Intelligence.
 
-The [GitHub workflow](.github/workflows/ledger.yml) runs the SQL and Swift suites on Linux and the Xcode scheme on an available iPhone Simulator. It also compiles the physical device targets without signing. See [the latest runs](https://github.com/osamaashahi/evermind-ledger/actions) for current results.
+Run `bash Scripts/check-conversation.sh --full` for the full Swift suite, Python storage and intelligence tests, reproducibility checks and both interpreter controls. Use Python 3.12 and a C++17 compiler for the research checks. Neither mode calls a live model. The [package](Package.swift) has no third-party dependencies.
+
+The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression job on code pushes to main. Only pull requests and manual runs start Xcode, the iPhone Simulator walkthroughs and the unsigned device build. To run those separately, use **Actions → Ledger checks → Run workflow**. If hosted Apple silicon capacity is unavailable, select `macos-15-intel`. The workflow selects the newest stable Xcode on the runner. SwiftUI compilation, interaction and screenshot checks require a Mac with Xcode. [View runs](https://github.com/osamaashahi/evermind-ledger/actions).
 
 ### SQL checks
 

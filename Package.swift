@@ -13,7 +13,7 @@ let package = Package(
             name: "Evermind",
             dependencies: [systemSQLite],
             path: "Evermind",
-            exclude: ["EvermindApp.swift", "Interface"],
+            exclude: ["EvermindApp.swift", "Interface", "Assets.xcassets"],
             sources: ["Core", "Storage"]
         ),
         .testTarget(
