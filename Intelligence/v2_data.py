@@ -6,7 +6,7 @@ from dataset import LABELS, ROOT, Row, audit, canonical, check_disjoint, read, r
 from model import tokens
 
 V2 = ROOT / "V2"
-SOURCES = {"voices": "A", "contrasts": "K", "everyday": "N", "clinc_train": "H",
+SOURCES = {"voices": "A", "contrasts": "K", "everyday": "N", "clinc_train": "H", "edges": "X",
            "development": "D", "fresh": "B", "clinc_test": "J"}
 
 
@@ -38,7 +38,7 @@ def distinct(previous, added):
 def fit_data():
     old = training()
     valid = read("validation")
-    new = load("voices") + load("contrasts") + load("everyday") + load("clinc_train")
+    new = load("voices") + load("contrasts") + load("everyday") + load("clinc_train") + load("edges")
     extra = load("development")
     distinct(old + valid, new + extra)
     return old, new, valid + extra

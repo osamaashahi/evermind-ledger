@@ -1,0 +1,134 @@
+{
+  "added": 1695,
+  "candidates": {
+    "dropout": {
+      "atOriginalCutoff": {
+        "captured": 81,
+        "cutoff": 0.55,
+        "false": 6,
+        "held": 307,
+        "missed": 4
+      },
+      "route": {
+        "captured": 60,
+        "cutoff": 0.85,
+        "false": 3,
+        "held": 310,
+        "missed": 25
+      },
+      "top": {
+        "correct": 368,
+        "f1": {
+          "clarify": 0.8125,
+          "correction": 0.895522,
+          "denial": 0.985915,
+          "other": 0.885714,
+          "other_payer": 0.956522,
+          "plan": 0.956522,
+          "purchase": 0.932584,
+          "question": 0.944444,
+          "quote": 0.861538,
+          "refund": 0.985915
+        },
+        "macroF1": 0.921718,
+        "total": 398
+      }
+    },
+    "moreData": {
+      "atOriginalCutoff": {
+        "captured": 77,
+        "cutoff": 0.55,
+        "false": 5,
+        "held": 308,
+        "missed": 8
+      },
+      "route": {
+        "captured": 73,
+        "cutoff": 0.6,
+        "false": 3,
+        "held": 310,
+        "missed": 12
+      },
+      "top": {
+        "correct": 365,
+        "f1": {
+          "clarify": 0.793651,
+          "correction": 0.895522,
+          "denial": 0.971429,
+          "other": 0.911765,
+          "other_payer": 0.918919,
+          "plan": 0.942857,
+          "purchase": 0.918605,
+          "question": 0.933333,
+          "quote": 0.892308,
+          "refund": 0.972222
+        },
+        "macroF1": 0.915061,
+        "total": 398
+      }
+    },
+    "v1": {
+      "route": {
+        "captured": 43,
+        "cutoff": 0.55,
+        "false": 3,
+        "held": 310,
+        "missed": 42
+      },
+      "top": {
+        "correct": 313,
+        "f1": {
+          "clarify": 0.590164,
+          "correction": 0.84058,
+          "denial": 0.885714,
+          "other": 0.655738,
+          "other_payer": 0.727273,
+          "plan": 0.828571,
+          "purchase": 0.751678,
+          "question": 0.916667,
+          "quote": 0.8,
+          "refund": 0.864198
+        },
+        "macroF1": 0.786058,
+        "total": 398
+      }
+    },
+    "weighted": {
+      "atOriginalCutoff": {
+        "captured": 79,
+        "cutoff": 0.55,
+        "false": 7,
+        "held": 306,
+        "missed": 6
+      },
+      "route": {
+        "captured": 77,
+        "cutoff": 0.65,
+        "false": 4,
+        "held": 309,
+        "missed": 8
+      },
+      "top": {
+        "correct": 364,
+        "f1": {
+          "clarify": 0.786885,
+          "correction": 0.911765,
+          "denial": 0.985915,
+          "other": 0.861111,
+          "other_payer": 0.944444,
+          "plan": 0.942857,
+          "purchase": 0.916201,
+          "question": 0.929577,
+          "quote": 0.857143,
+          "refund": 0.985507
+        },
+        "macroF1": 0.912141,
+        "total": 398
+      }
+    }
+  },
+  "development": 398,
+  "features": 17571,
+  "selected": "weighted",
+  "training": 6555
+}
