@@ -1,0 +1,1075 @@
+{
+  "floors": {
+    "extra": 107,
+    "original": 80,
+    "validation": 131
+  },
+  "selected": {
+    "bySet": {
+      "extra": {
+        "captured": 109,
+        "false": 12
+      },
+      "original": {
+        "captured": 80,
+        "false": 2
+      },
+      "validation": {
+        "captured": 131,
+        "false": 23
+      }
+    },
+    "captured": 320,
+    "config": {
+      "cutoff": 0.5,
+      "method": "linear",
+      "retrained": 0.75,
+      "specialist": 0
+    },
+    "correct": 994,
+    "false": 37,
+    "shortfall": 0
+  },
+  "trials": [
+    {
+      "bySet": {
+        "extra": {
+          "captured": 109,
+          "false": 12
+        },
+        "original": {
+          "captured": 80,
+          "false": 2
+        },
+        "validation": {
+          "captured": 131,
+          "false": 23
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.5,
+        "method": "linear",
+        "retrained": 0.75,
+        "specialist": 0
+      },
+      "correct": 994,
+      "false": 37,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 110,
+          "false": 12
+        },
+        "original": {
+          "captured": 81,
+          "false": 2
+        },
+        "validation": {
+          "captured": 134,
+          "false": 24
+        }
+      },
+      "captured": 325,
+      "config": {
+        "cutoff": 0.52,
+        "method": "log",
+        "retrained": 0.75,
+        "specialist": 0
+      },
+      "correct": 994,
+      "false": 38,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 80,
+          "false": 4
+        },
+        "validation": {
+          "captured": 131,
+          "false": 23
+        }
+      },
+      "captured": 318,
+      "config": {
+        "cutoff": 0.61,
+        "method": "log",
+        "retrained": 0.5,
+        "specialist": 0.2
+      },
+      "correct": 987,
+      "false": 39,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 108,
+          "false": 11
+        },
+        "original": {
+          "captured": 81,
+          "false": 4
+        },
+        "validation": {
+          "captured": 131,
+          "false": 25
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.55,
+        "method": "log",
+        "retrained": 0.75,
+        "specialist": 0.2
+      },
+      "correct": 997,
+      "false": 40,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 111,
+          "false": 12
+        },
+        "original": {
+          "captured": 81,
+          "false": 4
+        },
+        "validation": {
+          "captured": 131,
+          "false": 26
+        }
+      },
+      "captured": 323,
+      "config": {
+        "cutoff": 0.42,
+        "method": "linear",
+        "retrained": 1,
+        "specialist": 0
+      },
+      "correct": 998,
+      "false": 42,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 82,
+          "false": 5
+        },
+        "validation": {
+          "captured": 131,
+          "false": 26
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.51,
+        "method": "linear",
+        "retrained": 0.75,
+        "specialist": 0.2
+      },
+      "correct": 1000,
+      "false": 42,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 13
+        },
+        "original": {
+          "captured": 80,
+          "false": 6
+        },
+        "validation": {
+          "captured": 131,
+          "false": 24
+        }
+      },
+      "captured": 318,
+      "config": {
+        "cutoff": 0.54,
+        "method": "linear",
+        "retrained": 0.5,
+        "specialist": 0.2
+      },
+      "correct": 990,
+      "false": 43,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 83,
+          "false": 5
+        },
+        "validation": {
+          "captured": 131,
+          "false": 28
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.46,
+        "method": "log",
+        "retrained": 1,
+        "specialist": 0.2
+      },
+      "correct": 996,
+      "false": 45,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 81,
+          "false": 5
+        },
+        "validation": {
+          "captured": 131,
+          "false": 28
+        }
+      },
+      "captured": 319,
+      "config": {
+        "cutoff": 0.55,
+        "method": "linear",
+        "retrained": 0.5,
+        "specialist": 0.4
+      },
+      "correct": 991,
+      "false": 45,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 82,
+          "false": 6
+        },
+        "validation": {
+          "captured": 131,
+          "false": 30
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.55,
+        "method": "log",
+        "retrained": 0.75,
+        "specialist": 0.6
+      },
+      "correct": 993,
+      "false": 47,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 83,
+          "false": 5
+        },
+        "validation": {
+          "captured": 131,
+          "false": 32
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.46,
+        "method": "linear",
+        "retrained": 1,
+        "specialist": 0.4
+      },
+      "correct": 994,
+      "false": 48,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 83,
+          "false": 6
+        },
+        "validation": {
+          "captured": 131,
+          "false": 31
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.49,
+        "method": "log",
+        "retrained": 1,
+        "specialist": 0.4
+      },
+      "correct": 992,
+      "false": 48,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 84,
+          "false": 6
+        },
+        "validation": {
+          "captured": 131,
+          "false": 31
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.51,
+        "method": "log",
+        "retrained": 0.75,
+        "specialist": 0.4
+      },
+      "correct": 993,
+      "false": 49,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 108,
+          "false": 13
+        },
+        "original": {
+          "captured": 81,
+          "false": 7
+        },
+        "validation": {
+          "captured": 133,
+          "false": 30
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.56,
+        "method": "log",
+        "retrained": 0.5,
+        "specialist": 0.4
+      },
+      "correct": 990,
+      "false": 50,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 110,
+          "false": 14
+        },
+        "original": {
+          "captured": 84,
+          "false": 7
+        },
+        "validation": {
+          "captured": 131,
+          "false": 30
+        }
+      },
+      "captured": 325,
+      "config": {
+        "cutoff": 0.37,
+        "method": "linear",
+        "retrained": 1,
+        "specialist": 0.2
+      },
+      "correct": 996,
+      "false": 51,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 83,
+          "false": 7
+        },
+        "validation": {
+          "captured": 132,
+          "false": 32
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.46,
+        "method": "linear",
+        "retrained": 0.75,
+        "specialist": 0.4
+      },
+      "correct": 995,
+      "false": 51,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 81,
+          "false": 9
+        },
+        "validation": {
+          "captured": 132,
+          "false": 30
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.58,
+        "method": "log",
+        "retrained": 0.5,
+        "specialist": 0.6
+      },
+      "correct": 987,
+      "false": 51,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 16
+        },
+        "original": {
+          "captured": 80,
+          "false": 6
+        },
+        "validation": {
+          "captured": 133,
+          "false": 29
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.58,
+        "method": "linear",
+        "retrained": 0.25,
+        "specialist": 0.2
+      },
+      "correct": 985,
+      "false": 51,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 82,
+          "false": 10
+        },
+        "validation": {
+          "captured": 132,
+          "false": 30
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.53,
+        "method": "linear",
+        "retrained": 0.5,
+        "specialist": 0.6
+      },
+      "correct": 990,
+      "false": 52,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 14
+        },
+        "original": {
+          "captured": 81,
+          "false": 8
+        },
+        "validation": {
+          "captured": 132,
+          "false": 30
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.58,
+        "method": "linear",
+        "retrained": 0.25,
+        "specialist": 0.4
+      },
+      "correct": 988,
+      "false": 52,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 15
+        },
+        "original": {
+          "captured": 81,
+          "false": 7
+        },
+        "validation": {
+          "captured": 132,
+          "false": 30
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.62,
+        "method": "log",
+        "retrained": 0.25,
+        "specialist": 0.4
+      },
+      "correct": 988,
+      "false": 52,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 109,
+          "false": 17
+        },
+        "original": {
+          "captured": 80,
+          "false": 7
+        },
+        "validation": {
+          "captured": 135,
+          "false": 29
+        }
+      },
+      "captured": 324,
+      "config": {
+        "cutoff": 0.51,
+        "method": "linear",
+        "retrained": 0.5,
+        "specialist": 0
+      },
+      "correct": 990,
+      "false": 53,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 12
+        },
+        "original": {
+          "captured": 83,
+          "false": 9
+        },
+        "validation": {
+          "captured": 133,
+          "false": 32
+        }
+      },
+      "captured": 323,
+      "config": {
+        "cutoff": 0.47,
+        "method": "linear",
+        "retrained": 0.75,
+        "specialist": 0.6
+      },
+      "correct": 993,
+      "false": 53,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 83,
+          "false": 9
+        },
+        "validation": {
+          "captured": 132,
+          "false": 34
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.44,
+        "method": "log",
+        "retrained": 1,
+        "specialist": 0.6
+      },
+      "correct": 990,
+      "false": 54,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 81,
+          "false": 10
+        },
+        "validation": {
+          "captured": 133,
+          "false": 33
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.56,
+        "method": "linear",
+        "retrained": 0.25,
+        "specialist": 0.6
+      },
+      "correct": 990,
+      "false": 54,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 11
+        },
+        "original": {
+          "captured": 82,
+          "false": 9
+        },
+        "validation": {
+          "captured": 131,
+          "false": 34
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.44,
+        "method": "linear",
+        "retrained": 1,
+        "specialist": 0.6
+      },
+      "correct": 990,
+      "false": 54,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 109,
+          "false": 17
+        },
+        "original": {
+          "captured": 80,
+          "false": 8
+        },
+        "validation": {
+          "captured": 135,
+          "false": 30
+        }
+      },
+      "captured": 324,
+      "config": {
+        "cutoff": 0.53,
+        "method": "log",
+        "retrained": 0.5,
+        "specialist": 0
+      },
+      "correct": 991,
+      "false": 55,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 13
+        },
+        "original": {
+          "captured": 81,
+          "false": 9
+        },
+        "validation": {
+          "captured": 132,
+          "false": 34
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.59,
+        "method": "log",
+        "retrained": 0.25,
+        "specialist": 0.6
+      },
+      "correct": 991,
+      "false": 56,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 16
+        },
+        "original": {
+          "captured": 80,
+          "false": 9
+        },
+        "validation": {
+          "captured": 133,
+          "false": 32
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.6,
+        "method": "log",
+        "retrained": 0.25,
+        "specialist": 0.2
+      },
+      "correct": 988,
+      "false": 57,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 19
+        },
+        "original": {
+          "captured": 80,
+          "false": 10
+        },
+        "validation": {
+          "captured": 135,
+          "false": 30
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.56,
+        "method": "linear",
+        "retrained": 0.25,
+        "specialist": 0
+      },
+      "correct": 987,
+      "false": 59,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 19
+        },
+        "original": {
+          "captured": 80,
+          "false": 10
+        },
+        "validation": {
+          "captured": 135,
+          "false": 32
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.56,
+        "method": "log",
+        "retrained": 0.25,
+        "specialist": 0
+      },
+      "correct": 987,
+      "false": 61,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 20
+        },
+        "original": {
+          "captured": 80,
+          "false": 12
+        },
+        "validation": {
+          "captured": 136,
+          "false": 30
+        }
+      },
+      "captured": 323,
+      "config": {
+        "cutoff": 0.6,
+        "method": "linear",
+        "retrained": 0,
+        "specialist": 0
+      },
+      "correct": 974,
+      "false": 62,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 15
+        },
+        "original": {
+          "captured": 80,
+          "false": 14
+        },
+        "validation": {
+          "captured": 133,
+          "false": 33
+        }
+      },
+      "captured": 320,
+      "config": {
+        "cutoff": 0.62,
+        "method": "log",
+        "retrained": 0,
+        "specialist": 0.4
+      },
+      "correct": 977,
+      "false": 62,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 13
+        },
+        "original": {
+          "captured": 81,
+          "false": 14
+        },
+        "validation": {
+          "captured": 133,
+          "false": 36
+        }
+      },
+      "captured": 321,
+      "config": {
+        "cutoff": 0.59,
+        "method": "log",
+        "retrained": 0,
+        "specialist": 0.6
+      },
+      "correct": 984,
+      "false": 63,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 18
+        },
+        "original": {
+          "captured": 80,
+          "false": 13
+        },
+        "validation": {
+          "captured": 135,
+          "false": 33
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.58,
+        "method": "linear",
+        "retrained": 0,
+        "specialist": 0.2
+      },
+      "correct": 973,
+      "false": 64,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 108,
+          "false": 15
+        },
+        "original": {
+          "captured": 81,
+          "false": 16
+        },
+        "validation": {
+          "captured": 135,
+          "false": 34
+        }
+      },
+      "captured": 324,
+      "config": {
+        "cutoff": 0.54,
+        "method": "linear",
+        "retrained": 0,
+        "specialist": 0.6
+      },
+      "correct": 984,
+      "false": 65,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 18
+        },
+        "original": {
+          "captured": 80,
+          "false": 14
+        },
+        "validation": {
+          "captured": 135,
+          "false": 33
+        }
+      },
+      "captured": 322,
+      "config": {
+        "cutoff": 0.59,
+        "method": "log",
+        "retrained": 0,
+        "specialist": 0.2
+      },
+      "correct": 972,
+      "false": 65,
+      "shortfall": 0
+    },
+    {
+      "bySet": {
+        "extra": {
+          "captured": 107,
+          "false": 17
+        },
+        "original": {
+          "captured": 81,
+          "false": 16
+        },
+        "validation": {
+          "captured": 136,
+          "false": 35
+        }
+      },
+      "captured": 324,
+      "config": {
+        "cutoff": 0.53,
+        "method": "linear",
+        "retrained": 0,
+        "specialist": 0.4
+      },
+      "correct": 978,
+      "false": 68,
+      "shortfall": 0
+    }
+  ],
+  "withSpecialist": {
+    "bySet": {
+      "extra": {
+        "captured": 107,
+        "false": 12
+      },
+      "original": {
+        "captured": 80,
+        "false": 4
+      },
+      "validation": {
+        "captured": 131,
+        "false": 23
+      }
+    },
+    "captured": 318,
+    "config": {
+      "cutoff": 0.61,
+      "method": "log",
+      "retrained": 0.5,
+      "specialist": 0.2
+    },
+    "correct": 987,
+    "false": 39,
+    "shortfall": 0
+  },
+  "withoutSpecialist": {
+    "bySet": {
+      "extra": {
+        "captured": 109,
+        "false": 12
+      },
+      "original": {
+        "captured": 80,
+        "false": 2
+      },
+      "validation": {
+        "captured": 131,
+        "false": 23
+      }
+    },
+    "captured": 320,
+    "config": {
+      "cutoff": 0.5,
+      "method": "linear",
+      "retrained": 0.75,
+      "specialist": 0
+    },
+    "correct": 994,
+    "false": 37,
+    "shortfall": 0
+  }
+}

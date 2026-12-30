@@ -1,0 +1,561 @@
+id,label,text
+V5S0001P,purchase,Milo drove us there so I picked up the $28 lunch tab
+V5S0001N,other_payer,I drove us there so Milo picked up the $28 lunch tab
+V5S0002P,purchase,I got my sister a new $14 charger when hers died
+V5S0002N,other_payer,When my charger died my sister got me a new one for fourteen bucks
+V5S0003P,purchase,The kids chose the film and I paid 36 for the tickets
+V5S0003N,other_payer,The kids chose the film and their dad paid 36 for our tickets
+V5S0004P,purchase,"Bought a round for the darts team, cost me £22"
+V5S0004N,other_payer,"I joined the darts team for a round on the captain, £22 all in"
+V5S0005P,purchase,I ordered the car and the 19 dollar fare came out of my wallet
+V5S0005N,other_payer,I ordered the car on my phone but the $19 fare went on Sal's card
+V5S0006P,purchase,"Dad needed a ride home, I covered the cab"
+V5S0006N,other_payer,I needed a ride home and Dad covered my cab
+V5S0007P,purchase,We went in for batteries and I came out having spent $40 on light bulbs
+V5S0007N,other_payer,We went in for batteries and my roommate ended up buying us $40 of bulbs
+V5S0008P,purchase,My neighbor did the labor so I bought the fence panels
+V5S0008N,other_payer,I put the fence up and my neighbor bought the panels
+V5S0009P,purchase,Just treated Gran to a pedicure at the mall
+V5S0009N,other_payer,Gran just treated me to a pedicure at the mall
+V5S0010P,purchase,I was the one who shelled out 90 for the reunion cake
+V5S0010N,other_payer,I baked the reunion cake but my aunt shelled out 90 for the ingredients
+V5S0011P,purchase,"Ari booked our campsite, I paid the $45 fee on arrival"
+V5S0011N,other_payer,Ari booked our campsite and paid the $45 fee while I set up
+V5S0012P,purchase,Picked up the groceries for Mum on my own dime
+V5S0012N,other_payer,I picked up groceries for Mum with the cash she gave me
+V5S0013P,purchase,My manager came along and I still had to pay for my own beer
+V5S0013N,other_payer,My manager came along and insisted on paying for my beer
+V5S0014P,purchase,"I had the noodles, Ben had soup, I covered the whole 31"
+V5S0014N,other_payer,I had the noodles and Ben had soup and covered the whole 31
+V5S0015P,purchase,I got the office a box of pastries for 18 this morning
+V5S0015N,other_payer,I was at the office early when Jo brought us pastries she'd paid 18 for
+V5S0016P,purchase,For a change it was me buying the coffees
+V5S0016N,other_payer,For a change I let Lee buy the coffees
+V5S0017P,purchase,My date picked the place and I spent $105 on dinner
+V5S0017N,other_payer,I picked the place and my date spent $105 on dinner
+V5S0018P,purchase,I made the appointment for us both and put the massages on my Visa
+V5S0018N,other_payer,I booked both massages on the app and we used her card at checkout
+V5S0019P,purchase,Had a coupon so the dog wash only cost me 12
+V5S0019N,other_payer,I had a coupon so the dog wash only cost my brother 12
+V5S0020P,purchase,I bought $80 worth of firewood for our little cabin weekend
+V5S0020N,other_payer,I stacked the $80 of firewood our host bought for the weekend
+V5S0021P,purchase,The choir needed sheet music and I paid the shop for it
+V5S0021N,other_payer,I fetched the sheet music the choir director had already paid for
+V5S0022P,purchase,I went halves with Dee on a mixer and paid my $55 at the till
+V5S0022N,other_payer,I went to look at mixers with Dee and she bought the $55 one for me
+V5S0023P,purchase,Since I lost the bet I bought everyone tacos
+V5S0023N,other_payer,Since I won the bet the guys bought me tacos
+V5S0024P,purchase,The florist rang me back and I paid $62 for the wreath
+V5S0024N,other_payer,The florist rang me to say my cousin paid the $62 for the wreath
+V5S0025P,purchase,"I sprang for valet parking, 16 bucks plus a wait in the rain"
+V5S0025N,other_payer,I waited in the rain while the hotel covered the $16 valet charge
+V5S0026P,purchase,I paid for the skating lesson and my nephew got to go
+V5S0026N,other_payer,I took my nephew skating on a lesson paid for by his mom
+V5S0027P,purchase,"Put the motel on my debit card, 124 for the night"
+V5S0027N,other_payer,I checked us into the motel with the company paying the 124 directly
+V5S0028P,purchase,Mom made the list but I spent my own money on the party supplies
+V5S0028N,other_payer,I made the list but Mom spent her own money on the party supplies
+V5S0029P,purchase,Had to get the van towed so I paid the driver $110
+V5S0029N,other_payer,I had to get the van towed so roadside assistance paid the driver $110
+V5S0030P,purchase,"I took the new hire out for lunch, my treat"
+V5S0030N,other_payer,"The new hire took me out for lunch, his treat"
+V5S0031P,purchase,My flatmate found a used rug online and I bought it for £32
+V5S0031N,other_payer,I found a used rug online for my flatmate and he bought it for £32
+V5S0032P,purchase,I bought my niece her very first pair of cleats
+V5S0032N,other_payer,I helped my niece try on the cleats that her parents bought her
+V5S0033P,purchase,Paid the plumber 145 even though my landlord called him
+V5S0033N,other_payer,I called the plumber but the landlord settled his 145 bill
+V5S0034P,purchase,I fronted the whole $72 for our escape room
+V5S0034N,other_payer,I was the first one there but Kim fronted the whole $72 for us
+V5S0035P,purchase,The other riders brought snacks and I paid for water
+V5S0035N,other_payer,I brought snacks and the other riders paid for the water
+V5S0036P,purchase,I grabbed a twelve dollar sandwich for the guy on reception
+V5S0036N,other_payer,I got a twelve dollar sandwich courtesy of the guy on reception
+V5S0037P,purchase,I charged the new drill to my personal account for the workshop
+V5S0037N,other_payer,I collected the new drill the workshop charged to its trade account
+V5S0038P,purchase,Paid $27 to get our bags wrapped while my partner found the gate
+V5S0038N,other_payer,I found our gate while my partner paid $27 to wrap our bags
+V5S0039P,purchase,I bought the bride her veil as a wedding gift
+V5S0039N,other_payer,I helped the bride pick out a veil and her godmother bought it
+V5S0040P,purchase,Out of the four of us I ended up paying all 64 for bowling
+V5S0040N,other_payer,There were four of us and I kept score while Cal paid all 64 for bowling
+V5S0041P,purchase,I signed my son up for swim club and paid the £48 dues
+V5S0041N,other_payer,I signed my son up for swim club and his grandpa paid the £48 dues
+V5S0042P,purchase,I just bought our first tree for the new place
+V5S0042N,other_payer,I just got home to the first tree my wife bought for the new place
+V5S0043P,purchase,I fetched the dry cleaning and paid 23 cash
+V5S0043N,other_payer,I fetched the dry cleaning after Pat had paid 23 in advance
+V5S0044P,purchase,I was late again so the pizza was on me
+V5S0044N,other_payer,I got there late and found out the pizza was on Lou
+V5S0045P,purchase,My boss suggested the conference but I forked out $250 for admission myself
+V5S0045N,other_payer,I suggested the conference and my boss paid the $250 admission for me
+V5S0046P,purchase,I took us through the toll lane and paid 7 from my account
+V5S0046N,other_payer,I drove us through the toll lane and it billed Nan's account 7
+V5S0047P,purchase,I bought art supplies for the class without asking for a collection
+V5S0047N,other_payer,I got to use art supplies the parents' group bought for the class
+V5S0048P,purchase,We both wanted the night train so I bought our berths for €96
+V5S0048N,other_payer,We both wanted the night train and my friend bought our berths for €96
+V5S0049P,purchase,I bought a kettle to replace the one my guest broke
+V5S0049N,other_payer,My guest bought me a kettle to replace the one he broke
+V5S0050P,purchase,At my last checkup I paid the clinic $35 out of pocket
+V5S0050N,other_payer,At my last checkup my insurer paid the clinic the full $35
+V5S0051P,purchase,I took Tom to the match and covered his seat too
+V5S0051N,other_payer,Tom took me to the match and covered my seat too
+V5S0052P,purchase,"I got the oil changed on Dad's car, $49 on my card"
+V5S0052N,other_payer,I got the oil changed on Dad's car and they billed his card $49
+V5S0053P,purchase,Everyone else was skint so I bought the bus passes
+V5S0053N,other_payer,I was skint so my mates bought my bus pass
+V5S0054P,purchase,"I paid for Liz's haircut, came to 29 after the discount"
+V5S0054N,other_payer,"Liz paid for my haircut, came to 29 after the discount"
+V5S0055P,purchase,I bought that lamp for my desk with $20 of my own cash
+V5S0055N,other_payer,I got that lamp for my desk as a gift from Ed who spent $20 on it
+V5S0056P,purchase,The hostess remembered me and I bought another bottle of their cider
+V5S0056N,other_payer,The hostess remembered me and bought me another bottle of their cider
+V5S0057P,purchase,Paid $15 for photos at the fair with my little cousins
+V5S0057N,other_payer,I posed with my little cousins at the fair and my uncle paid $15 for photos
+V5S0058P,purchase,I did all the shopping for the picnic and footed the bill
+V5S0058N,other_payer,I did all the shopping for the picnic on the club treasurer's card
+V5S0059P,purchase,Bought two jars of honey for $17 from the man we met hiking
+V5S0059N,other_payer,I met a beekeeper hiking and my hiking buddy bought $17 of honey from him
+V5S0060P,purchase,I hired a cleaner for the move and paid her 85
+V5S0060N,other_payer,I let in the cleaner the estate agent had hired and paid 85
+V5S0061P,purchase,My part of the sushi came to 18 and I paid at the counter
+V5S0061N,clarify,"18 for the sushi between me and Jess, can't remember whose turn"
+V5S0062P,purchase,I put down the whole $300 deposit for the hall
+V5S0062N,clarify,"We put down $300 for the hall, some of that was mine"
+V5S0063P,purchase,Paid 21 for my seat in the shared shuttle
+V5S0063N,clarify,"Shared shuttle 21 a head, there were three of us"
+V5S0064P,purchase,I bought two tickets to the aquarium
+V5S0064N,clarify,"Aquarium tickets, was I covering both?"
+V5S0065P,purchase,I settled the £42 bar bill before we left
+V5S0065N,clarify,Bar was £42 and we sort of settled up outside
+V5S0066P,purchase,That book club dinner cost me 16 all told
+V5S0066N,clarify,Book club dinner 16 or 60 on mine?
+V5S0067P,purchase,I paid the sitter for Friday evening
+V5S0067N,clarify,Sitter twelve an hour from six till whenever we got back
+V5S0068P,purchase,I bought the last one of those blue mugs
+V5S0068N,clarify,"That blue one in the window, remember, twelve"
+V5S0069P,purchase,I paid the garage 180 for a new axle
+V5S0069N,clarify,"Axle job 180, mine or the garage account?"
+V5S0070P,purchase,My share for the boat rental was $39 paid in full
+V5S0070N,clarify,"Boat rental shared with the neighbors, $39, some in cash from them"
+V5S0071P,purchase,I got a bag of oats at the co-op
+V5S0071N,clarify,Co-op oats and a bag and that other thing
+V5S0072P,purchase,I covered the $54 entry for the whole family
+V5S0072N,clarify,Family entry 54 but half of us had passes
+V5S0073P,purchase,Forked over ten for a parking spot behind the station
+V5S0073N,clarify,Behind the station ten for the first hour then what?
+V5S0074P,purchase,I bought the used printer off one of the interns
+V5S0074N,clarify,"Printer from work, part swap part money, need to sort it out"
+V5S0075P,purchase,I paid my $25 share of the cabin cleaning bill
+V5S0075N,clarify,"Cabin cleaning we split 25, two couples and me"
+V5S0076P,purchase,I got both my tires patched for $30 total
+V5S0076N,clarify,Thirty each or both for those tire patches I had done
+V5S0077P,purchase,I paid for a season of tennis coaching
+V5S0077N,clarify,"Tennis with the coach four times, 45 a session, one free I think"
+V5S0078P,purchase,Spent €17 at the cheese stall before I saw the deli
+V5S0078N,clarify,"Seventeen at that place just before the deli, what was it?"
+V5S0079P,purchase,I paid for everyone's tram ride home
+V5S0079N,clarify,"Tram home for everyone, mine was on a pass, the others?"
+V5S0080P,purchase,Bought ten feet of rope for 6 bucks altogether
+V5S0080N,clarify,"Rope six bucks per length, how much did I take again"
+V5S0081P,purchase,I got my car washed on the way back
+V5S0081N,clarify,"Car wash on the way back, I had a voucher and change"
+V5S0082P,purchase,I paid $70 to board the cat overnight
+V5S0082N,clarify,Cat boarding 70 per night from last weekend through sometime Monday
+V5S0083P,purchase,I spent 28 on dumplings including the delivery
+V5S0083N,clarify,"28 for dumplings with or without delivery, check that one"
+V5S0084P,purchase,Paid the piano tuner in cash when he finished
+V5S0084N,clarify,"Tuner came and went, did I hand him the envelope?"
+V5S0085P,purchase,I bought the ferry crossing for $11 with my phone
+V5S0085N,clarify,"Eleven on the phone for crossing, could be a hold"
+V5S0086P,purchase,I covered my own lunch at the museum
+V5S0086N,clarify,"Museum lunch, I had the member discount, we passed a card around"
+V5S0087P,purchase,Spent 38 on potting mix after using my store credit
+V5S0087N,clarify,Potting mix 38 less whatever was left on my credit
+V5S0088P,purchase,I paid for the climbing wall at the rec center
+V5S0088N,clarify,Climbing wall two goes each then we squared up I guess
+V5S0089P,purchase,The laundry cost me £9 for both loads
+V5S0089N,clarify,"Laundry 9 a load, some of it was the flat's"
+V5S0090P,purchase,I bought three little succulents for $15 combined
+V5S0090N,clarify,Succulents fifteen for three or three for fifteen each?
+V5S0091P,purchase,I treated the team to milkshakes after practice
+V5S0091N,clarify,"Shakes after practice, some were on me and some weren't"
+V5S0092P,purchase,I settled my $91 electric bill this morning
+V5S0092N,clarify,"91 for electric this morning, is that what went or what's left?"
+V5S0093P,purchase,I got a roll of stamps at the post office
+V5S0093N,clarify,"Stamps at the post office, roll price versus what I actually used"
+V5S0094P,purchase,Paid $48 to have the sleeves shortened on my suit
+V5S0094N,clarify,"Sleeves 48, half due now, did I give them the rest?"
+V5S0095P,purchase,Got myself a day pass for the gym
+V5S0095N,clarify,"Gym pass, trial turned paid maybe"
+V5S0096P,purchase,I paid 24 in cash for our beach chairs
+V5S0096N,clarify,Beach chairs 24 and a deposit mixed in there somewhere
+V5S0097P,purchase,My total on the market run was 56 for vegetables
+V5S0097N,clarify,"Veg at the market with Russ, we both took cash out of the 56"
+V5S0098P,purchase,I bought another jar of that spicy peanut sauce
+V5S0098N,clarify,"Same as the last jar, add one of those I think"
+V5S0099P,purchase,I paid the dog walker $44 for both visits
+V5S0099N,clarify,"Dog walker 22 a visit, canceled one or moved it, not sure"
+V5S0100P,purchase,The carpet hire was 32 on my card for the day
+V5S0100N,clarify,"Carpet cleaner 32 a day, returned it late so maybe double"
+V5S0101P,purchase,Paid for my seat on the wine tour last night
+V5S0101N,clarify,"Wine tour last night, my seat was part of a package I think"
+V5S0102P,purchase,Picked up a $13 battery pack for my camera
+V5S0102N,clarify,Thirteen for the camera thing and they took the old one back
+V5S0103P,purchase,I bought the lumber for the shed with my savings
+V5S0103N,clarify,Shed lumber came out of a mix of mine and the house fund
+V5S0104P,purchase,I paid $58 total to rent skis and boots
+V5S0104N,clarify,"Skis and boots for 58, one was rented and the other returned"
+V5S0105P,purchase,I paid the handyman 75 to put up the blinds
+V5S0105N,clarify,Handyman 75 an hour and he worked through lunch
+V5S0106P,purchase,I picked up the tab for karaoke
+V5S0106N,clarify,"Karaoke tab, my name on it but someone threw money in"
+V5S0107P,purchase,Bought my mom $30 in flowers at the market
+V5S0107N,clarify,"Mom flowers 30, I forget which way the money went"
+V5S0108P,purchase,I got a coffee on the platform before work
+V5S0108N,clarify,That platform one again before work for about four
+V5S0109P,purchase,I paid 20 to have a spare key cut
+V5S0109N,clarify,"Spare key maybe 20, they ran it twice and one didn't go through"
+V5S0110P,purchase,I spent $67 on the birthday decorations alone
+V5S0110N,clarify,"Birthday stuff 67 in and out, decorations and taking back the banner"
+V5S0111P,purchase,I paid for new strings on my guitar
+V5S0111N,clarify,"Guitar strings, two sets in the bag but we traded some"
+V5S0112P,purchase,The airport bus cost me 14 each way and I paid for both trips
+V5S0112N,clarify,"Airport bus 14 each way, came home with a lift partway"
+V5S0113P,purchase,I bought snacks for the dress rehearsal
+V5S0113N,clarify,"Dress rehearsal snacks out of the tin or my pocket, can't recall"
+V5S0114P,purchase,I paid 26 for all six prints at the photo shop
+V5S0114N,clarify,"Photo shop six prints and 26, was that the balance?"
+V5S0115P,purchase,I bought the class a $40 gift for the teacher
+V5S0115N,clarify,"Class gift 40, I was collecting and chipping in too"
+V5S0116P,purchase,I paid for window cleaning before I left the house
+V5S0116N,clarify,"Window guy came by before I left, did we have a standing payment"
+V5S0117P,purchase,I paid the full $215 for my driving course
+V5S0117N,clarify,Driving course 215 minus the lessons they owe me
+V5S0118P,purchase,I sprang for a night in a sleeper car
+V5S0118N,clarify,Sleeper car upgrade drawn against my points and some money
+V5S0119P,purchase,Paid 33 for fuel for the lawn mower
+V5S0119N,clarify,"33 at the pump, filled two cans and gave one back"
+V5S0120P,purchase,I bought a $12 pack of craft paper on the way home
+V5S0120N,clarify,"Twelve on the way home, might have been the paper or the change"
+V5S0121P,purchase,I spent 35 on a bike tune up
+V5S0121N,other,I earned 35 tuning up a bike
+V5S0122P,purchase,Bought a used jacket from a vintage stall for 26
+V5S0122N,other,Sold my old jacket at a vintage stall for 26
+V5S0123P,purchase,I paid someone to walk the terrier this week
+V5S0123N,other,I got paid to walk a terrier this week
+V5S0124P,purchase,I got $50 of paint for the nursery
+V5S0124N,other,I put $50 aside in the nursery savings pot
+V5S0125P,purchase,I paid my dentist 120 today
+V5S0125N,other,I moved 120 to checking ahead of my dentist visit
+V5S0126P,purchase,I bought a mat for doing yoga at home
+V5S0126N,other,I spent the morning doing yoga at home
+V5S0127P,purchase,Spent 45 on fixing my brakes
+V5S0127N,other,Spent 45 minutes trying to fix my brakes
+V5S0128P,purchase,Paid for a table at the street fair
+V5S0128N,other,Worked a table at the street fair and came home with tips
+V5S0129P,purchase,I bought a £9 puzzle for my train ride
+V5S0129N,other,I spent nine stops trying to finish a puzzle on the train
+V5S0130P,purchase,I paid 200 for a secondhand sofa
+V5S0130N,other,I took 200 out of the cash machine before I went looking for sofas
+V5S0131P,purchase,I bought a bit of extra storage for my phone
+V5S0131N,other,I freed up a bit of storage by deleting my videos
+V5S0132P,purchase,Paid $12 to get my pants hemmed
+V5S0132N,other,They handed me $12 for hemming a pair of pants
+V5S0133P,purchase,I paid for live music lessons over video
+V5S0133N,other,I teach music over video and got my first paycheck
+V5S0134P,purchase,I spent 80 on the new garden gate
+V5S0134N,other,I shifted 80 into our joint account for the garden project
+V5S0135P,purchase,Paid $25 to have the yard raked
+V5S0135N,other,Made $25 raking the yard next door
+V5S0136P,purchase,I bought time on the arcade machines
+V5S0136N,other,I bought myself some time by asking for a second opinion
+V5S0137P,purchase,I spent 18 on a new board game
+V5S0137N,other,I spent 18 turns stuck in last place in our board game
+V5S0138P,purchase,I got paid parking near the office for $8
+V5S0138N,other,I got paid an $8 bonus at the office
+V5S0139P,purchase,I bought dinner after my shift at the pub
+V5S0139N,other,I cleared a nice pile of tips on my dinner shift at the pub
+V5S0140P,purchase,I spent £15 on a dance class after work
+V5S0140N,other,I spent fifteen minutes dancing around after work
+V5S0141P,purchase,Bought new boots for the trail
+V5S0141N,other,Those old boots finally gave up on the trail
+V5S0142P,purchase,I paid 300 in rent for my room
+V5S0142N,other,I received 300 in rent for the room upstairs
+V5S0143P,purchase,I got the good bread today for $6
+V5S0143N,other,I got $6 today for selling my homemade bread
+V5S0144P,purchase,I paid for a ride to my job interview
+V5S0144N,other,I think the job interview practice paid off
+V5S0145P,purchase,Spent $42 on a new headset for work
+V5S0145N,other,I cashed out $42 from my freelance work
+V5S0146P,purchase,I paid the kids to wash my windows
+V5S0146N,other,The kids paid me a visit while I was washing windows
+V5S0147P,purchase,I splurged on a $75 watch
+V5S0147N,other,I transferred $75 to my other bank to save up for a watch
+V5S0148P,purchase,Bought a new frame at the gallery
+V5S0148N,other,I spent the afternoon hanging frames at the gallery
+V5S0149P,purchase,I paid $19 for a book on budgeting
+V5S0149N,other,I moved $19 from my books budget to groceries
+V5S0150P,purchase,I paid 60 bucks to get my taxes done
+V5S0150N,other,My paycheck went up 60 bucks after taxes
+V5S0151P,purchase,I bought an extra bag of feed for the ducks
+V5S0151N,other,I spent all of my break feeding ducks
+V5S0152P,purchase,I just paid my phone provider $37
+V5S0152N,other,I just moved $37 from my phone wallet into the bank
+V5S0153P,purchase,I got a lesson from the golf pro
+V5S0153N,other,I gave the golf pro a lesson in patience
+V5S0154P,purchase,I paid £14 to see the play with my friends
+V5S0154N,other,I spent fourteen weeks rehearsing that play with my friends
+V5S0155P,purchase,Bought my own set of tools for 95
+V5S0155N,other,I got 95 selling the tools I had in the shed
+V5S0156P,purchase,Paid for a guided tour of the caves
+V5S0156N,other,I led a tour of the caves and got a tip
+V5S0157P,purchase,I forked out 11 for a taxi to the bank
+V5S0157N,other,I deposited eleven in loose change at the bank
+V5S0158P,purchase,I bought a ring for my partner
+V5S0158N,other,I gave my partner a ring to catch up
+V5S0159P,purchase,Picked up a $22 pie at the fundraiser
+V5S0159N,other,I brought in $22 selling pie at the fundraiser
+V5S0160P,purchase,The bakery got my $5 for a cinnamon roll
+V5S0160N,other,I got my $5 share of the tip jar at the bakery
+V5S0161P,purchase,I paid for a short course on saving money
+V5S0161N,other,I set up a standing transfer into savings
+V5S0162P,purchase,I spent 40 on a new charger for the laptop
+V5S0162N,other,I spent 40 minutes looking for my laptop charger
+V5S0163P,purchase,I bought my own plane ticket back home
+V5S0163N,other,I moved my flight home back a day for free
+V5S0164P,purchase,I paid $150 for a portrait of my dog
+V5S0164N,other,I got a $150 commission for painting a dog
+V5S0165P,purchase,I bought 20 dollars of tokens for the batting cages
+V5S0165N,other,I hit twenty balls at the batting cages in my lunch hour
+V5S0166P,purchase,I paid for a session with a speech coach
+V5S0166N,other,I paid close attention to the coach's speech
+V5S0167P,purchase,I got a $48 hoodie from the campus store
+V5S0167N,other,I made $48 working the evening at the campus store
+V5S0168P,purchase,I bought the last bunch of daffodils
+V5S0168N,other,I spent the last of my daylight planting daffodils
+V5S0169P,purchase,I spent 65 on the software for my side job
+V5S0169N,other,I moved 65 from my side job account to personal checking
+V5S0170P,purchase,I paid a guide 30 to show me around town
+V5S0170N,other,The tourists gave me 30 for showing them around town
+V5S0171P,purchase,Paid 86 for my wheel alignment
+V5S0171N,quote,The mechanic reckons an alignment would run me 86
+V5S0172P,purchase,I bought that cream scarf in the end
+V5S0172N,quote,"I checked the tag on that cream scarf, it's £28"
+V5S0173P,purchase,Booked and paid $135 for the family portraits
+V5S0173N,quote,The photographer sent me a $135 estimate for family portraits
+V5S0174P,purchase,I paid for an extra suitcase at check in
+V5S0174N,quote,I asked at check in and an extra case would be €40
+V5S0175P,purchase,I got a new battery fitted for 79
+V5S0175N,quote,They said 79 to fit the battery if I bring the car in
+V5S0176P,purchase,I bought a box of peaches for $12 at the farm
+V5S0176N,quote,I noticed peaches advertised at $12 a box as we passed the farm
+V5S0177P,purchase,I paid the kitchen designer for a drawing
+V5S0177N,quote,The kitchen designer quoted a hundred just for a drawing
+V5S0178P,purchase,I coughed up $20 for the hotel breakfast
+V5S0178N,quote,Breakfast would be $20 on top according to the hotel email
+V5S0179P,purchase,I picked up sunscreen at the resort
+V5S0179N,quote,"I looked at sunscreen in the resort shop, 19 a tube!"
+V5S0180P,purchase,I spent 320 on my glasses with the thinner lenses
+V5S0180N,quote,The thin lenses would bring my glasses to 320
+V5S0181P,purchase,Paid £60 up front for the birthday bouncy castle
+V5S0181N,quote,The castle rental lady offered me £60 for the whole afternoon
+V5S0182P,purchase,I bought a dozen bagels from the corner bakery
+V5S0182N,quote,They told me the dozen deal at the bakery is 16
+V5S0183P,purchase,I paid 250 for that desk we saw upstairs
+V5S0183N,quote,I asked if they'd take 250 for the desk upstairs
+V5S0184P,purchase,I signed up and paid for beginner pottery
+V5S0184N,quote,The studio lists beginner pottery at 180 for the term
+V5S0185P,purchase,I bought my daughter a junior tennis racket for 34
+V5S0185N,quote,The guy at the club said a junior racket starts at 34
+V5S0186P,purchase,I paid $47 for the last seat on the coach
+V5S0186N,quote,The last coach seat was showing as $47 when I checked
+V5S0187P,purchase,I bought a filter for the fish tank
+V5S0187N,quote,"I found a filter that would fit my tank, marked down to 23"
+V5S0188P,purchase,Paid 15 at the door for the comedy show
+V5S0188N,quote,The poster says comedy show 15 on the door
+V5S0189P,purchase,I paid for a suit pressing at the hotel
+V5S0189N,quote,I called down and a suit press would set me back 24
+V5S0190P,purchase,I grabbed a kilo of fresh prawns for 18
+V5S0190N,quote,The fishmonger was asking 18 a kilo for fresh prawns
+V5S0191P,purchase,I paid $99 for a year of cloud backup
+V5S0191N,quote,The upgrade screen says I can get backup for $99 a year
+V5S0192P,purchase,I bought the insulated lunch box
+V5S0192N,quote,I compared both lunch boxes and the insulated one is 9 more
+V5S0193P,purchase,I finally got a bike lock for £21
+V5S0193N,quote,I've been watching that bike lock and it's down to £21
+V5S0194P,purchase,I paid for the priority lane at security
+V5S0194N,quote,I saw a sign saying priority security costs 8
+V5S0195P,purchase,I paid 210 for the electrician to move a socket
+V5S0195N,quote,Just got a quote of 210 to move the socket
+V5S0196P,purchase,I had a smoothie at the pool and paid $7
+V5S0196N,quote,I peeked at the pool menu and smoothies start at $7
+V5S0197P,purchase,I picked up new wipers for the truck
+V5S0197N,quote,The parts place priced out truck wipers for me at thirty a pair
+V5S0198P,purchase,I spent $46 renting a projector for the talk
+V5S0198N,quote,They can do a projector for my talk for $46 if I book today
+V5S0199P,purchase,I bought a pair of those knitted socks at the craft fair
+V5S0199N,quote,"I asked how much the knitted socks were, ten for a pair"
+V5S0200P,purchase,I paid 65 for the dog trainer to come to us
+V5S0200N,quote,The trainer's website has house calls listed at 65
+V5S0201P,purchase,That bag of rice cost me $8 today
+V5S0201N,correction,Make that bag of rice $8 in yesterday's entry
+V5S0202P,purchase,Paid cash for the taxi back from the wedding
+V5S0202N,correction,Switch the ride back from the wedding to cash
+V5S0203P,purchase,I bought running shorts for 27 at the outlet
+V5S0203N,correction,I typed 72 for the outlet shorts and meant 27
+V5S0204P,purchase,I paid for lunch with a client
+V5S0204N,correction,Move the lunch I had with the client into business meals
+V5S0205P,purchase,Spent 90 on the spare room curtains
+V5S0205N,correction,"Fix the curtains one, the 90 was for the spare room"
+V5S0206P,purchase,I shelled out 39 for another pair of earbuds
+V5S0206N,correction,"The second 39 for earbuds is a duplicate, get rid of it"
+V5S0207P,purchase,I bought toothpaste on the way to work
+V5S0207N,correction,"On the way to work I got toothpaste, change it from shampoo"
+V5S0208P,purchase,I paid $31 for the ferry yesterday
+V5S0208N,correction,Can you date that $31 ferry entry yesterday instead?
+V5S0209P,purchase,I treated myself to a manicure last night
+V5S0209N,correction,The manicure you have under gifts was for me
+V5S0210P,purchase,I paid the tailor 17 for a zipper repair
+V5S0210N,correction,"Knock three off the tailor entry, it should be 17"
+V5S0211P,purchase,The vet visit cost me 68 including medicine
+V5S0211N,correction,Fold the medicine into the vet visit so the total reads 68
+V5S0212P,purchase,Paid by card for a new duvet
+V5S0212N,correction,"That duvet I just logged went on the card, please fix"
+V5S0213P,purchase,Picked up a pair of pliers for $13
+V5S0213N,correction,The $13 at the hardware place should say pliers
+V5S0214P,purchase,I bought a birthday card for my stepdad
+V5S0214N,correction,Rename the last card purchase to stepdad birthday
+V5S0215P,purchase,Paid £120 for the removal van this weekend
+V5S0215N,correction,"Change the van rental to £120, I left off a zero"
+V5S0216P,purchase,Spent 22 on cereal and fruit today
+V5S0216N,correction,Take the 22 for cereal and fruit out of yesterday and put it under today
+V5S0217P,purchase,I got fresh coffee beans delivered
+V5S0217N,correction,"I said fresh coffee beans in my last message, correct the green beans bit"
+V5S0218P,purchase,I paid $55 for a set of baking pans
+V5S0218N,correction,That line about baking pans needs to be $55 after the coupon
+V5S0219P,purchase,I bought a pot for the monstera
+V5S0219N,correction,Put my last pot purchase under garden supplies
+V5S0220P,purchase,I paid 32 for the haircut including tip
+V5S0220N,correction,Adjust my haircut total to 32 so it includes the tip
+V5S0221P,purchase,I picked up $25 of charcoal on the way over
+V5S0221N,plan,I'll pick up $25 of charcoal on the way over
+V5S0222P,purchase,I bought some treats for the puppy while he was at the vet
+V5S0222N,plan,I'm going to buy treats when I take the puppy to the vet
+V5S0223P,purchase,Paid 52 to renew my fishing license this morning
+V5S0223N,plan,I need to pay 52 to renew my fishing license by morning
+V5S0224P,purchase,I covered drinks after my friend's promotion
+V5S0224N,plan,I promised I'd cover drinks when she gets promoted
+V5S0225P,purchase,Got myself a $10 burrito after the gym
+V5S0225N,plan,I'm thinking of getting a $10 burrito after the gym
+V5S0226P,purchase,I paid the full 460 for my part of the trip
+V5S0226N,plan,Once my wages clear I'll pay my 460 for the trip
+V5S0227P,purchase,Bought extra chairs before the guests showed up
+V5S0227N,plan,Better buy extra chairs before anyone shows up
+V5S0228P,purchase,I spent £29 on the jumper I'd been eyeing
+V5S0228N,plan,I'm tempted to spend £29 on that jumper I've been eyeing
+V5S0229P,purchase,I paid for my son's school photos online
+V5S0229N,plan,Remind me to pay for the school photos online tonight
+V5S0230P,purchase,I paid $34 to have my knives sharpened
+V5S0230N,plan,I'll bring $34 to get my knives sharpened tomorrow
+V5S0231P,purchase,I bought 12 dollars worth of raffle tickets from my friend
+V5S0231N,plan,I said I'd buy 12 dollars worth of raffle tickets if she has any left
+V5S0232P,purchase,I ended up buying a sewing machine
+V5S0232N,plan,I keep meaning to buy a sewing machine
+V5S0233P,purchase,I got the dog a new $40 bed after payday
+V5S0233N,plan,I'm budgeting $40 for a new dog bed come payday
+V5S0234P,purchase,I bought everyone ice cream to celebrate
+V5S0234N,plan,Next time we're all together I'm buying everyone ice cream
+V5S0235P,purchase,I spent 69 on a waterproof backpack for the hike
+V5S0235N,plan,If I can't borrow a pack I'll spend 69 on a waterproof one
+V5S0236P,purchase,Bought the matinee seats for $24 altogether
+V5S0236N,plan,I'm about to buy the matinee seats for $24
+V5S0237P,purchase,I paid for the cleaner before I went away
+V5S0237N,plan,I still have to pay the cleaner before I go away
+V5S0238P,purchase,I paid my 30 registration fee for the 10k
+V5S0238N,plan,I set a reminder to pay the 30 registration for the 10k
+V5S0239P,purchase,I paid for the premium app after my trial
+V5S0239N,plan,When my trial ends I might pay for the premium app
+V5S0240P,purchase,I bought $85 in groceries to stock the freezer
+V5S0240N,plan,I plan to spend $85 on groceries to stock the freezer
+V5S0241P,purchase,I paid 13 for the movie rental even though it was late
+V5S0241N,denial,I didn't pay 13 for a movie rental that late at night
+V5S0242P,purchase,I bought more shelves even though we have plenty
+V5S0242N,denial,I talked myself out of buying more shelves since we have plenty
+V5S0243P,purchase,I got the $49 concert shirt on my way out
+V5S0243N,denial,I left the $49 concert shirt on the rack and walked out
+V5S0244P,purchase,I paid for delivery because my car was in the shop
+V5S0244N,denial,Delivery was free while my car was in the shop
+V5S0245P,purchase,I paid the $28 rush fee to get it printed today
+V5S0245N,denial,I turned down the $28 rush fee and said printing could wait
+V5S0246P,purchase,I bought a £36 pair of jeans after trying them on
+V5S0246N,denial,I tried on the £36 jeans but didn't buy them
+V5S0247P,purchase,I paid for the upgrade to a room with a view
+V5S0247N,denial,They bumped me up to a room with a view at no charge
+V5S0248P,purchase,I paid 64 for the tickets on my third try
+V5S0248N,denial,All three attempts to pay 64 for the tickets failed
+V5S0249P,purchase,I bought a soda to go with my popcorn
+V5S0249N,denial,I passed on the soda that they offered with my popcorn
+V5S0250P,purchase,I paid $18 to get the parcel redelivered
+V5S0250N,denial,They waived the $18 redelivery charge for me
+V5S0251P,purchase,I spent 31 on the boots I had in my cart
+V5S0251N,denial,"The $31 boots are still in my cart, I never checked out"
+V5S0252P,purchase,I paid the fee to bring my bike aboard
+V5S0252N,denial,They let me bring my bike aboard without paying the fee
+V5S0253P,purchase,I picked up $9 worth of donuts after work
+V5S0253N,denial,I almost got $9 of donuts after work but the shop was shut
+V5S0254P,purchase,I paid for an umbrella when it started pouring
+V5S0254N,denial,I borrowed an umbrella for free when it started pouring
+V5S0255P,purchase,I paid 70 to reserve the meeting room
+V5S0255N,denial,My $70 payment for the meeting room was declined
+V5S0256P,purchase,I spent $15 for access to the article
+V5S0256N,denial,I refused to spend $15 to read the article
+V5S0257P,purchase,I bought a new skillet during the sale
+V5S0257N,denial,I missed the sale so I held off on the skillet
+V5S0258P,purchase,I paid the hotel $20 for late checkout
+V5S0258N,denial,I got late checkout and the hotel never charged me the $20
+V5S0259P,purchase,I bought the spicy wings even though I was full
+V5S0259N,denial,I was too full so I skipped buying the wings
+V5S0260P,purchase,I got a $38 replacement cable under the counter at the shop
+V5S0260N,denial,The store replaced my $38 cable under warranty for free
+V5S0261P,purchase,I spent 24 on a ceramic serving dish
+V5S0261N,refund,The store gave me back my 24 for the chipped serving dish
+V5S0262P,purchase,I paid the annual fee for my library membership
+V5S0262N,refund,I got my annual library fee back after the branch closed
+V5S0263P,purchase,I paid $57 for a new mouse for work
+V5S0263N,refund,That $57 mouse refund landed on my card this morning
+V5S0264P,purchase,I bought a pass for the water park
+V5S0264N,refund,The water park refunded my pass because of the storm
+V5S0265P,purchase,I paid 83 for the overnight shipping on my order
+V5S0265N,refund,I received an 83 credit back for the late overnight shipment
+V5S0266P,purchase,I bought two $15 tickets to the food festival
+V5S0266N,refund,They sent my money back for both $15 food festival tickets
+V5S0267P,purchase,I paid the deposit on a rental canoe
+V5S0267N,refund,The canoe place handed back my deposit when I docked
+V5S0268P,purchase,I paid 110 for my new hiking shoes
+V5S0268N,refund,I took my hiking shoes back and got the whole 110 in cash
+V5S0269P,purchase,I paid for a trial box of tea
+V5S0269N,refund,The tea company reversed my trial box payment
+V5S0270P,purchase,I paid £44 for my train to the coast
+V5S0270N,refund,The railway returned my £44 after the train was canceled
+V5S0271P,purchase,Bought the small blender for $39
+V5S0271N,refund,My bank just posted the $39 refund for that little blender
+V5S0272P,purchase,I bought another bundle of online lessons
+V5S0272N,refund,I got a partial refund on the lessons I didn't use
+V5S0273P,purchase,I paid the garage $95 for diagnostics
+V5S0273N,refund,The garage credited the $95 diagnostic fee back to me
+V5S0274P,purchase,I paid for a pair of cushions for the porch
+V5S0274N,refund,The porch cushions went back and I got my money back
+V5S0275P,purchase,I spent 16 on a bowl of ramen from the delivery app
+V5S0275N,refund,The app refunded me 16 because my ramen never arrived
+V5S0276P,purchase,I paid 74 for a treatment at the spa
+V5S0276N,refund,The spa repaid me the 74 for the canceled treatment
+V5S0277P,purchase,I bought tickets to the charity auction
+V5S0277N,refund,The auction organizer refunded my tickets this afternoon
+V5S0278P,purchase,I paid $29 for the wrong size bike helmet
+V5S0278N,refund,The bike shop put $29 back on my card for the helmet
+V5S0279P,purchase,I paid for a yearly magazine subscription
+V5S0279N,refund,I canceled the magazine and got the unused months back in cash
+V5S0280P,purchase,Paid 60 to secure our table at the restaurant
+V5S0280N,refund,The restaurant has sent back the 60 they held for our table

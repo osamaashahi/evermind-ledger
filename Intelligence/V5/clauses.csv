@@ -1,0 +1,549 @@
+id,label,text
+V5C0001P,purchase,I bought a new kettle.
+V5C0001N,clarify,I bought a new one.
+V5C0003P,purchase,Picked up a bag of rice for $8.
+V5C0003N,clarify,Picked that up for $8.
+V5C0004P,purchase,I spent twelve dollars on socks.
+V5C0004N,clarify,I spent twelve dollars on something.
+V5C0005P,purchase,I ordered two cheese pizzas.
+V5C0005N,clarify,I ordered two of those.
+V5C0006P,purchase,We bought a tent for the trip.
+V5C0006N,clarify,We bought something for the trip.
+V5C0007P,purchase,My new glasses cost me $160.
+V5C0007N,clarify,That cost me $160.
+V5C0008P,purchase,I got a desk lamp at the market.
+V5C0008N,clarify,I got one at the market.
+V5C0009P,purchase,Just bought a loaf of rye.
+V5C0009N,clarify,Just bought this.
+V5C0010P,purchase,I paid 40 for the blue jacket.
+V5C0010N,clarify,I paid 40 for the blue one.
+V5C0011P,purchase,I paid our water bill this morning.
+V5C0011N,clarify,I paid it this morning.
+V5C0012P,purchase,Bought some oranges on the way home.
+V5C0012N,clarify,Bought some on the way home.
+V5C0013P,purchase,I shelled out $75 for a tire.
+V5C0013N,clarify,I shelled out $75 for that.
+V5C0014P,purchase,I bought a ticket to the play.
+V5C0014N,clarify,I bought one for tonight.
+V5C0015P,purchase,I bought a pair of curtains online.
+V5C0015N,clarify,I bought a pair online.
+V5C0016P,purchase,I paid six pounds for a sandwich.
+V5C0016N,clarify,I paid six pounds for the usual.
+V5C0017P,purchase,We paid for the campsite.
+V5C0017N,clarify,We paid for everything.
+V5C0018P,purchase,I bought shampoo and conditioner.
+V5C0018N,clarify,I bought both of them.
+V5C0019P,purchase,Spent 25 euros on a scarf.
+V5C0019N,clarify,Spent 25 euros on this one.
+V5C0020P,purchase,I paid for a taxi home.
+V5C0020N,clarify,I paid for something on the way home.
+V5C0021P,purchase,I finally bought a sofa.
+V5C0021N,clarify,I finally bought it.
+V5C0022P,purchase,I paid $9 for a used dictionary.
+V5C0022N,clarify,I paid $9 for the used one.
+V5C0023P,purchase,I went ahead and bought the drill.
+V5C0023N,clarify,I went ahead and bought that.
+V5C0024P,purchase,We ordered a dining table.
+V5C0024N,clarify,We ordered the bigger one.
+V5C0025P,purchase,I paid 30 dollars for three plants.
+V5C0025N,clarify,I paid 30 dollars for all three.
+V5C0026P,purchase,I bought myself a watch.
+V5C0026N,clarify,I bought myself a little something.
+V5C0027P,purchase,Paid for the oil change.
+V5C0027N,clarify,Paid for the whole thing.
+V5C0028P,purchase,The cab ride set me back $18.
+V5C0028N,clarify,That one set me back $18.
+V5C0029P,purchase,I bought a pan like yours.
+V5C0029N,clarify,I bought one like yours.
+V5C0030P,purchase,I got the newspaper for a dollar.
+V5C0030N,clarify,I got it for a dollar.
+V5C0031P,purchase,I paid for a month of piano lessons.
+V5C0031N,clarify,I paid for another month.
+V5C0032P,purchase,I bought some flour in bulk.
+V5C0032N,clarify,I bought some more in bulk.
+V5C0033P,purchase,We spent $350 on a mattress.
+V5C0033N,clarify,We spent $350 between us.
+V5C0034P,purchase,I bought the last box of tissues.
+V5C0034N,clarify,I bought the last one.
+V5C0036P,purchase,I bought these boots for sixty quid.
+V5C0036N,clarify,I bought these for sixty quid.
+V5C0037P,purchase,I placed an order for printer ink.
+V5C0037N,clarify,I placed an order for more.
+V5C0038P,purchase,I bought my son a bicycle.
+V5C0038N,clarify,I bought my son something.
+V5C0039P,purchase,Paid a hundred dollars to fix my roof.
+V5C0039N,clarify,Paid a hundred dollars to get it done.
+V5C0040P,purchase,I paid the fare on the bus.
+V5C0040N,clarify,I paid on the bus.
+V5C0041P,purchase,We bought fresh fish at the pier.
+V5C0041N,clarify,We bought a few things at the pier.
+V5C0042P,purchase,I spent $24 on craft supplies.
+V5C0042N,clarify,I spent $24 at the craft store.
+V5C0043P,purchase,I bought a replacement battery.
+V5C0043N,clarify,I bought a replacement for mine.
+V5C0044P,purchase,I paid for the bowling lane.
+V5C0044N,clarify,I paid for ours.
+V5C0045P,purchase,I paid £15 for my gym pass.
+V5C0045N,clarify,I paid £15 for mine.
+V5C0046P,purchase,Bought a jar of honey from a neighbor.
+V5C0046N,clarify,Bought it from a neighbor.
+V5C0047P,purchase,I paid for the flower delivery.
+V5C0047N,clarify,I paid for whatever that was.
+V5C0049P,purchase,I bought the larger suitcase.
+V5C0049N,clarify,I bought the larger of the two.
+V5C0050P,purchase,I paid five bucks for a smoothie.
+V5C0050N,clarify,I paid five bucks for one of each.
+V5C0051P,purchase,I bought the red bike on sale.
+V5C0051N,clarify,I bought the red one on sale.
+V5C0052P,purchase,I paid for my share of the groceries.
+V5C0052N,clarify,I paid my share.
+V5C0053P,purchase,I got those earrings for $35.
+V5C0053N,clarify,I got those for $35.
+V5C0054P,purchase,We bought enough paint for two rooms.
+V5C0054N,clarify,We bought enough for two rooms.
+V5C0055P,purchase,I paid for parking at the station.
+V5C0055N,clarify,I paid at the station.
+V5C0056P,purchase,I bought a winter coat for 80 euros.
+V5C0056N,clarify,I bought something warm for 80 euros.
+V5C0057P,purchase,I bought an extra phone charger.
+V5C0057N,clarify,I bought an extra one.
+V5C0058P,purchase,I just paid my tuition.
+V5C0058N,clarify,I just paid the rest.
+V5C0059P,purchase,I paid $7.50 for a bowl of soup.
+V5C0059N,clarify,I paid $7.50 for the small one.
+V5C0060P,purchase,I ordered a pack of pens from the catalog.
+V5C0060N,clarify,I ordered a pack of those from the catalog.
+V5C0061P,purchase,I paid the plumber for fixing the sink.
+V5C0061N,clarify,I paid him for fixing it.
+V5C0062P,purchase,I spent nearly fifty dollars on fruit.
+V5C0062N,clarify,I spent nearly fifty dollars at the market.
+V5C0063P,purchase,I bought tea for the office.
+V5C0063N,clarify,I bought some stuff for the office.
+V5C0064P,purchase,I paid for my dog's shots.
+V5C0064N,clarify,I paid for all of that.
+V5C0065P,purchase,I paid 90 for a night at the inn.
+V5C0065N,clarify,I paid 90 for the first one.
+V5C0066P,purchase,We bought a set of tools together.
+V5C0066N,clarify,We bought the set together.
+V5C0067P,purchase,I bought a spare key for the shed.
+V5C0067N,clarify,I bought a spare for that.
+V5C0068P,purchase,I paid $28 for the train to Oxford.
+V5C0068N,clarify,I paid $28 for the one to Oxford.
+V5C0069P,purchase,I bought two cans of beans.
+V5C0069N,clarify,I bought two cans of that.
+V5C0070P,purchase,Paid my rent in advance.
+V5C0070N,clarify,Paid in advance.
+V5C0071P,purchase,I spent twenty on a new belt.
+V5C0071N,clarify,I spent twenty on another one.
+V5C0072P,purchase,I bought a roll of tape downstairs.
+V5C0072N,clarify,I bought it downstairs.
+V5C0073P,purchase,I've paid for the dance class.
+V5C0073N,clarify,I've paid for the next one.
+V5C0074P,purchase,We paid $120 for a family photo shoot.
+V5C0074N,clarify,We paid $120 for the lot.
+V5C0075P,purchase,Bought a pack of gum at checkout.
+V5C0075N,clarify,Bought something else at checkout.
+V5C0077P,purchase,I paid $14 for a phone case.
+V5C0077N,clarify,I paid $14 for this.
+V5C0078P,purchase,I paid for a table at the fair.
+V5C0078N,clarify,I paid for one at the fair.
+V5C0079P,purchase,We bought the wedding invitations yesterday.
+V5C0079N,clarify,We bought them yesterday.
+V5C0080P,purchase,I got a used guitar for two hundred.
+V5C0080N,clarify,I got the other one for two hundred.
+V5C0081P,purchase,I paid for dessert as well.
+V5C0081N,clarify,I paid for that as well.
+V5C0082P,purchase,I ordered a salad with chicken.
+V5C0082N,clarify,I ordered what she had.
+V5C0083P,purchase,I paid £6 for a pack of batteries.
+V5C0083N,clarify,I paid £6 for the pack.
+V5C0084P,purchase,I bought a cookbook for Dad.
+V5C0084N,clarify,I bought Dad one too.
+V5C0085P,purchase,I covered the cost of the ferry.
+V5C0085N,clarify,I covered the cost of it.
+V5C0086P,purchase,Those towels cost me 16 dollars.
+V5C0086N,clarify,Those cost me 16 dollars.
+V5C0087P,purchase,I bought a chair from the display.
+V5C0087N,clarify,I bought the one on display.
+V5C0088P,purchase,I paid for the faster internet plan.
+V5C0088N,clarify,I paid for the faster option.
+V5C0089P,purchase,I spent $11 on cat litter.
+V5C0089N,clarify,I spent $11 there.
+V5C0090P,purchase,I bought more paper for the printer.
+V5C0090N,clarify,I bought more of the same.
+V5C0091P,purchase,I picked up a secondhand rug for $50.
+V5C0091N,clarify,I picked up the whole thing for $50.
+V5C0092P,purchase,We bought snacks for the drive.
+V5C0092N,clarify,We bought a bunch of things for the drive.
+V5C0093P,purchase,I paid for dinner with my card.
+V5C0093N,clarify,I paid with my card.
+V5C0094P,purchase,I paid thirty pounds for these books.
+V5C0094N,clarify,I paid thirty pounds for the ones we saw.
+V5C0095P,purchase,I bought a carton of milk on Friday.
+V5C0095N,clarify,I bought another carton of it on Friday.
+V5C0096P,purchase,I paid the fee for my driver's license.
+V5C0096N,clarify,I paid what they asked for.
+V5C0097P,purchase,Bought a set of dishes for $42.
+V5C0097N,clarify,Bought the entire set for $42.
+V5C0098P,purchase,I bought a jar of the spicy salsa.
+V5C0098N,clarify,I bought a jar of the spicy one.
+V5C0099P,purchase,We paid for the guided tour.
+V5C0099N,clarify,We paid for what we wanted.
+V5C0100P,purchase,I got two movie tickets for 22 dollars.
+V5C0100N,clarify,I got both for 22 dollars.
+V5C0101P,purchase,I bought a bag of coffee for Nina.
+V5C0101N,other_payer,Nina bought a bag of coffee for me.
+V5C0102P,purchase,I paid for Omar's lunch.
+V5C0102N,other_payer,Omar paid for my lunch.
+V5C0103P,purchase,I spent $32 on a baseball cap.
+V5C0103N,other_payer,He spent $32 on a baseball cap.
+V5C0104P,purchase,I bought the kids new shoes.
+V5C0104N,other_payer,Their grandma bought the kids new shoes.
+V5C0105P,purchase,I paid to have my coat cleaned.
+V5C0105N,other_payer,She paid to have her coat cleaned.
+V5C0106P,purchase,I got a box of peaches for $10.
+V5C0106N,other_payer,Our neighbor got a box of peaches for $10.
+V5C0107P,purchase,I ordered a round of drinks.
+V5C0107N,other_payer,Alex ordered a round of drinks.
+V5C0108P,purchase,I bought my brother a fishing rod.
+V5C0108N,other_payer,My brother bought me a fishing rod.
+V5C0109P,purchase,I paid forty pounds for a bike lock.
+V5C0109N,other_payer,Ben paid forty pounds for a bike lock.
+V5C0110P,purchase,I bought some string lights for the yard.
+V5C0110N,other_payer,My wife bought some string lights for the yard.
+V5C0111P,purchase,I covered the hotel bill.
+V5C0111N,other_payer,My boss covered the hotel bill.
+V5C0112P,purchase,I spent $15 on a puzzle for my niece.
+V5C0112N,other_payer,My niece spent $15 on a puzzle.
+V5C0113P,purchase,I paid for the pasta and the wine.
+V5C0113N,other_payer,They paid for the pasta and the wine.
+V5C0114P,purchase,I bought a leather wallet in Spain.
+V5C0114N,other_payer,Lucy bought a leather wallet in Spain.
+V5C0115P,purchase,I paid the mechanic $240 for new brakes.
+V5C0115N,other_payer,Dad paid the mechanic $240 for new brakes.
+V5C0116P,purchase,I picked up the check at dinner.
+V5C0116N,other_payer,My date picked up the check at dinner.
+V5C0117P,purchase,I bought a bus pass at the kiosk.
+V5C0117N,other_payer,The man ahead of me bought a bus pass at the kiosk.
+V5C0118P,purchase,I paid €5 for a slice of pie.
+V5C0118N,other_payer,He paid €5 for a slice of pie.
+V5C0119P,purchase,I bought a new shower curtain.
+V5C0119N,other_payer,My roommate bought a new shower curtain.
+V5C0120P,purchase,I treated my sister to breakfast.
+V5C0120N,other_payer,My sister treated me to breakfast.
+V5C0121P,purchase,That taxi cost me $36.
+V5C0121N,other_payer,That taxi cost her $36.
+V5C0122P,purchase,I paid for the car wash.
+V5C0122N,other_payer,Jo paid for the car wash.
+V5C0123P,purchase,I ordered a large iced tea.
+V5C0123N,other_payer,The woman at my table ordered a large iced tea.
+V5C0124P,purchase,I bought a map for three dollars.
+V5C0124N,other_payer,The tourist bought a map for three dollars.
+V5C0125P,purchase,I bought my own violin.
+V5C0125N,other_payer,She bought her own violin.
+V5C0126P,purchase,I paid the deposit on our apartment.
+V5C0126N,other_payer,My partner paid the deposit on our apartment.
+V5C0127P,purchase,I spent $90 on tickets for the concert.
+V5C0127N,other_payer,My friends spent $90 on tickets for the concert.
+V5C0128P,purchase,I bought a sweater for the baby.
+V5C0128N,other_payer,Aunt May bought a sweater for the baby.
+V5C0129P,purchase,I paid for the sandwiches this time.
+V5C0129N,other_payer,This time Dan paid for the sandwiches.
+V5C0130P,purchase,I bought my mom a $20 gift card.
+V5C0130N,other_payer,My mom bought me a $20 gift card.
+V5C0131P,purchase,I bought a bag of birdseed.
+V5C0131N,other_payer,The old man next door bought a bag of birdseed.
+V5C0132P,purchase,I paid for our trip to the zoo.
+V5C0132N,other_payer,Our parents paid for our trip to the zoo.
+V5C0133P,purchase,I spent fifty on a new fan.
+V5C0133N,other_payer,She spent fifty on a new fan.
+V5C0134P,purchase,I ordered the fish special.
+V5C0134N,other_payer,Marta ordered the fish special.
+V5C0135P,purchase,I bought a coat for my husband.
+V5C0135N,other_payer,My husband bought himself a coat.
+V5C0136P,purchase,I paid $12 to rent a canoe.
+V5C0136N,other_payer,My cousin paid $12 to rent a canoe.
+V5C0137P,purchase,I bought a dozen roses for June.
+V5C0137N,other_payer,June bought a dozen roses for me.
+V5C0138P,purchase,I paid for my son's braces.
+V5C0138N,other_payer,My ex paid for my son's braces.
+V5C0139P,purchase,I bought two stools for $55.
+V5C0139N,other_payer,They bought two stools for $55.
+V5C0140P,purchase,I paid the bill for our anniversary dinner.
+V5C0140N,other_payer,Lee paid the bill for our anniversary dinner.
+V5C0141P,purchase,I bought a pair of sunglasses at the airport.
+V5C0141N,other_payer,My traveling companion bought a pair of sunglasses at the airport.
+V5C0142P,purchase,I spent 18 dollars on postcards.
+V5C0142N,other_payer,The kids spent 18 dollars on postcards.
+V5C0143P,purchase,I paid for the picnic supplies.
+V5C0143N,other_payer,The coach paid for the picnic supplies.
+V5C0144P,purchase,I bought a little silver ring.
+V5C0144N,other_payer,Someone in our group bought a little silver ring.
+V5C0145P,purchase,I paid £200 for a secondhand laptop.
+V5C0145N,other_payer,My flatmate paid £200 for a secondhand laptop.
+V5C0146P,purchase,I bought my aunt a steam iron.
+V5C0146N,other_payer,My aunt bought me a steam iron.
+V5C0147P,purchase,I covered the delivery charge.
+V5C0147N,other_payer,The seller covered the delivery charge.
+V5C0148P,purchase,I got a jar of jam for four bucks.
+V5C0148N,other_payer,Sam got a jar of jam for four bucks.
+V5C0149P,purchase,I bought a stepladder last weekend.
+V5C0149N,other_payer,Last weekend my landlord bought a stepladder.
+V5C0150P,purchase,I paid for coffee on Monday.
+V5C0150N,other_payer,On Monday you paid for coffee.
+V5C0151P,purchase,I spent $600 on a new phone.
+V5C0151N,other_payer,Priya spent $600 on a new phone.
+V5C0152P,purchase,I paid for tickets to the museum.
+V5C0152N,other_payer,Our guide paid for tickets to the museum.
+V5C0153P,purchase,I bought all the ingredients for the soup.
+V5C0153N,other_payer,He bought all the ingredients for the soup.
+V5C0154P,purchase,I paid $85 for the vet visit.
+V5C0154N,other_payer,Mr. Bell paid $85 for the vet visit.
+V5C0155P,purchase,I ordered a birthday bouquet for Ada.
+V5C0155N,other_payer,Ada ordered a birthday bouquet for me.
+V5C0156P,purchase,I bought a raincoat while I was away.
+V5C0156N,other_payer,She bought a raincoat while I was away.
+V5C0157P,purchase,I paid my tutor twenty euros.
+V5C0157N,other_payer,Mum paid my tutor twenty euros.
+V5C0158P,purchase,I bought a camera with my savings.
+V5C0158N,other_payer,He bought a camera with his savings.
+V5C0159P,purchase,I paid for all the copies.
+V5C0159N,other_payer,The teacher paid for all the copies.
+V5C0160P,purchase,That suit set me back $300.
+V5C0160N,other_payer,That suit set Martin back $300.
+V5C0161P,purchase,I bought a birthday card for £3.
+V5C0161N,other_payer,My daughter bought a birthday card for £3.
+V5C0162P,purchase,I paid the locksmith to open the door.
+V5C0162N,other_payer,Our building manager paid the locksmith to open the door.
+V5C0163P,purchase,I bought the wedding bands.
+V5C0163N,other_payer,The groom bought the wedding bands.
+V5C0164P,purchase,I spent 65 dollars on groceries for the weekend.
+V5C0164N,other_payer,My uncle spent 65 dollars on groceries for the weekend.
+V5C0165P,purchase,I paid for the drinks at the reception.
+V5C0165N,other_payer,The bride's family paid for the drinks at the reception.
+V5C0166P,purchase,I bought Ella a milkshake for $4.
+V5C0166N,other_payer,Ella bought me a milkshake for $4.
+V5C0167P,purchase,I bought tickets for the whole team.
+V5C0167N,other_payer,Our captain bought tickets for the whole team.
+V5C0168P,purchase,I paid for a subscription to the local paper.
+V5C0168N,other_payer,You paid for a subscription to the local paper.
+V5C0169P,purchase,I paid the babysitter $45 last night.
+V5C0169N,other_payer,Last night my husband paid the babysitter $45.
+V5C0170P,purchase,I bought a rug for our living room.
+V5C0170N,other_payer,My girlfriend bought a rug for our living room.
+V5C0171P,purchase,I bought a toy truck for eight dollars.
+V5C0171N,other_payer,The boy bought a toy truck for eight dollars.
+V5C0172P,purchase,I ordered a bowl of noodles at the bar.
+V5C0172N,other_payer,The guy beside me ordered a bowl of noodles at the bar.
+V5C0173P,purchase,I paid for the cab to the wedding.
+V5C0173N,other_payer,Grace paid for the cab to the wedding.
+V5C0174P,purchase,My boots cost me $95.
+V5C0174N,other_payer,My boots cost my parents $95.
+V5C0175P,purchase,I bought a year's supply of soap.
+V5C0175N,other_payer,The couple upstairs bought a year's supply of soap.
+V5C0176P,purchase,I spent £28 on a train pass.
+V5C0176N,other_payer,My sister spent £28 on a train pass.
+V5C0177P,purchase,I paid to have our windows washed.
+V5C0177N,other_payer,The owner paid to have our windows washed.
+V5C0178P,purchase,I bought my friend a travel mug.
+V5C0178N,other_payer,A friend of mine bought me a travel mug.
+V5C0179P,purchase,I got a used monitor for $60.
+V5C0179N,other_payer,Chris got a used monitor for $60.
+V5C0180P,purchase,I paid the registration fee for the race.
+V5C0180N,other_payer,My running buddy paid the registration fee for the race.
+V5C0181P,purchase,I gave the barber fifteen dollars for a trim.
+V5C0181N,other_payer,He gave the barber fifteen dollars for a trim.
+V5C0182P,purchase,I bought a new uniform before school started.
+V5C0182N,other_payer,Before school started my mother bought me a new uniform.
+V5C0183P,purchase,I covered our share of the fuel bill.
+V5C0183N,other_payer,My older brother covered our share of the fuel bill.
+V5C0184P,purchase,I bought a pack of markers for $6.
+V5C0184N,other_payer,The art student bought a pack of markers for $6.
+V5C0185P,purchase,I bought a necklace for Rose.
+V5C0185N,other_payer,Rose bought herself a necklace.
+V5C0186P,purchase,I spent $125 on a fishing trip.
+V5C0186N,other_payer,They spent $125 on a fishing trip.
+V5C0187P,purchase,I paid for a room with a view.
+V5C0187N,other_payer,My grandparents paid for a room with a view.
+V5C0188P,purchase,I bought a bag of ice on my way in.
+V5C0188N,other_payer,Rob bought a bag of ice on his way in.
+V5C0189P,purchase,I paid ten pounds for a ride home.
+V5C0189N,other_payer,Jane paid ten pounds for a ride home.
+V5C0190P,purchase,I picked up the tab for the whole table.
+V5C0190N,other_payer,One of my coworkers picked up the tab for the whole table.
+V5C0191P,purchase,I paid for a visit to the dentist.
+V5C0191N,other,I paid a visit to the dentist.
+V5C0192P,purchase,I bought a copy of his story.
+V5C0192N,other,I bought his story.
+V5C0193P,purchase,I paid $30 for a lesson.
+V5C0193N,other,I paid close attention during the lesson.
+V5C0194P,purchase,I paid for flowers for the funeral.
+V5C0194N,other,I paid my respects to the family.
+V5C0195P,purchase,I bought a ticket to her talk.
+V5C0195N,other,I bought into her idea.
+V5C0196P,purchase,I paid twenty bucks for a parking space.
+V5C0196N,other,I paid the price for ignoring the signs.
+V5C0197P,purchase,I bought a watch to keep track of time.
+V5C0197N,other,I bought myself a little time.
+V5C0198P,purchase,I paid for a card for the chef.
+V5C0198N,other,I paid the chef a compliment.
+V5C0199P,purchase,I bought a bucket for $5.
+V5C0199N,other,I kicked the bucket across the yard.
+V5C0200P,purchase,I paid for flowers in memory of my teacher.
+V5C0200N,other,I paid tribute to my teacher.
+V5C0201P,purchase,I bought a paper on the train.
+V5C0201N,other,I bought his excuse about the train.
+V5C0202P,purchase,I paid £70 for a new suit.
+V5C0202N,other,I paid him a visit in my new suit.
+V5C0203P,purchase,I bought a book on how to make friends.
+V5C0203N,other,I made some new friends.
+V5C0204P,purchase,I paid for the warning labels.
+V5C0204N,other,I paid no attention to the warning.
+V5C0205P,purchase,I bought a second clock for $13.
+V5C0205N,other,I bought us a few more seconds.
+V5C0206P,purchase,I paid for a ride to my aunt's house.
+V5C0206N,other,I paid my aunt a call.
+V5C0207P,purchase,I bought a front row seat at the auction.
+V5C0207N,other,I took a seat at the auction.
+V5C0208P,purchase,I spent $10 on a thank-you card.
+V5C0208N,other,I gave him credit for the idea.
+V5C0209P,purchase,I bought a copy of the proposal.
+V5C0209N,other,I bought into the proposal.
+V5C0210P,purchase,I paid for another round of golf.
+V5C0210N,other,My practice finally paid off.
+V5C0211P,purchase,I got a cold drink for $2.
+V5C0211N,other,I got a cold at work.
+V5C0212P,purchase,I bought a guide to the night sky.
+V5C0212N,other,I bought his theory about the lights in the sky.
+V5C0213P,purchase,I paid for a quiet room.
+V5C0213N,other,I paid little heed to the noise.
+V5C0214P,purchase,I bought a baseball glove for $39.
+V5C0214N,other,I caught a lucky break at the game.
+V5C0215P,purchase,I paid for a visit from a nurse.
+V5C0215N,other,The nurse and I paid a visit to my neighbor.
+V5C0216P,purchase,I bought a newspaper with the full report.
+V5C0216N,other,I bought every word of the report.
+V5C0217P,purchase,I paid $20 for a seat at the show.
+V5C0217N,other,I paid the singer a compliment after the show.
+V5C0218P,purchase,I bought a set of measuring cups.
+V5C0218N,other,I took measures to cut costs.
+V5C0219P,purchase,I paid for dinner after the play.
+V5C0219N,other,I paid dearly for staying up so late.
+V5C0220P,purchase,I bought fishing line for nine dollars.
+V5C0220N,other,"I bought the whole story, hook, line and sinker."
+V5C0221P,purchase,I spent money on my garden.
+V5C0221N,other,I spent the morning in my garden.
+V5C0222P,purchase,I spent a little cash on new curtains.
+V5C0222N,other,I spent a little time on the curtains.
+V5C0224P,purchase,I paid for a weekend at the beach.
+V5C0224N,other,I spent a weekend at the beach.
+V5C0225P,purchase,I spent my bonus on a pottery class.
+V5C0225N,other,I spent my Saturday in a pottery class.
+V5C0226P,purchase,I spent $40 on my hair.
+V5C0226N,other,I spent 40 minutes on my hair.
+V5C0227P,purchase,I spent some money on a new fence.
+V5C0227N,other,I spent all day building a new fence.
+V5C0228P,purchase,I spent my allowance on a video game.
+V5C0228N,other,I spent the afternoon playing a video game.
+V5C0229P,purchase,I spent two hundred dollars on a course.
+V5C0229N,other,I spent two months on a course.
+V5C0230P,purchase,I bought lunch at the park.
+V5C0230N,other,I spent my lunch break at the park.
+V5C0231P,purchase,I spent my tips on a new guitar.
+V5C0231N,other,I spent the evening tuning my guitar.
+V5C0232P,purchase,I spent 15 bucks on a puzzle book.
+V5C0232N,other,I spent 15 minutes on a puzzle.
+V5C0233P,purchase,I paid for a week at a ski lodge.
+V5C0233N,other,I spent a week at a ski lodge.
+V5C0234P,purchase,I spent a fortune on the wedding.
+V5C0234N,other,I spent ages planning the wedding.
+V5C0236P,purchase,I paid for the bus to work.
+V5C0236N,other,I spent half an hour on the bus to work.
+V5C0237P,purchase,I spent my spare change on coffee.
+V5C0237N,other,I spent my spare time roasting coffee.
+V5C0238P,purchase,I spent 12 euros on a painting.
+V5C0238N,other,I spent 12 hours on a painting.
+V5C0239P,purchase,I bought a new lens for the camera.
+V5C0239N,other,I spent the morning looking for my camera.
+V5C0240P,purchase,I spent most of my paycheck on rent.
+V5C0240N,other,I spent most of my day looking for a place to rent.
+V5C0241P,purchase,I spent $60 on a massage.
+V5C0241N,other,I spent 60 minutes at the spa.
+V5C0242P,purchase,I paid for a night at the hostel.
+V5C0242N,other,I spent a night at the hostel.
+V5C0243P,purchase,I spent my birthday money on books.
+V5C0243N,other,I spent my birthday reading books.
+V5C0244P,purchase,I spent ten dollars on a crossword magazine.
+V5C0244N,other,I spent ten minutes on a crossword.
+V5C0245P,purchase,We paid for an hour on the tennis court.
+V5C0245N,other,We spent an hour on the tennis court.
+V5C0246P,purchase,I spent a lot of money on my car.
+V5C0246N,other,I spent a lot of time on my car.
+V5C0247P,purchase,I spent $45 on a new shelf.
+V5C0247N,other,I spent 45 minutes putting up a shelf.
+V5C0248P,purchase,I paid for a trip to the city.
+V5C0248N,other,I spent the day in the city.
+V5C0249P,purchase,I spent my winnings on dinner with friends.
+V5C0249N,other,I spent the evening with friends.
+V5C0250P,purchase,I spent five pounds on a new app.
+V5C0250N,other,I spent five hours on the app.
+V5C0251P,purchase,I bought a new phone yesterday.
+V5C0251N,other,I charged my new phone yesterday.
+V5C0252P,purchase,I paid $25 for a new bag.
+V5C0252N,other,I put $25 in my new bag.
+V5C0253P,purchase,I bought bread at the corner shop.
+V5C0253N,other,I baked bread for the corner shop.
+V5C0254P,purchase,I paid the electric bill.
+V5C0254N,other,I opened the electric bill.
+V5C0255P,purchase,I paid eight dollars for this shirt.
+V5C0255N,other,I sold this shirt for eight dollars.
+V5C0256P,purchase,I bought a new lamp for the hall.
+V5C0256N,other,I moved a new lamp into the hall.
+V5C0257P,purchase,I paid for a copy of the contract.
+V5C0257N,other,I signed a copy of the contract.
+V5C0258P,purchase,I ordered a $12 lunch.
+V5C0258N,other,I packed a lunch for my 12-hour shift.
+V5C0259P,purchase,I bought a pair of running shoes.
+V5C0259N,other,I tied my running shoes.
+V5C0260P,purchase,I bought tickets at the box office.
+V5C0260N,other,I checked tickets at the box office.
+V5C0261P,purchase,I paid the gardener $80.
+V5C0261N,other,I got paid $80 for gardening.
+V5C0262P,purchase,I bought a book from the school library sale.
+V5C0262N,other,I borrowed a book from the school library.
+V5C0263P,purchase,I paid for new tires this week.
+V5C0263N,other,I checked my tire pressure this week.
+V5C0264P,purchase,I spent $17 on gas.
+V5C0264N,other,I drove 17 miles to the gas station.
+V5C0265P,purchase,I bought a cake at the bakery.
+V5C0265N,other,I decorated a cake at the bakery.
+V5C0266P,purchase,I paid the bill at the restaurant.
+V5C0266N,other,I asked for the bill at the restaurant.
+V5C0267P,purchase,I got a sweater for £20.
+V5C0267N,other,I found £20 in my sweater.
+V5C0268P,purchase,I bought a fresh roll for lunch.
+V5C0268N,other,I ate a fresh roll for lunch.
+V5C0269P,purchase,I paid for my annual checkup.
+V5C0269N,other,I got a reminder about my annual checkup.
+V5C0270P,purchase,I paid $150 for the repair.
+V5C0270N,other,I got a quote of $150 for the repair.
+V5C0271P,purchase,I ordered another cup of tea.
+V5C0271N,other,I poured another cup of tea.
+V5C0272P,purchase,I bought a set of keys for the front door.
+V5C0272N,other,I handed over the keys to the front door.
+V5C0273P,purchase,I bought a bag of potatoes for three pounds.
+V5C0273N,other,I peeled three pounds of potatoes.
+V5C0274P,purchase,I paid for a new coat of paint.
+V5C0274N,other,I put on a new coat of paint.
+V5C0275P,purchase,I spent $55 on a tablecloth.
+V5C0275N,other,I left $55 in the drawer.
+V5C0276P,purchase,I bought a gift for our host.
+V5C0276N,other,I wrapped a gift for our host.
+V5C0277P,purchase,I paid for a new passport.
+V5C0277N,other,I picked up my new passport.
+V5C0278P,purchase,I bought a backpack for 35 euros.
+V5C0278N,other,I saw a backpack priced at 35 euros.
+V5C0279P,purchase,I bought a box of old records.
+V5C0279N,other,I sorted through a box of old records.
+V5C0280P,purchase,I paid $100 for a writing workshop.
+V5C0280N,other,I earned $100 teaching a writing workshop.

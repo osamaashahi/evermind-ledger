@@ -1,0 +1,517 @@
+id,label,text
+V5T0002P,purchase,$8 cab to station
+V5T0002N,clarify,$8 to station guy
+V5T0003P,purchase,printer ink 22 paid
+V5T0003N,clarify,22 paid
+V5T0004P,purchase,spent 3.60 on grapes
+V5T0004N,clarify,spent 3.60 on those
+V5T0005P,purchase,bought the oak shelf for 60
+V5T0005N,clarify,bought the bigger one for 60
+V5T0006P,purchase,dog trim £28
+V5T0006N,clarify,£28 at that dog place
+V5T0007P,purchase,bfast bagel 4.50
+V5T0007N,clarify,4.50 earlier
+V5T0008P,purchase,gas fillup 49
+V5T0008N,clarify,49 on the way
+V5T0009P,purchase,paid 17 to get jeans hemmed
+V5T0009N,clarify,paid 17 to get it done
+V5T0010P,purchase,got a new broom 9
+V5T0010N,clarify,got a new one 9
+V5T0011P,purchase,coffee beans 12 debit
+V5T0011N,clarify,12 debit
+V5T0012P,purchase,sent 85 for guitar lesson
+V5T0012N,clarify,sent 85 for last week’s thing
+V5T0013P,purchase,dropped 30 on a raincoat
+V5T0013N,clarify,dropped 30 on it
+V5T0014P,purchase,paid parking meter 2.25
+V5T0014N,clarify,paid that meter or the toll 2.25
+V5T0015P,purchase,spent 6 for shampoo
+V5T0015N,clarify,spent 6 for same as before
+V5T0016P,purchase,2 pizzas $19 total
+V5T0016N,clarify,2 pizzas $19 each or total?
+V5T0017P,purchase,4 croissants for 10 altogether
+V5T0017N,clarify,4 croissants 10 dunno if each
+V5T0018P,purchase,paid 12 apiece for 3 chair pads
+V5T0018N,clarify,"paid 12 for chair pads maybe apiece, got 3"
+V5T0019P,purchase,two show tickets 34 all in
+V5T0019N,clarify,two show tickets 34 per? all in?
+V5T0020P,purchase,socks 3 pairs €8 combined
+V5T0020N,clarify,socks 3 pairs €8 pair or pack
+V5T0021P,purchase,mangoes x5 6 for the lot
+V5T0021N,clarify,mangoes x5 6 ea or lot
+V5T0022P,purchase,paid 16 for both lamps
+V5T0022N,clarify,"paid 16 for lamps, could be per lamp"
+V5T0023P,purchase,6 buns came to 4
+V5T0023N,clarify,"6 buns 4, was that for 3 or all"
+V5T0024P,purchase,phone cases x2 @9 each bought
+V5T0024N,clarify,phone cases x2 bought 9 ea? maybe 9 total
+V5T0025P,purchase,3 wash tokens paid 5 total
+V5T0025N,clarify,3 wash tokens paid 5 not sure per what
+V5T0026P,purchase,strawberries two boxes 7 together
+V5T0026N,clarify,strawberries two boxes 7 each i think? or both
+V5T0027P,purchase,spent £45 total on 3 yoga classes
+V5T0027N,clarify,3 yoga classes £45 is that one class or bundle
+V5T0028P,purchase,5kg rice bag 11 paid
+V5T0028N,clarify,5kg rice paid 11 per kg or bag?
+V5T0029P,purchase,two old records 18 the pair
+V5T0029N,clarify,two old records 18 for one or the pair
+V5T0030P,purchase,paid $32 for the full 4 hr rental
+V5T0030N,clarify,rental 4 hr $32 hourly or full?
+V5T0031P,purchase,paid 24 for a weekly bus pass
+V5T0031N,clarify,paid for a pass 24 day rate or week
+V5T0032P,purchase,cleaner 3 hours cost me 75 total
+V5T0032N,clarify,cleaner 3 hours 75 total or per hour
+V5T0033P,purchase,paid the math tutor 50 for both sessions
+V5T0033N,clarify,paid the math tutor 50 for one or both sessions?
+V5T0034P,purchase,babysitting 4h paid 15/h
+V5T0034N,clarify,babysitting 4h paid 15 rate? total?
+V5T0035P,purchase,bike hire 18 for two days paid
+V5T0035N,clarify,bike hire 18 two days paid could be daily
+V5T0036P,purchase,paid for 3 nights hostel $96 total
+V5T0036N,clarify,"paid hostel $96 3 nights, maybe nightly figure"
+V5T0037P,purchase,4.5 lb brisket cost me $28
+V5T0037N,clarify,brisket 4.5 lb $28/lb or whole?
+V5T0038P,purchase,2m linen €16 together
+V5T0038N,clarify,2m linen €16 meter price or whole cut
+V5T0039P,purchase,paid 30 total to rent skates for 2 people
+V5T0039N,clarify,rented skates 2 people 30 might be per head
+V5T0040P,purchase,storage 90 paid for all 3 months
+V5T0040N,clarify,storage 90 paid 3 months per month or in all
+V5T0041P,purchase,brunch my half $23
+V5T0041N,clarify,brunch $23 my half or full bill
+V5T0042P,purchase,paid my 12 toward the taxi
+V5T0042N,clarify,taxi split 12 is that mine
+V5T0043P,purchase,pizza w friends i covered all 41
+V5T0043N,clarify,pizza w friends 41 no clue what i covered
+V5T0044P,purchase,my part of rent 640 paid
+V5T0044N,clarify,rent paid 640 or that was both of us
+V5T0045P,purchase,joint gift my contribution 18
+V5T0045N,clarify,joint gift 18 split how many ways?
+V5T0046P,purchase,threw in 7 for chips
+V5T0046N,clarify,threw in 7 for our thing
+V5T0047P,purchase,paid 27 for my karaoke share
+V5T0047N,clarify,karaoke 27 was that me or the group
+V5T0048P,purchase,dinner split three ways i paid 22
+V5T0048N,clarify,dinner split three ways 22 each or before split
+V5T0049P,purchase,my cabin share 118 sent
+V5T0049N,clarify,cabin 118 sent? or 118 divided by us
+V5T0050P,purchase,split the fuel paid my 20
+V5T0050N,clarify,split the fuel 20 each? 20 total?
+V5T0051P,purchase,got our coffees 11 on my card
+V5T0051N,clarify,"our coffees 11 between cards, how much on mine"
+V5T0052P,purchase,museum pass my cut 8 paid
+V5T0052N,clarify,museum pass 8 each or between us
+V5T0053P,purchase,paid 15 toward team lunch
+V5T0053N,clarify,team lunch 15 not sure if i paid the tip or food
+V5T0054P,purchase,sent 32 for my half of internet
+V5T0054N,clarify,internet 32 do i halve that
+V5T0055P,purchase,roommates split soap my part 3
+V5T0055N,clarify,roommates split soap 3 my part? house total?
+V5T0056P,purchase,paid 40 for both our train fares
+V5T0056N,clarify,train fares 40 for us or just mine?
+V5T0057P,purchase,$56 concert seats covered both myself
+V5T0057N,clarify,"$56 concert seats paid some, forgot my portion"
+V5T0058P,purchase,paid my bowling share 13.75
+V5T0058N,clarify,bowling share 13.75 or split that again?
+V5T0059P,purchase,my slice of the grocery run 29
+V5T0059N,clarify,grocery run 29 before or after splitting
+V5T0060P,purchase,paid 90 for van rental my third
+V5T0060N,clarify,van rental 90 my third or whole
+V5T0061P,purchase,grabbed a wrap 6 cash
+V5T0061N,clarify,grabbed something 6 cash
+V5T0062P,purchase,charged 14 for tire patch
+V5T0062N,clarify,charged 14 for what again
+V5T0064P,purchase,snacks at the fair 9
+V5T0064N,clarify,9 at the fair forget what for
+V5T0065P,purchase,gave the porter 5 tip
+V5T0065N,clarify,gave the guy 5 for something
+V5T0066P,purchase,haircut came to 20
+V5T0066N,clarify,came to 20 all up
+V5T0067P,purchase,earbuds bought for 36
+V5T0067N,clarify,bought for 36
+V5T0068P,purchase,lunch receipt 11.90
+V5T0068N,clarify,receipt 11.90 no details
+V5T0069P,purchase,paid 7 for that scarf
+V5T0069N,clarify,paid 7 for that one there
+V5T0070P,purchase,13 bucks on subway fares
+V5T0070N,clarify,13 bucks on you know what
+V5T0071P,purchase,bought a phone charger
+V5T0071N,clarify,bought it
+V5T0072P,purchase,paid for bike repairs
+V5T0072N,clarify,paid for the usual
+V5T0073P,purchase,picked up some milk for 2
+V5T0073N,clarify,picked up some stuff for 2
+V5T0074P,purchase,my dentist copay was 42
+V5T0074N,clarify,my payment was 42
+V5T0075P,purchase,17 spent on groceries just now
+V5T0075N,clarify,17 spent just now
+V5T0076P,purchase,paid 9 at car wash
+V5T0076N,clarify,paid 9 at that place
+V5T0077P,purchase,cash outlay 26 for flowers
+V5T0077N,clarify,cash outlay 26 no memo
+V5T0078P,purchase,1.80 sparkling water
+V5T0078N,clarify,1.80 this morning
+V5T0079P,purchase,paid for express shipping 6
+V5T0079N,clarify,paid extra 6 for whatever it was
+V5T0080P,purchase,put 35 into bus fare
+V5T0080N,clarify,put 35 into the same thing
+V5T0081P,purchase,2 coffees 4 each paid
+V5T0081N,clarify,2 coffees paid 4 (x2?)
+V5T0082P,purchase,cans of soup x4 paid 8 for all
+V5T0082N,clarify,cans of soup x4 paid 8 per can maybe
+V5T0083P,purchase,3 packs of pens $6 for all three
+V5T0083N,clarify,3 packs of pens $6 per pack or 3 for 6
+V5T0084P,purchase,4 books 20 total charged
+V5T0084N,clarify,4 books charged 20 x4 or just 20
+V5T0085P,purchase,got 2 rugs 70 each
+V5T0085N,clarify,got 2 rugs 70 x 2? or 70 for both
+V5T0086P,purchase,paid 5 each for six raffle tickets
+V5T0086N,clarify,paid 5 raffle tickets x6 or was 5 the bundle
+V5T0087P,purchase,bought 2 dozen eggs 8 both cartons
+V5T0087N,clarify,bought 2 dozen eggs 8 dozen price? both cartons?
+V5T0088P,purchase,6 postcards paid 3 for set
+V5T0088N,clarify,6 postcards paid 3 each or set
+V5T0089P,purchase,2x lunch specials 15 paid in total
+V5T0089N,clarify,2x lunch specials 15 paid each? total?
+V5T0090P,purchase,3 bath towels 12 the lot
+V5T0090N,clarify,3 bath towels 12 for one? lot?
+V5T0091P,purchase,paid 18 total for 3 bus rides
+V5T0091N,clarify,paid 18 for bus rides x3 maybe 18 a ride
+V5T0092P,purchase,4 muffins for 9 paid
+V5T0092N,clarify,4 muffins paid 9 do i multiply by four
+V5T0093P,purchase,2lb salmon came to 23
+V5T0093N,clarify,2lb salmon 23 per lb? line total?
+V5T0094P,purchase,bought 3 gallons paint at 30 a gallon
+V5T0094N,clarify,bought 3 gallons paint 30 gallon price or total
+V5T0095P,purchase,got two tubs of yogurt 6 combined
+V5T0095N,clarify,got two tubs of yogurt 6 per tub? both?
+V5T0096P,purchase,3x cinema tix paid 39 altogether
+V5T0096N,clarify,3x cinema tix paid 39 maybe each idk
+V5T0097P,purchase,lawn care paid 100 total for 4 visits
+V5T0097N,clarify,lawn care paid 100 four visits maybe a visit
+V5T0098P,purchase,dog walker 5 walks paid 60 for week
+V5T0098N,clarify,dog walker paid 60 five walks daily or weekly amt
+V5T0099P,purchase,courier 6 parcels total paid 24
+V5T0099N,clarify,courier 6 parcels 24 paid per parcel or batch
+V5T0100P,purchase,paid for 2 tanks of propane 44 total
+V5T0100N,clarify,paid for 2 tanks of propane 44 could be each
+V5T0101P,purchase,oil change $67 after coupon
+V5T0101N,clarify,oil change $67 was that before my coupon
+V5T0102P,purchase,boots paid 80 after 20 off
+V5T0102N,clarify,boots 80 paid minus 20? or 80 final?
+V5T0103P,purchase,restaurant meal 54 incl tip
+V5T0103N,clarify,restaurant 54 was tip in that?
+V5T0104P,purchase,sushi cost me 26 with tax
+V5T0104N,clarify,sushi 26 subtotal or final charge?
+V5T0105P,purchase,got noodles 12 plus 2 tip
+V5T0105N,clarify,got noodles 12 was the 2 tip included
+V5T0106P,purchase,paid 24 all in for delivery pizza
+V5T0106N,clarify,delivery pizza paid 24 or that plus service fee
+V5T0107P,purchase,sneakers 55 paid after discount
+V5T0107N,clarify,sneakers 55 sale price or before discount?
+V5T0108P,purchase,dental cleaning paid 75 out of pocket
+V5T0108N,clarify,dental cleaning 75 paid by me or insurance?
+V5T0109P,purchase,new glasses 110 after insurance paid
+V5T0109N,clarify,new glasses 110 was that my copay or whole bill
+V5T0110P,purchase,cab 16 fare and 4 tip paid
+V5T0110N,clarify,cab 16 and 4 tip can't remember if 16 includes it
+V5T0111P,purchase,spent 24 on cat litter
+V5T0111N,clarify,spent 24 on cat litter or was that the pharmacy
+V5T0112P,purchase,dry cleaning 17 on card
+V5T0112N,clarify,17 on card no merchant shown
+V5T0113P,purchase,paid 0.80 to print a form
+V5T0113N,clarify,paid 0.80 there
+V5T0114P,purchase,parking garage 8 cash today
+V5T0114N,clarify,8 cash today for the one downtown
+V5T0115P,purchase,bought a kitchen scale 16
+V5T0115N,clarify,bought the kitchen thing 16
+V5T0116P,purchase,wallet purchase 25 at market
+V5T0116N,clarify,purchase 25 market stall unknown
+V5T0117P,purchase,got the windows washed paid 65
+V5T0117N,clarify,got that sorted paid 65
+V5T0118P,purchase,fruit stand peaches 4
+V5T0118N,clarify,4 from wallet no idea why
+V5T0119P,purchase,paid 120 for a new battery
+V5T0119N,clarify,paid 120 for the replacement not sure which one
+V5T0120P,purchase,bought lunch on break
+V5T0120N,clarify,bought something on break
+V5T0121P,purchase,bought ointment at pharmacy £6
+V5T0121N,clarify,bought something somewhere £6
+V5T0122P,purchase,paid 35 phone bill
+V5T0122N,clarify,paid 35 which bill was this
+V5T0123P,purchase,ordered dumplings paid 13
+V5T0123N,clarify,ordered the other thing paid 13
+V5T0124P,purchase,spent 18 getting the watch fixed
+V5T0124N,clarify,spent 18 getting that fixed
+V5T0125P,purchase,got a tea on the train 3
+V5T0125N,clarify,got one on the train 3
+V5T0126P,purchase,spent 10 on a puzzle for niece
+V5T0126N,clarify,spent 10 on one for niece
+V5T0127P,purchase,bought a yoga mat $19
+V5T0127N,clarify,bought one of them $19
+V5T0128P,purchase,paid 48 for a blanket
+V5T0128N,clarify,paid 48 forgot the item
+V5T0129P,purchase,bought a hat for cash
+V5T0129N,clarify,bought that for cash
+V5T0130P,purchase,7.99 for movie rental paid
+V5T0130N,clarify,7.99 for whichever one i rented or bought
+V5T0131P,purchase,paid 27 for a fan
+V5T0131N,quote,fan listed for 27
+V5T0132P,purchase,bought carrots $2 a bag
+V5T0132N,quote,carrots $2 a bag on sign
+V5T0134P,purchase,bought the jacket £45
+V5T0134N,quote,the jacket’s marked £45
+V5T0135P,purchase,paid mechanic 300 for brakes
+V5T0135N,quote,mechanic quoted 300 for brakes
+V5T0136P,purchase,bought 4 apples $1 each
+V5T0136N,quote,apples advertised $1 each
+V5T0137P,purchase,book fair paid 6 per book for two
+V5T0137N,quote,book fair asking 6 per book
+V5T0138P,purchase,paid for a haircut 32
+V5T0138N,quote,haircut would be 32
+V5T0139P,purchase,picked up a loaf for 3.50
+V5T0139N,quote,loaf priced at 3.50
+V5T0140P,purchase,paid 19 for lunch buffet
+V5T0140N,quote,lunch buffet menu says 19
+V5T0141P,purchase,got my gym pass 40
+V5T0141N,quote,gym pass costs 40 a month
+V5T0142P,purchase,paid 5 admission to zoo
+V5T0142N,quote,zoo admission fee is 5
+V5T0143P,purchase,purchased drill 68
+V5T0143N,quote,drill sticker price 68
+V5T0144P,purchase,paid the plumber 85
+V5T0144N,quote,plumber's estimate 85
+V5T0145P,purchase,bought tonight’s train ticket 16
+V5T0145N,quote,tonight’s train ticket showing 16
+V5T0146P,purchase,paid 10 for 2 pizza slices
+V5T0146N,quote,2 pizza slices for 10 on the board
+V5T0147P,purchase,paid 15 for streaming this month
+V5T0147N,quote,streaming plan now 15 a month
+V5T0148P,purchase,ordered a latte paid 4.25
+V5T0148N,quote,latte 4.25 on menu
+V5T0149P,purchase,paid 36 for vet check
+V5T0149N,quote,vet says check will cost 36
+V5T0150P,purchase,got a room for 83 paid
+V5T0150N,quote,room rates start at 83
+V5T0151P,purchase,paid 60 to tune piano
+V5T0151N,quote,quoted 60 to tune piano
+V5T0152P,purchase,paid garage 39 for alignment
+V5T0152N,quote,garage offers alignment for 39
+V5T0153P,purchase,bought a used desk 55
+V5T0153N,quote,asking 55 for a used desk
+V5T0155P,purchase,paid 25 for my suitcase on flight
+V5T0155N,quote,airline charges 25 per suitcase
+V5T0156P,purchase,bought that lamp 14
+V5T0156N,quote,that lamp on sale for 14
+V5T0157P,purchase,took a spin class paid 12
+V5T0157N,quote,spin class drop in rate 12
+V5T0158P,purchase,paid 22 for a cake
+V5T0158N,quote,bakery wants 22 for a cake
+V5T0159P,purchase,paid for 2 hours parking $6
+V5T0159N,quote,parking rate $6 for 2 hours
+V5T0160P,purchase,took home cheese for 8
+V5T0160N,quote,cheese shelf tag 8
+V5T0161P,purchase,paid 11 for 1kg coffee
+V5T0161N,quote,coffee on offer 11 per kg
+V5T0162P,purchase,bought a folding table $50
+V5T0162N,quote,saw a folding table for $50
+V5T0163P,purchase,paid 9 for return bus fare
+V5T0163N,quote,return bus fare would cost 9
+V5T0164P,purchase,got my sneakers 70
+V5T0164N,quote,sneakers online price 70
+V5T0165P,purchase,bought eggs 3.25 per dozen
+V5T0165N,quote,eggs 3.25 per dozen according to flyer
+V5T0166P,purchase,paid to board dog 45 one night
+V5T0166N,quote,dog boarding is 45 a night
+V5T0167P,purchase,ordered the curry for 13 paid
+V5T0167N,quote,curry listed at 13
+V5T0168P,purchase,paid 20 to replace screen guard
+V5T0168N,quote,kiosk said 20 to replace screen guard
+V5T0169P,purchase,paid the ferry 4 per person for two
+V5T0169N,quote,ferry charges 4 per person
+V5T0170P,purchase,bought 6 rolls for $5
+V5T0170N,quote,6 rolls for $5 special today
+V5T0171P,purchase,paid 18 for a bunch of roses
+V5T0171N,quote,roses advertised at 18 a bunch
+V5T0172P,purchase,my car rental came to 120
+V5T0172N,quote,my car rental quote came to 120
+V5T0173P,purchase,got tires installed for 90 paid
+V5T0173N,quote,tires installation estimate 90
+V5T0174P,purchase,paid 35 for a massage
+V5T0174N,quote,massage starts at 35
+V5T0175P,purchase,bought the scarf 24 in shop
+V5T0175N,quote,scarf price in shop 24
+V5T0176P,purchase,paid 15 to ship shoes
+V5T0176N,quote,shipping calculator says 15 to ship shoes
+V5T0177P,purchase,paid 9 for 3 tacos
+V5T0177N,quote,3 tacos for 9 per menu
+V5T0178P,purchase,bought petrol at 1.70 a litre
+V5T0178N,quote,petrol sign says 1.70 a litre
+V5T0179P,purchase,paid 4 to do laundry
+V5T0179N,quote,laundry machines cost 4 per load
+V5T0180P,purchase,bought a hammer for 10
+V5T0180N,quote,hammer marked down to 10
+V5T0181P,purchase,paid my driving instructor 49 for an hour
+V5T0181N,quote,driving instructor rate 49 an hour
+V5T0182P,purchase,bought theater seats 28 each
+V5T0182N,quote,theater seats currently priced 28 each
+V5T0183P,purchase,bought batteries 6 pack 8.99
+V5T0183N,quote,batteries 6 pack 8.99 in ad
+V5T0184P,purchase,paid 19 for phone repair
+V5T0184N,quote,19 phone repair quote
+V5T0185P,purchase,paid 7 for two scoops of ice cream
+V5T0185N,quote,shop says 7 for two scoops of ice cream
+V5T0186P,purchase,paid 48 for the oil delivery
+V5T0186N,quote,oil delivery estimated at 48
+V5T0187P,purchase,paid locksmith $65 to come out
+V5T0187N,quote,locksmith callout fee would be $65
+V5T0188P,purchase,bought bike helmet 33
+V5T0188N,quote,bike helmet tagged 33
+V5T0189P,purchase,paid 2.50 for single tram ride
+V5T0189N,quote,single tram ride fare is 2.50
+V5T0190P,purchase,paid 14 for a bag of compost
+V5T0190N,quote,compost retail price 14 a bag
+V5T0191P,purchase,bought fish at 12 per pound
+V5T0191N,quote,fish going for 12 per pound
+V5T0192P,purchase,paid 16 for an hour of kayak hire
+V5T0192N,quote,kayak hire runs 16 an hour
+V5T0193P,purchase,paid 11 to sharpen knives
+V5T0193N,quote,knife sharpening quote 11
+V5T0194P,purchase,paid 8 for noodles on campus
+V5T0194N,quote,campus noodles cost 8 per bowl
+V5T0195P,purchase,bought a new backpack for 42
+V5T0195N,quote,backpack 42 in my cart haven't paid
+V5T0197P,purchase,i covered the cab 13
+V5T0197N,other_payer,my friend covered the cab 13
+V5T0198P,purchase,bought mom flowers 22
+V5T0198N,other_payer,mom bought me flowers 22
+V5T0199P,purchase,my card for hotel 145
+V5T0199N,other_payer,her card for hotel 145
+V5T0200P,purchase,paid for both coffees 9
+V5T0200N,other_payer,she paid for both coffees 9
+V5T0201P,purchase,lunch 24 on me
+V5T0201N,other_payer,lunch 24 on him
+V5T0202P,purchase,i got the drinks 17
+V5T0202N,other_payer,my brother got the drinks 17
+V5T0203P,purchase,groceries 67 paid by me
+V5T0203N,other_payer,groceries 67 paid by my partner
+V5T0204P,purchase,i picked up the dinner check 38
+V5T0204N,other_payer,my boss picked up the dinner check 38
+V5T0205P,purchase,i bought us movie tickets 30
+V5T0205N,other_payer,my date bought us movie tickets 30
+V5T0206P,purchase,i paid 6 for his bus fare
+V5T0206N,other_payer,he paid 6 for my bus fare
+V5T0207P,purchase,i covered my meal 15
+V5T0207N,other_payer,work covered my meal 15
+V5T0208P,purchase,i paid 43 for the cake
+V5T0208N,other_payer,my aunt paid 43 for the cake
+V5T0209P,purchase,i paid for pizza
+V5T0209N,other_payer,roomie paid for pizza
+V5T0210P,purchase,i tipped the driver $4
+V5T0210N,other_payer,my sister tipped the driver $4
+V5T0211P,purchase,paid my own conference fee 99
+V5T0211N,other_payer,company paid my conference fee 99
+V5T0212P,purchase,i paid the bar tab 56
+V5T0212N,other_payer,they paid the bar tab 56
+V5T0213P,purchase,bought my son a ball for 7
+V5T0213N,other_payer,grandpa bought my son a ball for 7
+V5T0214P,purchase,i covered our parking 12
+V5T0214N,other_payer,my coworker covered our parking 12
+V5T0215P,purchase,i paid for snacks £8
+V5T0215N,other_payer,someone else paid for snacks £8
+V5T0216P,purchase,train tickets charged to my card 88
+V5T0216N,other_payer,train tickets charged to dad's card 88
+V5T0217P,purchase,i treated her to brunch 28
+V5T0217N,other_payer,she treated me to brunch 28
+V5T0218P,purchase,i paid for the flat tire repair 20
+V5T0218N,other_payer,insurance paid for the flat tire repair 20
+V5T0219P,purchase,i bought the soap 5
+V5T0219N,other_payer,my flatmate bought the soap 5
+V5T0220P,purchase,i paid 80 for new keys
+V5T0220N,other_payer,landlord paid 80 for new keys
+V5T0221P,purchase,i bought his sandwich 6
+V5T0221N,other_payer,he bought my sandwich 6
+V5T0223P,purchase,ice cream 10 my treat
+V5T0223N,other_payer,ice cream 10 their treat
+V5T0224P,purchase,i paid the sitter 45
+V5T0224N,other_payer,husband paid the sitter 45
+V5T0225P,purchase,i paid for the paint 29
+V5T0225N,other_payer,neighbor paid for the paint 29
+V5T0226P,purchase,i got dinner this time 35
+V5T0226N,other_payer,they got dinner this time 35
+V5T0227P,purchase,bought some game tickets 60
+V5T0227N,other_payer,cousin bought some game tickets 60
+V5T0228P,purchase,i paid 40 for my prescription
+V5T0228N,other_payer,parents paid 40 for my prescription
+V5T0229P,purchase,i put gas on my card 50
+V5T0229N,other_payer,he put gas on his card 50
+V5T0230P,purchase,i paid for her haircut 26
+V5T0230N,other_payer,she paid for my haircut 26
+V5T0231P,purchase,paid 45 for tutoring
+V5T0231N,other,got paid 45 for tutoring
+V5T0232P,purchase,paid 20 for a ride
+V5T0232N,other,got 20 for giving a ride
+V5T0234P,purchase,sent 100 to pay for roof repairs
+V5T0234N,other,sent 100 to savings for roof repairs
+V5T0235P,purchase,paid 40 for groceries in cash
+V5T0235N,other,withdrew 40 cash for groceries
+V5T0236P,purchase,dinner 8 dollars paid
+V5T0236N,other,dinner 8 pm
+V5T0238P,purchase,paid the gardener 60
+V5T0238N,other,gardener paid me 60
+V5T0239P,purchase,paid for a bike 120
+V5T0239N,other,sold my bike for 120
+V5T0240P,purchase,paid 90 to get photos taken
+V5T0240N,other,earned 90 taking photos
+V5T0241P,purchase,paid 30 for a haircut today
+V5T0241N,other,haircut in 30 minutes today
+V5T0242P,purchase,movies paid 7.50
+V5T0242N,other,movies start 7:50
+V5T0243P,purchase,taxi fare 11.20
+V5T0243N,other,taxi arriving 11:20
+V5T0245P,purchase,bought a book 12
+V5T0245N,other,sold a book 12
+V5T0246P,purchase,paid 25 for a piano lesson
+V5T0246N,other,made 25 teaching piano
+V5T0247P,purchase,paid 15 tip at lunch
+V5T0247N,other,made 15 in tips at lunch
+V5T0248P,purchase,paid 80 for a hotel room
+V5T0248N,other,moved 80 into hotel fund
+V5T0249P,purchase,gas paid cash 35
+V5T0249N,other,got 35 from atm for gas
+V5T0250P,purchase,bought a camera 200 cash
+V5T0250N,other,got 200 cash for selling camera
+V5T0251P,purchase,paid 10 for lunch today
+V5T0251N,other,lunch today in 10 mins
+V5T0252P,purchase,paid cleaner 70 today
+V5T0252N,other,got paid 70 cleaning today
+V5T0253P,purchase,paid 9 bus fare
+V5T0253N,other,bus departs at 9
+V5T0254P,purchase,sent my 400 rent payment
+V5T0254N,other,moved 400 between my accounts for rent
+V5T0256P,purchase,paid 15 for delivery
+V5T0256N,other,earned 15 doing a delivery
+V5T0257P,purchase,paid 65 for fixing laptop
+V5T0257N,other,got paid 65 for fixing laptop
+V5T0258P,purchase,paid 12 for train to town
+V5T0258N,other,train to town at 12 noon
+V5T0259P,purchase,bought lunch for 14 cash
+V5T0259N,other,took 14 cash out of atm for lunch
+V5T0261P,purchase,paid for lunch from checking 18
+V5T0261N,other,moved 18 to checking for lunch
+V5T0262P,purchase,paid 50 for my shift meal
+V5T0262N,other,got paid 50 for my shift
+V5T0264P,purchase,paid 30 club membership fee
+V5T0264N,other,got 30 club membership fee back
+V5T0265P,purchase,dentist fee 110 paid
+V5T0265N,other,dentist appointment 1:10 pm
+V5T0266P,purchase,spent 24 on clothes
+V5T0266N,other,reserved 24 in savings for clothes
+V5T0267P,purchase,paid 6 for breakfast
+V5T0267N,other,breakfast at 6 am
+V5T0268P,purchase,bought a used couch 85
+V5T0268N,other,sold a used couch 85
+V5T0269P,purchase,paid for the pool 8
+V5T0269N,other,pool closes at 8
+V5T0270P,purchase,paid 180 for house painting
+V5T0270N,other,received 180 for painting a house
