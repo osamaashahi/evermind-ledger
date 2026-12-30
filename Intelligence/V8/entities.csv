@@ -1,0 +1,490 @@
+id,label,event,ready,item,paid,bill,reason,text
+V8E0001,purchase,1,1,portable power bank,32,,clear,portable power bank $32 on amazon for camping
+V8E0002,purchase,1,1,glacier cruise,125,,clear,Paid NZ$125 for a glacier cruise in Milford Sound with Southern Discoveries
+V8E0003,purchase,1,1,ballet flats,"49,95",,clear,"Shoe store near church sold me ballet flats for €49,95 on card"
+V8E0004,purchase,1,1,running shorts,31,,clear,"Added running shorts to my kit for $31 at Academy, paid cash"
+V8E0005,purchase,1,1,furniture delivery,90,,clear,Hired City Movers for furniture delivery paid $90 to the driver
+V8E0006,purchase,1,1,sweet corn soup,64,,clear,cash 64 on sweet corn soup outside uni
+V8E0007,purchase,1,1,apricot jam,"5,60",,clear,"5,60 for apricot jam in the old town, card"
+V8E0008,purchase,1,1,roasted seaweed snacks,28,,clear,Bought a pack of roasted seaweed snacks for HK$28 at Wellcome
+V8E0009,purchase,1,1,graduation gown,45,,clear,just got my graduation gown at the student centre for 45 bucks
+V8E0010,purchase,1,1,scotch bonnet peppers,2,,clear,Cash purchase of scotch bonnet peppers at Brixton market for £2
+V8E0011,purchase,1,1,dried mango slices,8.00,,clear,dried mango slices - airport kiosk - SGD 8.00 - paid
+V8E0012,purchase,1,1,eggs benedict,18.50,,clear,"Had eggs benedict at Sunny Side, paid $18.50 w tip"
+V8E0013,purchase,1,1,first aid kit,12,,clear,grabbed a first aid kit for the van at Superdrug for £12
+V8E0014,purchase,1,1,ethernet switch,89.50,,clear,Put 89.50 on the company card at Tech Stop for ethernet switch
+V8E0015,purchase,1,1,diesel,68.92,,clear,bought diesel from BP on motorway w fleet card £68.92
+V8E0016,purchase,1,1,chicken fried rice,55,,clear,"I paid the lunch lady 55 for chicken fried rice, add it"
+V8E0017,purchase,1,1,tax preparation,270,,clear,tax preparation at Block put on Mastercard $270
+V8E0018,purchase,1,1,lactose free milk,82,,clear,"Got my lactose free milk delivered this afternoon, spent 82 rupees"
+V8E0019,purchase,1,1,hot pot dinner,280,,clear,"Paid for hot pot dinner at Little Sheep, CNY 280 on WeChat"
+V8E0020,purchase,1,1,pain au chocolat,"1,25",,clear,"1,25 € spent at the train station on a pain au chocolat"
+V8E0021,purchase,1,1,webcam,"179,90",,clear,"R$ 179,90 paid on Mercado Livre for a webcam for work"
+V8E0022,purchase,1,1,vanilla protein smoothie,6.30,,clear,6.30 went on vanilla protein smoothie at Boost after gym
+V8E0023,purchase,1,1,aquarium filter,850,,clear,aquarium filter from Fish Land paid cash 850
+V8E0024,purchase,1,1,flu vaccine,39.99,,clear,flu vaccine at CVS 39.99 paid on HSA
+V8E0025,purchase,1,1,canvas tote bag,11,,clear,"Got the canvas tote bag at the museum shop for £11, it's a gift"
+V8E0026,purchase,1,1,magazine subscription,25,,clear,Mom's magazine subscription from Vogue renewed and I paid $25
+V8E0027,purchase,1,1,desk lamp,38,,clear,desk lamp with adjustable arm bought from Muji for 38 SGD
+V8E0028,purchase,1,1,window washing,220,,clear,$220 to Clearview for window washing sent via bank app
+V8E0029,purchase,1,1,wash and fold,14.25,,clear,Laundromat by the library $14.25 for wash and fold paid w card
+V8E0030,purchase,1,1,tampons,8.29,,clear,cash paid for tampons at target 8.29
+V8E0031,purchase,1,1,smoked salmon bagel,8.99,,clear,Pickle's downtown charged £8.99 for my smoked salmon bagel this am
+V8E0032,purchase,1,1,school backpack,2600,,clear,Just spent KSh 2600 on a school backpack from Eastleigh via M-Pesa
+V8E0033,purchase,1,1,korean corn dog,120,,clear,"Got a korean corn dog at the night market, paid 120 in cash"
+V8E0034,purchase,1,1,gym membership,249,,clear,bought gym membership last night for $249 at Anytime Fitness
+V8E0035,purchase,1,1,refurbished MacBook Air,745,,clear,paid via bank transfer for refurbished MacBook Air £745 from Back Market
+V8E0036,purchase,1,1,retractable leash,19.99,,clear,Got a retractable leash for Bruno at PetSmart $19.99 on sale
+V8E0037,purchase,1,1,terracotta planter,"9,50",,clear,"€9,50 in change to the neighbour for a terracotta planter"
+V8E0038,purchase,1,1,sneaker cleaning,170,,clear,got sneaker cleaning done at ShoeSpa for R170 ewallet
+V8E0039,purchase,1,1,film camera,120,,clear,bought a used film camera from Theo for €120 w/ cash
+V8E0040,purchase,1,1,ankle boots,81.37,,clear,ankle boots - paid DSW $81.37 with Capital One
+V8E0041,purchase,1,1,mosquito net,"500,000",,clear,"spent 500,000 dong on a mosquito net from the hotel store"
+V8E0042,purchase,1,1,bathroom tiles,"2.300,50",,clear,"used visa to buy bathroom tiles for 2.300,50 euros from Casa Ceramica"
+V8E0043,purchase,1,1,smart doorbell,72,,clear,I got the smart doorbell on offer for £72 from Argos
+V8E0044,purchase,1,1,bluetooth turntable,119,,clear,help me log the £119 i spent on a bluetooth turntable from Richer Sounds
+V8E0045,purchase,1,1,bird seed,250,,clear,paid 250 to the feed store for bird seed this arvo
+V8E0046,purchase,1,1,stainless steel pressure cooker,89,,clear,Just ordered and paid $89 for a stainless steel pressure cooker on Wayfair
+V8E0047,purchase,1,1,pomegranate molasses,31,,clear,put down 31 lira for pomegranate molasses at Migros
+V8E0048,purchase,1,1,packing tape,3,,clear,Just got packing tape from the post office for £3 by contactless
+V8E0049,purchase,1,1,bamboo cutting board,1900,,clear,bamboo cutting board ¥1900 from Tokyu Hands for new flat
+V8E0050,purchase,1,1,iced pistachio latte,7.20,,clear,"I got an iced pistachio latte for Jess at Blue Bottle, paid 7.20 by card"
+V8E0051,purchase,1,1,prayer dress,59,,clear,MYR 59 paid for a prayer dress on TikTok Shop for Mimi
+V8E0052,purchase,1,1,fish biryani,780,,clear,spent 780 on fish biryani at Paradise w the boys
+V8E0053,purchase,1,1,weighted blanket,52,,clear,I paid $52 at Target for a weighted blanket for Ben to sleep better
+V8E0054,purchase,1,1,monitor arm,25,,clear,got my monitor arm at the warehouse sale for 25 bucks
+V8E0055,purchase,1,1,bagel seasoning,4.99,,clear,Bought the bagel seasoning Suzy likes for 4.99 at Jewel
+V8E0056,purchase,1,1,toilet plunger,11,,clear,Had to get a toilet plunger from the corner shop for 11 quid
+V8E0057,purchase,1,1,electric kettle,"1,199",,clear,"bought an electric kettle for my room with ₹1,199 from stipend"
+V8E0058,purchase,1,1,bacon cheeseburger,11,,clear,Venmoed Rob $11 for my bacon cheeseburger after practice
+V8E0059,purchase,1,1,usb hub,330,,clear,paid 330 for a usb hub on meesho with wallet balance
+V8E0060,purchase,1,1,boerewors,94,,clear,Spent a total of R94 on boerewors for Sunday's braai
+V8E0061,purchase,1,1,HDMI adapter,9,,clear,bought HDMI adapter with the spare change in my bag 9 euros
+V8E0062,purchase,1,1,French dictionary,28.95,,clear,€28.95 at Fnac for French dictionary on my card
+V8E0063,purchase,1,1,condenser microphone,108.50,,clear,Amex purchase from B&H for the studio — condenser microphone $108.50
+V8E0064,purchase,1,1,sweet potato puree,1.65,,clear,"Fed the twins sweet potato puree from Boots, paid £1.65"
+V8E0065,purchase,1,1,lawn mowing,25,,clear,handed the kid next door $25 for lawn mowing this weekend
+V8E0066,purchase,1,1,full length mirror,29,,clear,HomeSense £29 for a full length mirror on card
+V8E0067,purchase,1,1,wrapping paper,2.75,,clear,Bought wrapping paper on the high street for 2.75 last night
+V8E0068,purchase,1,1,matatu fare,550,,clear,paid 550 via mpesa for matatu fare to Nakuru
+V8E0069,purchase,1,1,instant rice bowls,"4,500",,clear,"Spent 4,500 won at CU on instant rice bowls"
+V8E0070,purchase,1,1,checked baggage,35,,clear,35 usd to AA for checked baggage on my flight to Tampa
+V8E0071,purchase,1,1,data analytics course,39,,clear,$39 at Coursera for data analytics course paid this morning
+V8E0072,purchase,1,1,solar phone charger,30,,clear,solar phone charger - Decathlon - €30 paid before trip
+V8E0073,purchase,1,1,bath mat,8,,clear,Grabbed a bath mat from Kmart for $8 cash to replace old one
+V8E0074,purchase,1,1,physio session,98,,clear,Just paid for a physio session at Bodyworks on my debit $98
+V8E0075,purchase,1,1,overnight parking,12,,clear,Log $12 on overnight parking paid to ParkMobile near the arena
+V8E0076,purchase,1,1,guitar strings,13,,clear,Got guitar strings at Sam Ash for $13 in cash after rehearsal
+V8E0077,purchase,1,1,screen replacement,"1,500",,clear,"screen replacement from the stall at Greenhills ₱1,500 cash"
+V8E0078,purchase,1,1,murder mystery novel,10,,clear,Picked up a murder mystery novel at Waterstones for £10 on the commute
+V8E0079,purchase,1,1,salmon cat food,17.50,,clear,"17.50 spent at Petco for salmon cat food, debit"
+V8E0080,purchase,1,1,anatomy textbook,65,,clear,$65 spent at the bookstore on anatomy textbook for next semester
+V8E0081,purchase,1,1,blood pressure monitor,"1,549",,clear,"Ordered blood pressure monitor from Tata Cliq for 1,549 paid via SBI"
+V8E0082,purchase,1,1,wool beanie,22,,clear,"Found a wool beanie in the gift shop at Banff, paid C$22"
+V8E0083,purchase,1,1,crystal wine glasses,28.70,,clear,crystal wine glasses bought for our anniversary from HomeGoods $28.70
+V8E0084,purchase,1,1,timing belt replacement,480,,clear,Picked up the car from Joe's paid 480 for timing belt replacement
+V8E0085,purchase,1,1,microfiber towels,12,,clear,Picked up microfiber towels at the auto shop 12 dollars
+V8E0086,purchase,1,1,tofu poke bowl,15.55,,clear,Lunch w pat - tofu poke bowl Maui Bowls - paid 15.55
+V8E0087,purchase,1,1,garlic scapes,5,,clear,At the farmers market I picked up garlic scapes for $5
+V8E0088,purchase,1,1,wall hooks,4.25,,clear,cash buy of wall hooks at the dollar store $4.25
+V8E0089,purchase,1,1,helium balloons,480,,clear,Paid Party Planet 480 for helium balloons for the shower
+V8E0090,purchase,1,1,falafel wrap,9.80,,clear,Spent £9.80 on a falafel wrap right before the show
+V8E0091,purchase,1,1,digital game download,"19,49",,clear,"I bought a digital game download from Steam for €19,49 in the sale"
+V8E0092,purchase,1,1,masala dosa,260,,clear,"Log my 260 spent on masala dosa at Sagar, paid via PhonePe"
+V8E0093,purchase,1,1,guided walking tour,95,,clear,I spent €95 at the tourist office on a guided walking tour for us
+V8E0094,purchase,1,1,seafood linguine,29,,clear,I took Mum to Bella's and paid €29 for the seafood linguine
+V8E0095,purchase,1,1,Shoppers Stop,"1,640",,clear,"yesterday dropped 1,640 at Shoppers Stop with HDFC"
+V8E0096,purchase,1,1,oat milk,"3,90",,clear,"oat milk 3,90 € at Bio Markt cash"
+V8E0097,purchase,1,1,blood tests,650,,clear,I paid ₹650 for blood tests at Apollo yesterday
+V8E0098,purchase,1,1,flights to Berlin,"310,25",,clear,"€310,25 paid to Lufthansa for flights to Berlin in spring"
+V8E0099,purchase,1,1,child seat rental,42,,clear,Paid Enterprise $42 for a child seat rental while on holiday
+V8E0100,purchase,1,1,tempered glass screen protector,399,,clear,picked up tempered glass screen protector for ₹399 at mobile world
+V8E0101,purchase,1,1,iced americano,95,,clear,iced americano 95 pesos drive thru bdo debit
+V8E0102,purchase,1,1,printer paper,21.99,,clear,printer paper office depot $21.99 on chase biz
+V8E0103,purchase,1,1,ginger garlic paste,3,,clear,bought some ginger garlic paste from Patel Bros with cash $3
+V8E0104,purchase,1,1,birthday cupcakes,45,,clear,Paid $45 for birthday cupcakes at Sweet Crumbs for Ian's party
+V8E0105,purchase,1,1,black tights,6.50,,clear,On my way in I bought black tights at Boots for £6.50
+V8E0106,purchase,1,1,deep tissue massage,89,,clear,"Used my UOB card for deep tissue massage at Healing Hands, S$89"
+V8E0107,purchase,1,1,beef pho,13,,clear,beef pho from Saigon Kitchen $13 w/ debit for lunch
+V8E0108,purchase,1,1,pork katsu sandwich,780,,clear,¥780 on a pork katsu sandwich outside Shibuya station. Loved it
+V8E0109,purchase,1,1,cat litter,18.70,,clear,Bought cat litter at Chewy for $18.70 including shipping
+V8E0110,purchase,1,1,prepaid SIM card,15,,clear,Got a prepaid SIM card on arrival at Changi for SGD 15
+V8E0111,purchase,1,1,mobile data pack,199,,clear,I spent 199 on a mobile data pack from Airtel for my trip
+V8E0112,purchase,1,1,linen blazer,49,,clear,"£49 for a linen blazer at Zara, paid on Starling"
+V8E0113,purchase,1,1,passport photos,16,,clear,record the 16 euros i paid for passport photos at the station booth
+V8E0114,purchase,1,1,duvet cover,75,,clear,CHF 75 for a duvet cover in Basel via twint
+V8E0115,purchase,1,1,hair claw clip,"4,50",,clear,"Paid 4,50 € for a hair claw clip at Monoprix"
+V8E0116,purchase,1,1,spiral binding,"12,90",,clear,"€12,90 at the print shop on spiral binding for my thesis"
+V8E0117,purchase,1,1,seat selection,150,,clear,I paid Emirates AED 150 for seat selection at checkin
+V8E0118,purchase,1,1,gluten free pancake mix,11.29,,clear,"$11.29 – gluten free pancake mix, Whole Foods in Fremont"
+V8E0119,purchase,1,1,handwoven rug,40,,clear,$40 to the guy at the fair for handwoven rug in cash
+V8E0120,purchase,1,1,leather belt,96,,clear,leather belt 96 SAR paid to H&M at mall
+V8E0121,purchase,1,1,sympathy flowers,42,,clear,Paid €42 for sympathy flowers from Flora in Cork via Visa
+V8E0122,purchase,1,1,graphics tablet,199.00,,clear,Got my graphics tablet from Wacom online for $199.00 with PayPal
+V8E0123,purchase,1,1,beard trim,350,,clear,Log 350 I spent on a beard trim at Looks Salon
+V8E0124,purchase,1,1,apple cider vinegar,4.35,,clear,Just bought apple cider vinegar with my Revolut card for €4.35
+V8E0125,purchase,1,1,merino wool socks,18.50,,clear,merino wool socks from the trail shop €18.50 cash
+V8E0126,purchase,1,1,steel lunch box,799,,clear,Paid 799 for a steel lunch box at dmart using upi
+V8E0127,purchase,1,1,dog boarding,125,,clear,$125 spent on dog boarding at Happy Tails while we were away
+V8E0128,purchase,1,1,laser printer toner,41,,clear,Got laser printer toner at Ryman for £41 on NatWest
+V8E0129,purchase,1,1,sofa bed,379,,clear,Got a sofa bed at the outlet. paid £379 including delivery
+V8E0130,purchase,1,1,AC servicing,600,,clear,Sent Dan 600 via UPI for AC servicing at mom's place
+V8E0131,purchase,1,1,unsalted butter,6.22,,clear,Safeway run for mum bought unsalted butter $6.22 on Visa
+V8E0132,purchase,1,1,travel insurance,14,,clear,paid £14 for travel insurance from Admiral covering this weekend
+V8E0133,purchase,1,1,prescription sunglasses,195,,clear,"Got my prescription sunglasses at Warby Parker, spent $195 including lenses"
+V8E0134,purchase,1,1,chino shorts,36,,clear,spent 36 on chino shorts at gap for the cruise
+V8E0135,purchase,1,1,dim sum,342,,clear,"I covered the dim sum at Jade Garden, HK$342 including service"
+V8E0136,purchase,1,1,chocolate hazelnut spread,"3,49",,clear,"Add yesterday's purchase of chocolate hazelnut spread at Lidl for 3,49 euros"
+V8E0137,purchase,1,1,football jerseys,129,,clear,bought the boys football jerseys from the stadium store for £129 combined
+V8E0138,purchase,1,1,pad thai,18.77,,clear,logged into Uber Eats and bought pad thai from Thai Orchid for $18.77
+V8E0139,purchase,1,1,sushi platter,37,,clear,"37 for sushi platter from Kumo for team lunch, used personal Visa"
+V8E0140,purchase,1,1,root canal treatment,2300,,clear,Spent 2300 on root canal treatment at Smile Dental for daddy
+V8E0141,purchase,1,1,matcha powder,15,,clear,$15 for matcha powder at Tea Loft downtown on my lunch break
+V8E0142,purchase,1,1,door mat,50,,clear,50 lei for door mat at Pepco paid before closing
+V8E0143,purchase,1,1,chicken caesar salad,12.25,,clear,paid for my chicken caesar salad with meal card 12.25 at Pret
+V8E0144,purchase,1,1,lingonberry jam,93,,clear,93 kr lingonberry jam for home from the farm shop
+V8E0145,purchase,1,1,truffle fries,9,,clear,Quick add $9 on truffle fries at the brewery out of my wallet
+V8E0146,purchase,1,1,Home Bargains,14.37,,clear,bought stuff at Home Bargains £14.37 in cash last night
+V8E0147,purchase,1,1,fish and chips,13.95,,clear,Lunchtime at the quay £13.95 fish and chips on Barclaycard
+V8E0148,purchase,1,1,fitted sheets,25.50,,clear,log £25.50 for fitted sheets bought at Dunelm with Mastercard
+V8E0149,purchase,1,1,steel toe work boots,154,,clear,steel toe work boots tradie shop paid $154 this morning
+V8E0150,purchase,1,1,hotel room,110,,clear,"£110 on hotel room at The Crown in York, card"
+V8E0151,purchase,1,1,plastic storage bin,340,,clear,Spent Rs. 340 on a plastic storage bin for kids toys via Jiomart
+V8E0152,purchase,1,1,tent pitch,22,,clear,At the campsite I paid €22 cash for a tent pitch by the river
+V8E0153,purchase,1,1,graph paper,4.35,,clear,"Purchased graph paper from the campus store at lunch, $4.35"
+V8E0154,purchase,1,1,rice cooker,"1,999",,clear,"bght rice cooker from Abenson today 1,999 via maya"
+V8E0155,purchase,1,1,swim goggles,17,,clear,note the €17 I paid at Intersport for swim goggles for school
+V8E0156,purchase,1,1,Spanish lessons,60.00,,clear,Spanish lessons on italki bought with PayPal €60.00
+V8E0157,purchase,1,1,weatherproof extension cord,19.99,,clear,Paid 19.99 at Home Depot for a weatherproof extension cord for shed
+V8E0158,purchase,1,1,curd,48,,clear,paid ₹48 cash for curd near hostel
+V8E0159,purchase,1,1,eyebrow threading,13,,clear,$13 at the mall for eyebrow threading on lunch
+V8E0160,purchase,1,1,garden hose reel,47,,clear,"garden hose reel on the way from Bunnings, paid $47 last night"
+V8E0161,purchase,1,1,leather loafers,75,,clear,bought a pair of leather loafers on sale for $75 with Klarna
+V8E0162,purchase,1,1,Sunday roast,23,,clear,spent £23 at the local on a Sunday roast. well worth it
+V8E0163,purchase,1,1,jigsaw puzzle,14.95,,clear,jigsaw puzzle for dad £14.95 paid by card at The Works
+V8E0164,purchase,1,1,wood stain,620,,clear,Spent 620 pesos at Ace Hardware for wood stain for the porch
+V8E0165,purchase,1,1,lounge access,24,,clear,got lounge access through dragonpass for £24 at gatwick
+V8E0166,purchase,1,1,prenatal vitamins,640,,clear,got prenatal vitamins from Watsons ₱640 on bpi
+V8E0167,purchase,1,1,graphic tee,15,,clear,graphic tee for Max bought @ Cotton On for $15 AUD
+V8E0168,purchase,1,1,robot vacuum,104.99,,clear,"$104.99 on a robot vacuum from AliExpress, flash sale"
+V8E0169,purchase,1,1,mechanical keyboard,45,,clear,My Chase card got charged $45 for a mechanical keyboard at Micro Center
+V8E0170,purchase,1,1,peanut brittle,120,,clear,cash out for peanut brittle frm bus stand 120
+V8E0171,purchase,1,1,PlayStation controller,64.99,,clear,Bought PlayStation controller for my nephew at GameStop $64.99 total
+V8E0172,purchase,1,1,cordless drill,57.80,,clear,$57.80 at the hardware place for a cordless drill for Dad
+V8E0173,purchase,1,1,salted caramel gelato,6.90,,clear,Scored salted caramel gelato on special at Coles for $6.90
+V8E0174,purchase,1,1,auto ride,320,,clear,Just paid 320 cash for an auto ride home from the temple
+V8E0175,purchase,1,1,cinnamon buns,18,,clear,"cinnamon buns for the crew from Gail's came to £18, already paid"
+V8E0176,purchase,1,1,standing fan,84,,clear,dropped 84 bucks on a standing fan at Harvey Norman yesterday
+V8E0177,purchase,1,1,fresh mozzarella,7.85,,clear,"Log fresh mozzarella from Sal's, 7.85 on debit"
+V8E0178,purchase,1,1,shea body butter,17.50,,clear,picked up shea body butter from The Body Shop for £17.50 cash
+V8E0179,purchase,1,1,cast iron skillet,35,,clear,Got a cast iron skillet for £35 at TK Maxx on Saturday
+V8E0180,purchase,1,1,chicken shawarma plate,17.50,,clear,$17.50 for chicken shawarma plate at Zaytoon last night
+V8E0181,purchase,1,1,noise cancelling headphones,219,,clear,"Just bought noise cancelling headphones for Kate at duty free, $219"
+V8E0182,purchase,1,1,rose water,17,,clear,Lulu's corner shop charged me 17 AED for rose water
+V8E0183,purchase,1,1,cold brew concentrate,14.99,,clear,add the $14.99 I spent on cold brew concentrate at Trader Joe's
+V8E0184,purchase,1,1,whale watching tour,38,,clear,Just spent $38 on a whale watching tour at the harbor
+V8E0185,purchase,1,1,faux fur stole,17.80,,clear,faux fur stole for the play bought online £17.80
+V8E0186,purchase,1,1,flip flops,80,,clear,80 by mobile money for flip flops at Central Market
+V8E0187,purchase,1,1,replacement laptop battery,"2,450",,clear,"picked up a replacement laptop battery at Byte Shop for 2,450 pesos"
+V8E0188,purchase,1,1,ceramic incense holder,800,,clear,Scored a ceramic incense holder from the temple shop for ¥800
+V8E0189,purchase,1,1,camera lens cap,6,,clear,"camera lens cap bought near the pier for $6, lost mine"
+V8E0190,purchase,1,1,audiobook,9.99,,clear,Paid £9.99 on iTunes for an audiobook to play in the car
+V8E0191,purchase,1,1,pillow protectors,18,,clear,got pillow protectors on my lunch break at M&S for £18
+V8E0192,purchase,1,1,fishing reel,52,,clear,Bought a fishing reel on eBay for $52 using my PayPal balance
+V8E0193,purchase,1,1,sofa shampooing,"1,250",,clear,"Just paid 1,250 cash for sofa shampooing via Urban Company"
+V8E0194,purchase,1,1,bike tune up,55,,clear,bike tune up at Cycle Works paid €55 cash
+V8E0195,purchase,1,1,yoga class pass,1200,,clear,1200 for yoga class pass at Fit Studio paid via QR
+V8E0196,purchase,1,1,high waisted jeans,"39,99",,clear,"bought high waisted jeans from mango for €39,99 in town"
+V8E0197,purchase,1,1,memory card,26,,clear,Needed a memory card on holiday so paid €26 at the airport
+V8E0198,purchase,1,1,mini lemon tarts,33,,clear,"Maya's party — bought mini lemon tarts €33, Amex"
+V8E0199,purchase,1,1,scrub pants,29,,clear,Grabbed scrub pants at the hospital store 29 dollars
+V8E0200,purchase,1,1,tonkotsu ramen,"1,180",,clear,"Ordered and paid for tonkotsu ramen at Ichiran ¥1,180. long line"
+V8E0201,purchase,1,1,dog grooming,59,,clear,took Ned to Paws for dog grooming and paid $59 with tip
+V8E0202,purchase,1,1,tricycle fare,90,,clear,90 pesos on tricycle fare paid the driver at the gate
+V8E0203,purchase,1,1,beef brisket tacos,14,,clear,Cash App'd Sam $14 to cover my beef brisket tacos at the festival
+V8E0204,purchase,1,1,valet parking,48,,clear,valet parking at Marriott $48 charged to Amex last night
+V8E0205,purchase,1,1,feather duster,3.50,,clear,feather duster wilko £3.50 spent from purse
+V8E0206,purchase,1,1,babysitting,38,,clear,used venmo to pay Tia $38 for babysitting last night
+V8E0207,purchase,1,1,mini fridge,102,,clear,Got the mini fridge for my dorm for $102 at Walmart on Visa
+V8E0208,purchase,1,1,orthopedic insoles,110,,clear,At the clinic I bought orthopedic insoles for 110 euros by card
+V8E0209,purchase,1,1,wireless charging pad,20,,clear,Grabbed the wireless charging pad at Ikea for 20 bucks on the weekend
+V8E0210,purchase,1,1,plasters,3.20,,clear,spent £3.20 on plasters at Boots for my heel
+V8E0211,purchase,1,1,iPad,210,,clear,Threw down $210 on a secondhand iPad at Cash Converters
+V8E0212,purchase,1,1,dishwasher tablets,11,,clear,I got some dishwasher tablets at Morrisons for £11 with voucher
+V8E0213,purchase,1,1,fitness band strap,549,,clear,INR 549 via UPI on fitness band strap Flipkart
+V8E0214,purchase,1,1,bathroom cleaner,460,,clear,paid 460 for bathroom cleaner at Spar by pos
+V8E0215,purchase,1,1,folding ladder,56,,clear,paid Screwfix for the folding ladder for Dad £56
+V8E0216,purchase,1,1,baby wipes,"2,45",,clear,"baby wipes dm 2,45 € on girocard"
+V8E0217,purchase,1,1,priority boarding,35,,clear,"I paid £35 for priority boarding with Ryanair, no bags"
+V8E0218,purchase,1,1,digital piano,399,,clear,Dropped $399 at Guitar Center for a digital piano for Lou
+V8E0219,purchase,1,1,mulled wine,5,,clear,€5 for mulled wine at the Christmas market with Sara
+V8E0220,purchase,1,1,security camera,167,,clear,Bought security camera from Noon for AED 167 by debit
+V8E0221,purchase,1,1,subway ride,2.90,,clear,tapped my Visa at the barrier for a subway ride $2.90
+V8E0222,purchase,1,1,watercolour paints,38,,clear,put down £38 for watercolour paints from Cass Art in Camden
+V8E0223,purchase,1,1,fluoride toothpaste,6.49,,clear,Vons charged me $6.49 for fluoride toothpaste earlier
+V8E0224,purchase,1,1,nonstick wok,64.90,,clear,nonstick wok on promo at Lotus's RM 64.90 paid grabpay
+V8E0225,purchase,1,1,goat curry,950,,clear,bought goat curry near the depot for J$950 with cash
+V8E0226,purchase,1,1,phone tripod,279,,clear,ordered a phone tripod on shopee for ₱279 already paid
+V8E0227,purchase,1,1,mushroom risotto,"14,50",,clear,"€14,50 card to Café Leon for mushroom risotto. include in travel"
+V8E0228,purchase,1,1,braided charging cable,"17,99",,clear,"Spent €17,99 at Saturn on a braided charging cable for the car"
+V8E0229,purchase,1,1,box braids,160,,clear,Nia did my box braids this morning for $160 incl hair. paid cash
+V8E0230,purchase,1,1,ube milk shake,160,,clear,I used GCash for my ube milk shake at the mall ₱160
+V8E0231,purchase,1,1,vintage wedding dress,180,,clear,Got lucky and bought a vintage wedding dress on Vinted for 180 euros
+V8E0232,purchase,1,1,dash cam,80,,clear,"Got a dash cam from Halfords, paid £80. Installation this weekend"
+V8E0233,purchase,1,1,bluetooth speaker,650,,clear,"Phone shop on Main, 650 for bluetooth speaker, paid cash"
+V8E0234,purchase,1,1,nappy rash cream,26,,clear,Paid $26 for nappy rash cream and used my loyalty card at Priceline
+V8E0235,purchase,1,1,wool trench coat,230,,clear,paid for the wool trench coat at Banana Republic $230 after coupon
+V8E0236,purchase,1,1,ferry ticket,8.50,,clear,Used my travel wallet for a ferry ticket at Circular Quay A$8.50
+V8E0237,purchase,1,1,swim cap,470,,clear,Spent 470 pesos on a swim cap at Arena and used GCash
+V8E0238,purchase,1,1,monthly bus pass,72,,clear,Bought a monthly bus pass from Metro at Union Station for $72 on debit
+V8E0239,purchase,1,1,Disneyland tickets,"1,380",,clear,"got Disneyland tickets from Klook w my Citi card HK$1,380"
+V8E0240,purchase,1,1,blackout curtains,49,,clear,Just spent €49 at IKEA on blackout curtains for the nursery
+V8E0241,purchase,1,1,flea treatment,22,,clear,got the dog flea treatment at pets at home £22 from joint account
+V8E0242,purchase,1,1,Trader Joe's,42.81,,clear,Trader Joe's run in Pasadena cost me $42.81 on debit
+V8E0243,purchase,1,1,cough syrup,145,,clear,₹145 paid to MedPlus for cough syrup for younger sis
+V8E0244,purchase,1,1,sports bra,58,,clear,Paid Lululemon £58 for a sports bra for training
+V8E0245,purchase,1,1,maths tutoring,20,,clear,sent £20 by paypal to Kim for maths tutoring for Alice
+V8E0246,purchase,1,1,electric toothbrush heads,27.98,,clear,electric toothbrush heads paid at Costco with Amex $27.98
+V8E0247,purchase,1,1,sea salt flakes,4,,clear,bought sea salt flakes at Waitrose £4 cash. ridiculous
+V8E0248,purchase,1,1,potting soil,16.48,,clear,Got potting soil out at Lowe's for $16.48 used my points too
+V8E0249,purchase,1,1,zip up hoodie,43,,clear,$43 at the outlet went on a zip up hoodie for my brother
+V8E0250,purchase,1,1,cheese naan,12,,clear,Bought cheese naan during break at Curry Hub for AED 12
+V8E0251,purchase,1,1,premium subscription,12.95,,clear,Paid Canva 12.95 for premium subscription today from work account
+V8E0252,purchase,1,1,telephoto lens,"12,800",,clear,"Tokyo camera shop took ¥12,800 for my telephoto lens. They packed it well"
+V8E0253,purchase,1,1,inflatable paddle board,199.95,,clear,inflatable paddle board from Aldi $199.95 paid via Apple Pay
+V8E0254,purchase,1,1,graphics card,"1,049.95",,clear,"paid $1,049.95 at Newegg for graphics card for my new rig"
+V8E0255,purchase,1,1,railcard,30,,clear,I got a railcard online for £30 last month on Santander
+V8E0256,purchase,1,1,thermal leggings,3000,,clear,paid 3000 yen at Uniqlo for thermal leggings. It's freezing out
+V8E0257,purchase,1,1,paper plates,6.89,,clear,got paper plates at Party City on my discover $6.89
+V8E0258,purchase,1,1,thin sliced beef,21,,clear,Please record $21 spent at H Mart for thin sliced beef for hotpot
+V8E0259,purchase,1,1,photo restoration,18,,clear,bought photo restoration from an Etsy seller for $18 using PayPal
+V8E0260,purchase,1,1,black beans,"22,80",,clear,"paid via pix R$ 22,80 for black beans from the supermarket"
+V8E0261,purchase,1,1,luggage storage,70,,clear,70 on luggage storage pd in cash at station
+V8E0262,purchase,1,1,wifi router,8400,,clear,Set down 8400 rs for the wifi router from Croma
+V8E0263,purchase,1,1,jollof rice,2800,,clear,2800 naira for jollof rice from Auntie B's on the corner. transfer done
+V8E0264,purchase,1,1,salted egg croissant,38,,clear,salted egg croissant from Bakehouse HKD 38 just now
+V8E0265,purchase,1,1,in game coins,1.99,,clear,used apple balance to buy in game coins for $1.99 for my kid
+V8E0266,purchase,1,1,polarized sunglasses,24.95,,clear,I spent $24.95 on polarized sunglasses at the surf shop then headed home
+V8E0267,purchase,1,1,tailored suit,4200,,clear,paid 4200 rupees for tailored suit from Raymond for cousin's engagement
+V8E0268,purchase,1,1,gaming monitor,130,,clear,got a used gaming monitor off craigslist for 130. matt helped carry it
+V8E0269,purchase,1,1,scented drawer liners,5.99,,clear,Bought scented drawer liners for Nan at the garden centre £5.99
+V8E0270,purchase,1,1,stone chip repair,35,,clear,Got a stone chip repair by Autoglass for £35 today
+V8E0271,purchase,1,1,premium petrol,50,,clear,Spent 50 dirhams at ENOC on premium petrol for the rental
+V8E0272,purchase,1,1,movie tickets,17.90,,clear,Cineworld charged me £17.90 for movie tickets for date night
+V8E0273,purchase,1,1,brake pad replacement,249.18,,clear,My brake pad replacement at Midas cost me $249.18 on Chase
+V8E0274,purchase,1,1,frozen blueberries,2.49,,clear,grabbed frozen blueberries @ aldi £2.49 cheap!
+V8E0275,purchase,1,1,free range eggs,6,,clear,Got free range eggs from Glen Farm for 6 quid cash
+V8E0276,purchase,1,1,video streaming subscription,8.99,,clear,8.99 out of PayPal today on my video streaming subscription at Hulu
+V8E0277,purchase,1,1,rubber gloves,2.20,,clear,Grabbed rubber gloves from Asda while visiting Pam and spent £2.20
+V8E0278,purchase,1,1,bouquet of tulips,60,,clear,Sent the florist $60 for a bouquet of tulips for Mum
+V8E0279,purchase,1,1,cargo pants,8.50,,clear,went to the thrift store and got cargo pants for 8.50 cash
+V8E0280,purchase,1,1,eye exam,28,,clear,I paid for an eye exam at Specsavers in Hull £28
+V8E0281,purchase,1,1,compression stockings,26,,clear,Had to buy compression stockings at the pharmacy for $26 on the way here
+V8E0282,purchase,1,1,compressed air duster,7.90,,clear,$7.90 on compressed air duster from Target for the PC
+V8E0283,purchase,1,1,pumpkin spice latte,6.85,,clear,"stopped at starbucks, $6.85 for a pumpkin spice latte on my app"
+V8E0284,purchase,1,1,chess board,650,,clear,bought chess board from street vendor in Jaipur 650 inr cash
+V8E0285,purchase,1,1,crochet hooks,16,,clear,crochet hooks craft store 16 AUD cash
+V8E0286,purchase,1,1,park entry,800,,clear,"We paid cash to the ranger for park entry, KES 800"
+V8E0287,purchase,1,1,car rental,"2,600",,clear,"Paid Zoomcar ₹2,600 for car rental in Goa using credit"
+V8E0288,purchase,1,1,Dubai Duty Free,86,,clear,spent 86 AED at Dubai Duty Free before takeoff
+V8E0289,purchase,1,1,breakfast sausages,10,,clear,$10 went to breakfast sausages from the butcher near school
+V8E0290,purchase,1,1,car wash,20,,clear,"car wash at Shell, 20 dh paid in coins"
+V8E0291,purchase,1,1,baby gate,30,,clear,I bought a baby gate thru Marketplace for 30 cash near work
+V8E0292,purchase,1,1,glass coffee table,88,,clear,Bought a glass coffee table off Mike in Queens $88 pickup
+V8E0293,purchase,1,1,wireless mouse,23.49,,clear,Grabbed a wireless mouse for Dad at Staples with my debit for $23.49
+V8E0294,purchase,1,1,train ticket to Leeds,28.60,,clear,train ticket to Leeds on Trainline £28.60 paid with Revolut
+V8E0295,purchase,1,1,travel plug adapter,14,,clear,Paid by card in Terminal A £14 for a travel plug adapter
+V8E0296,purchase,1,1,driving lesson,45,,clear,cash to my instructor for driving lesson 45 pounds
+V8E0297,purchase,1,1,veg momos,90,,clear,bght veg momos fr shiv at campus 90 upi
+V8E0298,purchase,1,1,car air freshener,5.60,,clear,I used cash for a car air freshener at Texaco 5.60
+V8E0299,purchase,1,1,hand sanitiser,"4,95",,clear,"Paid 4,95 € for hand sanitiser at the airport chemist"
+V8E0300,purchase,1,1,dry cleaning,24,,clear,£24 for dry cleaning at Swift yesterday with Monzo
+V8E0301,purchase,1,1,fresh orange juice,35,,clear,fresh orange juice 35 dh at the beach yday
+V8E0302,purchase,1,1,sugar free gum,50,,clear,sugar free gum - 50 rs - metro shop - debit
+V8E0303,purchase,1,1,escape room booking,96,,clear,escape room booking for Sam's birthday cost me £96 paid via bank
+V8E0304,purchase,1,1,whole grain tortillas,5.89,,clear,"Rang up whole grain tortillas at Target, paid $5.89 on redcard"
+V8E0305,purchase,1,1,smoked haddock,8.40,,clear,Paid £8.40 for smoked haddock at Finchley's on my way back.
+V8E0306,purchase,1,1,plantain chips,"3,200",,clear,"Sent Kemi ₦3,200 for the plantain chips I got earlier"
+V8E0307,purchase,1,1,denim jacket,68,,clear,Add my purchase from Levi's for $68 for a denim jacket last Friday
+V8E0308,purchase,1,1,carving knife,31,,clear,bagged a carving knife at the Sunday fair for £31 and paid cash
+V8E0309,purchase,1,1,vitamin c serum,675,,clear,bght vitamin c serum off nykaa for 675 on cod just paid
+V8E0310,purchase,1,1,cab ride,18.75,,clear,Spent £18.75 with Bolt on a cab ride to Mo's after the game
+V8E0311,purchase,1,1,adjustable wrench,14,,clear,adjustable wrench for my toolbox $14 from Harbor Freight
+V8E0312,purchase,1,1,piano lessons,84,,clear,Spent $84 on piano lessons for Leo at Harmony School last month
+V8E0313,purchase,1,1,Tesco Extra,43.51,,clear,add £43.51 spent at Tesco Extra after work with the kids
+V8E0314,purchase,1,1,bowling tickets,24.50,,clear,"Grabbed bowling tickets for tonight at AMF, paid 24.50 upfront"
+V8E0315,purchase,1,1,decaf coffee beans,19.95,,clear,"Paid 19.95 for decaf coffee beans, they ground them for me at Java House"
+V8E0316,purchase,1,1,road bike,260,,clear,Landed a secondhand road bike for £260 from Gumtree. sent money
+V8E0317,purchase,1,1,violin rosin,5.25,,clear,$5.25 went on violin rosin at Eastman Music for Lucy
+V8E0318,purchase,1,1,oil change,78.60,,clear,Paid the garage $78.60 for an oil change on the Honda
+V8E0319,purchase,1,1,pet transport,18,,clear,pet transport via Grab $18 from clinic paid w wallet
+V8E0320,purchase,1,1,notary service,15,,clear,"Got my notary service receipt from the UPS Store, I paid $15"
+V8E0321,purchase,1,1,mineral sunscreen,35,,clear,Bought mineral sunscreen at Sephora for $35 on my way to the beach
+V8E0322,purchase,1,1,annual domain renewal,14.88,,clear,annual domain renewal through Namecheap $14.88 paid on business card
+V8E0323,purchase,1,1,haircut,19,,clear,Paid cash for a haircut at Toni's £19 before my interview
+V8E0324,purchase,1,1,tent pegs,7.40,,clear,I bought tent pegs from Go Outdoors for £7.40 before the trip
+V8E0325,purchase,1,1,desk organizer,21.49,,clear,A desk organizer from Staples set me back $21.49
+V8E0326,purchase,1,1,snow pants,59.90,,clear,Got snow pants at Mountain Warehouse with cash 59.90
+V8E0327,purchase,1,1,theory test,23,,clear,"Did my theory test at the DVSA centre, paid £23 online"
+V8E0328,purchase,1,1,scale and polish,105,,clear,paid £105 on my visa at City Dental for a scale and polish
+V8E0329,purchase,1,1,replacement remote,11.99,,clear,record 11.99 paid to Ebay for replacement remote for the living room
+V8E0330,purchase,1,1,family pizza deal,26.99,,clear,Got the family pizza deal at Domino's for $26.99 on mastercard
+V8E0331,purchase,1,1,kitchen roll,3,,clear,Paid for kitchen roll with my last £3 at the coop
+V8E0332,purchase,1,1,memory foam mattress topper,124,,clear,$124 from house account for memory foam mattress topper at Costco
+V8E0333,purchase,1,1,wooden train set,32,,clear,Came home with a wooden train set for Jax from Smyths £32
+V8E0334,purchase,1,1,rabies shot,66,,clear,at the vet I paid $66 for Loki's rabies shot. he's sleepy
+V8E0335,purchase,1,1,ski gloves,55,,clear,$55 at REI for ski gloves for Lio. mark personal
+V8E0336,purchase,1,1,boot resoling,"22,50",,clear,"Paid the cobbler €22,50 for boot resoling in the village"
+V8E0337,purchase,1,1,sewing kit,"1,750",,clear,"Paid 1,750 on Daraz for a sewing kit for my auntie"
+V8E0338,purchase,1,1,phone sling,5.55,,clear,i used apple cash for a phone sling frm five below $5.55
+V8E0339,purchase,1,1,jumbo shrimp,24.68,,clear,jumbo shrimp at Fresh Market cost me $24.68 after tax
+V8E0340,purchase,1,1,cassette deck,34,,clear,Cash purchase at the flea market of a cassette deck for 34
+V8E0341,purchase,1,1,watermelon slush,3.69,,clear,watermelon slush @ sonic $3.69 on way to lake
+V8E0342,purchase,1,1,mango sticky rice,80,,clear,Picked up a mango sticky rice for Bo for 80 baht down the street
+V8E0343,purchase,1,1,smart watch,359,,clear,My new smart watch from Lazada cost me RM 359 inc delivery
+V8E0344,purchase,1,1,Little River Market,27,,clear,Used Venmo to pay Little River Market $27 at the fair
+V8E0345,purchase,1,1,swedish massage,65,,clear,got a swedish massage at hotel and paid €65 from my travel card
+V8E0346,purchase,1,1,wireless earbuds,89.99,,clear,Paid $89.99 for wireless earbuds at Best Buy before boarding
+V8E0347,purchase,1,1,termite inspection,850,,clear,paid ZAR 850 for termite inspection at new place last wk
+V8E0348,purchase,1,1,calligraphy pens,"1,200",,clear,"paid 1,200 online for calligraphy pens on Amazon for class"
+V8E0349,purchase,1,1,pepperoni pizza,4,,clear,"Yesterday at Joe's I bought a slice of pepperoni pizza for $4, cash"
+V8E0350,purchase,1,1,climbing chalk,5,,clear,paid for climbing chalk at the gym with coins €5
+V8E0351,purchase,1,1,lemon tree,55,,clear,dropped 55 at the farmer's market on a lemon tree for our patio
+V8E0352,purchase,1,1,plush penguin,11.50,,clear,spent $11.50 at the aquarium gift shop on a plush penguin for Ava
+V8E0353,purchase,1,1,hand blender,1850,,clear,got a hand blender fr kitchen for 1850 using hdfc card
+V8E0354,purchase,1,1,boiler repair,240,,clear,"spent £240 on a boiler repair with British Gas, came same day"
+V8E0355,purchase,1,1,ground turkey,13.21,,clear,"Picked up ground turkey for the dog at Kroger, $13.21"
+V8E0356,purchase,1,1,avocado toast,16.90,,clear,avocado toast for brekkie out in Bondi $16.90 on commbank
+V8E0357,purchase,1,1,ceramic vase,23,,clear,gift shop bought ceramic vase for £23 for Amy's housewarming
+V8E0358,purchase,1,1,window tinting,50,,clear,paid 50 bucks for window tinting to my cousin's friend
+V8E0359,purchase,1,1,Café de Flore,"18,60",,clear,"Paid €18,60 to Café de Flore this morning on Revolut"
+V8E0360,purchase,1,1,sparkling mineral water,36,,clear,I spent 36 lei at Carrefour for sparkling mineral water. Still in the car
+V8E0361,purchase,1,1,Miniso,750,,clear,at the mall today i spent 750 in Miniso on paytm
+V8E0362,purchase,1,1,baseball cards,20,,clear,Got some baseball cards at the hobby shop for $20 from my pocket
+V8E0363,purchase,1,1,citronella candles,7,,clear,bought citronella candles last minute before bbq $7 at cvs
+V8E0364,purchase,1,1,black forest ham,9,,clear,at the deli i got black forest ham for 9 bucks
+V8E0365,purchase,1,1,PVC pipe,270,,clear,At the DIY shop I picked up PVC pipe for 270 baht
+V8E0366,purchase,1,1,extra virgin olive oil,"24,90",,clear,"Bought extra virgin olive oil at Eataly and paid €24,90 with my Wise card"
+V8E0367,purchase,1,1,airport shuttle,1500,,clear,¥1500 spent on airport shuttle to the hotel using Suica
+V8E0368,purchase,1,1,embroidered kurta,"1,849",,clear,"recd order from myntra paid 1,849 for embroidered kurta for Ma"
+V8E0369,purchase,1,1,key cutting,6,,clear,paid the local shop 6 for key cutting for landlord
+V8E0370,purchase,1,1,USB flash drive,13.95,,clear,USB flash drive from uni bookstore $13.95 cash
+V8E0371,purchase,1,1,cashmere scarf,65,,clear,Took home a cashmere scarf from the market in Edinburgh for £65
+V8E0372,purchase,1,1,mesh wifi extender,58.66,,clear,$58.66 paid for mesh wifi extender to Amazon before tax refund
+V8E0373,purchase,1,1,batik shirt,165,,clear,Dropped 165 ringgit on a batik shirt from the craft fair for Farid
+V8E0374,purchase,1,1,school shoes,42.50,,clear,Clarks school shoes for Freya £42.50 on debit
+V8E0375,purchase,1,1,kimchi,18.90,,clear,yday's kimchi from Seoul Mart came to RM18.90
+V8E0376,purchase,1,1,hash browns,7.13,,clear,record my spend at Waffle House of $7.13 for hash browns
+V8E0377,purchase,1,1,trail running shoes,138,,clear,Just put $138 on my Visa at Fleet Feet for trail running shoes
+V8E0378,purchase,1,1,air purifier filter,140,,clear,Log my debit payment of $140 to Dyson for air purifier filter
+V8E0379,purchase,1,1,maid of honor dress,189.99,,clear,i bought my maid of honor dress online for $189.99 last night
+V8E0380,purchase,1,1,MagSafe phone case,49,,clear,At the Apple Store in Soho I spent £49 on a MagSafe phone case
+V8E0381,purchase,1,1,inkjet printer,149,,clear,inkjet printer for home office bought at Officeworks for A$149 card
+V8E0382,purchase,1,1,loaded nachos,22,,clear,Got us loaded nachos at halftime. Out $22 from Chase
+V8E0383,purchase,1,1,carpet steam cleaning,64,,clear,Please note $64 spent at WashCo for carpet steam cleaning upstairs
+V8E0384,purchase,1,1,road toll,6.50,,clear,$6.50 paid to cross the bridge for road toll during rush hour
+V8E0385,purchase,1,1,McDonald's,16.30,,clear,Paid $16.30 at McDonald's near the exit using my BofA card
+V8E0386,purchase,1,1,flat pack assembly,75,,clear,Airtasker took A$75 for flat pack assembly in the spare room
+V8E0387,purchase,1,1,portable projector,40,,clear,snagged a portable projector at the estate sale $40 cash
+V8E0388,purchase,1,1,action camera mount,29.95,,clear,action camera mount from REI put on Discover $29.95
+V8E0389,purchase,1,1,late checkout,600,,clear,Gave the front desk 600 pesos for late checkout at the resort
+V8E0390,purchase,1,1,streaming stick,149,,clear,charged the Amex CAD 149 for a streaming stick from The Source
+V8E0391,purchase,1,1,bucket hat,28,,clear,Add $28 spent today for a bucket hat at the zoo. sun was brutal
+V8E0392,purchase,1,1,mustard oil,260,,clear,Handed the grocer Rs 260 for mustard oil this morning
+V8E0393,purchase,1,1,bubble tea,6,,clear,"put in £6 for bubble tea by the cinema, paid with apple pay"
+V8E0394,purchase,1,1,AA batteries,62,,clear,just bought some AA batteries at Checkers for R62
+V8E0395,purchase,1,1,earphnes,950,,clear,spent 950 tk on earphnes from the shop across from varsity
+V8E0396,purchase,1,1,paint roller set,15.80,,clear,paint roller set paid for at Wickes with Barclays £15.80
+V8E0397,purchase,1,1,pine nuts,7.17,,clear,pine nuts from the bulk bins @ WinCo $7.17
+V8E0398,purchase,1,1,wheelchair rental,18,,clear,wheelchair rental for gran at theme park $18 paid upfront
+V8E0399,purchase,1,1,full face helmet,225,,clear,Just bought a full face helmet from Cycle Gear for $225 on credit
+V8E0400,purchase,1,1,silver charm bracelet,84,,clear,"silver charm bracelet at Pandora in Leeds, paid £84 on Lloyds"
+V8E0401,purchase,1,1,almond flour,420,,clear,pd 420 via gpay for almond flour frm modern bazaar
+V8E0402,purchase,1,1,rain poncho,12,,clear,rain poncho at the venue cost me $12. worth it
+V8E0403,purchase,1,1,wildflower honey,12,,clear,£12 for a jar of wildflower honey from the beekeeper down the road
+V8E0404,purchase,1,1,maple syrup,18.30,,clear,Just spent CAD 18.30 on maple syrup to take to Nina's
+V8E0405,purchase,1,1,smart light bulbs,54,,clear,54 euros spent at MediaMarkt on smart light bulbs for kitchen
+V8E0406,purchase,1,1,bookshelf brackets,49.50,,clear,charged £49.50 to Natwest for bookshelf brackets from Etsy
+V8E0407,purchase,1,1,tinned sardines,3,,clear,picked up tinned sardines today for £3 from Tesco Express
+V8E0408,purchase,1,1,smoke detector,26.78,,clear,Paid for a smoke detector at Canadian Tire CAD 26.78 today
+V8E0409,purchase,1,1,down vest,"570,00",,clear,"I paid 570,00 kr for a down vest at XXL in Oslo"
+V8E0410,purchase,1,1,museum admission,9,,clear,paid $9 online to the Met for museum admission with student discount
+V8E0411,purchase,1,1,studded dog collar,21.50,,clear,studded dog collar for Diesel from Petbarn paid $21.50
+V8E0412,purchase,1,1,rattan chair,46,,clear,Sent €46 to the seller on Wallapop for a rattan chair for balcony
+V8E0413,purchase,1,1,tomato ketchup,3.50,,clear,I bought tomato ketchup from the gas station for $3.50 in change
+V8E0414,purchase,1,1,fleece slippers,9,,clear,yesterday's card spend at Primark was £9 for fleece slippers
+V8E0415,purchase,1,1,phone gimbal,"5,000",,clear,"Just spent 5,000 on a phone gimbal for Monu with GPay"
+V8E0416,purchase,1,1,climbing lesson,45,,clear,covered my climbing lesson with cash at Rock House $45
+V8E0417,purchase,1,1,asparagus tips,9.25,,clear,paid farmer John £9.25 for asparagus tips this afternoon
+V8E0418,purchase,1,1,hostel bed,650,,clear,got a hostel bed in Prague for 650 crowns paid over counter
+V8E0419,purchase,1,1,external hard drive,55,,clear,$55 spent on my external hard drive today in town
+V8E0420,purchase,1,1,flat white,5.80,,clear,book the $5.80 I paid for a flat white at Mocha Joe's
+V8E0421,purchase,1,1,suit alterations,4500,,clear,"¥4500 for suit alterations from Takeda Tailors, paid on collection"
+V8E0422,purchase,1,1,laundry detergent,290,,clear,cash 290 on laundry detergent at Big Bazaar paid this am
+V8E0423,purchase,1,1,sleeper berth,870,,clear,just booked and paid for a sleeper berth on IRCTC ₹870
+V8E0424,purchase,1,1,miso paste,380,,clear,picked up some miso paste on the way to Matt's for 380 yen
+V8E0425,purchase,1,1,tracked postage,11.75,,clear,"Mailed a parcel to Sue, paid Royal Mail £11.75 for tracked postage"
+V8E0426,purchase,1,1,Guinness,7,,clear,just spent £7 on a pint of Guinness at the Fox before the match
+V8E0427,purchase,1,1,pickled red onions,75,,clear,record 75 pesos paid for pickled red onions at Lola's stand
+V8E0428,purchase,1,1,anti slip clogs,39.99,,clear,Bought anti slip clogs for my shift from Crocs £39.99
+V8E0429,purchase,1,1,cotton saree,750,,clear,Log 750 spent on cotton saree at the exhibition yesterday
+V8E0430,purchase,1,1,grilled cheese sandwich,8,,clear,Had a grilled cheese sandwich at the hospital cafe and paid $8
+V8E0431,purchase,1,1,gutter cleaning,80,,clear,Paid Dave cash for gutter cleaning £80 after work
+V8E0432,purchase,1,1,crossbody bag,154,,clear,picked up a crossbody bag at Coach for $154 with my tax refund
+V8E0433,purchase,1,1,windbreaker,2900,,clear,Paid ₽2900 for a windbreaker at Sportmaster for the school trip
+V8E0434,purchase,1,1,corduroy trousers,950,,clear,paid thrift vendor 950 for corduroy trousers by transfer
+V8E0435,purchase,1,1,mason jars,15,,clear,sent my sister $15 for mason jars she got me at Michaels
+V8E0436,purchase,1,1,foam roller,49,,clear,At Westside Sports I spent $49 on a foam roller for my back
+V8E0437,purchase,1,1,badminton racket,86,,clear,$86 debit at Decathlon for badminton racket for Nisha's birthday
+V8E0438,purchase,1,1,wheel alignment,68,,clear,Kwik Fit charged £68 for wheel alignment today
+V8E0439,purchase,1,1,butter chicken combo,95,,clear,Paid the driver 95 for my butter chicken combo from Tasty Palace
+V8E0440,purchase,1,1,hot chocolate,6,,clear,bought hot chocolate from a truck outside the rink for 6 dollars
+V8E0441,purchase,1,1,coconut cream,115,,clear,kitchen restock: coconut cream ₹115 via UPI
+V8E0442,purchase,1,1,sausage roll,1.45,,clear,quick pit stop at greggs got a sausage roll for 1.45
+V8E0443,purchase,1,1,lobster roll,28,,clear,tip included i paid 28 for lobster roll at Luke's
+V8E0444,purchase,1,1,biodegradable bin bags,6,,clear,Ordered biodegradable bin bags from Ocado paid £6
+V8E0445,purchase,1,1,USB-C laptop charger,24,,clear,Log today's £24 on a USB-C laptop charger from Currys for Alex
+V8E0446,purchase,1,1,kayak hire,40,,clear,Paid the marina staff 40 for kayak hire by card
+V8E0447,purchase,1,1,cloud storage upgrade,99,,clear,charged debit 99 for cloud storage upgrade on google play
+V8E0448,purchase,1,1,whey protein powder,45,,clear,$45 w Visa at GNC for whey protein powder after work
+V8E0449,purchase,1,1,laptop stand,18,,clear,"$18 for a laptop stand from the coworking space, came out of petty cash"
+V8E0450,purchase,1,1,gold hoop earrings,120,,clear,Bought a set of gold hoop earrings at Mejuri for CAD 120
+V8E0451,purchase,1,1,season ski pass,899,,clear,season ski pass at Whistler CAD 899 paid in full
+V8E0452,purchase,1,1,backstage pass,65,,clear,bought a backstage pass at the gig for 65 bucks using Venmo
+V8E0453,purchase,1,1,move out cleaning,145,,clear,$145 on move out cleaning for my old apartment via Zelle to Omar
+V8E0454,purchase,1,1,yoga mat,24,,clear,Picked up a yoga mat from Target for 24 bucks paid via wallet
+V8E0455,purchase,1,1,gel manicure,32,,clear,Got a gel manicure for $32 at Lilly Nails downtown
+V8E0456,purchase,1,1,puffer coat,"6,990",,clear,"¥6,990 at GU on a puffer coat before heading north"
+V8E0457,purchase,1,1,espresso martini,19,,clear,Got an espresso martini at the hotel bar for 19 AUD last night
+V8E0458,purchase,1,1,basmati rice,32,,clear,$32 at Costco went on a bag of basmati rice for home
+V8E0459,purchase,1,1,rye sourdough,5.50,,clear,"Just paid for rye sourdough at Bread Ahead with Monzo, £5.50"
+V8E0460,purchase,1,1,concert tickets,54,,clear,log today's £54 card payment to Ticketmaster for concert tickets for Dean
+V8E0461,purchase,1,1,paneer tikka,210,,clear,Spent 210 on paneer tikka frm food court via paytm
+V8E0462,purchase,1,1,pumpkin seeds,70,,clear,pumpkin seeds bought at nursery Rs 70 online payment
+V8E0463,purchase,1,1,pulled pork sandwich,10,,clear,Bought a pulled pork sandwich for Caleb using cash $10
+V8E0464,purchase,1,1,online pottery workshop,36,,clear,Booked and paid for an online pottery workshop via ClassBento for £36
+V8E0465,purchase,1,1,aged gouda,"13,70",,clear,"€13,70 at the cheese stall for aged gouda, for Leila"
+V8E0466,purchase,1,1,bar cart,160,,clear,add the $160 I spent in Brooklyn on a bar cart from West Elm
+V8E0467,purchase,1,1,antivirus license,89.99,,clear,$89.99 for antivirus license on Norton site yesterday via credit
+V8E0468,purchase,1,1,dry shampoo,7.69,,clear,Log $7.69 I just spent on dry shampoo at Ulta for Carrie
+V8E0469,purchase,1,1,ebook,4.49,,clear,"just paid for an ebook from Kobo £4.49, train reading"
+V8E0470,purchase,1,1,grass fed steak,19,,clear,my share for the grass fed steak from Vic's was $19 and I paid it
+V8E0471,purchase,1,1,laundry pickup,80,,clear,laundry pickup 80 paid thru Paytm to DhobiLite
+V8E0472,purchase,1,1,aviator shades,340,,clear,Dhs 340 on aviator shades for dad from Sunglass Hut
+V8E0473,purchase,1,1,fast charger,"29,900",,clear,"Samsung store got 29,900 won from me for a fast charger after work"
+V8E0474,purchase,1,1,jasmine rice,400,,clear,Sent Dad 400 baht for my jasmine rice from Big C
+V8E0475,purchase,1,1,frozen coffee,4.29,,clear,Dunkin charged me $4.29 this morning for a frozen coffee
+V8E0476,purchase,1,1,contact lens solution,9.87,,clear,contact lens solution Walgreens $9.87 paid FSA
+V8E0477,purchase,1,1,audiobook player,65,,clear,"Bought the audiobook player for Gran, cost me £65 online"
+V8E0478,purchase,1,1,baby formula,330,,clear,Just spent R330 at Clicks on baby formula for Elijah
+V8E0479,purchase,1,1,egg drop soup,8.95,,clear,Mom wanted egg drop soup so i got it at Happy Wok for $8.95
+V8E0480,purchase,1,1,waterproof hiking boots,110,,clear,picked up waterproof hiking boots at Blacks with my Halifax card £110
+V8E0481,purchase,1,1,Marks & Spencer,39,,clear,Log my purchase at Marks & Spencer for £39 on Mum's behalf
+V8E0482,purchase,1,1,leather bound journal,80,,clear,shelled out 80 quid on a leather bound journal at Liberty
+V8E0483,purchase,1,1,airport pickup,25,,clear,25 quid to Malik for the airport pickup early this morning
+V8E0484,purchase,1,1,clothes drying rack,95,,clear,clothes drying rack bought at Carrefour AED 95 in Marina
+V8E0485,purchase,1,1,wedding invitations,112.45,,clear,got wedding invitations printed at Staples for $112.45 paid in store
+V8E0486,purchase,1,1,silk pajamas,87,,clear,bought silk pajamas for Val's birthday at Nordstrom for $87 shipped
+V8E0487,purchase,1,1,scooter hire,200,,clear,Spent 200 on scooter hire from the guy at reception for the day
+V8E0488,purchase,1,1,gaming laptop,"1,299",,clear,"add the 1,299 I dropped on a gaming laptop at Costco in Daly City"
+V8E0489,purchase,1,1,lock replacement,90,,clear,"90 to the locksmith on Park Road to cover lock replacement, sent it"

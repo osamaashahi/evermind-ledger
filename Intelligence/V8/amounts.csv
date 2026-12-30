@@ -1,0 +1,374 @@
+id,label,event,ready,item,paid,bill,reason,text
+V8M0001,purchase,1,1,parking,12,,clear,paid 12 bucks for parking
+V8M0002,purchase,1,0,road tax,,,estimate,"road tax paid, think it was 180 quid"
+V8M0003,purchase,1,0,eggs,,,rate,eggs I got this morning were 4.99/dozen
+V8M0004,purchase,1,0,ski goggles,,,missing_price,purchased ski goggles for my trip
+V8M0005,purchase,1,0,camping fees,60,240,share,our camping fees totaled 240 i contributed 60
+V8M0006,purchase,1,0,cookies,,,estimate,bought cookies for 6 dollars plus a few cents
+V8M0007,purchase,1,0,phone case,,,estimate,"bought a phone case, 12 maybe 14 dollars"
+V8M0008,purchase,1,0,road trip,,640,share,spent 640 as a group on the road trip
+V8M0009,clarify,1,0,,350,,missing_item,just handed over ₹350
+V8M0010,purchase,1,0,carrots,,,estimate,spent a coupla quid on carrots
+V8M0011,purchase,1,0,movie rental,,,estimate,I paid USD 4.99 I think for that movie rental
+V8M0012,purchase,1,1,flat white,4.20,,clear,flat white set me back $4.20 today
+V8M0013,purchase,1,0,internet bill,,,missing_price,i paid my internet bill
+V8M0014,purchase,1,0,towels,18.30,,mixed,"3 towels, spent 18.30 altogether"
+V8M0015,purchase,1,0,hand soap,,,estimate,hand soap came to 7.xx on my debit card
+V8M0016,purchase,1,1,wiper blades,32.10,,clear,"bought wiper blades, total £32.10"
+V8M0017,purchase,1,0,socks,17,,mixed,got 4 pairs of socks for €17 all in
+V8M0018,purchase,1,1,ballet shoes,44.95,,clear,ballet shoes cost me €44.95
+V8M0019,purchase,1,0,salad,,,estimate,grabbed a salad for 11 or 12
+V8M0021,purchase,1,1,bike repair,90,,clear,bike repair ran me 90
+V8M0022,purchase,1,0,movie tickets,31.90,,mixed,paid €31.90 for both movie tickets on 6/11
+V8M0023,purchase,1,0,socks,,,estimate,picked up socks for less than a fiver
+V8M0024,purchase,1,0,fuel,,,estimate,put roughly 45.00 worth of fuel in the van
+V8M0025,purchase,1,0,haircut,,,estimate,my haircut cost just under ₹500
+V8M0026,purchase,1,0,Uber,,,estimate,"took an Uber, ended up paying 24 give or take a buck"
+V8M0027,purchase,1,1,prescription,8.75,,clear,"picked up my prescription, paid £8.75"
+V8M0028,purchase,1,1,rent,"1,375",,clear,"sent my landlord $1,375 for rent"
+V8M0029,purchase,1,1,olive oil,"9,90",,clear,"spent 9,90 € on olive oil"
+V8M0030,purchase,1,0,bagels,,,estimate,bagels cost me arnd $7.25 at the deli
+V8M0031,purchase,1,0,rent,950,"2,400",share,"rent for our flat is $2,400, sent my $950 today"
+V8M0032,purchase,1,0,weed killer,,,estimate,spent approx. $17 on weed killer
+V8M0033,purchase,1,0,birthday gift,30,105,share,i put $30 towards the $105 birthday gift we got Pat
+V8M0034,purchase,1,0,laundry,9,,mixed,paid $9 for 2 loads of laundry
+V8M0035,purchase,1,0,cereal,3.75,,mixed,cereal was $3.75 after the $1 coupon
+V8M0036,purchase,1,0,apples,,,rate,Got some apples at $2.79 a pound
+V8M0037,purchase,1,0,physio,,,estimate,"Paid physio around AUD 110, can't find receipt."
+V8M0038,purchase,1,0,parking,5,14,share,I put in 5 for parking and Max covered the rest of the 14
+V8M0039,purchase,1,0,train tickets,18.50,37,share,"we spent £37 on train tickets, 18.50 each incl me"
+V8M0040,clarify,1,0,,38,,missing_item,spent $38 before heading home
+V8M0041,clarify,1,0,,108.20,,missing_item,i paid 108.20 in cash this afternoon
+V8M0042,purchase,1,0,luggage storage,,,estimate,paid about CHF 12.50 for luggage storage
+V8M0043,purchase,1,0,cabin,,"1,290",share,"the whole cabin cost us $1,290, shared among friends"
+V8M0044,purchase,1,0,toothpaste,,,estimate,toothpaste was 3 and some cents iirc
+V8M0045,purchase,1,0,movie tickets,16,64,share,paid 16 bucks as my share of $64 for movie tickets
+V8M0046,purchase,1,1,movie rental,5.99,,clear,paid 5.99 to cover the movie rental
+V8M0047,purchase,1,0,earbuds,,,estimate,bought earbuds for smth like 28.99
+V8M0048,purchase,1,0,electric bill,48.20,103.80,share,"electric bill for both of us 103.80, my cut 48.20 paid"
+V8M0049,purchase,1,0,basketball tickets,,280,share,"went in together on basketball tickets, pair cost 280"
+V8M0050,clarify,1,0,,"1,200",,missing_item,"paid 1,200 yesterday via transfer"
+V8M0051,purchase,1,0,electricity,,,rate,paid my electricity at 28 cents per kWh
+V8M0052,purchase,1,0,dog food,36,,mixed,bought 10 kg of dog food @ £36 total
+V8M0053,purchase,1,0,laundry,,,estimate,"did laundry, maybe $6 in quarters"
+V8M0054,purchase,1,0,dinner,,180,share,"we split a $180 dinner, gotta check how much i paid"
+V8M0055,purchase,1,0,parking fine,,,estimate,settled my parking fine for about 75
+V8M0056,purchase,1,0,screws,,,rate,bought screws for 6¢ each
+V8M0057,purchase,1,0,tea towels,,,estimate,spent say $9 on tea towels this afternoon
+V8M0058,purchase,1,0,electricity,,162.19,share,"paid our shared electricity charges, flat total £162.19"
+V8M0059,purchase,1,0,luggage,,,rate,checked in luggage at 30 euro per bag
+V8M0060,purchase,1,0,cheese,,,estimate,"spent around 14,50 € on cheese last wk"
+V8M0061,purchase,1,0,fabric,,,rate,bought fabric at 8.50 a metre
+V8M0062,purchase,1,0,rent,,"1,650",share,"our rent came to £1,650 and we all chipped in"
+V8M0063,purchase,1,0,watch strap,,,estimate,paid just abouve $20 for my watch strap
+V8M0064,purchase,1,0,boat hire,,220,share,paid for boat hire jointly (£220 for the day)
+V8M0065,purchase,1,0,coffee beans,,,estimate,ordered coffee beans - paid round about 22 pounds
+V8M0066,purchase,1,0,fried rice,,,estimate,"fried rice was like 13 bucks, already paid"
+V8M0067,purchase,1,0,car wash,,,estimate,paid apx 18 for the car wash
+V8M0068,purchase,1,0,hiking poles,,,estimate,"hiking poles cost me about 1,500 pesos"
+V8M0069,purchase,1,1,garden soil,23,,clear,spent 23 quid on garden soil
+V8M0070,purchase,1,0,hotel,215,,mixed,2 nights in a hotel cost me €215 total
+V8M0071,purchase,1,1,printer paper,11.25,,clear,ordered printer paper @ $11.25 total
+V8M0072,purchase,1,0,phone repair,,,missing_price,paid for phone repair at the mall
+V8M0073,clarify,1,0,,29,,missing_item,"out 29 bucks last night, forgot what for"
+V8M0074,purchase,1,1,shaving cream,4.49,,clear,picked up shaving cream for $4.49
+V8M0075,purchase,1,0,train ticket,47.50,,mixed,Bought a train ticket for £47.50 on 14 May
+V8M0076,purchase,1,0,oil change,,,estimate,my oil change ran to a bit more than $100
+V8M0077,purchase,1,0,bicycle,145,,mixed,got my son a bicycle for his 10th birthday for $145
+V8M0078,purchase,1,1,train pass,"1,850",,clear,"renewed my train pass for Rs 1,850"
+V8M0079,purchase,1,1,notebook,7.40,,clear,i got a notebook for 7.40
+V8M0080,purchase,1,0,laptop,799,,mixed,"got a 14 inch laptop, $799"
+V8M0081,purchase,1,0,buffet,,"2,300",share,"we paid ₹2,300 for the buffet between us"
+V8M0082,purchase,1,0,drinks,15,52,share,drinks with the girls $52 all up / me $15
+V8M0083,purchase,1,0,dog walking,,,rate,"Paid for dog walking, $18 per walk."
+V8M0084,purchase,1,0,subscription,,,estimate,"renewed the subscription, somewhere in the $50 range"
+V8M0085,purchase,1,0,printing,,,estimate,printing at the library cost me 2 and change
+V8M0086,purchase,1,0,electric kettle,,,missing_price,"ordered an electric kettle, lost the receipt"
+V8M0087,purchase,1,0,hotel room,,,rate,booked and paid for a hotel room at 145 USD/night
+V8M0088,purchase,1,0,flower pot,,,estimate,"bought a flower pot, $12 if i remember right"
+V8M0089,purchase,1,0,camping fees,,115,share,camping fees for all of us came to 115 and we split em
+V8M0090,purchase,1,1,cat food,19.89,,clear,"cat food cost 19.89 at the store, paid cash"
+V8M0091,purchase,1,0,cab ride,,,rate,took a cab ride at 2.10 per mile
+V8M0092,purchase,1,0,beach house rental,310,"1,800",share,"chipped in $310 for the $1,800 beach house rental"
+V8M0093,purchase,1,0,puzzle,12.99,,mixed,"bought a puzzle for my 7 year old, cost me $12.99"
+V8M0094,purchase,1,0,book,,,missing_price,bought a book last night
+V8M0095,purchase,1,0,taxi,11.40,34.20,share,sent Matt $11.40 for my bit of the $34.20 taxi
+V8M0096,purchase,1,0,barbecue,50,170,share,"group barbecue ran us 170, I contributed 50"
+V8M0097,purchase,1,1,cupcake,3,,clear,bought a cupcake for 3 dollars :)
+V8M0098,purchase,1,0,brunch,25,82,share,covered 25 of the 82 euro brunch bill
+V8M0099,purchase,1,0,storage unit,55,149,share,"our shared storage unit is 149, paid my 55 this morning"
+V8M0101,purchase,1,0,bottled water,,,rate,picked up bottled water at 50p a bottle
+V8M0102,purchase,1,0,hotel room,145,290,share,"split a hotel room w/ jess, £290 bill and i paid £145"
+V8M0103,purchase,1,0,van rental,,,rate,went ahead with van rental for €65 per day
+V8M0104,purchase,1,0,cake,37,,mixed,picked up the cake for Lou's 21st for £37
+V8M0105,purchase,1,0,petrol,,,rate,filled up with petrol @ ₹103.40/l today
+V8M0106,purchase,1,0,audiobook,,,estimate,"bought an audiobook. can't remember exactly, call it 15"
+V8M0107,purchase,1,0,translation,,,rate,paid 12 cents a word for translation
+V8M0108,purchase,1,0,parking,,,rate,paid for parking at £3/hr
+V8M0109,purchase,1,0,wifi,17.99,53.97,share,my wifi share paid 17.99 (house bill 53.97)
+V8M0110,purchase,1,1,water,1.25,,clear,got water at the kiosk for €1.25
+V8M0111,purchase,1,0,bar tab,,127.40,share,bar tab £127.40 split across the table
+V8M0112,purchase,1,0,internet,,65.99,share,split our $65.99 internet bill unevenly this month
+V8M0113,purchase,1,0,shampoo,,,estimate,shampoo @ boots £6-ish from memory
+V8M0114,purchase,1,0,noodles,,,estimate,"noodles for lunch, spent 200ish yen"
+V8M0115,purchase,1,0,flowers,,850,share,"we got flowers for grandma for ₹850, split the cost"
+V8M0116,purchase,1,0,takeout,,59.95,share,"takeout total 59.95. we shared, can't find my receipt"
+V8M0117,purchase,1,0,winter tires,,,estimate,Got winter tires fitted for a little under $900.
+V8M0118,purchase,1,0,water bill,,79,share,"house water bill paid collectively, 79 bucks total"
+V8M0119,purchase,1,0,water bill,23,68.50,share,we got a 68.50 water bill. just paid my 23
+V8M0120,purchase,1,0,bookcase,,,estimate,paid somewhere between 90 and 100 for a bookcase
+V8M0121,purchase,1,0,guitar strings,,,estimate,"bought guitar strings, price was in the low teens"
+V8M0122,purchase,1,1,sunscreen,13.50,,clear,grabbed some sunscreen for 13.50 AUD
+V8M0123,purchase,1,0,dance classes,,,rate,signed up and paid for dance classes @ 15 quid/class
+V8M0124,purchase,1,0,escape room,,125,share,we all paid into the $125 for the escape room
+V8M0125,purchase,1,0,brunch,,68,share,our brunch bill was €68 and we went Dutch
+V8M0126,clarify,1,0,,19,,missing_item,spent 19 quid earlier
+V8M0127,purchase,1,1,croissant,3.60,,clear,spent €3.60 on a croissant
+V8M0128,clarify,1,0,,60,,missing_item,spent 60 cash. no receipt
+V8M0129,purchase,1,0,basketball court,10,60,share,"rented a basketball court for $60 together, I threw in $10"
+V8M0130,purchase,1,0,rent,,,missing_price,rent paid in full today
+V8M0131,clarify,1,0,,11,,missing_item,blew $11 at the mall
+V8M0132,purchase,1,0,phone,"18,999",,mixed,"ordered a phone w 128 GB for ₹18,999"
+V8M0133,purchase,1,0,parking,16,,mixed,spent 16 on parking last Friday the 12th
+V8M0134,purchase,1,0,stationery,,,missing_price,spent some cash on stationery
+V8M0135,purchase,1,0,cleaning,45,90,share,"split cleaning cost with my flatmate, paid £45 of £90"
+V8M0136,purchase,1,1,dry cleaning,36,,clear,spent 36 CAD on dry cleaning
+V8M0137,purchase,1,1,haircut,25,,clear,haircut this morning cost me 25 quid
+V8M0138,purchase,1,0,face wash,,,estimate,think it was 8.50 for the face wash i picked up
+V8M0139,clarify,1,0,,84.70,,missing_item,84.70 AUD went out of my account this morning
+V8M0140,purchase,1,0,groceries,,146.08,share,$146.08 groceries shared w Sam and Eli
+V8M0141,purchase,1,0,ferry ticket,,,estimate,ferry ticket cost me close to SEK 250
+V8M0142,purchase,1,0,concert tickets,80,160,share,"concert tickets were €160 between us, I paid 80"
+V8M0143,purchase,1,1,cinnamon roll,5.25,,clear,$5.25 for the cinnamon roll i bought this am
+V8M0144,purchase,1,0,toll,,,estimate,toll charged to my card was 8ish
+V8M0145,clarify,1,0,,33.80,,missing_item,spent CAD 33.80 there
+V8M0146,purchase,1,1,courier,350,,clear,paid the courier ₹350
+V8M0147,purchase,1,0,pizza,12,48,share,"pizza night. $48 total, my share was $12"
+V8M0148,purchase,1,0,sandwich,,,estimate,payed abt 9 for a sandwich at the station
+V8M0149,purchase,1,0,hot chocolate,,,estimate,picked up a hot chocolate for a lil over 4
+V8M0150,purchase,1,0,raincoat,,,estimate,Paid in the neighborhood of €65 for a raincoat
+V8M0151,clarify,1,0,,8.75,,missing_item,8.75 spent at the station
+V8M0152,purchase,1,0,grocery delivery,,,estimate,grocery delivery ran me £40ish
+V8M0153,purchase,1,1,batteries,8.30,,clear,spent 8.30 on batteries this aft
+V8M0154,purchase,1,0,jeans,39,,mixed,"used a $10 coupon, paid $39 for jeans"
+V8M0155,purchase,1,0,car insurance,,,missing_price,renewed car insurance and they took the money already
+V8M0156,purchase,1,0,internet,29,85,share,"sent 29 to my roommate for internet, full bill was 85"
+V8M0157,clarify,1,0,,14.05,,missing_item,just tapped for £14.05
+V8M0158,purchase,1,0,school lunch,,,estimate,spent at least 5 bucks on school lunch
+V8M0159,purchase,1,0,insoles,,,estimate,spent prolly $15 on insoles
+V8M0160,clarify,1,0,,"18,50",,missing_item,"spent 18,50 € in town"
+V8M0161,purchase,1,0,van hire,72,216,share,"van hire for the trip £216, transferred my £72"
+V8M0162,purchase,1,0,gym membership,240,,mixed,paid 240 for 6 months of gym membership
+V8M0163,purchase,1,0,pizza,,28.90,share,"got pizza together, bill was 28.90 for everyone"
+V8M0164,clarify,1,0,,132.17,,missing_item,"paid in full, total CHF 132.17"
+V8M0165,purchase,1,0,catering,,450,share,everyone pitched in to cover the 450 for catering
+V8M0166,purchase,1,0,pool access,,,rate,bought pool access at £6 per visit
+V8M0167,purchase,1,0,dinner cruise,125,375,share,"spent $125 on the dinner cruise, $375 for our whole party"
+V8M0168,purchase,1,1,dental cleaning,110,,clear,paid CHF 110 for dental cleaning
+V8M0169,purchase,1,1,mangoes,160,,clear,bought mangoes fr 160 rs
+V8M0170,purchase,1,0,olive oil,13.99,,mixed,750 ml olive oil cost me £13.99
+V8M0171,purchase,1,0,grocery shopping,,,missing_price,"did my grocery shopping, will check the amount"
+V8M0172,purchase,1,0,eggs,4.99,,mixed,"bought 12 eggs, total $4.99"
+V8M0173,purchase,1,0,dog treats,,,missing_price,picked up some dog treats at the vet
+V8M0174,purchase,1,0,burrito,,,estimate,got a burrito for almost $10 incl tax
+V8M0175,purchase,1,0,museum entry,,,missing_price,paid for museum entry at the door
+V8M0176,purchase,1,0,ski lessons,,,rate,paid CHF 90 per lesson for ski lessons
+V8M0177,clarify,1,0,,540,,missing_item,payed 540 rs by upi
+V8M0178,purchase,1,0,board game,24,,mixed,spent $24 on a board game after 20% off
+V8M0179,purchase,1,0,yoga mat,,,estimate,new yoga mat set me back 30 or so
+V8M0180,clarify,1,0,,27,,missing_item,record my $27 spend from yesterday
+V8M0181,purchase,1,0,paint,,,estimate,"bought paint; it came to fifty something, tops 60"
+V8M0182,purchase,1,1,desk chair,185,,clear,got a desk chair off marketplace for $185
+V8M0183,purchase,1,0,fuel,500,"1,650",share,"paid ₹500 out of our ₹1,650 fuel bill"
+V8M0184,purchase,1,0,taxi,,22,share,took a taxi together for 22 quid and split it
+V8M0185,purchase,1,0,sneakers,84,,mixed,bought size 9 sneakers for £84
+V8M0186,purchase,1,0,dim sum,38,188,share,"dim sum with fam came to $188, I kicked in $38"
+V8M0187,purchase,1,1,hockey tickets,213.60,,clear,just paid CAD 213.60 for hockey tickets
+V8M0188,purchase,1,0,bricks,,,rate,bought bricks for 80 cents a piece
+V8M0189,purchase,1,0,protein powder,,,estimate,ordered protein powder for thirty bucks or so
+V8M0190,purchase,1,0,concert tickets,,240,share,"concert tickets for the group cost us 240 total, split it"
+V8M0191,purchase,1,1,bus fare,35,,clear,paid ₹35 in bus fare
+V8M0192,purchase,1,0,pasta,6.40,,mixed,paid 6.40 for 3 packs of pasta
+V8M0193,purchase,1,1,backpack,59.99,,clear,ordered a backpack for USD 59.99
+V8M0194,purchase,1,0,Uber,,41.25,share,"shared an Uber, total was $41.25"
+V8M0195,purchase,1,0,utilities,94.31,260.90,share,"paid my part of utilities $94.31, apartment total $260.90"
+V8M0196,purchase,1,0,limo,90,450,share,split the limo bill. $450 total my damage $90
+V8M0197,purchase,1,0,concert tickets,,,estimate,paid ~150 CAD for concert tickets last night!
+V8M0199,purchase,1,0,tacos,18,61,share,my part of the tacos was $18 (group total $61)
+V8M0200,purchase,1,0,aspirin,,,missing_price,bought aspirin at the pharmacy
+V8M0201,purchase,1,0,cake,250,900,share,"we all bought a cake for 900 pesos, I pitched in 250"
+V8M0202,clarify,1,0,,220,,missing_item,spent 220 pesos at the counter
+V8M0203,purchase,1,0,groceries,63.11,,mixed,groceries on 02/15 were 63.11
+V8M0204,purchase,1,0,tacos,15.60,,mixed,4 tacos came to 15.60
+V8M0205,purchase,1,0,garden hose,,,estimate,Got a garden hose for almost forty dollars.
+V8M0206,purchase,1,0,tiles,,,rate,got tiles for $2.70 a square foot
+V8M0207,purchase,1,1,toast,2,,clear,paid $2 for toast at the cafe
+V8M0208,purchase,1,1,laundry,6,,clear,did laundry for $6
+V8M0209,purchase,1,1,pizza,18.65,,clear,"pizza delivered, paid 18.65 incl tip"
+V8M0210,purchase,1,0,cab,8,27.50,share,paid 8 toward the 27.50 cab we shared
+V8M0211,purchase,1,0,oat latte,,,estimate,paid about $6 for an oat latte this morning
+V8M0212,purchase,1,0,train fare,,,estimate,paid £40 odd in train fare to leeds
+V8M0213,purchase,1,0,dinner,34,106,share,"dinner was $106 in all, I put in $34"
+V8M0214,purchase,1,0,dry cleaning,,,missing_price,paid for dry cleaning yesterday
+V8M0215,purchase,1,0,diapers,22,,mixed,got size 3 diapers for 22 bucks
+V8M0216,purchase,1,0,printing,,,rate,"did some printing at work, cost 5p/page"
+V8M0217,purchase,1,1,yoga class,28,,clear,paid $28 at the desk for my yoga class
+V8M0218,purchase,1,0,train tickets,,96,share,"we shared the cost of train tickets, €96 in all"
+V8M0219,purchase,1,0,flowers,50,,mixed,"got flowers for mum's 60th, paid 50"
+V8M0220,purchase,1,0,sunscreen,18.45,,mixed,"picked up SPF 50 sunscreen, cost 18.45"
+V8M0221,purchase,1,1,toll,4,,clear,paid a £4 toll on the way back
+V8M0222,purchase,1,0,printer ink,,,estimate,i think i spent in the ballpark of 80 on printer ink
+V8M0223,purchase,1,0,tolls,,31.70,share,"we pooled money for tolls, 31.70 altogether"
+V8M0224,purchase,1,0,baby food,14.22,,mixed,paid 14.22 for baby food for my 8 month old
+V8M0225,purchase,1,1,sunglasses,27.99,,clear,sunglasses acquired for $27.99!
+V8M0226,purchase,1,0,snacks,100,380,share,"snacks on the bus trip ₹380 in total, i gave 100"
+V8M0227,purchase,1,1,guitar lesson,40,,clear,paid my teacher £40 for a guitar lesson
+V8M0228,purchase,1,1,pad thai,85,,clear,spent 85 baht on pad thai
+V8M0229,purchase,1,0,file folders,,,estimate,I got file folders for just over $5.
+V8M0230,purchase,1,0,trousers,32,,mixed,used code SAVE15 and paid £32 for trousers
+V8M0231,purchase,1,0,mulch,,,rate,ordered mulch for $38 per cubic yard
+V8M0232,purchase,1,0,medicine,,,estimate,purchased medicine for approx Rs 740
+V8M0233,purchase,1,0,water bill,,,estimate,paid the water bill. roughly 60 euros
+V8M0234,purchase,1,0,halloumi,,,estimate,got halloumi for nearly £4
+V8M0235,purchase,1,0,wedding gift,,300,share,we clubbed together for a $300 wedding gift
+V8M0236,purchase,1,0,snow boots,,,estimate,dropped probly 85 on snow boots
+V8M0237,purchase,1,1,cinema ticket,14,,clear,cinema ticket - spent 14
+V8M0238,purchase,1,1,electricity,107.36,,clear,electricity paid 107.36 via app
+V8M0239,purchase,1,1,passport renewal,130,,clear,paid $130 for passport renewal
+V8M0240,purchase,1,0,cashews,,,rate,got cashews @ Rs 950 a kilo
+V8M0241,clarify,1,0,,125,,missing_item,dropped 125 bucks downtown
+V8M0242,purchase,1,0,delivery tip,,,estimate,left a delivery tip of around 3.75
+V8M0243,purchase,1,0,dumbbells,54,,mixed,bought 2 dumbbells. both came to $54
+V8M0244,purchase,1,0,road tolls,6,19,share,"road tolls added up to $19, i paid 6 and dan did the rest"
+V8M0245,purchase,1,0,takeout,,,estimate,spent 20+ on takeout tonight
+V8M0246,purchase,1,0,ski rental,67,134,share,ski rental was CHF 134 together. i paid CHF 67
+V8M0247,purchase,1,0,karaoke,20,120,share,"we paid 120 for karaoke, of that $20 was mine"
+V8M0248,clarify,1,0,,10,,missing_item,paid a tenner (£10) this morning
+V8M0249,purchase,1,0,mobile data,,,rate,paid ₹19 per GB for extra mobile data
+V8M0250,purchase,1,0,fuel filter,,,estimate,i spent 35ish i guess on a fuel filter
+V8M0251,purchase,1,0,suitcase,110,,mixed,bought a 24 inch suitcase for 110 CAD
+V8M0253,purchase,1,0,hotel,,560,share,we paid €560 for the hotel as a group
+V8M0254,purchase,1,0,groceries,42.60,110.23,share,our groceries cost $110.23 and I put in $42.60
+V8M0255,purchase,1,0,photos,,,rate,had photos printed for 20p apiece
+V8M0256,purchase,1,0,sushi,22,76,share,"I chipped in 22 for sushi, total came to 76"
+V8M0257,purchase,1,0,tapas,,,estimate,spent north of €30 on tapas in town
+V8M0258,purchase,1,0,plane ticket,411.08,,mixed,just paid $411.08 for a plane ticket for Oct 23
+V8M0259,purchase,1,0,plumber,,,estimate,paid plumber circa $350 to fix leak
+V8M0260,purchase,1,0,Korean BBQ,,,estimate,went for Korean BBQ and spent 30-35
+V8M0261,clarify,1,0,,4.49,,missing_item,spent €4.49 again
+V8M0262,purchase,1,0,tube fare,,,estimate,i wanna say I spent 4 quid on tube fare?
+V8M0263,purchase,1,0,storage,,,rate,paid for storage at 79/mo
+V8M0264,purchase,1,0,batteries,,,estimate,batteries were maybe 8 bucks at checkout
+V8M0265,clarify,1,0,,2.30,,missing_item,paid 2.30 on my phone
+V8M0266,clarify,1,0,,25.00,,missing_item,debit purchase $25.00
+V8M0267,purchase,1,0,shoes,72,,mixed,shoes cost me $72 with a $15 voucher applied
+V8M0268,purchase,1,0,pool table,6,24,share,£24 for the pool table between us and I paid £6
+V8M0269,purchase,1,0,Airbnb,208,832,share,paid my €208 for the Airbnb we booked (€832 all in)
+V8M0270,purchase,1,0,coffee,,,missing_price,"grabbed a coffee, can't remember the price"
+V8M0271,purchase,1,0,kayak rental,,,rate,did kayak rental at $20 an hour
+V8M0272,purchase,1,0,strawberries,,,estimate,strawberries cost me just shy of 7 euros
+V8M0273,purchase,1,0,cleaning,,,rate,paid $35 hourly for cleaning
+V8M0274,purchase,1,0,books,42.50,,mixed,Spent 42.50 on 3 books at the fair
+V8M0275,purchase,1,0,sandwich,,,missing_price,bought a sandwich on the way to class
+V8M0276,purchase,1,1,gas,48.72,,clear,"got gas, card charged $48.72"
+V8M0277,clarify,1,0,,12.95,,missing_item,my purchase came to 12.95
+V8M0278,purchase,1,1,duvet cover,39,,clear,bought a duvet cover for 39 euros
+V8M0279,purchase,1,0,bus pass,65,,mixed,renewed my 30 day bus pass for $65
+V8M0280,clarify,1,0,,15,,missing_item,another €15 spent today
+V8M0281,purchase,1,1,rain boots,64,,clear,"bought rain boots, $64 after tax"
+V8M0282,purchase,1,0,moving van,,310,share,"shared moving van came to $310 total, each paid a different amount"
+V8M0283,purchase,1,0,samosas,120,,mixed,paid 120 rupees for 6 samosas
+V8M0284,purchase,1,0,gas,,,missing_price,paid for gas on my debit card
+V8M0285,purchase,1,0,bagels,8,,mixed,6 bagels for $8 total at Frank's
+V8M0286,purchase,1,1,petrol,"2,000",,clear,"filled up with petrol for ₹2,000"
+V8M0287,purchase,1,0,train ticket,,,missing_price,"got my train ticket online, forgot the fare"
+V8M0288,purchase,1,0,tutoring,,,rate,"paid for tutoring, 45 bucks per session"
+V8M0289,purchase,1,0,firewood,8,35,share,"we got $35 of firewood for camp, $8 from me"
+V8M0290,purchase,1,0,gas,,93,share,split the 93 gas bill with my roommates
+V8M0292,purchase,1,0,drinks,,105,share,our drinks tab came to $105 and we paid separately
+V8M0293,purchase,1,0,takeaway,9.75,26,share,takeaway £26 total. paid my share £9.75 via bank
+V8M0294,purchase,1,0,coffee,4.80,17.25,share,coffee run cost 17.25 and i venmoed 4.80 for mine
+V8M0295,clarify,1,0,,42.89,,missing_item,card got charged 42.89
+V8M0296,purchase,1,0,parking,,20,share,"split parking with the gang, came to 20"
+V8M0297,clarify,1,0,,730,,missing_item,forked out ¥730
+V8M0298,clarify,1,0,,46,,missing_item,that was 46 dollars on my visa
+V8M0299,purchase,1,0,bike lights,,,estimate,i paid 19.99 or thereabouts for bike lights
+V8M0300,purchase,1,0,museum passes,21,84,share,museum passes for us all €84. my share paid €21
+V8M0301,purchase,1,0,birthday cake,,60,share,my sisters and i split $60 for a birthday cake
+V8M0302,purchase,1,0,lunch,18,,mixed,lunch on Nov 7 cost me $18
+V8M0303,purchase,1,1,taxi,21,,clear,"taxi was 21 euros, i paid by card"
+V8M0304,purchase,1,1,eye exam,95,,clear,"paid for my eye exam today, $95"
+V8M0306,purchase,1,1,cloud storage,2.99,,clear,paid 2.99 for cloud storage
+V8M0307,purchase,1,0,peaches,,,rate,"peaches from the market cost me €3,40/kg"
+V8M0308,purchase,1,0,karaoke,,150,share,we all went in on karaoke for $150
+V8M0309,purchase,1,1,gas bill,124.76,,clear,"settled the gas bill, $124.76"
+V8M0310,purchase,1,0,parking,,,estimate,parking cost me somewhere around 20
+V8M0311,clarify,1,0,,400,,missing_item,i ended up spending 400 kr
+V8M0312,purchase,1,0,breakfast,,52.80,share,"split breakfast chk with friends, $52.80 all in"
+V8M0313,clarify,1,0,,101.01,,missing_item,charged 101.01 to my credit card
+V8M0314,purchase,1,0,orange juice,5.29,,mixed,I paid $5.29 for 2 litres of orange juice.
+V8M0315,purchase,1,1,bike lock,38.95,,clear,bike lock came to $38.95 on my card
+V8M0316,purchase,1,1,flowers,17,,clear,got flowers for mum for £17
+V8M0317,purchase,1,0,wine,27,70,share,"put 27 euros in for our wine, total tab 70"
+V8M0318,clarify,1,0,,9,,missing_item,spent 9 euros after work
+V8M0319,purchase,1,0,game pass,,,estimate,renewed game pass for 16 bucks ish
+V8M0320,purchase,1,0,cab,27,,mixed,took a cab at 2 am and paid 27
+V8M0321,purchase,1,0,beer,,43,share,beer for the party was $43 between all of us
+V8M0322,purchase,1,0,propane,,,rate,paid 3.15 per gallon for propane
+V8M0323,purchase,1,1,diesel,65,,clear,put £65 of diesel in the truck
+V8M0324,purchase,1,1,lunch,16.50,,clear,lunch cost me 16.50 today
+V8M0325,purchase,1,0,water bill,58.32,,mixed,water bill paid 5/4 - 58.32
+V8M0326,purchase,1,1,house key,6.50,,clear,had a house key cut for £6.50
+V8M0327,purchase,1,1,boba,6.95,,clear,grabbed boba after work $6.95
+V8M0328,purchase,1,0,skate rental,,,estimate,paid in the region of £12 for skate rental
+V8M0329,purchase,1,0,bike hire,,,rate,went for bike hire. paid £4 per half hour
+V8M0330,clarify,1,0,,250,,missing_item,"i paid 250 baht, that was it"
+V8M0331,clarify,1,0,,61,,missing_item,i just spent £61 can u log it
+V8M0332,purchase,1,0,charger,,,estimate,"Bought a charger, could've been 29.95, not sure"
+V8M0333,purchase,1,1,rice,450,,clear,"bought rice at the corner shop, ₹450"
+V8M0334,clarify,1,0,,3.99,,missing_item,paid $3.99 online
+V8M0335,purchase,1,1,milk,2.49,,clear,bought milk for $2.49
+V8M0336,purchase,1,1,oil change,79.00,,clear,oil change done and paid $79.00
+V8M0337,purchase,1,1,laptop stand,24.50,,clear,just spent £24.50 on a laptop stand
+V8M0338,purchase,1,0,seafood,,192,share,our seafood order was $192 shared by the table
+V8M0339,purchase,1,1,phone bill,42,,clear,just paid my phone bill £42
+V8M0340,purchase,1,0,cake supplies,,36,share,team chipped in £36 in total for cake supplies
+V8M0341,clarify,1,0,,55,,missing_item,paid the guy 55
+V8M0342,purchase,1,0,mini golf,,,estimate,spent close to £25 playing mini golf
+V8M0343,purchase,1,1,cheese,7,,clear,cheese at the deli cost me £7
+V8M0344,purchase,1,0,slippers,,,estimate,"Grabbed slippers at Target, ten bucks give or take"
+V8M0345,purchase,1,0,lunch,19.60,63.80,share,lunch for the team cost 63.80 - mine came to 19.60
+V8M0346,purchase,1,0,flowers,7.50,30,share,"shared flowers for our teacher £30, I gave £7.50"
+V8M0347,purchase,1,0,daycare,,,rate,paid daycare at the usual rate of $60 a day
+V8M0348,purchase,1,0,pizzas,28,,mixed,spent $28 total on 2 pizzas
+V8M0349,purchase,1,1,vaccine,52,,clear,paid vet 52 bucks for a vaccine
+V8M0350,purchase,1,0,laundry,,,missing_price,paid cash for laundry
+V8M0351,purchase,1,0,bowling,,87,share,"group paid £87 for bowling, mine was less as I joined late"
+V8M0352,purchase,1,0,car insurance,"1,022.40",,mixed,"paid $1,022.40 for 12 months of car insurance"
+V8M0353,purchase,1,0,lunch,,72,share,lunch was 72 between the three of us
+V8M0354,purchase,1,0,cleaner,,98,share,"we each put some cash towards the cleaner, £98 total"
+V8M0355,purchase,1,0,eyeliner,,,estimate,bought eyeliner for maybe €11
+V8M0356,purchase,1,0,detergent,9.50,,mixed,used 2 dollar voucher and ended up paying $9.50 for detergent
+V8M0357,purchase,1,0,bike tune-up,,,estimate,bike tune-up came to 70-something
+V8M0358,purchase,1,1,onions,0.75,,clear,bought onions for 0.75
+V8M0359,purchase,1,0,ferry,31,93,share,paid €31 of our €93 ferry fare
+V8M0360,purchase,1,0,car rental,155,440,share,"group car rental = 440, paid 155 myself"
+V8M0361,purchase,1,0,birthday cake,,,estimate,"birthday cake was around ₹1,200, i paid cash"
+V8M0362,clarify,1,0,,5,,missing_item,spent $5 on the way in
+V8M0363,purchase,1,0,cat litter,,,estimate,cat litter cost me twenty odd dollars
+V8M0364,purchase,1,1,chewing gum,0.89,,clear,paid 0.89 for chewing gum
+V8M0365,purchase,1,1,burger,12.40,,clear,burger cost me 12.40 at the airport
+V8M0366,purchase,1,0,chicken wings,,,rate,ordered chicken wings - $1 ea on special
+V8M0367,purchase,1,0,breakfast,13.25,55.50,share,"breakfast was $55.50 for everyone, $13.25 out of my pocket"
+V8M0368,purchase,1,0,tuna,11,,mixed,"picked up 5 cans of tuna, paid £11 altogether"
+V8M0369,purchase,1,0,ski pass,89,,mixed,got my ski pass for the 19th. paid 89
+V8M0370,purchase,1,1,ramen,980,,clear,ramen for lunch cost me ¥980
+V8M0372,purchase,1,0,postcards,,,rate,i picked up postcards for 90p a pop
+V8M0373,purchase,1,0,bowling,14,56,share,"bowling came to £56 for the group, paid my 14"
+V8M0374,purchase,1,1,toilet paper,10.99,,clear,picked up toilet paper for $10.99
+V8M0375,purchase,1,0,lawn mower,,,estimate,"lawn mower was ~$280 after tax, got it yesterday"
+V8M0376,purchase,1,0,strawberries,,,missing_price,bought strawberries at the farmers market
+V8M0377,purchase,1,0,stamps,,,rate,my stamps were 73 cents each
+V8M0378,purchase,1,1,ferry ticket,240,,clear,paid SEK 240 for a ferry ticket
+V8M0379,purchase,1,0,boat tour,,345,share,"group bill for the boat tour was 345, we all contributed"
+V8M0380,purchase,1,1,iced tea,55,,clear,paid 55 pesos for iced tea
