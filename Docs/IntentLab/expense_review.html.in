@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Evermind · Independent expense review</title>
+<style>
+*{box-sizing:border-box}body{background:#eef4ef;color:#113836;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:720px;margin:auto;padding:26px 16px}h1{font-size:clamp(24px,5vw,32px);margin:.35em 0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-size:13px;font-weight:700}article{background:white;border:1px solid #c5d8d2;border-radius:18px;margin:18px 0;padding:20px}
+blockquote{padding:0;margin:8px 0 24px;font-size:21px;font-weight:550;overflow-wrap:anywhere}
+input,button{font:inherit;background:white;border:1px solid #aac0bb;border-radius:10px;color:inherit;padding:11px;min-height:44px}
+button,summary{cursor:pointer;font-weight:650}button[aria-pressed=true],#next{background:#075c50;color:#fff}button:disabled{opacity:.5}
+label,input{display:block;width:100%}label{margin-top:12px}#choices{display:flex;gap:6px;flex-wrap:wrap}#notice{color:#983414}
+#counter,small,details{font-size:14px;color:#365854}progress{accent-color:#06775c;width:100%}summary{margin:12px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}#export{margin:14px 0 4px;width:100%}
+</style>
+<main>
+<header><span>EVERMIND &nbsp; / &nbsp; INDEPENDENT REVIEW</span><span id="counter"></span></header>
+<progress id="bar" value="0" aria-label="Messages reviewed"></progress>
+<h1>Would you record this purchase?</h1>
+<p>Use only the excerpt. Choose <b>Purchase</b> for one completed personal expense with an identifiable item and one explicit, exact amount paid. Choose <b>Hold</b> for other cases, including multiple numbers, questions, estimates and payments by someone else. Use <b>Unsure</b> when more context is needed.</p>
+<article>
+<small id="position"></small>
+<blockquote id="message" tabindex="-1"></blockquote>
+<div id="choices" role="group" aria-label="Decision">
+<button data-answer="purchase">Purchase</button><button data-answer="hold">Hold</button><button data-answer="unsure">Unsure</button>
+</div>
+<div id="fields" hidden>
+<label>Item, copied exactly with meaningful modifiers<input id="item" autocomplete="off" spellcheck="false"></label>
+<label>Amount, copied exactly without currency<input id="paid" autocomplete="off" spellcheck="false"></label>
+</div>
+<p id="notice" role="alert"></p>
+<nav><button id="back">Previous</button><button id="next">Save and next</button></nav>
+</article>
+<button id="export" disabled>Download judgments</button>
+<small>Works offline. Nothing is uploaded. Your answers stay in this tab until you close or refresh it. The download contains example IDs, judgments and character offsets. Keep it with the source credits.</small>
+<details><summary>Source and license for this excerpt</summary><pre id="credits"></pre></details>
+</main>
+<script>
+'use strict'
+const {rows,notices}=__INPUT__
+const $=id=>document.getElementById(id)
+const answers=new Map(), buttons=Array.from(document.querySelectorAll('[data-answer]'))
+let position=0,choice=''
+function choose(value){
+  choice=value
+  $('fields').hidden=value!=='purchase'
+  for(const b of buttons)b.setAttribute('aria-pressed',String(value===b.dataset.answer))
+  $('notice').textContent=''
+}
+function display(){
+  const row=rows[position],a=answers.get(row.id)
+  $('counter').textContent=answers.size+' of '+rows.length+' reviewed'
+  $('bar').max=rows.length
+  $('bar').value=answers.size
+  $('position').textContent='Message '+(position+1)+' of '+rows.length
+  $('message').textContent=row.message
+  $('credits').textContent=JSON.stringify(row.credit,null,2)+'\n'+JSON.stringify(notices[row.credit.repository]||'',null,2)
+  $('back').disabled=!position
+  $('export').disabled=answers.size!==rows.length
+  $('next').textContent=position+1===rows.length?'Save review':'Save and next'
+  choose(a?.choice||'')
+  for(const k of ['item','paid'])$(k).value=a?.[k]?Array.from(row.message).slice(...a[k]).join(''):''
+}
+for(const b of buttons)b.onclick=()=>choose(b.dataset.answer)
+$('back').onclick=()=>{if(position>0){position--;display()}}
+$('next').onclick=()=>{
+  const {id,message}=rows[position], result={id,choice}
+  if(!choice){$('notice').textContent='Choose a decision first.';return}
+  if(choice==='purchase'){
+    const numbers=message.match(/\p{Nd}+(?:[.,]\p{Nd}+)*/gu)||[]
+    for(const k of ['item','paid']){
+      const v=$(k).value.trim(), start=message.indexOf(v)
+      if(!v||start<0||message.indexOf(v,start+1)!==-1){
+        $('notice').textContent='Copy a unique '+k+' value from the message.';return
+      }
+      const i=Array.from(message.slice(0,start)).length
+      result[k]=[i,i+Array.from(v).length]
+    }
+    if(numbers.length!==1||numbers[0]!==$('paid').value.trim()||
+       (result.item[0]<result.paid[1]&&result.paid[0]<result.item[1])){
+      $('notice').textContent='A purchase needs a separate item and one complete numeric amount.';return
+    }
+  }
+  answers.set(id,result)
+  if(position<rows.length-1)position++
+  display()
+  if(answers.size===rows.length)$('export').focus()
+  else $('message').focus()
+}
+$('export').onclick=()=>{
+  const payload={version:13,offsets:'Unicode code points, end exclusive',answers:Array.from(answers.values())}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}))
+  a.download='Evermind-review.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+display()
+</script>
+</html>
