@@ -99,3 +99,21 @@ class FoldTests(unittest.TestCase):
             self.assertEqual(manifest["folds"][i]["held"], len(held))
             self.assertEqual(manifest["folds"][i]["train"], len(train))
         self.assertEqual(seen, set(folds))
+
+
+class PublicPartitionTests(unittest.TestCase):
+    def test_credits_and_partitions(self):
+        import v12_data as data
+        by_split = data.audit()
+        self.assertEqual([by_split[k]["messages"] for k in ("train", "dev", "public")], [73, 24, 35])
+        self.assertEqual(sum(g["ready"] for g in by_split.values()), 52)
+
+    def test_recipe_arms(self):
+        recipes = json.loads((oof.V12 / "recipe.json").read_bytes())
+        control = recipes["control12"]["ready"]
+        self.assertEqual(dict(control, checker="full"), recipes["verified12"]["ready"])
+        base = json.loads((v11_data.V11 / "recipe.json").read_bytes())["hybrid11"]
+        for name, config in recipes.items():
+            for key in ("intent", "fields", "event"):
+                self.assertEqual(config[key], base[key])
+            self.assertGreater(config["ready"]["cutoff"], 0)
