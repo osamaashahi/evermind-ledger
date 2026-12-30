@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V12 candidate generation and verification](../Docs/IntentV12.md) · [Reproduce V12 and the offline tools](V12/README.md) · [All comparisons](Results/v12_evaluation.json) · [Errors and blinded reviews](Results/v12_diagnostics.json)
+
 [V11 joint extraction and verification](../Docs/IntentV11.md) · [Reproduce V11 and the offline tools](V11/README.md) · [All comparisons](Results/v11_evaluation.json) · [Failure analysis and second reading](Results/v11_diagnostics.json)
 
 [V10 numerical roles and item extraction](../Docs/IntentV10.md) · [Reproduce V10 and the offline tools](V10/README.md) · [All comparisons](Results/v10_evaluation.json) · [Failure analysis and second reading](Results/v10_diagnostics.json)
