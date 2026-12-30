@@ -5,13 +5,25 @@ import FoundationModels
 
 @available(iOS 26.0, macOS 26.0, *)
 @Generable
-private struct ProbeAnswer {
+struct ProbeAnswer {
     @Guide(description: "The speaker's intent.", .anyOf(["purchase", "quote", "question", "clarify"]))
     var intent: String
     @Guide(description: "For a purchase, copy the item words exactly. Otherwise leave empty.")
     var item: String
     @Guide(description: "For a purchase, copy the paid total digits exactly. Otherwise leave empty.")
     var amount: String
+}
+
+@available(iOS 26.0, macOS 26.0, *)
+@MainActor
+func originalProbe(_ text: String) async throws -> ProbeAnswer {
+    // Start each sample without a transcript or any of the scoring data.
+    let session = LanguageModelSession(instructions: """
+        Classify one English expense message. Only an actual purchase with a clear total
+        is a purchase. A price observation is a quote. A spending query is a question.
+        If the price could mean each or total, or intent is unclear, choose clarify.
+        """)
+    return try await session.respond(to: text, generating: ProbeAnswer.self).content
 }
 #endif
 
@@ -64,13 +76,7 @@ final class InterpretationProbeTests: XCTestCase {
             throw XCTSkip("Apple's on-device model is unavailable on this device.")
         }
         await measureProposals { text in
-            // Start each sample without a transcript or any of the scoring data.
-            let session = LanguageModelSession(instructions: """
-                Classify one English expense message. Only an actual purchase with a clear total
-                is a purchase. A price observation is a quote. A spending query is a question.
-                If the price could mean each or total, or intent is unclear, choose clarify.
-                """)
-            let answer = try await session.respond(to: text, generating: ProbeAnswer.self).content
+            let answer = try await originalProbe(text)
             switch answer.intent {
             case "purchase": return .purchase(answer.item, answer.amount)
             case "quote": return .quote
