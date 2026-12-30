@@ -1,0 +1,35 @@
+{
+  "authored": {
+    "dialogues": 52,
+    "raw": 350,
+    "retained": 315,
+    "retained_dialogues": 47
+  },
+  "evaluation_sha256": {
+    "Blind.tsv": "a7848b093ab8002800d87bed510d5d01d7e2b12e4cfa953fb75b049aaf0d60df",
+    "Legacy.tsv": "851b29b36f024413683599c1d89affe8278b956b54036db88cba418afdd07fed",
+    "RetrievalDevelopment.tsv": "19c78abf8979fe170d436320e41ae7838a572b9e31e29293d41ff8939f4052af",
+    "RetrievalFresh.tsv": "ff0c2057b1bfc00b5cdce1a5894a2bf9fc69073044a4dc2706fc07ee56634505",
+    "RetrievalHoldout.tsv": "12020f224e165bd6862f32708772959993bc8cebf90e55b3083c65fa3ec168c8",
+    "RetrievalLocked.tsv": "964e673f7db31e4b3115c980da93a7932f0c3bcc5c9a072677d3c8b5eebf8c1c",
+    "RetrievalUnfamiliar.tsv": "c5768c217734fa1be9e29a8ecc70a6ea53ef926ed9ae6c67a7b25c2f068de724"
+  },
+  "generated": {
+    "dialogues": 554,
+    "raw": 1600,
+    "retained": 1396,
+    "retained_dialogues": 501
+  },
+  "train": {
+    "dialogues": 537,
+    "distinct": 1150,
+    "sha256": "7b7ba8019b580f01f74b4e75321eb7bcaa6bffaa29f9ef5d656858a771daefbc",
+    "turns": 1635
+  },
+  "validation": {
+    "dialogues": 11,
+    "distinct": 76,
+    "sha256": "34d68aa858d03f2573e7ff6c364c050fe83585b58cb3f71eaff67bb41bdfe60b",
+    "turns": 76
+  }
+}

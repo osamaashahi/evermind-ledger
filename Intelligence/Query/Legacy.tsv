@@ -1,0 +1,19 @@
+legacy01	How much did I spend on coffee?	total	coffee	*	-	-
+legacy02	/today	total	*	today	-	-
+legacy03	How much did I spend today?	total	*	today	-	-
+legacy04	how much did i pay today	total	*	today	-	-
+legacy05	How much did I spend on milk?	total	milk	*	-	-
+legacy06	How much did I pay for tea today?	total	tea	today	-	-
+legacy07	How much did I spend on milk today?	total	milk	today	-	-
+legacy08	/spent coffee, tea	total	coffee,tea	*	-	-
+legacy09	How much did I spend on coffee and milk together?	total	coffee,milk	*	-	-
+legacy10	How much did I pay for egg?	total	egg	*	-	-
+legacy11	/spent taxi	total	taxi	*	-	-
+legacy12	How much did I spend on tea and toast?	total	tea,toast	*	-	-
+legacy13	How much did I pay for coffee and eggs today?	total	coffee,eggs	today	-	-
+legacy14	Did I spend 45 on coffee?	clarify	-	-	-	-
+legacy15	What was my last purchase?	latest	*	*	-	-
+legacy16	How much was dinner last Friday?	total	dinner	lastFriday	-	-
+legacy17	Did I pay for the repair yet?	exists	repair	*	-	-
+legacy18	What did I spend at the market?	clarify	-	-	-	-
+legacy19	Was that bus ride 3 or 4?	clarify	-	-	-	-
