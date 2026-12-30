@@ -233,3 +233,30 @@ footer {font-size:13px;color:var(--sub);border-top:1px solid var(--line);border-
   #overview thead {font-size:11px}
   #overview th:first-child {width:30%}
 }
+
+.v6 {--tone:#136092}
+.tester .v6 {--tone:#94d5ff}
+.v6-lab #scores table {min-width:980px}
+#layers:not([hidden]),.output.v6 {display:grid;gap:17px}
+#layers {grid-template-columns:repeat(2,minmax(0,1fr));padding:0 26px 20px}
+#layers>div {padding:16px;background:#f3f7fa;border-radius:12px}
+#layers dl {display:grid;grid-template-columns:repeat(3,1fr);margin:13px 0}
+#layers dt {font-size:13px;color:var(--sub)}
+#layers dd {margin:0;font-weight:600;font-size:23px;letter-spacing:-.5px}
+.output.v6 {grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1050px) {
+  #layers {padding:0 20px 18px}
+}
+@media(max-width:850px) {
+  #layers {grid-template-columns:1fr;padding:0 17px 16px;gap:10px}
+  .output.v6 {grid-template-columns:1fr;gap:0;padding:0;border:0}
+  .output.v6>div {display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;border-top:1px solid #53766b;padding:13px 0}
+  .v6 .decision {margin:0;font-size:23px}
+  .v6 .bar,.v6 small {grid-column:1/-1}
+  .v6 .bar {margin:10px 1px 6px}
+}
+@media(max-width:395px) {
+  #layers {padding:0 12px 14px}
+  #layers>div {padding:12px}
+  #layers dd {font-size:20px}
+}

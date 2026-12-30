@@ -23,7 +23,7 @@
   <section id="benchmarks">
     <div class="kicker">Research &nbsp; / &nbsp; @@STUDY@@</div>
     <h1>Which messages reach verification?</h1>
-    <p>Compare the models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
+    <p id="intro">Compare the models on the same messages. A purchase referral sends a message for verification. It never records an expense.</p>
 
     <div class="sheet">
       <div class="context">
@@ -33,6 +33,7 @@
           <p id="note"></p>
         </div>
       </div>
+      <div id="layers" hidden></div>
       <div class="summary" aria-live="polite" aria-atomic="true">
         <h2><select id="candidate" aria-label="Model"></select> <span>compared with</span> <select id="reference" aria-label="Baseline"></select></h2>
         <div id="changes"></div>
@@ -51,7 +52,7 @@
       <label for="phrase" class="kicker">Your message</label>
       <textarea id="phrase" rows="2" maxlength="500" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter a short message"></textarea>
       <div id="samples" role="group" aria-label="Example messages"></div>
-      <p class="legend">Each bar shows the purchase score. The white line marks that model’s purchase threshold.</p>
+      <p class="legend" id="legend">Each bar shows the purchase score. The white line marks that model’s purchase threshold.</p>
       <div id="outputs" aria-live="polite" aria-atomic="true"></div>
       <details id="scores">
         <summary>All ten intent scores</summary>
@@ -68,7 +69,7 @@
     <div class="guide">
       <div>
         <h3>Referrals and misses</h3>
-        <p>A false referral sends a nonpurchase to verification. A miss leaves a purchase out. Read both alongside recall to see how often a model holds back genuine purchases.</p>
+        <p id="referrals">A false referral sends a nonpurchase to verification. A miss leaves a purchase out. Read both alongside recall to see how often a model holds back genuine purchases.</p>
       </div>
       <div>
         <h3>How to compare</h3>
@@ -91,6 +92,7 @@
         <li>V4B &nbsp; <code>Intelligence/V4/model-b.json</code></li>
         <li id="independent-source" hidden>Independent &nbsp; <code>model_weights.json</code> from the submitted ZIP</li>
         <li class="v5-source" hidden>Retrained and V5 &nbsp; <code>Intelligence/V5/retrained.json</code>, <code>expanded.json</code> and <code>recipe.json</code></li>
+        <li id="v6-source" hidden>V6 &nbsp; <code>Intelligence/V6/lexical.json</code>, <code>multiview.json</code>, <code>heads.json</code> and <code>recipe.json</code></li>
         <li>Results &nbsp; <code>Intelligence/Results/@@REPORT@@.json</code></li>
         <li>Training licenses &nbsp; <code>Intelligence/V3/notices.json</code></li>
       </ul>

@@ -1,5 +1,5 @@
 // Browser equivalent of Intelligence/v5_specialist.py. Keep scores in model.labels order.
-function specialistPredictor(model) {
+function specialistLogits(model, extraFeatures, extraWidth = 0) {
   const common = new Set(Object.keys(model.common));
 
   function tokenize(text) {
@@ -9,7 +9,7 @@ function specialistPredictor(model) {
     return tokens.map(token => /^\p{Nd}/u.test(token) ? "#" : token);
   }
 
-  function features(raw) {
+  function features(raw, eligible) {
     const words = raw.map(token => token.toLowerCase());
     const seq = ["^", ...words, "$"];
     const shape = ["^"];
@@ -54,22 +54,32 @@ function specialistPredictor(model) {
       if (word.endsWith("'s")) f["possessive:" + seq[i + 1]] = .76;
       if (chars.length >= 3) f["suffix:" + chars.slice(-3).join("")] = .3;
     }
+    if (extraFeatures) extraFeatures(f, words, common, eligible);
     return f;
   }
 
-  return function predict(text) {
-    const logits = model.labels.map(() => 0);
-    const f = features(tokenize(text));
+  return function predict(text, eligible) {
+    const logits = Array(model.labels.length + extraWidth).fill(0);
+    const f = features(tokenize(text), eligible);
     for (const key of Object.keys(f).sort()) {
       const weights = model.weights[key];
       if (!weights) continue;
       for (let c = 0; c < logits.length; c++) logits[c] += f[key] * weights[c];
     }
-    const largest = Math.max(...logits);
-    const terms = logits.map(value => Math.exp(value - largest));
-    const total = terms.reduce((sum, value) => sum + value, 0);
-    return terms.map(value => value / total);
+    return logits;
   };
+}
+
+function softmax(logits) {
+  const largest = Math.max(...logits);
+  const terms = logits.map(value => Math.exp(value - largest));
+  const total = terms.reduce((sum, value) => sum + value, 0);
+  return terms.map(value => value / total);
+}
+
+function specialistPredictor(model) {
+  const logits = specialistLogits(model);
+  return text => softmax(logits(text));
 }
 
 // The frozen V5 recipe uses log pooling, followed by a one-way specialist check.
@@ -82,10 +92,7 @@ function v5Predictor(recipe, lexical, retrained) {
     const a = lexical(text).scores
     const b = retrained(text).scores
     const logits = a.map((v, i) => (1 - recipe.retrained) * logScore(v) + recipe.retrained * logScore(b[i]))
-    const max = Math.max(...logits)
-    const exps = logits.map(v => Math.exp(v - max))
-    const sum = exps.reduce((s, v) => s + v, 0)
-    const scores = exps.map(v => v / sum)
+    const scores = softmax(logits)
     const subset = specialist(text)
     const best = subset.indexOf(Math.max(...subset))
     if (best !== 0) {

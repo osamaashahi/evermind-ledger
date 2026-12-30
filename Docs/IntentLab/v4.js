@@ -2,15 +2,21 @@ const $ = id => document.getElementById(id)
 const arms = Object.keys(models)
 const hasSubmission = arms.includes('independent')
 const hasV5 = arms.includes('v5')
+const hasV6 = arms.includes('v6')
 const displayOrder = hasV5 ? [...arms].reverse() : arms
 const names = {v1: 'V1', v2: 'V2', public: 'V3 public', combined: 'V3 combined', v4: 'V4', v4b: 'V4B', independent: 'Independent',
-  retrained: 'Retrained', v5: 'V5'}
+  retrained: 'Retrained', v5: 'V5', v6: 'V6'}
+const tasks = {event: 'Purchase recognition', ready: 'Verification eligibility'}
 const labels = {
   purchase: 'Purchase', question: 'Question', correction: 'Correction', quote: 'Quote',
   plan: 'Plan', other_payer: 'Other payer', refund: 'Refund', denial: 'Denial',
   clarify: 'Clarify', other: 'Other', abstain: 'Abstain'
 }
 const sets = {
+  ...(hasV6 ? {
+    blind6: ['Blind test · V6', 'These messages were held out until the V6 models and thresholds were frozen. The purchase count uses the ten intent labels. The two additional decisions have separate labels.'],
+    priorV6: ['All tests before V6', 'All prior test sets, including the V5 blind test, counted once each. These results were available before V6.']
+  } : {}),
   ...(hasV5 ? {
     unseen: ['Blind test · V5', 'These synthetic messages were kept separate until the V5 weights and threshold were frozen. This is the only new test for V5.'],
     priorAll: ['All prior tests', 'Historical benchmark plus the V4 and V4B blind tests, counted once each. These results were available before V5.'],
@@ -56,14 +62,16 @@ function lastResult(predict) {
 const classifyMessage = {}
 for (const k of arms) {
   let predict
-  if (k === 'v5') predict = v5Predictor(models.v5, classifyMessage.v4b, classifyMessage.retrained)
+  if (k === 'v6') predict = v6Predictor(models.v6, classifyMessage.v4b, classifyMessage.retrained)
+  else if (k === 'v5') predict = v5Predictor(models.v5, classifyMessage.v4b, classifyMessage.retrained)
   else if (k === 'independent' || k === 'retrained') predict = independentPredictor(models[k])
   else predict = predictor(models[k])
   classifyMessage[k] = lastResult(predict)
 }
 const compared = () => hasV5 ? [$('candidate').value, $('reference').value] : arms
 const number = n => n.toLocaleString('en-US')
-const threshold = k => Number((100 * models[k].cutoff).toFixed(2)) + '%'
+const cutoff = value => Number((100 * value).toFixed(2)) + '%'
+const threshold = k => cutoff(models[k].cutoff)
 const sizes = r => [r.captured + r.missed, r.false + r.held]
 
 function percent(rate) {
@@ -136,9 +144,31 @@ function overview(group, purchases, others) {
     '<h3>Selected models</h3>'
 }
 
+function showLayers(key) {
+  const layers = measurements.layers[key]
+  $('layers').hidden = !layers
+  if (!layers) return
+  $('layers').innerHTML = Object.entries(tasks).map(([task, title]) => {
+    const r = layers[task]
+    const [yes, no] = sizes(r)
+    const predicted = r.captured + r.false
+    const measures = [
+      ['Precision', predicted ? r.captured / predicted : null],
+      ['Recall', yes ? r.captured / yes : null],
+      ['Accuracy', (r.captured + r.held) / (yes + no)]
+    ]
+    return '<div><h3>' + badge('v6') + ' · ' + title + '</h3><small>' + number(yes) +
+      ' positives · ' + cutoff(models.v6[task].cutoff) + ' threshold</small><dl>' +
+      measures.map(([name, value]) => '<div><dt>' + name + '</dt><dd>' + percent(value) + '</dd></div>').join('') +
+      '</dl><small>' + number(r.captured) + ' correct positives · ' + number(r.false) + ' false positives · ' +
+      number(r.missed) + ' missed · ' + number(r.held) + ' correct negatives</small></div>'
+  }).join('')
+}
+
 function refresh() {
   for (const key of ['candidate', 'reference']) $(key).dataset.last = $(key).value
   const key = $('group').value
+  if (hasV6) showLayers(key)
   const group = measurements[key]
   const base = group[$('reference').value]
   const active = $('candidate').value
@@ -158,7 +188,7 @@ function refresh() {
   const rows = []
   if (others) {
     changes.push(comparison('False referrals', candidate.false, base.false))
-    rows.push(metric(group, 'False referral rate', 'Other messages sent for verification', r => [r.false, others]))
+    rows.push(metric(group, 'False referral rate', hasV6 ? 'Other messages routed as purchase' : 'Other messages sent for verification', r => [r.false, others]))
   }
   if (purchases) {
     changes.push(comparison('Purchase recall', candidate.captured / purchases, base.captured / purchases, true))
@@ -168,7 +198,7 @@ function refresh() {
     } else {
       changes.push(comparison('Missed purchases', candidate.missed, base.missed))
     }
-    rows.push(metric(group, 'Purchase recall', 'Purchases sent for verification',
+    rows.push(metric(group, 'Purchase recall', hasV6 ? 'Purchases routed as purchase' : 'Purchases sent for verification',
       r => [r.captured, purchases, ' · ' + number(r.missed) + ' missed']))
   }
   if (purchases && others) {
@@ -190,6 +220,18 @@ function refresh() {
   $('caption').textContent = 'Purchase thresholds · ' + compared().map(k => names[k] + ' ' + threshold(k)).join(' · ')
 }
 
+function liveLayers(p) {
+  return Object.entries(tasks).map(([task, title]) => {
+    const decision = p ? (p[task] ? 'Yes' : 'No') : '—'
+    const score = p ? p[task + 'Score'] : null
+    const limit = models.v6[task].cutoff
+    const note = task === 'event' ? 'A completed purchase by the user' : 'Enough evidence for verification'
+    return '<div><span class="model">' + title + '</span><strong class="decision">' + decision +
+      '</strong><small>' + note + '</small>' + bar(score, limit) + '<small>Score ' + percent(score) +
+      ' &nbsp; / &nbsp; Cutoff ' + cutoff(limit) + '</small></div>'
+  }).join('')
+}
+
 function test() {
   const text = $('phrase').value.trim()
   const predictions = text ? displayOrder.map(k => classifyMessage[k](text)) : []
@@ -198,9 +240,11 @@ function test() {
     const decision = p ? labels[p.decision] : '—'
     const score = p ? p.scores[0] : null
     const best = p ? 'Top label · ' + labels[p.label] + ' ' + percent(Math.max(...p.scores)) : 'Waiting for input'
-    return '<div class="output ' + k + '">' + badge(k) + '<strong class="decision">' + decision +
+    const card = badge(k) + '<strong class="decision">' + decision +
       '</strong><small>' + best + '</small>' + bar(score, models[k].cutoff) +
-      '<small>Purchase ' + percent(score) + ' &nbsp; / &nbsp; Cutoff ' + threshold(k) + '</small></div>'
+      '<small>Purchase ' + percent(score) + ' &nbsp; / &nbsp; Cutoff ' + threshold(k) + '</small>'
+    const body = k === 'v6' ? '<div>' + card + '</div>' + liveLayers(p) : card
+    return '<div class="output ' + k + '">' + body + '</div>'
   }).join('')
   $('scores').hidden = !text
   const headings = displayOrder.map(k => '<th scope="col">' + names[k].replace(/ (.*)/, ' <span>$1</span>') + '</th>')
@@ -230,12 +274,26 @@ function init() {
     $('compare-note').textContent = 'Compare precision and recall with the 98–99% goal on mixed sets. Routing accuracy measures the purchase decision. Intent accuracy checks the highest of ten scores before thresholds. Differences between rates use percentage points (pp).'
     $('limits').textContent = 'Only the V5 blind test was unseen during this round. All three blind tests are synthetic. Public and synthetic benchmarks cannot establish performance on real users’ messages. The subsets overlap the larger sets.'
   }
+  if (hasV6) {
+    document.body.classList.add('v6-lab')
+    $('v6-source').hidden = false
+    sets.priorAll[0] = 'All tests before V5'
+    sets.priorIntents = ['Intent tests before V5', 'The four mixed sets with full intent labels from the tests before V5.']
+    sets.validation[1] = 'Separate synthetic messages used to choose the V5 combination and cutoff. Development results are excluded from test totals.'
+    sets.layeredDev = ['V6 development', 'These messages helped select V6 weights and thresholds. They are excluded from all test results.']
+    $('intro').textContent = 'Compare purchase routing across ten models. V6 also checks whether the user made a purchase and whether the details qualify for verification. No expense is recorded.'
+    $('legend').textContent = 'The white line marks each cutoff. V6 shows its intent decision, purchase recognition and verification eligibility separately. All other bars show the purchase intent score.'
+    $('finding').textContent = 'V6 can recognize a completed purchase even if the message needs clarification. Verification eligibility requires a recognized purchase, a single numeric amount candidate and enough supporting detail. The ledger still needs to validate the details.'
+    $('referrals').textContent = 'The comparison uses each model’s purchase intent threshold. A false referral counts a nonpurchase routed as a purchase. A miss counts a purchase routed elsewhere. The two additional V6 decisions have their own labels and thresholds.'
+    $('compare-note').textContent = 'Routing accuracy checks the purchase decision. Intent accuracy checks the highest of ten scores before thresholds. Differences between rates use percentage points (pp). Choose the V6 blind or development set to see the two additional decisions.'
+    $('limits').textContent = 'Only the V6 blind test was unseen for this round. All four blind tests are synthetic. These results cannot establish performance on real users’ messages. Subsets overlap the larger sets.'
+  }
   for (const k of arms) {
     $('candidate').add(new Option(names[k], k))
     $('reference').add(new Option(names[k], k))
   }
-  $('candidate').value = hasV5 ? 'v5' : hasSubmission ? 'independent' : 'v4'
-  $('reference').value = hasSubmission ? 'v4b' : 'combined'
+  $('candidate').value = hasV6 ? 'v6' : hasV5 ? 'v5' : hasSubmission ? 'independent' : 'v4'
+  $('reference').value = hasV6 ? 'v5' : hasSubmission ? 'v4b' : 'combined'
   for (const [key, [title]] of Object.entries(sets)) {
     const [p, n] = sizes(measurements[key].v4)
     $('group').add(new Option(title + ' · ' + number(p + n), key))

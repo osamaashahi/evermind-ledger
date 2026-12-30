@@ -1,0 +1,113 @@
+{
+  "challenger": {
+    "cutoff": 0.41,
+    "weight": 0.25
+  },
+  "floor": 87,
+  "selected": {
+    "cutoff": 0.52,
+    "weight": 0.0
+  },
+  "trials": [
+    {
+      "config": {
+        "cutoff": 0.52,
+        "weight": 0.0
+      },
+      "rank": [
+        0,
+        5,
+        -87
+      ],
+      "stats": {
+        "captured": 87,
+        "false": 5,
+        "held": 246,
+        "missed": 6,
+        "precision": 0.9456521739130435,
+        "recall": 0.9354838709677419,
+        "routingAccuracy": 0.9680232558139535
+      }
+    },
+    {
+      "config": {
+        "cutoff": 0.41,
+        "weight": 0.25
+      },
+      "rank": [
+        0,
+        6,
+        -88
+      ],
+      "stats": {
+        "captured": 88,
+        "false": 6,
+        "held": 245,
+        "missed": 5,
+        "precision": 0.9361702127659575,
+        "recall": 0.946236559139785,
+        "routingAccuracy": 0.9680232558139535
+      }
+    },
+    {
+      "config": {
+        "cutoff": 0.26,
+        "weight": 0.5
+      },
+      "rank": [
+        0,
+        7,
+        -89
+      ],
+      "stats": {
+        "captured": 89,
+        "false": 7,
+        "held": 244,
+        "missed": 4,
+        "precision": 0.9270833333333334,
+        "recall": 0.956989247311828,
+        "routingAccuracy": 0.9680232558139535
+      }
+    },
+    {
+      "config": {
+        "cutoff": 0.14,
+        "weight": 0.75
+      },
+      "rank": [
+        0,
+        7,
+        -89
+      ],
+      "stats": {
+        "captured": 89,
+        "false": 7,
+        "held": 244,
+        "missed": 4,
+        "precision": 0.9270833333333334,
+        "recall": 0.956989247311828,
+        "routingAccuracy": 0.9680232558139535
+      }
+    },
+    {
+      "config": {
+        "cutoff": 0.05,
+        "weight": 1.0
+      },
+      "rank": [
+        0,
+        7,
+        -89
+      ],
+      "stats": {
+        "captured": 89,
+        "false": 7,
+        "held": 244,
+        "missed": 4,
+        "precision": 0.9270833333333334,
+        "recall": 0.956989247311828,
+        "routingAccuracy": 0.9680232558139535
+      }
+    }
+  ]
+}
