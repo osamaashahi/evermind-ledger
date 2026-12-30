@@ -19,3 +19,9 @@ Freeze the models and cutoffs in Git before scoring the evaluation data. Compare
 ### Additional check before opening V6 results
 
 The old benchmark only labels the original task. Give two isolated AI reviewers the shuffled text of the 144 Mac fixtures and three earlier blind samples (1,277 messages). Withhold the source names, original labels, all predictions and new test. Each reviewer independently labels expense occurrence and eligibility for verification. Keep both ratings and report performance against each reviewer, counting every disagreement. Measure agreement as a check on the definitions. Neither review can affect training, model choice or the primary blind test.
+
+## Follow-up protocol after opening V6
+
+The original blind results showed 96 of 104 eligible expenses and 16 false eligibility decisions. Try one separate V6B study of verification eligibility. The 437 examples are now known and cannot be used for model choice. Keep V6, its event and intent decisions, the numerical condition and all previous scores unchanged. Add one conditional model for whether the stated amount and item are sufficient. Train on earlier eligible training inputs and new fictional contrast pairs about uncertainty, shares, referents and multiple actions. Never train on past tests or use their predictions to choose the blend.
+
+Reserve another blind writing task before scoring the follow-up. Reuse the 344 development cases for selection. Require at least 87 eligible transactions recovered, then minimize false eligibility decisions, then maximize recall. Also report a comparison on the new sample at the original V6 settings. Compare the original and revised readiness measures against both earlier reviewers as well. Changes on previously opened examples are diagnostic. Only the new test can measure this follow-up on unseen language. This is the last model selection round in this study.
