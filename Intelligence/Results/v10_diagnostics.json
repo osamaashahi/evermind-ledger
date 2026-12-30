@@ -1,0 +1,1062 @@
+{
+  "coverage": {
+    "blind": {
+      "items": 244,
+      "ready": 130,
+      "v10": {
+        "skipped": 0,
+        "skippedReady": 0
+      },
+      "v9": {
+        "skipped": 16,
+        "skippedReady": 0
+      }
+    },
+    "dev": {
+      "items": 61,
+      "ready": 5,
+      "v10": {
+        "skipped": 1,
+        "skippedReady": 0
+      },
+      "v9": {
+        "skipped": 7,
+        "skippedReady": 0
+      }
+    },
+    "priorPublicTraining": {
+      "items": 389,
+      "ready": 82,
+      "v10": {
+        "skipped": 14,
+        "skippedReady": 5
+      },
+      "v9": {
+        "skipped": 44,
+        "skippedReady": 5
+      }
+    },
+    "public": {
+      "items": 101,
+      "ready": 12,
+      "v10": {
+        "skipped": 4,
+        "skippedReady": 0
+      },
+      "v9": {
+        "skipped": 19,
+        "skippedReady": 0
+      }
+    },
+    "train": {
+      "items": 327,
+      "ready": 25,
+      "v10": {
+        "skipped": 16,
+        "skippedReady": 1
+      },
+      "v9": {
+        "skipped": 58,
+        "skippedReady": 1
+      }
+    }
+  },
+  "groups": {
+    "blind10": {
+      "control10": {
+        "eligibleWithCorrectAmount": 121,
+        "errorIds": [
+          "V10B0020",
+          "V10B0037",
+          "V10B0042",
+          "V10B0049",
+          "V10B0057",
+          "V10B0074",
+          "V10B0081",
+          "V10B0104",
+          "V10B0108",
+          "V10B0114",
+          "V10B0122",
+          "V10B0165",
+          "V10B0169",
+          "V10B0175",
+          "V10B0176",
+          "V10B0181",
+          "V10B0206",
+          "V10B0210",
+          "V10B0212",
+          "V10B0218",
+          "V10B0219",
+          "V10B0225",
+          "V10B0263",
+          "V10B0267",
+          "V10B0274",
+          "V10B0276",
+          "V10B0283",
+          "V10B0306",
+          "V10B0310",
+          "V10B0313",
+          "V10B0332",
+          "V10B0334",
+          "V10B0350",
+          "V10B0392",
+          "V10B0415",
+          "V10B0423"
+        ],
+        "ineligibleProposals": {
+          "correction": 1,
+          "missing_item": 4,
+          "missing_price": 1,
+          "other_payer": 1,
+          "quote": 2,
+          "share": 2
+        },
+        "missed": {
+          "confidence": 1,
+          "event": 5,
+          "missingOrShared": 2,
+          "unsupportedNotation": 1,
+          "wrong_item": 16
+        },
+        "proposalsWithoutPersonalAmount": 7
+      },
+      "control9": {
+        "eligibleWithCorrectAmount": 118,
+        "errorIds": [
+          "V10B0013",
+          "V10B0042",
+          "V10B0057",
+          "V10B0064",
+          "V10B0074",
+          "V10B0081",
+          "V10B0100",
+          "V10B0108",
+          "V10B0114",
+          "V10B0122",
+          "V10B0146",
+          "V10B0165",
+          "V10B0169",
+          "V10B0172",
+          "V10B0181",
+          "V10B0194",
+          "V10B0212",
+          "V10B0218",
+          "V10B0225",
+          "V10B0240",
+          "V10B0250",
+          "V10B0259",
+          "V10B0263",
+          "V10B0267",
+          "V10B0274",
+          "V10B0276",
+          "V10B0280",
+          "V10B0290",
+          "V10B0292",
+          "V10B0306",
+          "V10B0310",
+          "V10B0323",
+          "V10B0326",
+          "V10B0358",
+          "V10B0392"
+        ],
+        "ineligibleProposals": {
+          "denial": 1,
+          "missing_item": 2,
+          "missing_price": 3,
+          "other": 1,
+          "other_payer": 1,
+          "refund": 1,
+          "share": 1
+        },
+        "missed": {
+          "confidence": 1,
+          "event": 5,
+          "missingOrShared": 5,
+          "unsupportedNotation": 1,
+          "wrong_item": 13
+        },
+        "proposalsWithoutPersonalAmount": 8
+      },
+      "neural10": {
+        "eligibleWithCorrectAmount": 120,
+        "errorIds": [
+          "V10B0013",
+          "V10B0035",
+          "V10B0037",
+          "V10B0042",
+          "V10B0057",
+          "V10B0059",
+          "V10B0074",
+          "V10B0081",
+          "V10B0085",
+          "V10B0114",
+          "V10B0121",
+          "V10B0122",
+          "V10B0165",
+          "V10B0176",
+          "V10B0181",
+          "V10B0191",
+          "V10B0206",
+          "V10B0210",
+          "V10B0212",
+          "V10B0218",
+          "V10B0219",
+          "V10B0263",
+          "V10B0267",
+          "V10B0274",
+          "V10B0276",
+          "V10B0283",
+          "V10B0290",
+          "V10B0306",
+          "V10B0307",
+          "V10B0310",
+          "V10B0334",
+          "V10B0350",
+          "V10B0388",
+          "V10B0395",
+          "V10B0408",
+          "V10B0416",
+          "V10B0423"
+        ],
+        "ineligibleProposals": {
+          "correction": 1,
+          "estimate": 2,
+          "missing_item": 3,
+          "missing_price": 1,
+          "other_payer": 1,
+          "quote": 2,
+          "share": 3
+        },
+        "missed": {
+          "confidence": 2,
+          "event": 5,
+          "missingOrShared": 2,
+          "unsupportedNotation": 1,
+          "wrong_item": 14
+        },
+        "proposalsWithoutPersonalAmount": 10
+      },
+      "neural9": {
+        "eligibleWithCorrectAmount": 117,
+        "errorIds": [
+          "V10B0020",
+          "V10B0042",
+          "V10B0049",
+          "V10B0057",
+          "V10B0064",
+          "V10B0074",
+          "V10B0081",
+          "V10B0108",
+          "V10B0114",
+          "V10B0122",
+          "V10B0150",
+          "V10B0158",
+          "V10B0165",
+          "V10B0169",
+          "V10B0172",
+          "V10B0176",
+          "V10B0181",
+          "V10B0212",
+          "V10B0218",
+          "V10B0219",
+          "V10B0225",
+          "V10B0250",
+          "V10B0259",
+          "V10B0263",
+          "V10B0267",
+          "V10B0274",
+          "V10B0276",
+          "V10B0280",
+          "V10B0292",
+          "V10B0306",
+          "V10B0307",
+          "V10B0310",
+          "V10B0313",
+          "V10B0323",
+          "V10B0326",
+          "V10B0350",
+          "V10B0395",
+          "V10B0421"
+        ],
+        "ineligibleProposals": {
+          "correction": 1,
+          "missing_item": 4,
+          "missing_price": 3,
+          "other": 1,
+          "other_payer": 1,
+          "quote": 1,
+          "refund": 1,
+          "share": 1
+        },
+        "missed": {
+          "confidence": 1,
+          "event": 9,
+          "missingOrShared": 2,
+          "unsupportedNotation": 1,
+          "wrong_item": 12
+        },
+        "proposalsWithoutPersonalAmount": 9
+      },
+      "v10": {
+        "eligibleWithCorrectAmount": 119,
+        "errorIds": [
+          "V10B0013",
+          "V10B0035",
+          "V10B0037",
+          "V10B0042",
+          "V10B0057",
+          "V10B0074",
+          "V10B0081",
+          "V10B0108",
+          "V10B0114",
+          "V10B0121",
+          "V10B0122",
+          "V10B0165",
+          "V10B0176",
+          "V10B0181",
+          "V10B0210",
+          "V10B0212",
+          "V10B0218",
+          "V10B0219",
+          "V10B0263",
+          "V10B0267",
+          "V10B0274",
+          "V10B0276",
+          "V10B0290",
+          "V10B0306",
+          "V10B0307",
+          "V10B0310",
+          "V10B0313",
+          "V10B0326",
+          "V10B0350",
+          "V10B0388",
+          "V10B0423"
+        ],
+        "ineligibleProposals": {
+          "estimate": 1,
+          "missing_item": 3,
+          "missing_price": 1,
+          "other_payer": 1,
+          "quote": 1,
+          "share": 3
+        },
+        "missed": {
+          "confidence": 3,
+          "event": 5,
+          "missingOrShared": 2,
+          "unsupportedNotation": 1,
+          "wrong_item": 10
+        },
+        "proposalsWithoutPersonalAmount": 7
+      },
+      "v7": {
+        "eligibleWithCorrectAmount": 115,
+        "errorIds": [
+          "V10B0013",
+          "V10B0020",
+          "V10B0022",
+          "V10B0042",
+          "V10B0049",
+          "V10B0057",
+          "V10B0059",
+          "V10B0074",
+          "V10B0076",
+          "V10B0081",
+          "V10B0100",
+          "V10B0108",
+          "V10B0114",
+          "V10B0121",
+          "V10B0126",
+          "V10B0146",
+          "V10B0171",
+          "V10B0172",
+          "V10B0176",
+          "V10B0191",
+          "V10B0210",
+          "V10B0212",
+          "V10B0214",
+          "V10B0225",
+          "V10B0259",
+          "V10B0274",
+          "V10B0276",
+          "V10B0277",
+          "V10B0284",
+          "V10B0289",
+          "V10B0290",
+          "V10B0292",
+          "V10B0306",
+          "V10B0313",
+          "V10B0350",
+          "V10B0374",
+          "V10B0392",
+          "V10B0408",
+          "V10B0415"
+        ],
+        "ineligibleProposals": {
+          "estimate": 2,
+          "missing_item": 4,
+          "missing_price": 2,
+          "other": 1,
+          "quote": 1,
+          "rate": 1,
+          "refund": 1,
+          "share": 1
+        },
+        "missed": {
+          "confidence": 7,
+          "event": 3,
+          "missingOrShared": 5,
+          "wrong_item": 11
+        },
+        "proposalsWithoutPersonalAmount": 9
+      },
+      "v8": {
+        "eligibleWithCorrectAmount": 125,
+        "errorIds": [
+          "V10B0013",
+          "V10B0020",
+          "V10B0022",
+          "V10B0042",
+          "V10B0057",
+          "V10B0074",
+          "V10B0081",
+          "V10B0114",
+          "V10B0154",
+          "V10B0172",
+          "V10B0176",
+          "V10B0206",
+          "V10B0212",
+          "V10B0259",
+          "V10B0274",
+          "V10B0276",
+          "V10B0306",
+          "V10B0313",
+          "V10B0323",
+          "V10B0388"
+        ],
+        "ineligibleProposals": {
+          "correction": 1,
+          "missing_item": 2,
+          "missing_price": 3,
+          "quote": 1,
+          "rate": 1,
+          "refund": 1,
+          "share": 2
+        },
+        "missed": {
+          "confidence": 2,
+          "event": 3,
+          "wrong_item": 4
+        },
+        "proposalsWithoutPersonalAmount": 9
+      },
+      "v9": {
+        "eligibleWithCorrectAmount": 120,
+        "errorIds": [
+          "V10B0020",
+          "V10B0042",
+          "V10B0057",
+          "V10B0074",
+          "V10B0081",
+          "V10B0108",
+          "V10B0114",
+          "V10B0122",
+          "V10B0165",
+          "V10B0169",
+          "V10B0172",
+          "V10B0176",
+          "V10B0181",
+          "V10B0210",
+          "V10B0212",
+          "V10B0218",
+          "V10B0219",
+          "V10B0250",
+          "V10B0259",
+          "V10B0263",
+          "V10B0274",
+          "V10B0276",
+          "V10B0292",
+          "V10B0306",
+          "V10B0307",
+          "V10B0310",
+          "V10B0313",
+          "V10B0323",
+          "V10B0326",
+          "V10B0350"
+        ],
+        "ineligibleProposals": {
+          "missing_item": 3,
+          "missing_price": 3,
+          "other": 1,
+          "quote": 1,
+          "refund": 1,
+          "share": 1
+        },
+        "missed": {
+          "confidence": 2,
+          "event": 4,
+          "missingOrShared": 3,
+          "unsupportedNotation": 1,
+          "wrong_item": 10
+        },
+        "proposalsWithoutPersonalAmount": 7
+      }
+    },
+    "public10": {
+      "control10": {
+        "eligibleWithCorrectAmount": 8,
+        "errorIds": [
+          "V10T0042",
+          "V10T0203",
+          "V10T0204",
+          "V10T0265",
+          "V10T0274",
+          "V10T0375",
+          "V10T0484",
+          "V10P0023",
+          "V10P0031",
+          "V10P0039",
+          "V10P0047",
+          "V10P0051",
+          "V10P0052",
+          "V10P0070",
+          "V10P0165",
+          "V10P0172",
+          "V10P0209",
+          "V10P0213"
+        ],
+        "ineligibleProposals": {
+          "estimate": 1,
+          "missing_item": 1,
+          "missing_price": 7,
+          "other": 2,
+          "quote": 1
+        },
+        "missed": {
+          "event": 3,
+          "missingOrShared": 1,
+          "wrong_item": 2
+        },
+        "proposalsWithoutPersonalAmount": 11
+      },
+      "control9": {
+        "eligibleWithCorrectAmount": 5,
+        "errorIds": [
+          "V10T0042",
+          "V10T0203",
+          "V10T0204",
+          "V10T0274",
+          "V10T0463",
+          "V10T0484",
+          "V10P0014",
+          "V10P0023",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0165",
+          "V10P0172",
+          "V10P0176",
+          "V10P0181",
+          "V10P0209",
+          "V10P0374",
+          "V10P0380"
+        ],
+        "ineligibleProposals": {
+          "missing_price": 7,
+          "other": 1,
+          "plan": 1
+        },
+        "missed": {
+          "confidence": 2,
+          "event": 1,
+          "missingOrShared": 4,
+          "wrong_item": 2
+        },
+        "proposalsWithoutPersonalAmount": 9
+      },
+      "neural10": {
+        "eligibleWithCorrectAmount": 5,
+        "errorIds": [
+          "V10T0042",
+          "V10T0204",
+          "V10T0274",
+          "V10T0484",
+          "V10P0014",
+          "V10P0023",
+          "V10P0047",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0070",
+          "V10P0172",
+          "V10P0213",
+          "V10P0374",
+          "V10P0398"
+        ],
+        "ineligibleProposals": {
+          "estimate": 1,
+          "missing_price": 3,
+          "other": 1,
+          "question": 1,
+          "quote": 1
+        },
+        "missed": {
+          "event": 3,
+          "missingOrShared": 4,
+          "wrong_item": 1
+        },
+        "proposalsWithoutPersonalAmount": 7
+      },
+      "neural9": {
+        "eligibleWithCorrectAmount": 5,
+        "errorIds": [
+          "V10T0042",
+          "V10T0168",
+          "V10T0203",
+          "V10T0204",
+          "V10T0274",
+          "V10T0484",
+          "V10P0023",
+          "V10P0031",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0070",
+          "V10P0165",
+          "V10P0172",
+          "V10P0176",
+          "V10P0181",
+          "V10P0209",
+          "V10P0374"
+        ],
+        "ineligibleProposals": {
+          "missing_price": 7,
+          "other": 1,
+          "plan": 1,
+          "quote": 1
+        },
+        "missed": {
+          "confidence": 1,
+          "event": 3,
+          "missingOrShared": 3,
+          "wrong_item": 1
+        },
+        "proposalsWithoutPersonalAmount": 10
+      },
+      "v10": {
+        "eligibleWithCorrectAmount": 5,
+        "errorIds": [
+          "V10T0042",
+          "V10T0204",
+          "V10T0274",
+          "V10T0484",
+          "V10P0014",
+          "V10P0023",
+          "V10P0031",
+          "V10P0047",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0070",
+          "V10P0172",
+          "V10P0213",
+          "V10P0374",
+          "V10P0398"
+        ],
+        "ineligibleProposals": {
+          "estimate": 1,
+          "missing_price": 3,
+          "other": 1,
+          "question": 1,
+          "quote": 1
+        },
+        "missed": {
+          "event": 3,
+          "missingOrShared": 4,
+          "wrong_item": 2
+        },
+        "proposalsWithoutPersonalAmount": 7
+      },
+      "v7": {
+        "eligibleWithCorrectAmount": 1,
+        "errorIds": [
+          "V10T0042",
+          "V10T0080",
+          "V10T0204",
+          "V10T0265",
+          "V10T0274",
+          "V10T0484",
+          "V10P0014",
+          "V10P0023",
+          "V10P0030",
+          "V10P0031",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0063",
+          "V10P0108",
+          "V10P0112",
+          "V10P0165",
+          "V10P0176",
+          "V10P0181",
+          "V10P0209",
+          "V10P0374",
+          "V10P0380"
+        ],
+        "ineligibleProposals": {
+          "missing_item": 2,
+          "missing_price": 7,
+          "other": 1
+        },
+        "missed": {
+          "confidence": 2,
+          "event": 6,
+          "missingOrShared": 3,
+          "wrong_item": 1
+        },
+        "proposalsWithoutPersonalAmount": 9
+      },
+      "v8": {
+        "eligibleWithCorrectAmount": 4,
+        "errorIds": [
+          "V10T0042",
+          "V10T0060",
+          "V10T0080",
+          "V10T0204",
+          "V10T0265",
+          "V10T0274",
+          "V10T0484",
+          "V10P0023",
+          "V10P0030",
+          "V10P0031",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0063",
+          "V10P0108",
+          "V10P0112",
+          "V10P0124",
+          "V10P0165",
+          "V10P0172",
+          "V10P0176",
+          "V10P0181"
+        ],
+        "ineligibleProposals": {
+          "missing_item": 2,
+          "missing_price": 9,
+          "other": 1
+        },
+        "missed": {
+          "event": 7,
+          "missingOrShared": 1,
+          "wrong_item": 1
+        },
+        "proposalsWithoutPersonalAmount": 11
+      },
+      "v9": {
+        "eligibleWithCorrectAmount": 5,
+        "errorIds": [
+          "V10T0042",
+          "V10T0203",
+          "V10T0204",
+          "V10T0274",
+          "V10T0484",
+          "V10P0023",
+          "V10P0031",
+          "V10P0051",
+          "V10P0052",
+          "V10P0060",
+          "V10P0070",
+          "V10P0165",
+          "V10P0172",
+          "V10P0176",
+          "V10P0181",
+          "V10P0209",
+          "V10P0374"
+        ],
+        "ineligibleProposals": {
+          "missing_price": 7,
+          "other": 1,
+          "quote": 1
+        },
+        "missed": {
+          "confidence": 1,
+          "event": 4,
+          "missingOrShared": 2,
+          "wrong_item": 1
+        },
+        "proposalsWithoutPersonalAmount": 9
+      }
+    }
+  },
+  "publicBootstrap": {
+    "neural10Minuscontrol10": {
+      "authors": 195,
+      "difference95": {
+        "accuracy": [
+          -0.015000000000000013,
+          0.04761904761904767
+        ],
+        "f1": [
+          -0.31092436974789917,
+          0.2385057471264368
+        ],
+        "precision": [
+          -0.2222222222222222,
+          0.3173076923076923
+        ],
+        "recall": [
+          -0.5,
+          0.18181818181818177
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    },
+    "v10Minusneural10": {
+      "authors": 195,
+      "difference95": {
+        "accuracy": [
+          -0.014925373134328401,
+          0.0
+        ],
+        "f1": [
+          -0.2727272727272727,
+          0.0
+        ],
+        "precision": [
+          -0.2857142857142857,
+          0.0
+        ],
+        "recall": [
+          -0.3,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    },
+    "v10Minusv9": {
+      "authors": 195,
+      "difference95": {
+        "accuracy": [
+          -0.024390243902438935,
+          0.03398058252427183
+        ],
+        "f1": [
+          -0.24107142857142855,
+          0.08021390374331555
+        ],
+        "precision": [
+          -0.2517482517482517,
+          0.16666666666666669
+        ],
+        "recall": [
+          -0.2857142857142857,
+          0.0
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    }
+  },
+  "secondReading": {
+    "both": 9,
+    "disagreementIds": [
+      "V10P0014",
+      "V10P0031",
+      "V10P0063",
+      "V10P0380"
+    ],
+    "exactBoth": 8,
+    "primary": 12,
+    "secondary": 9,
+    "total": 207,
+    "versusSecondary": {
+      "control10": {
+        "accuracy": 0.8985507246376812,
+        "captured": 3,
+        "correct": 186,
+        "emitted": 20,
+        "f1": 0.20689655172413793,
+        "false": 17,
+        "held": 183,
+        "missed": 6,
+        "precision": 0.15,
+        "precisionWilson95": [
+          0.052369,
+          0.360419
+        ],
+        "recall": 0.3333333333333333,
+        "recallWilson95": [
+          0.120584,
+          0.645798
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 2
+      },
+      "control9": {
+        "accuracy": 0.9033816425120773,
+        "captured": 1,
+        "correct": 187,
+        "emitted": 14,
+        "f1": 0.08695652173913043,
+        "false": 13,
+        "held": 186,
+        "missed": 8,
+        "precision": 0.07142857142857142,
+        "precisionWilson95": [
+          0.012722,
+          0.314687
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 1
+      },
+      "neural10": {
+        "accuracy": 0.9130434782608695,
+        "captured": 1,
+        "correct": 189,
+        "emitted": 12,
+        "f1": 0.09523809523809523,
+        "false": 11,
+        "held": 188,
+        "missed": 8,
+        "precision": 0.08333333333333333,
+        "precisionWilson95": [
+          0.014865,
+          0.35388
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 1
+      },
+      "neural9": {
+        "accuracy": 0.9033816425120773,
+        "captured": 1,
+        "correct": 187,
+        "emitted": 15,
+        "f1": 0.08333333333333333,
+        "false": 14,
+        "held": 186,
+        "missed": 8,
+        "precision": 0.06666666666666667,
+        "precisionWilson95": [
+          0.011867,
+          0.298165
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 2
+      },
+      "v10": {
+        "accuracy": 0.9130434782608695,
+        "captured": 1,
+        "correct": 189,
+        "emitted": 12,
+        "f1": 0.09523809523809523,
+        "false": 11,
+        "held": 188,
+        "missed": 8,
+        "precision": 0.08333333333333333,
+        "precisionWilson95": [
+          0.014865,
+          0.35388
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 1
+      },
+      "v7": {
+        "accuracy": 0.9082125603864735,
+        "captured": 0,
+        "correct": 188,
+        "emitted": 11,
+        "f1": 0.0,
+        "false": 11,
+        "held": 188,
+        "missed": 9,
+        "precision": 0.0,
+        "precisionWilson95": [
+          0,
+          0.258833
+        ],
+        "recall": 0.0,
+        "recallWilson95": [
+          0,
+          0.299145
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 1
+      },
+      "v8": {
+        "accuracy": 0.8985507246376812,
+        "captured": 1,
+        "correct": 186,
+        "emitted": 16,
+        "f1": 0.08,
+        "false": 15,
+        "held": 185,
+        "missed": 8,
+        "precision": 0.0625,
+        "precisionWilson95": [
+          0.011119,
+          0.283287
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 2
+      },
+      "v9": {
+        "accuracy": 0.9082125603864735,
+        "captured": 1,
+        "correct": 188,
+        "emitted": 14,
+        "f1": 0.08695652173913043,
+        "false": 13,
+        "held": 187,
+        "missed": 8,
+        "precision": 0.07142857142857142,
+        "precisionWilson95": [
+          0.012722,
+          0.314687
+        ],
+        "recall": 0.1111111111111111,
+        "recallWilson95": [
+          0.019891,
+          0.435
+        ],
+        "required": 9,
+        "total": 207,
+        "wrong": 2
+      }
+    }
+  }
+}
