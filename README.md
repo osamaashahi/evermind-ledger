@@ -50,6 +50,8 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
+[V11 trains a joint transaction model and separate checker](Docs/IntentV11.md). On 3,182 fully labeled test messages V11 gave seven fewer false proposals and six fewer exact purchases than V9. V9 remains the exact-proposal benchmark. [Replay all 23 variants or try V11 offline](Intelligence/V11/README.md).
+
 [V10 learns numerical roles and item names with product numbers](Docs/IntentV10.md). Across 3,036 comparable messages, personal-payment F1 rose to 92.9% and item F1 to 83.7%, but exact proposal F1 slipped from 84.1% to 83.1%. V9 remains the benchmark. Both are offline research. [Reproduce the 19-way comparison and test English messages](Intelligence/V10/README.md).
 
 [V9 combines a trained neural extractor with independent verification](Docs/IntentV9.md). Across 2,418 fully labeled test messages, 539 of 631 proposals were exactly correct. On the new public test the model produced only 16 correct proposals out of 30. This research model stays outside the app. [Reproduce the comparison and try V9 offline](Intelligence/V9/README.md).
