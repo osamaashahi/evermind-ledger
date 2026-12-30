@@ -1,0 +1,100 @@
+{
+  "assignment": "ab28ad117f0e82889aeef79cfe8c53ce7f57dae01d76adc2fefb85e6275ffe14",
+  "folds": [
+    {
+      "fold": 0,
+      "held": 5021,
+      "heldSha256": "c350524b644b5912ef7b7ad747f0c6c43e8a403c5852bb6cacc73935a95fc114",
+      "scores": "efcf76c0b1153251148baf300c8e7cc0f158c6e1466a4e53f7dd7e3b127753c6",
+      "seeds": [
+        {
+          "model": "6c16959d41b2d1b90629ccd8e952b36a38718bac04cd603bbc7bde10e3a0f639",
+          "seed": 1103
+        },
+        {
+          "model": "de66a67966727453e2465e570457849436fc004dadd72e21d1392c00048f0ced",
+          "seed": 1123
+        }
+      ],
+      "train": 20081,
+      "trainSha256": "157ce420be46e176403d29253bf14c5e45e4eba0469df87f6f2c35ca62f77781",
+      "vocabularySha256": "1d37baad475f58398dc1201cfe2a23a9242a54c72cc62e2429124331134d3e38"
+    },
+    {
+      "fold": 1,
+      "held": 5021,
+      "heldSha256": "9433ab55bedc17a4cc70c6660f04af5a72479fa6589fcb7223a74ef6601b6dd2",
+      "scores": "1c5db4e766dfbbeddf568bd585f46e9c13788a3c3bc6fc6467012d671994a863",
+      "seeds": [
+        {
+          "model": "0a382561f14a00b3bfb146977a15b53f66d3bbdc2a76f491dcf4e94073320eac",
+          "seed": 1103
+        },
+        {
+          "model": "a702efe674aa5ba53ebf706eb28d8a20ff7438d4ca96c8729fb69c46a84c81bc",
+          "seed": 1123
+        }
+      ],
+      "train": 20081,
+      "trainSha256": "224a7d6c8d68ca3d8376edf2165df2dc0883916257f82ede6b8eff7327da65ca",
+      "vocabularySha256": "e407aa17abb8e3d949bc8b20203e613a804042508a00ab76b065bd8a4ef5b40b"
+    },
+    {
+      "fold": 2,
+      "held": 5020,
+      "heldSha256": "4307db8ed2e62d81f4008e18752e02d0d9f8bfb6bc1a4aeda96b1a7d142a9e9f",
+      "scores": "9fd8261ecdf3f0404298b75f777bc6e94ee006752457157ac282067cf59aaf18",
+      "seeds": [
+        {
+          "model": "d5b3b3b883adb982ecc978e7ba61df8e58ed1ae1b220c462a80e449dcda7e8cd",
+          "seed": 1103
+        },
+        {
+          "model": "7e78f8254308272068980c4ccf02b7f535cde8e66860639b7be081ed7b0d233e",
+          "seed": 1123
+        }
+      ],
+      "train": 20082,
+      "trainSha256": "1764cf4df8f30d70f086b1f8c6fd62ddfd23f7fb75499d07066f6f322d247834",
+      "vocabularySha256": "d3109836a3b93b1f84493b6e05030a40e361a9660811b82d1e1168ec0bd94a28"
+    },
+    {
+      "fold": 3,
+      "held": 5020,
+      "heldSha256": "143a7acf6fc7e2449eeca3b9f2f8fe61d77b4f8a46603419f975a158b7b22356",
+      "scores": "f43f8d3b8ecedbe493062d582b417a7ea829a9b0650ebd8f79fe7c6c8bace5cc",
+      "seeds": [
+        {
+          "model": "cb88a90f77a7c9ee2fffd5033cd8a7e2ae5164e8278bce8ac5e074f203159058",
+          "seed": 1103
+        },
+        {
+          "model": "5663b1279466579449c20c2e319bafdf7d6558401303ab42db8d1c1d07221ff1",
+          "seed": 1123
+        }
+      ],
+      "train": 20082,
+      "trainSha256": "935125926cfa138a285accf67dcd1a1e464443af4c371daff4f8df7d126bf096",
+      "vocabularySha256": "4a8e76dc0a690f05ec10feaa7230628a0a1cee2e05fb865a5598944f939fbecc"
+    },
+    {
+      "fold": 4,
+      "held": 5020,
+      "heldSha256": "29603c58f12ebbcc48efd8220f79674831d3bea45cf98cc8927d7a9fc9af6f0a",
+      "scores": "63a5ea0ef9029cd04f864b45f0305a5d034c5719ab01ddf80ed3403ce1edcba1",
+      "seeds": [
+        {
+          "model": "38e39cef9b49447a280e387003cfb662428ae56e3d915d19044ec79eb8f89f86",
+          "seed": 1103
+        },
+        {
+          "model": "1d2ffa9b748533862ce27af5402e20703723fe5b35b91442df34f1745160a2ac",
+          "seed": 1123
+        }
+      ],
+      "train": 20082,
+      "trainSha256": "9940935373f1b676f6722af48669042207d3b024b1a4cb9ca0a14201d849563c",
+      "vocabularySha256": "1667a14aada5464b07d06a5c1788f72b459dca6a00fd17e59c9b1c2507d462bf"
+    }
+  ]
+}
