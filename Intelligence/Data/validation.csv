@@ -1,0 +1,201 @@
+id,label,text
+V001,plan,"Haven't paid the sitter yet, I owe her 72."
+V002,clarify,Paid €95 a night for the hotel on my trip.
+V003,correction,Scratch the museum admission from yesterday's expenses.
+V004,refund,£22 refund for the delayed ferry landed this morning
+V005,correction,Forgot the tip on the pasta bill. Add $6 to that entry.
+V006,question,Where'd my cash go over the weekend?
+V007,refund,I took those tight shoes back and got cash for them.
+V008,other,Moved $54 from checking into savings over lunch.
+V009,other_payer,"that keyboard was a gift, my brother paid for it"
+V010,quote,Breakfast wraps are $6.45 at the kiosk now.
+V011,other_payer,Mia bought me breakfast on the way in.
+V012,correction,"actually i paid the babysitter cash, change the payment method"
+V013,refund,supermarket credited me 3.20 for the missing yoghurt
+V014,correction,"Move the $140 for my glasses from clothes to health, please."
+V015,correction,"That fuel receipt belongs on Friday, not today."
+V016,question,Have I ever spent over $100 in a single trip to the hardware store?
+V017,other_payer,My in-laws treated us to a night at the theatre.
+V018,clarify,Log my rent payment and delete the last taxi ride.
+V019,purchase,My annual cloud backup just renewed for $59.99.
+V020,refund,the laundromat owner gave me back the coins the machine ate
+V021,question,What do I usually pay for babysitting?
+V022,plan,Planning to leave a $10 tip.
+V023,refund,My lunch reimbursement from work came through today.
+V024,denial,library card was free so i paid nothing
+V025,quote,"Just checked, seed trays are half price at £3."
+V026,other_payer,"Neighbour bought the seeds for our shared garden, his treat."
+V027,purchase,groceries 43.70
+V028,question,coffee total for yesterday?
+V029,denial,Cancelled the dog walker before she came out. No charge.
+V030,purchase,"I treated Lou to dinner, $63 including tax."
+V031,clarify,"Bought two towels, my note just says 7 and I forget if that's each."
+V032,other,My breakfast meeting starts at 6.45.
+V033,quote,The front desk quoted me 35 extra for late checkout
+V034,other,Sold my old rug online and pocketed forty bucks.
+V035,question,how much did i drop on breakfast this week
+V036,quote,Lunch special on the board says $13 with a drink.
+V037,purchase,Picked up my prescription for eight bucks yesterday.
+V038,question,Am I spending more on trains than on buses lately?
+V039,question,Add up my pharmacy purchases for the year so far.
+V040,refund,The festival was rained out and my ticket money's back in my account.
+V041,denial,Turned off auto renew before they could bill me.
+V042,denial,I decided against getting the keyboard after all.
+V043,refund,Received a prorated refund of $11 from the internet provider.
+V044,other_payer,The seller covered the shipping costs.
+V045,refund,My insurer paid me back for the prescription.
+V046,denial,tried to buy crisps but the vending machine rejected my coins
+V047,purchase,I tipped the piano mover a tenner
+V048,plan,my backup plan renews for 60 next tuesday
+V049,denial,Never went through with the watch purchase.
+V050,clarify,Got three wraps for $6 each or maybe that was for all three.
+V051,correction,Could you merge those two moving expenses into one?
+V052,correction,"Edit the note on that $19 print order to say ""party invites""."
+V053,denial,"Nope, I didn't leave a tip."
+V054,plan,I'm thinking of replacing my headphones when I get paid.
+V055,quote,Single fare to Brighton starts at £11.
+V056,question,What did the dog's last round of shots cost me?
+V057,other,i got a 4 percent raise 🎉
+V058,purchase,"granola, $4"
+V059,plan,putting baby wipes on my shopping list
+V060,denial,I never placed that order for new tyres.
+V061,denial,We cancelled the kayak rental in time to avoid a charge.
+V062,purchase,Can you log the $29 I paid for overnight shipping?
+V063,other,How do I make a monthly budget?
+V064,refund,cafe gave me my four bucks back
+V065,refund,Got store credit for returning the broken planter.
+V066,correction,get rid of that duplicate supermarket entry
+V067,quote,Apparently a flu shot runs $27 there.
+V068,correction,Change the wrap I logged this morning to $5.45.
+V069,other_payer,Our tour guide bought us cold drinks out of her own pocket.
+V070,clarify,Filled my car's tank at $3.79 a gallon.
+V071,clarify,add the usual amount for that thing
+V072,question,How many times did I order takeout in June?
+V073,plan,gonna grab a wrap after the gym
+V074,denial,"No rent payment went out, the direct debit failed."
+V075,question,Did I already record the $90 I spent on concert tickets?
+V076,purchase,my bank took out the $12 account fee this morning
+V077,question,What was my most expensive lunch in May?
+V078,other_payer,My boss used her own card to pay for the petrol.
+V079,refund,The airline gave me a full refund on the baggage fee.
+V080,quote,"There's a sticker on the windscreen saying $8,900 or best offer."
+V081,denial,"Skipped breakfast, didn't buy a thing."
+V082,other_payer,the wedding couple covered our hotel room as a thank you
+V083,purchase,grabbed a breakfast wrap for $6.45 on the way in
+V084,plan,Once my shift ends I'm heading out to buy a fishing licence.
+V085,refund,They refunded the shipping but kept the handling fee.
+V086,clarify,"We split a $54 cab ride, I covered a bit more than my friend."
+V087,plan,Need to buy a gift before the bridal shower Saturday.
+V088,other_payer,Our sponsor paid the tournament entry fees for the whole team.
+V089,denial,The bank waived the fee before it hit my account.
+V090,question,"How much have I spent eating out, excluding work trips?"
+V091,quote,"The seller wants $325 for the bike, helmet included."
+V092,quote,Looks like the ad-free version of the app costs $5 a month.
+V093,clarify,I paid for a parcel and got a refund on a different order.
+V094,quote,That flat upstairs is advertised at 1450 a month.
+V095,denial,"Didn't spend anything at the fair today, just looked around."
+V096,other_payer,Lee bought the kids ice creams with his own money.
+V097,clarify,Paid the locksmith £35 an hour.
+V098,other,I've got 23 dollars left in my wallet.
+V099,purchase,At lunch I spent $14 on soup and $3 on a roll.
+V100,correction,"The keyboard was $64, not $46. Fix that please"
+V101,plan,Should I buy a return ticket or get two singles?
+V102,correction,undo my last entry
+V103,clarify,"Bought some tiles, $24 a box, lost count of the boxes."
+V104,other,How much caffeine is in a double espresso?
+V105,denial,Tap failed twice at the car wash so I drove off.
+V106,quote,four bucks for a tiny coffee according to the menu 😳
+V107,plan,Still owe $38 for fuel on the garage account.
+V108,refund,Returned the faulty keyboard for a full refund.
+V109,purchase,"Just put £18.50 of petrol in the car, paid at the pump."
+V110,other,"Set a timer for the dryer, 35 minutes."
+V111,other,Lou sent me $100 for my birthday.
+V112,refund,Hotel just put $35 back on my Visa for the checkout mixup.
+V113,clarify,Shared a studio with two friends and paid my share of the $500.
+V114,correction,my airport taxi expense should be in euros
+V115,correction,"Rename ""post office"" to ""passport photos"" in my log."
+V116,clarify,19.99 or 18.99
+V117,quote,The locksmith reckons it'll be about £85 for parts.
+V118,denial,Didn't end up paying for late checkout.
+V119,purchase,Spent €80 altogether on train tickets for us.
+V120,purchase,Dropped 110 at the garden centre 🌱
+V121,question,Can you pull up my last grocery run?
+V122,plan,I'll pay the locksmith when he finishes tomorrow.
+V123,question,What share of my pay went to childcare in March?
+V124,quote,"Dinner for two would run about €90 at that place, says the review."
+V125,other_payer,My aunt bought everyone's train tickets for Christmas.
+V126,other_payer,The client hosted us at the match and paid for all the tickets.
+V127,question,Show me my art supplies expenses since September.
+V128,clarify,"I got the blender for 30 or 40, receipt's faded."
+V129,other,Can you remind me what time the interview starts?
+V130,denial,Booking the yoga class timed out before it could take my money.
+V131,purchase,That late checkout cost me another $35.
+V132,plan,If I order tonight I'll spring for the faster shipping.
+V133,clarify,I paid one of those fees we talked about.
+V134,correction,Split my garden centre receipt into $30 for tools and $80 for plants.
+V135,plan,got a parking ticket for 45 to pay by friday
+V136,other_payer,coffee was on Jules ☕
+V137,quote,saw oat milk for 2.99 at the market
+V138,denial,Nearly bought a vintage coat but left empty handed.
+V139,denial,Walked past my usual coffee spot without stopping for once.
+V140,correction,Knock $10 off the total I gave you for the cake.
+V141,other,What's my bank's routing number?
+V142,question,"I forget, what day did I pay rent?"
+V143,clarify,"I paid either 46 or 64 for the oil change, can't remember which."
+V144,correction,"I entered the pottery class twice, keep just the one from Sunday."
+V145,refund,Bank refunded last month's account fee.
+V146,other,Any tips for getting a toddler to sleep?
+V147,other,I just moved $1250 into my retirement account.
+V148,clarify,two coffees 8
+V149,question,Can you check which charity donations I've logged this year?
+V150,other,I earned $72 babysitting this weekend.
+V151,other_payer,My scholarship fund paid the landlord directly this month.
+V152,purchase,Paid 32 quid to get the lock changed.
+V153,plan,On the fence about spending $40 on that rug.
+V154,plan,I'd take Lou out for dinner if I had a bit more cash.
+V155,question,list the stuff i bought on our camping trip
+V156,other,Can you send me a recipe that uses up all this yoghurt?
+V157,clarify,I paid part of a $120 dinner bill and Lou paid the rest.
+V158,purchase,bought a rug at the flea market. forty in cash
+V159,purchase,I paid the sitter $72 by card
+V160,other,Train leaves from platform 11.
+V161,plan,I have a $17 copay due at my next visit.
+V162,refund,The piano teacher sent me back the $15 I overpaid.
+V163,denial,left the groceries at the till when my card got declined
+V164,refund,The plumber refunded the callout charge to my card.
+V165,other,sold a painting for $260 today!
+V166,refund,The cinema reversed the duplicate charge and the money's back.
+V167,plan,Might buy that keyboard if he'll take fifty.
+V168,other_payer,Insurance paid the pharmacy in full.
+V169,other,"Paycheck just landed, $1840 after tax!"
+V170,other_payer,Sam spent $40 of his own money on a game for his console.
+V171,denial,I put the rug back on the shelf.
+V172,other,The weather looks good for Sunday.
+V173,plan,I'll chip in $20 for our office leaving present.
+V174,other_payer,Work picked up the tab for my safety boots.
+V175,question,did i pay for express shipping twice
+V176,quote,The vet estimates $180 to get the cat's teeth cleaned.
+V177,quote,That old comic is going for $300 online!
+V178,quote,The tailor gave me an estimate of 25 bucks to hem those jeans.
+V179,clarify,picked up a few seed packets at a dollar each
+V180,purchase,"$1.25 for the dryer and $2 for detergent, both out of my pocket"
+V181,correction,"Correction, the name of the bakery on that entry is Pat's."
+V182,correction,Restore the towing fee I just deleted.
+V183,quote,A day pass for the climbing wall is only eight dollars for students.
+V184,plan,Saving my last fiver for a coffee later.
+V185,correction,Mark my stationery purchase as a business expense.
+V186,quote,The sign at the pump reads 149.9p a litre.
+V187,question,when did i last get charged by the gym
+V188,refund,Lou reimbursed me for the printer ink I bought for the club.
+V189,other_payer,Dad paid the full cost of my driving test as a graduation gift.
+V190,clarify,Paid £11 per person to get our group into the aquarium.
+V191,plan,Rent's due on the first and it's still outstanding.
+V192,correction,Shift the rent payment back a month in the ledger.
+V193,other,Took 50 out of the ATM.
+V194,purchase,Went ahead and paid next month's rent early.
+V195,clarify,i bought apples at 2.50 a pound
+V196,other_payer,I went to dinner but Lou insisted on paying for the lot.
+V197,purchase,I caved and bought that used keyboard
+V198,other_payer,Landlord paid the locksmith himself.
+V199,quote,Driving lessons around here are roughly £36 an hour.
+V200,refund,Got $68 back for the cracked phone case.

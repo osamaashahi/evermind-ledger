@@ -1,0 +1,301 @@
+id,label,text
+L001,purchase,bought {item} for ${amount}
+L002,purchase,I spent {amount} on {item} today
+L003,purchase,{item} {amount}
+L004,purchase,Just paid {amount} at {shop}.
+L005,purchase,I got my {item} at {shop} for {amount} bucks
+L006,purchase,Bought some {item} on the walk home
+L007,purchase,{shop} ran my card for ${amount} and the payment went through
+L008,purchase,Out of my own pocket I paid {amount} for {item}
+L009,purchase,Paid cash for {item} this morning.
+L010,purchase,"{shop} haul, spent {amount}"
+L011,purchase,{item} came to {amount} at checkout and I paid up
+L012,purchase,"grabbed {item} for ${amount}, paid by debit"
+L013,purchase,So yesterday I ended up buying {item} after all.
+L014,purchase,"I spent ${amount} at {shop}, then I bought {item} for ${amount}"
+L015,purchase,I covered {name}'s {item} for {amount}
+L016,purchase,"Treated myself to {item}, spent {amount}."
+L017,purchase,{item} from {shop} — I paid {amount} total
+L018,purchase,i went ahead n bought {item}
+L019,purchase,There went another ${amount} of mine on {item}
+L020,purchase,Bought {item} as a gift for {name}.
+L021,purchase,Paid for the {item} with my card at {shop}
+L022,purchase,"I shelled out {amount} bucks for {item}, ouch"
+L023,purchase,paid {amount} for {item} and another {amount} for {item}
+L024,purchase,My purchase at {shop} went through for {amount}.
+L025,purchase,"yep, bought the {item} already"
+L026,purchase,At lunch I dropped ${amount} on {item}
+L027,purchase,"{item}, ${amount} out of my pocket"
+L028,purchase,Made a purchase at {shop} earlier
+L029,purchase,I ordered {item} online and paid {amount} including delivery
+L030,purchase,"bought {item} yesterday, {amount} all in"
+L031,question,How much have I spent on {item} lately?
+L032,question,my total at {shop} this month?
+L033,question,Did I buy {item} yesterday
+L034,question,When did I last pay for {item}?
+L035,question,Show me what I've spent at {shop}.
+L036,question,Did my purchase of {item} come to more than ${amount}?
+L037,question,what did i pay for {item} again
+L038,question,Where did I buy {item} last time?
+L039,question,List my {shop} purchases from last week
+L040,question,Any payments of {amount} in my history?
+L041,question,Who did I pay ${amount} to this morning?
+L042,question,did the {item} i bought make it into my log
+L043,question,Find the last time I spent {amount} at {shop}
+L044,question,How often do I shop at {shop}?
+L045,question,what's the most I've ever paid for {item}
+L046,question,Remind me how much I spent buying {item} for {name}.
+L047,question,Have I spent more on {item} this month than last?
+L048,question,Pull up my latest charge from {shop}
+L049,question,do you see {amount} for {item} anywhere in my expenses?
+L050,question,Which day was that {shop} payment on?
+L051,question,Total up my spending on {item} since payday
+L052,question,How much of my budget went to {shop}?
+L053,question,can i see everything I bought for more than {amount} bucks
+L054,question,Did I pay cash for the {item} from {shop}?
+L055,question,How many times have I bought {item} this year?
+L056,question,"Check my receipts for {item}, what was the average I paid?"
+L057,question,My biggest expense at {shop} so far?
+L058,question,was it {amount} I spent on {item} or am I off
+L059,question,Break down last month's spending at {shop} by day
+L060,question,What else did I buy when I got {item} on Friday?
+L061,correction,Change my last purchase to {amount}
+L062,correction,oops make that ${amount}
+L063,correction,Undo the {shop} entry.
+L064,correction,"I meant {item}, fix the description please"
+L065,correction,remove yesterday's {item} from my log
+L066,correction,"That ${amount} payment is in there twice, delete the duplicate"
+L067,correction,"Actually, I paid {amount} for {item}, can you correct the total?"
+L068,correction,Put {shop} as the store on that last expense
+L069,correction,Scratch the {item} entry
+L070,correction,Move my {shop} payment to last Friday
+L071,correction,"the amount's wrong on {item}, should be {amount}"
+L072,correction,"I typed {amount} by mistake, undo that"
+L073,correction,Replace the item on my last receipt with {item}
+L074,correction,Can you mark that {shop} charge as paid in cash?
+L075,correction,no no change the price to {amount}
+L076,correction,Drop the last thing I logged for {name}
+L077,correction,"My last order was from {shop} actually, update it"
+L078,correction,Backdate my purchase of {item} to yesterday please
+L079,correction,Take {amount} off the total I just gave you
+L080,correction,"I left out the tip, add {amount} to that entry"
+L081,correction,Edit that ${amount} expense and label it {item}.
+L082,correction,revert my last change to the {shop} receipt
+L083,correction,"There's a typo in my log, the item should say {item}"
+L084,correction,Cancel the entry I just made for {amount}
+L085,correction,"fix the date on {item}, that was Monday"
+L086,correction,I gave you the wrong store for {item}. Use {shop}.
+L087,correction,Merge those duplicate {shop} records
+L088,correction,switch the category on my ${amount} payment to gifts
+L089,correction,"Oops I included delivery twice, lower the last charge by ${amount}"
+L090,correction,Forget what I just logged about {item}
+L091,quote,{shop} lists {item} at ${amount}
+L092,quote,The price tag on the {item} says {amount}.
+L093,quote,Saw {item} for {amount} on my way in
+L094,quote,Looks like {item} would cost about ${amount}
+L095,quote,{name} reckons it's about {amount} bucks for {item}
+L096,quote,{item} on sale at {shop} for {amount} today
+L097,quote,I got a quote of {amount} for {item}
+L098,quote,They're asking ${amount} for {item} now!
+L099,quote,price check came back at {amount} for {item}
+L100,quote,{amount} is the advertised price for {item}
+L101,quote,"Just window shopping, spotted {item} at {amount}"
+L102,quote,"According to the flyer, {item} should be {amount}"
+L103,quote,my guess for the price of {item} is around {amount}
+L104,quote,"{shop} has a deal on {item}, only ${amount}"
+L105,quote,I looked up {item} online and the cheapest price was {amount}
+L106,quote,{item} went up to {amount} at the store
+L107,quote,The shelf label reads {amount} for {item}.
+L108,quote,Apparently {amount} gets you {item} at {shop}
+L109,quote,You can usually get {item} for {amount} around here
+L110,quote,heard {shop} charges {amount} for {item}
+L111,quote,I was quoted {amount} including tax.
+L112,quote,That ad for {item} says prices start at {amount}
+L113,quote,"saw the sticker, {amount} for {item} lol"
+L114,quote,The estimate from {shop} came in at ${amount}
+L115,quote,{name} says the going rate for {item} is {amount}
+L116,quote,I figure {item} would set me back {amount} or so
+L117,quote,Current online price for {item} is {amount}
+L118,quote,The cashier told me it was {amount} before tax for {item}
+L119,quote,There's a sign up at {shop} offering {item} for {amount}
+L120,quote,{amount} bucks for {item} is what they're quoting me
+L121,plan,I'm going to buy {item} tomorrow
+L122,plan,Need to pay {shop} ${amount} by Friday
+L123,plan,I've got {item} on my shopping list
+L124,plan,I'll spend {amount} on {item} when I get paid
+L125,plan,maybe i'll pick up {item} later
+L126,plan,Remind me to buy {item} at {shop}
+L127,plan,I still owe {name} {amount} for {item}
+L128,plan,thinking of spending ${amount} at {shop}
+L129,plan,I'd buy {item} if the price dropped to {amount}
+L130,plan,{amount} for {item} is due next week
+L131,plan,"Haven't paid for the {item} yet, settling up tonight"
+L132,plan,Saving up to get {item}
+L133,plan,my plan is to put {amount} toward {item} this weekend
+L134,plan,What if I spent {amount} on {item}?
+L135,plan,gotta swing by {shop} for {item} after work
+L136,plan,The bill from {shop} is sitting here unpaid
+L137,plan,I might order {item} for {amount} bucks
+L138,plan,Next time I'm out I'll get {item} for {name}
+L139,plan,Set aside {amount} for me to spend at {shop}
+L140,plan,{shop} will charge me {amount} when the order ships
+L141,plan,About to pay ${amount} for {item}
+L142,plan,"{item} in my cart, gonna check out later"
+L143,plan,Once {name} gets here I'm buying {item}
+L144,plan,I've got a bill for ${amount} to pay before the weekend
+L145,plan,need {item} from the store tomorrow
+L146,plan,I'm budgeting {amount} to buy {item} for the trip
+L147,plan,My balance due at {shop} is {amount}.
+L148,plan,Considering a trip to {shop} to buy {item}
+L149,plan,I promised to cover {name}'s {item} next week
+L150,plan,"Planning a {shop} order, hoping to keep it under ${amount}"
+L151,other_payer,{name} bought me {item}
+L152,other_payer,My brother paid {amount} for the {item}.
+L153,other_payer,"{item} from {shop}, a treat from {name}"
+L154,other_payer,The whole {shop} bill was on {name}
+L155,other_payer,my friend covered it all at {shop}
+L156,other_payer,{name} spent {amount} on {item} yesterday
+L157,other_payer,I picked out {item} and Dad paid
+L158,other_payer,Work paid for my ${amount} purchase up front
+L159,other_payer,"{amount} for {item}, my partner paid the lot"
+L160,other_payer,Someone bought {item} for me as a gift
+L161,other_payer,{name} took care of the check at {shop}
+L162,other_payer,{item} came to {amount} and my aunt insisted on paying
+L163,other_payer,"paid by {name}, the entire ${amount}"
+L164,other_payer,My boss treated us to {item} today.
+L165,other_payer,the company paid {shop} directly for my {item}
+L166,other_payer,"That ${amount} charge went on my sister's card, her treat"
+L167,other_payer,{name} got the {item} with their own money
+L168,other_payer,Who paid for the {item}? {name} did.
+L169,other_payer,I let my cousin buy me {item} this time
+L170,other_payer,{shop} trip was all on Mom today
+L171,other_payer,"Lucky me, {name} picked up the whole tab"
+L172,other_payer,Dad paid cash for {item} this morning
+L173,other_payer,{name} ordered {item} for everyone and covered the cost
+L174,other_payer,A neighbor gifted me {item} they bought at {shop}
+L175,other_payer,The rest of us just watched while {name} paid the bill.
+L176,other_payer,"Free to me, my roommate bought the {item}"
+L177,other_payer,My parents paid for my {item} as a birthday present
+L178,other_payer,{amount} out of {name}'s pocket for {item}
+L179,other_payer,It was {name} who paid the cashier at {shop}
+L180,other_payer,"a friend shelled out {amount} bucks for my {item}, such a nice gift"
+L181,refund,Got ${amount} back for the {item}
+L182,refund,{shop} refunded my card today.
+L183,refund,I returned the {item} yesterday
+L184,refund,{name} paid me back {amount} for {item}
+L185,refund,The ${amount} refund finally landed in my account
+L186,refund,They took the {item} back and gave me store credit
+L187,refund,Work reimbursed me for my purchase at {shop}
+L188,refund,"sent {item} back, money's in"
+L189,refund,My card was credited {amount} for the return
+L190,refund,I got a partial refund of {amount} from {shop}
+L191,refund,{item} went back to the store this morning.
+L192,refund,The cashier handed me {amount} back after I returned {item}
+L193,refund,my employer covered that expense by paying me back {amount}
+L194,refund,{shop} reversed the charge and I have my money back
+L195,refund,Just got reimbursed for {item} by {name}
+L196,refund,Got a credit of ${amount} for that overcharge at {shop}
+L197,refund,Took the {item} back for a full refund
+L198,refund,My refund from {shop} cleared overnight
+L199,refund,{amount} returned to me for the cancelled order
+L200,refund,i got my money back on the {item} at last
+L201,refund,The duplicate payment of {amount} was refunded
+L202,refund,Got the return processed at {shop} today
+L203,refund,They cancelled my order for {item} and refunded me in full
+L204,refund,{name} just paid me back for their share of the {shop} bill
+L205,refund,"Money from returning {item} showed up today, {amount}"
+L206,refund,My bank put the disputed ${amount} charge back into my account
+L207,refund,Dropped off my return and {shop} issued a refund
+L208,refund,{amount} bucks back on my debit card for {item}
+L209,refund,{shop} gave me a price adjustment and refunded the difference
+L210,refund,I was out {amount} for {item} until the reimbursement came through today
+L211,denial,I didn't buy {item}
+L212,denial,card declined at {shop}
+L213,denial,"Never paid the {amount} for {item}, walked away"
+L214,denial,I put the {item} back on the shelf and left without paying for anything
+L215,denial,The ${amount} transaction failed.
+L216,denial,"Left {shop} empty handed, spent nothing"
+L217,denial,nope didn't buy {item} yesterday after all
+L218,denial,Cancelled my {shop} order before they charged me
+L219,denial,Almost bought {item} for {amount} but changed my mind
+L220,denial,{item}? I passed.
+L221,denial,Payment of {amount} at {shop} wouldn't go through
+L222,denial,I skipped buying {item} today
+L223,denial,My bank blocked the ${amount} purchase
+L224,denial,was gonna get {item} but i bailed at checkout
+L225,denial,I never spent a penny at {shop}
+L226,denial,They were out of {item} so I bought nothing
+L227,denial,"No purchase, the {shop} site crashed before I could pay"
+L228,denial,Decided against spending ${amount} on {item}
+L229,denial,my card got rejected when I tried to buy {item}
+L230,denial,"I didn't actually pay for the {item}, I just left the store empty-handed"
+L231,denial,Cancelled the payment to {shop} before it went through
+L232,denial,{amount} for {item} was too much so I said no
+L233,denial,"the order for {item} failed, no charge"
+L234,denial,I looked around {shop} without buying anything
+L235,denial,{shop} voided the sale before I paid
+L236,denial,Tried to spend {amount} but the machine wouldn't take my card
+L237,denial,In the end I went home without buying {item}
+L238,denial,{name} talked me out of buying {item}
+L239,denial,"Nothing went through, even that ${amount} payment failed"
+L240,denial,I emptied my cart at {shop} without checking out
+L241,clarify,{amount} for that earlier thing
+L242,clarify,"Those numbers were {count} and {amount}, dunno which was which"
+L243,clarify,{count} x {item} {amount}
+L244,clarify,"Bought {item}, bag count {count}, {amount} each or maybe total"
+L245,clarify,I paid {amount} for that thing
+L246,clarify,"{item} qty {count}, price {amount}"
+L247,clarify,Got {item} at {amount} per pack
+L248,clarify,We split the ${amount} tab at {shop}
+L249,clarify,"{item} {amount} each, bought some"
+L250,clarify,"I paid for mine and {name} paid for theirs, {amount} for {item}"
+L251,clarify,Bought {item} and made a return on the same trip
+L252,clarify,pack of {item} x{count} at ${amount}
+L253,clarify,That was {amount} I think
+L254,clarify,Bought {item} for {amount} per box
+L255,clarify,"{name} and I went halves on {item}, {amount}"
+L256,clarify,I paid {amount} toward {item} and still owe the rest
+L257,clarify,Paid {amount} a case for {item} today
+L258,clarify,{item} x {count}
+L259,clarify,I paid some of the {shop} bill and {name} covered the rest
+L260,clarify,{amount} on the usual
+L261,clarify,"Bought {item} at {amount} a bag, can't remember how many"
+L262,clarify,"{item}, qty {count} at ${amount} per unit, paid by card"
+L263,clarify,Was {amount} the total or the price each for my {item}?
+L264,clarify,I spent {amount} at {shop} then got a refund for part of it
+L265,clarify,"We bought {item} together, can't tell if {amount} was my share or the total"
+L266,clarify,"{amount} for the other thing, you know"
+L267,clarify,I paid for {item} and I'll buy more tomorrow
+L268,clarify,"{item} cost us {amount}, split it somehow"
+L269,clarify,"got some {item}, boxes x{count}, {amount} bucks maybe each"
+L270,clarify,"Can't remember who paid the {amount} at {shop}, me or {name}"
+L271,other,"My paycheck came in, ${amount}"
+L272,other,Sent {amount} to {name} as a birthday gift
+L273,other,What time does {shop} close today?
+L274,other,Why does everyone keep talking about {item}?
+L275,other,move {amount} from checking to savings
+L276,other,{name} called me earlier
+L277,other,Does {shop} have {item} in stock?
+L278,other,I earned {amount} in tips last night
+L279,other,I withdrew {amount} from the machine this morning
+L280,other,how do you spell {name}
+L281,other,My account balance is {amount}
+L282,other,The bus goes right past {shop}
+L283,other,I sold my old bike for ${amount}
+L284,other,Can you send {name} my address?
+L285,other,I left my {item} in the kitchen
+L286,other,Deposited {amount} in cash at the bank
+L287,other,I work at {shop} on weekends
+L288,other,What's the going price for {item} these days?
+L289,other,Loaned {name} {amount} until payday
+L290,other,Where's the nearest {shop}?
+L291,other,I found {amount} bucks in my coat pocket
+L292,other,{name} says hi btw
+L293,other,My savings earned {amount} in interest
+L294,other,Do you have any coupons for {item}?
+L295,other,got a bonus of {amount} at work
+L296,other,I transferred {amount} between my own accounts
+L297,other,Remind me to call {name} after lunch
+L298,other,Any idea how to store {item}?
+L299,other,I won ${amount} in the raffle
+L300,other,{shop} has a new logo and i kinda like it

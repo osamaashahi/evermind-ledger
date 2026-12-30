@@ -1,0 +1,241 @@
+id,label,text
+T001,denial,Turns out I didn't spend a cent on parking
+T002,denial,"Cab got cancelled, no charge"
+T003,plan,car insurance comes out on the 12th next month
+T004,other,sold my old bike for 140
+T005,correction,Actually that cab ride was on Friday
+T006,refund,money's back in my account from the train cancellation
+T007,refund,took that $80 jacket back to the mall
+T008,correction,Can u undo adding the phone case?
+T009,quote,the guy at the stand said he'd do $40 for the lot
+T010,quote,uber's showing me 22 to get home
+T011,other,set an alarm for 7
+T012,clarify,€27
+T013,correction,"the plumber bill i logged is off by $5, add that on"
+T014,other,move 200 to my savings account
+T015,other_payer,coach bought the team ice cream
+T016,plan,if the bonus comes through I'm getting a new laptop
+T017,clarify,"$180 or $108 for the hotel, can't remember"
+T018,quote,saw those shoes for £65 online
+T019,quote,"found a deal on a hotel, $89 a night"
+T020,purchase,Just paid $37.86 at the pump
+T021,correction,my coffee was $4.05 not $4.50
+T022,quote,apparently the ferry is free on Sundays
+T023,question,How many times have I paid the sitter this week?
+T024,other_payer,"Luis got us both coffee, his treat"
+T025,clarify,got 2 tacos $6
+T026,quote,ugh the price tag says 120
+T027,purchase,"ugh, dropped 120 quid on new tires"
+T028,denial,Cancelled my order before they charged me
+T029,refund,got reimbursd for mileage at work
+T030,other_payer,"I got a free ride home, Nana paid for it"
+T031,plan,Need to pay the dentist $95
+T032,correction,drop the duplicate train fare
+T033,other,what's 15% of 48
+T034,correction,undo
+T035,other,transferred money from checking to joint account
+T036,question,Wht did i pay to get the car fixed again
+T037,plan,might order takeout later
+T038,denial,Didn't end up buying the jacket
+T039,refund,my food was cold so they refunded half
+T040,refund,Refund hit my card for the cancelled show
+T041,purchase,my gym just charged me 44 for april
+T042,question,Any drugstore purchases after the 15th?
+T043,other,can you switch to dark mode
+T044,refund,Max paid me back for his concert ticket
+T045,plan,tomorow i'll pay the sitter
+T046,correction,back out what i just added
+T047,other,where did i leave my wallet
+T048,clarify,"two for five, grabbed a few"
+T049,refund,insurance reimbursed me for the eye exam
+T050,other,"thanks, thats all"
+T051,clarify,"we went halves on lunch, 16"
+T052,correction,erase my 6 dollar snack from this morning
+T053,clarify,bought a couple of shirts for 25 bucks
+T054,other_payer,the sponsor paid for everyone's drinks
+T055,clarify,paid for that thing again
+T056,quote,looks like a bike lock would run me about $30
+T057,question,what's the last thing i bought
+T058,other_payer,my boyfriend paid the whole bill 😊
+T059,refund,They refunded the delivery fee but kept the rest
+T060,refund,returned the blender this afternoon
+T061,clarify,paid 15 for it
+T062,other,can we meet at the coffee shop at 4?
+T063,purchase,i covered dinner last night ($64.20)
+T064,question,Where's most of my money been going lately?
+T065,denial,nope i didnt buy anything at the market
+T066,clarify,"Got the car cleaned for 20, or was it 30?"
+T067,correction,"Leave the coffee, get rid of the muffin entry"
+T068,correction,"I didn't pay for parking, remove it from my list"
+T069,clarify,bought a hat and returned the scarf
+T070,plan,i'll pick up groceries on my way back
+T071,clarify,i bought groceries and Chris covered the gas
+T072,purchase,Paid the dog walker today
+T073,plan,rent 1450 due tomorrow
+T074,quote,Plumber reckons it'll cost around 300
+T075,correction,Switch my last entry from credit to cash
+T076,correction,"wrong amount for the haircut, make it ₹400"
+T077,purchase,I paid 450 rupees for a haircut this morning
+T078,other_payer,Roommate bought the dish soap this time
+T079,purchase,Went ahead and bought the $35 ticket after all
+T080,correction,undo that edit please
+T081,other,worked an extra 3 hours today
+T082,denial,"wasn't me, i didn't make that $90 purchase"
+T083,refund,gas station just put the duplicate payment back in my account
+T084,clarify,i got some apples at $2 a pound
+T085,clarify,add the usual amount for that place
+T086,other_payer,brother shelled out 50 for his haircut
+T087,refund,$7 from the coffee shop got credited back today
+T088,purchase,"£18.90 for the train home, paid cash"
+T089,refund,the airline finally refunded me!
+T090,purchase,I bought a bike lock
+T091,other,Lost my train ticket :(
+T092,other,how do i export this to a spreadsheet?
+T093,question,List everything I paid for in cash yesterday
+T094,clarify,Paid the sitter $18 an hour
+T095,refund,"Sent the boots back, got a full refund"
+T096,other,mum gave me £25 for graduation
+T097,other_payer,Sam paid $14 for my ticket as a birthday gift
+T098,other,just withdrew 60 from the atm
+T099,denial,the bank blocked my purchase
+T100,refund,finally got my security deposit back
+T101,other,Interest earned this month $3.06
+T102,denial,almost bought a new phone but talked myself out of it
+T103,purchase,paid rent 1450 yesterday
+T104,other,please change the currency to euros
+T105,denial,my $20 payment failed
+T106,question,did i pay the dentist yet
+T107,quote,the bakery wants 6 bucks for a croissant now
+T108,denial,decided against getting takeout
+T109,denial,Transaction unsuccessful. No funds taken.
+T110,refund,they gave me store credit when i took the bag back
+T111,question,Can you find that $14 charge from Tuesday?
+T112,denial,i passed on the £45 scarf
+T113,clarify,3 coffees 12
+T114,plan,The 28 dollar water bill is still unpaid
+T115,denial,no coffee purchase today
+T116,plan,remind me to get cat litter after work
+T117,question,when did my gym fee last come out?
+T118,quote,Bus fare's a dollar less than the subway here
+T119,denial,left the shoes in my cart and closed the app
+T120,question,did I already log my coffee
+T121,other_payer,my cousin paid the cabbie in cash
+T122,quote,€9.99 a month is the advertised rate
+T123,purchase,just grabbed a burrito on my way in
+T124,denial,never ordered pizza after all
+T125,question,How much went on takeout in March
+T126,correction,take the $10 tip off my restaurant entry
+T127,refund,Sam sent me the $9 he owed for pizza
+T128,question,was that uber home more than $20?
+T129,plan,my gym's charging me $44 next Friday
+T130,clarify,spent 33 at the store and need to pay rent tonight
+T131,refund,dentist sent me a check for the overpayment
+T132,clarify,5 x sandwiches £7
+T133,refund,the taxi app gave me 5 bucks back for the detour
+T134,other_payer,The $63 charge went on my wife's card
+T135,correction,rename 'market' to 'farmers market' on that purchase
+T136,question,total for groceries last weekend
+T137,correction,Oops delete the last one
+T138,quote,theres a $15 cover at the door tonight
+T139,other,made $82 in tips last night
+T140,plan,I'll take a cab if it starts raining
+T141,question,biggest expense in 2024?
+T142,correction,move the pharmacy charge to health
+T143,refund,the hotel reversed that extra charge
+T144,plan,owe the garage another $240 for parts
+T145,clarify,"Bought notebooks, $4 each"
+T146,plan,gotta book my flights soon
+T147,purchase,"Got lunch for my sister and me, $26 total"
+T148,quote,Got a quote for $820 to fix the roof
+T149,purchase,Finally got that jacket! Paid 70 after the discount
+T150,purchase,spent 9 on flowers and 12 on a vase
+T151,quote,New menu says $14 for the burger
+T152,question,am i spending more on food than last summer
+T153,purchase,put a $5 tip on my card
+T154,refund,my boss reimbursed me 18.60 for lunch
+T155,correction,I typed 77 for gas. Should be 47.
+T156,quote,35 bucks for an oil change? That's what their sign says
+T157,plan,going to cover dinner for everyone tonight
+T158,plan,once i get paid im buying a decent chair
+T159,quote,that jacket is down to 70!
+T160,clarify,they charged me for one of those
+T161,correction,Merge those two grocery entries
+T162,refund,returned my headphones for cash
+T163,correction,delte the burger i put in twice
+T164,other_payer,work covered my train fare
+T165,quote,"A haircut in Tokyo can cost over 5,000 yen"
+T166,clarify,42.50
+T167,purchase,Made the $89 payment for my piano lesson
+T168,plan,I'm about to spend £60 on concert merch
+T169,purchase,"ordered takeout, paid 23.14 incl delivery"
+T170,clarify,bought gas at 3.45 a gallon
+T171,denial,card declined at the grocery store
+T172,question,have I spent over 300 since payday?
+T173,other,budget for food this month is 300
+T174,plan,I have $16 left to pay on my tab
+T175,refund,$24.95 back on my debit card for that app
+T176,question,Add up my train fares since Monday pls
+T177,purchase,Snacks at the game — $16.75
+T178,other,lent my flatmate 20 quid
+T179,other,checking balance is $502.18
+T180,plan,"havent paid for the class yet, need to send 90"
+T181,plan,Should I splurge on that $150 coat?
+T182,other,sent my sister $40 for her birthday
+T183,other_payer,Boss took us out for lunch on his card
+T184,purchase,boughht a phone charger for 11 bucks
+T185,denial,tried to get a ticket but it sold out before checkout
+T186,correction,"the shoes were 80 total, pls update"
+T187,denial,i spent exactly zero this weekend
+T188,other,how much do I have in the bank?
+T189,quote,"Just checked, train tickets start at 19"
+T190,quote,the shop quoted me 48 plus tax for a new screen
+T191,other_payer,that round was on Drew
+T192,other_payer,someone ahead of me paid for my order!
+T193,correction,change yesterday’s lunch to dinner
+T194,quote,delivery fee on the checkout page is $8.50
+T195,denial,I walked out empty handed lol
+T196,correction,put that one under work expenses instead
+T197,question,show me last night's charges
+T198,other_payer,the bride covered our hotel
+T199,other_payer,my friend insisted on paying for parking
+T200,quote,"Est. cost of the move is about $1,600"
+T201,purchase,"Filled the tank for €51, not bad"
+T202,refund,"just got a partial refund on my order, £11"
+T203,question,what did i spend today?
+T204,clarify,took the whole family to the fair at $9 per person
+T205,denial,we skipped the $12 movie
+T206,other_payer,our host bought all the groceries
+T207,plan,i want to buy some noise cancelling headphones
+T208,other_payer,"$85 for the flowers, my sister picked up the tab"
+T209,other_payer,Dinner was on megan tonight
+T210,denial,bus pass payment got rejected again
+T211,question,how often did I order pizza this month?
+T212,question,what do i usually spend a day on lunch
+T213,correction,"Can you fix rent? It's 1540, digits got flipped"
+T214,purchase,"groceries $82, parking $3"
+T215,other,paycheck hit today!
+T216,plan,thinking of buying the $35 ticket
+T217,other,my phone's at 12%
+T218,denial,tap to pay didn't work so i left the snacks
+T219,clarify,my share of the cab was either 8 or 10
+T220,denial,"False alarm, I never paid for that"
+T221,other_payer,Library covered the cost of the workshop for us
+T222,other_payer,"mums treat, she paid for the pizza"
+T223,quote,gas is 3.69 a gallon down the road
+T224,refund,got my $32 back for those jeans
+T225,purchase,Yesterday I got a $13 cab and spent $8 at the bakery
+T226,purchase,Picked up my prescription. Cost me $6
+T227,other_payer,our landlord paid the plumber directly
+T228,purchase,coffee 4.50
+T229,other_payer,my dad paid for the oil change
+T230,other_payer,Nina got the check. She said it's on her
+T231,denial,"the checkout timed out, nothing went through"
+T232,plan,we're gonna get lunch there this weekend
+T233,question,How much was that jacket I ended up buying?
+T234,question,How much did we shell out on our trip to Denver?
+T235,quote,saw strawberries going for 3 a basket
+T236,quote,they charge extra for oat milk here
+T237,question,Pull up the receipt I logged for the sofa
+T238,plan,would buy those boots if they were under 80
+T239,clarify,split a $90 dinner with Jo
+T240,plan,Planning on a $30 bunch of flowers for Mom

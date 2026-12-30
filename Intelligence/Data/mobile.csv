@@ -1,0 +1,261 @@
+id,label,text
+M001,purchase,grabbed insoles $12
+M002,purchase,haircut came to 38 w tip
+M003,purchase,🛼 rink admission 8 bucks paid
+M004,purchase,got a case for my tablet 19.99
+M005,purchase,Just paid the dog groomer ninety dollars.
+M006,purchase,paid 4 quid at left luggage
+M007,purchase,ramen 13 gyoza 6
+M008,purchase,spent $27 on potting mix
+M009,purchase,thrifted a raincoat for 11
+M010,purchase,bought the game pass £7.49
+M011,purchase,dmv took 46 for my renewal
+M012,purchase,sunscrean $9.80 🌞
+M013,purchase,out $64 for a toe 😭 *tow
+M014,purchase,i covered the whole tab at joes $72
+M015,purchase,"€3,50 for my tram ride paid cash"
+M016,purchase,splurged on a hammock $45 lol
+M017,purchase,they charged my card 16.50 for wifi
+M018,purchase,new laces 5 bucks
+M019,purchase,vending machine earbuds cost me 10
+M020,purchase,just paid $18 for curry delivery
+M021,purchase,$32 went on a bike tuneup
+M022,purchase,pedicrue done 25
+M023,purchase,i spent fourteen dollars and fifty cents on postage
+M024,purchase,"picked up dog treats for $6, poop bags $4"
+M025,purchase,parking meter ate my last $2
+M026,purchase,topped off the tank $51.03
+M027,question,whats my total so far today
+M028,question,how much went to uber eats in may
+M029,question,did i log the optician bill
+M030,question,last time i paid for parking?
+M031,question,show ydays charges pls
+M032,question,where'd all my money go this wk 😩
+M033,question,which month was rent highest
+M034,question,did i spend more on gas or tolls
+M035,question,how much did my tattoo end up costing
+M036,question,pull up my last few target runs
+M037,question,anything over $200 since friday
+M038,question,how many takeouts this month
+M039,question,find what i spent at the pier
+M040,question,am i past 60 on snacks yet
+M041,question,When did the gym last charge me?
+M042,question,can i get a breakdown for jan
+M043,question,how mutch have i spent abroad
+M044,question,biggest spend this weekend??
+M045,question,what day did i buy my glasses
+M046,question,r there any duplicate entries
+M047,question,total up what ive paid in fees
+M048,question,do i have anything logged under pets
+M049,question,avg daily spend last wk
+M050,question,did i spend less on my last trip
+M051,question,read me back my last expense
+M052,question,was that $35 cab in there already
+M053,correction,undo last
+M054,correction,whoops change lunch to 17
+M055,correction,please take the mower off my list
+M056,correction,rent was 980 not 890
+M057,correction,that was friday's fare move it back a day
+M058,correction,delete my last 2 logs
+M059,correction,fix the typo on the pub charge its fox den
+M060,correction,make the museum ticket entry $8 instead
+M061,correction,scratch that last expense
+M062,correction,my bad the blanket was actually 29.50
+M063,correction,put last night's pizza under dining out
+M064,correction,remove one of those identical $4 tolls
+M065,correction,the smoothie i logged should be in pounds
+M066,correction,edit yesterday's fuel cost down to 42
+M067,correction,wait add a dollar tip to the haircut entry
+M068,correction,swap the date on that vet bill to mar 7
+M069,correction,nvm undo that 🙃
+M070,correction,relabel that amazon one as supplies
+M071,correction,no i meant sixteen for the gloves
+M072,correction,get rid of my test entry pls
+M073,correction,change the train tix from cash to card
+M074,correction,logged a zero too many on the dentist bill fix it
+M075,correction,wrong store on that one its aldi
+M076,correction,combine my two entries for brunch
+M077,correction,knock 5 off what i put for laundry
+M078,correction,Go back and correct the taxi to twenty four dollars.
+M079,quote,sign says avocados $2
+M080,quote,just got a bid for the fence 1800
+M081,quote,wow they want $28 for a day pass here 🤯
+M082,quote,they're asking 95 for used skates
+M083,quote,fare estimate $12 to $16
+M084,quote,saw a blazer marked down to 30
+M085,quote,tires start at 79 according to the ad
+M086,quote,bakery lists sourdough at 6.50
+M087,quote,phone repair quote came thru 130
+M088,quote,menu says 17 quid for the roast
+M089,quote,apparently the ferry costs €9
+M090,quote,online price for that desk is 85
+M091,quote,sticker on the kayak says 399
+M092,quote,my barber's new rate is 32
+M093,quote,oof they'd charge 50 to deliver
+M094,quote,concert seats showing up at $88 rn
+M095,quote,flyer says 5 dollar cover
+M096,quote,dry cleaning price list says 14 for a suit
+M097,quote,looks like a new screen runs abt 110
+M098,quote,$22 on the tag for these shorts
+M099,quote,cheapest i can find is 64 for the flight
+M100,quote,they want four hundred for the deposit
+M101,quote,neighbor says a plumber would be around $250
+M102,quote,spa package advertised for £59
+M103,quote,just checked ski rental is 35 a day
+M104,quote,cart preview comes to 73.12 before tax
+M105,plan,gonna get a $15 sim when i land
+M106,plan,still owe 40 for dance lessons
+M107,plan,i might spring for the good seats $80
+M108,plan,set aside £22 for lunch tmrw
+M109,plan,have to pay tuition next monday
+M110,plan,need a new wok maybe 30 bucks
+M111,plan,if it rains i'll grab an uber
+M112,plan,about to spend $9 on airport pretzels
+M113,plan,the electric bill is due 3rd $142
+M114,plan,planning a 200 dollar grocery run
+M115,plan,will renew my passport after payday
+M116,plan,put cat litter on my shopping list
+M117,plan,i'd buy that vest if it dropped to 50
+M118,plan,saving up for a $600 couch
+M119,plan,Remind me to pay the sitter seventy five.
+M120,plan,haven't paid the $19 invoice yet
+M121,plan,ordering flowers for mom later 💐
+M122,plan,should probably pick up a plunger tonight
+M123,plan,gotta budget 100 for the reunion
+M124,plan,my card gets billed $14 this coming wed
+M125,plan,thinking of joining the climbing gym for 55
+M126,plan,let's book that $120 room this evening
+M127,plan,tomorow i need to get shoes
+M128,plan,balance left to pay at the clinic is 28
+M129,plan,would spend up to 90 on a decent drill
+M130,plan,next stop pharmacy to buy bandages
+M131,other_payer,nan got the check
+M132,other_payer,team lunch was 83 boss paid
+M133,other_payer,my sister picked up my $17 cab fare
+M134,other_payer,jay treated us to sushi 🍣
+M135,other_payer,work covered the hotel in full
+M136,other_payer,$45 tire patch came out of dads pocket
+M137,other_payer,maria used her card for the popcorn
+M138,other_payer,no charge to me roommate bought the soap
+M139,other_payer,auntie sent the florist $60 for my bouquet
+M140,other_payer,the guy ahead of me paid for my bagel
+M141,other_payer,drinks were on kim tonight
+M142,other_payer,My partner took care of the ninety dollar phone bill.
+M143,other_payer,$11 entry fee paid by coach
+M144,other_payer,it was my brother who bought the tickets
+M145,other_payer,in laws footed the whole wedding bill
+M146,other_payer,my date coverd dinner lol
+M147,other_payer,school paid the $25 registration for me
+M148,other_payer,jo grabbed the bill before i could
+M149,other_payer,friend paid for my $8 sub
+M150,other_payer,office ordered our keyboards on their dime
+M151,other_payer,kid used her own allowance for that $6 toy
+M152,other_payer,my landlord paid the locksmith
+M153,other_payer,the $48 oil change was on mom
+M154,other_payer,steve got this round for everybody
+M155,other_payer,my union covered the train there
+M156,other_payer,bridesmaid dress £70 gran paid for it
+M157,refund,got the 12 bucks back for the bad pizza
+M158,refund,£29 shoe refund landed
+M159,refund,insurance reimbursed me for physio
+M160,refund,returned my fan today got $18 back
+M161,refund,uber credited my fare back in full
+M162,refund,friend paid me back 34 for tickets
+M163,refund,the shop just reversed that duplicate charge
+M164,refund,received a $6 rebate on the bulb
+M165,refund,they gave me store credit for the broken vase
+M166,refund,refund went thru on that airbnb
+M167,refund,sent the jeans back and got my money
+M168,refund,vet overcharged me and refunded 15
+M169,refund,travel expenses paid back by work today
+M170,refund,$4 back from the laundromat 🎉
+M171,refund,got half my fare back for the train delay
+M172,refund,dad venmoed me his share of dinner
+M173,refund,my card got credited 39.99 for the return
+M174,refund,cashed out my bottle deposit got 3 back
+M175,refund,full tuition refund just hit
+M176,refund,salon gave me half my payment back
+M177,refund,they reimbursed the missing fries $2.50
+M178,refund,sent back the entire order this morning
+M179,refund,the florist refunded me for the wilted roses
+M180,refund,conert cancelled ticket money's back in my account
+M181,refund,$16 postage repaid by the seller
+M182,refund,gym refunded last month's dues
+M183,denial,didnt end up getting the backpack
+M184,denial,card declined at the pump $41
+M185,denial,almost bought a ukulele but walked away
+M186,denial,skipped the 12 dollar lunch
+M187,denial,zero spent today 🙌
+M188,denial,$50 payment failed at checkout
+M189,denial,left the boots on the shelf no sale
+M190,denial,checkout timed out never got charged
+M191,denial,nope i didn't pay for any rides
+M192,denial,cancelled that order before they billed me
+M193,denial,i put the $8 comic back
+M194,denial,nothing bought at the fair
+M195,denial,payment for the subscription bounced
+M196,denial,Was gonna spend thirty but I changed my mind.
+M197,denial,walked out of costco empty handed for once
+M198,denial,wasn't me i never bought a printer
+M199,denial,they voided the sale at the till
+M200,denial,didnt spend a dime on food yday
+M201,denial,bus pass transaction unsuccessful
+M202,denial,i resisted the $19 candle lol didn't get it
+M203,denial,abandoned the cart without paying
+M204,denial,no charge came out for the trial
+M205,denial,couldn't buy the movie it kept declining
+M206,denial,i passed on the 20 buck upgrade
+M207,denial,my tap didnt go thru so i left it
+M208,denial,called off the booking no payment made
+M209,clarify,14.99
+M210,clarify,got 3 bagels $9
+M211,clarify,filled up at $3.69 a gallon
+M212,clarify,bought it for 48
+M213,clarify,paid 17 22 for lunch
+M214,clarify,4x tacos 12 bucks
+M215,clarify,picked apples today paid $2 per lb
+M216,clarify,put that one down for £6
+M217,clarify,$33 + 8 ??
+M218,clarify,bought paint 2 cans at 15 or 50 cant rember
+M219,clarify,grabbed some for $7
+M220,clarify,paid for parking $4 an hour
+M221,clarify,sandwich 9 and then 3 and a 5
+M222,clarify,spent $21 on pasta and how much have i spent this week
+M223,clarify,bought pens $12 for one or both idk
+M224,clarify,two train rides 6.50
+M225,clarify,bought a scarf for 18 will get the hat for 9 tomorrow
+M226,clarify,$10 for the thing earlier
+M227,clarify,had to pay by the minute 30 cents
+M228,clarify,spent 16 on gas also delete yesterday's toll
+M229,clarify,8 90
+M230,clarify,took a cab $1.80 per mile
+M231,clarify,i bought roses at $4 a stem
+M232,clarify,$23 dinner 17?
+M233,clarify,paid either 27 or 72 for boots
+M234,clarify,got tickets 🎟️ 3 for 20 or was it each
+M235,other,salary hit 2100
+M236,other,move 50 to savings
+M237,other,hi 👋
+M238,other,battery down to 12 percent
+M239,other,just sold my old amp for 90
+M240,other,how do i turn on dark mode
+M241,other,venmoed pat twenty as a gift
+M242,other,at gate 17 boarding now
+M243,other,my tax bracket changed
+M244,other,$400 atm withdrawal
+M245,other,What's the temperature outside?
+M246,other,got a 75 dollar bonus
+M247,other,call me around five
+M248,other,pack 2 towels for swim
+M249,other,transferred 120 between my accounts
+M250,other,can you water the basil tonight?
+M251,other,found $10 in my coat
+M252,other,payday is friday 🥳
+M253,other,do u support canadian dollars
+M254,other,walked 8k steps before noon
+M255,other,check engine light just came on
+M256,other,bank balance 563.20
+M257,other,just got a raise to $23/hr
+M258,other,where are my keys
+M259,other,direct deposit from the side gig $340
+M260,other,testing voice input one two three

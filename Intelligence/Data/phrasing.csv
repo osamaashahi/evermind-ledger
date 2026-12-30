@@ -1,0 +1,201 @@
+id,label,text
+S001,purchase,"{amount} for {item}, paid"
+S002,purchase,my {item} cost me {amount} in the end
+S003,purchase,I've bought some {item} from {shop}
+S004,purchase,"Grabbed {item} on my break, {amount}"
+S005,purchase,I put {amount} toward the bill and paid it off
+S006,purchase,"we got {item}, I paid the whole {amount}"
+S007,purchase,"I paid the rent early this month, {amount}"
+S008,purchase,"Internet bill paid, {amount}"
+S009,purchase,Tipped the driver {amount}
+S010,purchase,Just paid {amount} by card
+S011,purchase,I gave a tip of {amount}
+S012,purchase,My subscription renewed today for {amount}
+S013,purchase,Add my {amount} purchase from {shop}
+S014,purchase,"Can you record what I just paid for {item}, {amount}?"
+S015,purchase,"Bought {item} this morning, paid in cash"
+S016,purchase,log {item} {amount}
+S017,purchase,"{shop} payment done, {amount}"
+S018,purchase,I bought {item} tonight for {amount}
+S019,purchase,I picked up some {item} on my break
+S020,purchase,I got charged {amount} for the membership
+S021,purchase,Paid {amount} to have the car fixed
+S022,purchase,"Picked up {item}, came to {amount}"
+S023,purchase,"{amount} on {item} this morning, paid in full"
+S024,purchase,Total paid for {item} was {amount}
+S025,purchase,Just bought {item} on my phone
+S026,purchase,Grabbed {item} for {amount} on the walk back
+S027,purchase,I paid {amount} for my appointment with {name}
+S028,purchase,My bank charged me a fee of {amount}
+S029,purchase,I covered {item} for the group
+S030,purchase,I treated {name} at {shop}
+S031,purchase,Dropped {amount} on {item}
+S032,purchase,I handed over {amount} at {shop}
+S033,purchase,Bought {item} using my debit card
+S034,purchase,Spent {amount} on {item} plus {amount} on {item}
+S035,purchase,{item} {amount} and {item} {amount}
+S036,purchase,I used my own money for {item}
+S037,purchase,Card purchase {shop} {amount}
+S038,purchase,"Had {item}, paid {amount} with tip"
+S039,purchase,Just renewed my membership for {amount}
+S040,purchase,"I bought a gift for {name}, cost me {amount}"
+S041,purchase,Paid the repair bill of {amount}
+S042,purchase,I just got my {item} for {amount}
+S043,purchase,paid {amount} upfront for {item}
+S044,purchase,I paid for both of us at {shop}
+S045,purchase,I bought {item} instead of {item}
+S046,purchase,"I paid for parking, {amount}"
+S047,purchase,I took care of the {shop} check
+S048,purchase,bought {item} bfore work
+S049,purchase,I spent {amount} on {item} last night
+S050,purchase,I've been charged {amount} for shipping
+S051,purchase,{amount} went on {item} today
+S052,purchase,{item} bought and paid for
+S053,purchase,Just paid my dentist {amount}
+S054,purchase,I went to {shop} and paid cash for {item}
+S055,purchase,Bought {item} today from a local vendor
+S056,purchase,I paid {name} {amount} to fix my bike
+S057,purchase,I spent {amount} at checkout
+S058,purchase,I went ahead and paid for {item}
+S059,purchase,I paid {amount} off my card for {item}
+S060,purchase,{item} cost me {amount} after the discount
+S061,purchase,Made my monthly payment of {amount}
+S062,purchase,"Paid for {item} with cash, {amount}"
+S063,purchase,I had {amount} taken from my account for rent
+S064,purchase,I got us {item} for {amount}
+S065,purchase,i paid the full {amount} myself
+S066,purchase,Spent {amount} in cash at {shop}
+S067,purchase,Picked up {item} from the shops
+S068,purchase,"Just paid the tuition fee, {amount}"
+S069,purchase,I ordered and paid for {item}
+S070,purchase,"My {shop} order has been charged, {amount}"
+S071,purchase,"got {item} for me and {name}, paid the lot"
+S072,purchase,I paid for {item} today but lost my receipt
+S073,purchase,I covered the entire cost of {item}
+S074,purchase,Paid a delivery fee of {amount}
+S075,purchase,I bought a few things from {shop} for {amount} in all
+S076,purchase,"{item} {amount}, {item} ?"
+S077,purchase,{item} ?
+S078,purchase,Please add {amount} for the {item} I bought
+S079,purchase,My last ride cost me {amount}
+S080,purchase,I paid for the repairs at {shop}
+S081,other_payer,{name} bought me some {item}
+S082,other_payer,"{name} covered my bill, {amount}"
+S083,other_payer,Mum got me {item} on the way back
+S084,other_payer,He paid for my {item}
+S085,other_payer,The purchase at {shop} was my partner's
+S086,other_payer,I ordered {item} but my friend paid
+S087,other_payer,It was on {name}'s card
+S088,other_payer,My friend paid {amount} for dinner
+S089,other_payer,The {amount} fee was waived for me and covered by my employer
+S090,other_payer,Paid for by the company at {shop}
+S091,other_payer,I got a ride and {name} paid
+S092,other_payer,I picked up {item} for free thanks to {name} paying
+S093,other_payer,My colleague just spent {amount} on {item}
+S094,other_payer,"{item} {amount}, courtesy of {name}"
+S095,other_payer,"We ordered {item}, they paid"
+S096,other_payer,{name} used their card for {item}
+S097,other_payer,My wife got {item} at {shop} and paid
+S098,other_payer,"It was her treat, {amount} in total"
+S099,other_payer,{name} treated me to {item} this morning
+S100,other_payer,My team covered the fee of {amount}
+S101,denial,Didn't actually spend {amount} at {shop}
+S102,denial,i didnt pay for {item}
+S103,denial,I haven't bought {item}
+S104,denial,I spent zero on {item}
+S105,denial,That {amount} never left my account
+S106,denial,I thought I paid for {item} but it failed
+S107,denial,{shop} couldn't take the payment
+S108,denial,{item} was complimentary
+S109,denial,No charge for {item}
+S110,denial,I opted out of buying {item}
+S111,denial,Payment declined for {item}
+S112,denial,I almost spent {amount} on {item}
+S113,denial,I got as far as paying for {item} but the site crashed before the order went through
+S114,denial,I cancelled before the {amount} renewal
+S115,denial,"I didn't pay {amount} for {item}, I walked away"
+S116,denial,My card didn't work at {shop}
+S117,denial,I would have bought {item} but the store was closed
+S118,denial,The fee of {amount} was waived
+S119,denial,They didn't charge me for {item}
+S120,denial,There was no charge for my booking at {shop}
+S121,clarify,"I bought {item}, {amount} per dozen"
+S122,clarify,"We paid {amount} for the ride, split the cost"
+S123,clarify,I bought {count} for {amount}
+S124,clarify,Paid {amount} per visit
+S125,clarify,I spent maybe {amount} on {item}
+S126,clarify,"It was about {amount} for {item}, I don't know exactly"
+S127,clarify,"Paid {amount} and I bought something else, how much was my last bill?"
+S128,clarify,{count} packs of {item} {amount}
+S129,clarify,I paid around {amount} at {shop}
+S130,clarify,"Paid for it, {amount}"
+S131,clarify,"I paid {amount} per month, not sure how many months"
+S132,clarify,"Bought {item} and changed my last order, sort that out for {amount}"
+S133,clarify,I paid {amount} but can't remember what for
+S134,clarify,{count} bags at {amount} each
+S135,clarify,I paid {amount} per person at {shop}
+S136,clarify,"We went in together on {item} for {amount}, need to figure out my cut"
+S137,clarify,I didn't catch whether {amount} was for one or all
+S138,clarify,I paid for {item} and I need to cancel another purchase at {shop}
+S139,clarify,The {amount} is either the deposit or the total
+S140,clarify,Paid one of those bills for {amount} but not sure which
+S141,question,How much was my last trip to {shop}?
+S142,question,Did I pay {amount} by card?
+S143,question,"I paid for {item}, right?"
+S144,question,What did I get at {shop} for {amount}
+S145,question,Did I end up buying {item}?
+S146,question,What did that cost me at {shop}?
+S147,question,How much do I spend on {item} each month
+S148,question,Did I pay {name} yesterday or today
+S149,question,Was it me who paid for {item}?
+S150,question,Can I see a summary of purchases from {shop}?
+S151,plan,I'm planning to get {item}
+S152,plan,I'll be buying {item} from {shop}
+S153,plan,"I owe {amount}, I haven't paid yet"
+S154,plan,I wish I could buy {item} for {amount}
+S155,plan,I might have to pay {amount} for repairs
+S156,plan,Would have to pay {amount} if I order {item}
+S157,plan,I want to spend {amount} at {shop}
+S158,plan,It's time to pay the {amount} invoice
+S159,plan,{amount} for {item} next week if I have the money
+S160,plan,I still need to pay for {item}
+S161,quote,{item} goes for {amount} here
+S162,quote,{amount} for {item} according to the menu
+S163,quote,{shop} told me the cost was {amount}
+S164,quote,They quoted {amount} to fix the car
+S165,quote,Found a place selling {item} at {amount}
+S166,quote,The cost of {item} is {amount} here
+S167,quote,The rate at {shop} is {amount} an hour
+S168,quote,The {item} would have cost me {amount}
+S169,quote,I was given a price of {amount} at {shop}
+S170,quote,{item} is listed for {amount}
+S171,other,It's {count} o'clock
+S172,other,I deposited {amount} at the bank
+S173,other,Transferred {amount} into another account
+S174,other,I made {amount} at work
+S175,other,My friend sent me a gift of {amount}
+S176,other,Will {shop} be open tomorrow?
+S177,other,Can you suggest a recipe for {item}?
+S178,other,The meeting with {name} was moved
+S179,other,I just sold my desk for {amount}
+S180,other,What's left in stock at {shop}?
+S181,correction,"I put in {amount}, please undo that"
+S182,correction,"That wasn't my purchase, delete the {shop} transaction"
+S183,correction,Change the {amount} I entered
+S184,correction,The payment to {name} is duplicated
+S185,correction,I mistakenly entered {amount} twice
+S186,correction,"My actual payment was {amount}, fix the last one"
+S187,correction,Can you change the label to {item}?
+S188,correction,"I paid at {shop} yesterday, please change the date"
+S189,correction,Erase my last {amount} payment
+S190,correction,Please update that {amount} to include tax
+S191,refund,I got the {amount} fee back
+S192,refund,"Reimbursed for my train fare, {amount}"
+S193,refund,Refund from {shop} was paid to me
+S194,refund,I paid {amount} but they gave me a full refund
+S195,refund,I got a credit for returning {item}
+S196,refund,The shop refunded {amount} for my {item}
+S197,refund,"The return was accepted, they sent me {amount}"
+S198,refund,I received {amount} in compensation for the cancelled trip
+S199,refund,{name} settled up and paid me back
+S200,refund,Already returned {item} for a refund

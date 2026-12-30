@@ -1,0 +1,311 @@
+id,label,text
+C001,purchase,Paid {amount} for my {item}
+C002,purchase,I paid for {item} this afternoon
+C003,purchase,Got {item} on sale for {amount}
+C004,purchase,"I just got back from {shop}, spent {amount}"
+C005,purchase,"All in, I paid {amount} for {item}"
+C006,purchase,I put {amount} on my card at {shop}
+C007,purchase,Bought myself {item}
+C008,purchase,I spent {amount} on some {item}
+C009,purchase,Picked up {item} at {shop} for {amount}
+C010,purchase,I paid {amount} cash for {item}
+C011,purchase,I treated myself to {item} for {amount}
+C012,purchase,I ended up buying {item} after all
+C013,purchase,I paid the entire {amount} on behalf of {name}
+C014,purchase,That's {amount} I just spent on {item}
+C015,purchase,I finally paid the bill at {shop}
+C016,purchase,{shop} charged my card {amount} today
+C017,purchase,Spent {amount} at {shop} before work
+C018,purchase,My {item} came to {amount} in total
+C019,purchase,I spent {amount} buying {item}
+C020,purchase,I bought {item} and got {item} as well
+C021,purchase,Bought {item} for {amount} then paid {amount} for {item}
+C022,purchase,"Just paid for everything at {shop}, {amount} total"
+C023,purchase,{amount} spent at {shop}
+C024,purchase,i got {item} on the way home
+C025,purchase,"{item} {amount}, {item} {amount}"
+C026,purchase,I paid our whole tab at {shop}
+C027,purchase,{item} set me back {amount}
+C028,purchase,I bought the {item} yesterday
+C029,purchase,my card got debited {amount} for {item}
+C030,purchase,Made a purchase for {amount} at {shop}
+C031,purchase,I picked up {item} for {amount} just now
+C032,purchase,My order at {shop} cost me {amount}
+C033,purchase,paid in full for {item}
+C034,purchase,I paid {name} for {item}
+C035,purchase,I paid {amount} for the delivery of {item}
+C036,purchase,I grabbed {item} at the store
+C037,purchase,I spent {amount} on {item} for {name}
+C038,purchase,I got {item} and paid {amount} altogether
+C039,purchase,"Finally bought some {item}, can't remember the price"
+C040,purchase,I paid for {item} by bank transfer
+C041,question,What did I pay for {item} last time?
+C042,question,My spending on {item} this week?
+C043,question,Did I already log {item}?
+C044,question,Have I paid {shop} yet
+C045,question,How much of my budget went to {item}?
+C046,question,show my last purchase at {shop}
+C047,question,Find what I spent on {item} and {item} combined
+C048,question,Total paid to {shop} so far
+C049,question,Do I have a {amount} payment in my ledger?
+C050,question,Did I ever buy {item} at {shop}
+C051,question,When did I last pay {name}?
+C052,question,How often am I buying {item}
+C053,question,Compare my {item} spend to last month
+C054,question,Is {item} included in today's total?
+C055,question,Did I pay for {item} or did {name}?
+C056,question,List the places where I've bought {item}
+C057,question,Which day did I spend {amount}?
+C058,question,What was the total of my last {count} trips to {shop}?
+C059,question,Pull up my {amount} purchase from last weekend
+C060,question,how much was that {item} I bought
+C061,question,how much am I out for {item} since Monday
+C062,question,What have I spent at {shop} so far
+C063,question,look up my {item} expenses
+C064,question,Any charges from {shop} in my history
+C065,question,How much did I pay for {item} yesterday
+C066,question,Is that {amount} payment in there twice?
+C067,question,Check whether I paid for the {item}
+C068,question,Was my {shop} bill actually {amount}?
+C069,question,Can you tell me where my last {amount} went?
+C070,question,What did today's {item} cost me?
+C071,correction,"Wrong price for {item}, fix it to {amount}"
+C072,correction,I meant {amount} for {item}
+C073,correction,Set the correct total on my last receipt to {amount}
+C074,correction,Undo the payment I entered at {shop}
+C075,correction,Actually make that {amount}
+C076,correction,"The {item} entry is a duplicate, delete it"
+C077,correction,I logged {item} under the wrong day
+C078,correction,Please move the {shop} expense to Monday
+C079,correction,Edit my last {item} expense
+C080,correction,Delete what I just added for {amount}
+C081,correction,Replace the label with {item}
+C082,correction,"It was {amount}, I typed it wrong"
+C083,correction,Don't save the {item} entry I just sent
+C084,correction,Correct my last amount at {shop}
+C085,correction,"I made a mistake, the {item} was {amount}"
+C086,correction,That payment should have been {amount}
+C087,correction,Cancel my last entry for {item}
+C088,correction,Can you remove my entry for {shop}?
+C089,correction,Take the duplicate {item} off my total
+C090,correction,Revise yesterday's {item} to {amount}
+C091,correction,"Oops, log that as {item} instead"
+C092,correction,Revert that change I made to {shop}
+C093,correction,"Amend the last bill, I left off {amount}"
+C094,correction,Change the currency on my {shop} purchase
+C095,correction,Delete my payment to {name} from the ledger
+C096,correction,My last {amount} was entered by accident
+C097,correction,Remove the extra {amount} expense
+C098,correction,Sorry I paid {amount} not {amount} for {item}
+C099,correction,Redo yesterday's {shop} entry in my ledger
+C100,correction,Rename that expense from {shop} to {item}
+C101,quote,"Just checked the price of {item}, it's {amount}"
+C102,quote,I saw {item} for {amount} in the window
+C103,quote,{shop} quoted us {amount}
+C104,quote,The asking price is {amount} for {item}
+C105,quote,{item} on sale from {amount}
+C106,quote,They want {amount} for {item} at {shop}
+C107,quote,Apparently {item} costs {amount} now
+C108,quote,Was offered {item} for {amount}
+C109,quote,The estimate from {shop} is {amount}
+C110,quote,I got a quote for {amount} from {name}
+C111,quote,That's {amount} before delivery according to {shop}
+C112,quote,A friend told me {item} is down to {amount}
+C113,quote,Sticker says {amount} for {item}
+C114,quote,They said {item} would cost me {amount}
+C115,quote,Today's price for {item} at {shop} is {amount}
+C116,quote,{item} advertised at {amount} online
+C117,quote,I found a deal for {amount} at {shop}
+C118,quote,New price at {shop} is {amount}
+C119,quote,Their website lists {item} for {amount}
+C120,quote,The {shop} price has gone up by {amount}
+C121,quote,"Just browsing, {item} is marked {amount}"
+C122,quote,{shop} charges {amount} for delivery
+C123,quote,"This is a quote only, {item} {amount}"
+C124,quote,I asked how much for {item} and they said {amount}
+C125,quote,Rate on display for {item} is {amount} per kg
+C126,quote,{item} looks expensive at {amount}
+C127,quote,The sign outside says {amount} off {item}
+C128,quote,They gave me a rough estimate of {amount}
+C129,quote,{amount} is the list price at {shop}
+C130,quote,{shop} has {item} priced at {amount}
+C131,plan,Thinking of buying {item} tomorrow
+C132,plan,I might spend {amount} at {shop}
+C133,plan,Save {amount} for my next order
+C134,plan,I need to pay {name} {amount} on Friday
+C135,plan,I'll get {item} next week
+C136,plan,If I spent {amount} on {item} would that be too much?
+C137,plan,want to buy {item} after work
+C138,plan,Should I buy {item} for {amount}?
+C139,plan,I'm about to pay {amount} at {shop}
+C140,plan,Still owe {shop} for {item}
+C141,plan,Remind me to pick up {item} later
+C142,plan,My upcoming payment for {item} is {amount}
+C143,plan,Going to buy {item} when I get paid
+C144,plan,I set aside {amount} for {item}
+C145,plan,Could spend as much as {amount} at {shop}
+C146,plan,I'd like to get {item} for {name}
+C147,plan,Order at {shop} still awaiting payment
+C148,plan,I was thinking I'd pay {amount} for {item}
+C149,plan,Add {item} to my shopping list
+C150,plan,{amount} due to {shop} at the end of the month
+C151,plan,My {item} budget is {amount}
+C152,plan,{shop} will charge me {amount} tomorrow
+C153,plan,If I buy {item} I'll go over budget
+C154,plan,Maybe I'll pay for {item} myself
+C155,plan,I can afford {amount} for {item}
+C156,plan,I have to get {item} before I leave
+C157,plan,Don't let me spend over {amount} at {shop}
+C158,plan,I will pay cash for {item}
+C159,plan,Planning to shop at {shop} this afternoon
+C160,plan,I should have {amount} left to spend
+C161,other_payer,{name} paid {amount} for the {item}
+C162,other_payer,My sister bought {item} on her card
+C163,other_payer,It was {name}'s treat at {shop}
+C164,other_payer,My roommate picked up the bill for {amount}
+C165,other_payer,They covered my share of the {item}
+C166,other_payer,I got {item} as a gift from {name}
+C167,other_payer,My partner spent {amount} at {shop}
+C168,other_payer,{name} got me {item} for my birthday
+C169,other_payer,The office covered {item} for us
+C170,other_payer,My friend's card was charged {amount}
+C171,other_payer,Dad paid for {item} in full
+C172,other_payer,{item} was a treat from my cousin
+C173,other_payer,My boss bought us {item} at {shop}
+C174,other_payer,Someone else paid the {amount} for me
+C175,other_payer,{name} bought {item} and wouldn't take my money
+C176,other_payer,My husband paid {shop} yesterday
+C177,other_payer,The {amount} was paid by {name}
+C178,other_payer,My mum bought {item} for me
+C179,other_payer,My friend treated me to {item}
+C180,other_payer,The company paid for my {item}
+C181,other_payer,{name} took care of the {shop} bill
+C182,other_payer,He ended up buying {item} himself
+C183,other_payer,She paid {amount} for {item}
+C184,other_payer,A neighbour covered the whole {amount}
+C185,other_payer,"Gift from {name}, {item} worth {amount}"
+C186,other_payer,I went with {name} and they paid at {shop}
+C187,other_payer,My brother spent his own money on {item}
+C188,other_payer,That was {name}'s money for the {item}
+C189,other_payer,"{name} paid for everything, my share included"
+C190,other_payer,My parents got {item} and paid in cash
+C191,refund,I got my {amount} back from {shop}
+C192,refund,They reversed my payment for {item}
+C193,refund,I returned the {item} this morning
+C194,refund,Full refund received for {amount}
+C195,refund,{shop} reimbursed me for {item}
+C196,refund,The {item} refund came through today
+C197,refund,{name} repaid me {amount} for yesterday
+C198,refund,Got a partial refund from {shop}
+C199,refund,{amount} credited back to my card
+C200,refund,Took the {item} back and got cash
+C201,refund,They refunded my {amount} order
+C202,refund,{shop} returned the money this afternoon
+C203,refund,My employer paid me back for {item}
+C204,refund,I got reimbursed {amount}
+C205,refund,The {amount} charge was reversed
+C206,refund,Money back for {item} just landed
+C207,refund,They gave me a refund on my {item}
+C208,refund,My card was credited for the return at {shop}
+C209,refund,I returned {item} for store credit
+C210,refund,Received a refund on my last {shop} order
+C211,refund,{name} sent back their share of {amount}
+C212,refund,I've been repaid for {item}
+C213,refund,Got {amount} back after a dispute
+C214,refund,My return at {shop} got processed
+C215,refund,The bank reversed the {shop} transaction
+C216,refund,I've had the {item} charge refunded
+C217,refund,I got the deposit of {amount} back
+C218,refund,My refund for {item} was approved and paid out
+C219,refund,They reimbursed the full cost of my {item}
+C220,refund,{amount} refunded by {shop}
+C221,denial,I didn't buy {item} in the end
+C222,denial,My {amount} payment didn't go through
+C223,denial,I almost paid {amount} for {item}
+C224,denial,I cancelled the order at {shop}
+C225,denial,I put the {item} back
+C226,denial,No money spent at {shop} after all
+C227,denial,I changed my mind about buying {item}
+C228,denial,The bank declined my payment of {amount}
+C229,denial,I never spent {amount} on {item}
+C230,denial,I was going to buy {item} but didn't
+C231,denial,Walked out of {shop} empty handed
+C232,denial,Got {item} for free
+C233,denial,I tried paying {amount} but it failed
+C234,denial,I didn't pay for {item}
+C235,denial,I skipped buying {item}
+C236,denial,I didn't end up getting {item}
+C237,denial,My card got declined at {shop}
+C238,denial,I spent nothing on {item} today
+C239,denial,Didn't spend a penny at {shop}
+C240,denial,My order for {item} was cancelled before checkout
+C241,denial,I'm not the one who spent {amount}
+C242,denial,Never bought {item} from {shop}
+C243,denial,No payment was made for {item}
+C244,denial,I nearly bought {item}
+C245,denial,I backed out before paying {amount}
+C246,denial,The purchase of {item} was unsuccessful
+C247,denial,I left the {item} at the checkout
+C248,denial,The transaction for {amount} failed
+C249,denial,I decided against spending {amount}
+C250,denial,I never paid {name} that money
+C251,clarify,Bought {count} boxes for {amount}
+C252,clarify,I spent roughly {amount} at {shop}
+C253,clarify,I already paid {amount} for it in full
+C254,clarify,I bought {item} at {amount} a kilo
+C255,clarify,Paid {amount} each for {item}
+C256,clarify,I split the {amount} bill with {name}
+C257,clarify,I paid either {amount} or {amount}
+C258,clarify,I think I spent about {amount} yesterday
+C259,clarify,"{item} and {item} came to {amount} together, split that"
+C260,clarify,We shared the cost of {item}
+C261,clarify,I bought {item} at {amount} per bag
+C262,clarify,I paid {amount} for that one
+C263,clarify,{amount} for both
+C264,clarify,I spent {amount} on {item} and what did I spend today?
+C265,clarify,My part of the bill at {shop} is unclear
+C266,clarify,We paid {amount} between us
+C267,clarify,"I paid {amount} for {item}, maybe more"
+C268,clarify,{item} was around {amount} when I bought it
+C269,clarify,I got {count} packs of {item} for {amount}
+C270,clarify,I spent somewhere near {amount}
+C271,clarify,Paid {amount} but got change
+C272,clarify,That thing I mentioned was {amount}
+C273,clarify,Bought {count} at {amount} each
+C274,clarify,"{amount} each, I forgot how many"
+C275,clarify,I paid {amount} for those
+C276,clarify,I paid {amount} for {item} and returned something else
+C277,clarify,I bought some at {shop} but can't remember what
+C278,clarify,"We got {item}, one of us paid {amount}"
+C279,clarify,"My order with {name} was {amount}, not sure of my share"
+C280,clarify,Paid {amount} an hour for help
+C281,other,Salary deposit of {amount} just hit
+C282,other,Transferred {amount} between my own two accounts
+C283,other,My checking balance is {amount}
+C284,other,I sold some {item} for {amount}
+C285,other,How much does {item} usually cost?
+C286,other,My shift starts at {shop} this evening
+C287,other,Can you recommend a place for {item}?
+C288,other,Meet {name} at {shop}
+C289,other,ATM withdrawal for {amount} this morning
+C290,other,Send {name} a message
+C291,other,Set a timer for {count} minutes
+C292,other,I've got {amount} left in my wallet
+C293,other,I'm making {item} tonight
+C294,other,Here's the tracking number {count}
+C295,other,What time does {shop} open?
+C296,other,Moved {amount} to savings
+C297,other,I earned {amount} in tips
+C298,other,Do you have a recipe using {item}?
+C299,other,I found {amount} in my jacket
+C300,other,Can you show me how to cook {item}?
+C301,other,My flight number is {count}
+C302,other,I work at {shop}
+C303,other,I received wages of {amount}
+C304,other,This month I earned {amount}
+C305,other,What's the weather near {shop}?
+C306,other,I lent {amount} to {name}
+C307,other,The code on the box is {count}
+C308,other,I have {count} unread messages from {name}
+C309,other,{amount} deposited into checking
+C310,other,Is {shop} open on Sundays?

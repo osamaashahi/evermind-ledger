@@ -1,0 +1,261 @@
+id,label,text
+P001,purchase,I spent $68 getting my boots resoled at Harper's.
+P002,question,How much did I spend getting my boots resoled at Harper's?
+P003,denial,My $17 payment for the ferry didn't go through.
+P004,purchase,My $17 payment for the ferry went through.
+P005,purchase,grabbed a rain poncho on the way in for 8 bucks
+P006,plan,gonna grab a rain poncho on the way in for 8 bucks
+P007,refund,Got my $42 back from Mous for the phone case.
+P008,purchase,Ordered a $42 phone case from Mous and paid.
+P009,purchase,I covered the callout fee for Mum's boiler.
+P010,other_payer,My uncle covered the callout fee for Mum's boiler.
+P011,quote,The framer quoted me $74 for the map.
+P012,purchase,Paid the framer $74 for the map.
+P013,purchase,Put down $180 as a deposit on the venue.
+P014,correction,Change the venue deposit entry to $180.
+P015,clarify,"Spent 32 or 37 on a new bike lock, can't remember."
+P016,purchase,Spent 32 on a new bike lock.
+P017,purchase,I paid Jules $120 to shoot the headshots.
+P018,other,Jules paid me $120 to shoot the headshots.
+P019,question,When did I last renew my climbing pass for $84?
+P020,purchase,Just renewed my climbing pass for $84.
+P021,purchase,"went ahead and ordered that linen shirt, $54"
+P022,denial,"never did order that linen shirt, $54"
+P023,plan,I need to pick up a bag of compost at the garden centre.
+P024,purchase,I picked up a bag of compost at the garden centre.
+P025,purchase,$29 came out of my account for the language app.
+P026,refund,$29 came back into my account from the language app.
+P027,other_payer,"Dad bought me a train ticket home, cost him £36."
+P028,purchase,"I bought Dad a train ticket home, cost me £36."
+P029,purchase,Snagged the cordless drill at Ace for $89!
+P030,quote,Saw the cordless drill advertised at Ace for $89!
+P031,correction,Move the 310 alternator repair to yesterday in my log.
+P032,purchase,I got the alternator fixed for 310 yesterday.
+P033,purchase,$16 is what I paid to get into the aquarium.
+P034,clarify,"I paid for admission at the aquarium, $16 each, forget how many of us."
+P035,other,sent 55 to Nia as a loan
+P036,purchase,sent 55 to Nia for her dog walking service
+P037,purchase,My canteen lunch set me back $11.50 today.
+P038,question,Did my canteen lunch set me back $11.50 today?
+P039,denial,They didn't charge me the $7 for checked luggage.
+P040,purchase,I was charged $7 for checked luggage.
+P041,purchase,got the exam fee paid this morning
+P042,plan,still gotta pay the exam fee this morning
+P043,refund,Returned the humidifier for $63 at Target.
+P044,purchase,Bought a humidifier for $63 at Target.
+P045,purchase,"I took care of the tab at Luca's, came to 48."
+P046,other_payer,"My cousin took care of the tab at Luca's, came to 48."
+P047,quote,"checked the shuttle price online, it's $23"
+P048,purchase,booked the shuttle for $23 and paid online
+P049,purchase,"Spent 15 at the launderette, cash."
+P050,correction,Mark the 15 launderette entry as cash.
+P051,clarify,"Just had a massage, paid by card, either $90 or $109."
+P052,purchase,"Just had a $90 massage, paid by card."
+P053,purchase,My $600 rent payment to Oak Realty cleared.
+P054,other,My $600 transfer to my savings for rent cleared.
+P055,question,Have I logged that £6 replacement key from last week?
+P056,purchase,I got a replacement key cut for £6 last week.
+P057,purchase,My card was charged 39.99 for the audiobook membership.
+P058,denial,My card was declined for the 39.99 audiobook membership.
+P059,plan,might finally shell out for prescription sunnies
+P060,purchase,finally shelled out for prescription sunnies
+P061,purchase,Stopped at Elm Vet and paid $76 for Pepper's meds.
+P062,refund,Elm Vet refunded me $76 for Pepper's meds.
+P063,other_payer,The office bought a cake for Marta's leaving party.
+P064,purchase,I bought a cake for Marta's leaving party.
+P065,purchase,I paid 110 to get my gutters cleaned.
+P066,quote,Got an estimate of 110 to have my gutters cleaned.
+P067,correction,Take the duplicate $47 haircut at Fringe off my ledger.
+P068,purchase,Haircut at Fringe cost me $47.
+P069,purchase,"I covered our motel bill in full, $156."
+P070,clarify,"Our motel bill was $156, not sure how much I covered."
+P071,other,I got $240 for selling my used sewing machine.
+P072,purchase,I forked out $240 for a used sewing machine.
+P073,purchase,Just paid off the $93 water bill.
+P074,question,Did I already pay off the $93 water bill?
+P075,denial,backed out of paying 4.99 for that upgrade in the game
+P076,purchase,paid 4.99 for that upgrade in the game
+P077,purchase,dropped $27 on potting mix after work
+P078,plan,will drop $27 on potting mix after work
+P079,refund,The marina reimbursed me $35 for overnight parking.
+P080,purchase,The marina charged me $35 for overnight parking.
+P081,purchase,"I paid for the balloons on Sam's birthday, $31."
+P082,other_payer,"Sam's brother paid for the balloons on Sam's birthday, $31."
+P083,quote,The walnut desk is listed for 225 on Marketplace.
+P084,purchase,I got the walnut desk for 225 on Marketplace.
+P085,purchase,I spent $19 on parcel tape at Staples.
+P086,correction,Recategorize the $19 parcel tape at Staples as office supplies.
+P087,clarify,"Paid 58 at the Indian place, or 85, i mix those up."
+P088,purchase,"Paid 58 at the Indian place, tip included."
+P089,purchase,I handed over 400 cash for the kayak.
+P090,other,I withdrew 400 cash at the ATM by the kayak shop.
+P091,question,What was my total at the fish market on Friday when I paid cash?
+P092,purchase,"My total at the fish market on Friday was $28, paid cash."
+P093,purchase,I ended up paying the $85 towing charge.
+P094,denial,I got out of paying the $85 towing charge.
+P095,plan,saving 70 to purchase a spot in the ceramics class
+P096,purchase,puchased a spot in the ceramics class for 70
+P097,purchase,Spent £24 on the wrong charger at Argos.
+P098,refund,Argos gave me my £24 back for the wrong charger.
+P099,other_payer,Ben tipped our rafting guide $20.
+P100,purchase,I tipped our rafting guide $20.
+P101,purchase,Ended up paying 145 to get the piano tuned.
+P102,quote,They want 145 to get the piano tuned.
+P103,correction,That $52 at Chewy should be pet food in my budget.
+P104,purchase,$52 went on pet food at Chewy this week.
+P105,purchase,Scored a festival wristband for $115.
+P106,clarify,"Scored festival wristbands for $115, can't tell if that's each or total."
+P107,other,Got paid for helping edit a podcast.
+P108,purchase,Paid for help editing a podcast.
+P109,purchase,Spent 9 quid at the chippy again.
+P110,question,How often have I spent 9 quid at the chippy?
+P111,denial,"Ordered my contacts online for $98, payment rejected."
+P112,purchase,"Ordered my contacts online for $98, payment confirmed."
+P113,purchase,"we're in, I paid $34 for the escape room"
+P114,plan,"we're in, I'll pay $34 for the escape room"
+P115,refund,The hotel reversed the $210 charge for the spa.
+P116,purchase,I settled the $210 charge for the hotel spa.
+P117,purchase,i picked up the check for brunch with dee
+P118,other_payer,dee picked up the check for brunch with me
+P119,quote,Day passes at the coworking space are $26 according to the sign.
+P120,purchase,"Got myself a day pass at the coworking space, $26."
+P121,purchase,I put $46 of diesel in the van.
+P122,correction,"Fix the fuel record for the van, it was $46 of diesel."
+P123,clarify,"Grabbed a scarf on clearance for $14, or was it $41, idk."
+P124,purchase,Grabbed a scarf on clearance for $14.
+P125,purchase,sent grandpa $75 for fixing my fence
+P126,other,sent grandpa $75 to hold for me
+P127,question,show me the payments I made to the storage place in May
+P128,purchase,made my payment to the storage place in May
+P129,purchase,My order for the $125 duvet was paid in full.
+P130,denial,My order for the $125 duvet was canceled before payment.
+P131,plan,Still owe my interpreter 60 for the appointment.
+P132,purchase,Just paid my interpreter 60 for the appointment.
+P133,purchase,Prepaid $78 for the tent rental.
+P134,refund,They sent my $78 back for the tent rental.
+P135,other_payer,My boss paid the $250 retreat fee on her card.
+P136,purchase,Charged the $250 retreat fee to my own card.
+P137,purchase,I bought the sourdough starter off Lee for $5.
+P138,quote,Lee offered to sell me the sourdough starter for $5.
+P139,correction,edit that screen protector at the mall. put 12
+P140,purchase,got a screen protector at the mall. paid 12
+P141,purchase,"My share of the cab ride to the airport was $44, paid."
+P142,clarify,"We paid $44 for the cab ride to the airport, no clue what my share was."
+P143,other,I transferred $320 between my West Bank accounts.
+P144,purchase,West Bank charged me $320 for a safe deposit box.
+P145,purchase,"I renewed my passport online, that was $130."
+P146,question,How long ago did I pay $130 to renew my passport online?
+P147,denial,Almost bought that espresso grinder for 160 but passed.
+P148,purchase,"Finally bought that espresso grinder, 160."
+P149,purchase,Blew $22 on arcade tokens tonight lol
+P150,plan,about to blow $22 on arcade tokens tonight lol
+P151,refund,Work reimbursed the $57 I spent on the client lunch.
+P152,purchase,I covered the $57 client lunch out of pocket.
+P153,purchase,"paid for my sisters grad photos, $85"
+P154,other_payer,"my sister paid for her grad photos, $85"
+P155,quote,The cabbie says it's £13 to the pier.
+P156,purchase,Had to pay £13 for a cab to the pier.
+P157,purchase,Just sent the plumber $195 for the leak.
+P158,correction,"Rename that $195 plumber entry to ""Kitchen leak""."
+P159,clarify,"Picked up a tool kit, the receipt says 67 and 76, dunno which is the total."
+P160,purchase,Picked up a tool kit for 67 incl tax.
+P161,purchase,I bought $40 of prints at the craft fair.
+P162,other,I sold $40 of prints at the craft fair.
+P163,question,what did i pay at the corner pharmacy last night?
+P164,purchase,paid $33.80 at the corner pharmacy last night
+P165,purchase,Cost me $21 to have the watch battery changed.
+P166,denial,They changed the watch battery for free and waived the $21.
+P167,plan,"I might spring for express shipping, $18 extra."
+P168,purchase,"I sprang for express shipping, $18 extra."
+P169,purchase,My debit card got hit for $59 by the meal kit company.
+P170,refund,My debit card got credited $59 by the meal kit company.
+P171,other_payer,"Locksmith's been paid, my landlord covered it."
+P172,purchase,"Locksmith's been paid, I covered it."
+P173,purchase,Snapped up the wool rug on sale at $199.
+P174,quote,The wool rug is on sale at $199 this weekend.
+P175,correction,Update Sunday's sitter payment to $64.
+P176,purchase,Gave the sitter $64 on Sunday.
+P177,purchase,got a flat white at the station for 4.60
+P178,clarify,"got flat whites at the station for 4.60 each, lost count"
+P179,other,My neighbour paid me £30 to mow the lawn.
+P180,purchase,Paid my neighbour £30 to mow the lawn.
+P181,purchase,Spent $91 on groceries at Sprout last Saturday.
+P182,question,Did I spend more than $91 on groceries at Sprout last Saturday?
+P183,denial,"I tried to get the $56 bus pass, the payment failed."
+P184,purchase,"I got the $56 bus pass, the payment cleared."
+P185,purchase,I bought a replacement filter before the sale ended.
+P186,plan,I should buy a replacement filter before the sale ends.
+P187,refund,They refunded the $38 I paid for my library card replacement.
+P188,purchase,$38 gone on a replacement library card.
+P189,purchase,I settled up with the caterer for $430.
+P190,other_payer,Priya settled up with the caterer for $430.
+P191,quote,The store flyer has that new blender at $82.
+P192,purchase,"Brought home a new blender, cost me $82."
+P193,purchase,paid for dry cleaning on tuesday
+P194,correction,move my dry cleaning expense from tuesday to monday
+P195,clarify,Paid $49 or maybe $94 at the nursery for a lime tree.
+P196,purchase,Paid $49 at the nursery for a lime tree.
+P197,purchase,my drum lesson cost me $150 today
+P198,other,i got paid $150 for giving a drum lesson today
+P199,question,Did I pay the toll on the bridge with my pass or cash?
+P200,purchase,I paid the toll on the bridge with my pass.
+P201,purchase,Went through with the $350 treadmill purchase.
+P202,denial,Didn't go through with the $350 treadmill purchase.
+P203,plan,paying 20 to enter the fun run tomorrow
+P204,purchase,just paid 20 to enter the fun run
+P205,purchase,$46 debited for my online yoga course.
+P206,refund,$46 refunded for my online yoga course.
+P207,other_payer,"My flatmate bought the new collar for Otto, £17 well spent."
+P208,purchase,"I bought the new collar for Otto, £17 well spent."
+P209,purchase,Used the promo and bought the backpack for $44.
+P210,quote,With the promo I can get the backpack for $44.
+P211,correction,"That $86 at Rose Optical was an eye exam, fix the description."
+P212,purchase,Rose Optical charged me $86 for an eye exam.
+P213,purchase,I spent $135 to rent a car in Denver.
+P214,clarify,"I spent $135 a day to rent a car in Denver, unsure how many days."
+P215,other,The contractor wired me $800 for building the new steps.
+P216,purchase,I wired $800 to the contractor for the new steps.
+P217,purchase,My last trip to the hardware store cost me 77 bucks.
+P218,question,Was it 77 bucks I spent on my last trip to the hardware store?
+P219,denial,"didnt pay for the tattoo consult after all, $25"
+P220,purchase,"paid for the tattoo consult at last, $25"
+P221,purchase,Got my winter tyres fitted and paid £90.
+P222,plan,"Booked a winter tyre fitting, £90 due on arrival."
+P223,refund,I took the record player back to Sound Loft and got my $100.
+P224,purchase,I got the record player for $100 at Sound Loft.
+P225,purchase,I fronted the $60 for the team jerseys.
+P226,other_payer,Coach fronted the $60 for the team jerseys.
+P227,quote,The price tag on the antique lamp at the stall says 55.
+P228,purchase,Bought the antique lamp off the stall for 55.
+P229,purchase,My accountant billed me 275 to file my taxes and I paid up.
+P230,correction,Merge the duplicate 275 payments to the accountant for my taxes.
+P231,clarify,"We split the $96 for our bowling night, I forget how many ways."
+P232,purchase,I paid the full $96 for our bowling night.
+P233,purchase,The credit union charged me a $12 fee.
+P234,other,The credit union paid me $12 in interest.
+P235,question,How did I pay for my $13 sandwich at Pret?
+P236,purchase,I used Apple Pay for my $13 sandwich at Pret.
+P237,purchase,just paid for my annual park permit
+P238,denial,just cancelled my annual park permit order without paying
+P239,plan,I'll send $50 over to reserve the squash court once I'm home.
+P240,purchase,I sent $50 over to reserve the squash court.
+P241,purchase,Charged $32 to my Visa for the knitting pattern.
+P242,refund,Got $32 back on my Visa for the knitting pattern.
+P243,other_payer,Lunch was on Ana at the museum cafe today.
+P244,purchase,Lunch was on me at the museum cafe today.
+P245,purchase,I took their deal on the mattress and paid $580.
+P246,quote,Their best offer on the mattress is $580.
+P247,correction,Undo the $7 notebook entry for Muji.
+P248,purchase,I bought a $7 notebook at Muji.
+P249,purchase,The electrician charged me $185 to fit the light.
+P250,clarify,"The electrician charged me $185 to fit the light, or $158, receipt's smudged."
+P251,other,Moved 45 into my savings account for camp fees.
+P252,purchase,Paid 45 into my niece's school account for camp fees.
+P253,purchase,Paid the corkage fee at the bistro again.
+P254,question,Have I paid the corkage fee at the bistro before?
+P255,denial,"i tried to pay 99 for the cloud backup, it never went thru"
+P256,purchase,"i paid 99 for the cloud backup, it finally worked"
+P257,purchase,Bought a folding chair for the gig for £18.
+P258,plan,Planning to buy a folding chair for the gig for £18.
+P259,refund,Alpine Club paid me back the $235 for the hiking trip.
+P260,purchase,I sent Alpine Club $235 for the hiking trip.

@@ -1,0 +1,261 @@
+id,label,text
+E001,question,Who did I pay for the roof repair last spring?
+E002,purchase,I spent $7 getting a spare house key cut.
+E003,purchase,Just picked up and paid for my dry cleaning.
+E004,quote,My insurance agent offered me a plan at $94 a month.
+E005,clarify,"I bought a couple of day passes for $15, can't remember if that's per person."
+E006,other,The plumber is my neighbor's uncle.
+E007,correction,Can you move the dentist payment to last Friday?
+E008,denial,I backed out of the booking before hitting pay.
+E009,plan,The streaming trial rolls over to a paid plan next week.
+E010,other,I lent my brother $200 until Friday.
+E011,question,Did anything come out of my account for the climbing gym in June?
+E012,plan,Once I get the invoice I'll pay the cleaner.
+E013,question,Which subscriptions have I paid for more than once this month?
+E014,plan,My $67 water bill is due tomorrow.
+E015,purchase,I had the photos printed at the pharmacy for $9.45 total.
+E016,other_payer,My girlfriend treated me to a facial for my birthday.
+E017,purchase,"I covered the bowling and shoe rentals, $62 total."
+E018,purchase,Spent $51 filling up the rental before I took it back.
+E019,purchase,There goes $16.99 from my account for the music subscription.
+E020,correction,Put yesterday's taxi under travel instead of entertainment.
+E021,denial,I never went through with the upgrade.
+E022,purchase,My card got charged $83.60 for the furnace tune-up.
+E023,refund,I've been reimbursed for the mileage from last week's site visit.
+E024,question,Total up everything I spent on Ella's birthday.
+E025,correction,Move the ferry ticket out of the food category.
+E026,other,I moved $500 from savings into checking.
+E027,purchase,I paid $4 to leave my backpack in a station locker.
+E028,plan,I'll send the sitter her pay once I get back.
+E029,correction,"Oops, I entered the whole tab. Make my part $27."
+E030,plan,Maybe I'll book a sleeper train for the ride back.
+E031,other_payer,The company picked up my airfare to the conference.
+E032,purchase,Just bought travel insurance for the cruise.
+E033,clarify,$45 from yesterday.
+E034,purchase,Paid the city $94 for trash pickup.
+E035,purchase,I bought Dad a fishing license for his birthday.
+E036,correction,"Undo that last entry, please."
+E037,other_payer,Grandma bought me this scarf in Madrid.
+E038,purchase,I paid 600 yen for admission to the garden.
+E039,question,Show me what I paid for childcare in March.
+E040,question,Can you find that charge from the emergency vet?
+E041,purchase,I took a cab across town and paid $32 with the tip.
+E042,question,How often have I paid for parking since I moved?
+E043,denial,I walked away from the souvenir stand empty-handed.
+E044,denial,I canceled the grocery delivery in time to avoid any charge.
+E045,correction,"The date on my passport fee is off by a day, it was on the 14th."
+E046,purchase,My part of the cabin was $175 and I've paid it.
+E047,purchase,I bought a one-way train ticket to Brighton.
+E048,clarify,"We all chipped in for the birthday present, $120 altogether."
+E049,other,I changed the address on my bank account.
+E050,denial,I left the jacket in my cart and closed the app.
+E051,correction,Scratch that last thing I recorded about the ski rental.
+E052,correction,Mark the flight I logged this morning as a work expense.
+E053,refund,My roommate just paid me back $42 for utilities.
+E054,denial,My card was declined at the gas pump.
+E055,refund,Got a full refund on the broken headphones.
+E056,purchase,I just paid off the water bill.
+E057,clarify,I spent £40 at the pub and I still owe the driver £15.
+E058,purchase,I got my grandma a ride home on my account for $23.50.
+E059,other,I sold the old stroller for forty bucks.
+E060,purchase,"I covered the entire gas bill for our flat, £61.40."
+E061,purchase,Just paid $210 for Noah's summer camp deposit.
+E062,denial,The ticket site crashed and no payment was taken.
+E063,other_payer,The school covered my son's bus fare.
+E064,plan,I'm planning to spend about $40 on souvenirs on this trip.
+E065,other,My cousin sent me $75 for graduation.
+E066,quote,"Rent in that building starts at $1,700."
+E067,quote,They're asking twenty bucks for that used lamp.
+E068,correction,"I logged the wrong amount for rent, change it to $925."
+E069,purchase,My airport shuttle fare was $21 and I paid the driver directly.
+E070,purchase,I grabbed a $12 travel adapter at the gate.
+E071,purchase,Paid my therapist the $30 copay.
+E072,purchase,"I paid my share of the pizza order, exactly $11."
+E073,clarify,That one was sixty bucks.
+E074,denial,I didn't end up getting the haircut.
+E075,other,I deposited a check from my freelance client.
+E076,purchase,I spent $56.29 renewing the domain for my blog.
+E077,clarify,I paid $4 a mile for the tow.
+E078,clarify,I bought passes for the whole group at $20 a head.
+E079,plan,I have to come up with $700 for next month's rent.
+E080,purchase,"Bought tickets for me and Jo to see the play, $88 altogether."
+E081,question,Was my heating bill higher this winter than last winter?
+E082,other,What's the weather going to be like at the beach?
+E083,other_payer,Dad put the rental deposit on his own card.
+E084,plan,I'm about to order a new charger.
+E085,question,What percentage of my spending went to rent last year?
+E086,denial,I canceled the airport pickup before they charged me.
+E087,denial,My bank blocked the subscription renewal.
+E088,purchase,I paid for our anniversary portraits with my credit card.
+E089,quote,Just saw a flight to Denver for $86.
+E090,plan,I need to pick up a birthday card on the way home.
+E091,purchase,Just gave the dog walker forty bucks for last week.
+E092,clarify,I got us two nights at the inn at £90 a night.
+E093,purchase,"Had my eyebrows threaded this morning, cost me $14."
+E094,quote,Turns out the museum is half price on Wednesdays.
+E095,question,Pull up my train fares from the London trip.
+E096,correction,That hotel entry should be in euros.
+E097,purchase,I spent $36 on flowers for my sister's recital.
+E098,refund,Work paid me back for the client lunch yesterday.
+E099,other_payer,Our landlord covered the entire plumbing repair.
+E100,question,Did I stay under $300 for groceries in May?
+E101,purchase,I paid the caterer in full for Mom's party.
+E102,other_payer,It was Jen who spent the $60 on groceries.
+E103,quote,The parking meter shows a rate of $3.50 an hour.
+E104,purchase,I paid £154 for the TV licence.
+E105,question,"I forget, how much was my last haircut?"
+E106,clarify,I shared a cab with two friends and we divided the fare unevenly.
+E107,purchase,My debit card just got charged $5 for the neighborhood newsletter.
+E108,quote,I checked the fare and it's €72 to get to Paris.
+E109,question,Have I ever spent over a hundred dollars at that sushi place?
+E110,question,Did I already log the cleaning fee for the beach house?
+E111,purchase,Dropped $18 on a wash and vacuum at the car place.
+E112,other_payer,Ryan grabbed the check for all of us last night.
+E113,plan,"My dentist wants a $50 deposit before the appointment, still need to pay it."
+E114,purchase,I paid for a bike fitting at the shop downtown.
+E115,purchase,I paid the plumber $185 to get the kitchen sink draining again.
+E116,clarify,I bought three towels for $12 each.
+E117,plan,If we miss the connection I'll pay for a motel.
+E118,purchase,I bought the ad-free upgrade on my tablet for six dollars.
+E119,other,I put the casino winnings in my savings account.
+E120,denial,The rent payment failed again.
+E121,refund,My insurer finally reimbursed me for physical therapy.
+E122,other_payer,My cousin hired and paid the DJ for the reunion.
+E123,refund,The gym credited me $25 for the days it was closed.
+E124,other,Remind me to call the dentist.
+E125,purchase,I shelled out $240 to have that dead tree removed.
+E126,correction,"I left out the tip when I logged dinner, add $12 to it."
+E127,plan,I still owe the garage $320 for the brakes.
+E128,other,The next train leaves at half past eight.
+E129,purchase,"My language app charged me for premium again, $79.99."
+E130,plan,I'd buy the nicer suitcase if it dropped below $100.
+E131,purchase,The autopay for my home internet cleared yesterday.
+E132,other_payer,Insurance paid the full cost of my eye exam.
+E133,clarify,"The $25 one or the $30 one, I paid for one of those."
+E134,clarify,"It came off my card this morning for $23, no clue what it was."
+E135,correction,Clear the duplicate movie rental I put in earlier.
+E136,purchase,I paid $22 for four weeks of Sunday paper delivery.
+E137,quote,Apparently piano lessons run around forty dollars an hour here.
+E138,clarify,"I paid either $18 or $80 for parking, the receipt's smudged."
+E139,purchase,I got my suit taken in for £32.
+E140,purchase,I paid for parking at the trailhead.
+E141,plan,I'll cover the drinks at Sam's wedding.
+E142,other_payer,The bride's parents footed the bill for the flowers.
+E143,purchase,I bought a seat upgrade with my card for 39 bucks.
+E144,purchase,I renewed my passport online for $130.
+E145,plan,I'm going to buy my bus pass on payday.
+E146,purchase,"I treated the whole family to dinner, $128 including the tip."
+E147,purchase,Paid for my niece's school pictures.
+E148,clarify,I paid the gardener $35 an hour.
+E149,denial,The transfer to the dog groomer didn't go through.
+E150,other,Where's the nearest laundromat?
+E151,purchase,"Got my windshield chip filled today, $65 out of pocket."
+E152,correction,Please split my existing $90 pharmacy entry into $70 for meds and $20 for toiletries.
+E153,quote,A dog sitter in my area usually costs $60 a night.
+E154,quote,An annual family membership is on sale for $99.
+E155,refund,I got my money back after the tour was called off.
+E156,denial,That $90 purchase didn't happen.
+E157,other,The school play starts at seven tonight.
+E158,refund,The hotel returned my security deposit this morning.
+E159,other,My paycheck hit my account a day early.
+E160,question,Let me see my cash purchases from yesterday.
+E161,purchase,Took my date out for ice cream and spent $19.
+E162,purchase,Paid cash for a tuk-tuk back to the hostel.
+E163,purchase,"I paid the tourist tax at checkout, €8 in total."
+E164,purchase,Spent 26 dollars at the laundromat getting the big quilts washed.
+E165,purchase,I bought a book of stamps at the post office.
+E166,correction,Delete one of the two identical car wash entries.
+E167,other_payer,My mom paid for the wedding cake.
+E168,purchase,I paid this month's dental insurance premium.
+E169,purchase,I tipped the guy who brought the new fridge up the stairs.
+E170,purchase,Spent the last $17 of my trip budget on souvenirs.
+E171,quote,There's a $10 cover at the club tonight.
+E172,clarify,I paid for the ferry and my friend refunded me for lunch.
+E173,refund,I returned the toaster to the store for a refund.
+E174,purchase,"I picked up the tab at trivia, came to $47."
+E175,correction,Change the internet payment from cash to debit.
+E176,purchase,I bought a board game for the kids at the yard sale.
+E177,correction,Replace the name of the restaurant on my last receipt with La Palma.
+E178,clarify,"I paid the movers $110, or was that just the hourly rate?"
+E179,refund,A refund for the double charge at the bar just cleared.
+E180,quote,The menu has a seafood platter for £42.
+E181,other_payer,"Dinner was on Uncle Al, including the tip."
+E182,quote,The electrician reckons the job would come to six hundred.
+E183,clarify,"We split the dinner bill with Alex, it came to $98."
+E184,denial,My free trial expired without a charge.
+E185,clarify,I paid the sitter and canceled my train booking.
+E186,purchase,Just spent eighty on a baby shower gift.
+E187,plan,I've got an automatic payment scheduled for the car insurance on Tuesday.
+E188,quote,According to the brochure the guided hike costs $28.
+E189,purchase,I spent €112 on a hotel near the station.
+E190,denial,"No, I never bought that game."
+E191,purchase,Paid the babysitter in cash when we got home.
+E192,other_payer,My roommate paid the electric bill himself this time.
+E193,correction,"I typed an extra zero for the tailor, fix that to £18."
+E194,refund,I got a partial refund for the nights we didn't stay.
+E195,refund,They handed me back the full cash deposit when I returned the canoe.
+E196,purchase,Bought a prepaid SIM when I landed.
+E197,other,Convert 90 euros to dollars.
+E198,purchase,Paid $3.75 in tolls on the way to the airport.
+E199,refund,Maya sent me her half of the concert tickets.
+E200,refund,The seller refunded my shipping fee.
+E201,purchase,I finally paid that library fine.
+E202,purchase,My $850 rent payment went through.
+E203,refund,The car hire place gave me £18 back for the missing booster seat.
+E204,other_payer,I rode home on my brother's dime.
+E205,purchase,The gym took its annual fee from my card today.
+E206,denial,I didn't spend a penny on the trip.
+E207,refund,The parking app reversed the $6 charge on my bank statement.
+E208,clarify,I filled up at $3.49 a gallon on the way out of town.
+E209,correction,Take the babysitting charge off my ledger.
+E210,question,How much did I spend on rideshares last weekend?
+E211,quote,Looks like a day pass at the spa costs £55.
+E212,quote,The new price for extra storage is $2.99 a month.
+E213,purchase,"Booked and paid for the rental car, $264.80 for the whole trip."
+E214,other,I withdrew some cash at the airport.
+E215,correction,"The $38 I just entered was for a manicure, sorry."
+E216,purchase,My phone plan renewed for $45 overnight.
+E217,other_payer,Pat used her own money to get us into the comedy show.
+E218,quote,They quoted me about $450 to fix the transmission.
+E219,refund,Dad repaid me for his prescription.
+E220,other,I got a raise at work today.
+E221,purchase,The emergency locksmith set me back a hundred and ten.
+E222,quote,The hotel website lists a $30 resort fee.
+E223,plan,I should probably renew my fishing permit before Saturday.
+E224,other,We're staying with family in Montreal.
+E225,purchase,I paid Lina $25 for her old desk chair.
+E226,other_payer,My friend paid our cab driver in cash.
+E227,purchase,Just bought more cloud storage.
+E228,refund,The airline put $124 back on my card for the seat downgrade.
+E229,purchase,The ferry crossing cost me £16.
+E230,purchase,"New battery installed in my watch, twelve bucks all in."
+E231,plan,We're planning to take the twins to the aquarium.
+E232,quote,The dry cleaner's sign says $8 for a shirt.
+E233,purchase,"My electric bill came out of checking this morning, $118.73."
+E234,plan,Thinking of treating myself to a massage.
+E235,other,My savings account earned $3.18 in interest.
+E236,question,How much did I pay in ATM fees abroad?
+E237,denial,We skipped the boat tour altogether.
+E238,question,What did that weekend in Austin end up costing me?
+E239,other_payer,My wife renewed the family subscription with her personal account.
+E240,purchase,I bought a £20 pass for the Underground.
+E241,quote,The tattoo artist gave me an estimate of $250.
+E242,clarify,Twenty-seven fifty.
+E243,purchase,"I got a round of drinks for the table, cost me €34."
+E244,purchase,Paid for another year of roadside assistance.
+E245,purchase,The HOA took $325 out of my bank account Friday.
+E246,denial,I decided against buying a second suitcase.
+E247,other_payer,The neighbors bought our tickets to the fundraiser.
+E248,other,I earned $120 walking dogs this weekend.
+E249,purchase,I just paid to check my bag.
+E250,denial,The machine rejected my coins and didn't issue a ticket.
+E251,plan,My phone bill's sitting unpaid in my inbox.
+E252,purchase,I bought lunch for my coworker while we were out.
+E253,refund,The water company refunded the overcharge.
+E254,denial,The restaurant voided my order before taking any money.
+E255,question,When was the last time I bought stamps?
+E256,correction,Edit the note on the flowers to say they were for Nan's retirement.
+E257,refund,I took the shoes back and got store credit.
+E258,purchase,Paid $29 to get my son's name stitched on his jersey.
+E259,question,What are my three biggest expenses so far this month?
+E260,other_payer,My boss took the team out and paid for everybody.
