@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V13 joint purchase and hold model](../Docs/IntentV13.md) · [Refit, compare and review independently](V13/README.md) · [All comparisons](Results/v13_evaluation.json) · [Override and safety analysis](Results/v13_diagnostics.json) · [Pilot decision](../Docs/ConfirmedPilot.md)
+
 [V12 candidate generation and verification](../Docs/IntentV12.md) · [Reproduce V12 and the offline tools](V12/README.md) · [All comparisons](Results/v12_evaluation.json) · [Errors and blinded reviews](Results/v12_diagnostics.json)
 
 [V11 joint extraction and verification](../Docs/IntentV11.md) · [Reproduce V11 and the offline tools](V11/README.md) · [All comparisons](Results/v11_evaluation.json) · [Failure analysis and second reading](Results/v11_diagnostics.json)

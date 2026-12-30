@@ -50,6 +50,8 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
+[V13 jointly scores a purchase and a hold](Docs/IntentV13.md). It recovered six additional purchases and returned eight more incorrect proposals than V12 on 3,256 fully labeled messages. Exact F1 rounded to 83.8% for both. [Try V13 locally or compare all 31 variants](Intelligence/V13/README.md). The proposed [confirmation-first iPhone pilot](Docs/ConfirmedPilot.md) keeps financial messages on device and makes feedback sharing a separate future decision.
+
 [V12 expands the candidate list and learns from actual model mistakes](Docs/IntentV12.md). On 3,217 fully labeled messages it returned nine more correct purchases and 16 fewer errors than V11. Exact precision was 84.9% and recall 83.4%. The 35 new public messages showed no improvement over V11. V12 remains offline. [Replay all 27 variants or try V12](Intelligence/V12/README.md).
 
 [V11 trains a joint transaction model and separate checker](Docs/IntentV11.md). On 3,182 fully labeled test messages V11 gave seven fewer false proposals and six fewer exact purchases than V9. V9 led that comparison on exact proposal F1. [Replay all 23 variants or try V11 offline](Intelligence/V11/README.md).
