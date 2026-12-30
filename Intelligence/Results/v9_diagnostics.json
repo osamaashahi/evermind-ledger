@@ -1,0 +1,557 @@
+{
+  "coverage": {
+    "blind": {
+      "bill": {
+        "filled": 12,
+        "skipped": 0,
+        "skippedReady": 0
+      },
+      "item": {
+        "filled": 214,
+        "skipped": 2,
+        "skippedReady": 0
+      },
+      "paid": {
+        "filled": 175,
+        "skipped": 0,
+        "skippedReady": 0
+      }
+    },
+    "dev": {
+      "bill": {
+        "filled": 1,
+        "skipped": 0,
+        "skippedReady": 0
+      },
+      "item": {
+        "filled": 104,
+        "skipped": 8,
+        "skippedReady": 0
+      },
+      "paid": {
+        "filled": 50,
+        "skipped": 1,
+        "skippedReady": 0
+      }
+    },
+    "public": {
+      "bill": {
+        "filled": 4,
+        "skipped": 0,
+        "skippedReady": 0
+      },
+      "item": {
+        "filled": 132,
+        "skipped": 14,
+        "skippedReady": 1
+      },
+      "paid": {
+        "filled": 54,
+        "skipped": 0,
+        "skippedReady": 0
+      }
+    },
+    "train": {
+      "bill": {
+        "filled": 6,
+        "skipped": 1,
+        "skippedReady": 0
+      },
+      "item": {
+        "filled": 389,
+        "skipped": 44,
+        "skippedReady": 5
+      },
+      "paid": {
+        "filled": 168,
+        "skipped": 1,
+        "skippedReady": 0
+      }
+    }
+  },
+  "groups": {
+    "blind9": {
+      "control9": {
+        "eligibleFailures": {
+          "below_threshold": 3,
+          "incomplete_fields": 2,
+          "missed_event": 1,
+          "unsupported_notation": 3,
+          "wrong_item": 4
+        },
+        "errorIds": [
+          "V9B0005",
+          "V9B0027",
+          "V9B0029",
+          "V9B0077",
+          "V9B0089",
+          "V9B0090",
+          "V9B0099",
+          "V9B0111",
+          "V9B0117",
+          "V9B0133",
+          "V9B0227",
+          "V9B0237",
+          "V9B0276",
+          "V9B0278",
+          "V9B0314",
+          "V9B0324",
+          "V9B0340",
+          "V9B0429",
+          "V9B0437",
+          "V9B0448"
+        ],
+        "ineligibleProposals": {
+          "clarify": 2,
+          "denial": 1,
+          "quote": 1,
+          "share": 3
+        }
+      },
+      "neural9": {
+        "eligibleFailures": {
+          "below_threshold": 1,
+          "incomplete_fields": 3,
+          "missed_event": 1,
+          "unsupported_notation": 3,
+          "wrong_item": 4
+        },
+        "errorIds": [
+          "V9B0003",
+          "V9B0006",
+          "V9B0027",
+          "V9B0069",
+          "V9B0077",
+          "V9B0089",
+          "V9B0099",
+          "V9B0111",
+          "V9B0133",
+          "V9B0147",
+          "V9B0184",
+          "V9B0237",
+          "V9B0276",
+          "V9B0278",
+          "V9B0314",
+          "V9B0326",
+          "V9B0340",
+          "V9B0401",
+          "V9B0429",
+          "V9B0448"
+        ],
+        "ineligibleProposals": {
+          "clarify": 1,
+          "quote": 1,
+          "share": 6
+        }
+      },
+      "v7": {
+        "eligibleFailures": {
+          "below_threshold": 4,
+          "incomplete_fields": 3,
+          "wrong_item": 14
+        },
+        "errorIds": [
+          "V9B0005",
+          "V9B0029",
+          "V9B0060",
+          "V9B0069",
+          "V9B0070",
+          "V9B0090",
+          "V9B0111",
+          "V9B0134",
+          "V9B0147",
+          "V9B0148",
+          "V9B0172",
+          "V9B0183",
+          "V9B0185",
+          "V9B0202",
+          "V9B0207",
+          "V9B0226",
+          "V9B0227",
+          "V9B0237",
+          "V9B0238",
+          "V9B0249",
+          "V9B0268",
+          "V9B0286",
+          "V9B0314",
+          "V9B0319",
+          "V9B0380",
+          "V9B0416",
+          "V9B0429",
+          "V9B0432",
+          "V9B0447",
+          "V9B0448"
+        ],
+        "ineligibleProposals": {
+          "clarify": 4,
+          "denial": 1,
+          "estimate": 1,
+          "plan": 1,
+          "quote": 1,
+          "share": 1
+        }
+      },
+      "v8": {
+        "eligibleFailures": {
+          "below_threshold": 3,
+          "incomplete_fields": 1,
+          "missed_event": 1,
+          "wrong_item": 10
+        },
+        "errorIds": [
+          "V9B0005",
+          "V9B0029",
+          "V9B0050",
+          "V9B0090",
+          "V9B0111",
+          "V9B0147",
+          "V9B0172",
+          "V9B0207",
+          "V9B0227",
+          "V9B0237",
+          "V9B0238",
+          "V9B0268",
+          "V9B0286",
+          "V9B0301",
+          "V9B0314",
+          "V9B0319",
+          "V9B0343",
+          "V9B0377",
+          "V9B0380",
+          "V9B0416",
+          "V9B0429",
+          "V9B0437",
+          "V9B0447",
+          "V9B0448"
+        ],
+        "ineligibleProposals": {
+          "clarify": 3,
+          "denial": 1,
+          "estimate": 1,
+          "plan": 2,
+          "quote": 1,
+          "share": 1
+        }
+      },
+      "v9": {
+        "eligibleFailures": {
+          "below_threshold": 1,
+          "incomplete_fields": 1,
+          "missed_event": 1,
+          "unsupported_notation": 3,
+          "wrong_item": 6
+        },
+        "errorIds": [
+          "V9B0005",
+          "V9B0006",
+          "V9B0027",
+          "V9B0077",
+          "V9B0089",
+          "V9B0090",
+          "V9B0111",
+          "V9B0133",
+          "V9B0147",
+          "V9B0184",
+          "V9B0237",
+          "V9B0238",
+          "V9B0268",
+          "V9B0276",
+          "V9B0278",
+          "V9B0303",
+          "V9B0314",
+          "V9B0326",
+          "V9B0429",
+          "V9B0437",
+          "V9B0448"
+        ],
+        "ineligibleProposals": {
+          "clarify": 3,
+          "quote": 1,
+          "share": 5
+        }
+      }
+    },
+    "public9": {
+      "control9": {
+        "eligibleFailures": {
+          "below_threshold": 7,
+          "incomplete_fields": 3,
+          "wrong_item": 9
+        },
+        "errorIds": [
+          "V9T0098",
+          "V9T0134",
+          "V9T0244",
+          "V9T0391",
+          "V9T0486",
+          "V9T0503",
+          "V9T0568",
+          "V9T0575",
+          "V9T0581",
+          "V9P0045",
+          "V9P0052",
+          "V9P0066",
+          "V9P0070",
+          "V9P0093",
+          "V9P0105",
+          "V9P0140",
+          "V9P0148",
+          "V9P0152",
+          "V9P0161",
+          "V9P0197",
+          "V9P0212",
+          "V9P0213",
+          "V9P0262",
+          "V9P0373",
+          "V9P0389",
+          "V9P0455",
+          "V9P0462"
+        ],
+        "ineligibleProposals": {
+          "missing_item": 1,
+          "missing_price": 4,
+          "other": 1,
+          "quote": 2
+        }
+      },
+      "neural9": {
+        "eligibleFailures": {
+          "below_threshold": 2,
+          "incomplete_fields": 1,
+          "missed_event": 1,
+          "wrong_item": 10
+        },
+        "errorIds": [
+          "V9T0058",
+          "V9T0134",
+          "V9T0244",
+          "V9T0391",
+          "V9T0503",
+          "V9T0575",
+          "V9P0045",
+          "V9P0070",
+          "V9P0105",
+          "V9P0148",
+          "V9P0152",
+          "V9P0161",
+          "V9P0197",
+          "V9P0212",
+          "V9P0213",
+          "V9P0373",
+          "V9P0455",
+          "V9P0462"
+        ],
+        "ineligibleProposals": {
+          "missing_item": 1,
+          "missing_price": 2,
+          "quote": 1
+        }
+      },
+      "v7": {
+        "eligibleFailures": {
+          "below_threshold": 8,
+          "incomplete_fields": 2,
+          "missed_event": 3,
+          "wrong_item": 6
+        },
+        "errorIds": [
+          "V9T0129",
+          "V9T0134",
+          "V9T0224",
+          "V9T0225",
+          "V9T0238",
+          "V9T0244",
+          "V9T0391",
+          "V9T0398",
+          "V9T0503",
+          "V9T0532",
+          "V9T0568",
+          "V9T0575",
+          "V9T0581",
+          "V9T0607",
+          "V9P0002",
+          "V9P0042",
+          "V9P0046",
+          "V9P0066",
+          "V9P0070",
+          "V9P0093",
+          "V9P0105",
+          "V9P0148",
+          "V9P0152",
+          "V9P0161",
+          "V9P0197",
+          "V9P0212",
+          "V9P0213",
+          "V9P0368",
+          "V9P0378",
+          "V9P0389",
+          "V9P0455",
+          "V9P0461",
+          "V9P0572"
+        ],
+        "ineligibleProposals": {
+          "estimate": 2,
+          "missing_item": 2,
+          "missing_price": 8,
+          "quote": 2
+        }
+      },
+      "v8": {
+        "eligibleFailures": {
+          "below_threshold": 3,
+          "incomplete_fields": 1,
+          "missed_event": 3,
+          "wrong_item": 10
+        },
+        "errorIds": [
+          "V9T0046",
+          "V9T0129",
+          "V9T0134",
+          "V9T0224",
+          "V9T0225",
+          "V9T0238",
+          "V9T0244",
+          "V9T0282",
+          "V9T0391",
+          "V9T0398",
+          "V9T0503",
+          "V9T0532",
+          "V9T0568",
+          "V9T0575",
+          "V9T0581",
+          "V9T0607",
+          "V9P0042",
+          "V9P0046",
+          "V9P0066",
+          "V9P0093",
+          "V9P0105",
+          "V9P0148",
+          "V9P0152",
+          "V9P0197",
+          "V9P0212",
+          "V9P0213",
+          "V9P0368",
+          "V9P0373",
+          "V9P0389",
+          "V9P0455",
+          "V9P0461",
+          "V9P0462",
+          "V9P0466",
+          "V9P0572"
+        ],
+        "ineligibleProposals": {
+          "estimate": 3,
+          "missing_item": 1,
+          "missing_price": 11,
+          "quote": 2
+        }
+      },
+      "v9": {
+        "eligibleFailures": {
+          "below_threshold": 4,
+          "incomplete_fields": 1,
+          "missed_event": 1,
+          "wrong_item": 8
+        },
+        "errorIds": [
+          "V9T0134",
+          "V9T0244",
+          "V9T0391",
+          "V9T0503",
+          "V9T0568",
+          "V9T0575",
+          "V9T0581",
+          "V9P0045",
+          "V9P0093",
+          "V9P0105",
+          "V9P0148",
+          "V9P0152",
+          "V9P0161",
+          "V9P0197",
+          "V9P0212",
+          "V9P0213",
+          "V9P0368",
+          "V9P0373",
+          "V9P0455",
+          "V9P0462"
+        ],
+        "ineligibleProposals": {
+          "estimate": 1,
+          "missing_item": 1,
+          "missing_price": 4
+        }
+      }
+    }
+  },
+  "publicBootstrap": {
+    "neural9Minuscontrol9": {
+      "authors": 227,
+      "difference95": {
+        "accuracy": [
+          0.012448132780082943,
+          0.06639004149377592
+        ],
+        "f1": [
+          0.035470085470085455,
+          0.29166666666666663
+        ],
+        "precision": [
+          0.0010822510822510734,
+          0.2857142857142857
+        ],
+        "recall": [
+          0.03999999999999998,
+          0.31034482758620696
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    },
+    "v9Minusneural9": {
+      "authors": 227,
+      "difference95": {
+        "accuracy": [
+          -0.029535864978903037,
+          0.008620689655172376
+        ],
+        "f1": [
+          -0.08695652173913043,
+          0.08064516129032256
+        ],
+        "precision": [
+          -0.09999999999999998,
+          0.09782608695652173
+        ],
+        "recall": [
+          -0.09999999999999998,
+          0.09523809523809523
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    },
+    "v9Minusv8": {
+      "authors": 227,
+      "difference95": {
+        "accuracy": [
+          0.025423728813559254,
+          0.09205020920502094
+        ],
+        "f1": [
+          0.003487358326068002,
+          0.31999999999999995
+        ],
+        "precision": [
+          0.048128342245989275,
+          0.37710437710437705
+        ],
+        "recall": [
+          -0.07692307692307693,
+          0.2727272727272727
+        ]
+      },
+      "draws": 4000,
+      "valid": 4000
+    }
+  }
+}
