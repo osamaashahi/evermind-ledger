@@ -1,0 +1,74 @@
+id,label,event,ready,item,paid,bill,reason,text
+V12P0001,purchase,1,1,usb to sata cable,6,,clear,for $6 I got a usb to sata cable on ebay
+V12P0002,purchase,1,1,game,30.00,,clear,i spent $30.00 on this game for my computer!
+V12P0003,purchase,1,1,copy,8.00,,clear,"As it was on steam for $8.00 recently, I bought a copy for my girlfriend."
+V12P0004,quote,0,0,,,,none,The only reason I said it would cost me $120 is because I contacted nintendo support about this and the guy on the phone told me it would be $100 to fix it plus $20 shipping and handling.
+V12P0005,other_payer,0,0,,,,none,My husband bought an online code for 800 MS Points ($10) with his gamertag.
+V12P0006,purchase,1,1,coins,1.99,,clear,I bought some coins for $1.99
+V12P0010,plan,0,0,,,,none,I'm willing to pay $60 to play with friends.
+V12P0012,purchase,1,1,Xbox One controller,60,,clear,"I bought a ""wired"" Xbox One controller for $60"
+V12P0013,other_payer,0,0,,,,none,"Thing is, in order to play competitive you're basically required to have a microphone and I don't want to ask my parents because they just bought a £1000 computer."
+V12P0016,purchase,1,1,Payday DLC,35,,clear,I recently bought the $35 Payday DLC.
+V12P0018,denial,0,0,,,,none,I don't want to pay $40 to not wait.
+V12P0020,purchase,1,0,deluxe edition,,,estimate,"I had purchased the latest installment of SimCity on the day it was released and I got the deluxe edition, it was like $75."
+V12P0021,purchase,1,1,game,2.49,,clear,It's a great game worth more than the $2.49 it cost me.
+V12P0022,purchase,1,1,Half-Life,30,,clear,I paid $30 at a store for Half-Life
+V12P0024,purchase,1,0,gaming rig,,,estimate,"My gaming rig cost me something around ~$400 USD, and I can easily run Payday 2 on high settings."
+V12P0028,purchase,1,0,table,,,mixed,I bought Steel Battalion for classic XBox and also a $30 table from IKEA just for the controller to rest on.
+V12P0029,other,0,0,,,,none,"I got $20 for Easter and I was wondering if Call of Duty: World at War automatically came with custom zombies, or do I have to buy the custom Zombies?"
+V12P0031,question,0,0,,,,none,"if I now pay $1, but later the average price is $4, will I only need to pay the remaining $3, or would I need to pay the full $4 on top of the $1?"
+V12P0032,quote,0,0,,,,none,"I see Borderlands 3 on sale via Steam's site for $59, but I also see Borderlands being sold as a hard copy for $30 new."
+V12P0033,clarify,1,0,,10,,missing_item,"I know I can get my money back and all, but I only paid $10 for it."
+V12P0034,quote,0,0,,,,none,I also found used consoles in my area sold for some $50 on Craigslist.
+V12P0035,clarify,1,0,,40,,missing_item,i spent £40 on this little bad boy
+V12P0037,quote,0,0,,,,none,It costs around $60/year which is a bit overkill for what I am doing but that cost seems to buy simplicity.
+V12P0039,purchase,1,1,Xbox gift card,20,,clear,I live in Australia and accidentally bought a US $20 Xbox gift card.
+V12P0040,purchase,1,1,Backpack expander,0.99,,clear,I bought my Backpack expander yesterday for $0.99
+V12P0041,purchase,1,1,Super Famicom,23.80,,clear,"Today, on eBay, I bought myself a Super Famicom for $23.80 shipped, coming from Japan."
+V12P0042,purchase,1,1,iTunes card,15,,clear,I bought a $15 iTunes card
+V12P0043,quote,0,0,,,,none,"Since I'm from the Netherlands, this would normally cost me €60."
+V12P0044,other_payer,0,0,,,,none,My son bought two US$15 Microsoft XBOX gift cards with his own money (he wants to buy Minecraft).
+V12P0048,purchase,1,0,steam games,,,estimate,I've really spent around $750 on steam games
+V12P0051,plan,0,0,,,,none,"It is £10 cheaper on Steam than origin, so I naturally want to buy it at the cheaper price point."
+V12P0053,purchase,1,1,dlc,40,,clear,I just bought the $40 dlc thing in the store
+V12P0054,purchase,1,1,Overwatch boxes,20,,clear,I have bought Overwatch boxes (also not listed as a relevant game) for $20 and no tax.
+V12P0055,purchase,1,1,shipping,16,,clear,At checkout the Steam Store stuck me with $16 dollars in shipping (but no tax)
+V12P0056,purchase,1,0,Minecraft PE,,,estimate,"I purchased Minecraft PE - the full paid version, for something like $7."
+V12P0057,purchase,1,1,Need For Speed Most Wanted,5,,clear,I got Need For Speed Most Wanted on the NFS Deals at PSN Plus ($5)
+V12P0058,clarify,1,0,,8,,missing_item,"I spent $8, and go to the exact point in the game where motion controls are supposed to be an option and nothing happens."
+V12P0059,purchase,1,1,device,140,,clear,That pesky little device cost me $140.
+V12P0062,purchase,1,1,base game,25,,clear,I paid £25 for the base game
+V12P0064,purchase,1,1,Xbox gamertag,10,,clear,A few weeks ago I paid 10 dollars to change my Xbox gamertag.
+V12P0065,clarify,1,0,,,,missing_item,I bought it at around $14.60 and it stayed within roughly a dollar of that figure the entire week.
+V12P0066,quote,0,0,,,,none,"I'd recommend a place like Best Buy (if in the U.S.), where they currently have the pre-owned copy listed at $5."
+V12P0069,purchase,1,0,drive,100,,mixed,"I bought a 4tb drive for 100 dollars, much less than they wanted for a much smaller internal Xbox One drive by the way."
+V12P0070,purchase,1,1,Mithril Edition,10,,clear,I bought the Mithril Edition from Game Stop when it was $10 in store.
+V12P0072,purchase,1,1,Amarr Explorer Starter Pack,4,,clear,So I bought the Amarr Explorer Starter Pack on Eve Online through Steam due to being only $4.
+V12P0077,quote,0,0,,,,none,basically Sony asks me to pay £50/year for PS+ so I can play my local server at home.
+V12D0001,purchase,1,0,project,,,estimate,All in this project cost me less than £5 and a couple of hours soldering and coding
+V12D0031,plan,0,0,,,,none,Getting rid of this branding would cost me around $10/month.
+V12D0037,plan,0,0,,,,none,it could cost me $1500+ if purchase any off-the-shelf products.
+V12D0046,purchase,1,0,12V 10A switching power supply,14.98,,mixed,a $14.98 12V 10A switching power supply that I got from Amazon.
+V12D0075,purchase,1,1,print,12,,clear,I paid 12USD for my print.
+V12D0082,clarify,1,0,,36,,missing_item,I bought one from Amazon for 36€
+V12D0084,clarify,1,0,,,,rate,I bought a few of them for 4 bucks each on ebay
+V12D0086,purchase,1,1,Apple IIGS,250,,clear,"In totally unrelated news, I bought an Apple IIGS for $250."
+V12D0091,purchase,1,1,website,8,,clear,I bought a random website with a .de ending since that came out to be $8.
+V12D0096,purchase,1,0,proximity touch sensor switches,,,estimate,"I bought a handful of proximity touch sensor switches from Banggood, typically about $9 for 20 switches"
+V12D0103,purchase,1,0,LG 43 Inch TV 2021 Model - LG-43UP75006LF,250,,mixed,I bought the LG 43 Inch TV 2021 Model - LG-43UP75006LF from Argos in the UK for £250 on sale
+V12D0106,clarify,1,0,,7,,missing_item,I paid $7 at microcenter
+V12D0108,purchase,1,1,yearly subscription to LastPass Premium,12,,clear,"For a yearly subscription to LastPass Premium, I paid $12"
+V12D0113,purchase,1,0,Parts,,,estimate,Parts cost me about $30 for this build.
+V12D0118,purchase,1,1,course,"2,000",,clear,"I purchased this course in ₹ 2,000/- and really worth it."
+V12D0132,purchase,1,0,amazon dash buttons,,,rate,I bought a bunch of amazon dash buttons when they were on sale at 1.99€ each
+V12D0143,purchase,1,0,5/16th inch thick plywood,30,,mixed,I purchased 40 cubic feet of 5/16th inch thick plywood for $30 at a hardware store
+V12D0164,purchase,1,0,little plastic pencil case,,,estimate,I have a little plastic pencil case that I bought for about $5
+V12D0166,purchase,1,0,USB video capture adapter,,,estimate,I bought an USB video capture adapter on a well know chinese web marketplace for less than 10€
+V12D0172,purchase,1,1,bird feeder,2,,clear,I bought a $2 bird feeder
+V12D0176,other_payer,0,0,,,,none,"a friend and I bought some hardware online, and we bundled our order and shipping. He paid, and I half-jokingly asked him if I could pay him the $80 I owed him in bitcoin. He didn't take me up on it."
+V12D0180,quote,0,0,,,,none,I found the SIM900 Shield for less than 30€.
+V12D0181,purchase,1,1,prototype laser cut case,3,,clear,I bought a $3 prototype laser cut case on a whim
+V12D0182,purchase,1,1,fee for making BlueCard and Visa,175,,clear,I spent 175 Euro fee for making BlueCard and Visa
+V12D0184,purchase,1,0,routers and RJ45 cables,30,,mixed,I spent S$30 for the routers and RJ45 cables
+V12D0196,question,0,0,,,,none,How much will it cost me? Probably less than a 1€ per month.
+V12D0198,purchase,1,0,Amazon Dash buttons,,,rate,I purchased a couple of 5$ Amazon Dash buttons in order to make cheap Internet buttons for various Iot projects.

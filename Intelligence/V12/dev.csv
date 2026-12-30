@@ -1,0 +1,25 @@
+id,label,event,ready,item,paid,bill,reason,text
+V12P0007,purchase,1,0,wired controllers,,,rate,I bought two $30 wired controllers
+V12P0009,purchase,1,1,units,19.99,,clear,Two weeks ago I spent $19.99 to buy some units
+V12P0011,purchase,1,0,hard drives,,,estimate,I finally bought one of the generic 250GB hard drives for the xbox slim on Amazon for about $50
+V12P0017,question,0,0,,,,none,"If I managed to come across a game that had DLC that was at least $5 and purchased it, would that purchase be eligible to earn Gold Coins?"
+V12P0023,purchase,1,0,Turtle Beaches Headset,,,estimate,I recently purchased a Turtle Beaches Headset but it is one of those cheaper pair of Turtle Beaches (under $100).
+V12P0027,question,0,0,,,,none,Could I buy a game for $1 and it will still work?
+V12P0036,question,0,0,,,,none,If I just pay $5 to upgrade to digital special edition will I still get Jacket as a character?
+V12P0046,purchase,1,0,PlayStation Plus 30 day membership,30,,mixed,I bought a PlayStation Plus 30 day membership for $30
+V12P0047,purchase,1,1,game,30,,clear,I spent 30 dollars on a game
+V12P0052,plan,0,0,,,,none,"I want to buy Need for Speed Most Wanted for PC, and it is available for $9.99 on Origin."
+V12P0060,quote,0,0,,,,none,It supposedly comes with free online play but it keeps telling me to pay $10.
+V12P0061,clarify,1,0,,11,,missing_item,"Having only paid $11 for it, I wasn't too upset."
+V12P0073,quote,0,0,,,,none,"At this exact moment in time, I can buy the GOTY edition for $9.99, or I can buy the individual components for $9.86 total."
+V12P0076,purchase,1,0,Microsoft IntelliMouse,,,estimate,I have a Microsoft IntelliMouse that cost about $5
+V12P0078,purchase,1,1,game,59,,clear,I bought the $59 version of this game for a friend and have a few questions.
+V12D0002,purchase,1,0,E36,500,,mixed,the original $500 that I spent on the E36
+V12D0009,purchase,1,1,MAF,20,,clear,This is the super cheap MAF (£20) I purchased to replace my defective one.
+V12D0029,purchase,1,0,requests,68,,mixed,"Finally I paid $68 for rough 140,000 requests"
+V12D0074,purchase,1,1,AirPort Extreme card,30,,clear,I paid 30 dollars for the AirPort Extreme card
+V12D0079,purchase,1,1,player statistics,15,,clear,I paid 15 euro for player statistics
+V12D0081,purchase,1,1,robot,20,,clear,I bought a 20 dollar robot off of ebay.
+V12D0127,purchase,1,0,RAMPS board,,,estimate,I purchased a RAMPS board for less than $30.00USD
+V12D0128,purchase,1,1,power supply,30.00,,clear,I spent another $30.00 for a power supply.
+V12D0150,purchase,1,1,displays,60,,clear,"I bought two of these displays from Digi-Key, for 60 euros total including shipping (to Berlin, Germany)."

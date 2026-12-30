@@ -1,0 +1,36 @@
+id,label,event,ready,item,paid,bill,reason,text
+V12P0008,plan,0,0,,,,none,"Because I wanted to buy Borderlands 2 for €9.99 durning the January sale permanently, so I coud play it when my plus+ subscription expires."
+V12P0014,question,0,0,,,,none,so I have to pay $47.00 USD to get my children minecraft forever?
+V12P0015,purchase,1,1,upgrade,20,,clear,"LOL, yes, I payed $20 for the upgrade fair and square."
+V12P0019,other,0,0,,,,none,It's not just a fluke: I easily sold four of my keys for $2.60 last night.
+V12P0025,question,0,0,,,,none,I need to pay 6.99 dollars for it?!
+V12P0026,plan,0,0,,,,none,I was thinking about buying one or two $20 Battle.net gift cards to buy the Karazhan adventure and some card packs.
+V12P0030,purchase,1,0,Mass Effect trilogy,,,estimate,I picked up the Mass Effect trilogy on origin for like $10
+V12P0038,plan,0,0,,,,none,"I saw that the GOTY edition was on sale for $5 on Steam, so I figured I'd buy it for the DLC and fact I wouldn't need the CD anymore."
+V12P0045,quote,0,0,,,,none,Came to download Skyrim again only to be told I had to buy the enhanced version at $50.00.
+V12P0049,quote,0,0,,,,none,"I am a father, I have unreadable discs that cost between $30 and $60."
+V12P0050,purchase,1,1,Mountain,0.99,,clear,"Mountain is now out on Steam, so I installed steam, paid $0.99 (again) and playing through steam is working great."
+V12P0063,purchase,1,0,digital games,,,estimate,I bought about $200 worth of digital games before signing up for My Nintendo and I want/need the gold points.
+V12P0067,clarify,1,0,,1,,missing_item,I paid $1 for it in the bargin bin at a used bookstore.
+V12P0068,quote,0,0,,,,none,However it will cost me $200
+V12P0071,purchase,1,0,US adapter,,,estimate,It turns out that a US adapter cost me less than 10 dollars
+V12P0074,purchase,1,1,Weekly Sega Sale,1,,clear,"For the Weekly Sega Sale, I paid only $1 the first time."
+V12P0075,purchase,1,1,gems,5,,clear,I bought $5 worth of gems.
+V12D0005,clarify,1,0,,,,estimate,I got mine for less than 15 USD.
+V12D0006,clarify,1,0,,40,,missing_item,I bought a defective pair on eBay for 40€
+V12D0008,purchase,1,0,boards,2,,mixed,it cost me $2 (+ shipping) for 5 boards.
+V12D0014,question,0,0,,,,none,"If I spend $30 on dinner, how much will it cost me in interest to not put that $30 toward the student loans today?"
+V12D0015,purchase,1,0,hardware,,,estimate,The hardware cost me about $80.
+V12D0018,purchase,1,1,shipping,7.95,,clear,"I ordered ""two samples"" from that site and paid $7.95 shipping."
+V12D0024,purchase,1,1,used microwave,5,,clear,"A year ago, I picked up a used microwave for £5 at a carboot sale."
+V12D0045,purchase,1,1,Apple //c,25,,clear,an Apple //c I bought off eBay for $25 a few years ago
+V12D0073,purchase,1,1,parts,20,,clear,I paid 20€ for parts
+V12D0087,purchase,1,0,USB cables,,,estimate,I bought USB cables on EBay for about $20 each for my Icom and Yaesu radios that take care of this.
+V12D0088,purchase,1,1,glasses case,19.99,,clear,Here is the glasses case I bought on ebay for $19.99 (USD)
+V12D0094,purchase,1,1,logic analyzer,10,,clear,I bought a cheep 10€ logic analyzer that helped a lot
+V12D0100,purchase,1,1,domain,12,,clear,i bought a 12$ domain from aws
+V12D0111,purchase,1,1,USB dongle,4,,clear,I'm using a $4 USB dongle I picked up on ebay.
+V12D0138,purchase,1,1,new-used XUbuntu Laptop,170,,clear,I bought a new-used XUbuntu Laptop from Free Geek Twin Cities for $170
+V12D0159,purchase,1,0,685W PSU upgrade and the 8-pin PCI express power cable,20,,mixed,I paid $20 for the 685W PSU upgrade and the 8-pin PCI express power cable together at a local surplus dealer.
+V12D0160,purchase,1,0,1920x1080 animation,2.50,,mixed,"I bought (yes, for real money, all the $2.50 of it) a nice 1920x1080 animation from videobacks"
+V12D0204,purchase,1,1,data set,20,,clear,I purchased this data set for $20.
