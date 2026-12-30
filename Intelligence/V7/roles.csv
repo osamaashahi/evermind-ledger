@@ -1,0 +1,361 @@
+id,label,event,ready,item,paid,bill,reason,text
+V7R0001,purchase,1,0,chips,,8.40,share,"8.40 for chips. We both chipped in, pun intended."
+V7R0002,purchase,1,0,shoes,,,estimate,"I bought shoes last month, cost me 65 I think, give or take ten"
+V7R0003,purchase,1,0,lunch,,840,share,"lunch came to ₹840 today, split equally among the team"
+V7R0004,purchase,1,0,cat food,27,54,share,We split 54 on cat food right down the middle and I paid 27.
+V7R0005,purchase,1,0,party supplies,40,168,share,I chipped in 40 towards party supplies. Altogether we spent 168.
+V7R0006,purchase,1,0,hotpot,27,,share,"We split hotpot after the game, my portion cost 27."
+V7R0007,purchase,1,0,furniture,,,estimate,paid approx. 800 for furniture when I moved in
+V7R0008,purchase,1,0,laundry,,11,share,We divided the $11 laundry charge in two
+V7R0009,purchase,1,0,housekeeping,,900,share,We all paid into the housekeeping pot to settle the 900 invoice this morning.
+V7R0010,purchase,1,0,concert tickets,,500,share,500 total for concert tickets. The five of us split it evenly.
+V7R0011,purchase,1,0,motorboat,80,400,share,"Shared a motorboat with the others, 400 to rent it, paid 80 myself."
+V7R0012,purchase,1,0,equipment rental,,355,share,The club and I shared the 355 cost of equipment rental on 12 Aug.
+V7R0013,purchase,1,0,airbnb,,410,share,"Fun weekend away, split the airbnb six ways - 410 all up."
+V7R0014,purchase,1,0,dentist,109,,mixed,Paid the dentist 109 on 5 October
+V7R0015,purchase,1,0,shuttle,10,60,share,Gave the driver 10 for my bit of our 60 shuttle.
+V7R0016,purchase,1,0,tennis coach,25,75,share,Our tennis coach charged us 75 combined; handed over my 25.
+V7R0017,purchase,1,0,cocktails,32.25,114.80,share,"cocktails last night 🎉 32.25 paid by me, table total 114.80"
+V7R0018,purchase,1,0,parking,8,,share,I split parking with Lee and paid 8 myself.
+V7R0019,purchase,1,1,museum tickets,96,,clear,All four museum tickets came to 96 and I paid the lot.
+V7R0020,purchase,1,0,festival passes,160,480,share,Shared booking for festival passes was 480 before splitting. Just paid my 160.
+V7R0021,purchase,1,0,cab,,,estimate,The cab cost me between 10 and 15 last night
+V7R0022,purchase,1,0,tickets,85,170,share,"85 was what I paid for my half of our tickets, 170 jointly"
+V7R0023,purchase,1,0,air conditioner,320,,share,My partner and I jointly bought an air conditioner. 320 came out of my account.
+V7R0024,purchase,1,0,venue,250,,share,The others and I shared a venue. I personally spent 250.
+V7R0025,purchase,1,0,class photos,,120,share,"Us parents bought class photos as a group, 120 for the lot divided evenly."
+V7R0026,purchase,1,1,group tour,165,,clear,I booked and paid for the whole group tour. 165 total.
+V7R0027,purchase,1,0,locksmith,50,115,share,"Shared a locksmith visit with my landlord, I covered 50 out of 115."
+V7R0028,purchase,1,0,lunch,19.80,,share,Split lunch and mine worked out to 19.80.
+V7R0029,purchase,1,0,art supplies,16,,share,My lab group split art supplies and I handed over 16.
+V7R0030,purchase,1,1,storage,69,,clear,The 69 payment for storage has left my account
+V7R0031,purchase,1,0,tent,,200,share,bought a tent jointly; €200 shared equally
+V7R0032,purchase,1,0,dessert,,17,share,"The three of us pitched in for dessert, which cost 17 altogether."
+V7R0033,purchase,1,0,drinks,,360,share,Late drinks were 360 on one tab. I split with the other two.
+V7R0034,purchase,1,1,pizza,42,,clear,I ordered pizza for everyone and paid 42 myself.
+V7R0035,purchase,1,0,generator,,990,share,The neighbours and I chipped in on a generator for 990.
+V7R0036,purchase,1,0,ride,9,28,share,"The ride home ran us 28, of which I covered 9."
+V7R0037,purchase,1,0,rent,750,"2,100",share,"Sent 750 to the landlord as my room share of 2,100 monthly rent."
+V7R0038,purchase,1,0,coffee,4.25,16.55,share,"coffee run, 4.25 was mine of the 16.55 we paid"
+V7R0039,purchase,1,0,translation,,,rate,I paid for translation at 0.12 per word.
+V7R0040,purchase,1,0,room service,,119.40,share,We halved the room service bill of 119.40 even though I got more.
+V7R0041,purchase,1,0,car hire,79,,share,Covered my third of car hire (€79) yesterday.
+V7R0042,purchase,1,0,bus hire,,875,share,We pooled cash for bus hire to the retreat. 875 for the entire coach.
+V7R0043,purchase,1,0,skating,,46.20,share,"Went skating last Friday, £46.20 on the family ticket and we split it among adults."
+V7R0044,purchase,1,0,fruit basket,,72,share,I joined the collection for a fruit basket. All told we paid 72 for it.
+V7R0045,purchase,1,0,lunch,125,530,share,Club lunch bill came to 530 for the whole table and I put in 125.
+V7R0046,purchase,1,0,guitar,,380,share,Dad & I split the cost of a guitar for my niece. Price was 380.
+V7R0047,purchase,1,0,parking,,,rate,Paid the meter for parking at 2.40 an hour
+V7R0048,purchase,1,0,burgers,21,83,share,Our burgers came to 83 including service. Spent 21 on mine.
+V7R0049,purchase,1,0,tutoring,,,rate,Paid for tutoring at 45 per hour last week.
+V7R0050,purchase,1,0,video game,20,60,share,"We all put money into a video game. I paid 20, and it cost 60 at checkout."
+V7R0051,purchase,1,1,accommodation,"1,450",,clear,"Footed the entire 1,450 for everyone's accommodation."
+V7R0052,purchase,1,0,studio,,480,share,"The studio cost us 480 for the session. All the band members paid in, including me."
+V7R0053,purchase,1,0,tolls,7,,share,"I covered my share of tolls in cash, 7."
+V7R0054,purchase,1,1,fuel,80,,clear,"I took care of fuel for the trip myself, $80."
+V7R0055,purchase,1,0,dinner,43,,share,Paid 43 as my end of the dinner tab
+V7R0056,purchase,1,0,cleaner,23.75,,share,My half of the cleaner's fee cost me 23.75 this visit.
+V7R0057,purchase,1,0,detergent,,,estimate,I picked up detergent on offer for around 9.99.
+V7R0058,purchase,1,0,hall rental,100,500,share,"Gave my share for hall rental, 100, toward the full fee of 500."
+V7R0059,purchase,1,0,taxi,8.60,,share,split a taxi and my bit was 8.60
+V7R0060,purchase,1,1,toys,52.50,,clear,I spent 52.50 on toys for the kids.
+V7R0061,purchase,1,0,vet,100,236.40,share,My brother covered the balance after I paid 100 toward our shared vet bill of 236.40.
+V7R0062,purchase,1,0,wedding gift,,205,share,We clubbed together for a wedding gift worth €205. I paid the same as everyone else.
+V7R0063,purchase,1,0,room,90,270,share,"For the room I put down 90, whole group paid 270."
+V7R0064,purchase,1,1,newspaper,2,,clear,Bought a newspaper for 2 at the station.
+V7R0065,purchase,1,0,ice,3,,share,Paid 3 for my share of ice for the barbecue.
+V7R0066,purchase,1,0,pizza,10.99,,share,My slice of the pizza bill was 10.99. All square now.
+V7R0067,purchase,1,0,flowers,6.25,,share,My contribution toward flowers for the new mum was £6.25.
+V7R0068,purchase,1,0,batteries,8,19.99,share,I covered 8 of the 19.99 for batteries. Jen got the rest.
+V7R0069,purchase,1,0,electricity,,,estimate,Paid an electricity charge of 95 or thereabouts.
+V7R0070,purchase,1,0,postage,3,12,share,"Our combined postage cost 12, I covered 3 for my parcel."
+V7R0071,purchase,1,0,groceries,145.08,,mixed,On 7/5 I paid 145.08 for groceries for our household.
+V7R0072,purchase,1,0,tequila,19,38,share,went halves on tequila. paid 19 / bottle was 38
+V7R0073,purchase,1,0,site hosting,,96.99,share,"My cofounder and I split the annual site hosting bill, 96.99 including tax."
+V7R0074,purchase,1,1,ceramics lesson,48,,clear,Just paid 48 to book a ceramics lesson.
+V7R0075,purchase,1,0,car repair,,,estimate,My car repair set me back a little over 500.
+V7R0076,purchase,1,1,water bill,78.20,,clear,"Cleared the water bill, 78.20"
+V7R0077,purchase,1,0,DJ,,700,share,"Hired a DJ on Saturday, 700 for the event split between us hosts."
+V7R0078,purchase,1,0,water bill,,88.05,share,"water bill = 88.05. divided by days in apartment, paid my bit."
+V7R0079,purchase,1,0,propane,,41,share,We paid for propane together (41 in total) half apiece
+V7R0080,purchase,1,0,cleaning,30,,share,30 for my bit of the cleaning shared with Fran
+V7R0081,purchase,1,0,car rental,,680,share,"We settled the car rental bill on return, 680 shared between the drivers."
+V7R0082,purchase,1,0,petrol,,,rate,filled up on petrol for 1.59 per litre
+V7R0083,purchase,1,0,theatre,55.50,166.50,share,166.50 total for the theatre last Thursday; I paid 55.50 for my seat.
+V7R0084,purchase,1,0,studio,,,rate,Rented the studio for £80 a day.
+V7R0085,purchase,1,0,lunch,,,estimate,"Roughly £12 for lunch downtown, can't recall exactly."
+V7R0086,purchase,1,0,ramen,18.75,53.20,share,Three bowls of ramen came to 53.20 together; my part was 18.75.
+V7R0087,purchase,1,0,books,,,estimate,I paid somewhere near 80 for books last week.
+V7R0088,purchase,1,0,broadband,13,39,share,39 was the broadband charge this month. I transferred 13 to Jo for my part.
+V7R0089,purchase,1,1,admission,45,,clear,I paid 45 for our admission to the museum.
+V7R0090,purchase,1,0,lodge,220,880,share,My quarter of the lodge was 220 paid upfront. Group booking 880.
+V7R0091,purchase,1,0,fried chicken,15,47.50,share,For fried chicken we split a 47.50 order and I put in 15.
+V7R0092,purchase,1,0,potatoes,,,rate,I paid 95p per pound for potatoes.
+V7R0093,purchase,1,0,piano tuning,,175,share,Piano in the lobby finally sounds right. We shared the 175 for piano tuning among tenants.
+V7R0094,purchase,1,0,toiletries,,48,share,Went halves on toiletries for camp; paid off the 48 basket together.
+V7R0095,purchase,1,0,snacks,,21,share,snacks / $21 / me + two others went thirds
+V7R0096,purchase,1,0,limo,,420,share,We split a limo for prom. Whole rental was 420 cash.
+V7R0097,purchase,1,0,cinema,,54,share,Went to the cinema with colleagues and we went in together on the 54 booking.
+V7R0098,purchase,1,0,cloud storage,,36,share,Our project partners and I split the 36 spent on cloud storage for the quarter.
+V7R0099,purchase,1,0,karaoke,,145.70,share,"We settled up for karaoke afterwards, 145.70 in all between us."
+V7R0100,purchase,1,0,car rental,,,rate,I got a car rental for 65 per day while away.
+V7R0101,purchase,1,1,cheese,7.33,,clear,Spent 7.33 on cheese at the deli
+V7R0102,purchase,1,0,apples,,,rate,I bought apples at 3.20 a kilo.
+V7R0103,purchase,1,0,fuel,,68.30,share,"Divided the fuel expenses on our visit to grandma, total came out at 68.30."
+V7R0104,purchase,1,0,meal kit,,85.60,share,"Shared the cost of a meal kit with my flatmate, full box $85.60"
+V7R0105,purchase,1,0,subscription,,17.99,share,"Shared our family subscription again, monthly charge $17.99 across all users"
+V7R0106,purchase,1,1,lockers,14,,clear,Paid 14 for all our lockers at the venue.
+V7R0107,purchase,1,0,brake pads,,230,share,"As co-owners we paid 230 altogether for brake pads, I covered half."
+V7R0108,purchase,1,0,curries,,66.33,share,Split last night's curries by dish. Full order cost 66.33.
+V7R0109,purchase,1,0,cleaning,,240,share,The four flatmates including me shared the cost of cleaning. Invoice total 240.
+V7R0110,purchase,1,1,nail polish,6,,clear,Spent 6 on nail polish this afternoon
+V7R0111,purchase,1,0,storage unit,,90,share,storage unit was 90 this month before dividing it with the boys
+V7R0112,purchase,1,0,moving van,,310,share,My brother and I shared a moving van and divided the $310 charge.
+V7R0113,purchase,1,0,tennis court,,50,share,Me and Mo split a tennis court rental at 50 for the whole slot.
+V7R0114,purchase,1,1,shampoo,12.69,,clear,shampoo cost me 12.69
+V7R0115,purchase,1,1,cleaning,150,,clear,Paid 150 by transfer for cleaning after our party.
+V7R0116,purchase,1,1,car insurance,695,,clear,Paid my car insurance for the year in one go. $695.
+V7R0117,purchase,1,0,surf lessons,70,350,share,Five of us took surf lessons for 350 all in. I've paid my 70.
+V7R0118,purchase,1,0,taxi,,12.75,share,At dawn we split a taxi to the station. Meter read £12.75.
+V7R0119,purchase,1,0,water,,,rate,"Got bottles of water at the stand, 1.50 each"
+V7R0120,purchase,1,0,tree trimming,180,400,share,"I split tree trimming with next door (180 me, 400 total)."
+V7R0121,purchase,1,1,wedding present,300,,clear,I paid 300 for a wedding present for the couple.
+V7R0122,purchase,1,0,storage,,,rate,Paid for storage at 55 a week during renovations.
+V7R0123,purchase,1,0,toddler clothes,,,estimate,I spent 100 or so on toddler clothes.
+V7R0124,purchase,1,0,motel,52,,share,We divided the motel charge. I paid $52 for my half.
+V7R0125,purchase,1,1,tea,2.90,,clear,tea £2.90 paid cash
+V7R0126,purchase,1,0,kebabs,,38,share,38 for all our kebabs so we went quarters
+V7R0127,purchase,1,0,birthday dinner,68.90,,share,my cut of the birthday dinner was 68.90 incl gratuity
+V7R0128,purchase,1,0,coffee beans,,32.80,share,split a bag of coffee beans with Jamie / bag cost 32.80
+V7R0129,purchase,1,0,shipping,,,rate,Paid 6 per box for shipping
+V7R0130,purchase,1,0,subscription,5.99,17.97,share,"Shared subscription, plan cost $17.97, my share $5.99."
+V7R0131,purchase,1,0,flowers,,,estimate,Picked up flowers for just under 40.
+V7R0132,purchase,1,1,hotel,394,,clear,"Covered the full hotel charge for all of us, USD 394."
+V7R0133,purchase,1,0,internet,28,69.99,share,28 was my share of internet this time. We've paid all 69.99 between us.
+V7R0134,purchase,1,0,prints,,,rate,I ordered prints at 75 cents each
+V7R0135,purchase,1,0,groceries,,157.12,share,My partner and I went through the groceries receipt and paid our parts of the 157.12.
+V7R0136,purchase,1,1,batteries,6.75,,clear,batteries 6.75 just bought
+V7R0137,purchase,1,0,water,52,160,share,"160 in water charges for the house, I settled my 52 yesterday."
+V7R0138,purchase,1,0,water bill,21.50,,share,Paid 21.50 to my brother for my half of the water bill.
+V7R0139,purchase,1,0,cooking class,65,130,share,I took care of my 65 half of the cooking class. 130 for the pair.
+V7R0140,purchase,1,0,ice cream,7,18,share,I paid 7 for my ice cream. Together our order was 18.
+V7R0141,purchase,1,0,sandals,,,estimate,bought sandals for 20-something
+V7R0142,purchase,1,1,paper,11,,clear,I bought paper on my way in for £11.
+V7R0143,purchase,1,1,bento,13.50,,clear,paid 13.50 for bento at noon
+V7R0144,purchase,1,0,movers,,650,share,"We shared the movers fee on May 8. The quote became the final bill, 650."
+V7R0145,purchase,1,0,breakdown cover,55,110,share,"I paid the first half, 55, of our 110 breakdown cover and my wife paid the rest."
+V7R0146,purchase,1,0,coffee,4.30,,share,"We shared a pot of coffee. I paid my half, 4.30."
+V7R0147,purchase,1,0,fridge,300,780,share,"The fridge was 780 delivered. My flatmates and I split it, 300 from me."
+V7R0148,purchase,1,1,guitar strings,12.40,,clear,I spent €12.40 on guitar strings and went straight home.
+V7R0149,purchase,1,0,cheese board,13,,share,"We split a cheese board, my half came out at 13."
+V7R0150,purchase,1,1,bus fare,16,,clear,Covered everyone's bus fare. 16 altogether on my transit card.
+V7R0151,purchase,1,0,cab,,24,share,Went dutch on the cab home (24 total).
+V7R0152,purchase,1,0,cake,12,,share,The cake was a group buy and I pitched in 12.
+V7R0153,purchase,1,1,picnic table,180,,clear,"Picked up a picnic table, 180 in cash."
+V7R0154,purchase,1,0,pool cleaning,60,,share,Took care of my portion of pool cleaning for the complex. 60 by cheque.
+V7R0155,purchase,1,0,snacks,15,,share,Dropped 15 into the pot for shared snacks on the train.
+V7R0156,purchase,1,1,takeout,67.15,,clear,"Friday takeout for six, 67.15 entirely on me."
+V7R0157,purchase,1,1,car wash,28,,clear,My car wash came to 28 paid by tap
+V7R0158,purchase,1,0,airfare,360,940,share,Covered my own 360 in airfare from the family's 940 booking.
+V7R0159,purchase,1,0,takeout,,63.42,share,"For the record, takeout was 63.42 incl tip. We all paid a share."
+V7R0160,purchase,1,0,concert,,,estimate,I dropped close to 200 on the concert.
+V7R0161,purchase,1,0,pool,14,50,share,50 for the hour we played pool and I paid 14 of that.
+V7R0162,purchase,1,0,hotel,94,,share,Sent a friend 94 for my share of the hotel last weekend.
+V7R0163,purchase,1,0,fireworks,25,150,share,"Chipped in 25 for fireworks. After all six of us paid, the stand got 150 total."
+V7R0164,purchase,1,0,books,,64,share,My lab partner and I each paid part of the $64 for books.
+V7R0165,purchase,1,0,taxes,430,960,share,"split the taxes on our shared property; full amount 960, my payment 430"
+V7R0166,purchase,1,0,takeaway,26.90,57.32,share,Hal and I split takeaway according to orders. Check said 57.32. My food was 26.90 and I paid that.
+V7R0167,purchase,1,0,fuel,30,88,share,My 30 toward fuel was a little more than a third. Total at the pump 88.
+V7R0168,purchase,1,0,streaming,6.50,26,share,"Shared streaming plan totaled $26, $6.50 from me."
+V7R0169,purchase,1,1,hair dryer,57,,clear,grabbed a hair dryer for 57 yesterday
+V7R0170,purchase,1,0,kitchen supplies,,104,share,"We divided up kitchen supplies at checkout, 104 between us."
+V7R0171,purchase,1,0,dog walking,23,69,share,We split this week's dog walking invoice of 69. I've paid 23.
+V7R0172,purchase,1,0,snacks,,,estimate,bought snacks for maybe 7 bucks?
+V7R0173,purchase,1,0,oysters,,44,share,Shared a plate of oysters priced at 44 and split the check.
+V7R0174,purchase,1,0,babysitting,40,100,share,The two families divided up 100 for babysitting. My payment was 40.
+V7R0175,purchase,1,1,air purifier,260,,clear,Paid 260 for an air purifier this afternoon.
+V7R0176,purchase,1,1,phone case,18,,clear,That phone case cost me 18
+V7R0177,purchase,1,0,petrol,20,64.73,share,Helped with petrol on the trip. I put in 20 out of the 64.73 we spent.
+V7R0178,purchase,1,0,wine,,47,share,Last night's wine was 47 a bottle. We bought one and each covered half.
+V7R0179,purchase,1,0,hotel,,,rate,I stayed at a hotel and paid €110 per night.
+V7R0180,purchase,1,0,prop rental,130,390,share,Our prop rental cost 390 in all. Paid 130 as my portion on March 3.
+V7R0181,purchase,1,0,rice,,,rate,bought rice at 49 per bag
+V7R0182,purchase,1,0,spa day,,220,share,"The spa day for two was 220, my friend and I each covered a share."
+V7R0183,purchase,1,0,cleaning supplies,12,60,share,"We bought cleaning supplies for 60 in total, I only paid 12."
+V7R0184,purchase,1,1,bowling,74.25,,clear,"Family night out, I covered all 74.25 for bowling."
+V7R0185,purchase,1,0,bread,,4.50,share,"Half each on bread, $4.50 for the loaf."
+V7R0186,purchase,1,0,WiFi,22.10,66.30,share,"Paid my part of WiFi online, 22.10 from the 66.30 household bill."
+V7R0187,purchase,1,0,breakfast,,31,share,We paid our parts of the 31 charge for breakfast on 4/7.
+V7R0188,purchase,1,0,mangoes,,,rate,"Grabbed mangoes at 2 for 5 this morning, got several bags."
+V7R0189,purchase,1,0,Uber,11.40,22.80,share,"Halved an Uber, my card charged 11.40 against a fare of 22.80."
+V7R0190,purchase,1,0,museum tickets,16,72,share,"Of our 72 on museum tickets, I paid 16 and my parents covered theirs."
+V7R0191,purchase,1,0,beef,,,rate,Bought beef priced at 14.99 per lb.
+V7R0192,purchase,1,0,internet,,59,share,internet for April ran $59. We each paid a fraction.
+V7R0193,purchase,1,0,heating oil,120,500,share,120 was my payment for heating oil out of a shared bill of 500.
+V7R0194,purchase,1,0,picnic,,73,share,divided the 73 cost of our picnic between all four of us
+V7R0195,purchase,1,0,dinner,64,195,share,"dinner 195 including wine, covered 64 for myself"
+V7R0196,purchase,1,0,milkshakes,5.80,14.90,share,"We bought milkshakes for 14.90 together, 5.80 was my part."
+V7R0197,purchase,1,0,utility bill,103.40,,share,Settled my 103.40 portion of our shared utility bill
+V7R0198,purchase,1,0,ferry,,94,share,split the ferry fare with our neighbours (94 for our whole car)
+V7R0199,purchase,1,0,lessons,,,rate,I paid the instructor for lessons at 40 a session.
+V7R0200,purchase,1,0,wine tasting,45,225,share,45 paid for my place at a wine tasting; group bill was 225.
+V7R0201,purchase,1,0,gratuity,9,,share,I contributed 9 when we all pooled our gratuity.
+V7R0202,purchase,1,0,cupcakes,,34,share,34 total on cupcakes 🎉 split that with Bea
+V7R0203,purchase,1,0,cheese,,15.50,share,cheese from the farm came to 15.50 split 50/50 with Nan
+V7R0204,purchase,1,0,rubbish collection,14,70,share,70 for rubbish collection in our building split among tenants. Mine came to 14 and I've settled.
+V7R0205,purchase,1,0,ski cabin,230,,share,"I transferred my part of the ski cabin, 230 euros."
+V7R0206,purchase,1,1,rice,8,,clear,bought rice for 8 at the market
+V7R0207,purchase,1,1,parking,9,,clear,"9 for parking near the station, card payment"
+V7R0208,purchase,1,0,toll,3.50,7,share,The toll was 7. My half came to 3.50 and I handed it over.
+V7R0209,purchase,1,0,dinner,,270,share,"With the twins last night, we split a 270 bill for dinner unevenly since I skipped drinks."
+V7R0210,purchase,1,0,pizza,,,estimate,"I paid for the pizza, about $22 with delivery."
+V7R0211,purchase,1,0,firewood,40,,share,"Gave my neighbour 40 for our split order of firewood, my share's done."
+V7R0212,purchase,1,0,cakes,35,116,share,35 out of pocket on cakes for the fundraiser. Split the 116 cost with volunteers.
+V7R0213,purchase,1,1,gas,47.53,,clear,filled up with gas 47.53
+V7R0214,purchase,1,1,pool membership,430,,clear,Charged a pool membership to my debit card for 430
+V7R0215,purchase,1,0,brunch,23.82,99.34,share,"We each paid for our own dishes at brunch. 99.34 check, I spent 23.82."
+V7R0216,purchase,1,0,holiday rental,340,"1,700",share,"Sent my share of the holiday rental today (£340). Full booking was £1,700."
+V7R0217,purchase,1,0,pizza,14.50,58,share,"I Zelled my 14.50 for pizza, split the 58 four ways."
+V7R0218,purchase,1,0,pottery class,42,84,share,"We halved the pottery class payment. 42 each, 84 for us both, all paid."
+V7R0219,purchase,1,1,coffee,15,,clear,The coffee for the whole table was my treat at 15.
+V7R0220,purchase,1,0,magazine subscription,,42,share,We split a magazine subscription costing 42 for the year.
+V7R0221,purchase,1,0,uniforms,38,456,share,Our team ordered uniforms for 456. I sent in 38 for mine.
+V7R0222,purchase,1,0,sushi,,84.60,share,"Our sushi order came to 84.60, just split according to what we ate."
+V7R0223,purchase,1,0,flowers,10,48,share,"sent 10 for my share of flowers, florist charged us 48 altogether"
+V7R0224,purchase,1,0,catering,275,"1,100",share,"For catering the event we divided a 1,100 invoice. I paid 275."
+V7R0225,purchase,1,0,breakfast,12,42,share,"Shared breakfast, I paid $12 of our $42 tab."
+V7R0226,purchase,1,0,cleaner,45,125,share,We paid the cleaner 125 and 45 of it came from me.
+V7R0227,purchase,1,0,fuel,,,rate,Got fuel at 3.75 a gallon on my way home
+V7R0228,purchase,1,0,hotel room,,180,share,Our hotel room was 180 euros for the night. We went halves.
+V7R0229,purchase,1,0,coffee pot,11,,share,I pitched in 11 on the coffee pot we got for work.
+V7R0230,purchase,1,0,laundry,,,rate,"Did laundry yesterday, paid 4 per load."
+V7R0231,purchase,1,0,groceries,44.12,,share,Just settled my share of groceries for 44.12 by bank transfer.
+V7R0232,purchase,1,0,decorations,,112,share,112 was the receipt total for decorations. We split the expense at the end of the party.
+V7R0233,purchase,1,0,cake,17,65,share,We pooled 65 for a cake. My contribution was 17.
+V7R0234,purchase,1,0,flowers,,55,share,"55 total on flowers for Lee from the whole office, me included. Split by department."
+V7R0235,purchase,1,0,rent,,,estimate,"My rent payment was roughly 1,200 after the credit."
+V7R0236,purchase,1,0,newspapers,7.50,15,share,We share newspapers. I paid 7.50 this month out of 15.
+V7R0237,purchase,1,0,photocopies,,,rate,I paid 10 cents a page for photocopies.
+V7R0238,purchase,1,0,snacks,9.35,24.55,share,"Snack run with Ben, 24.55 on snacks and my share after discounts was 9.35"
+V7R0239,purchase,1,0,rent,695,,share,"My part of rent went out today, £695."
+V7R0240,purchase,1,0,hotel,,,estimate,"Paid around 280 for the hotel, give or take."
+V7R0241,purchase,1,0,brunch,,93,share,My cousin and I both chipped in for brunch. Tab was 93.
+V7R0242,purchase,1,1,barber,25,,clear,I gave the barber 25 after my appointment
+V7R0243,purchase,1,1,roof repair,"2,750",,clear,"Just settled 2,750 for roof repair."
+V7R0244,purchase,1,1,drinks,68,,clear,"Whole round of drinks was on me, cost 68"
+V7R0245,purchase,1,0,kitchen island,240,600,share,I pitched in 240 and my housemate did the rest for our 600 kitchen island.
+V7R0246,purchase,1,0,glasses,125,,mixed,Purchased glasses on the 3rd for €125.
+V7R0247,purchase,1,1,dinner,126.70,,clear,Treated my friends to dinner. I paid the entire 126.70.
+V7R0248,purchase,1,0,groceries,,,estimate,"Spent about 60 on groceries, lost the receipt"
+V7R0249,purchase,1,0,train tickets,,112.50,share,We each put in half for train tickets. Both tickets together came to £112.50.
+V7R0250,purchase,1,0,train fare,,,estimate,My train fare was in the region of 55 euros.
+V7R0251,purchase,1,0,birthday present,50,250,share,I contributed €50. The birthday present we all got cost €250.
+V7R0252,purchase,1,0,flower delivery,,70,share,"Split flower delivery for Mother's Day with my siblings, $70 all in."
+V7R0253,purchase,1,1,towels,58,,clear,I spent 58 on towels for the guest room.
+V7R0254,purchase,1,0,taxi,16,49,share,of that 49 taxi fare I paid 16
+V7R0255,purchase,1,1,trousers,39.99,,clear,Bought trousers for 39.99 in the sale.
+V7R0256,purchase,1,0,fuel,35,,share,Sent my cousin 35 to cover my piece of the fuel costs.
+V7R0257,purchase,1,0,ferry,45,190,share,Paid 45 as my share when we divided our 190 ferry bill.
+V7R0258,purchase,1,0,pizza,,39.90,share,"split the pizza with Eli, total $39.90"
+V7R0259,purchase,1,0,Netflix,,19.99,share,Roomie and I split Netflix at $19.99 total this month.
+V7R0260,purchase,1,0,pet sitter,,105,share,"The pet sitter took 105 in total, which my partner and I shared."
+V7R0261,purchase,1,0,fresh fish,33,80,share,We split 80 on fresh fish at market and my part was 33.
+V7R0262,purchase,1,0,milk,,6.20,share,We split 6.20 for milk this morning
+V7R0263,purchase,1,0,gym membership,,760,share,We divided up the joint gym membership for the year (760 overall).
+V7R0264,purchase,1,0,cake,,49.50,share,I shared the cost of a cake with Dad. Bakery receipt reads 49.50.
+V7R0265,purchase,1,0,tea,,,estimate,"Paid a few dollars for tea, maybe 3."
+V7R0266,purchase,1,0,stamps,12,30,share,Split a sheet of stamps with coworkers and spent 12 myself on the 30 purchase.
+V7R0267,purchase,1,0,paint,55,,share,I paid my 55 contribution to the cost of paint for the common room.
+V7R0268,purchase,1,0,car wash,,23,share,Halved the car wash bill with my son. It was 23 before we split it.
+V7R0269,purchase,1,1,burgers,32.40,,clear,"I paid for both burgers, total 32.40."
+V7R0270,purchase,1,0,groceries,82.51,155.90,share,"I sent 82.51 for my part of the groceries, our combined order was 155.90."
+V7R0271,purchase,1,0,drinks,7.50,,share,I put down 7.50 and the rest of the drinks tab was on my date.
+V7R0272,purchase,1,0,fabric,,,rate,I bought fabric for the curtains at 12 a metre.
+V7R0273,purchase,1,0,ice skating,,,rate,"Took the kids ice skating, paid 15 per child."
+V7R0274,purchase,1,0,camping supplies,,,estimate,I spent in the ballpark of 150 on camping supplies.
+V7R0275,purchase,1,0,train tickets,,,rate,I bought train tickets at 16 each
+V7R0276,purchase,1,0,catering,,,rate,"We ordered catering for the meeting, I paid 32 a head."
+V7R0277,purchase,1,1,airport transfer,49,,clear,Covered the airport transfer for the three of us for 49 total.
+V7R0278,purchase,1,0,coffee,,,estimate,coffee cost me something like 4.50 this morning
+V7R0279,purchase,1,0,wifi,17,,share,Sent my roomie 17 for my wifi share
+V7R0280,purchase,1,0,office snacks,12,,share,Chipped in 12 for office snacks on Tuesday
+V7R0281,purchase,1,0,breakfast,,,estimate,"Ate out today, paid just shy of 25 for breakfast"
+V7R0282,purchase,1,1,taxi,31.90,,clear,"I paid the full taxi fare for the group, 31.90."
+V7R0283,purchase,1,0,housewarming gift,18,,share,Went in with coworkers and added $18 for a housewarming gift.
+V7R0284,purchase,1,0,electric bill,87.13,,share,Paid 87.13 on my side of the electric bill. Roommate handled hers.
+V7R0285,purchase,1,0,golf cart,,48,share,"I covered part of a golf cart fee, my playing partner paid the rest. Rental was 48."
+V7R0286,purchase,1,0,album,9,24,share,"Ari and I got the album for 24, I put up 9 of it."
+V7R0287,purchase,1,1,ramen,17,,clear,17 on ramen after work today
+V7R0288,purchase,1,0,movie tickets,,,estimate,Bought movie tickets yesterday. Could've been 35 or 36 altogether.
+V7R0289,purchase,1,1,Internet,55,,clear,Internet autopay of 55 went through.
+V7R0290,purchase,1,1,birthday cake,72,,clear,I bought the birthday cake for 72 and told everyone it was on me.
+V7R0291,purchase,1,0,chairs,,,rate,Bought chairs for the kitchen at 35 apiece.
+V7R0292,purchase,1,0,yard work,,,rate,Paid for yard work by the hour at $24.
+V7R0293,purchase,1,0,exhibition tickets,,150,share,Shared the 150 cost of exhibition tickets with the other club members.
+V7R0294,purchase,1,0,bike repairs,,96,share,"Me and Sol share a bike. Went halves on bike repairs today, 96 on the invoice."
+V7R0295,purchase,1,1,sandals,63,,clear,Spent 63 on sandals last Friday
+V7R0296,purchase,1,0,snow removal,90,270,share,I paid my 90 portion of the shared 270 snow removal charge on Monday.
+V7R0297,purchase,1,1,doughnuts,22,,clear,"I got the team doughnuts for 22, my treat!"
+V7R0298,purchase,1,0,cake stand,,62,share,I joined three friends to buy a cake stand. Split the 62 equally.
+V7R0299,purchase,1,0,recording session,75,300,share,"300 recording session. Split between band members. My cut was 75, paid cash."
+V7R0300,purchase,1,0,golf,50,,share,On Sunday we divided up golf fees; I paid 50 for myself.
+V7R0301,purchase,1,0,planks,,,rate,Paid £8 each for planks at the timber yard
+V7R0302,purchase,1,0,firewood,,160,share,"I put in for firewood, 160 for the load split across three houses."
+V7R0303,purchase,1,0,patio heater,70,,share,We pooled for a patio heater. I put in seventy (£70).
+V7R0304,purchase,1,0,rice,11,44,share,Bought rice in bulk as a group. My payment 11. Order total 44.
+V7R0305,purchase,1,0,nachos,4,13,share,"At the bar we split nachos for 13, I tossed in 4."
+V7R0306,purchase,1,0,airport shuttle,,52,share,We got an airport shuttle for 52 and paid half each.
+V7R0307,purchase,1,0,sandwiches,,22.90,share,Shared the cost of sandwiches on the drive. Receipt was $22.90.
+V7R0308,purchase,1,1,blender,84.50,,clear,Out 84.50 for a blender this morning.
+V7R0309,purchase,1,0,shelving,,,estimate,Paid 90ish for shelving on Friday
+V7R0310,purchase,1,0,haircut,,,estimate,I paid somewhere between 25 and 30 for a haircut.
+V7R0311,purchase,1,0,pool table,,26,share,"We fed 26 into the pool table together, taking turns paying."
+V7R0312,purchase,1,0,wedding gift,45,,share,put 45 into the group fund for a wedding gift
+V7R0313,purchase,1,0,garden bench,80,,share,"Three families went in on a garden bench, I covered 80."
+V7R0314,purchase,1,1,flowers,19.95,,clear,I bought flowers yesterday for 19.95
+V7R0315,purchase,1,0,train,22.40,,share,We settled our group train booking last night and I paid 22.40 for my part.
+V7R0316,purchase,1,0,paddleboards,,140,share,Split 140 for the paddleboards 4 ways with my friends.
+V7R0317,purchase,1,0,parking,6,20,share,I gave Ana 6 for parking out of the 20 we shared.
+V7R0318,purchase,1,0,rent,,"1,260",share,"September rent £1,260 across us all; we split it by bedroom size."
+V7R0319,purchase,1,0,gas,20,,share,I chipped in 20 for gas on our weekend road trip
+V7R0320,purchase,1,0,tapas,32,,share,shared tapas with friends and it came to 32 for me
+V7R0321,purchase,1,0,bread,,,estimate,I spent a bit less than 5 on bread.
+V7R0322,purchase,1,0,printer ink,,77.89,share,Our printer ink order totaled 77.89. Shared the expense with my two housemates.
+V7R0323,purchase,1,1,family pass,85,,clear,"Bought a family pass for everyone, $85 on my card."
+V7R0324,purchase,1,0,floor cleaner,,37,share,"Bought floor cleaner for the apartment, 37 total and we all settled our shares."
+V7R0325,purchase,1,0,rehearsal space,,135,share,Split the fee for rehearsal space with the cast. That was £135 total.
+V7R0326,purchase,1,1,jazz tickets,140,,clear,"Bought jazz tickets for me and Mom. My treat, $140 all in."
+V7R0327,purchase,1,0,tacos,,,estimate,I think I spent around 18 on tacos after work.
+V7R0328,purchase,1,1,haircut,35,,clear,"Got a haircut, paid 35 including tip."
+V7R0329,purchase,1,0,dinner,,,estimate,Spent forty odd on dinner yesterday
+V7R0330,purchase,1,0,boat hire,,300,share,"The boat hire for Saturday was 300, which all six of us divided up."
+V7R0331,purchase,1,0,cycling gear,,,estimate,Bought cycling gear today for £70 max. Unsure of the exact charge.
+V7R0332,purchase,1,1,bus ticket,4,,clear,Picked up a bus ticket at the kiosk for 4
+V7R0333,purchase,1,0,petrol,,,estimate,I put nearly 50 of petrol in the tank
+V7R0334,purchase,1,0,kayak rental,,75,share,Kayak day! CAD 75 for kayak rental between three of us.
+V7R0335,purchase,1,0,food delivery,14,,share,"Shared food delivery with my friend, 14 paid by me"
+V7R0336,purchase,1,0,projector,65,,share,65 from me to help pay for the projector our group ordered
+V7R0337,purchase,1,0,candles,,29,share,We each covered some of the 29 for candles for the vigil.
+V7R0338,purchase,1,0,parking,,18,share,"£18 parking at the match, split down the middle"
+V7R0339,purchase,1,0,electricity,73.90,221.70,share,Paid my 73.90 share of the 221.70 electricity invoice yesterday.
+V7R0340,purchase,1,0,gas,,60,share,Split $60 in gas with my sister on the way back.
+V7R0341,purchase,1,0,photo booth,35,140,share,The photo booth hire was 140 split four ways. Paid my 35 share already.
+V7R0342,purchase,1,0,bus passes,24,48,share,split bus passes £48 total £24 mine
+V7R0343,purchase,1,0,ski rental,115,530,share,Our ski rental package cost 530. Paid 115 for my gear in the split.
+V7R0344,purchase,1,0,cheesecake,6,30,share,I chipped in six bucks ($6) for a $30 cheesecake.
+V7R0345,purchase,1,0,dog food,,81,share,My ex and I went halfsies on dog food again; whole order $81.
+V7R0346,purchase,1,0,cabin,135,675,share,"Weekend cabin share paid, 135 from my account on a 675 reservation."
+V7R0347,purchase,1,0,plant,8,35,share,We got a plant for the office for 35. I pitched in 8.
+V7R0348,purchase,1,0,camping gear,,330,share,"pooled our money for camping gear, receipt says 330"
+V7R0349,purchase,1,0,TV,150,620,share,I threw in 150 for the TV we bought together. Sticker plus tax was 620.
+V7R0350,purchase,1,0,lasagna,,25,share,25 for a tray of lasagna and we both put down half.
+V7R0351,purchase,1,0,sound system,150,,share,I've put 150 toward the sound system that we bought as a band.
+V7R0352,purchase,1,0,courier,,,rate,Paid a courier by distance yesterday at 3 per mile.
+V7R0353,purchase,1,0,tacos,,28,share,"28 for tacos, we divided the check"
+V7R0354,purchase,1,0,trainer,,120,share,We hired a trainer for a joint session and split the €120 fee.
+V7R0355,purchase,1,0,strawberries,,,rate,Bought strawberries by weight at 9/kg.
+V7R0356,purchase,1,0,band rehearsal,38,,share,"We split studio fees for band rehearsal, my part was 38."
+V7R0357,purchase,1,0,furniture,280,,share,I paid 280 as my share of the furniture we bought together.
+V7R0358,purchase,1,0,accommodation,,"2,400",share,"The group split 2,400 for accommodation in June. I've paid my share."
+V7R0359,purchase,1,0,mattress,,570,share,My partner and I split a new mattress purchase unevenly. 570 total delivered.
+V7R0360,purchase,1,0,babysitter,,,rate,I paid the babysitter 18 an hour on Saturday.

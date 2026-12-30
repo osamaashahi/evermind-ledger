@@ -13,7 +13,7 @@ import v6_data
 import v6b
 
 V7 = ROOT / "V7"
-TRAIN = ("payments", "shares", "context")
+TRAIN = ("payments", "shares", "context", "roles")
 REASONS = ("none", "clear", "missing_item", "missing_price", "estimate", "share", "rate", "mixed")
 FIELDS = ("item", "paid", "bill")
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
@@ -82,6 +82,8 @@ def labeled(rows, filename):
                     start, end = map(int, value.split(":"))
                     if not 0 <= start < end <= len(row.text):
                         raise ValueError(f"Invalid interval at {row.id}")
+                    if key != "item" and not any(m.span() == (start, end) for m in NUM.finditer(row.text)):
+                        raise ValueError(f"Partial number at {row.id}")
                     spans[key] = row.text[start:end]
                 else:
                     spans[key] = ""

@@ -54,11 +54,13 @@ def reasons(model, text):
 
 
 def fit(part, check):
-    fresh = [r for name in TRAIN for r in load(name)]
-    if part in ("all", "context"):
+    if part in ("all", "reasons"):
+        fresh = [r for name in TRAIN for r in load(name)]
         print("New labels", Counter(r.reason for r in fresh), flush=True)
         publish(WHY, packed(fit_reasons(fresh)) + "\n", check)
-        rows = v6_data.training() + fresh
+    if part in ("all", "context"):
+        # Role expansion changes source extraction and reasons only.
+        rows = v6_data.training() + [r for name in TRAIN if name != "roles" for r in load(name)]
         print("Joint classification", len(rows), flush=True)
         publish(HEADS, packed(v6_model.fit(rows, seed=741)) + "\n", check)
     if part in ("all", "spans"):
@@ -73,7 +75,7 @@ def fit(part, check):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--part", choices=("all", "context", "spans"), default="all")
+    parser.add_argument("--part", choices=("all", "context", "spans", "reasons"), default="all")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     fit(args.part, args.check)
