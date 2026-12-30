@@ -1,0 +1,631 @@
+id,label,text
+YR001P,purchase,I bought a toothbrush.
+YR001N,clarify,I bought it.
+YR002P,purchase,Got myself a new bath mat
+YR002N,clarify,Got myself a new one
+YR003P,purchase,Paid 14 for a pair of pillowcases
+YR003N,clarify,Paid 14 for the pair
+YR005P,purchase,Picked up that saucepan on my way home
+YR005N,clarify,Picked that up on my way home
+YR006P,purchase,I spent 38 on a reading lamp
+YR006N,clarify,I spent 38 on that thing
+YR007P,purchase,finally bought the fan!
+YR007N,clarify,finally bought it!
+YR008P,purchase,The kettle cost me 25.
+YR008N,clarify,The thing cost me 25.
+YR009P,purchase,I paid for a set of hooks at lunch.
+YR009N,clarify,I paid for a set at lunch.
+YR011P,purchase,Just ordered the duvet and paid in full
+YR011N,clarify,Just ordered and paid in full
+YR012P,purchase,"new shelf, paid 42"
+YR012N,clarify,"new, paid 42"
+YR013P,purchase,I got the grey towels for 16 in the end
+YR013N,clarify,I got the grey ones for 16 in the end
+YR014P,purchase,Went ahead and purchased a mattress protector.
+YR014N,clarify,Went ahead and purchased one.
+YR015P,purchase,12.90 spent on drawer liners
+YR015N,clarify,12.90 spent on
+YR016P,purchase,I've just bought a little mirror for the hallway.
+YR016N,clarify,I've just bought something for the hallway.
+YR017P,purchase,paid cash for light bulbs
+YR017N,clarify,paid cash for some stuff
+YR018P,purchase,vacuum bags x3 total 9
+YR018N,clarify,vacuum bags x3 9 each or all?
+YR019P,purchase,A couple of mugs came to 8 altogether
+YR019N,clarify,A couple of mugs came to 8 or 8 apiece
+YR020P,purchase,Spent 11 on two storage boxes
+YR020N,clarify,Spent 11 on one or both storage boxes
+YR021P,purchase,I paid 60 for the rug.
+YR021N,clarify,I paid 60 for the rug. Or was that 90?
+YR022P,purchase,"Wall clock, my half was 15"
+YR022N,clarify,"Wall clock, 15, split somehow"
+YR023P,purchase,"Curtains cost us 80, I covered 40"
+YR023N,clarify,"Curtains cost us 80, I covered part"
+YR024P,purchase,I bought a lampshade for 18 after the discount.
+YR024N,clarify,I bought a lampshade for 18 before some discount.
+YR025P,purchase,paid 7 total for 4 sponges
+YR025N,clarify,paid 7 x4 sponges?
+YR026P,purchase,I bought a pot and a lid for 24 all in
+YR026N,clarify,"I bought a pot and a lid, 24 with or without the lid?"
+YR027P,purchase,Went halves on a drill and paid 35 myself
+YR027N,clarify,"Went halves on a drill, 35 could be my share or the whole bill"
+YR028P,purchase,Spent 21 on paint for the kitchen
+YR028N,clarify,"Spent 21 on paint for the kitchen, receipt says 31 though"
+YR029P,purchase,I took home two folding chairs for 54 total.
+YR029N,clarify,"I took home two folding chairs at 54, maybe each."
+YR030P,purchase,candles 4 pack $10 total
+YR030N,clarify,candles 4 pack $10 per?
+YR031P,purchase,My share of the new bookcase was 32
+YR031N,clarify,My share of the new bookcase was part of 32
+YR032P,purchase,Paid for some laundry detergent.
+YR032N,clarify,Paid for some.
+YR033P,purchase,I bought the little brush that goes behind the radiator for 4.80
+YR033N,clarify,I bought the little thing that goes behind the radiator for 4.80
+YR034P,purchase,I shelled out for a spare key.
+YR034N,clarify,I shelled out for that.
+YR035P,purchase,"Just bought a laundry basket, 19"
+YR035N,clarify,"Just bought, 19"
+YR036P,purchase,I picked up a floor mop and paid 13 at the till.
+YR036N,clarify,I picked up a few things and paid 13 at the till.
+YR037P,purchase,Replaced the broken toaster with one I bought online.
+YR037N,clarify,Replaced the broken one with one I bought online.
+YR038P,purchase,Oven gloves cost me a tenner
+YR038N,clarify,They cost me a tenner
+YR039P,purchase,bought a can opener
+YR039N,clarify,bought a
+YR040P,purchase,Just paid for the shower curtain and some rings to hang it.
+YR040N,clarify,Just paid for both of them.
+YR042P,purchase,I got a tuna sandwich
+YR042N,clarify,I got one
+YR043P,purchase,Just spent 8.50 on lunch
+YR043N,clarify,Just spent 8.50
+YR044P,purchase,Grabbed a bagel for 2 before work
+YR044N,clarify,Grabbed something for 2 before work
+YR045P,purchase,bought the big bag of rice
+YR045N,clarify,bought the big bag of
+YR046P,purchase,my smoothie was 6
+YR046N,clarify,my usual was 6
+YR047P,purchase,I paid 2.20 for an apple and a pear.
+YR047N,clarify,I paid 2.20 for these two.
+YR048P,purchase,Picked up a loaf of bread
+YR048N,clarify,Picked one up
+YR049P,purchase,I bought a tub of yogurt on the way to class
+YR049N,clarify,I bought a tub of something on the way to class
+YR050P,purchase,5.80 for my afternoon tea
+YR050N,clarify,5.80 for my
+YR051P,purchase,"Got a bowl of noodles, paid 10"
+YR051N,clarify,"Got the regular, paid 10"
+YR052P,purchase,I stopped at the market and bought fresh basil.
+YR052N,clarify,I stopped at the market and bought a few bits.
+YR053P,purchase,chips n salsa $7
+YR053N,clarify,chips n salsa $7 or $17
+YR054P,purchase,Two pastries for 5 combined
+YR054N,clarify,Two pastries for 5 each I think? or together
+YR055P,purchase,Our pizzas came to 30 and I put in 15.
+YR055N,clarify,"Our pizzas came to 30 and I put in some cash, forget how much."
+YR056P,purchase,I paid 22 of the dinner bill
+YR056N,clarify,I paid some of the 22 dinner bill
+YR057P,purchase,"Brunch for two, my part came to 19"
+YR057N,clarify,"Brunch for two, 19 might be the full check"
+YR058P,purchase,Got a kilo of grapes for 4 total
+YR058N,clarify,Got grapes at 4 per kilo
+YR059P,purchase,"Bought six rolls, 3 for the lot"
+YR059N,clarify,"Bought six rolls, 3 per roll or per bag"
+YR060P,purchase,My soup and a drink came to 12 with tip
+YR060N,clarify,My soup and a drink came to 12 plus a tip I forget
+YR061P,purchase,I paid 9 total for a sandwich at the station
+YR061N,clarify,I paid either 9 or 6 for a sandwich at the station
+YR062P,purchase,eggs 2 cartons total 7
+YR062N,clarify,eggs 2 cartons @7? total?
+YR063P,purchase,Spent 26 on snacks for the train ride
+YR063N,clarify,Spent 26 on stuff for the train ride
+YR064P,purchase,Got myself a chocolate bar as a treat
+YR064N,clarify,Got myself something as a treat
+YR065P,purchase,Just paid for my groceries
+YR065N,clarify,Just paid for that lot
+YR066P,purchase,Bought a birthday cake for my sister
+YR066N,clarify,Bought it for my sister
+YR067P,purchase,I went back and got the jar of honey for 11
+YR067N,clarify,I went back and got the other one for 11
+YR068P,purchase,"Bag of ice, 3 cash"
+YR068N,clarify,3 cash
+YR069P,purchase,I bought a hot dog after the match.
+YR069N,clarify,I bought something after the match.
+YR070P,purchase,Spent a bit on a box of chocolates
+YR070N,clarify,Spent a bit on whatever that was
+YR071P,purchase,I bought a small bottle of olive oil.
+YR071N,clarify,I bought the smaller of the two.
+YR072P,purchase,"Cereal 6, milk 2"
+YR072N,clarify,"Cereal 6, milk 2, both together 11"
+YR073P,purchase,I forked out 16 for a salad
+YR073N,clarify,I forked out 16
+YR074P,purchase,"got some shrimp for dinner at 12 a pound, paid 18"
+YR074N,clarify,got some shrimp for dinner at 12 a pound
+YR075P,purchase,Apples from the stall came to 5.10
+YR075N,clarify,"Apples from the stall, 5.10/kg"
+YR076P,purchase,"Bought 3 cans of beans, the total was 4.50"
+YR076N,clarify,"Bought 3 cans of beans, 4.50 maybe for one can"
+YR077P,purchase,Paid 28 for takeaway after the delivery charge
+YR077N,clarify,Paid 28 for takeaway plus whatever the delivery charge was
+YR078P,purchase,I covered 14 of our breakfast this morning
+YR078N,clarify,I covered a share of our 14 breakfast this morning
+YR079P,purchase,I bought fruit on my break.
+YR079N,clarify,I bought stuff on my break.
+YR080P,purchase,Brought home a pint of ice cream I paid 6 for
+YR080N,clarify,Brought home what I paid 6 for
+YR081P,purchase,I paid for a bus ticket.
+YR081N,clarify,I paid for it.
+YR082P,purchase,Cab home 17
+YR082N,clarify,17 home
+YR083P,purchase,Topped up my transit card with 20
+YR083N,clarify,Topped it up with 20
+YR084P,purchase,I just bought a return train ticket to the coast
+YR084N,clarify,I just bought one to the coast
+YR085P,purchase,Spent $32 on fuel this morning
+YR085N,clarify,Spent $32 this morning
+YR086P,purchase,Paid for a bike tune-up yesterday
+YR086N,clarify,Paid for the thing yesterday
+YR087P,purchase,I got the monthly parking pass for 85
+YR087N,clarify,I got the monthly one for 85
+YR088P,purchase,Bought two spare tubes for the bike
+YR088N,clarify,Bought a couple of spares
+YR089P,purchase,I paid 9 at the car wash for a rinse
+YR089N,clarify,I paid 9 at the place
+YR090P,purchase,Bought a new lock for my scooter for 27
+YR090N,clarify,Bought this for my scooter for 27
+YR091P,purchase,Ferry fare was 11.50 for me
+YR091N,clarify,Ferry fare was 11.50 but that includes what my friend paid
+YR092P,purchase,"Two day passes, paid 16 altogether"
+YR092N,clarify,"Two day passes, 16 each? together?"
+YR093P,purchase,"The ride cost 40, of which I paid 12."
+YR093N,clarify,"The ride cost 40, of which I paid a portion."
+YR094P,purchase,I paid 8 for all my parking today
+YR094N,clarify,I paid for parking today at 2 an hour
+YR095P,purchase,fuel 48.20 total
+YR095N,clarify,fuel 1.79/l
+YR096P,purchase,Spent 24 renting a bike
+YR096N,clarify,Spent 8 per hour renting a bike
+YR097P,purchase,"Train tickets for the weekend, my share 46"
+YR097N,clarify,"Train tickets for the weekend, 46 before we divided the cost"
+YR098P,purchase,I had the tires rotated for 35.
+YR098N,clarify,I had the tires rotated for 35 or 55.
+YR099P,purchase,toll 6 paid on card
+YR099N,clarify,toll 6 paid on card but debited 8?
+YR100P,purchase,I paid 50 to rent the van for the afternoon
+YR100N,clarify,I paid by the hour to rent the van at 50
+YR101P,purchase,Got the oil changed for 39 including tax
+YR101N,clarify,"Got the oil changed for 39 plus tax, not sure how much"
+YR102P,purchase,My half of the airport shuttle came to 20
+YR102N,clarify,The airport shuttle came to 20 or that was my half
+YR103P,purchase,I spent 70 in total on a pair of tires
+YR103N,clarify,I spent 70 on a pair of tires or was that per tire
+YR104P,purchase,Paid for my flight and the extra bag.
+YR104N,clarify,Paid for mine and the extra.
+YR105P,purchase,I spent 13 on a map before I left.
+YR105N,clarify,I spent 13 on something before I left.
+YR106P,purchase,Bought a seat upgrade at the gate
+YR106N,clarify,Bought that at the gate
+YR107P,purchase,9 for a travel pillow
+YR107N,clarify,9 for a
+YR108P,purchase,I bought a pack of earplugs and a sleep mask
+YR108N,clarify,I bought them together
+YR109P,purchase,Went with the smaller suitcase and paid 65
+YR109N,clarify,Went with the smaller one and paid 65
+YR110P,purchase,Snagged that cheap train fare
+YR110N,clarify,Snagged that cheap one
+YR111P,purchase,Parking meter took 3
+YR111N,clarify,It took 3
+YR112P,purchase,I've paid for the first night at the hotel
+YR112N,clarify,I've paid for the first one
+YR113P,purchase,Hostel bed came to 27 last night
+YR113N,clarify,27 last night
+YR114P,purchase,I paid for luggage storage while I explored the city
+YR114N,clarify,I paid for it while I explored the city
+YR115P,purchase,paid 15 to repair my flat tire
+YR115N,clarify,paid 15 to repair it
+YR116P,purchase,I bought a helmet with a visor.
+YR116N,clarify,I bought the one with the visor.
+YR117P,purchase,Just paid for a new car battery
+YR117N,clarify,Just paid for a new
+YR118P,purchase,"I bought a charger for the road, 18"
+YR118N,clarify,"I bought something for the road, 18"
+YR119P,purchase,Gas 38 and parking 6
+YR119N,clarify,"Gas 38 and parking 6, total 34"
+YR120P,purchase,Hired a car for three days and spent 126
+YR120N,clarify,"Hired a car for three days, 126 daily or full hire?"
+YR121P,purchase,Picked up new socks for 5
+YR121N,clarify,Picked up a few for 5
+YR122P,purchase,I bought those boots I was telling you about
+YR122N,clarify,I bought those I was telling you about
+YR123P,purchase,Shirt was on sale so I got it for 14
+YR123N,clarify,It was on sale so I got it for 14
+YR124P,purchase,Got a jacket for work
+YR124N,clarify,Got something for work
+YR125P,purchase,spent 27 on a hoodie
+YR125N,clarify,spent 27 on a
+YR126P,purchase,I bought a tie to go with my suit.
+YR126N,clarify,I bought one to go with my suit.
+YR127P,purchase,Got myself a cap at the game
+YR127N,clarify,Got myself one at the game
+YR128P,purchase,Jeans cost me 36 in the end
+YR128N,clarify,Ended up costing me 36
+YR129P,purchase,I bought a waterproof coat online for 62
+YR129N,clarify,I bought it online for 62
+YR130P,purchase,paid for my trousers to be hemmed
+YR130N,clarify,paid to have them done
+YR131P,purchase,"Sneakers, 59 delivered"
+YR131N,clarify,59 delivered
+YR132P,purchase,I bought two belts for a total of 24
+YR132N,clarify,I bought two belts for 24 or maybe that was for each one
+YR133P,purchase,My new glasses came to 110 after insurance
+YR133N,clarify,My new glasses came to 110 less whatever insurance covered
+YR134P,purchase,I paid the tailor 20 in all for the alterations
+YR134N,clarify,I paid the tailor 20 per alteration
+YR135P,purchase,Dress rental cost me 46
+YR135N,clarify,Dress rental cost me 46 per day
+YR136P,purchase,Bought shorts for 12 after using my voucher
+YR136N,clarify,"Bought shorts for 12 before using my voucher, forget the balance"
+YR137P,purchase,Sweaters x2 = 48 all up
+YR137N,clarify,Sweaters x2 = 48 or 48 x2
+YR138P,purchase,The scarf cost 19 and I paid cash
+YR138N,clarify,The scarf cost 19 or 29 and I paid cash
+YR139P,purchase,I spent 15 on a beanie and 10 on gloves
+YR139N,clarify,"I spent 15 on a beanie and 10 on gloves, 20 for both"
+YR140P,purchase,My portion of the costume order was 33
+YR140N,clarify,"Costume order was 33, we each paid different amounts"
+YR141P,purchase,I got my watch fixed for 25.
+YR141N,clarify,I got it fixed for 25.
+YR142P,purchase,bought a pack of hair ties
+YR142N,clarify,bought a pack of em
+YR143P,purchase,I did end up buying those sandals
+YR143N,clarify,I did end up buying those
+YR144P,purchase,Picked up my dry cleaning and paid 17
+YR144N,clarify,Picked it up and paid 17
+YR145P,purchase,I treated myself to a silk blouse
+YR145N,clarify,I treated myself to something
+YR146P,purchase,12.50 on a sun hat
+YR146N,clarify,12.50 on that
+YR147P,purchase,Grabbed a couple of T-shirts from the clearance rack
+YR147N,clarify,Grabbed a couple from the clearance rack
+YR148P,purchase,Just paid 30 for a backpack at the mall
+YR148N,clarify,Just paid 30 at the mall
+YR149P,purchase,Got my kid a raincoat
+YR149N,clarify,Got my kid one
+YR150P,purchase,I went ahead and bought a winter hat and matching mittens.
+YR150N,clarify,I went ahead and bought the matching ones.
+YR151P,purchase,paid 8 for laces
+YR151N,clarify,paid 8 for them
+YR152P,purchase,I found a pair of sunglasses I liked and bought them.
+YR152N,clarify,I found a pair I liked and bought them.
+YR153P,purchase,Spent 40 getting my shoes resoled
+YR153N,clarify,Spent 40 getting that done
+YR154P,purchase,new swimsuit bought today
+YR154N,clarify,new one bought today
+YR155P,purchase,I bought a leather wallet to replace the one I lost
+YR155N,clarify,I bought another to replace the one I lost
+YR156P,purchase,My skirt was 22 with the markdown
+YR156N,clarify,My skirt was 22 minus a markdown of some kind
+YR157P,purchase,Got a pair of earrings for 16
+YR157N,clarify,Got a pair of earrings for 16 a pair or per piece?
+YR158P,purchase,I paid for the bathrobe in the window
+YR158N,clarify,I paid for the one in the window
+YR159P,purchase,3 pairs of socks ran me 9 in total
+YR159N,clarify,3 pairs of socks ran me 9 per pair maybe 9 total
+YR160P,purchase,"Just bought some insoles, 7.95"
+YR160N,clarify,"Just bought some, 7.95"
+YR161P,purchase,I just paid for a haircut
+YR161N,clarify,I just paid
+YR162P,purchase,Nail polish 6.99
+YR162N,clarify,6.99 for this
+YR163P,purchase,Picked up my prescription after lunch
+YR163N,clarify,Picked it up after lunch
+YR164P,purchase,The dentist charged me 95 for a cleaning and I paid on the spot
+YR164N,clarify,They charged me 95 and I paid on the spot
+YR165P,purchase,I got a bottle of shampoo for 9 bucks
+YR165N,clarify,I got a bottle of it for 9 bucks
+YR166P,purchase,Bought the unscented deodorant this time
+YR166N,clarify,Bought the unscented one this time
+YR167P,purchase,Spent 4 on bandages at the pharmacy
+YR167N,clarify,Spent 4 on something at the pharmacy
+YR168P,purchase,paid for contact lenses out of pocket
+YR168N,clarify,paid for those out of pocket
+YR169P,purchase,A tube of sunscreen set me back 13
+YR169N,clarify,That set me back 13
+YR170P,purchase,I bought a pack of cotton pads while I was out.
+YR170N,clarify,I bought a few odds and ends while I was out.
+YR171P,purchase,"Went to the salon for a trim, paid 24 in all"
+YR171N,clarify,"Went to the salon for a trim, paid 24 plus some cash tip"
+YR172P,purchase,The massage cost me 45 total
+YR172N,clarify,The massage cost me 45 per half hour
+YR173P,purchase,I paid 16 out of pocket for the eye drops
+YR173N,clarify,"Eye drops 16 but part was covered, can't remember my part"
+YR174P,purchase,"Yoga class pack, 75 for the whole thing"
+YR174N,clarify,"Yoga class pack, 75 per class or whole thing"
+YR175P,purchase,Two boxes of tissues cost 5 together
+YR175N,clarify,Two boxes of tissues cost 5 a box? 5 for both?
+YR176P,purchase,I spent 8 on hand cream and 12 on lip balm
+YR176N,clarify,"I spent 8 on hand cream and 12 on lip balm, total 18"
+YR177P,purchase,I paid 40 for a session with my trainer
+YR177N,clarify,I paid my trainer at a rate of 40 an hour
+YR178P,purchase,Total for the cold medicine was 11.20
+YR178N,clarify,"Total for the cold medicine was 11.20, or 12.10 according to the slip"
+YR179P,purchase,10 for a new comb and a brush combined
+YR179N,clarify,"10 for a new comb and a brush, 10 each maybe"
+YR180P,purchase,I bought a razor and some blades to go with it
+YR180N,clarify,I bought that and some other bits to go with it
+YR181P,purchase,Picked up some dental floss too
+YR181N,clarify,Picked up some of that too
+YR182P,purchase,Just grabbed a new lip gloss for 7
+YR182N,clarify,Just grabbed another for 7
+YR183P,purchase,Got myself a gym membership today
+YR183N,clarify,Got myself one of those today
+YR184P,purchase,I bought the bigger bottle of conditioner for 15
+YR184N,clarify,I bought the bigger one for 15
+YR185P,purchase,Paid for the baby's diapers this week
+YR185N,clarify,Paid for the baby's stuff this week
+YR186P,purchase,"Baby wipes, 3 packs came to 10"
+YR186N,clarify,"Baby wipes, 3 packs came to 10 or 10 per pack idk"
+YR187P,purchase,Paid 55 for a stroller secondhand
+YR187N,clarify,Paid 55 for it secondhand
+YR188P,purchase,I ordered and paid for a high chair
+YR188N,clarify,I ordered and paid for one
+YR189P,purchase,Bought a stuffed rabbit for my niece
+YR189N,clarify,Bought something for my niece
+YR190P,purchase,The sitter cost me 48 for the evening
+YR190N,clarify,The sitter cost me 12 an hour
+YR191P,purchase,The school trip cost 25 and I paid 10 of it
+YR191N,clarify,The school trip cost 25 and I paid part of it
+YR192P,purchase,Bought crayons and a sketchbook for the kids
+YR192N,clarify,Bought some things for the kids
+YR193P,purchase,My son's new lunchbox came to 14
+YR193N,clarify,My son's new one came to 14
+YR194P,purchase,I spent 6 at the school fair on a picture book
+YR194N,clarify,I spent 6 at the school fair on this
+YR195P,purchase,Paid the preschool fees yesterday morning
+YR195N,clarify,Paid for all that yesterday morning
+YR196P,purchase,I bought a little puzzle for a birthday present
+YR196N,clarify,I bought a little something
+YR197P,purchase,Spent 30 on a toy train and 8 on batteries
+YR197N,clarify,"Spent 30 on a toy train and 8 on batteries, paid 32 all up?"
+YR198P,purchase,Paid for swim lessons for the twins
+YR198N,clarify,Paid for that for the twins
+YR199P,purchase,I bought a case of formula for 64
+YR199N,clarify,"I bought a case for 64, forgot what was in it"
+YR200P,purchase,Spent 21 on a booster seat at the sale
+YR200N,clarify,Spent 21 at the sale
+YR202P,purchase,I bought a collar for the puppy
+YR202N,clarify,I bought this for the puppy
+YR203P,purchase,Grabbed dog food and paid 23
+YR203N,clarify,Grabbed a few things and paid 23
+YR204P,purchase,Paid to get the cat groomed
+YR204N,clarify,Paid to get it done
+YR205P,purchase,New fish tank cost me 75
+YR205N,clarify,That new thing cost me 75
+YR206P,purchase,Bought a scratching post on offer
+YR206N,clarify,Bought it on offer
+YR207P,purchase,I bought flea treatment for both dogs for 34 in total
+YR207N,clarify,"I bought flea treatment for both dogs and it was 34, not sure if that was per dog"
+YR208P,purchase,Dog walking came to 60 this week
+YR208N,clarify,Dog walking this week at 15 per walk
+YR209P,purchase,I paid 45 of the vet bill
+YR209N,clarify,"The vet bill was 45, shared the cost with someone"
+YR210P,purchase,I got two bags of birdseed for 14 altogether
+YR210N,clarify,I got two bags of birdseed for 14 each unless that was the combined price
+YR211P,purchase,Just bought another plant pot
+YR211N,clarify,Just bought another
+YR212P,purchase,I paid 12 for a bag of compost at the garden center
+YR212N,clarify,I paid 12 for a bag of stuff at the garden center
+YR213P,purchase,Picked up tomato seeds and a small trowel
+YR213N,clarify,Picked up a couple of things
+YR214P,purchase,spent 22 on roses for the balcony
+YR214N,clarify,spent 22 on things for the balcony
+YR215P,purchase,I bought a lawn sprinkler because the old one leaks
+YR215N,clarify,I bought one because the old one leaks
+YR216P,purchase,Paid for someone to mow the lawn
+YR216N,clarify,Paid for someone to do it
+YR217P,purchase,"Garden soil, 36 for the entire delivery"
+YR217N,clarify,"Garden soil, 36 per cubic yard delivered"
+YR218P,purchase,I bought three ferns for 27 total
+YR218N,clarify,"I bought three ferns at 27, each or all three"
+YR219P,purchase,I spent 7 on a watering can outside the supermarket
+YR219N,clarify,I spent 7 outside the supermarket
+YR220P,purchase,Bought a pair of pruning shears at last
+YR220N,clarify,Bought a pair at last
+YR221P,purchase,I paid to have the gutters cleared.
+YR221N,clarify,I paid to have that taken care of.
+YR222P,purchase,The plumber got 80 from me for fixing a leak
+YR222N,clarify,The plumber got 80 an hour from me for fixing a leak
+YR223P,purchase,Nails 4 and a hammer 12
+YR223N,clarify,Nails 4 and a hammer 12 came to 14?
+YR224P,purchase,I bought glue and tape on the way back
+YR224N,clarify,I bought both on the way back
+YR225P,purchase,Picked up some screws for 3
+YR225N,clarify,Picked up some for 3
+YR226P,purchase,I got a toolbox for 31 with my coupon
+YR226N,clarify,I got a toolbox for 31 less a coupon I used
+YR227P,purchase,Finally paid for the fence repair
+YR227N,clarify,Finally paid for that job
+YR228P,purchase,I chipped in 50 for the new shed
+YR228N,clarify,"I chipped in for the new shed that cost 50, not sure how much"
+YR229P,purchase,Window cleaning ran me 30
+YR229N,clarify,Window cleaning ran me 5 a window
+YR230P,purchase,I spent 19 on an extension cord
+YR230N,clarify,I spent 19 on an
+YR231P,purchase,Bought a step ladder from a neighbor
+YR231N,clarify,Bought one from a neighbor
+YR232P,purchase,Just got a fresh paint roller for 6.25
+YR232N,clarify,Just got a fresh one for 6.25
+YR233P,purchase,I paid for the wood to build the shelves
+YR233N,clarify,I paid for the stuff to build them
+YR234P,purchase,"Bought a roll of wire, 12 in total"
+YR234N,clarify,Bought wire at 12 a meter
+YR235P,purchase,The locksmith charged me 70 to open the door and I paid him.
+YR235N,clarify,The locksmith charged me 70 to open the door and I paid him either 70 or 90.
+YR236P,purchase,"I bought a replacement filter, cost 20"
+YR236N,clarify,"I bought a replacement, cost 20"
+YR237P,purchase,Bought safety goggles for my workshop
+YR237N,clarify,Bought some stuff for my workshop
+YR238P,purchase,My new wrench was 15 bucks
+YR238N,clarify,My new one was 15 bucks
+YR239P,purchase,I spent 45 on a pair of sawhorses
+YR239N,clarify,"I spent 45 on a pair of sawhorses or 45 each, need to check"
+YR240P,purchase,paid cash for a shovel today
+YR240N,clarify,paid cash for it today
+YR241P,purchase,Paid for a month of cloud storage
+YR241N,clarify,Paid for a month of that
+YR242P,purchase,"Phone bill paid, 37"
+YR242N,clarify,Bill for what again? paid 37
+YR243P,purchase,Ordered a phone case and paid 11
+YR243N,clarify,Ordered and paid 11
+YR244P,purchase,Bought a new mouse for my laptop
+YR244N,clarify,Bought a new one for my laptop
+YR245P,purchase,I picked up a used keyboard for 28
+YR245N,clarify,I picked it up used for 28
+YR246P,purchase,Spent 9.99 on a photo editing app
+YR246N,clarify,Spent 9.99 on whatever that was
+YR247P,purchase,I paid to renew my antivirus subscription
+YR247N,clarify,I paid to renew it
+YR248P,purchase,Bought a memory card last night for 22
+YR248N,clarify,Bought the thing last night for 22
+YR249P,purchase,Paid 120 for the screen repair
+YR249N,clarify,"Paid 120 for the screen repair, bank shows 210"
+YR250P,purchase,"I got two cables, 12 for both"
+YR250N,clarify,"I got two cables, 12 per cable or 12 for both?"
+YR251P,purchase,My share of the streaming plan came to 6
+YR251N,clarify,"Streaming plan came to 6, I pay part of it"
+YR252P,purchase,I paid 30 in all to have my files printed
+YR252N,clarify,I paid 30 cents per page to have my files printed
+YR253P,purchase,Printer paper 8 after discount
+YR253N,clarify,Printer paper 8 before some discount
+YR254P,purchase,I bought ink for the office printer
+YR254N,clarify,I bought more of that for the office
+YR255P,purchase,Got myself a nice pen for 10
+YR255N,clarify,Got myself a nice one for 10
+YR256P,purchase,Just bought some envelopes and stamps
+YR256N,clarify,Just bought some bits and bobs
+YR257P,purchase,I paid for a notebook at the campus shop
+YR257N,clarify,I paid for something at the campus shop
+YR258P,purchase,Course textbook cost me 65
+YR258N,clarify,Course thing cost me 65
+YR259P,purchase,Spent 24 on three folders in total
+YR259N,clarify,Spent 24 on three folders at 24 each?
+YR260P,purchase,I bought a desk pad for 13 and a stapler for 5
+YR260N,clarify,"I bought a desk pad for 13 and a stapler for 5, total 15"
+YR261P,purchase,My tutoring came to 80 this month
+YR261N,clarify,My tutoring this month was 20 an hour
+YR262P,purchase,I paid 42 for the online course after the student discount
+YR262N,clarify,"I paid 42 for the online course minus the student discount, forget how much"
+YR263P,purchase,Signed up and paid for a pottery class
+YR263N,clarify,Signed up and paid for it
+YR264P,purchase,Paid for an art workshop and bought some clay
+YR264N,clarify,Paid for that and bought some things
+YR265P,purchase,I bought three tubes of blue paint for 18 altogether
+YR265N,clarify,"I bought three tubes of blue paint for 18, could be a tube"
+YR266P,purchase,I got a pack of drawing pencils for 7.50
+YR266N,clarify,I got a pack of those for 7.50
+YR267P,purchase,bought some yarn on sale
+YR267N,clarify,bought smth on sale
+YR268P,purchase,"Bought fabric for the quilt, spent 30"
+YR268N,clarify,Bought fabric for the quilt at 10 a yard
+YR269P,purchase,I paid 25 to have my sewing machine serviced
+YR269N,clarify,I paid 25 to have it serviced
+YR271P,purchase,I paid 17 for a new set of guitar strings
+YR271N,clarify,I paid 17 for a new set
+YR272P,purchase,Bought a secondhand camera at the weekend
+YR272N,clarify,Bought it at the weekend
+YR273P,purchase,I spent 16 getting my photos developed
+YR273N,clarify,I spent 16 getting those done
+YR274P,purchase,Paid for a pack of film to take on holiday
+YR274N,clarify,Paid for something to take on holiday
+YR275P,purchase,Just bought that novel you recommended
+YR275N,clarify,Just bought that one you recommended
+YR276P,purchase,I spent 21.50 on a cookbook for my dad
+YR276N,clarify,I spent 21.50 on something for my dad
+YR277P,purchase,Two comics cost me 8 between them
+YR277N,clarify,"Two comics cost me 8 per issue I think, could be total"
+YR278P,purchase,I bought a magazine at the newsstand for 4
+YR278N,clarify,I bought it at the newsstand for 4
+YR279P,purchase,Paid for my newspaper subscription
+YR279N,clarify,Paid for mine
+YR280P,purchase,I picked up a crossword book as well
+YR280N,clarify,I picked that up as well
+YR281P,purchase,Cinema ticket 12
+YR281N,clarify,Cinema ticket 12 or 21
+YR282P,purchase,I paid for both our tickets to the play
+YR282N,clarify,I paid for both of ours
+YR283P,purchase,Spent 34 on concert tickets including fees
+YR283N,clarify,Spent 34 on concert tickets plus some fees
+YR284P,purchase,I bought a museum pass on my day off
+YR284N,clarify,I bought one on my day off
+YR285P,purchase,"The gallery charged me 9 for entry, paid by card"
+YR285N,clarify,"They charged me 9, paid by card"
+YR286P,purchase,"Got tickets for the comedy show, paid 40 altogether"
+YR286N,clarify,Got tickets for the comedy show at 40 a head
+YR287P,purchase,I paid 18 of our bowling bill
+YR287N,clarify,I paid a fraction of our 18 bowling bill
+YR288P,purchase,Bought a board game to play with friends
+YR288N,clarify,Bought something to play with friends
+YR289P,purchase,My part of the escape room booking was 20
+YR289N,clarify,"The escape room booking was 20, I only paid some of it"
+YR290P,purchase,I bought a deck of cards for 3
+YR290N,clarify,I bought a deck of those for 3
+YR291P,purchase,Picked up a chess set while I was there
+YR291N,clarify,Picked up one of those while I was there
+YR292P,purchase,I paid for a video game download
+YR292N,clarify,I paid for the thing I mentioned
+YR293P,purchase,Paid 15 for a pool pass
+YR293N,clarify,Paid 15 for what was it
+YR294P,purchase,I got a new tennis racket for 55
+YR294N,clarify,I got the new one for 55
+YR295P,purchase,Tennis court rental came to 28 for my share
+YR295N,clarify,"Tennis court rental came to 28, split wasn't even"
+YR296P,purchase,Just bought a set of golf balls
+YR296N,clarify,Just bought a set
+YR297P,purchase,I spent 32 on a yoga mat and 8 on a strap
+YR297N,clarify,I spent 32 on a yoga mat and 8 on a strap but paid 38 total
+YR298P,purchase,Bought ski gloves for 26
+YR298N,clarify,Bought ski gloves for 26 or maybe 36
+YR299P,purchase,Paid 45 for all the ski rental days
+YR299N,clarify,Paid 45 a day for ski rental
+YR300P,purchase,We got a tent and I put in 60
+YR300N,clarify,We got a tent for 60 and I put in some of that
+YR301P,purchase,I bought a sleeping bag ahead of the trip
+YR301N,clarify,I bought something ahead of the trip
+YR302P,purchase,Camping stove set me back 29
+YR302N,clarify,Whatever I bought that day set me back 29
+YR303P,purchase,I paid for the campsite when we arrived
+YR303N,clarify,I paid for it when we arrived
+YR304P,purchase,8.25 for a water bottle at the trailhead
+YR304N,clarify,8.25 for something at the trailhead
+YR305P,purchase,Bought a fishing rod from a friend
+YR305N,clarify,Bought this from a friend
+YR306P,purchase,Spent 16 on bait and 12 on fishing line
+YR306N,clarify,Spent 16 on bait and 12 on fishing line but both came to 26
+YR307P,purchase,I bought a bouquet on my way to the party
+YR307N,clarify,I bought it on my way to the party
+YR308P,purchase,Paid 5 for wrapping paper and a card
+YR308N,clarify,Paid 5 for wrapping paper and a card or was it 5 each
+YR309P,purchase,I got a gift voucher for 50
+YR309N,clarify,I got one of them for 50
+YR310P,purchase,Just paid for the flowers we ordered
+YR310N,clarify,Just paid for what we ordered
+YR311P,purchase,Balloon delivery was 18 all included
+YR311N,clarify,Balloon delivery was 18 plus a service fee I can't recall
+YR312P,purchase,I bought a souvenir magnet for 4.50
+YR312N,clarify,I bought a little something for 4.50
+YR313P,purchase,Paid 6 for postcards for everyone
+YR313N,clarify,Paid 6 for those for everyone
+YR314P,purchase,Postage cost me 7 for both parcels
+YR314N,clarify,Postage cost me 7 for both parcels or 7 apiece
+YR315P,purchase,Paid for a box to mail the gift in
+YR315N,clarify,Paid for one to mail it in
+YR316P,purchase,I bought some tape at the post office for 3
+YR316N,clarify,I bought some at the post office for 3
+YR317P,purchase,I paid the courier 14 to deliver a package
+YR317N,clarify,I paid the courier 14 per mile to deliver a package
+YR318P,purchase,Dryer at the laundromat took 2.50
+YR318N,clarify,Dryer at the laundromat took 2.50 per cycle
+YR319P,purchase,I paid for the wash and bought a snack
+YR319N,clarify,I paid for all of it and bought something
+YR320P,purchase,Spent the last 6 in my pocket on a sandwich
+YR320N,clarify,Spent the last 6 in my pocket

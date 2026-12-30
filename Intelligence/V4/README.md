@@ -16,6 +16,16 @@ All earlier partitions have priority over new examples. Within V4, reserve the b
 
 The original 9,520 rows are the same partitions used by V3 combined. Retain the [original notices](../V3/notices.json), [source guide](../V3/README.md) and [CLINC150 credits](../V2/ATTRIBUTION.md). The 1,542 new messages bring the training set to 11,062. The 398 original development messages and the additional 328 are never fitted.
 
+## V4B follow-up
+
+The [follow-up protocol](../../Docs/IntentV4.md#v4-result-and-one-separate-follow-up) fixes V4’s winning recipe, including its purchase cutoff. The only change to training is 635 more AI-written pairs, for 12,332 messages. Both earlier evaluations are now known. Three new writing tasks had no access to the repository, predictions or other examples. As before, the authors share a model family. The second blind sample has 133 purchases and 223 nonpurchases after filtering. It takes priority over both sets of additional training pairs. The audit checks content fingerprints and normalized overlap for both experiments.
+
+| File | Purpose | Kept | Dropped |
+| --- | --- | ---: | ---: |
+| referents.csv | Named purchases versus missing items, unclear prices, rates or shares | 315 pairs | 5 pairs |
+| payers.csv | Speaker versus someone else paying | 320 pairs | 0 |
+| followup.csv | Second blind test | 356 messages | 4 messages |
+
 ## Reproduction
 
 Use Python 3.11+ from the checkout root. Only standard library modules are required. Using fewer worker processes reduces peak memory. Verify the data first, then reproduce the selected model and evaluation. Omit the check flag only when deliberately replacing research output.
@@ -25,6 +35,8 @@ python3 -B -S Intelligence/v4_data.py
 python3 -B -S -m unittest discover -s Intelligence -v
 python3 -B -S Intelligence/v4_train.py --jobs 4 --check
 python3 -B -S Intelligence/v4_evaluate.py --check
+python3 -B -S Intelligence/v4_followup.py --check
+python3 -B -S Intelligence/v4_evaluate.py --followup --check
 ~~~
 
 The model is for offline research only. Inference applies the learned weights to a single message. An intent prediction cannot extract an amount, authorize a payment, or mutate the app.

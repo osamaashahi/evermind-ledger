@@ -1,0 +1,641 @@
+id,label,text
+YP001P,purchase,I bought her a coffee
+YP001N,other_payer,She bought me a coffee
+YP002P,purchase,got the boys pizza on my card
+YP002N,other_payer,Mal got the boys pizza on his card
+YP003P,purchase,Paid for Nana's ride home
+YP003N,other_payer,Nana paid for my ride home
+YP004P,purchase,my turn today so i bought lunch
+YP004N,other_payer,his turn today so he bought lunch
+YP005P,purchase,I picked up the tab for our anniversary dinner
+YP005N,other_payer,Mira picked up the tab for our anniversary dinner
+YP006P,purchase,Bought my dad new running shoes for his birthday
+YP006N,other_payer,My dad bought me new running shoes for my birthday
+YP007P,purchase,I paid the sitter the whole night rate
+YP007N,other_payer,Jess paid the sitter the whole night rate
+YP008P,purchase,"flowers for mum, paid cash"
+YP008N,other_payer,mum paid cash for the flowers
+YP009P,purchase,Used my debit card for the weekly shop
+YP009N,other_payer,He used his debit card for the weekly shop
+YP010P,purchase,I treated Jo to a manicure
+YP010N,other_payer,Jo treated me to a manicure
+YP011P,purchase,I went ahead and ordered the dog food on my Visa
+YP011N,other_payer,My brother went ahead and ordered the dog food on his Visa
+YP012P,purchase,bought a used desk off a neighbor
+YP012N,other_payer,A neighbor bought a used desk off my sister
+YP013P,purchase,"I covered her ticket too, whole order's on me"
+YP013N,other_payer,"She covered my ticket too, whole order's on her"
+YP014P,purchase,My daughter wanted the purple backpack so I bought it for her
+YP014N,other_payer,My daughter wanted the purple backpack so her aunt bought it for her
+YP015P,purchase,Paid in full for a pair of glasses at the optician
+YP015N,other_payer,Dan paid in full for a pair of glasses at the optician
+YP016P,purchase,"I got us ice cream, my treat"
+YP016N,other_payer,"Kay got us ice cream, her treat"
+YP017P,purchase,Three bags of potting soil went on my credit card
+YP017N,other_payer,Three bags of potting soil went on my wife's credit card
+YP018P,purchase,Bought the guidebook for our trip
+YP018N,other_payer,Sam bought the guidebook for our trip
+YP019P,purchase,finally paid my electric bill
+YP019N,other_payer,finally my roommate paid the electric bill
+YP020P,purchase,The fancy tea was a gift I bought for Ben
+YP020N,other_payer,The fancy tea was a gift Ben bought for me
+YP021P,purchase,Filled up her car with my gas card
+YP021N,other_payer,She filled up my car with her gas card
+YP022P,purchase,I sprung for the express train home
+YP022N,other_payer,The office sprung for the express train home
+YP023P,purchase,My lunch cost me $12
+YP023N,other_payer,My lunch cost Pat $12
+YP024P,purchase,$9 on bubble tea for Lila
+YP024N,other_payer,Lila spent $9 on bubble tea for me
+YP025P,purchase,paid 34 for his barber visit
+YP025N,other_payer,he paid 34 for his barber visit
+YP026P,purchase,I bought two seats for the play at £28 each
+YP026N,other_payer,Jay bought two seats for the play at £28 each
+YP027P,purchase,Mom drove but I paid the $6 toll
+YP027N,other_payer,I drove but Mom paid the $6 toll
+YP028P,purchase,My card got charged 15.99 for the music app
+YP028N,other_payer,Her card got charged 15.99 for the music app
+YP029P,purchase,Spent €45 on a scarf for my sister
+YP029N,other_payer,My sister spent €45 on a scarf for me
+YP030P,purchase,put the $23 sushi order on my tab
+YP030N,other_payer,Ren put the $23 sushi order on his tab
+YP031P,purchase,I paid the plumber 180 cash
+YP031N,other_payer,Our landlord paid the plumber 180 cash
+YP032P,purchase,"bagels for the team, i shelled out 22 bucks"
+YP032N,other_payer,"bagels for the team, coach shelled out 22 bucks"
+YP033P,purchase,I bought my niece a bike helmet for 30
+YP033N,other_payer,My niece bought herself a bike helmet for 30
+YP034P,purchase,Her prescription was $18 and I covered it
+YP034N,other_payer,My prescription was $18 and she covered it
+YP035P,purchase,I paid for parking with a fiver
+YP035N,other_payer,The driver paid for parking with a fiver
+YP036P,purchase,Lunch for two came to 42 on my Mastercard
+YP036N,other_payer,Lunch for two came to 42 on his Mastercard
+YP037P,purchase,Got him a $7 comic book with my own money
+YP037N,other_payer,He got me a $7 comic book with his own money
+YP038P,purchase,The new lock cost me 65 including labor
+YP038N,other_payer,The new lock cost my landlord 65 including labor
+YP039P,purchase,I spent 1000 yen on snacks for everyone
+YP039N,other_payer,Yuki spent 1000 yen on snacks for everyone
+YP040P,purchase,"my treat today, 8.50 for churros"
+YP040N,other_payer,"their treat today, 8.50 for churros"
+YP041P,purchase,"Bought a keyboard for my kid, $49 shipped"
+YP041N,other_payer,"My kid bought a keyboard, $49 shipped"
+YP042P,purchase,I paid the 75 dollar vet bill for Lou
+YP042N,other_payer,Lou's owner paid the 75 dollar vet bill
+YP043P,purchase,Grabbed coffee beans for $16 on my way to see him
+YP043N,other_payer,He bought coffee beans for $16 on his way to see me
+YP044P,purchase,I took care of the entire $94 dinner check for the four of us
+YP044N,other_payer,Our host took care of the entire $94 dinner check for the four of us
+YP045P,purchase,10 bucks out of my pocket for a phone case
+YP045N,other_payer,10 bucks out of his pocket for a phone case
+YP046P,purchase,Paid £11 to get my trousers taken up
+YP046N,other_payer,Gran paid £11 to get my trousers taken up
+YP047P,purchase,I bought a day pass for 5.25
+YP047N,other_payer,They bought a day pass for 5.25
+YP048P,purchase,I got the $35 bouquet for Kim as a thank you
+YP048N,other_payer,The $35 bouquet was a thank you gift Kim bought me
+YP049P,purchase,swiped my card for 60 at the supermarket
+YP049N,other_payer,she swiped her card for 60 at the supermarket
+YP050P,purchase,"I paid for the rental van, $130 all in"
+YP050N,other_payer,"The band paid for the rental van, $130 all in"
+YP051P,purchase,Spent 450 pesos getting our photos printed
+YP051N,other_payer,Isa spent 450 pesos getting our photos printed
+YP052P,purchase,I bought a few things for the new baby
+YP052N,other_payer,My cousin bought a few things for the new baby
+YP053P,purchase,Took my brother out for tacos on me
+YP053N,other_payer,My brother took me out for tacos on him
+YP054P,purchase,All the art supplies came out of my pocket
+YP054N,other_payer,All the art supplies came out of the teacher's pocket
+YP055P,purchase,Today I paid for dad's blood test
+YP055N,other_payer,Today dad paid for my blood test
+YP056P,purchase,I bought us matching pajamas
+YP056N,other_payer,She bought us matching pajamas
+YP057P,purchase,"Cash purchase from the bakery, I got a loaf of rye"
+YP057N,other_payer,"Cash purchase from the bakery, Will bought a loaf of rye"
+YP058P,purchase,I paid to get her phone screen replaced
+YP058N,other_payer,Her dad paid to get her phone screen replaced
+YP059P,purchase,Bought a round of drinks for the table
+YP059N,other_payer,The guy at the next table bought us a round of drinks
+YP060P,purchase,I paid for my friend's taxi to the station
+YP060N,other_payer,My friend paid for my taxi to the station
+YP061P,purchase,My son picked out a kite and I bought it
+YP061N,other_payer,My son picked out a kite and bought it with his allowance
+YP062P,purchase,school books paid for with my debit card
+YP062N,other_payer,school books paid for by the school
+YP063P,purchase,I ordered and paid for next week's meal kit
+YP063N,other_payer,Amy ordered and paid for next week's meal kit
+YP064P,purchase,I was the one who paid for the birthday cake
+YP064N,other_payer,It was her partner who paid for the birthday cake
+YP065P,purchase,Bought a bath mat while shopping with Dad
+YP065N,other_payer,Dad bought a bath mat while shopping with me
+YP066P,purchase,ended up covering my sister's hotel room
+YP066N,other_payer,ended up staying in a hotel room my sister paid for
+YP067P,purchase,I gave the cobbler cash for fixing my boots
+YP067N,other_payer,My uncle gave the cobbler cash for fixing my boots
+YP068P,purchase,my account was debited for the internet bill
+YP068N,other_payer,the internet bill was debited from her account
+YP069P,purchase,I paid admission for everyone at the aquarium
+YP069N,other_payer,The trip organizer paid admission for everyone at the aquarium
+YP070P,purchase,I bought her old camera from her
+YP070N,other_payer,She bought my old camera from me
+YP071P,purchase,A friend helped me pick a couch and I paid in full
+YP071N,other_payer,A friend helped me pick a couch and paid for it in full himself
+YP072P,purchase,"gift for the twins, bought them a toy kitchen"
+YP072N,other_payer,Auntie bought the twins a toy kitchen as a gift
+YP073P,purchase,I used my own savings to buy a guitar
+YP073N,other_payer,He used his own savings to buy a guitar
+YP074P,purchase,Spent $13 at the salad bar with Morgan
+YP074N,other_payer,Morgan spent $13 at the salad bar with me
+YP075P,purchase,My oil change set me back 70 bucks
+YP075N,other_payer,His oil change set him back 70 bucks
+YP076P,purchase,I paid ₹320 for two dosas and tea
+YP076N,other_payer,Devi paid ₹320 for two dosas and tea
+YP077P,purchase,£4.90 coffee for the boss on me
+YP077N,other_payer,£4.90 coffee for me on the boss
+YP078P,purchase,I bought their cat a little bed for $25
+YP078N,other_payer,They bought my cat a little bed for $25
+YP079P,purchase,Paid 89 for annual membership at the gym
+YP079N,other_payer,She paid 89 for annual membership at the gym
+YP080P,purchase,The $52 charge for his shoes is on my Amex
+YP080N,other_payer,The $52 charge for his shoes is on his mom's Amex
+YP081P,purchase,I just treated her to a $20 movie night
+YP081N,other_payer,She just treated me to a $20 movie night
+YP082P,purchase,I bought a 15 dollar gift card for our mail carrier
+YP082N,other_payer,Our mail carrier bought a 15 dollar gift card for my son
+YP083P,purchase,"had 3 keys cut, cost me $14"
+YP083N,other_payer,"had 3 keys cut, my flatmate paid the $14"
+YP084P,purchase,I spent 7 quid on a pint for Tom
+YP084N,other_payer,Tom spent 7 quid on a pint for his mate
+YP085P,purchase,"My train ticket came out of my account, 27.60"
+YP085N,other_payer,"My train ticket came out of Nan's account, 27.60"
+YP086P,purchase,I paid the $300 fee to enroll my son in camp
+YP086N,other_payer,My ex paid the $300 fee to enroll our son in camp
+YP087P,purchase,"A dozen eggs for $4, I paid in coins"
+YP087N,other_payer,"She paid in coins for a dozen eggs, $4"
+YP088P,purchase,I bought that book she recommended for 19.95
+YP088N,other_payer,She bought that book I recommended for 19.95
+YP089P,purchase,"my card, $44 on cleaning products for the house"
+YP089N,other_payer,"his card, $44 on cleaning products for the house"
+YP090P,purchase,Treated Dad to a steak for $36
+YP090N,other_payer,Dad treated me to a steak for $36
+YP091P,purchase,I had to pay 12 euros to get his jacket dry cleaned and it's finally done
+YP091N,other_payer,He paid 12 euros to get my jacket dry cleaned and it's finally done
+YP092P,purchase,Just paid the final price of 220 for my winter tires
+YP092N,other_payer,The dealership paid the full 220 for my winter tires
+YP093P,purchase,I spent 18 on sunscreen for both of us
+YP093N,other_payer,Mae spent 18 on sunscreen for both of us
+YP094P,purchase,"The lunch he ordered was $16, paid by me"
+YP094N,other_payer,"The lunch I ordered was $16, paid by him"
+YP095P,purchase,I paid 2.75 for the bus to school
+YP095N,other_payer,My son paid 2.75 for the bus to school
+YP096P,purchase,"Bought our tickets to the fair, total $32"
+YP096N,other_payer,"My parents bought our tickets to the fair, total $32"
+YP097P,purchase,I took $40 out of my wallet to pay the gardener
+YP097N,other_payer,Bea took $40 out of her wallet to pay the gardener
+YP098P,purchase,"$6 for two hot dogs, I paid by phone"
+YP098N,other_payer,"$6 for two hot dogs, Niko paid by phone"
+YP099P,purchase,I bought Max a climbing harness for 55 on sale
+YP099N,other_payer,Max bought a climbing harness for 55 on sale
+YP100P,purchase,"I covered dinner delivery for the whole crew, came to 86.20"
+YP100N,other_payer,"The manager covered dinner delivery for the whole crew, came to 86.20"
+YP101P,purchase,His birthday watch was something I bought months ago
+YP101N,other_payer,My birthday watch was something he bought months ago
+YP102P,purchase,I paid to have the oven serviced
+YP102N,other_payer,The property manager paid to have the oven serviced
+YP103P,purchase,"Groceries are on me today, just paid at checkout"
+YP103N,other_payer,"Groceries are on Drew today, he just paid at checkout"
+YP104P,purchase,Bought a spare charger to leave at her place
+YP104N,other_payer,She bought a spare charger to leave at my place
+YP105P,purchase,I finally bought myself a proper sewing machine
+YP105N,other_payer,My wife finally bought herself a proper sewing machine
+YP106P,purchase,i paid for breakfast even though he invited me
+YP106N,other_payer,he paid for breakfast even though i invited him
+YP107P,purchase,I bought the whole class stickers
+YP107N,other_payer,The teacher bought the whole class stickers
+YP108P,purchase,Our ferry fares went on my card
+YP108N,other_payer,Our ferry fares went on Uncle Ray's card
+YP109P,purchase,Treated my date to dinner at the new Italian place
+YP109N,other_payer,My date treated me to dinner at the new Italian place
+YP110P,purchase,I paid for her pottery lesson
+YP110N,other_payer,She paid for his pottery lesson
+YP111P,purchase,It was my money that paid for the new curtains
+YP111N,other_payer,It was Dad's money that paid for the new curtains
+YP112P,purchase,Bought a bin for the kitchen with the cash I had left
+YP112N,other_payer,Ella bought a bin for the kitchen with the cash she had left
+YP113P,purchase,I got the check at brunch with my parents
+YP113N,other_payer,My parents got the check at brunch with me
+YP114P,purchase,I paid cash for the lamp she picked out
+YP114N,other_payer,She paid cash for the lamp I picked out
+YP115P,purchase,grandpa asked for a paper so i bought him one
+YP115N,other_payer,grandpa bought me a paper on his walk
+YP116P,purchase,I paid the registration for my partner's race
+YP116N,other_payer,The running club paid the registration for my partner's race
+YP117P,purchase,Got a few cans of paint on my own dime
+YP117N,other_payer,Our contractor got a few cans of paint on his own dime
+YP118P,purchase,I covered the cleaning lady's fee this morning
+YP118N,other_payer,My housemate covered the cleaning lady's fee this morning
+YP119P,purchase,I bought our host a bottle of wine on the way over
+YP119N,other_payer,Our host bought us a bottle of wine on the way over
+YP120P,purchase,Sent my coat to the cleaners and paid upfront
+YP120N,other_payer,Owen sent his coat to the cleaners and paid upfront
+YP121P,purchase,"It's a gift for me from me, I bought a hammock"
+YP121N,other_payer,"It's a gift for me from Lina, she bought me a hammock"
+YP122P,purchase,I paid for the extra bag on her flight
+YP122N,other_payer,She paid for the extra bag on my flight
+YP123P,purchase,Those are the headphones I bought for my nephew
+YP123N,other_payer,Those are the headphones my nephew bought for me
+YP124P,purchase,I paid to have my bike fixed at the shop where he works
+YP124N,other_payer,He paid to have my bike fixed at the shop where he works
+YP125P,purchase,Picked out a new phone together and I bought it
+YP125N,other_payer,Picked out a new phone together and my husband bought it
+YP126P,purchase,Paid for a car wash for Mum
+YP126N,other_payer,Mum paid for a car wash for me
+YP127P,purchase,yesterday i bought concert merch while my friend waited outside
+YP127N,other_payer,yesterday my friend bought concert merch while i waited outside
+YP128P,purchase,Snack run for the office came off my card
+YP128N,other_payer,Snack run for the office came off the company card
+YP129P,purchase,I paid the museum entry fee for my visitors
+YP129N,other_payer,My visitors paid the museum entry fee for me
+YP130P,purchase,I bought my neighbor's handmade soap
+YP130N,other_payer,My neighbor bought my handmade soap
+YP131P,purchase,I paid for a new SIM at the airport
+YP131N,other_payer,A guy from work paid for a new SIM at the airport
+YP132P,purchase,"My treat, I bought the girls lunch"
+YP132N,other_payer,The girls bought me lunch as a treat
+YP133P,purchase,I've paid the entire balance for our cabin rental
+YP133N,other_payer,The couple we're traveling with paid the entire balance for our cabin rental
+YP134P,purchase,I ordered a fan for Gran and used my card
+YP134N,other_payer,Gran ordered a fan for me and used her card
+YP135P,purchase,His car needed a battery and I paid for it
+YP135N,other_payer,My car needed a battery and he paid for it
+YP136P,purchase,I bought the big bag of rice he likes
+YP136N,other_payer,He bought the big bag of rice I like
+YP137P,purchase,Cash for the dog walker came from me today
+YP137N,other_payer,Cash for the dog walker came from Liv today
+YP138P,purchase,I bought her a new mug after I broke the old one
+YP138N,other_payer,She bought me a new mug after she broke the old one
+YP139P,purchase,Stopped at the florist and paid for my son's corsage
+YP139N,other_payer,My son stopped at the florist and paid for his own corsage
+YP140P,purchase,I took everyone bowling and paid for all the lanes
+YP140N,other_payer,Zoe took everyone bowling and paid for all the lanes
+YP141P,purchase,I bought the vacuum he showed me online
+YP141N,other_payer,He bought the vacuum I showed him online
+YP142P,purchase,Ash drove me to the shop and I bought some stamps
+YP142N,other_payer,I drove Ash to the shop and she bought some stamps
+YP143P,purchase,I paid for my dad to go on a fishing trip
+YP143N,other_payer,My dad paid for me to go on a fishing trip
+YP144P,purchase,Just bought myself a jacket from her clothing line
+YP144N,other_payer,She just bought herself a jacket from my clothing line
+YP145P,purchase,The motel room was booked in his name but paid for by me
+YP145N,other_payer,The motel room was booked in my name but paid for by him
+YP146P,purchase,i paid cash for a box of mangoes from her stall
+YP146N,other_payer,she paid cash for a box of mangoes from my stall
+YP147P,purchase,I bought that set of pans as their wedding present
+YP147N,other_payer,They bought that set of pans as our wedding present
+YP148P,purchase,My debit card covered the drinks for her book club
+YP148N,other_payer,Her debit card covered the drinks for my book club
+YP149P,purchase,"I paid extra for the good seats at the game, my treat"
+YP149N,other_payer,"My boss paid for the good seats at the game, his treat"
+YP150P,purchase,Bought all the bread for tomorrow's picnic
+YP150N,other_payer,The guy organizing tomorrow's picnic bought all the bread
+YP151P,purchase,I covered the $120 cost of the team jerseys
+YP151N,other_payer,Our sponsor covered the $120 cost of the team jerseys
+YP152P,purchase,$38 out of my grocery budget for her baking supplies
+YP152N,other_payer,$38 out of her grocery budget for my baking supplies
+YP153P,purchase,Bought a necklace from Jan for 40
+YP153N,other_payer,Jan bought a necklace from me for 40
+YP154P,purchase,I paid the dentist $95 for a checkup
+YP154N,other_payer,Her mom paid the dentist $95 for a checkup
+YP155P,purchase,Two coffees for 6.80 and I tapped my watch
+YP155N,other_payer,Two coffees for 6.80 and Ken tapped his watch to pay
+YP156P,purchase,I spent £24 on a booster seat for my grandson
+YP156N,other_payer,My son spent £24 on a booster seat for my grandson
+YP157P,purchase,His allergy tablets were $8 at the pharmacy and I paid the cashier
+YP157N,other_payer,His allergy tablets were $8 at the pharmacy and his sister paid the cashier
+YP158P,purchase,I forked out $17 for the stadium nachos
+YP158N,other_payer,He forked out $17 for the stadium nachos
+YP159P,purchase,bought my little brother a game for 29.99
+YP159N,other_payer,my little brother bought a game for 29.99
+YP160P,purchase,I put 30 dollars of fuel in Dad's truck with my Visa
+YP160N,other_payer,Dad put 30 dollars of fuel in my truck with his Visa
+YP161P,purchase,I paid $10 for him to use the pool
+YP161N,other_payer,He paid $10 for me to use the pool
+YP162P,purchase,I got a $90 haircut on my own dime
+YP162N,other_payer,The bride paid for my $90 haircut
+YP163P,purchase,Bought the dresser off him for sixty bucks
+YP163N,other_payer,He bought the dresser off me for sixty bucks
+YP164P,purchase,"I paid for a taxi after we missed the last bus, 23.40"
+YP164N,other_payer,"Al paid for a taxi after we missed the last bus, 23.40"
+YP165P,purchase,My card was billed $5 for her cloud storage
+YP165N,other_payer,Her card was billed $5 for my cloud storage
+YP166P,purchase,Just paid 160 for a full year's roadside assistance
+YP166N,other_payer,Mum just paid 160 for a full year's roadside assistance
+YP167P,purchase,I bought 2 movie tickets with my own cash for $26 total
+YP167N,other_payer,My boyfriend bought 2 movie tickets with his own cash for $26 total
+YP168P,purchase,"35 for a giant pack of diapers, went on my debit"
+YP168N,other_payer,"35 for a giant pack of diapers, went on my sister's debit"
+YP169P,purchase,I spent 9 dollars on a bowl for the dog
+YP169N,other_payer,The sitter spent 9 dollars on a bowl for the dog
+YP170P,purchase,An umbrella cost me 600 yen at the station
+YP170N,other_payer,An umbrella cost him 600 yen at the station
+YP171P,purchase,I paid the tailor 80 to alter her dress
+YP171N,other_payer,She paid the tailor 80 to alter my dress
+YP172P,purchase,I took care of the $48 tab at the pub
+YP172N,other_payer,The birthday boy took care of the $48 tab at the pub
+YP173P,purchase,Bought him a ten dollar sandwich before his shift
+YP173N,other_payer,He bought me a ten dollar sandwich before my shift
+YP174P,purchase,I spent €16 at my friend's cheese shop
+YP174N,other_payer,My friend spent €16 at my cheese shop
+YP175P,purchase,A dollar fifty in quarters from my pocket paid for the dryer
+YP175N,other_payer,A dollar fifty in quarters from her pocket paid for the dryer
+YP176P,purchase,"Paid for their entire order at the drive thru, $21.15"
+YP176N,other_payer,"The driver ahead of me paid for my entire order at the drive thru, $21.15"
+YP177P,purchase,I bought the kids a $12 pack of markers
+YP177N,other_payer,The kids bought a $12 pack of markers with their own money
+YP178P,purchase,I used Apple Pay for $33 at the hardware store with Eli
+YP178N,other_payer,Eli used Apple Pay for $33 at the hardware store with me
+YP179P,purchase,Auntie came along when I bought my phone for $399
+YP179N,other_payer,I came along when Auntie bought her phone for $399
+YP180P,purchase,I covered his $55 dog boarding fee
+YP180N,other_payer,He covered my $55 dog boarding fee
+YP181P,purchase,I paid 72 for a plumber to fix our leaky tap
+YP181N,other_payer,Our building owner paid 72 for a plumber to fix our leaky tap
+YP182P,purchase,"Bought six cupcakes for the nurses, £15"
+YP182N,other_payer,"The nurses bought me six cupcakes, £15"
+YP183P,purchase,I paid the 20 dollar cover for us both
+YP183N,other_payer,Nat paid the 20 dollar cover for us both
+YP184P,purchase,Bus pass for my daughter cost me 42 this month
+YP184N,other_payer,Bus pass for my daughter cost her dad 42 this month
+YP185P,purchase,"I paid cash at the market for fish, 250 baht"
+YP185N,other_payer,"The chef paid cash at the market for fish, 250 baht"
+YP186P,purchase,"Hiking socks were 13.50, bought a pair for Dad"
+YP186N,other_payer,Dad bought me a pair of hiking socks for 13.50
+YP187P,purchase,I paid $7 to get my brother's photo printed
+YP187N,other_payer,My brother paid $7 to get my photo printed
+YP188P,purchase,I picked up a $65 bar tab for her friends
+YP188N,other_payer,She picked up a $65 bar tab for my friends
+YP189P,purchase,I shelled out 30 for his replacement ID
+YP189N,other_payer,He shelled out 30 for his replacement ID
+YP190P,purchase,$19.50 came out of my checking for the water filter
+YP190N,other_payer,$19.50 came out of their checking for the water filter
+YP191P,purchase,Spent 5 quid on a magazine for my train ride
+YP191N,other_payer,The bloke next to me spent 5 quid on a magazine for his train ride
+YP192P,purchase,I was with Val when I paid $32 for the yoga mat
+YP192N,other_payer,Val was with me when she paid $32 for the yoga mat
+YP193P,purchase,I bought a new car seat on sale for 145 as a shower gift
+YP193N,other_payer,They bought us a new car seat on sale for 145 as a shower gift
+YP194P,purchase,Just paid our $810 rent myself
+YP194N,other_payer,My partner just paid our $810 rent himself
+YP195P,purchase,I paid the bakery 28 up front for her graduation cake
+YP195N,other_payer,She paid the bakery 28 up front for my graduation cake
+YP196P,purchase,My son liked the plush fox so I spent $11 and got it for him
+YP196N,other_payer,My son liked the plush fox so he spent $11 and got it for himself
+YP197P,purchase,Dinner for Dad and me came to 56 and I paid every penny
+YP197N,other_payer,Dinner for Dad and me came to 56 and Dad paid every penny
+YP198P,purchase,£3 for a car park ticket paid with my card
+YP198N,other_payer,£3 for a car park ticket paid with my friend's card
+YP199P,purchase,I bought my first pair of skates for $85
+YP199N,other_payer,She bought me my first pair of skates for $85
+YP200P,purchase,$50 spent on tools for his workshop out of my pocket
+YP200N,other_payer,$50 spent on tools for his workshop out of his pocket
+YP201P,purchase,My dentist charged me 150 for my daughter's filling
+YP201N,other_payer,My dentist charged my husband 150 for my daughter's filling
+YP202P,purchase,I treated my mom to a spa day for $99
+YP202N,other_payer,My mom treated herself to a spa day for $99
+YP203P,purchase,I paid 14.30 for an adapter with the last of my cash
+YP203N,other_payer,Dom paid 14.30 for an adapter with the last of his cash
+YP204P,purchase,I spent 60 on a blanket to send to my cousin
+YP204N,other_payer,My cousin spent 60 on a blanket to send to me
+YP205P,purchase,I bought a ticket to her charity show for $18
+YP205N,other_payer,She bought a ticket to my charity show for $18
+YP206P,purchase,I paid 45 dollars for Leo's piano lesson
+YP206N,other_payer,Leo paid 45 dollars for his own piano lesson
+YP207P,purchase,The phone plan took $40 from my bank account
+YP207N,other_payer,The phone plan took $40 from my dad's bank account
+YP208P,purchase,Just used my card for a $22 haircut for Gus
+YP208N,other_payer,Gus just used his card for a $22 haircut
+YP209P,purchase,I paid eight bucks for a bag of popcorn to share
+YP209N,other_payer,Jules paid eight bucks for a bag of popcorn to share
+YP210P,purchase,"I paid for the whole trip to the zoo, total 64.90"
+YP210N,other_payer,"Grandma paid for the whole trip to the zoo, total 64.90"
+YP211P,purchase,I paid the locksmith when we got locked out
+YP211N,other_payer,The owner paid the locksmith when we got locked out
+YP212P,purchase,just bought my fiancé a tie
+YP212N,other_payer,just saw the tie my fiancé bought me
+YP213P,purchase,I bought a stroller with advice from my sister
+YP213N,other_payer,My sister bought a stroller with advice from me
+YP214P,purchase,I paid to get the puppy vaccinated
+YP214N,other_payer,The shelter paid to get the puppy vaccinated
+YP215P,purchase,I bought a couple of candles from her online shop
+YP215N,other_payer,She bought a couple of candles from my online shop
+YP216P,purchase,Today's lunch was my treat for the interns
+YP216N,other_payer,Today's lunch was the director's treat for the interns
+YP217P,purchase,My little one wanted a balloon so I bought one
+YP217N,other_payer,A stranger bought my little one a balloon
+YP218P,purchase,I paid cash for the strawberries we picked
+YP218N,other_payer,Our guide paid cash for the strawberries we picked
+YP219P,purchase,I bought the bridesmaids matching earrings
+YP219N,other_payer,The bridesmaids bought me matching earrings
+YP220P,purchase,The new printer for my home office went on my personal card
+YP220N,other_payer,The new printer for my home office went on my employer's card
+YP221P,purchase,I just paid the instructor for a driving lesson
+YP221N,other_payer,My teen just paid the instructor for a driving lesson
+YP222P,purchase,I took my grandkids out for ice cream and footed the bill
+YP222N,other_payer,My grandkids took me out for ice cream and footed the bill
+YP223P,purchase,Bought a mattress for the guest room while my folks were here
+YP223N,other_payer,My folks bought a mattress for the guest room while they were here
+YP224P,purchase,The groceries were delivered to her door and charged to me
+YP224N,other_payer,The groceries were delivered to my door and charged to her
+YP225P,purchase,I bought my sister's boyfriend a set of darts
+YP225N,other_payer,My sister's boyfriend bought me a set of darts
+YP226P,purchase,I paid for her passport photos when we went into town
+YP226N,other_payer,She paid for my passport photos when we went into town
+YP227P,purchase,Bought a motorbike from my coworker
+YP227N,other_payer,My coworker bought a motorbike from his cousin
+YP228P,purchase,I picked up the entire dinner bill at the reunion
+YP228N,other_payer,My old classmate picked up the entire dinner bill at the reunion
+YP229P,purchase,I paid for a library card for my kid
+YP229N,other_payer,My kid paid for a library card with his own cash
+YP230P,purchase,The coach recommended those cleats so I bought them
+YP230N,other_payer,The coach bought the cleats I recommended
+YP231P,purchase,I used my own debit for the office paper
+YP231N,other_payer,order of paper for the office paid for by my supervisor
+YP232P,purchase,I bought her sweets at the airport duty free
+YP232N,other_payer,She bought him sweets at the airport duty free
+YP233P,purchase,I paid our dog groomer before leaving
+YP233N,other_payer,Alex paid our dog groomer before leaving
+YP234P,purchase,I bought a lamp to give my neighbor for helping me move
+YP234N,other_payer,My neighbor bought me a lamp to thank me for helping her move
+YP235P,purchase,She was there when I paid for the school uniforms
+YP235N,other_payer,I was there when she paid for the school uniforms
+YP236P,purchase,I paid the handyman to hang Dad's shelves
+YP236N,other_payer,Dad paid the handyman to hang my shelves
+YP237P,purchase,I'd already paid for the tickets by the time he arrived
+YP237N,other_payer,He'd already paid for the tickets by the time I arrived
+YP238P,purchase,I bought the jelly beans for his party
+YP238N,other_payer,His friend bought the jelly beans for the party
+YP239P,purchase,"Rack for my bike, bought it with my holiday bonus"
+YP239N,other_payer,"Rack for my bike, my sister bought it with her holiday bonus"
+YP240P,purchase,I paid for all of us to go skating
+YP240N,other_payer,Our aunt paid for all of us to go skating
+YP241P,purchase,I bought that painting off my art teacher
+YP241N,other_payer,My art teacher bought that painting off me
+YP242P,purchase,I paid the delivery fee on her package
+YP242N,other_payer,She paid the delivery fee on my package
+YP243P,purchase,bought burritos for me and my roommate
+YP243N,other_payer,my roommate bought burritos for both of us
+YP244P,purchase,I used my card for the storage unit rental
+YP244N,other_payer,He used his own card for the storage unit rental
+YP245P,purchase,Bought the last loaf of banana bread for my friend
+YP245N,other_payer,My friend bought the last loaf of banana bread for her mom
+YP246P,purchase,I treated the whole family to a boat ride
+YP246N,other_payer,My uncle treated the whole family to a boat ride
+YP247P,purchase,I paid for copies of my son's school portraits
+YP247N,other_payer,His grandma paid for copies of my son's school portraits
+YP248P,purchase,I bought a replacement TV after mine died
+YP248N,other_payer,My parents bought me a replacement TV after mine died
+YP249P,purchase,Had to pay for a tow out of my own pocket
+YP249N,other_payer,Insurance paid for the tow in full
+YP250P,purchase,I bought a raincoat for the dog at my daughter's suggestion
+YP250N,other_payer,My daughter bought a raincoat for the dog at my suggestion
+YP251P,purchase,Bought our instructor a thank you card
+YP251N,other_payer,Our instructor bought us thank you cards
+YP252P,purchase,I paid for the kids' swimming lessons this term
+YP252N,other_payer,The grandparents paid for the kids' swimming lessons this term
+YP253P,purchase,Dinner at my brother's restaurant was on me
+YP253N,other_payer,Dinner at my restaurant was on my brother
+YP254P,purchase,I got the cleaning supplies she needed and paid with cash
+YP254N,other_payer,She got the cleaning supplies I needed and paid with cash
+YP255P,purchase,I bought a copy of my friend's new novel
+YP255N,other_payer,My friend bought a copy of my new novel
+YP256P,purchase,I covered the whole bill for our trip to the arcade
+YP256N,other_payer,Their father covered the whole bill for our trip to the arcade
+YP257P,purchase,finally bought that blender he keeps talking about
+YP257N,other_payer,he finally bought that blender i keep talking about
+YP258P,purchase,I paid my hairdresser for the cut and color
+YP258N,other_payer,My best friend paid my hairdresser for the cut and color
+YP259P,purchase,I bought my son his first suit for interviews
+YP259N,other_payer,My son bought his first suit for interviews himself
+YP260P,purchase,She came with me to the nursery and I bought a lemon tree
+YP260N,other_payer,I came with her to the nursery and she bought a lemon tree
+YP261P,purchase,I just dropped $120 on a jacket for him
+YP261N,other_payer,He just dropped $120 on a jacket for me
+YP262P,purchase,I paid the vet 68 for a visit for my mom's cat
+YP262N,other_payer,My mom paid the vet 68 for a visit for my cat
+YP263P,purchase,"12 quid on fish and chips for my lad, my treat"
+YP263N,other_payer,"12 quid on fish and chips for me, my lad's treat"
+YP264P,purchase,I bought a suitcase at her yard sale for $9
+YP264N,other_payer,She bought a suitcase at my yard sale for $9
+YP265P,purchase,My bank shows a $23 charge for his streaming subscription
+YP265N,other_payer,His bank shows a $23 charge for my streaming subscription
+YP266P,purchase,I spent nine euros on flowers for my host
+YP266N,other_payer,My host spent nine euros on flowers for me
+YP267P,purchase,I paid 520 rupees for a cab to pick up Dad
+YP267N,other_payer,Dad paid 520 rupees for a cab to pick me up
+YP268P,purchase,I bought my aunt a board game for 21.99
+YP268N,other_payer,My aunt bought my kids a board game for 21.99
+YP269P,purchase,It cost me 32 to have her bike tuned up
+YP269N,other_payer,It cost her 32 to have my bike tuned up
+YP270P,purchase,I put the $70 groceries on my store card for Grandma
+YP270N,other_payer,Grandma put the $70 groceries on her store card for me
+YP271P,purchase,I paid my nephew's $25 entry fee to the chess tournament
+YP271N,other_payer,My nephew paid his own $25 entry fee to the chess tournament
+YP272P,purchase,Spent $4 on a newspaper for the old man downstairs
+YP272N,other_payer,The old man downstairs spent $4 on a newspaper
+YP273P,purchase,I paid for the entire $160 order of pizza for the party
+YP273N,other_payer,The hosts paid for the entire $160 order of pizza for the party
+YP274P,purchase,Bought the $8 lunch special while chatting with my cousin
+YP274N,other_payer,My cousin bought the $8 lunch special while chatting with me
+YP275P,purchase,I bought a $14 set of brushes for her art class
+YP275N,other_payer,She bought a $14 set of brushes for my art class
+YP276P,purchase,2.50 from my wallet for a bottle of water for Lee
+YP276N,other_payer,2.50 from Lee's wallet for a bottle of water for me
+YP277P,purchase,I paid the $37 bill for our weekend campsite
+YP277N,other_payer,My hiking buddy paid the $37 bill for our weekend campsite
+YP278P,purchase,I spent 125 on a pair of sunglasses just like hers
+YP278N,other_payer,She spent 125 on a pair of sunglasses just like mine
+YP279P,purchase,"Bought him the deluxe car wash, $24"
+YP279N,other_payer,"He bought me the deluxe car wash, $24"
+YP280P,purchase,I picked up the $90 check after our lunch meeting
+YP280N,other_payer,The client picked up the $90 check after our lunch meeting
+YP281P,purchase,I paid 85 for a fan to be installed in her room
+YP281N,other_payer,She paid 85 for a fan to be installed in my room
+YP282P,purchase,I treated my classmates to 16 dollars worth of donuts
+YP282N,other_payer,My classmates treated me to 16 dollars worth of donuts
+YP283P,purchase,I bought a new leash from the trainer for $17
+YP283N,other_payer,The trainer bought a new leash from me for $17
+YP284P,purchase,I swiped my debit for his 43.50 train fare
+YP284N,other_payer,He swiped his debit for my 43.50 train fare
+YP285P,purchase,"$11 for coffee and toast, I paid for both"
+YP285N,other_payer,"$11 for coffee and toast, my friend paid for both"
+YP286P,purchase,I spent £32 on a pie dish as a gift for my nan
+YP286N,other_payer,My nan spent £32 on a pie dish as a gift for me
+YP287P,purchase,Paid the whole £200 for the room I booked for them
+YP287N,other_payer,They paid the whole £200 for the room I booked for them
+YP288P,purchase,I got my sister a $75 massage for her birthday and paid in advance
+YP288N,other_payer,My sister got me a $75 massage for my birthday and paid in advance
+YP289P,purchase,I paid 30 bucks to rent a kayak for my guest
+YP289N,other_payer,My guest paid 30 bucks to rent a kayak for himself
+YP290P,purchase,I bought a spare tire for $95 on his advice
+YP290N,other_payer,He bought a spare tire for $95 on my advice
+YP291P,purchase,I spent 18.25 on cat litter at Mom's request
+YP291N,other_payer,Mom spent 18.25 on cat litter at my request
+YP292P,purchase,The $12 lunch box I ordered for my daughter went on my card
+YP292N,other_payer,The $12 lunch box I ordered for my daughter went on her dad's card
+YP293P,purchase,I paid $5 for my friend's coat check ticket
+YP293N,other_payer,My friend paid $5 for my coat check ticket
+YP294P,purchase,I bought the chef's knife for 80 while he was still deciding
+YP294N,other_payer,He bought the chef's knife for 80 while I was still deciding
+YP295P,purchase,My card covered $150 for her entire conference registration
+YP295N,other_payer,The company card covered $150 for her entire conference registration
+YP296P,purchase,I paid 11 for a ride to meet Ana at the mall
+YP296N,other_payer,Ana paid 11 for a ride to meet me at the mall
+YP297P,purchase,I spent 48 on flowers from my sister's favorite florist
+YP297N,other_payer,My sister spent 48 on flowers from my favorite florist
+YP298P,purchase,"$6 to rent a locker at the pool, I paid for it"
+YP298N,other_payer,"$6 to rent a locker at the pool, my cousin paid for it"
+YP299P,purchase,Got my trainer a $20 holiday gift with my own money
+YP299N,other_payer,My trainer got me a $20 holiday gift with his own money
+YP300P,purchase,I paid the installer 250 for my folks' new door
+YP300N,other_payer,My folks paid the installer 250 for my new door
+YP301P,purchase,I bought $35 worth of produce from the farmer down the road
+YP301N,other_payer,The farmer down the road bought $35 worth of produce from me
+YP302P,purchase,His birthday dinner ran me $110
+YP302N,other_payer,My birthday dinner ran him $110
+YP303P,purchase,"I paid for the girls' day at the trampoline park, $54 total"
+YP303N,other_payer,"Their mom paid for the girls' day at the trampoline park, $54 total"
+YP304P,purchase,I bought her that $13 journal she showed me
+YP304N,other_payer,She bought me that $13 journal I showed her
+YP305P,purchase,I paid 3 bucks at the vending machine for his soda
+YP305N,other_payer,He paid 3 bucks at the vending machine for my soda
+YP306P,purchase,I used my personal card to pay 29 for a mouse for work
+YP306N,other_payer,The manager used her card to pay 29 for a mouse for work
+YP307P,purchase,I bought a used monitor for my sister for 60 in cash
+YP307N,other_payer,My sister bought a used monitor for 60 in cash
+YP308P,purchase,I paid $28 for a book of stamps for the club
+YP308N,other_payer,The club treasurer paid $28 for a book of stamps
+YP309P,purchase,I put down 15 in cash for my son's whole meal
+YP309N,other_payer,My son put down 15 in cash for my whole meal
+YP310P,purchase,I spent €8 on a fridge magnet for my flatmate
+YP310N,other_payer,My flatmate spent €8 on a fridge magnet for his mum
+YP311P,purchase,I paid the $36 it cost to ship her luggage home
+YP311N,other_payer,She paid the $36 it cost to ship my luggage home
+YP312P,purchase,I bought my wife a little silver ring for $65
+YP312N,other_payer,My wife bought herself a little silver ring for $65
+YP313P,purchase,I paid 45 to get our garden mowed while Dad was away
+YP313N,other_payer,Dad paid 45 to get our garden mowed while I was away
+YP314P,purchase,"Lunch was on me at the sandwich place, came to 19.20"
+YP314N,other_payer,"Lunch was on Vic at the sandwich place, came to 19.20"
+YP315P,purchase,I spent $27 on a new umbrella for the patio
+YP315N,other_payer,My landlord spent $27 on a new umbrella for the patio
+YP316P,purchase,I paid the 50 dollar vet fee for a stray I found
+YP316N,other_payer,The rescue paid the 50 dollar vet fee for a stray I found
+YP317P,purchase,I bought tickets to my niece's recital for 18 each
+YP317N,other_payer,My niece bought tickets to my recital for 18 each
+YP318P,purchase,I got us into the festival by paying $90 at the gate
+YP318N,other_payer,My brother got us into the festival by paying $90 at the gate
+YP319P,purchase,I paid the full 75 for the desk chair she picked out
+YP319N,other_payer,She paid the full 75 for the desk chair I picked out
+YP320P,purchase,Bought my grandmother a radio today for 34.99
+YP320N,other_payer,My grandmother bought herself a radio today for 34.99

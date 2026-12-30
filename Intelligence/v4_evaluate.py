@@ -10,7 +10,7 @@ from v2_evaluate import share
 from v2_train import WEIGHTS
 from v3_data import records
 from v3_evaluate import review_csv
-from v4_data import MODEL, V3, audit, breakdown, evaluation_sets, training_sets
+from v4_data import FOLLOWUP, MODEL, V3, audit, breakdown, evaluation_sets, training_sets
 
 PATHS = {"v2": WEIGHTS, "public": V3 / "public.json", "combined": V3 / "combined.json", "v4": MODEL}
 
@@ -48,20 +48,21 @@ def rates(stats):
     return stats
 
 
-def compare(models, rows, binary=False):
+def compare(models, rows, binary=False, candidate="v4"):
     scores, predictions = {}, {}
     for key, model in models.items():
         stats, predictions[key] = evaluate(model, rows, binary=binary)
         scores[key] = rates(stats)
-    changes = {k: paired(p, predictions["v4"]) for k, p in predictions.items() if k != "v4"}
+    changes = {k: paired(p, predictions[candidate]) for k, p in predictions.items() if k != candidate}
     return scores, changes
 
 
-def report(models, groups):
+def report(models, groups, candidate="v4"):
     original = json.loads((RESULTS / "v3_evaluation.json").read_text(encoding="utf-8"))
-    if set(original) != set(groups) - {"blind"}:
+    separate = {"blind", "followup"} if candidate == "v4b" else {"blind"}
+    if set(groups) != set(original) | separate:
         raise ValueError("Expected all original groups and the separate blind test")
-    old = sum((rows for k, rows in groups.items() if k != "blind"), [])
+    old = sum((rows for k, rows in groups.items() if k not in separate), [])
     slices = breakdown()
     prices = records("language")
     for status in ("stated", "missing"):
@@ -75,27 +76,27 @@ def report(models, groups):
         diffs = output["paired"][section] = {}
         for name, rows in data.items():
             binary = name in ("regression", "oldFixed") or len({r.label for r in rows}) == 1
-            table[name], diffs[name] = compare(models, rows, binary)
+            table[name], diffs[name] = compare(models, rows, binary, candidate)
             if name in original:
                 for arm, prior in original[name].items():
                     for key in ("captured", "false", "held", "missed", "correct", "cutoff", "abstain"):
                         if table[name][arm].get(key) != prior.get(key):
                             raise ValueError(f"Changed prior result for {name}/{arm}/{key}")
     fixed = output["aggregate"]["oldFixed"]
-    v3, v4 = fixed["combined"], fixed["v4"]
-    if v4["total"] != 2708:
+    v3, run = fixed["combined"], fixed[candidate]
+    if run["total"] != 2708:
         raise ValueError("Unexpected fixed benchmark size")
-    reduced = v4["false"] * 4 <= v3["false"] * 3
-    matched = v4["captured"] >= v3["captured"]
+    reduced = run["false"] * 4 <= v3["false"] * 3
+    matched = run["captured"] >= v3["captured"]
     drops = [name for name, group in (output["groups"] | output["subgroups"]).items()
-             if name != "blind" and group["v4"]["captured"] < group["combined"]["captured"]]
-    output["target"] = dict(falseReduction=share(v3["false"] - v4["false"], v3["false"]),
+             if name not in separate and group[candidate]["captured"] < group["combined"]["captured"]]
+    output["target"] = dict(falseReduction=share(v3["false"] - run["false"], v3["false"]),
                             recallMaintained=matched, met=reduced and matched, recallDrops=drops)
     # A diagnostic at V3's threshold distinguishes score changes from moving the cutoff.
-    control = dict(models["v4"], cutoff=v3["cutoff"])
-    output["v4AtV3Cutoff"] = {
+    control = dict(models[candidate], cutoff=v3["cutoff"])
+    output[candidate + "AtV3Cutoff"] = {
         name: rates(evaluate(control, rows, binary=True)[0]) for name, rows in
-        (("oldFixed", old), ("blind", groups["blind"]))
+        {"oldFixed": old, **{k: groups[k] for k in sorted(separate)}}.items()
     }
     return output
 
@@ -104,12 +105,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--review", type=Path, help="new CSV of per-message decisions and purchase scores")
+    parser.add_argument("--followup", action="store_true", help="add V4B and the second blind group")
     args = parser.parse_args()
-    print(audit())
-    models = {key: json.loads(path.read_text(encoding="utf-8")) for key, path in PATHS.items()}
-    groups = evaluation_sets()
-    summary = report(models, groups)
-    publish(RESULTS / "v4_evaluation.json", results(summary), args.check)
+    print(audit(args.followup))
+    name = "v4b" if args.followup else "v4"
+    paths = PATHS | ({"v4b": FOLLOWUP} if args.followup else {})
+    models = {key: json.loads(path.read_text(encoding="utf-8")) for key, path in paths.items()}
+    groups = evaluation_sets(args.followup)
+    summary = report(models, groups, name)
+    if args.followup:
+        frozen = json.loads((RESULTS / "v4_evaluation.json").read_text(encoding="utf-8"))
+        for section in ("aggregate", "groups", "subgroups", "development"):
+            for group, runs in frozen[section].items():
+                for arm, stats in runs.items():
+                    if summary[section][group][arm] != stats:
+                        raise ValueError(f"Changed V4 result for {group}/{arm}")
+    publish(RESULTS / f"{name}_evaluation.json", results(summary), args.check)
     print("Captured / false referrals in model order", *models)
     for section in ("aggregate", "groups", "subgroups", "development"):
         for name, runs in summary[section].items():

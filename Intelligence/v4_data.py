@@ -10,6 +10,8 @@ from v3_data import ARCHIVES, V3, audit as audit_v3, fit_inputs, load as prior
 V4 = ROOT / "V4"
 GROUPS = ("language", "short", "spoken")
 MODEL = V4 / "model.json"
+FOLLOWUP = V4 / "model-b.json"
+SUPPLEMENT = ("referents", "payers")
 
 
 def load(name):
@@ -24,9 +26,9 @@ def load(name):
     return rows
 
 
-def additions():
+def additions(groups=GROUPS):
     pairs = []
-    for group in GROUPS:
+    for group in groups:
         items = load(group)
         if len(items) % 2:
             raise ValueError(f"Unpaired message in {group}")
@@ -50,9 +52,11 @@ def prior_tests():
     return test_data() | {name: prior(name) for name in ("heldout", *ARCHIVES)}
 
 
-def evaluation_sets():
+def evaluation_sets(followup=False):
     groups = prior_tests()
     groups["blind"] = load("blind")
+    if followup:
+        groups["followup"] = load("followup")
     return groups
 
 
@@ -65,7 +69,7 @@ def fingerprint(rows):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def audit():
+def audit(followup=False):
     audit_v3()
     old, recent, new, dev = training_sets()
     groups = evaluation_sets()
@@ -79,10 +83,17 @@ def audit():
         raise ValueError("Prior data changed from the V3 comparison")
     if fingerprint(added) != "252f2ce2fc39e93d84b748052fd580e110ddc745ce6700491cb8d101f66397c4":
         raise ValueError("V4 data changed after development")
+    if followup:
+        extra = additions(SUPPLEMENT)
+        groups["followup"] = load("followup")
+        distinct(original + added, extra + groups["followup"])
+        if fingerprint(extra + groups["followup"]) != "65daf3966d51f142d70ebb33b592acb28513e4c08b8256958a80b22d9f788ab8":
+            raise ValueError("Follow-up data changed")
+        new += extra
     return dict(original=len(old) + len(recent), additions=len(new),
                 development={k: len(rows) for k, rows in dev.items()},
                 evaluation={k: len(rows) for k, rows in groups.items()})
 
 
 if __name__ == "__main__":
-    print(audit())
+    print(audit(followup=True))
