@@ -1,0 +1,180 @@
+D01	How much have I spent on espresso today?	total	espresso	today	-	-
+D01	And yesterday?	total	espresso	yesterday	-	-
+D01	How many times did I buy it yesterday?	count	espresso	yesterday	-	-
+D02	Show me my sandwich purchases this week.	list	sandwich	thisWeek	-	-
+D02	Which one cost the most?	largest	sandwich	thisWeek	-	-
+D02	Where did I buy that sandwich?	clarify	-	-	-	-
+D03	Have I paid for vegetables this month?	exists	vegetables	thisMonth	-	-
+D03	What was my first purchase of vegetables this month?	first	vegetables	thisMonth	-	-
+D03	And the most recent one?	latest	vegetables	thisMonth	-	-
+D04	What's the average amount I spend each time I buy noodles?	average	noodles	*	-	-
+D04	What's the smallest amount I've ever spent on noodles in one purchase?	smallest	noodles	*	-	-
+D04	List all my purchases of noodles.	list	noodles	*	-	-
+D05	Did I use cash for cat food yesterday?	clarify	-	-	-	-
+D05	What did cat food cost me in total last month?	total	cat food	lastMonth	-	-
+D05	Compare that with this month.	compare	cat food	lastMonth	cat food	thisMonth
+D06	How many purchases of school supplies have I made this year?	count	school supplies	thisYear	-	-
+D06	What was the average per purchase?	average	school supplies	thisYear	-	-
+D06	Show me each of those purchases.	list	school supplies	thisYear	-	-
+D07	Last time I paid for mobile data?	latest	mobile data	*	-	-
+D07	How about the very first time?	first	mobile data	*	-	-
+D07	Did I pay for mobile data today?	exists	mobile data	today	-	-
+D08	How much have I spent on haircut appointments this year?	total	haircut	thisYear	-	-
+D08	Biggest single haircut payment this year?	largest	haircut	thisYear	-	-
+D08	Who paid for my haircut last week?	clarify	-	-	-	-
+D09	Gas vs electricity, how much did I spend on each last month?	compare	gas	lastMonth	electricity	lastMonth
+D09	What's the total for both combined last month?	total	gas,electricity	lastMonth	-	-
+D09	And combined this month?	total	gas,electricity	thisMonth	-	-
+D10	Did I pay my mortgage last month?	exists	mortgage	lastMonth	-	-
+D10	And this month?	exists	mortgage	thisMonth	-	-
+D10	Show me every mortgage payment this year.	list	mortgage	thisYear	-	-
+D11	What's my smallest bike expense to date?	smallest	bike	*	-	-
+D11	And the biggest one?	largest	bike	*	-	-
+D11	How much of my bike budget is left?	clarify	-	-	-	-
+D12	Pull up my rideshare charges from the last seven days.	list	rideshare	last7	-	-
+D12	How many charges is that?	count	rideshare	last7	-	-
+D12	How much on average per charge?	average	rideshare	last7	-	-
+D13	When did I first spend money on medicine this year?	first	medicine	thisYear	-	-
+D13	What's my latest medicine purchase this year?	latest	medicine	thisYear	-	-
+D13	How much have I spent on medicine this year altogether?	total	medicine	thisYear	-	-
+D14	How many bottles of juice did I buy today?	clarify	-	-	-	-
+D14	Any juice purchases yesterday?	exists	juice	yesterday	-	-
+D14	Show me all my juice purchases from yesterday.	list	juice	yesterday	-	-
+D15	Total spent today?	total	*	today	-	-
+D15	How does today's spending compare with yesterday's?	compare	*	today	*	yesterday
+D15	What was my largest expense yesterday?	largest	*	yesterday	-	-
+D16	Compare my spending on espresso and juice this week.	compare	espresso	thisWeek	juice	thisWeek
+D16	When did I first buy espresso this week?	first	espresso	thisWeek	-	-
+D16	And my last one this week?	latest	espresso	thisWeek	-	-
+D17	How many times did I pay for a sandwich last week?	count	sandwich	lastWeek	-	-
+D17	What was my cheapest sandwich purchase that week?	smallest	sandwich	lastWeek	-	-
+D17	Did I buy a sandwich before noon yesterday?	clarify	-	-	-	-
+D18	What did I spend on vegetables and noodles together today?	total	vegetables,noodles	today	-	-
+D18	Can I see the individual purchases for both today?	list	vegetables,noodles	today	-	-
+D18	What did I pay on average per purchase across those two today?	average	vegetables,noodles	today	-	-
+D19	Did I spend anything on cat food in the last 7 days?	exists	cat food	last7	-	-
+D19	How much altogether over those seven days?	total	cat food	last7	-	-
+D19	And how much altogether this year?	total	cat food	thisYear	-	-
+D20	Show me my last payment for school supplies last month.	latest	school supplies	lastMonth	-	-
+D20	What was the largest payment for school supplies that month?	largest	school supplies	lastMonth	-	-
+D20	What category did I put school supplies in?	clarify	-	-	-	-
+D21	How much do I pay for mobile data on average per transaction?	average	mobile data	*	-	-
+D21	What about just this year?	average	mobile data	thisYear	-	-
+D21	How many mobile data payments have I made this year?	count	mobile data	thisYear	-	-
+D22	Show my haircut expenses last month.	list	haircut	lastMonth	-	-
+D22	Did I pay for a haircut this month too?	exists	haircut	thisMonth	-	-
+D22	What's the first haircut expense I have on record?	first	haircut	*	-	-
+D23	Which card did I use for gas today?	clarify	-	-	-	-
+D23	What's the most I've spent on gas in a single purchase this week?	largest	gas	thisWeek	-	-
+D23	And the least?	smallest	gas	thisWeek	-	-
+D24	When was my first electricity payment?	first	electricity	*	-	-
+D24	How much was my most recent electricity payment?	latest	electricity	*	-	-
+D24	What's the total I've paid for electricity so far?	total	electricity	*	-	-
+D25	Compare what I paid for my mortgage this month to what I paid last month.	compare	mortgage	thisMonth	mortgage	lastMonth
+D25	Have I made a mortgage payment this week?	exists	mortgage	thisWeek	-	-
+D25	How many mortgage payments did I make last month?	count	mortgage	lastMonth	-	-
+D26	How much did I spend on my bike last week?	total	bike	lastWeek	-	-
+D26	What was the average bike expense that week?	average	bike	lastWeek	-	-
+D26	How many miles did I ride my bike last week?	clarify	-	-	-	-
+D27	What's the cheapest rideshare charge I have this month?	smallest	rideshare	thisMonth	-	-
+D27	Most expensive one this month?	largest	rideshare	thisMonth	-	-
+D27	How much did I spend on rideshare this month versus last month?	compare	rideshare	thisMonth	rideshare	lastMonth
+D28	List what I paid for medicine and cat food last week.	list	medicine,cat food	lastWeek	-	-
+D28	Just the medicine entries please.	list	medicine	lastWeek	-	-
+D28	How many medicine purchases was that?	count	medicine	lastWeek	-	-
+D29	Which store sold me the juice I bought yesterday?	clarify	-	-	-	-
+D29	When did I last buy juice?	latest	juice	*	-	-
+D29	Did I buy juice this week?	exists	juice	thisWeek	-	-
+D30	What was my first expense today?	first	*	today	-	-
+D30	And my latest expense today?	latest	*	today	-	-
+D30	Can I see everything I spent money on today?	list	*	today	-	-
+D31	How many transactions have I recorded in the last seven days?	count	*	last7	-	-
+D31	What was the smallest of those?	smallest	*	last7	-	-
+D31	What was the average amount per transaction over that period?	average	*	last7	-	-
+D32	Was there any spending on espresso last month?	exists	espresso	lastMonth	-	-
+D32	What did I spend on espresso last month compared to this month?	compare	espresso	lastMonth	espresso	thisMonth
+D32	How many cups of espresso did I have this month?	clarify	-	-	-	-
+D33	What's the average cost of a sandwich purchase this week?	average	sandwich	thisWeek	-	-
+D33	And last week?	average	sandwich	lastWeek	-	-
+D33	Show me the last sandwich I paid for last week.	latest	sandwich	lastWeek	-	-
+D34	How much did I pay for vegetables yesterday?	total	vegetables	yesterday	-	-
+D34	How about vegetables and juice combined yesterday?	total	vegetables,juice	yesterday	-	-
+D34	Did I buy either vegetables or juice today?	exists	vegetables,juice	today	-	-
+D35	List my transactions for noodles this year.	list	noodles	thisYear	-	-
+D35	Smallest of the lot?	smallest	noodles	thisYear	-	-
+D35	Did someone else pay for my noodles today?	clarify	-	-	-	-
+D36	What's my largest cat food purchase on record?	largest	cat food	*	-	-
+D36	Show me the first cat food purchase I made last week.	first	cat food	lastWeek	-	-
+D36	How much did I spend on cat food that week in total?	total	cat food	lastWeek	-	-
+D37	How much have I spent in total on school supplies?	total	school supplies	*	-	-
+D37	How many transactions for school supplies in all?	count	school supplies	*	-	-
+D37	What was the most I paid in one transaction for school supplies?	largest	school supplies	*	-	-
+D38	Did I pay for mobile data yesterday?	exists	mobile data	yesterday	-	-
+D38	First mobile data charge this month?	first	mobile data	thisMonth	-	-
+D38	What time of day did I pay for mobile data yesterday?	clarify	-	-	-	-
+D39	How much did my most recent haircut cost?	latest	haircut	*	-	-
+D39	What's the cheapest haircut on record?	smallest	haircut	*	-	-
+D39	What's my average haircut payment?	average	haircut	*	-	-
+D40	How does my total for gas this week stack up against last week?	compare	gas	thisWeek	gas	lastWeek
+D40	List the gas charges from last week.	list	gas	lastWeek	-	-
+D40	How many of those were there?	count	gas	lastWeek	-	-
+D41	How many units of electricity did I use last month?	clarify	-	-	-	-
+D41	What's my total for electricity this year?	total	electricity	thisYear	-	-
+D41	And for gas and electricity together this year?	total	gas,electricity	thisYear	-	-
+D42	What's the biggest mortgage payment I've ever made?	largest	mortgage	*	-	-
+D42	What's the smallest mortgage payment this year?	smallest	mortgage	thisYear	-	-
+D42	Average per payment this year?	average	mortgage	thisYear	-	-
+D43	Any bike expenses this year?	exists	bike	thisYear	-	-
+D43	When was the first one this year?	first	bike	thisYear	-	-
+D43	Show all the bike expenses for the year so far.	list	bike	thisYear	-	-
+D44	What did I spend on rideshare yesterday versus today?	compare	rideshare	yesterday	rideshare	today
+D44	How many rideshare charges were there today?	count	rideshare	today	-	-
+D44	Did I pay for rideshare with a debit card today?	clarify	-	-	-	-
+D45	What was my average purchase amount for medicine last month?	average	medicine	lastMonth	-	-
+D45	Show me the highest single medicine expense from that month.	largest	medicine	lastMonth	-	-
+D45	And the lowest one that month?	smallest	medicine	lastMonth	-	-
+D46	I want to see the first time I bought juice today.	first	juice	today	-	-
+D46	How about the last time I bought juice today?	latest	juice	today	-	-
+D46	How many times did I buy juice today?	count	juice	today	-	-
+D47	What's my biggest expense this week?	largest	*	thisWeek	-	-
+D47	What's my smallest expense this week?	smallest	*	thisWeek	-	-
+D47	Which spending category was highest this week?	clarify	-	-	-	-
+D48	Did I spend anything yesterday?	exists	*	yesterday	-	-
+D48	Show yesterday's transactions.	list	*	yesterday	-	-
+D48	How much did they add up to?	total	*	yesterday	-	-
+D49	How did yesterday's espresso spending compare with yesterday's sandwich spending?	compare	espresso	yesterday	sandwich	yesterday
+D49	What's my combined total for espresso and sandwich purchases today?	total	espresso,sandwich	today	-	-
+D49	Show those transactions separately.	list	espresso,sandwich	today	-	-
+D50	Was I over budget on vegetables this month?	clarify	-	-	-	-
+D50	How many times have I bought vegetables this month?	count	vegetables	thisMonth	-	-
+D50	What's the average per purchase this month for vegetables?	average	vegetables	thisMonth	-	-
+D51	Compare my spending on noodles with my sandwich spending this week.	compare	noodles	thisWeek	sandwich	thisWeek
+D51	What's the latest payment for noodles this week?	latest	noodles	thisWeek	-	-
+D51	Did I spend anything on noodles last week?	exists	noodles	lastWeek	-	-
+D52	What was the most I spent at once on cat food over the last 7 days?	largest	cat food	last7	-	-
+D52	And the smallest amount at once over that period?	smallest	cat food	last7	-	-
+D52	When did I first buy cat food in the last 7 days?	first	cat food	last7	-	-
+D53	Can I see my school supplies purchases this month?	list	school supplies	thisMonth	-	-
+D53	Did I buy any school supplies today?	exists	school supplies	today	-	-
+D53	Where did I last buy school supplies?	clarify	-	-	-	-
+D54	How many times did I pay for mobile data last week?	count	mobile data	lastWeek	-	-
+D54	How much was each payment on average last week?	average	mobile data	lastWeek	-	-
+D54	What did those payments come to altogether?	total	mobile data	lastWeek	-	-
+D55	How much did I spend on haircut appointments this month compared with last month?	compare	haircut	thisMonth	haircut	lastMonth
+D55	Show my most recent haircut expense this month.	latest	haircut	thisMonth	-	-
+D55	When was the first haircut payment this month?	first	haircut	thisMonth	-	-
+D56	What's my total for gas over the past seven days?	total	gas	last7	-	-
+D56	What about rideshare over those same seven days?	total	rideshare	last7	-	-
+D56	Which gas station did I pay the most money to?	clarify	-	-	-	-
+D57	Show me all my electricity payments.	list	electricity	*	-	-
+D57	How many payments is that in total?	count	electricity	*	-	-
+D57	What was the smallest of those payments?	smallest	electricity	*	-	-
+D58	What's the first mortgage payment on my books?	first	mortgage	*	-	-
+D58	And the latest?	latest	mortgage	*	-	-
+D58	Did I pay my mortgage in the last seven days?	exists	mortgage	last7	-	-
+D59	What was the average bike expense last month?	average	bike	lastMonth	-	-
+D59	What was the biggest bike expense last month?	largest	bike	lastMonth	-	-
+D59	Was that bike expense paid in cash?	clarify	-	-	-	-
+D60	Compare my spending on medicine to my spending on juice this year.	compare	medicine	thisYear	juice	thisYear
+D60	How much did I spend on both together this year?	total	medicine,juice	thisYear	-	-
+D60	Can I get the names of the shops where I bought medicine this year?	clarify	-	-	-	-
