@@ -113,7 +113,8 @@ struct ChatComposer: View {
     }
 
     private var action: String {
-        switch ConversationParser.parse(input, known: snapshot.knownNames) {
+        switch ConversationParser.route(input, known: snapshot.knownNames,
+                                        previous: snapshot.currentChatMessages.last?.query) {
         case .entries(let entries):
             var saving: [String] = []
             var waiting: [String] = []
@@ -133,7 +134,7 @@ struct ChatComposer: View {
             }
             if !waiting.isEmpty { actions.append("Add price later for \(waiting.joined(separator: ", "))") }
             return actions.joined(separator: " · ")
-        case .query: return "Check spending"
+        case .query(let query): return query.metric == .clarify ? "Clarify question" : "Check spending"
         case .number: return "Choose an expense"
         case .interpret: return "Review expenses"
         case .review: return "Review message"

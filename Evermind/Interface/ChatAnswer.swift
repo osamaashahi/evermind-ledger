@@ -9,11 +9,26 @@ struct ChatAnswer: View {
     let answerReady: () -> Void
     @State private var result: Result<SpendingReport?, Error>?
     @State private var inspecting: Purchase?
-    @State private var exploring = false
+    private struct LiveScope: Identifiable {
+        let id = UUID()
+        let filter: SpendingFilter
+    }
+
+    @State private var exploring: LiveScope?
     @State private var showAll = false
 
     var body: some View {
-        if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
+        if query.metric == .clarify, ledger.snapshot != nil {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Which expenses should I check?").font(.headline)
+                Text("Try naming the item and time period, like “How much did I spend on coffee last week?”")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityIdentifier("clarifySpending")
+            .onAppear(perform: answerReady)
+        } else if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
             VStack(alignment: .leading, spacing: 10) {
                 if let result {
                     Group {
@@ -34,7 +49,7 @@ struct ChatAnswer: View {
                     }
                     .onAppear(perform: answerReady)
                     Divider()
-                    currentLink
+                    currentLink(filter)
                 } else {
                     ProgressView("Opening answer…")
                         .controlSize(.small)
@@ -42,8 +57,8 @@ struct ChatAnswer: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .sheet(isPresented: $exploring) {
-                SpendingSheet(ledger: ledger, filter: filter).modifier(PrivacyCover())
+            .sheet(item: $exploring) { scope in
+                SpendingSheet(ledger: ledger, filter: scope.filter).modifier(PrivacyCover())
             }
             .sheet(item: $inspecting) { purchase in
                 SourceSheet(ledger: ledger, purchase: purchase, historical: true)
@@ -66,10 +81,7 @@ struct ChatAnswer: View {
     }
 
     private func original(_ report: SpendingReport, filter: SpendingFilter) -> some View {
-        let count = report.purchases.count
-        let labels = filter.labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
-        let details = labels.isEmpty ? filter.periodLabel : "\(labels) · \(filter.periodLabel)"
-        return VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 5) {
                 Image(systemName: "clock").accessibilityHidden(true)
                 Text("When you asked")
@@ -77,43 +89,55 @@ struct ChatAnswer: View {
             .foregroundStyle(.secondary)
             .font(.caption.weight(.medium))
             .accessibilityAddTraits(.isHeader)
-            if count == 0 {
-                Text(report.isComplete ? "No recorded expenses for this period." : "No confirmed expenses yet.")
-                    .accessibilityIdentifier("chatEmpty")
+            if query.metric == .compare {
+                if let other = report.comparison, let second = SpendingFilter(question: other.query) {
+                    ComparisonSide(ledger: ledger, report: report, filter: filter, identifier: "comparisonFirst")
+                    Divider()
+                    ComparisonSide(ledger: ledger, report: other, filter: second, identifier: "comparisonSecond")
+                    Difference(report: report, other: other, first: filter, second: second)
+                } else {
+                    Text("I couldn’t verify both sides of this comparison.")
+                }
             } else {
-                SpendingAmounts(report: report, identifier: "chatTotal")
+                breakdown(report, filter: filter)
             }
-            Text(verbatim: details)
-                .font(.subheadline)
+        }
+    }
+
+    @ViewBuilder
+    private func breakdown(_ report: SpendingReport, filter: SpendingFilter) -> some View {
+        let count = report.purchases.count
+        AnswerSummary(report: report, identifier: query.metric == .average ? "chatAverage" : "chatTotal")
+        Text(verbatim: filter.summaryLabel)
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+        if !report.isComplete {
+            SpendingGaps(report: report, inChat: true)
+                .font(.footnote)
                 .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if !report.isComplete {
-                SpendingGaps(report: report, inChat: true)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            if count > 0 {
-                Divider()
-                VStack(spacing: 0) {
-                    ForEach(report.purchases.prefix(3)) { purchase in
-                        contribution(purchase, showDay: filter.period == .all || filter.first != filter.last)
+        }
+        if count > 0 {
+            Divider()
+            VStack(spacing: 0) {
+                ForEach(report.purchases.prefix(3)) { purchase in
+                    contribution(purchase, showDay: filter.period == .all || filter.first != filter.last)
+                }
+                if count > 3 {
+                    Button { showAll = true } label: {
+                        Text("Show all \(count) expenses")
+                            .font(.subheadline.weight(.medium))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    if count > 3 {
-                        Button { showAll = true } label: {
-                            Text("Show all \(count) expenses")
-                                .font(.subheadline.weight(.medium))
-                                .frame(maxWidth: .infinity, minHeight: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .accessibilityIdentifier("expandAnswer")
-                        .sheet(isPresented: $showAll) {
-                            SavedPurchases(ledger: ledger, report: report, scope: details)
-                                .modifier(PrivacyCover())
-                        }
+                    .accessibilityIdentifier("expandAnswer")
+                    .sheet(isPresented: $showAll) {
+                        SavedPurchases(ledger: ledger, report: report, scope: filter.summaryLabel)
+                            .modifier(PrivacyCover())
                     }
                 }
-                .padding(.vertical, -5)
             }
+            .padding(.vertical, -5)
         }
     }
 
@@ -154,19 +178,166 @@ struct ChatAnswer: View {
         .accessibilityIdentifier("chatSource-\(purchase.item)")
     }
 
-    private var currentLink: some View {
-        Button { exploring = true } label: {
-            HStack(spacing: 6) {
-                Text("View current spending")
-                Image(systemName: "arrow.up.right").font(.caption.weight(.semibold))
+    private func currentLink(_ filter: SpendingFilter) -> some View {
+        Group {
+            if let other = query.against, let second = SpendingFilter(question: other.query) {
+                Menu {
+                    Button(filter.comparisonLabel) { exploring = LiveScope(filter: filter) }
+                    Button(second.comparisonLabel) { exploring = LiveScope(filter: second) }
+                } label: {
+                    currentLabel("chevron.down")
+                }
+                .accessibilityHint("Choose which expenses to see in the current ledger")
+            } else {
+                Button { exploring = LiveScope(filter: filter) } label: {
+                    currentLabel("arrow.up.right")
+                }
+                .accessibilityHint("Open the latest amounts and filters for this question")
             }
-            .font(.subheadline.weight(.medium))
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
         }
         .padding(.vertical, -9)
-        .accessibilityHint("Open the latest amounts and filters for this question")
         .accessibilityIdentifier("chatFilters")
+    }
+
+    private func currentLabel(_ symbol: String) -> some View {
+        HStack(spacing: 6) {
+            Text("View current spending").multilineTextAlignment(.leading)
+            Image(systemName: symbol).font(.caption.weight(.semibold))
+        }
+        .font(.subheadline.weight(.medium))
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+}
+
+private extension SpendingFilter {
+    var itemLabel: String {
+        labels.isEmpty ? "All expenses" : labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
+    }
+
+    var comparisonLabel: String { "\(itemLabel) · \(periodLabel)" }
+    var summaryLabel: String { labels.isEmpty ? periodLabel : comparisonLabel }
+}
+
+/// The saved rows are the evidence. Only a total or average should show
+/// aggregate money. Tied extremes use the price of one matching purchase.
+private struct AnswerSummary: View {
+    let report: SpendingReport
+    let identifier: String
+
+    var body: some View {
+        let count = report.purchases.count
+        let metric = report.query.metric
+        if metric == .count || metric == .list {
+            Text(count == 1 ? "1 recorded expense" : "\(count) recorded expenses")
+                .font(.title3.weight(.semibold))
+                .accessibilityIdentifier(metric == .count ? "chatCount" : "chatListCount")
+        } else if metric == .exists {
+            let matches = count == 1 ? "one recorded purchase" : "\(count) recorded purchases"
+            Text(count == 0 ? "I found no confirmed matches." : "I found \(matches).")
+                .font(.headline)
+                .accessibilityIdentifier("chatExists")
+        } else if count == 0 {
+            Text(report.isComplete ? "No recorded expenses for this period." : "No confirmed expenses yet.")
+                .accessibilityIdentifier("chatEmpty")
+        } else if metric == .first || metric == .latest {
+            Text(metric == .first ? "First recorded purchase" : "Most recent purchase")
+                .font(.headline)
+                .accessibilityIdentifier("chatChronology")
+        } else {
+            if metric == .average {
+                Text("Average per purchase").font(.subheadline.weight(.medium))
+            } else if metric == .largest || metric == .smallest {
+                Text(metric == .largest ? "Largest purchase" : "Smallest purchase")
+                    .font(.subheadline.weight(.medium))
+            }
+            SpendingAmounts(report: report, identifier: identifier)
+        }
+    }
+}
+
+private struct ComparisonSide: View {
+    let ledger: LedgerSession
+    let report: SpendingReport
+    let filter: SpendingFilter
+    let identifier: String
+    @State private var showingSources = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Button { showingSources = true } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(verbatim: filter.comparisonLabel)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if report.purchases.isEmpty {
+                            Text("No confirmed expenses").font(.headline)
+                        } else {
+                            SpendingAmounts(report: report, identifier: identifier, font: .title3.weight(.semibold))
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if !report.purchases.isEmpty {
+                        Image(systemName: "chevron.right")
+                            .font(.caption.bold()).foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(report.purchases.isEmpty)
+            .accessibilityHint(report.purchases.isEmpty ? "" : "Inspect the purchases in this saved total")
+            .accessibilityIdentifier(identifier)
+            .sheet(isPresented: $showingSources) {
+                SavedPurchases(ledger: ledger, report: report, scope: filter.comparisonLabel)
+                    .modifier(PrivacyCover())
+            }
+            SpendingGaps(report: report, inChat: true)
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct Difference: View {
+    let report: SpendingReport
+    let other: SpendingReport
+    let first: SpendingFilter
+    let second: SpendingFilter
+
+    // Name the subject explicitly. A signed number alone has no direction.
+    private var subject: String {
+        if first.selection == second.selection { return first.periodLabel }
+        if first.periodLabel == second.periodLabel { return first.itemLabel }
+        return first.comparisonLabel
+    }
+
+    var body: some View {
+        let changes = report.differences
+        if !report.isComplete || !other.isComplete {
+            Text("The records were incomplete, so I couldn’t compare the totals.")
+                .font(.footnote).foregroundStyle(.secondary)
+        } else if changes.isEmpty {
+            Text("I need a recorded amount in the same currency on each side to compare.")
+                .font(.footnote).foregroundStyle(.secondary)
+        } else {
+            ForEach(changes.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
+                if let value = changes[currency] {
+                    let amount = "\(currency.code) \(currency.formatted(abs(value)))"
+                    let difference = value > 0 ? "more" : "less"
+                    let label = value == 0 ? "Equal spending in \(currency.code)" : "\(amount) \(difference) for \(subject)"
+                    Text(verbatim: label)
+                        .font(.subheadline.weight(.semibold))
+                        .monospacedDigit()
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("chatDifference-\(currency.code)")
+                }
+            }
+        }
     }
 }
 
@@ -183,7 +354,7 @@ private struct SavedPurchases: View {
         NavigationStack {
             List {
                 Section {
-                    SpendingAmounts(report: report, identifier: "originalTotal")
+                    AnswerSummary(report: report, identifier: "originalTotal")
                     Text(verbatim: scope).foregroundStyle(.secondary)
                     SpendingGaps(report: report, inChat: true)
                 }
@@ -278,12 +449,14 @@ struct SpendingBalance: View {
 private struct SpendingAmounts: View {
     let report: SpendingReport
     let identifier: String
+    var font: Font = .title.weight(.semibold)
 
     var body: some View {
-        ForEach(report.totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
-            if let value = report.totals[currency] {
+        let amounts = report.amounts
+        ForEach(amounts.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
+            if let value = amounts[currency] {
                 Text("\(currency.code) \(currency.formatted(value))")
-                    .font(.title.weight(.semibold))
+                    .font(font)
                     .monospacedDigit().minimumScaleFactor(0.6)
                     .accessibilityIdentifier("\(identifier)-\(currency.code)")
             }

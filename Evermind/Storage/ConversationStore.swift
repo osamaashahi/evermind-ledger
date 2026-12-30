@@ -42,9 +42,21 @@ extension LedgerStore {
         }
     }
 
+    /// The immediate predecessor in capture order, even on a delayed retry.
+    /// A purchase, clarification or unrelated message breaks the chain.
+    private func previousQuestion(before message: ChatMessage) throws -> SpendingQuery? {
+        let rows = try database.rows("""
+            SELECT coalesce(query,'') FROM chat_messages WHERE chat_id=?
+            AND rowid < (SELECT rowid FROM chat_messages WHERE id=?) ORDER BY rowid DESC LIMIT 1
+            """, [.id(message.input.chatID), .id(message.id)]) { try $0.text(0) }
+        guard let body = rows.first, !body.isEmpty else { return nil }
+        return try JSONDecoder().decode(SpendingQuery.self, from: Data(body.utf8))
+    }
+
     private func process(_ message: ChatMessage, evaluateInterpreter: Bool, suggest: Bool) throws {
         guard message.state == .received else { return }
-        switch ConversationParser.parse(message.input, known: try knownLabels()) {
+        switch ConversationParser.route(message.input, known: try knownLabels(),
+                                        previous: try previousQuestion(before: message)) {
         case .entries(let entries):
             if let hint = ConversationParser.suggestedCurrency(message.input) {
                 let expected = try message.currency ?? messages().currencyHint(for: pending())

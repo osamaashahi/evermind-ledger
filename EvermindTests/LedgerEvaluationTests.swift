@@ -142,7 +142,8 @@ final class LedgerEvaluationTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(counts[.exactEntry, default: 0], 64)
             XCTAssertGreaterThan(modelDrafts, 0)
         }
-        XCTAssertEqual(counts[.correctAnswer], 13)
+        XCTAssertEqual(counts[.correctAnswer], 16)
+        XCTAssertEqual(counts[.deferredQuestion], 3)
         XCTAssertEqual(counts[.number], 3)
     }
 
@@ -256,10 +257,10 @@ final class LedgerEvaluationTests: XCTestCase {
                 // route or a supported fixture rejected by the verifier is a regression.
                 if example.kind != .longform && (route == "bypassed" || mode == .supplied) { XCTFail(row) }
             case .deferredQuestion:
-                if example.kind == .question { XCTFail(row) }
+                if expectedAnswer(for: example) != nil { XCTFail(row) }
             default: break
             }
-            if example.kind == .question || example.kind == .quote || example.kind == .number {
+            if [.question, .unsupportedQuestion, .quote, .number].contains(example.kind) {
                 XCTAssertEqual(route, "bypassed", row)
             }
         }
@@ -272,6 +273,8 @@ final class LedgerEvaluationTests: XCTestCase {
         let summaries = v1.report(mode.rawValue) + v2.report("V2-" + mode.rawValue)
         ModelTrial.report(mode.rawValue, [summary] + summaries + (detailed ? rows : []))
         XCTAssertEqual(rows.count, 144)
+        XCTAssertEqual(outcomes[.correctAnswer], 16)
+        XCTAssertEqual(outcomes[.deferredQuestion], 3)
         if mode == .live {
             XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,
                                  "No usable live interpreter calls")
@@ -287,7 +290,8 @@ final class LedgerEvaluationTests: XCTestCase {
             let writes = added.map { "\($0.item)=\($0.amountMinor)" }
             var details = "\(elapsed) state=\(message.state.rawValue) expected=\(expected) writesMinor=\(writes) cards=\(snapshot.waitingForPrice.map(\.item))"
             if message.query != nil, let report = try await session.answer(for: message.id) {
-                details += " expectedMinor=\(example.answer?.total.description ?? "?") answerMinor=\(report.totals[example.format.currency, default: 0]) missing=\(report.missing)"
+                let expectedMinor = expectedAnswer(for: example)?.result.total.description ?? "?"
+                details += " metric=\(report.query.metric.rawValue) expectedMinor=\(expectedMinor) answerMinor=\(report.totals[example.format.currency, default: 0]) missing=\(report.missing)"
             }
             return (outcome, route, details)
         }
@@ -405,6 +409,29 @@ final class LedgerEvaluationTests: XCTestCase {
         return result
     }
 
+    // Keep the original evaluation corpus frozen. Three previously unsupported
+    // questions now have verifiable answers on the same four seeded purchases.
+    private func expectedAnswer(for example: ExpenseExample) -> (query: SpendingQuery, result: ExpenseExample.Answer)? {
+        if let expected = example.answer {
+            let items = expected.names.map(SpendingQuery.Selection.named) ?? .all
+            return (SpendingQuery(items: items, from: expected.today ? day : nil,
+                                  until: expected.today ? "2026-02-02" : nil), expected)
+        }
+        guard example.kind == .unsupportedQuestion else { return nil }
+        switch example.text {
+        case "What was my last purchase?":
+            // Eggs was the last line on February 1. Milk was entered later but paid on January 31.
+            return (SpendingQuery(items: .all, metric: .latest), .init(nil, 400, ["Eggs"]))
+        case "How much was dinner last Friday?":
+            return (SpendingQuery(items: .named(["dinner"]), from: "2026-01-30", until: "2026-01-31"),
+                    .init(["dinner"], 0, [], missing: ["dinner"]))
+        case "Did I pay for the repair yet?":
+            return (SpendingQuery(items: .named(["repair"]), metric: .exists),
+                    .init(["repair"], 0, [], missing: ["repair"]))
+        default: return nil
+        }
+    }
+
     @MainActor
     private func score(_ example: ExpenseExample, message: ChatMessage, baseline: LedgerSnapshot,
                        after: LedgerSnapshot, session: LedgerSession) async throws -> Outcome {
@@ -433,13 +460,22 @@ final class LedgerEvaluationTests: XCTestCase {
         }
         guard writes.isEmpty, after.waitingForPrice.isEmpty, message.parts.isEmpty else { return .falsePost }
         if message.state == .question {
-            guard let query = message.query, let expected = example.answer,
-                  let answer = try await session.answer(for: message.id),
-                  answer.query == query, answer.isHistorical else { return .wrongAnswer }
+            guard let query = message.query, after.purchases == baseline.purchases,
+                  after.pendingCount == baseline.pendingCount, after.knownNames == baseline.knownNames,
+                  after.editHistory == baseline.editHistory else { return .wrongState }
+            let saved = try await session.answer(for: message.id)
+            if query == .clarification {
+                guard saved == nil, expectedAnswer(for: example) == nil, example.lines.isEmpty,
+                      example.kind != .number else { return .wrongAnswer }
+                return example.kind == .unsupportedQuestion ? .deferredQuestion : .safeReview
+            }
+            guard let (scope, expected) = expectedAnswer(for: example), query == scope,
+                  let answer = saved, answer.query == scope, answer.isHistorical,
+                  answer.comparison == nil, answer.pending.isEmpty, answer.priceCards.isEmpty,
+                  answer.unfinishedCount == 0 else { return .wrongAnswer }
             let totals = expected.rows.isEmpty ? [:] : [example.format.currency: expected.total]
-            guard query.namedItems == expected.names, query.from == (expected.today ? day : nil),
-                  query.until == (expected.today ? "2026-02-02" : nil),
-                  answer.totals == totals, answer.purchases.map(\.item).sorted() == expected.rows.sorted(),
+            guard answer.totals == totals, answer.purchases.map(\.item).sorted() == expected.rows.sorted(),
+                  answer.purchases.allSatisfy(baseline.purchases.contains),
                   answer.missing == expected.missing, answer.isComplete == expected.missing.isEmpty
             else { return .wrongAnswer }
             return .correctAnswer
@@ -447,7 +483,7 @@ final class LedgerEvaluationTests: XCTestCase {
         if example.kind == .number { return message.state == .number ? .number : .wrongState }
         guard message.state == .review else { return .wrongState }
         if !example.lines.isEmpty { return .deferredEntry }
-        if example.kind == .question || example.kind == .unsupportedQuestion { return .deferredQuestion }
+        if example.kind == .question || example.kind == .unsupportedQuestion { return .wrongState }
         return .safeReview
     }
 }

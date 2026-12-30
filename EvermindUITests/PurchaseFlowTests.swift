@@ -443,6 +443,47 @@ final class PurchaseFlowTests: XCTestCase {
         answer("USD 4.00")
     }
 
+    func testFollowUpsKeepItemAndPeriodWhenChangingMetric() {
+        start(manual: false)
+        post("Coffee 3, Tea 2", expecting: "Choose currency")
+        tap(app.buttons["currencySuggestion"])
+        checkSpentToday("USD 5.00")
+        post("Coffee 5", expecting: "Save")
+        checkSpentToday("USD 10.00")
+
+        post("How much did I spend on coffee today?", expecting: "Check spending")
+        answer("USD 8.00")
+        post("How many times?", expecting: "Check spending")
+        checkTotal("2 recorded expenses", id: "chatCount")
+        post("What was the average?", expecting: "Check spending")
+        checkTotal("USD 4.00", id: "chatAverage-USD")
+        checkSpentToday("USD 10.00")
+    }
+
+    func testCompareItemsShowsBothReadOnlySources() {
+        start(manual: false)
+        post("Coffee 7, Tea 3", expecting: "Choose currency")
+        tap(app.buttons["currencySuggestion"])
+        checkSpentToday("USD 10.00")
+        post("Compare coffee and tea today", expecting: "Check spending")
+        let difference = app.staticTexts["chatDifference-USD"]
+        XCTAssertTrue(difference.waitForExistence(timeout: 25))
+        XCTAssertTrue(difference.label.lowercased().contains("usd 4.00 more for coffee"))
+        capture("Compare coffee and tea")
+
+        for (side, item, amount) in [("comparisonFirst", "Coffee", "USD 7.00"),
+                                     ("comparisonSecond", "Tea", "USD 3.00")] {
+            tap(app.buttons[side])
+            checkTotal(amount, id: "originalTotal-USD")
+            tap(app.buttons["originalSource-\(item)"])
+            XCTAssertTrue(paid(amount).waitForExistence(timeout: 25))
+            XCTAssertFalse(app.buttons["editSource"].exists)
+            tap(app.buttons["closeSource"])
+            tap(app.buttons["Done"])
+        }
+        checkSpentToday("USD 10.00")
+    }
+
     func testYesterdayQuestionIgnoresTodaysPayment() {
         start(manual: false)
         post("Coffee 4", expecting: "Choose currency")
