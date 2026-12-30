@@ -199,3 +199,20 @@ The natural sentence succeeded with supplied, verified proposals in the native s
 | Filters and history | Onions and Carrots yielded 620, then 590 after correction. Both prices were present in history. |
 
 The same run passed 25 Python checks, 95 Swift package tests, 79 iOS unit tests and the unsigned iPhone build. The Swift and iOS suites overlap. Both skipped the optional live interpretation trial. The [Simulator captures](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594952088/artifacts/18177661371) expire on 5 January 2027. The workspace could not download them for visual inspection. The larger-text check verifies interaction only. Review layout, VoiceOver announcements, long-list scrolling and physical device protections separately.
+
+### Step 1C evaluation controls · 30 December 2026
+
+[The Swift package run for 12781fa](https://github.com/osamaashahi/evermind-ledger/actions/runs/52689762739/job/163063476206) completed 100 tests with five opt-in skips and no failures. It also passed 25 Python checks and ran the [report script](../Scripts/evaluate.sh) with both controls. These are synthetic ledger results. Live Apple model accuracy on the expanded set is still unmeasured.
+
+| Result per message | Interpreter unavailable | Correct purchase proposals supplied |
+| --- | ---: | ---: |
+| Fully priced entries captured exactly | 24 / 63 | 48 / 63 |
+| Entries with missing prices handled exactly | 3 / 6 | 6 / 6 |
+| Purchase messages deferred to review | 42 / 69 | 15 / 69 |
+| Questions answered exactly | 13 / 19 | 13 / 19 |
+| Unsupported questions safely deferred | 6 / 19 | 6 / 19 |
+| Other messages left for review | 53 / 53 | 53 / 53 |
+| Bare numbers kept separate | 3 / 3 | 3 / 3 |
+| False posts, incorrect entries or wrong answers | 0 | 0 |
+
+The app invoked the interpreter for 50 of 144 messages. Seven intended purchases bypassed it and went straight to review, including “Just spent 4.75 on a latte.” Eight more could not pass source verification with the supplied items, including “I paid 18 for dog food.” The verifier currently requires a single item word in that construction. Use the [evaluation guide](InterpretationProbe.md) to compare live results. Keep the same safety checks for any candidate model.

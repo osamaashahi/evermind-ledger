@@ -44,6 +44,10 @@ Use the separate [osamaashahi/evermind-ledger](https://github.com/osamaashahi/ev
 
 Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C brings those pieces together in the first conversational workflow. Shorthand like “Atta 1400, Matcha 650” should work without a model or a preloaded grocery list. Free-form interpretation has its own evaluation.
 
+## Evaluate conversation accuracy
+
+On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
+
 ## Run the storage checks
 
 `swift test` runs the platform-independent Swift core and XCTest suite on macOS 14+ or Linux with Swift 6 and system SQLite development headers. The [package](Package.swift) has no third-party dependencies. It omits the iPhone UI. The manual review control runs automatically. Live model testing requires explicit opt-in on a supported device.

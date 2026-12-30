@@ -77,6 +77,12 @@ Try explicit commands and complete shorthand first. For free-form messages, use 
 - **Release scope.** Steps 1A–3 use only Apple Foundation Models for optional generative interpretation. Retain the in-house shorthand and manual fallback. Any future change to dependencies, downloads or off-device processing would require a separate product and privacy decision. There is no automatic provider fallback.
 - **Failure and delay.** Commit the input before starting interpretation. Keep the composer usable and show which message is processing. Refusal, unavailability, timeout or invalid output leaves the original input available for review. Recheck the send ID, active attempt and any target revision in one write transaction before applying a result. Discard late results after cancellation, manual resolution or retry. Never hold the database transaction open while awaiting the interpreter.
 
+### Step 2 proposal for review
+
+Keep explicit commands, shorthand, currency precision, arithmetic, duplicate protection and database writes deterministic. For ordinary sentences, evaluate an English intent classifier and an extractor that selects exact item and amount spans and links each price to its purchase. A new multiword item such as “dog food” should need no dictionary entry. The words and numbers alone cannot prove a payment happened. “I paid 18 for dog food” and “I nearly paid 18 for dog food” need different outcomes. Send uncertain intent, an unresolved amount or conflicting clauses to review. Never let a proposed number become a payment without source evidence.
+
+Use the [evaluation protocol](InterpretationProbe.md) to distinguish an inference miss from a routing or verification limit. Compare an in-house on-device candidate with the current adapter before changing the release plan. Keep the current conservative posting rules until independent tests support a specific expansion.
+
 ## Interaction decisions
 
 - **One screen first.** Open to a short chronological conversation, a compact Today summary and a reachable composer. Use a plain example in the empty state. No onboarding tour. A pending count opens the oldest unresolved card without hiding newer entries.
