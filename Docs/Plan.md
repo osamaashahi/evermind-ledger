@@ -152,6 +152,10 @@ For a future shared expense, link two independent sets of amounts to the same pa
 
 Keep the current personal spending view stable through migration. Label future views clearly as payments, allocated expenses or outstanding balances. A gift may have a beneficiary without creating debt. Require explicit evidence before recording a debt, a repayment link or a name merge. Test partial repayments, multiple payers, conflicting currencies, corrections, deletion and replay without double counting. A later change to the payment must flag any existing settlements that need review.
 
+## Proposed next product milestone
+
+[Build a confirmation-first pilot](ConfirmedPilot.md) after V13. Start with fictional data, then verify privacy, recovery and on-device correctness before accepting personal expenses. Model proposals require confirmation. Keep feedback local by default. The optional research program described there is a future decision. The current app sends no evaluation messages.
+
 ## How we decide what to improve
 
 On each candidate, separate wrong writes, missed purchases, wrong item-to-price links, unnecessary clarifications, incorrect totals and missing sources. Count complete conversations as well as single turns. Compare latency and correction effort on the same device and fixtures. A faster flow that posts money by mistake fails the safety checks. An app that asks about every ordinary purchase fails the usability checks.
