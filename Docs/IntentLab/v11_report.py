@@ -13,12 +13,12 @@ SOURCE = LAB.parents[1] / "Intelligence/Results/v11_evaluation.json"
 PRIMARY = "hybrid11"
 
 
-def compact(report):
+def compact(report, primary=PRIMARY):
     """Keep denominators and missing values intact, without embedding messages."""
     tables = {}
     for section in ("groups", "aggregate", "subgroups", "development"):
         for name, versions in report[section].items():
-            tables[name] = dict(section=section, total=versions[PRIMARY]["total"],
+            tables[name] = dict(section=section, total=versions[primary]["total"],
                                 intent=measures(versions), paired=report["paired"][section][name])
     for name, versions in report["layers"].items():
         row = tables[name]
@@ -35,12 +35,12 @@ def compact(report):
     for name, versions in (report["extraction"] | report["annotatedOnly"]).items():
         row = tables[name]
         for task in FIELDS:
-            if task in versions[PRIMARY]:
+            if task in versions[primary]:
                 row[task] = measures(versions, task)
         row["safety"] = {model: stats["safety"] for model, stats in versions.items()}
         variants = report.get("ablations", {}).get(name)
         if variants:
-            row["ablations"] = {PRIMARY: row["proposal"][PRIMARY], **measures(variants)}
+            row["ablations"] = {primary: row["proposal"][primary], **measures(variants)}
     for model, groups in report["earlierReviews"].items():
         for name, group in groups.items():
             row = tables.setdefault(name, dict(section="review", total=group["total"]))

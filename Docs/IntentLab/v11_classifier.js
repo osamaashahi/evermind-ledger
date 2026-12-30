@@ -34,10 +34,18 @@ function v11Verify(weights, words, i, j) {
   return 1 / (1 + Math.exp(Math.max(-60, Math.min(60, -total))))
 }
 
+// A prior vote requires exact agreement on both source spans and no shared bill.
+function v11Agreement(evidence, item, paid) {
+  const agrees = spans => !spans.bill && spans.item?.start === item.start &&
+    spans.item.end === item.end && spans.paid?.start === paid.start && spans.paid.end === paid.end
+  return .6 * evidence.eligibility * Number(agrees(evidence.chosen)) +
+         .4 * evidence.recentEligibility * Number(agrees(evidence.recent))
+}
+
 // Intelligence/v11_model.py. The competing outcomes are no expense, hold for
 // review and each item span paired with the one eligible numeric payment.
-function v11Pairs(model, evidence, features, z, roles, reasons, rawItems) {
-  const {tokens, chosen, eligibility, recent, recentEligibility} = evidence
+function v11Pairs(model, evidence, features, z, roles, reasons, rawItems, limit = 5) {
+  const {tokens} = evidence
   const words = tokens.map(t => t.word), price = words.indexOf('#num')
   const p = 35 + 25 * price
   const {start, end} = tokens[price]
@@ -64,28 +72,31 @@ function v11Pairs(model, evidence, features, z, roles, reasons, rawItems) {
                    softmax([z[22], z[p + 3]])[1]) / 4
   for (const [k, pair] of pairs.entries()) {
     pair.joint = probabilities[2 + k]
-    pair.auxiliary = support * rawItems.get(pair.item.start + ':' + pair.item.end)
+    const pointer = rawItems.get(pair.item.start + ':' + pair.item.end)
+    if (limit > 5) pair.pointer = pointer
+    pair.auxiliary = support * pointer
     pair.mass = pair.joint + pair.auxiliary
   }
   // Form the shortlist before consulting the verifier or earlier models.
-  const shortlist = pairs.sort((a, b) => b.mass - a.mass || b.i - a.i || b.j - a.j).slice(0, 5)
+  const shortlist = pairs.sort((a, b) => b.mass - a.mass || b.i - a.i || b.j - a.j).slice(0, limit)
   const cfg = model.ready
-  for (const pair of shortlist) {
-    const agrees = spans => !spans.bill && spans.item?.start === pair.item.start &&
-      spans.item.end === pair.item.end && spans.paid?.start === start && spans.paid.end === end
-    const prior = .6 * eligibility * Number(agrees(chosen)) + .4 * recentEligibility * Number(agrees(recent))
+  for (const pair of shortlist.slice(0, 5)) {
+    const prior = v11Agreement(evidence, pair.item, paid)
     const neural = (1 - cfg.aux) * pair.joint + cfg.aux * pair.auxiliary
     const supported = (1 - cfg.prior) * neural + cfg.prior * prior
     pair.verified = v11Verify(model.verifier, words, pair.i, pair.j)
     pair.score = (1 - cfg.checker) * supported + cfg.checker * pair.verified
   }
-  return {none: probabilities[0], paid, candidates: shortlist.sort((a, b) => b.score - a.score)}
+  // V12 reranks additional pairs. The original five alone decide V11's result.
+  const candidates = shortlist.slice(0, 5).sort((a, b) => b.score - a.score)
+  const strongest = limit > 5 ? Math.max(0, ...pairs.map(pair => pair.pointer)) : 0
+  return {none: probabilities[0], paid, candidates, shortlist, probabilities, strongest}
 }
 
 function jointTester(base, v7, v8, old, previous, model) {
   const classify = roleTester(base, v7, v8, old, previous)
   const network = v9Ensemble(model, {layers: 3, sentence: 35, token: 25}, v10Features)
-  return text => {
+  return (text, includeEvidence = false) => {
     const {v9, v10, evidence} = classify(text, true)
     const {tokens, chosen} = evidence
     const {features, vector: z} = network(text, tokens)
@@ -99,7 +110,8 @@ function jointTester(base, v7, v8, old, previous, model) {
     const roles = v10Roles(text, tokens, compact, previous.roles)
     const rawItems = new Map()
     const review = v10Fields(tokens, features, compact, roles, chosen, model.fields, rawItems)
-    const pairs = safeAmount(text) ? v11Pairs(model, evidence, features, z, roles, reasons, rawItems) : null
+    const pairs = safeAmount(text) ?
+      v11Pairs(model, evidence, features, z, roles, reasons, rawItems, includeEvidence ? 32 : 5) : null
     let expense = softmax(z.slice(10, 12))[1]
     if (pairs) expense = .65 * expense + .35 * (1 - pairs.none)
     const eventScore = (1 - model.event.prior) * expense + model.event.prior * v10.eventScore
@@ -115,6 +127,8 @@ function jointTester(base, v7, v8, old, previous, model) {
     const values = expenseValues(text, spans)
     const hybrid11 = {top: label, label, decision, scores, event, eventScore, ready, readyScore,
                       reason, spans, values, roles, candidates}
-    return {v9, v10, hybrid11}
+    const result = {v9, v10, hybrid11}
+    if (includeEvidence) result.evidence = {...evidence, features, z, compact, rawItems, review, pairs, reasons}
+    return result
   }
 }
