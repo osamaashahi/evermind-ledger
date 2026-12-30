@@ -1,0 +1,50 @@
+id,label,event,ready,item,paid,bill,reason,text
+V13F0006,clarify,1,0,,,,missing_item,"of course, I think I spent $8 on it."
+V13F0008,purchase,1,0,6 quart chicken bucket everwear pressure fryer,40,,mixed,"I personally use a 6 quart chicken bucket everwear pressure fryer. Cost me $40 on ebay, never been used."
+V13F0011,purchase,1,0,rice cooker,,,estimate,I paid more than $100 for my rice cooker.
+V13F0025,purchase,1,1,baratza encore,130,,clear,I upgraded to a baratza encore and am pretty happy with it. It cost me $130
+V13F0027,clarify,1,0,,,,rate,"Also I paid for mine 20€ each, so 150€ for 2 is way overpriced."
+V13F0029,clarify,1,0,,12,,missing_item,I just paid $12 for something that tastes like watery prune juice.
+V13F0031,purchase,1,0,bag of dark chocolate chips,3.95,,mixed,"Recently I got a bag of dark chocolate chips, 12oz (340g) for $3.95."
+V13F0061,purchase,1,1,ceramic rod,20,,clear,"A couple days ago I ordered another, very well reviewed, ceramic rod made by Messermeister for $20."
+V13F0079,purchase,1,0,scale,,,estimate,"As for the scale, there are limted range high precision scales for home use at very reasonable prices, I got mine for maybe 11 Euro."
+V13F0099,purchase,1,1,handheld mixer,15,,clear,people who don't have a stand mixer buy a handheld mixer - I once got one for the kitchenette in our sport club for 15 Euro
+V13F0101,purchase,1,0,pre-made spice blend,,,rate,I previous bought a pre-made spice blend from a health food store which I absolutely loved however its $5 per 30g which is pretty expensive so I was thinking I would try and recreate it.
+V13F0113,purchase,1,0,America's Test Kitchen: The Complete TV Show Cookbook (including 2016 season),19.95,,mixed,"the cookbook ""America's Test Kitchen: The Complete TV Show Cookbook (including 2016 season)"" (which I bought from ATK for $19.95 last summer)"
+V13F0125,quote,0,0,,,,none,I see Amazon has one for $45US .
+V13F0135,quote,0,0,,,,none,You can get them now for as low as $99 US.
+V13F0139,quote,0,0,,,,none,I can find it for $8-12 depending on the age.
+V13F0150,purchase,1,1,crummy spices,12,,clear,So there's $12 for crummy spices I didn't even enjoy.
+V13F0155,quote,0,0,,,,none,So one litre of apple juice costs US$0.21 at best case.
+V13F0164,quote,0,0,,,,none,They usually sell for $2-$3 at hardware stores around me;
+V13F0178,quote,0,0,,,,none,"New, that model of mixer when new goes for US$10,000 to $15,000."
+V13F0199,quote,0,0,,,,none,I've seen the Anova circulator advertised on Amazon for as low as $165US.
+V13F0205,quote,0,0,,,,none,The least expensive hand-held homogenizer I found on Amazon is over $700US.
+V13F0208,quote,0,0,,,,none,You can now buy organic skirt steak and in my area this is over $20 a pound.
+V13F0212,quote,0,0,,,,none,The problem is the price - I can get them from ebay.co.uk for 66 GBP/kg incl.
+V13F0213,quote,0,0,,,,none,"when searching online, I found Lurpak for 80 Rand per 250 g, or about 5 Euro."
+V13F0214,purchase,1,1,maple board,0.10,,clear,I managed to get a really nice (but not end-grain) maple board for $0.10 once.
+V13F0220,quote,0,0,,,,none,"Around me, bread machines can be easily found for $10 or $20 at the thrift store."
+V13F0231,quote,0,0,,,,none,"Cheapest around here is probably Walmart, which I think sells it for under $3 for 5lb."
+V13F0236,quote,0,0,,,,none,I now know that the $20 sandwich served at Katz' in NYC or Langers in LA is a bargain.
+V13F0246,other,0,0,,,,none,"So as I was surfing the net, I came across this post, and figured I would give my 2 cents."
+V13F0258,quote,0,0,,,,none,My recommendations are a seasoned cast-iron pan (I saw these at the grocery store for $15-30).
+V13F0263,quote,0,0,,,,none,"As a professional cook I live by the cheap paring knife, Henckel ones are sold at Walmart for $5."
+V13F0266,quote,0,0,,,,none,I obtained an estimate for a 10-inch x 10-inch x 2-inch slab of dry ice (about 10 lbs) for $15 USD.
+V13F0281,quote,0,0,,,,none,"I find many options on Amazon for under $100, but there are also ones by Staub and Le Creuset up to $700;"
+V13F0345,plan,0,0,,,,none,I would buy a one-purpose gadget or an attachment for my Kitchenaid mixer that didn't cost more than ~$60 if that's the right way to proceed.
+V13F0491,quote,0,0,,,,none,"Simple one you hang, stand or glue inside can be bought for $10 or so."
+V13F0498,quote,0,0,,,,none,"Recently a local grocery store had a sale where Fresh Salmon Fillets, apparently normally $6.99/lb, were dropped down to $1.99/lb."
+V13F0718,quote,0,0,,,,none,$3.89 at Target.
+V13F0770,quote,0,0,,,,none,Maybe expect to pay $15 for one.
+V13F2043,purchase,1,0,beef tenderloin,,,missing_price,I bought a 7 pound beef tenderloin at Fresh Market
+V13F2144,purchase,1,0,yeast,,,missing_price,I bought 2 pounds of yeast at Sam's Club about 3 years ago
+V13D0005,quote,0,0,,,,none,"mumble.com has a free 30 day trial, 10 slots cost $4/month"
+V13D0009,denial,0,0,,,,none,i dont wanna pay 800 bucks for testimonials !
+V13D0010,plan,0,0,,,,none,I'll give you $10 for a copy of that :D
+V13D0011,quote,0,0,,,,none,they were charging 500$ per system for this piece of software
+V13D0016,plan,0,0,,,,none,I want precisely 10 dollars of disk please
+V13D0022,denial,0,0,,,,none,"$300 for a replacement!! I was like, no thanks Ill live with my damaged goods"
+V13D0036,purchase,1,1,drum kit,340,,clear,I spent $340 on a drum kit
+V13D0038,quote,0,0,,,,none,"Simmons SD5X, everyone sells it for $400"
+V13D0044,clarify,1,0,,,,missing_item,"yep, I paid for that too"

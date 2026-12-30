@@ -1,0 +1,193 @@
+id,label,event,ready,item,paid,bill,reason,text
+V13F0001,clarify,1,0,,,,rate,I bought ten at $6.
+V13F0003,clarify,1,0,,20,,missing_item,I got mine for $20 at Walmart.
+V13F0004,clarify,1,0,,,,rate,One I paid less than $5/blade for;
+V13F0005,clarify,1,0,,80,,missing_item,I paid $80 for it a few years ago.
+V13F0007,clarify,1,0,,,,missing_item,I have one that cost me probably $20.
+V13F0010,purchase,1,0,whole set,,,estimate,I think i got the whole set for like $2.
+V13F0014,purchase,1,0,thermometer,,,estimate,The thermometer I purchased is cheap ($7 or so).
+V13F0015,purchase,1,0,ribeye steak,7,,mixed,I bought 12 oz of ribeye steak for $7 last week.
+V13F0019,purchase,1,0,pasta maker,,,estimate,This is my pasta maker: I think I spent about $30 on it.
+V13F0022,clarify,1,0,,,,rate,"I just picked some up for $11.99 a pound, here in Phoenix."
+V13F0023,clarify,1,0,,,,missing_item,I bought one last week for about 40 shekels (~10 dollars).
+V13F0026,purchase,1,0,cinnamon sticks,2.49,,mixed,"As an example, I purchased 3.5 oz of cinnamon sticks for $2.49."
+V13F0028,purchase,1,0,Anova Sous Vide cooker,,,estimate,I bought the Anova Sous Vide cooker from Amazon for about $100.
+V13F0030,purchase,1,1,rotary style coffee grinder,3,,clear,I picked up a rotary style coffee grinder for $3 at a thrift store.
+V13F0034,purchase,1,1,large roll,9,,clear,I paid $9 for a large roll
+V13F0037,purchase,1,0,900 watt aNova wifi enabled sous video unit,69,,mixed,I bought a 900 watt aNova wifi enabled sous video unit for $69 back in 2017.
+V13F0039,purchase,1,1,Greenwood Propane Torch,29.99,,clear,I went out and bought the $29.99 Greenwood Propane Torch from Harbor Freight.
+V13F0040,purchase,1,0,cheap Walmart pan,,,estimate,I was using a cheap Walmart pan as we just moved and I bought it for like $5.
+V13F0042,purchase,1,1,(Chinese) whetstone,"7,5",,clear,"I bought my (Chinese) whetstone for 7,5€"
+V13F0043,other_payer,0,0,,,,none,"You paid $6 per steak, I'd expect to pay triple that for decent meat to be honest."
+V13F0044,purchase,1,0,"cold-pressed, unrefined, organic flaxseed oil",17,,mixed,"I paid $17 for a 17 ounce bottle of cold-pressed, unrefined, organic flaxseed oil."
+V13F0049,denial,0,0,,,,none,"If I'd bought the better machine at first, I'd have saved myself £50 or so over the time."
+V13F0050,purchase,1,1,espresso machine,30,,clear,I got a $30 espresso machine a year and half ago
+V13F0052,clarify,1,0,,,,missing_item,"In places in the western U.S., I have bought them from WINCO for as little as $9 together."
+V13F0053,quote,0,0,,,,none,"He asked 15€ to do the job, but that was a fraction of what a new knife would have cost me."
+V13F0054,quote,0,0,,,,none,"You can get a good one on Amazon for about $25 bucks, I guarantee it will be money well spent."
+V13F0055,purchase,1,0,8 inch ceramic coated fry pan,12,,mixed,I purchased an 8 inch ceramic coated fry pan about 6 months ago for $12 at Ocean State Job Lot.
+V13F0056,purchase,1,1,scale,16,,clear,I only paid $16 for the scale
+V13F0057,purchase,1,0,professional machine,,,estimate,I've been looking for a good coffee machine and I bought a professional machine for nearly 900€.
+V13F0062,purchase,1,0,big tub of clips and a package of sandpaper,7,,mixed,"for a big tub of clips and a package of sandpaper, I paid $7, versus about $37 for the diamond rods."
+V13F0063,purchase,1,0,small container,,,rate,I bought a small container from Whole Foods today and the label read that it was priced at $23.95/lb.
+V13F0065,purchase,1,0,silicone spatulas,,,missing_price,"I have 4 silicone spatulas bought at a dollar store, and have used them almost daily for nearly 20 years."
+V13F0066,purchase,1,0,fine mesh fat skimmers,,,rate,I picked up these fine mesh fat skimmers at an Asian market for under $2 each but I also see them online.
+V13F0067,clarify,1,0,Kitchenaid Flour grinder,,20,share,"We bought our Kitchenaid Flour grinder for quite cheap, and with a wedding gift card, it only cost us $20."
+V13F0069,clarify,1,0,entire box of small tiles,,8,share,we spent that $8 for an entire box of small tiles
+V13F0073,purchase,1,0,tortilla griddles,,,rate,"My tortilla griddles are 14-16 gauge mild steel, made in Mexico, and purchased at the local Mexican grocery for ~$12.00 each."
+V13F0074,purchase,1,0,carbon Sabatier knives,,,rate,"I've had carbon Sabatier knives for 35 years that I bought for $1 a piece when ""stainless"" came into vogue and carbon was out."
+V13F0075,quote,0,0,,,,none,I know that certain rice should be bought for cooking meals like sushi (glutinous rice which is almost 5 dollars per kilogram).
+V13F0076,purchase,1,1,Berkel GC,50,,clear,I just purchased this Berkel GC for $50
+V13F0080,other,0,0,,,,none,"The first time i tried it I spent ten minutes setting up a 0$ experiment in a solo cup, and the results were surprisingly beautiful."
+V13F0081,clarify,1,0,,150,,missing_item,I bought one for $150 US and it's worth about someone paying me for the aggravation of the time spent to figure it out how to use it.
+V13F0082,purchase,1,0,Zojirushi NS-WAC10-WD,50,,mixed,I bought the Zojirushi NS-WAC10-WD on eBay for $50 including shipping
+V13F0086,purchase,1,0,santoku,12,,mixed,"I got a santoku about a year ago as I didn't want to jump in with a £150 damascus steel on a whim, so £12 from Ikea… & I'm still using it."
+V13F0087,purchase,1,0,3D printed birthday cookie cutter set,14.99,,mixed,I recently bought a 3D printed birthday cookie cutter set from things4thinkers.com for $14.99
+V13F0089,purchase,1,0,steamer,,,estimate,I just got the steamer and it was cheap (about $25) and I steamed some vegetables and it was so much easier than cooking them would have been.
+V13F0091,purchase,1,0,electric charcoal starter,,,estimate,"This won't work for your rustic off-the-grid experience, but on a whim I bought an electric charcoal starter for about $10-15 at the hardware store."
+V13F0095,purchase,1,0,wok,,,estimate,I've just bought a cheap (+-$15) wok from an asian market and I'm unable to determine the type of material it is (the wok had no informative label/instructions).
+V13F0096,purchase,1,1,box of sencha teabags,1,,clear,a box of sencha teabags I bought on a whim because it was $1 and I was curious
+V13F0097,purchase,1,0,stick blender,,,missing_price,"When I bought a new stick blender a year ago, almost all the ones I looked at that cost more than ~30€ had a whisk attachment and a miniature food processor included."
+V13F0098,purchase,1,1,food processor,60,,clear,My food processor (a small one I got for $60)
+V13F0100,purchase,1,1,"costco ""slow cooker platter""",20,,clear,"Essentially, the beef, potatoes, and vegetables that came ready to go per a costco ""slow cooker platter"" that cost me $20, ultimately turned into a beef stew by the time it was done."
+V13F0102,purchase,1,1,rotisserie thighs and legs,2.75,,clear,"I've even bought rotisserie thighs and legs from Sam's club, for $2.75 for a huge box"
+V13F0103,purchase,1,0,watermelons,,,rate,"I've had watermelons I've bought from the store before (for 9 cents a pound—just thought I'd throw that in there) keep for several weeks unattended, under a table (in a college apartment)."
+V13F0108,clarify,1,0,,,,rate,"I picked up 3 boxes of the stuff for $0.50/box, last April"
+V13F0114,quote,0,0,,,,none,I found some cheap-ish sous vide options that could cost me a little over $50
+V13F0120,purchase,1,0,crock pot,,,estimate,My crock pot was about $40.
+V13F0127,quote,0,0,,,,none,and I can buy one for $50 or less...
+V13F0130,plan,0,0,,,,none,I'd like to do it for under £100 (UK).
+V13F0136,purchase,1,1,enameled pan,28,,clear,My all-time win is an enameled pan for $28.
+V13F0137,quote,0,0,,,,none,It usually sells for $1/pound (in my area).
+V13F0142,quote,0,0,,,,none,I found it on Amazon for a little over 40 bucks.
+V13F0143,quote,0,0,,,,none,A quick Google finds several for around $20(US).
+V13F0144,question,0,0,,,,none,Do we need to spend $60 to buy the 3-quart bowl?
+V13F0151,quote,0,0,,,,none,I live in NJ and have seen two bulbs for almost $2-3.
+V13F0152,quote,0,0,,,,none,I found one on Amazon for $14.00 plus $5.49 shipping.
+V13F0153,quote,0,0,,,,none,A full can of tomatoes costs me around USD$4.50 here.
+V13F0159,quote,0,0,,,,none,"I found these on Amazon UK, which cost about £10 for 50."
+V13F0163,quote,0,0,,,,none,"1 kilogram sells for $4.64, shipping is $16.89 to the US."
+V13F0171,purchase,1,0,Panda Brand,49,,mixed,My little 2 ounce bag of Panda Brand cost all of 49 US cents.
+V13F0172,purchase,1,0,jerky,,,rate,I was paying a guy $40 per pound for the jerky he was making;
+V13F0174,quote,0,0,,,,none,You can get a good manual grinder for around $40 US/CAD though.
+V13F0175,quote,0,0,,,,none,"But from what searches I did, I found similar sets bellow $100."
+V13F0177,quote,0,0,,,,none,I use one made by OXO that can be found on Amazon for about $20.
+V13F0183,quote,0,0,,,,none,For comparison my local supermarket price is around 16 dollars/pound.
+V13F0187,quote,0,0,,,,none,I found a copy on amazon that's currently $11.99 for a kindle version.
+V13F0189,quote,0,0,,,,none,I can get a huge brick of Callebaut white chocolate here for under $20.
+V13F0191,quote,0,0,,,,none,"Vanilla beans are quite expensive, and I can buy cheap vanillin ($0.3)."
+V13F0195,plan,0,0,,,,none,What I am going to buy is Breville smart oven which is around $300 here.
+V13F0196,quote,0,0,,,,none,For reference: I found one near me that will do up to 10 knives for $35.
+V13F0198,plan,0,0,,,,none,"I consider getting other equipment for up ca $200, such as a microscope."
+V13F0200,purchase,1,1,steak,80,,clear,Recently I had an $80 steak
+V13F0222,purchase,1,1,small T-Fal,7,,clear,My most-used frying pan (the default egg pan) is a small T-Fal that cost all of $7.
+V13F0223,other,0,0,,,,none,I sell mine in 8 ounce bottles for $24.00 per bottle and can't keep enough on hand.
+V13F0225,denial,0,0,,,,none,"I am desperate for my hazelnut-flavored morning fix, but am unwilling to pay $20/pd."
+V13F0230,quote,0,0,,,,none,"I'm sure at most grocery stores, you'll see a sale like $2.99 per unit for example..."
+V13F0233,purchase,1,0,7-piece multi-ply set,,,estimate,"I have a 7-piece multi-ply set that I'm quite happy with, and it only cost about $160."
+V13F0234,denial,0,0,,,,none,"I wouldn't expect to pay $18 for just a ""decent"" steak, like a striploin or something."
+V13F0235,denial,0,0,,,,none,"Like most reasonable people, I would not have considered paying $250 for a frying pan."
+V13F0241,quote,0,0,,,,none,That's also why it's not that expensive - for example I see 25 sheets for $49 on Amazon .
+V13F0243,quote,0,0,,,,none,You can get a 250g jar of Marmite in UK supermarkets for around £2.50 ($3.40 US approx.).
+V13F0260,quote,0,0,,,,none,So I was startled to find a jar of Vietnamese preserved lemons at a local Asian market for $3.
+V13F0283,quote,0,0,,,,none,I did find a store that sells this Ooni Koda for $620
+V13F0303,quote,0,0,,,,none,"A 'Chef Alarm' by TW will cost you about US$50, and consists of a probe you stick into the food, and a digital reader."
+V13F0307,purchase,1,1,PID kit,200,,clear,I fixed that by installing a PID kit from Auber Instruments - at $200 it was much less $$$ than a new espresso machine.
+V13F0308,quote,0,0,,,,none,Cuisinart just offered to sell me a new part for $30
+V13F0331,plan,0,0,,,,none,I may have to pay my nephew 20 bucks to turn circles in the backyard
+V13F0339,quote,0,0,,,,none,I've seen genuine-seal-and-everything Parmagiano Reggiano on sale at about $12-13/lbs
+V13F0365,quote,0,0,,,,none,I can't find tomatoes for less than $1 / lb
+V13F0374,quote,0,0,,,,none,"I can't answer your question, but I can offer an analogy: Here in Australia mangoes cost $2 to $3 per piece at the bigger supermarkets during mango season."
+V13F0467,question,0,0,,,,none,"For deep-dish should I bother with spending forty dollars on a black steel 2-inch high 12"" pan (that would only be used for pizza basically), or would I be better served to pay half as much for a two-inch high cast iron Lodge skillet (which would be much more versatile)?"
+V13F0492,quote,0,0,,,,none,A regular convection oven or a microwave oven can be purchased for under $50.
+V13F0494,purchase,1,0,1600°C butane/propane mix torch,22,,mixed,Just went and got a 1600°C butane/propane mix torch from B&Q for £22 based on your answer.
+V13F0495,quote,0,0,,,,none,The Rubbermaid Commercial Stainless Steel Oven Monitoring Thermometer can be purchased on Amazon for $6-7.
+V13F0499,other_payer,0,0,,,,none,she bought 2 of those $5 avocados for Christmas dinner
+V13F0560,other,0,0,,,,none,Just my 2 cents: The salt does not create a salty taste at all to the potato.
+V13F0590,denial,0,0,,,,none,didn't want to spend the $100+ to get an automatic burr grinder
+V13F0782,quote,0,0,,,,none,Good scales can be had for $25-40.
+V13F0786,purchase,1,0,nonstick Greenpan,,,estimate,I bought a nonstick Greenpan at Williams and Sonomo. It was kind of expensive like $100.
+V13F0830,quote,0,0,,,,none,You can pick up used one's on eBay for $30.
+V13F0854,quote,0,0,,,,none,You can het a fantastic charcoal grill for $20.
+V13F0858,quote,0,0,,,,none,You can get a decent wooden mallet for under $10.
+V13F0866,question,0,0,,,,none,why can't you just buy a $30 dollar electric oven?
+V13F0985,question,0,0,,,,none,"Is there a lower price alternative, in say the $50 - $100 Can range?"
+V13F1014,quote,0,0,,,,none,The knife is an Oxo Good Grips 8” chefs knife which sells for around £20.
+V13F2014,purchase,1,0,cheese,,,missing_price,I went to Amsterdam and bought several pounds of cheese
+V13F2051,purchase,1,0,peeled garlic,,,missing_price,I bought a 3 pound bag of peeled garlic.
+V13F2103,purchase,1,0,honey glazed ham,,,missing_price,I purchased a 10 pound honey glazed ham from Walmart.
+V13F2147,purchase,1,0,frozen cod fillets,,,missing_price,I went to Walmart and got 2 pounds of frozen cod fillets
+V13F2148,purchase,1,0,packer brisket,,,missing_price,I had purchased a 14 pound packer brisket a couple weeks ago to smoke for Easter.
+V13D0001,quote,0,0,,,,none,old-schoold donut place with traditional donuts for like $0.75
+V13D0002,clarify,1,0,,3,,missing_item,"disclaimer: I don't work for them, I paid them $3."
+V13D0003,denial,0,0,,,,none,"yeah, just saying, i don't have much reason to cough up 500 bucks right now"
+V13D0004,plan,0,0,,,,none,unless you want to spend 10 quid for a burger and chips
+V13D0006,purchase,1,0,tab,,,estimate,I'm the poor sucker who picked up about $1000 worth of tab :(
+V13D0007,other,0,0,,,,none,I charged 75$/hr
+V13D0008,quote,0,0,,,,none,"I priced it earlier, would be about $2500 for the week for one person"
+V13D0012,quote,0,0,,,,none,"yeah I priced it out, the whole thing would be about $2800"
+V13D0013,denial,0,0,,,,none,I don't wanna spend 1200$ for a 2-day event really
+V13D0014,purchase,1,0,Mongo Seattle,50,,mixed,I went to Mongo Seattle back in 2010 for 50$ for a 1 day event
+V13D0015,purchase,1,0,32GB microsd card,15,,mixed,frys had this huge anniversary sale and they sold me a 32GB microsd card for $15
+V13D0017,other,0,0,,,,none,"but then, lots of books are cheap or free; there are not many books I've bought that are more than $10"
+V13D0018,purchase,1,0,Ice & Fire series,,,estimate,"I'm 3/4 through the first four books of the Ice & Fire series (Game of Thrones, etc), I think I paid around $12 for all of them and it's taken me quite some time to get through them."
+V13D0019,other,0,0,,,,none,lost my 400 dollar purse too
+V13D0020,question,0,0,,,,none,why would i pay $18/user/month for this
+V13D0021,quote,0,0,,,,none,some guy tried to sell me a cd for 5 bucks last night when I went to get my slurpie
+V13D0023,quote,0,0,,,,none,its $24/user/year for their enterprise offering
+V13D0024,purchase,1,0,personal account,,,rate,$12/yr last time i renewed my personal account
+V13D0025,purchase,1,0,LastPass+Xmarks,,,rate,"ah, I might have paid $20/yr for LastPass+Xmarks (same company)"
+V13D0026,other,0,0,,,,none,just my $0.02
+V13D0027,question,0,0,,,,none,I'm wondering if it's worth spending the $450 to get taught straight from the Ops Code guys.
+V13D0028,quote,0,0,,,,none,but as I recall I was seeing prices like $50 for the ISA NICs
+V13D0029,quote,0,0,,,,none,$15/month is pretty steep for their micro specs
+V13D0030,purchase,1,0,static ip,,,rate,I still end up paying $5/month because I just wanted a static ip
+V13D0032,quote,0,0,,,,none,i think uber from sfo would be around $60+
+V13D0033,quote,0,0,,,,none,it would have cost like $300/month to use heroku
+V13D0034,purchase,1,1,bookcase,25,,clear,i picked up a bookcase for 25 bucks
+V13D0035,purchase,1,0,full trip,,,estimate,It cost me close to $5kUS for the full trip last time I attended
+V13D0039,purchase,1,0,tmux book,,,missing_price,i bought the tmux book just to read it
+V13D0040,other,0,0,,,,none,It seems I picked up the wrong syntax from some online tutorial :)
+V13D0041,purchase,1,0,coffee,,,missing_price,I just bought coffee
+V13D0042,other,0,0,,,,none,"I bought into the idea of chef as CMDB, the run-time environment is trying hard to disabuse me of that notion"
+V13D0043,purchase,1,0,new IRC box,,,missing_price,I bought myself a new IRC box a month or so ago..
+V13D0045,purchase,1,0,new drive,,,missing_price,I ordered a new drive - just so I could start over
+V13D0047,purchase,1,0,books,,,missing_price,I bought the books on Amazon
+V13D0048,clarify,1,0,,,,missing_item,I bought it used
+V13D0049,purchase,1,0,TDI w/chef book,,,missing_price,I just picked up the TDI w/chef book
+V13D0050,purchase,1,0,Goldratt books,,,missing_price,then i bought 4 more Goldratt books :)
+V13D0101,purchase,1,0,The Girl Who Played with Fire,5.00,,mixed,I purchased the Stieg Larsson thriller The Girl Who Played with Fire on February 12th for $5.00.
+V13D0102,quote,0,0,,,,none,"Now it is on sale for $7.99, a noticeable price appreciation."
+V13D0103,purchase,1,0,Moto E,360,,mixed,"I just bought a Moto E for my daughter. At R$ 360, approximately $ 140, it is quite cost-effective."
+V13D0104,purchase,1,0,all those calls,,,estimate,To make all those calls and then transcribe them cost me around £30 in addition to the tickets for the game but it was all so worth it.
+V13D0105,purchase,1,0,vintage Fender neck,150,,mixed,I found a vintage Fender neck from 1968 with some ugly old paint job which I bought for the shockingly low price of $150
+V13D0106,purchase,1,0,"shared server, 500M of space, and a domain name",50,,mixed,"I paid $50 for a shared server, 500M of space, and a domain name for a year."
+V13D0107,clarify,1,0,,"10,000",,missing_item,"I paid £10,000 for it, spread over 5 years."
+V13D0108,quote,0,0,,,,none,"Tyres are £800 to replace them all, yearly road tax is £480"
+V13D0109,purchase,1,1,ECU,700,,clear,"The ECU in my car also died, which was a much-unwanted £700 bill."
+V13D0110,clarify,1,0,,350,,missing_item,"All in all, for $350 one of the best purchases I've made and one of the most used gifts I've given."
+V13D0111,purchase,1,1,PJs,70,,clear,I paid $70 for some PJs
+V13D0112,clarify,1,0,,77.76,,missing_item,Altogether the damage to the credit card was $77.76.
+V13D0114,purchase,1,0,Argos Home Maine Tall CD and DVD Media Storage Tower,,,rate,"2x ""Argos Home Maine Tall CD and DVD Media Storage Tower"": I paid £27 each, they are now £48."
+V13D0115,purchase,1,1,shipping from China,4,,clear,"I paid $4 for shipping from China, as it was not really practical for me to pick it up."
+V13D0116,purchase,1,0,project,,,estimate,"All in all, this project cost me around $250 and I have to say it was money well spent!"
+V13D0118,purchase,1,1,meal,67,,clear,The most I paid for a meal was $67 at High Cotton in Charleston.
+V13D0119,purchase,1,0,Gas,29.61,,mixed,Gas: Exxon in Wichita Falls 14 gallons at $2.10 / g: $29.61
+V13D0120,purchase,1,1,Lunch,59.26,,clear,Lunch: Back Porch Draft House Wichita Falls $59.26
+V13D0121,purchase,1,0,Snacks,7,,mixed,"Snacks: 1 bag of Goldfish, a Perrier and a Coke Zero at Walgreens $7"
+V13D0122,purchase,1,0,gas,32.75,,mixed,$32.75 for 14.895 gallons of gas at $2.199 a gallon
+V13D0123,purchase,1,1,license,31,,clear,The license cost $31 and I definitely did not catch our dinner with it.
+V13D0124,purchase,1,1,frozen shrimp and some tackle,31.67,,clear,Also went to the Hooked up bait shop for frozen shrimp and some tackle that I didn’t have ($31.67).
+V13D0125,purchase,1,1,cigars,44.37,,clear,I also ran in Al’s which is my usual stop for cigars ($44.37) for the beach.
+V13D0126,clarify,1,0,t-shirt,,75,share,"We bought our only souvenirs of the trip, a t-shirt for the family ($75)."
+V13D0129,purchase,1,1,USB-c,20,,clear,I bought a USB-c from Amazon. The product cost 20 euros
+V13D0130,purchase,1,0,Pinephone with keyboard,,,estimate,The Pinephone with keyboard is way cheaper though with around 300€ I paid including shipping and taxes.
+V13D0132,purchase,1,0,vaporiser,,,estimate,"I spent about £60 on the vaporiser, but the cost of liquid is so low compared to cigarettes that i’ve already saved so much money."
+V13D0133,clarify,1,0,,6.75,,missing_item,But I got it for $6.75 for some reason
+V13D0134,other,0,0,,,,none,"Immediately, I got a generous donation of $50 from a coworker."
+V13D0135,other,0,0,,,,none,I’m listing it for $20 but I’ll take $10 if you’ll haul it off.
+V13D0136,purchase,1,1,Groceries,79.32,,clear,Groceries at Brookshire’s for the third night were $79.32
+V13D0137,purchase,1,1,Lunch,11.44,,clear,Lunch at Sonic on the way out was $11.44
+V13D0138,purchase,1,1,breakfast,13.37,,clear,breakfast at McDonalds coming home was $13.37.
+V13D0139,purchase,1,1,cabins,352.80,,clear,The cabins cost $352.80 for three nights.
+V13D0140,purchase,1,1,souvenirs,35.85,,clear,Those souvenirs cost $35.85.

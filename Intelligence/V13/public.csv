@@ -1,0 +1,40 @@
+id,label,event,ready,item,paid,bill,reason,text
+V13F0012,clarify,1,0,,15,,missing_item,I bought the them for $15 at HF tool store.
+V13F0013,purchase,1,1,hig pressure cooker,200,,clear,It cost me $200 and it's a hig pressure cooker.
+V13F0018,purchase,1,0,bacon fat,10,,mixed,"I've bought bacon fat, and it was $10 for a 10 oz jar."
+V13F0020,purchase,1,0,digital scale,,,estimate,"BTW, I got a great digital scale at Costco for about $15."
+V13F0021,clarify,1,0,,,,missing_item,It cost me about $15 at Bed Bath and beyond with a coupon.
+V13F0032,clarify,1,0,,20,,missing_item,"I got mine at Harbor Freight for $20, and it connects to a 20lb tank."
+V13F0033,clarify,1,0,,10,,missing_item,"I bought them for 10 dollars and they are from the ""Sassafras"" company."
+V13F0038,purchase,1,1,local chili seasoning,4.00,,clear,I paid $4.00 at a country store for local chili seasoning in a rustic packet.
+V13F0045,purchase,1,1,press,10,,clear,I have a $10 press I bought at IKEA
+V13F0046,clarify,1,0,,,,rate,"I got it for $11/lb recently when I was trying carne asada, and that was a *bargain*."
+V13F0048,quote,0,0,,,,none,They can usually be bought in bulk for fairly cheap (100 for under $5 USD in my area).
+V13F0060,quote,0,0,,,,none,You don't get a discount for buying them in bulk but such a small portion will only cost me $3-$5.
+V13F0064,purchase,1,1,very modern oven,75,,clear,I bought a very modern oven for € 75 on Marktplaats
+V13F0093,clarify,1,0,,,,missing_item,"I bought enough to cover the entire surface area of my oven rack, plus another 50% for backups in case any get broken or to crud-infested, for under $6."
+V13F0105,denial,0,0,,,,none,"Had I knew about this ""normal, common, not-a-big-deal"" problem among the KitchenAid mixers (specially in the ""professional"" series) I would've originally spent $700 for a Bosch or an Ankarsrum mixer."
+V13F0117,other,0,0,,,,none,"Now, for my 2 cents."
+V13F0134,quote,0,0,,,,none,In the US I can get them for about $5-10
+V13F0138,quote,0,0,,,,none,I saw one today in a charity shop for £2:00.
+V13F0192,quote,0,0,,,,none,A large bottle in the UK costs about £7 and I use a teaspoon each time.
+V13F0194,quote,0,0,,,,none,"A good RO system costs about $100,000 as advised to me by a hydrologist."
+V13F0201,quote,0,0,,,,none,I can purchase truffle for £45 for 15g or 250ml of truffle oil for £12.50.
+V13F0210,question,0,0,,,,none,How can I dial this in to avoid paying the $100 lab fee for each submission.
+V13F0219,question,0,0,,,,none,Can I use the $2 pack of CaCl2 icemelter crystals (also sold by Amazon) instead?
+V13F0242,quote,0,0,,,,none,I just began zesting key limes and I found a professional zester at Wal-Mart for $ 13.85!
+V13F0248,quote,0,0,,,,none,"I can get 2 lbs of carrots at the grocery store for about $1.40 USD, 1 lb bag for $.89 USD."
+V13F0298,quote,0,0,,,,none,"up here in northern california, I can get ribeye for as low as $9.99 a pound, up to $16.99 on the expensive side."
+V13F0326,plan,0,0,,,,none,"I go for frozen, but someday when money if falling out of my ears, I'll pay $50 for a heritage bird"
+V13F0330,quote,0,0,,,,none,"Whole coconuts, on the other hand, cost $1.50 and I would think I should be able to get more than one can's worth of milk out of it."
+V13F0462,other_payer,0,0,,,,none,I used to work at a small company that sprung for a $1k+ Gaggia super-automatic
+V13F0730,purchase,1,0,entrecôte,,,estimate,"Recently, I went crazy and bought an entrecôte -- a very premium cut of beef to me. Over $11 USD for one."
+V13F1030,question,0,0,,,,none,Is it worth lugging a pressure cooker half way across the world to save 10$.
+V13F2090,purchase,1,0,organic certified extra virgin olive oil,,,rate,I recently bought some organic certified extra virgin olive oil from Tunisia. However It is a cheap brand (only $10 a litre)
+V13F2099,purchase,1,0,pork tenderloin,,,missing_price,I bought a 4 pound pork tenderloin and put it immediately in the freezer.
+V13D0031,clarify,1,0,,24,,missing_item,I decided to shell out the $24 for both... They were pretty helpful.
+V13D0037,question,0,0,,,,none,that depends was the kit worth 100$?
+V13D0046,purchase,1,0,O'Reilly 'Vagrant up and running' book,,,missing_price,i picked up the O'Reilly 'Vagrant up and running' book a few weeks back
+V13D0127,purchase,1,1,ZIF socket,2,,clear,I got the ZIF socket on eBay $2USD from China
+V13D0131,purchase,1,0,blanket,,,estimate,I bought a blanket anyways. It cost about 3 dollars and is worth exactly that.
+V13D0141,purchase,1,1,photoSync,6,,clear,I've also purchased photoSync for $6 which automatically syncs a folder to Flickr
