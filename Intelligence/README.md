@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V10 numerical roles and item extraction](../Docs/IntentV10.md) · [Reproduce V10 and the offline tools](V10/README.md) · [All comparisons](Results/v10_evaluation.json) · [Failure analysis and second reading](Results/v10_diagnostics.json)
+
 [V9 neural transaction extraction and public training data](../Docs/IntentV9.md) · [Reproduce V9 and build the offline tools](V9/README.md) · [All comparisons](Results/v9_evaluation.json) · [Failure analysis](Results/v9_diagnostics.json)
 
 [V8 joint transaction selection and public evaluation](../Docs/IntentV8.md) · [Reproduce V8 and build the offline tools](V8/README.md) · [Full comparisons](Results/v8_evaluation.json)
