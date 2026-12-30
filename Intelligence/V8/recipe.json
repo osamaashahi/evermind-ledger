@@ -1,0 +1,44 @@
+{
+  "event": {
+    "cutoff": 0.48,
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fields": {
+    "context": 0.0,
+    "joint": 0.75
+  },
+  "intent": {
+    "cutoff": 0.48,
+    "method": "log",
+    "weights": [
+      0.75,
+      0.25
+    ]
+  },
+  "labels": [
+    "purchase",
+    "question",
+    "correction",
+    "quote",
+    "plan",
+    "other_payer",
+    "refund",
+    "denial",
+    "clarify",
+    "other"
+  ],
+  "ready": {
+    "confidence": 0.5,
+    "cutoff": 0.08,
+    "weights": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -81,7 +81,8 @@ def controlled(rows, vs, ts, xs, chosen, recipe):
     return {k: scores.metric(score(r, k) for r in rows) for k in vs}
 
 
-def ablate(rows, xs, layers, recipe):
+def ablate(rows, xs, layers, recipes):
+    recipe, earlier = recipes["v8"], recipes["v7"]["ready"]
     # All settings are held fixed. Components interact and effects need not add.
     variants = dict(independent={}, noReranking={}, noContext={}, oldEvent={}, oldReadiness={})
     for r in rows:
@@ -94,7 +95,8 @@ def ablate(rows, xs, layers, recipe):
         spans = model.fields(x, recipe["fields"])
         score = model.eligibility(x, spans, recipe["ready"])
         variants["oldEvent"][r.id] = dict(spans=spans, ready=old["event"] and score >= recipe["ready"]["cutoff"])
-        variants["oldReadiness"][r.id] = dict(spans=spans, ready=old["ready"])
+        old_score = v7_model.ready_score(x.previous, layers["v8"][r.id]["event"], spans, earlier)
+        variants["oldReadiness"][r.id] = dict(spans=spans, ready=old_score >= earlier["cutoff"])
     return {key: scores.metric(scores.proposal(r, out[r.id]) for r in rows) for key, out in variants.items()}
 
 
@@ -137,7 +139,7 @@ def compare(sections, gold, vs, ts, layers, recipes, xs, chosen):
                         raise ValueError("Changed previous eligibility scores")
                 report["layers"][name] = measures
                 report["controlled"][name] = controlled(labeled, vs, ts, xs, chosen, recipes["v8"])
-                report["ablations"][name] = ablate(labeled, xs, layers, recipes["v8"])
+                report["ablations"][name] = ablate(labeled, xs, layers, recipes)
                 report["proposalChanges"][name] = gains(labeled, layers["v7"], layers["v8"])
                 scope = "extraction"
             else:

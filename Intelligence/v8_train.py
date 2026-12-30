@@ -46,13 +46,13 @@ def event_trials(dev, xs):
 
 
 def field_trials(dev, xs):
-    # Compare whole records on annotated development payments. A hold is a miss.
+    # Compare whole records on annotated development payments. A true expense can lack all fields.
     for joint, context in product(GRID, (0., .5, 1., 1.5)):
         config = dict(joint=joint, context=context)
         groups = {}
         for name, rows in dev.items():
             pairs = [(r.fields(), values(r.text, model.fields(xs[r.id], config))) for r in rows]
-            stats = v7_metrics.metric((y, p if any(p.values()) else None) for y, p in pairs)
+            stats = v7_metrics.metric(pairs)
             groups[name] = dict(precision=stats["precision"], recall=stats["recall"],
                                 routingAccuracy=stats["accuracy"], captured=stats["captured"],
                                 missed=stats["missed"], false=stats["false"])
