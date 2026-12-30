@@ -50,6 +50,8 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
+[V9 combines a trained neural extractor with independent verification](Docs/IntentV9.md). Across 2,418 fully labeled test messages, 539 of 631 proposals were exactly correct. On the new public test the model produced only 16 correct proposals out of 30. This research model stays outside the app. [Reproduce the comparison and try V9 offline](Intelligence/V9/README.md).
+
 [V8 selects transaction fields together](Docs/IntentV8.md). Exact proposal precision reached 89.5% on 420 new synthetic messages and 65.5% on 127 public travel excerpts. The experiment remains outside the app. [Compare all 13 variants and try V8 offline](Intelligence/V8/README.md).
 
 [V7 learns to extract the item, personal payment and group bill](Docs/IntentV7.md). On 387 blind synthetic messages, 89 of 108 proposals were fully correct. It remains a research experiment. [Reproduce the evaluation and offline tester](Intelligence/V7/README.md).

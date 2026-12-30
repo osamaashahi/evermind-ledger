@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V9 neural transaction extraction and public training data](../Docs/IntentV9.md) · [Reproduce V9 and build the offline tools](V9/README.md) · [All comparisons](Results/v9_evaluation.json) · [Failure analysis](Results/v9_diagnostics.json)
+
 [V8 joint transaction selection and public evaluation](../Docs/IntentV8.md) · [Reproduce V8 and build the offline tools](V8/README.md) · [Full comparisons](Results/v8_evaluation.json)
 
 [V7 transaction extraction across 12 variants](../Docs/IntentV7.md) · [Reproduce V7 and the offline labs](V7/README.md) · [Evaluation](Results/v7_evaluation.json) · [Item ranking and failures](Results/v7_diagnostics.json)
