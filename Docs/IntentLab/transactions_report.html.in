@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evermind · Transaction results</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f5f3;color:#152d30;font:15px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1090px,94%);margin:24px auto}
+header,section,details{background:white;border-radius:16px;margin:16px 0;padding:clamp(16px,3vw,28px)}
+header{background:#123639;color:#f5ffff}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em}h2{font-size:21px}
+header>div:first-child,label{font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
+header>div:first-child{color:#9ce0cf}
+#metrics,.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+#metrics div{border-top:1px solid #507478;padding-top:10px}
+strong{display:block;font-size:30px;line-height:1.3}
+small{display:block;font-size:13px;color:#486369;font-weight:400}
+header small{color:#b8d9d6}header b{color:#ffcc93}
+.controls{grid-template-columns:1fr 1fr}
+select{display:block;width:100%;height:44px;border-radius:7px;border:1px solid #a2b6b5;background:white;color:inherit;font-size:16px;margin-top:4px;padding:0 8px}
+label{min-width:0}summary{font-weight:700;cursor:pointer}
+#note,details p{margin-top:10px}
+.scroll{overflow:auto;margin:16px 0 9px}
+table{width:100%;text-align:right;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid #dfe7e5;background:white}
+th:first-child{text-align:left;position:sticky;left:0}
+thead th{font-size:13px;color:#496266;background:#f3f6f6}
+tr.feature>*{background:#e4f5ee;color:#04544a}
+td small{font-size:12px}td.rate{font-weight:650}
+footer{color:#516766;font-size:13px;text-align:center}
+@media(max-width:650px){
+main{margin:10px auto}body{font-size:14px}.controls{grid-template-columns:1fr;gap:10px}
+#metrics{gap:6px;font-size:12px}strong{font-size:clamp(19px,5.9vw,27px)}
+header small{font-size:12px}td,th{padding:8px 6px}th:first-child{white-space:normal;min-width:88px}
+}
+</style>
+<main>
+<header>
+<div>Evermind · V7 research · Blind7</div>
+<h1>Exact transaction proposals</h1>
+<p id="intro"></p>
+<div id="metrics"></div>
+<p id="errors"></p>
+</header>
+<section>
+<h2>Explore the results</h2>
+<div class="controls">
+<label>Dataset<select id="dataset"></select></label>
+<label>Task<select id="task"></select></label>
+</div>
+<div aria-live="polite">
+<p id="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table. Scroll horizontally for all counts.">
+<table><thead></thead><tbody></tbody></table>
+</div>
+<small id="legend"></small>
+</div>
+</section>
+<details>
+<summary>Original public prices and ledger fixtures</summary>
+<p id="prices"></p><p id="fixtures"></p>
+</details>
+<footer>Evermind · Frozen V7 evaluation · Offline research only · No automatic ledger entries</footer>
+</main>
+<script>
+const {tables,original}=__DATA__
+const el=id=>document.getElementById(id)
+const put=(id,text)=>el(id).textContent=text
+const pct=(n,d)=>(100*n/d).toFixed(1)+'%'
+const [total,hits,fp,fn,held,wrong]=tables.blind7.native.proposal
+put('intro',total+' fresh AI-authored English messages. V7 must recognize an eligible expense and match the item, personal payment and shared bill exactly, including empty fields.')
+for(const [name,n,d] of [['Precision',hits,hits+fp],['Recall',hits,hits+fn],['Accuracy',hits+held,total]]){
+  const block=document.createElement('div')
+  block.append(name)
+  for(const [tag,value] of [['strong',pct(n,d)],['small',n+' / '+d],['b',(98-100*n/d).toFixed(1)+' pts short']]){
+    const line=document.createElement(tag)
+    line.textContent=value
+    block.append(line)
+  }
+  el('metrics').append(block)
+}
+put('errors','Each measure falls short of the 98% target. Of '+fp+' false proposals and '+fn+' misses, '+wrong+' overlap because V7 proposed incorrect fields. It also offered '+(fp-wrong)+' ineligible expenses and held back '+(fn-wrong)+' eligible ones. The '+held+' correct holds count only toward accuracy.')
+const dataset=el('dataset'), task=el('task')
+const sections={groups:'Evaluation',aggregate:'Overlapping totals',subgroups:'Subsets',development:'Development',review:'Earlier reviews'}
+const versions=['v7','v6b','v6','v5','retrained','independent','v4b','v4','combined','public','v2','v1']
+const names={public:'V3 public',combined:'V3 combined',independent:'Independent',retrained:'Retrained',proposal:'Exact proposal',transaction:'Expense + fields + reason',complete:'Expense + fields',item:'Item',paid:'Personal payment',bill:'Shared bill',reason:'Reason'}
+const tasks={native:'Native extraction · V7',intent:'Intent and purchase routing',event:'Expense recognition',ready:'Verification eligibility',controlled:'Controlled proposals · shared V7'}
+for(const number of [1,2])for(const key of ['event','ready'])tasks[key+number]=tasks[key]+' · reviewer '+number
+for(const [group,label] of Object.entries(sections)){
+  const options=document.createElement('optgroup')
+  options.label=label
+  for(const [id,row] of Object.entries(tables)){
+    if(row.section!==group)continue
+    const count=(row.intent||row.event1).v7[0]
+    const name=id==='all'?'All reviewed messages':id==='blind7'?'blind7 · Fresh V7':id==='fresh'?'fresh · V2':id
+    options.append(new Option(name+' ('+count+')',id))
+  }
+  dataset.append(options)
+}
+dataset.value='blind7'
+function choose(){
+  const previous=task.value
+  task.replaceChildren()
+  const row=tables[dataset.value]
+  for(const [key,label] of Object.entries(tasks)){
+    const option=new Option(label+(row[key]?'':' · unavailable'),key)
+    option.disabled=!row[key]
+    task.add(option)
+  }
+  task.value=row[previous]?previous:Object.keys(tasks).find(k=>row[k])
+  render()
+}
+function render(){
+  const row=tables[dataset.value],key=task.value,stats=row[key]
+  const native=key==='native',control=key==='controlled',intent=key==='intent',fields=native||control
+  let note
+  if(native){
+    const s=row.safety
+    note=(row.event?'All messages scored. ':'Only annotated positive messages scored. Proposal and reason labels are unavailable here. ')+
+      'Only V7 extracts fields. Exact proposals require eligibility and all fields. Expense rows include incomplete reports. Reason alone includes non-expenses. '+
+      'V7 returned a personal amount on '+s.amountWithoutEvidence+' messages with no labeled payment.'+
+      (s.bills?' It copied '+s.billAsPaid+' of '+s.bills+' shared totals as personal payments.':' No shared totals were labeled.')
+  }else if(control){
+    note='Each purchase route feeds the same V7 extractor and eligibility check, which includes V6 evidence. Even the V7 row here uses purchase routing in place of native expense recognition. Earlier versions have no native field results.'
+  }else if(intent){
+    note='Precision, recall and binary accuracy measure purchase routing after the cutoff. Ten-way accuracy scores the top intent before the cutoff where available. V6B shares V6 intent scores.'
+  }else{
+    note=(key.startsWith('event')?'Recognition includes incomplete personal expenses.':'Eligibility asks if one expense is ready for verification. It scores the decision alone.')+
+      ' Only V6, V6B and V7 support these decisions.'+(/\d$/.test(key)?' Both reviewers assessed the same messages.':'')
+  }
+  put('note',(row.section==='development'?'Development data informed model selection. ':dataset.value==='blind7'?'':'Historical data. Views can overlap. ')+note)
+  const head=document.querySelector('thead'),body=document.querySelector('tbody')
+  head.replaceChildren()
+  body.replaceChildren()
+  const header=head.insertRow()
+  function cell(tr,tag,text){
+    const c=document.createElement(tag)
+    c.textContent=text
+    tr.append(c)
+    return c
+  }
+  const labels=[native?'V7 task':control?'Route':'Model','Precision','Recall',fields?'Accuracy':'Binary accuracy',...(intent?['Ten-way']:[]),'Hits','False','Missed','Held',...(fields?['Wrong']:[])]
+  for(const name of labels)cell(header,'th',name).scope='col'
+  for(const id of native?Object.keys(stats):versions.filter(v=>stats[v])){
+    const [n,tp,f,m,h,w,c,p,r]=stats[id]
+    const tr=body.insertRow()
+    if(id==='v7'||id==='proposal')tr.className='feature'
+    cell(tr,'th',names[id]||id.toUpperCase()).scope='row'
+    function rate(a,b,available=true){
+      if(!available||!b)return cell(tr,'td','—')
+      const td=cell(tr,'td',pct(a,b))
+      td.className='rate'
+      cell(td,'small',a+' / '+b)
+    }
+    rate(tp,tp+f,p!==null)
+    rate(tp,tp+m,r!==null)
+    rate(tp+h,n)
+    if(intent)rate(c,n,c!==null)
+    for(const value of [tp,f,m,h,...(fields?[w]:[])])cell(tr,'td',value)
+  }
+  put('legend','A dash marks an unavailable rate. Precision uses emitted positives and recall uses required positives. Binary and field accuracy include correct holds.'+(fields?' Wrong nonempty values count as both false and missed.':'')+' Scroll the table for all counts.')
+  document.querySelector('.scroll').scrollLeft=0
+}
+const prices=original.public.all,fixtures=original.regression
+const fraction=x=>x.exact+' of '+x.total
+put('prices','Public price labels · V7 matched '+fraction(prices.literalExact)+' complete price strings. On the single numeric subset it matched '+fraction(prices.numericSingle)+' digit sequences. These labels cannot establish the payer or currency scale.')
+put('fixtures','Ledger fixtures · Across '+fixtures.rows+' messages V7 matched '+fraction(fixtures.allPurchases)+' purchases, including '+fraction(fixtures.singlePricedJoint)+' single priced items. The one-proposal model missed all '+fixtures.multiple.total+' multi-line purchases. It marked '+fixtures.hold.ready+' of '+fixtures.hold.total+' expected holds eligible.')
+dataset.onchange=choose
+task.onchange=render
+choose()
+</script>
+</html>

@@ -1,0 +1,116 @@
+{
+  "blind7": {
+    "eligible": 109,
+    "eligibleHeld": {
+      "estimate": 1,
+      "missing_item": 2,
+      "missing_price": 1,
+      "mixed": 1,
+      "none": 4,
+      "share": 3
+    },
+    "eligibleWithWrongFields": {
+      "item": 8
+    },
+    "incorrectProposalIds": [
+      "V7B0002",
+      "V7B0010",
+      "V7B0012",
+      "V7B0032",
+      "V7B0035",
+      "V7B0046",
+      "V7B0086",
+      "V7B0122",
+      "V7B0160",
+      "V7B0165",
+      "V7B0172",
+      "V7B0173",
+      "V7B0179",
+      "V7B0201",
+      "V7B0218",
+      "V7B0224",
+      "V7B0340",
+      "V7B0366",
+      "V7B0386"
+    ],
+    "ineligibleProposed": {
+      "correction": 2,
+      "estimate": 3,
+      "missing_item": 1,
+      "mixed": 1,
+      "other_payer": 2,
+      "plan": 1,
+      "refund": 1
+    },
+    "itemInTopThree": 107,
+    "itemRank": {
+      "1": 99,
+      "2": 6,
+      "3": 2,
+      "4": 1,
+      "7": 1
+    },
+    "shared": {
+      "count": 23,
+      "exactKnown": 9,
+      "known": 13,
+      "spurious": 0
+    },
+    "withheldIds": [
+      "V7B0051",
+      "V7B0064",
+      "V7B0075",
+      "V7B0110",
+      "V7B0135",
+      "V7B0144",
+      "V7B0148",
+      "V7B0164",
+      "V7B0215",
+      "V7B0266",
+      "V7B0310",
+      "V7B0324"
+    ]
+  },
+  "dev7": {
+    "eligible": 80,
+    "eligibleHeld": {
+      "mixed": 1,
+      "none": 1
+    },
+    "eligibleWithWrongFields": {
+      "item": 6
+    },
+    "incorrectProposalIds": [
+      "V7D0008",
+      "V7D0021",
+      "V7D0095",
+      "V7D0112",
+      "V7D0161",
+      "V7D0210",
+      "V7D0232",
+      "V7D0265",
+      "V7D0296",
+      "V7D0320"
+    ],
+    "ineligibleProposed": {
+      "estimate": 1,
+      "missing_item": 1,
+      "mixed": 2
+    },
+    "itemInTopThree": 80,
+    "itemRank": {
+      "1": 74,
+      "2": 6
+    },
+    "shared": {
+      "count": 24,
+      "exactKnown": 9,
+      "known": 10,
+      "spurious": 0
+    },
+    "withheldIds": [
+      "V7D0111",
+      "V7D0213"
+    ]
+  }
+}

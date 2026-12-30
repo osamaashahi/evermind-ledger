@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V7 transaction extraction across 12 variants](../Docs/IntentV7.md) · [Reproduce V7 and the offline labs](V7/README.md) · [Evaluation](Results/v7_evaluation.json) · [Item ranking and failures](Results/v7_diagnostics.json)
+
 [V6 results across ten classifiers](../Docs/IntentV6.md) · [Reproduce V6, V6B and the compact offline tester](V6/README.md) · [Main evaluation](Results/v6_evaluation.json) · [Follow-up](Results/v6b_evaluation.json)
 
 [V5 results across nine models](../Docs/IntentV5.md) · [Reproduce training, grouped validation and the offline lab](V5/README.md) · [Full evaluation](Results/v5_evaluation.json)
