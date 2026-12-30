@@ -1,38 +1,60 @@
 # When to build and when to automate
 
-**The confirmation-first iPhone build is ready for fictional expenses.** V14 is paused. The [current QA build](../README.md) uses a small local English grammar. Research models, the Apple interpreter and data collection are outside the app’s expense flow.
+**The confirmation-first iPhone build is ready for fictional expenses.** V14 is paused. The [current QA build](../README.md) uses Swift for English shorthand, questions and simple expenses. The bundled Evermind V13 model can suggest one additional kind of draft, a single purchase with one explicit price. Apple Intelligence and data collection remain outside the expense flow.
 
 ## What a confirmation means
 
-- For a sentence, **Review expenses** records the original message, its date and its number format. The draft has no effect on spending. Relaunch rebuilds it from that message. Unsaved edits in an open editor do not survive closing it.
+- For a sentence, **Review expenses** records the original message, its date and its number format. The draft has no effect on spending. Relaunch rebuilds it from that message and any verified model offsets. Unsaved edits in an open editor do not survive closing it.
 - **Save** checks the displayed items, source spans, amounts and currency again and records the priced lines in one transaction. Each item has an independent source, edit and undo history. A missing price stays open on the original day. If the ledger has no currency, **Choose currency** starts the first-choice step. **Later** leaves those prices pending. Dismiss the draft before that step, or discard pending entries afterwards.
 - For clear shorthand such as `Coffee 4`, the labeled composer button itself is the confirmation. The keyboard’s Done key only ends editing. A question reads confirmed entries and shows gaps. An isolated number requires an explicit target.
 - The first version supports simple completed purchases with a price per item. Multiword item names work. Split payments, shared totals, other payers, quantities, inferred past dates, receipts and open-ended language need manual handling or later product work. Check the date and currency before saving.
 
+## How V13 fits into chat
+
+Try “Just spent 4.75 on a latte.” with a decimal point and two-decimal currency. **Suggested by Evermind** should show latte and 4.75. Editing, dismissal and first-currency confirmation work like other drafts. Only the original message goes to the model. It receives no ledger handle, prior conversation, currency preference or network API. **Enter manually** and **Dismiss** remain available during the check.
+
+1. Keep the existing Swift parser first. Shorthand, known questions, standalone prices and existing drafts never need V13. Multiple prices, unsupported clauses, ambiguous units and malformed amounts stay out of single-price inference. For “Paid 200 for milk and bought bread too.” the Swift draft keeps both items, including the missing price.
+2. The [runtime](../Evermind/Core/V13Runtime.swift) loads the model on first use in a serial actor. Bundled JavaScript runs in the system JavaScriptCore context. User messages are function arguments. The script and compressed weights ship with the app. No browser, installed Node runtime, downloaded code, hosted service or third-party package is required on iPhone.
+3. [Swift verification](../Evermind/Core/V13Suggestion.swift) requires agreement between the purchase intent, event and readiness decisions. Both predicted spans must select whole source text. The price must match the complete numeric token in the captured number format. The relationship between item and price must support a payment. A quantity or product number can look like a price, and a shop name can look like an item.
+4. Only the review can change when inference finishes. A timeout, missing model or failed check leaves the message for manual entry. Late responses cannot overwrite an edit or dismissal. A completed suggestion survives restart. An interrupted attempt reopens in manual review. See the [v4 storage contract](Storage.md#native-v4-suggested-expenses).
+
 ## What the replay measures
 
-Run `swift test --filter testConfirmationFirstConversation`. The [144-message fixture](../EvermindTests/ExpenseCorpus.swift) uses isolated ledgers with known purchases. The [test](../EvermindTests/LedgerEvaluationTests.swift) simulates tapping each offered confirmation, including any mistaken ones, without consulting expected results. It checks new revisions, prices, cards, sources and spending answers.
+Run `bash Scripts/check-v13-runtime.sh` on macOS or on Linux with the system JavaScriptCoreGTK 4.1 development headers and pkg-config. The Linux harness disables JIT. The [144-message fixture](../EvermindTests/ExpenseCorpus.swift) uses isolated ledgers with known purchases. The [replay](../EvermindTests/LedgerEvaluationTests.swift) taps every offered confirmation, even a mistaken one, without consulting the expected result. It checks revisions, prices, cards, sources and spending answers.
 
-| Synthetic cases | Outcome in the first pilot |
-| --- | --- |
-| 69 purchase messages, including 6 with a missing price | 60 exact after confirmation, including 33 review cards and 27 shorthand actions. Nine needed manual entry. |
-| 19 spending questions | 13 exact answers, six unsupported questions held for review. |
-| 53 other messages | All held for review. |
-| 3 standalone numbers | All required an explicit target. |
+| Synthetic cases | Swift parser alone | Parser with V13 |
+| --- | --- | --- |
+| 69 purchases including six with missing prices | 60 exact (87.0%), nine manual | 64 exact (92.8%), five manual |
+| Drafts offered for review | 33 | 37 |
+| 19 questions | 13 exact answers, six deferred | 13 exact answers, six deferred |
+| 53 other messages | 53 held | 53 held |
+| Three standalone numbers | Three required a target | Three required a target |
+| Incorrect writes or wrong answers | 0 | 0 |
 
-There were zero incorrect writes in that replay. Exact purchase coverage was **60/69 (87.0%)**. The fixture is familiar and these actions assume approval. Real-world accuracy, user correction rates, latency and automatic recording safety remain unknown. The nine misses include comparisons, tips, extra context and less explicit phrasing.
+The four additional exact entries were sandwich, latte, train ticket and diapers. Five purchases still needed manual input, including comparisons, tip context and an indirect taxi price. The separate non-purchase replay uses 972 non-purchases from 1,335 intent examples. Of these, 30 reached V13 and none produced an expense draft after tightening the bid and offer checks. The first run incorrectly suggested a quoted fence bid.
 
-A second regression check, `testNoExpenseDraftOnPreviouslyLabeledNonPurchases`, inspects non-purchase labels in two existing intent fixtures with 1,335 rows combined. It catches suggestions on ambiguous shorthand and other non-purchases. We used those fixtures to refine the checks. They have no exact item or price labels and cannot establish extraction accuracy. The [old model experiments](InterpretationProbe.md) use a separate session configuration.
+We used these fixtures and reviewed mistakes from the broader reference export to refine the safeguards. This favors manual review when a purchase is unclear. These are regression checks on familiar examples. They cannot establish 98–99% accuracy on new conversations or justify automatic writes. Measure corrections, missed entries and completion time on independent examples before changing that decision.
 
-## Next model step
+## Reproduce the frozen model
 
-Keep the iOS 17 deployment target. Apple Intelligence and iOS 27 are unnecessary for the app. The Apple adapter lives in the test target for historical comparisons. Next, evaluate the frozen Evermind V13 model as a source of editable suggestions. First reproduce its decisions, item and amount spans in an offline runtime, then measure size, memory, startup cost and latency on an iPhone. Preserve the existing confirmation and manual paths. V13 has a single-price contract. A longer multi-item message must never be reduced to one suggested purchase by dropping other lines. No V14 training is planned during this pilot.
+Use Python 3.12, Node.js 22 or newer and a C++17 compiler. The first two commands verify bundled assets and a small sample. The last two reproduce and compare the full evaluation.
+
+```sh
+python3 -BS Scripts/export-v13.py --check
+python3 -BS Scripts/check-v13.py
+python3 -BS Intelligence/v13_evaluate.py --check --export .build/results-v13
+python3 -BS Scripts/check-v13.py --reference --cases .build/results-v13/cases.csv
+```
+
+The packaged predictor matched all 9,705 reference decisions and 2,108 ready item and price span pairs under Node. Maximum absolute readiness score difference was 1.50 × 10⁻⁹. This comparison includes the original model’s mistakes. Both the native and fallback Base64 decoders also matched the 146 sampled messages in a separate JavaScriptCore check.
+
+The bundle contains 35,736,635 bytes of compressed weights and 65,175 bytes of script. A Linux Swift and JavaScriptCore run showed the first draft in about 3.2 seconds. A separate JIT-disabled benchmark with pre-inflated weights measured approximately 257 MiB peak process memory and 135 ms median warm inference with native decoding. Its older decoder took about 8.6 seconds to initialize. These are cloud observations. Measure cold start, repeated use, memory pressure, lock and release on an iPhone, particularly an older iOS 17 device. The app requests model unloading on device lock and memory warnings.
 
 ## Release decisions
 
 | Stage | Evidence needed | What the app may do |
 | --- | --- | --- |
-| Development now | Synthetic messages, model off or local tests | Suggest a draft. Require an explicit save for a model suggestion. Keep manual entry available. |
+| Development now | Fictional expenses, parser control and local V13 tests | Suggest a draft. Require an explicit save for a model suggestion. Keep manual entry available. |
 | Private beta with real data | Verify on iPhone that cancel never writes, save happens once, undo survives relaunch, arithmetic and currency checks pass, and export, permanent deletion and recovery work. Check file protection, logs, accessibility and migration on the oldest supported device. | Test confirmed purchases with a small opt-in group. Begin with feedback sharing off. Stop the pilot if a suggestion changes a balance before confirmation or a private value leaves unexpectedly. |
 | Wider confirmation-first release | Measure completion, median time to a correct entry, edits, late corrections and abandonment against manual entry on comparable tasks. Include missed purchases and model-unavailable devices. Require a meaningful time benefit without increased ledger errors. | Offer an editable suggestion where it helps. Keep manual entry and undo. |
 | Limited automatic recording | Compare in shadow mode on fresh, independently checked conversations. Seek 98–99% across exact precision, recall, F1 and accuracy, with separate proof for high-risk cases. Validate each supported language and number format. | Only consider enabling the proven subset, with a clear preference, immediate feedback, undo and a way to revert to confirmation. Default to review elsewhere. |

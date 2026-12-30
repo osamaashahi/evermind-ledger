@@ -88,9 +88,17 @@ A price reply must identify both its parent and part. Completing it writes the r
 
 For a sentence, [ExpenseProposal](../Evermind/Core/ExpenseProposal.swift) derives an editable preview from the captured text and number format. The default [session](../Evermind/Core/LedgerSession.swift) starts no interpreter. An untouched save re-derives the proposal inside the transaction, compares message identity, currency, day, format and each line, and checks the total. A duplicate, stale or dismissed proposal cannot post. Before currency selection, use the maximum number of fractional digits across prices for the preview. After selection, the bound currency sets the precision. Invalid precision and integer overflow fail without rounding.
 
-A manual edit retains the original message and typed currency hint. Corrected prices have their own input values without invented byte ranges. An unpriced sibling can stay open once when it still matches the source. Unsaved editor changes are temporary. Only the captured message, submitted prices and subsequent ledger history survive relaunch. A software update can change the suggestion derived from an open message. The person reviews the current suggestion before it becomes a transaction.
+A manual edit retains the original message and typed currency hint. Corrected prices have their own input values without invented byte ranges. An unpriced sibling can stay open once when it still matches the source. Unsaved editor changes are temporary. The captured message, verified V13 offsets, submitted prices and subsequent ledger history survive relaunch. A software update can change the suggestion derived from an open message. The person reviews the current suggestion before it becomes a transaction.
 
 The research harness explicitly supplies an evaluation interpreter to the session. That configuration starts model work outside the write transaction. The default 15-second deadline runs independently. An interpreter can ignore cancellation, so the store checks the current attempt again before accepting the result. Every proposed line must agree with a supported purchase construction, full amount token and exact UTF-8 evidence. A refusal, timeout or failed check leaves the original available for manual review.
+
+### Native v4 suggested expenses
+
+The [v4 migration](../Evermind/Storage/LedgerSchema.swift) adds two nullable fields to existing chat rows. A review can carry one `suggestion_attempt` ID or one `v13_prediction`. The prediction contains the model decision, score and Unicode scalar offsets into the original input. It has no operation ID. We store no generated item text, conversation transcript from the model, or separate training records.
+
+The [app session](../Evermind/Core/LedgerSession.swift) submits eligible text after capture and outside the database transaction. Only the matching review and attempt can accept the result. Reopening clears unfinished attempts without resending any text. Completed predictions are checked against the original message on every read. If the bound currency has changed, the new precision must also fit. Unsupported results, runtime errors and a 30-second timeout leave manual review available.
+
+Approving a draft revalidates the displayed proposal in the write transaction. Editing, approving or dismissing clears the suggestion and invalidates any pending job. A late response cannot change the new state. Only explicit approval can create parts or pending receipts for a suggestion. First currency confirmation still controls when these count toward spending.
 
 ### Preferences and money
 
@@ -106,7 +114,7 @@ The prototype already sets SQLite `user_version = 1` and leaves `application_id 
 Use one transaction per upgrade. The [production v1 → v2 migration](../Evermind/Storage/LedgerSchema.swift) preserves the code and scale referenced by existing payments, creates the default preference and assigns the ledger a stable identity. Validate the new schema, version and foreign keys before commit. A failure must leave the old file usable.
 
 1. **Success.** Reopen a populated v1 file twice. Verify exact source and line IDs, prices, prior repairs, edits, voids, pending drafts and the original currency. Verify an empty store still needs a first choice.
-2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with production v3 and a test-only v4 change to ensure the upgrade runner remains reusable.
+2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4 migration and a test-only v4 → v5 change to ensure the upgrade runner remains reusable.
 
 ### Step 2 · Quantities and clarification
 

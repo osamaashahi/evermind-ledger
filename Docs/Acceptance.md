@@ -42,6 +42,9 @@ Start each row in a new QA ledger. The first choice uses the device suggestion u
 
 | Action | What to verify |
 | --- | --- |
+| On a device with a decimal point, send “Just spent 4.75 on a latte.” with networking disabled. | See **Suggested by Evermind**, latte and 4.75. Edit, cancel and reopen. The same draft remains. No pending receipt or currency sheet until approval. Choose a two-decimal currency to save once. |
+| While the first suggestion is loading, dismiss the message or record a different price manually. Repeat with a restart during loading. | A late answer cannot bring back a draft or overwrite a correction. An interrupted message reopens in manual review. Other chat actions remain available. |
+| Send “Got a bid for painting 500”, “Got 35 for babysitting” and “I picked up 3 oat bars at the gym”. | No suggested purchase. Verify the quoted price, income and quantity never change spending. |
 | Tap the sentence example and review “Bought milk for 220 and bread for 150”. Force-quit, reopen and choose a currency. | Two items and a total of 370 appear before and after relaunch. No spending or currency sheet before approval. One currency selection saves both once. Each source shows the exact sentence. |
 | Edit that draft and change milk to 200. Continue, choose the currency and undo bread. | Total changes to 350. Undo leaves 200, including after relaunch. |
 | Send “I paid 8 for coffee”. Dismiss it and enter “Sam paid 60 for dinner”. | Spending stays zero. No personal payment is suggested for Sam. Dismiss and ask about today to see an empty answer. |

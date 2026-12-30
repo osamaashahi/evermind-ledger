@@ -4,7 +4,7 @@
 
 This revision supersedes V5.1. Build in the separate `osamaashahi/evermind-ledger` repository. Use the old `osamaashahi/evermind` project only as a reference. Steps 1–3 define the proposed text-first release. Steps 4–5 are later increments. [Storage](Storage.md) describes the database. [Acceptance](Acceptance.md) defines how to judge the app. The [README](../README.md) tracks what actually runs.
 
-**Current implementation after V13.** The [confirmation-first pilot](ConfirmedPilot.md) takes precedence over automatic interpretation goals below. The iPhone app shows sentence drafts and requires approval. Model training is paused. The earlier experiment remains available in the test target.
+**Current implementation after V13.** The [confirmation-first pilot](ConfirmedPilot.md) takes precedence over automatic interpretation goals below. The iPhone app shows editable sentence drafts from the Swift parser or the bundled Evermind V13 model and requires approval. Model training is paused. The earlier experiment remains available in the test target.
 
 ## The promise
 

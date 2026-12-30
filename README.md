@@ -2,7 +2,7 @@
 
 A private iPhone expense ledger built with SwiftUI and system SQLite. The goal is to record an everyday expense in a sentence and explain every total.
 
-**Conversational expense pilot.** Type “Bought milk for 220 and bread for 150” to see a draft for 370. Confirm, edit or dismiss it in the conversation. The first save asks which currency to use. Later drafts use the saved choice. The book button opens the manual ledger. The pilot runs locally in English with no model, account or network dependency.
+**Conversational expense pilot.** Type “Bought milk for 220 and bread for 150” to see a draft for 370. Confirm, edit or dismiss it in the conversation. The first save asks which currency to use. Later drafts use the saved choice. The book button opens the manual ledger. The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.
 
 Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Export, permanent erasure and recovery on another device are still pending.
 
@@ -12,8 +12,9 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 2. Choose **Product → Run**. Tap the milk and bread sentence to fill the composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
 3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Open a source, undo bread and check that the same answer updates to **200**.
 4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
-5. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
-6. Choose **Product → Test** to run the iOS unit tests and isolated Simulator walkthroughs. The [live interpretation checks](Docs/InterpretationProbe.md) are separate research experiments.
+5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Evermind** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
+6. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
+7. Choose **Product → Test** to run the iOS unit tests and isolated Simulator walkthroughs. The [live interpretation checks](Docs/InterpretationProbe.md) are separate research experiments.
 
 ### Reading a conversation
 
@@ -48,7 +49,7 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 ## Evaluate conversation accuracy
 
-Run `swift test --filter testConfirmationFirstConversation` to replay the current pilot through the default session. It tests a confirmation on every offered draft. The [pilot notes](Docs/ConfirmedPilot.md) explain the results and safety boundaries.
+Use `bash Scripts/check-v13-runtime.sh` to run the actual Swift and JavaScriptCore path on macOS or Linux with the system JavaScriptCoreGTK 4.1 development headers. Compare it with the parser-only control using the same 144 messages and a separate non-purchase check. The [pilot notes](Docs/ConfirmedPilot.md) explain the results, safety boundaries and full model comparison.
 
 The earlier interpreter pipeline remains available for research. On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the raw model, the full ledger, the original probe and the preceding-amount experiment. Use `bash Scripts/evaluate.sh --controls` on macOS or Linux for the model-free runs. The [evaluation guide](Docs/InterpretationProbe.md) explains the 144 cases, local report and iPhone instructions.
 
@@ -82,9 +83,9 @@ The [V2 comparison](Docs/IntentV2.md) improves English intent accuracy and recal
 
 ## Run checks in the cloud workspace
 
-Run `bash Scripts/check-conversation.sh` before each checkpoint. The quick path checks SwiftUI syntax, runs the conversation, price, storage and draft tests, then checks the 144-message pilot replay and non-purchase regressions. It needs Swift 6 and system SQLite headers. It works on Linux and macOS 14+ without Apple Intelligence.
+Run `bash Scripts/check-conversation.sh` before each checkpoint. The quick path checks SwiftUI syntax, runs the conversation, price, storage and draft tests, then checks the 144-message pilot replay and non-purchase regressions. It also checks the bundled V13 code, weights and 23 reference predictions. It needs Swift 6, SQLite and zlib headers, Python 3.12 and Node.js 22 or newer. It works on Linux and macOS 14+ without Apple Intelligence.
 
-Run `bash Scripts/check-conversation.sh --full` for the full Swift suite, Python storage and intelligence tests, reproducibility checks and both interpreter controls. Use Python 3.12 and a C++17 compiler for the research checks. Neither mode calls a live model. The [package](Package.swift) has no third-party dependencies.
+Run `bash Scripts/check-conversation.sh --full` for the full Swift suite, Python storage and intelligence tests, reproducibility checks and both interpreter controls. Use Python 3.12 and a C++17 compiler for the research checks. Neither mode invokes Apple Intelligence or a hosted model. The [package](Package.swift) has no third-party dependencies.
 
 The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression job on code pushes to main. Only pull requests and manual runs start Xcode, the iPhone Simulator walkthroughs and the unsigned device build. To run those separately, use **Actions → Ledger checks → Run workflow**. Leave the optional test name empty for all checks. Enter an exact method such as `testConversationDraftSurvivesRelaunchAndWaitsForConfirmation` to build and rerun just that simulator walkthrough. If hosted Apple silicon capacity is unavailable, select `macos-15-intel`. The workflow selects the newest stable Xcode on the runner. SwiftUI compilation, interaction and screenshot checks require a Mac with Xcode. [View runs](https://github.com/osamaashahi/evermind-ledger/actions).
 
@@ -98,6 +99,6 @@ From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Pyth
 
 - Use English for the interface and conversation in the first release. Preserve item names as entered. Device number formats and confirmed preferences work independently of language. No regional defaults are hard-coded.
 - Confirm a suggested currency after the first priced purchase and use it for that entry and subsequent purchases. From Step 2, ask for preferred units separately when weight or volume first appears. Preserve explicit units.
-- Use SwiftUI, a small Swift core and Apple's system SQLite. Evermind owns the memory, verification, calculations and retrieval code. The pilot uses a local Swift parser. Apple's Foundation Models adapter runs only in opt-in evaluations. No external packages, remote inference or app-managed model downloads.
+- Use SwiftUI, a small Swift core and Apple's system SQLite. Evermind owns the memory, verification, calculations and retrieval code. The pilot uses a Swift parser and a bundled V13 runtime with the system JavaScriptCore framework and zlib. Apple's Foundation Models adapter runs only in opt-in evaluations. No external packages, remote inference or app-managed model downloads.
 - Start with a single personal ledger. Keep testing isolated from the previous Evermind app. Use synthetic data until protection, erasure and recovery have been verified.
 - Treat receipts as another source for a payment. A scan must never double the amount already recorded. Defer general personal memory, bills, inventory and alerts.

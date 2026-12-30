@@ -1,6 +1,6 @@
 # English expense evaluation
 
-**Research harness.** These commands opt into the earlier interpreter pipeline. The [current iPhone pilot](ConfirmedPilot.md) keeps the model off and asks for explicit confirmation. Test that path with `swift test --filter testConfirmationFirstConversation`.
+**Research harness.** These commands opt into the earlier interpreter pipeline. The [current iPhone pilot](ConfirmedPilot.md) uses the bundled Evermind V13 model for editable suggestions and asks for explicit confirmation. Test that path with `bash Scripts/check-v13-runtime.sh`.
 
 Use the same [144 synthetic messages](../EvermindTests/ExpenseCorpus.swift) to locate mistakes in language understanding, routing, verification and the saved ledger. The first six are the original probe. The corpus includes 63 fully priced purchase messages, six with missing prices, 19 questions, 53 other messages that must stay in review and three numbers without a target. The expected labels, literal amounts, minor units and question answers are test data. No model receives the labels, ledger or scoring rules.
 
