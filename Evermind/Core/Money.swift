@@ -39,6 +39,10 @@ struct LedgerCurrency: Codable, Equatable, Hashable, Sendable {
 
     /// Use an exact decimal mantissa, including for values larger than 2^53.
     func formatted(_ minorUnits: Int64, locale: Locale = .current) -> String {
+        Self.formatted(minorUnits, scale: scale, locale: locale)
+    }
+
+    fileprivate static func formatted(_ minorUnits: Int64, scale: Int, locale: Locale) -> String {
         guard (0...18).contains(scale) else { return "—" }
         let amount = NSDecimalNumber(
             mantissa: minorUnits.magnitude,
@@ -78,14 +82,36 @@ struct AmountFormat: Codable, Equatable, Sendable {
     }
 
     func minorUnits(_ text: String, currency: LedgerCurrency) throws -> Int64 {
-        guard (0...18).contains(currency.scale) else { throw AmountError.unsupported }
-        let amount = try parse(text)
-        guard amount.fractionCount <= currency.scale else {
+        try Self.units(parse(text), scale: currency.scale, currency: currency)
+    }
+
+    /// Until the first currency is chosen, use the most precise entered price.
+    /// Sum exactly even when the editor combines old and new number formats.
+    static func total(_ prices: [(String, AmountFormat)], currency: LedgerCurrency?,
+                      locale: Locale = .current) throws -> String? {
+        guard !prices.isEmpty else { return nil }
+        let parsed = try prices.map { try $0.1.parse($0.0) }
+        let scale = currency?.scale ?? parsed.map(\.fractionCount).max() ?? 0
+        var sum: Int64 = 0
+        for price in parsed {
+            let amount = try units(price, scale: scale, currency: currency)
+            let result = sum.addingReportingOverflow(amount)
+            guard !result.overflow else { throw AmountError.overflow }
+            sum = result.partialValue
+        }
+        let value = LedgerCurrency.formatted(sum, scale: scale, locale: locale)
+        return currency.map { "\($0.code) \(value)" } ?? value
+    }
+
+    private static func units(_ amount: (digits: [Int64], fractionCount: Int),
+                              scale: Int, currency: LedgerCurrency?) throws -> Int64 {
+        guard (0...18).contains(scale) else { throw AmountError.unsupported }
+        if amount.fractionCount > scale {
+            guard let currency else { throw AmountError.unsupported }
             throw AmountError.precision(currency)
         }
-
         var result: Int64 = 0
-        let padding = currency.scale - amount.fractionCount
+        let padding = scale - amount.fractionCount
         for digit in amount.digits + Array(repeating: 0, count: padding) {
             guard result <= (Int64.max - digit) / 10 else { throw AmountError.overflow }
             result = result * 10 + digit

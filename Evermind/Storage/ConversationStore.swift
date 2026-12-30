@@ -110,21 +110,44 @@ extension LedgerStore {
         try update(message.id, .posted)
     }
 
-    /// Explicit manual review can record several independent purchases. Only
-    /// labels actually confirmed this way become eligible for multiword shorthand.
+    /// Rebuild the proposal inside the same transaction as the write. A late
+    /// tap cannot revive a dismissal, accept a new currency or post twice.
+    func confirmProposal(_ proposal: ExpenseProposal) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(proposal.id)
+            guard let checked = original.proposal, checked == proposal else { throw LedgerError.conflict }
+            _ = try checked.total()
+            if let hint = ConversationParser.suggestedCurrency(original.input),
+               let waiting = try messages().currencyHint(for: pending()), waiting != hint {
+                throw LedgerError.currency
+            }
+            try post(checked.entries, to: original)
+            for entry in checked.entries where entry.amount != nil {
+                try rememberConfirmedName(entry.item)
+            }
+            return try readSnapshot()
+        }
+    }
+
+    private func rememberConfirmedName(_ item: String) throws {
+        let key = ItemName.key(item)
+        if key.contains(" ") {
+            try database.execute("INSERT OR IGNORE INTO confirmed_labels(item_key) VALUES(?)", [.text(key)])
+        }
+    }
+
+    /// Manual corrections are user input, never fabricated source ranges.
     func review(_ id: UUID, drafts: [PurchaseDraft]) throws -> LedgerSnapshot {
         try database.transaction {
             let original = try message(id)
             guard original.state == .review || original.state == .processing, !drafts.isEmpty
             else { throw LedgerError.conflict }
+            _ = try AmountFormat.total(drafts.map { ($0.amount, $0.format) }, currency: original.currency)
             for (position, draft) in drafts.enumerated() {
                 guard draft.priorDraftID == nil else { throw LedgerError.conflict }
                 try draft.validate()
                 try addPart(UUID(), position: position, item: draft.item, draft: draft, evidence: nil, to: original)
-                if ItemName.key(draft.item).contains(" ") {
-                    try database.execute("INSERT OR IGNORE INTO confirmed_labels(item_key) VALUES(?)",
-                                         [.text(ItemName.key(draft.item))])
-                }
+                try rememberConfirmedName(draft.item)
             }
             try update(id, .posted)
             return try readSnapshot()

@@ -68,6 +68,7 @@ final class LedgerSession {
     enum Change {
         case send(ChatInput)
         case price(PriceReply)
+        case confirmProposal(ExpenseProposal)
         case review(UUID, [PurchaseDraft])
         case discardCard(ChatPart)
         case discardChat(UUID)
@@ -100,6 +101,7 @@ final class LedgerSession {
                 next = held
             }
         case .price(let reply): next = try await store.answer(reply)
+        case .confirmProposal(let proposal): next = try await store.confirmProposal(proposal)
         case .review(let id, let drafts): next = try await store.review(id, drafts: drafts)
         case .discardCard(let part): next = try await store.discardCard(part)
         case .discardChat(let id): next = try await store.discardMessage(id)
