@@ -168,12 +168,26 @@ def decisions(path, groups, vectors, thresholds, layers):
                                        round(layer["eventScore"], 12), round(layer["readyScore"], 12)])
 
 
+def recognition(path, report):
+    fields = ("total", "cutoff", "captured", "false", "missed", "held", "precision", "recall", "routingAccuracy")
+    with path.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["dataset", "labels", "task", *fields])
+        groups = [(name, "writer", group) for name, group in report["layers"].items()]
+        for key, earlier in report["earlierReviews"].items():
+            groups.extend((key, "reviewer" + str(i), group) for i, group in enumerate(earlier["raters"], 1))
+        for key, source, group in groups:
+            for task in TASKS:
+                writer.writerow([key, source, task, *(group[task][k] for k in fields)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, help="use the reviewed predictors to generate or check the snapshot")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--review", type=Path)
+    parser.add_argument("--recognition", type=Path)
     args = parser.parse_args()
     audit()
     sections, a, b = datasets()
@@ -185,6 +199,8 @@ def main():
     publish(REPORT, results(report), args.check)
     if args.summary:
         prior.summary_csv(args.summary, report, sections, vectors)
+    if args.recognition:
+        recognition(args.recognition, report)
     if args.review:
         decisions(args.review, sections["groups"], vectors, thresholds, layers)
     print("Captured/false", *vectors)
