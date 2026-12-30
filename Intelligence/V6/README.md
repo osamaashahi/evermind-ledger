@@ -56,3 +56,23 @@ The previous splits take priority, followed by the files in table order. The [au
 The lexical model repeats independent training messages and uses feature dropout. The multi-view model uses the independent trainer with three seeds. The new sparse model uses word order, learned common context, capitalization, subwords and positions relative to numeric spans. It has ten softmax outputs and two binary logistic outputs. The losses share a feature map and have separate weights. There is no learned hidden layer. Training uses ten shuffled passes, feature dropout, averaging over the final five passes and partial supervision. Non-events have weight 0.2 in the readiness loss.
 
 The ten-way comparison pools three V6 components and two previous fits. Test quarter-step weights on the simplex with arithmetic and log pooling, dropping duplicate single-model configurations. The 135 candidates each use 95 cutoffs between 0.05 and 0.99, inclusive. For each metric, average the four development rates equally. Rank by worst shortfall from 98%, total shortfall, higher recall and higher precision. Exact ties keep the first cutoff. The event and readiness decisions use only the separately labeled new development data to select blends and cutoffs. Only a recognized expense with one eligible number span can pass the readiness threshold. This constraint never overrides the original benchmark prediction.
+
+## V6B evidence follow-up and compact tester
+
+V6B changes only the last decision. The first results informed the follow-up hypothesis, so the new 381 messages are the comparison to use. [Development selection](../Results/v6b_validation.json) kept V6. The extra model stored in [evidence.json](evidence.json) is the best nonzero challenger. [Follow-up evaluation](../Results/v6b_evaluation.json) includes its results alongside the incumbent. The `intent` table also compares all ten original-task models on the 381 new cases.
+
+~~~sh
+python3 -BS Intelligence/v6b_evaluate.py --check --review comparison.csv
+python3 -BS Docs/IntentLab/evidence.py Try-V6.html
+~~~
+
+The compact tester embeds only components in use. It decompresses them locally in a modern browser that supports DecompressionStream. It requires no submission ZIP. For a full refit or regeneration of the score snapshot, set SOURCE as above.
+
+~~~sh
+python3 -BS Intelligence/v6b.py --source "$SOURCE" --check
+python3 -BS Intelligence/v6b_evaluate.py --source "$SOURCE" --check
+~~~
+
+A new writer supplied 400 test messages. The duplicate screens dropped 19 before training. Two separate writing tasks produced 515 pairs with one eligible and one ineligible payment each. Screening kept 254 of 255 pairs about estimates, rates and incomplete prices in exact.csv, then 256 of 260 about shares, unknown referents and mixed actions in role.csv. No pair is split. Priority goes to previous data, then the new test, then the two training files. All additions are synthetic.
+
+The logistic evidence classifier uses 7,365 earlier examples with an eligibility annotation and one candidate number, plus 1,020 new examples. It repeats new pairs twice per pass. Twelve passes with feature dropout average the final six sets of weights. The model can only affect readiness after expense recognition and the single-number condition. The follow-up reused the original 344 development messages for selection. The CSV compares both decisions on the two new samples and the 1,277 re-reviewed cases. The two earlier ratings remain separate. No review or test examples participated in fitting.

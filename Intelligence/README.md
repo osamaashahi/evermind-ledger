@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+[V6 results across ten classifiers](../Docs/IntentV6.md) · [Reproduce V6, V6B and the compact offline tester](V6/README.md) · [Main evaluation](Results/v6_evaluation.json) · [Follow-up](Results/v6b_evaluation.json)
+
 [V5 results across nine models](../Docs/IntentV5.md) · [Reproduce training, grouped validation and the offline lab](V5/README.md) · [Full evaluation](Results/v5_evaluation.json)
 
 [Independent model results and offline replay](../Docs/IndependentIntentResults.md) · [All six models by dataset](Results/independent_evaluation.json)

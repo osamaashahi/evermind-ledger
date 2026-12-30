@@ -1,0 +1,1981 @@
+{
+  "earlierReviews": {
+    "all": {
+      "agreed": {
+        "event": 1274,
+        "ready": 1277
+      },
+      "raters": [
+        {
+          "bothCorrect": 1181,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 570,
+            "cutoff": 0.53,
+            "false": 16,
+            "held": 658,
+            "missed": 33,
+            "precision": 0.9726962457337884,
+            "precisionWilson95": [
+              0.956111,
+              0.983125
+            ],
+            "recall": 0.945273631840796,
+            "recallWilson95": [
+              0.924141,
+              0.960769
+            ],
+            "routingAccuracy": 0.961628817541112,
+            "total": 1277
+          },
+          "missedReadyAtEvent": 11,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 282,
+            "cutoff": 0.41,
+            "false": 27,
+            "held": 934,
+            "missed": 34,
+            "precision": 0.912621359223301,
+            "precisionWilson95": [
+              0.875855,
+              0.939254
+            ],
+            "recall": 0.8924050632911392,
+            "recallWilson95": [
+              0.853407,
+              0.921977
+            ],
+            "routingAccuracy": 0.9522317932654659,
+            "total": 1277
+          }
+        },
+        {
+          "bothCorrect": 1181,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 568,
+            "cutoff": 0.53,
+            "false": 18,
+            "held": 659,
+            "missed": 32,
+            "precision": 0.9692832764505119,
+            "precisionWilson95": [
+              0.951971,
+              0.980483
+            ],
+            "recall": 0.9466666666666667,
+            "recallWilson95": [
+              0.925679,
+              0.961971
+            ],
+            "routingAccuracy": 0.9608457321848082,
+            "total": 1277
+          },
+          "missedReadyAtEvent": 11,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 282,
+            "cutoff": 0.41,
+            "false": 27,
+            "held": 934,
+            "missed": 34,
+            "precision": 0.912621359223301,
+            "precisionWilson95": [
+              0.875855,
+              0.939254
+            ],
+            "recall": 0.8924050632911392,
+            "recallWilson95": [
+              0.853407,
+              0.921977
+            ],
+            "routingAccuracy": 0.9522317932654659,
+            "total": 1277
+          }
+        }
+      ],
+      "total": 1277
+    },
+    "blind": {
+      "agreed": {
+        "event": 300,
+        "ready": 300
+      },
+      "raters": [
+        {
+          "bothCorrect": 277,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 129,
+            "cutoff": 0.53,
+            "false": 5,
+            "held": 158,
+            "missed": 8,
+            "precision": 0.9626865671641791,
+            "precisionWilson95": [
+              0.915626,
+              0.983958
+            ],
+            "recall": 0.9416058394160584,
+            "recallWilson95": [
+              0.889005,
+              0.970117
+            ],
+            "routingAccuracy": 0.9566666666666667,
+            "total": 300
+          },
+          "missedReadyAtEvent": 2,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 65,
+            "cutoff": 0.41,
+            "false": 2,
+            "held": 223,
+            "missed": 10,
+            "precision": 0.9701492537313433,
+            "precisionWilson95": [
+              0.897534,
+              0.991775
+            ],
+            "recall": 0.8666666666666667,
+            "recallWilson95": [
+              0.771668,
+              0.925934
+            ],
+            "routingAccuracy": 0.96,
+            "total": 300
+          }
+        },
+        {
+          "bothCorrect": 277,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 129,
+            "cutoff": 0.53,
+            "false": 5,
+            "held": 158,
+            "missed": 8,
+            "precision": 0.9626865671641791,
+            "precisionWilson95": [
+              0.915626,
+              0.983958
+            ],
+            "recall": 0.9416058394160584,
+            "recallWilson95": [
+              0.889005,
+              0.970117
+            ],
+            "routingAccuracy": 0.9566666666666667,
+            "total": 300
+          },
+          "missedReadyAtEvent": 2,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 65,
+            "cutoff": 0.41,
+            "false": 2,
+            "held": 223,
+            "missed": 10,
+            "precision": 0.9701492537313433,
+            "precisionWilson95": [
+              0.897534,
+              0.991775
+            ],
+            "recall": 0.8666666666666667,
+            "recallWilson95": [
+              0.771668,
+              0.925934
+            ],
+            "routingAccuracy": 0.96,
+            "total": 300
+          }
+        }
+      ],
+      "total": 300
+    },
+    "followup": {
+      "agreed": {
+        "event": 354,
+        "ready": 356
+      },
+      "raters": [
+        {
+          "bothCorrect": 325,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 141,
+            "cutoff": 0.53,
+            "false": 6,
+            "held": 194,
+            "missed": 15,
+            "precision": 0.9591836734693877,
+            "precisionWilson95": [
+              0.913818,
+              0.981161
+            ],
+            "recall": 0.9038461538461539,
+            "recallWilson95": [
+              0.847419,
+              0.940862
+            ],
+            "routingAccuracy": 0.9410112359550562,
+            "total": 356
+          },
+          "missedReadyAtEvent": 3,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 71,
+            "cutoff": 0.41,
+            "false": 8,
+            "held": 270,
+            "missed": 7,
+            "precision": 0.8987341772151899,
+            "precisionWilson95": [
+              0.812701,
+              0.947788
+            ],
+            "recall": 0.9102564102564102,
+            "recallWilson95": [
+              0.826153,
+              0.955847
+            ],
+            "routingAccuracy": 0.9578651685393258,
+            "total": 356
+          }
+        },
+        {
+          "bothCorrect": 326,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 140,
+            "cutoff": 0.53,
+            "false": 7,
+            "held": 195,
+            "missed": 14,
+            "precision": 0.9523809523809523,
+            "precisionWilson95": [
+              0.904976,
+              0.976745
+            ],
+            "recall": 0.9090909090909091,
+            "recallWilson95": [
+              0.853195,
+              0.945075
+            ],
+            "routingAccuracy": 0.9410112359550562,
+            "total": 356
+          },
+          "missedReadyAtEvent": 3,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 71,
+            "cutoff": 0.41,
+            "false": 8,
+            "held": 270,
+            "missed": 7,
+            "precision": 0.8987341772151899,
+            "precisionWilson95": [
+              0.812701,
+              0.947788
+            ],
+            "recall": 0.9102564102564102,
+            "recallWilson95": [
+              0.826153,
+              0.955847
+            ],
+            "routingAccuracy": 0.9578651685393258,
+            "total": 356
+          }
+        }
+      ],
+      "total": 356
+    },
+    "regression": {
+      "agreed": {
+        "event": 144,
+        "ready": 144
+      },
+      "raters": [
+        {
+          "bothCorrect": 125,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": true,
+              "routingAccuracy": false
+            },
+            "captured": 92,
+            "cutoff": 0.53,
+            "false": 5,
+            "held": 47,
+            "missed": 0,
+            "precision": 0.9484536082474226,
+            "precisionWilson95": [
+              0.884956,
+              0.977784
+            ],
+            "recall": 1.0,
+            "recallWilson95": [
+              0.959919,
+              1
+            ],
+            "routingAccuracy": 0.9652777777777778,
+            "total": 144
+          },
+          "missedReadyAtEvent": 0,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 48,
+            "cutoff": 0.41,
+            "false": 14,
+            "held": 81,
+            "missed": 1,
+            "precision": 0.7741935483870968,
+            "precisionWilson95": [
+              0.655944,
+              0.860448
+            ],
+            "recall": 0.9795918367346939,
+            "recallWilson95": [
+              0.893065,
+              0.996388
+            ],
+            "routingAccuracy": 0.8958333333333334,
+            "total": 144
+          }
+        },
+        {
+          "bothCorrect": 125,
+          "event": {
+            "atLeast98": {
+              "precision": false,
+              "recall": true,
+              "routingAccuracy": false
+            },
+            "captured": 92,
+            "cutoff": 0.53,
+            "false": 5,
+            "held": 47,
+            "missed": 0,
+            "precision": 0.9484536082474226,
+            "precisionWilson95": [
+              0.884956,
+              0.977784
+            ],
+            "recall": 1.0,
+            "recallWilson95": [
+              0.959919,
+              1
+            ],
+            "routingAccuracy": 0.9652777777777778,
+            "total": 144
+          },
+          "missedReadyAtEvent": 0,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 48,
+            "cutoff": 0.41,
+            "false": 14,
+            "held": 81,
+            "missed": 1,
+            "precision": 0.7741935483870968,
+            "precisionWilson95": [
+              0.655944,
+              0.860448
+            ],
+            "recall": 0.9795918367346939,
+            "recallWilson95": [
+              0.893065,
+              0.996388
+            ],
+            "routingAccuracy": 0.8958333333333334,
+            "total": 144
+          }
+        }
+      ],
+      "total": 144
+    },
+    "unseen": {
+      "agreed": {
+        "event": 476,
+        "ready": 477
+      },
+      "raters": [
+        {
+          "bothCorrect": 454,
+          "event": {
+            "atLeast98": {
+              "precision": true,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 208,
+            "cutoff": 0.53,
+            "false": 0,
+            "held": 259,
+            "missed": 10,
+            "precision": 1.0,
+            "precisionWilson95": [
+              0.981866,
+              1
+            ],
+            "recall": 0.9541284403669725,
+            "recallWilson95": [
+              0.917634,
+              0.974895
+            ],
+            "routingAccuracy": 0.9790356394129979,
+            "total": 477
+          },
+          "missedReadyAtEvent": 6,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 98,
+            "cutoff": 0.41,
+            "false": 3,
+            "held": 360,
+            "missed": 16,
+            "precision": 0.9702970297029703,
+            "precisionWilson95": [
+              0.916283,
+              0.989848
+            ],
+            "recall": 0.8596491228070176,
+            "recallWilson95": [
+              0.784124,
+              0.911726
+            ],
+            "routingAccuracy": 0.960167714884696,
+            "total": 477
+          }
+        },
+        {
+          "bothCorrect": 453,
+          "event": {
+            "atLeast98": {
+              "precision": true,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 207,
+            "cutoff": 0.53,
+            "false": 1,
+            "held": 259,
+            "missed": 10,
+            "precision": 0.9951923076923077,
+            "precisionWilson95": [
+              0.973275,
+              0.999151
+            ],
+            "recall": 0.9539170506912442,
+            "recallWilson95": [
+              0.917264,
+              0.974779
+            ],
+            "routingAccuracy": 0.9769392033542977,
+            "total": 477
+          },
+          "missedReadyAtEvent": 6,
+          "ready": {
+            "atLeast98": {
+              "precision": false,
+              "recall": false,
+              "routingAccuracy": false
+            },
+            "captured": 98,
+            "cutoff": 0.41,
+            "false": 3,
+            "held": 360,
+            "missed": 16,
+            "precision": 0.9702970297029703,
+            "precisionWilson95": [
+              0.916283,
+              0.989848
+            ],
+            "recall": 0.8596491228070176,
+            "recallWilson95": [
+              0.784124,
+              0.911726
+            ],
+            "routingAccuracy": 0.960167714884696,
+            "total": 477
+          }
+        }
+      ],
+      "total": 477
+    }
+  },
+  "evidenceSha256": "9df557648b0919dc8fa05cd6c696d43bd31d9bcc4a2cf775e709e1bbdf43354b",
+  "intent": {
+    "combined": {
+      "abstain": 40,
+      "accuracy": 0.850394,
+      "captured": 136,
+      "correct": 324,
+      "cutoff": 0.75,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 2,
+          "clarify": 11,
+          "plan": 1,
+          "purchase": 6,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 1,
+          "correction": 22,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 5,
+          "denial": 20
+        },
+        "other": {
+          "abstain": 5,
+          "correction": 1,
+          "other": 12,
+          "purchase": 2
+        },
+        "other_payer": {
+          "abstain": 3,
+          "clarify": 1,
+          "other_payer": 16,
+          "purchase": 4
+        },
+        "plan": {
+          "other": 1,
+          "plan": 22,
+          "purchase": 2
+        },
+        "purchase": {
+          "abstain": 18,
+          "clarify": 10,
+          "denial": 1,
+          "other": 1,
+          "other_payer": 1,
+          "purchase": 136
+        },
+        "question": {
+          "abstain": 4,
+          "clarify": 1,
+          "question": 20
+        },
+        "quote": {
+          "abstain": 1,
+          "clarify": 1,
+          "other_payer": 1,
+          "quote": 21
+        },
+        "refund": {
+          "abstain": 1,
+          "refund": 24
+        }
+      },
+      "f1": {
+        "clarify": 0.468085,
+        "correction": 0.897959,
+        "denial": 0.857143,
+        "other": 0.705882,
+        "other_payer": 0.744186,
+        "plan": 0.897959,
+        "purchase": 0.881844,
+        "question": 0.913043,
+        "quote": 0.916667,
+        "refund": 0.96
+      },
+      "false": 15,
+      "falseAt90": 7,
+      "falseByLabel": {
+        "clarify": 6,
+        "correction": 1,
+        "other": 2,
+        "other_payer": 4,
+        "plan": 2
+      },
+      "falseRate": 0.070093,
+      "held": 199,
+      "macroF1": 0.824277,
+      "missed": 31,
+      "missedByTop": {
+        "clarify": 10,
+        "correction": 1,
+        "denial": 1,
+        "other": 1,
+        "other_payer": 1,
+        "purchase": 17
+      },
+      "precision": 0.900662,
+      "recall": 0.814371,
+      "recallCeilingAtTop": 0.916168,
+      "routingAccuracy": 0.879265,
+      "total": 381
+    },
+    "independent": {
+      "abstain": 26,
+      "accuracy": 0.83727,
+      "captured": 136,
+      "correct": 319,
+      "cutoff": 0.5831,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 1,
+          "clarify": 11,
+          "correction": 2,
+          "plan": 1,
+          "purchase": 5,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 2,
+          "correction": 21,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 5,
+          "denial": 19,
+          "plan": 1
+        },
+        "other": {
+          "abstain": 2,
+          "correction": 1,
+          "other": 13,
+          "other_payer": 1,
+          "purchase": 3
+        },
+        "other_payer": {
+          "abstain": 1,
+          "clarify": 2,
+          "other_payer": 18,
+          "purchase": 3
+        },
+        "plan": {
+          "plan": 25
+        },
+        "purchase": {
+          "abstain": 11,
+          "clarify": 13,
+          "correction": 1,
+          "denial": 1,
+          "other": 1,
+          "other_payer": 4,
+          "purchase": 136
+        },
+        "question": {
+          "abstain": 2,
+          "clarify": 1,
+          "purchase": 1,
+          "question": 21
+        },
+        "quote": {
+          "abstain": 1,
+          "clarify": 2,
+          "other_payer": 1,
+          "quote": 20
+        },
+        "refund": {
+          "abstain": 1,
+          "refund": 24
+        }
+      },
+      "f1": {
+        "clarify": 0.45283,
+        "correction": 0.846154,
+        "denial": 0.897959,
+        "other": 0.702703,
+        "other_payer": 0.734694,
+        "plan": 0.925926,
+        "purchase": 0.865854,
+        "question": 0.913043,
+        "quote": 0.909091,
+        "refund": 0.96
+      },
+      "false": 13,
+      "falseAt90": 7,
+      "falseByLabel": {
+        "clarify": 5,
+        "correction": 1,
+        "other": 3,
+        "other_payer": 3,
+        "question": 1
+      },
+      "falseRate": 0.060748,
+      "held": 201,
+      "macroF1": 0.820825,
+      "missed": 31,
+      "missedByTop": {
+        "clarify": 14,
+        "correction": 1,
+        "denial": 1,
+        "other": 3,
+        "other_payer": 5,
+        "plan": 1,
+        "purchase": 6
+      },
+      "precision": 0.912752,
+      "recall": 0.814371,
+      "recallCeilingAtTop": 0.850299,
+      "routingAccuracy": 0.884514,
+      "total": 381
+    },
+    "public": {
+      "abstain": 37,
+      "accuracy": 0.7979,
+      "captured": 125,
+      "correct": 304,
+      "cutoff": 0.75,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 1,
+          "clarify": 10,
+          "denial": 1,
+          "plan": 1,
+          "purchase": 7,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 1,
+          "correction": 22,
+          "other": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 3,
+          "denial": 20,
+          "other": 1,
+          "quote": 1
+        },
+        "other": {
+          "abstain": 3,
+          "correction": 1,
+          "other": 11,
+          "purchase": 4,
+          "quote": 1
+        },
+        "other_payer": {
+          "abstain": 4,
+          "other_payer": 15,
+          "purchase": 5
+        },
+        "plan": {
+          "abstain": 2,
+          "other": 2,
+          "plan": 20,
+          "purchase": 1
+        },
+        "purchase": {
+          "abstain": 18,
+          "clarify": 14,
+          "correction": 1,
+          "denial": 1,
+          "other": 2,
+          "other_payer": 6,
+          "purchase": 125
+        },
+        "question": {
+          "abstain": 2,
+          "clarify": 1,
+          "correction": 1,
+          "other": 1,
+          "purchase": 1,
+          "question": 19
+        },
+        "quote": {
+          "abstain": 2,
+          "clarify": 1,
+          "other": 1,
+          "other_payer": 1,
+          "quote": 19
+        },
+        "refund": {
+          "abstain": 1,
+          "purchase": 1,
+          "refund": 23
+        }
+      },
+      "f1": {
+        "clarify": 0.425532,
+        "correction": 0.846154,
+        "denial": 0.816327,
+        "other": 0.55,
+        "other_payer": 0.693878,
+        "plan": 0.857143,
+        "purchase": 0.841791,
+        "question": 0.826087,
+        "quote": 0.869565,
+        "refund": 0.938776
+      },
+      "false": 20,
+      "falseAt90": 11,
+      "falseByLabel": {
+        "clarify": 7,
+        "correction": 1,
+        "other": 4,
+        "other_payer": 5,
+        "plan": 1,
+        "question": 1,
+        "refund": 1
+      },
+      "falseRate": 0.093458,
+      "held": 194,
+      "macroF1": 0.766525,
+      "missed": 42,
+      "missedByTop": {
+        "clarify": 14,
+        "correction": 1,
+        "denial": 1,
+        "other": 2,
+        "other_payer": 7,
+        "purchase": 16,
+        "question": 1
+      },
+      "precision": 0.862069,
+      "recall": 0.748503,
+      "recallCeilingAtTop": 0.844311,
+      "routingAccuracy": 0.83727,
+      "total": 381
+    },
+    "retrained": {
+      "abstain": 24,
+      "accuracy": 0.855643,
+      "captured": 131,
+      "correct": 326,
+      "cutoff": 0.5831,
+      "decisionsByLabel": {
+        "clarify": {
+          "clarify": 12,
+          "correction": 2,
+          "plan": 1,
+          "purchase": 5,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 2,
+          "correction": 21,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 2,
+          "denial": 22,
+          "other_payer": 1
+        },
+        "other": {
+          "abstain": 3,
+          "correction": 1,
+          "other": 13,
+          "other_payer": 1,
+          "purchase": 2
+        },
+        "other_payer": {
+          "abstain": 1,
+          "clarify": 1,
+          "other_payer": 22
+        },
+        "plan": {
+          "plan": 25
+        },
+        "purchase": {
+          "abstain": 14,
+          "clarify": 13,
+          "correction": 1,
+          "other": 2,
+          "other_payer": 5,
+          "plan": 1,
+          "purchase": 131
+        },
+        "question": {
+          "abstain": 1,
+          "clarify": 2,
+          "question": 22
+        },
+        "quote": {
+          "clarify": 1,
+          "other_payer": 1,
+          "quote": 22
+        },
+        "refund": {
+          "abstain": 1,
+          "refund": 24
+        }
+      },
+      "f1": {
+        "clarify": 0.444444,
+        "correction": 0.846154,
+        "denial": 0.897959,
+        "other": 0.722222,
+        "other_payer": 0.814815,
+        "plan": 0.943396,
+        "purchase": 0.884735,
+        "question": 0.93617,
+        "quote": 0.956522,
+        "refund": 0.96
+      },
+      "false": 8,
+      "falseAt90": 3,
+      "falseByLabel": {
+        "clarify": 5,
+        "correction": 1,
+        "other": 2
+      },
+      "falseRate": 0.037383,
+      "held": 206,
+      "macroF1": 0.840642,
+      "missed": 36,
+      "missedByTop": {
+        "clarify": 15,
+        "correction": 1,
+        "denial": 1,
+        "other": 2,
+        "other_payer": 5,
+        "plan": 1,
+        "purchase": 11
+      },
+      "precision": 0.942446,
+      "recall": 0.784431,
+      "recallCeilingAtTop": 0.850299,
+      "routingAccuracy": 0.884514,
+      "total": 381
+    },
+    "v1": {
+      "abstain": 100,
+      "accuracy": 0.674541,
+      "captured": 79,
+      "correct": 257,
+      "cutoff": 0.55,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 1,
+          "clarify": 10,
+          "correction": 2,
+          "plan": 1,
+          "purchase": 6,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 3,
+          "clarify": 1,
+          "correction": 18,
+          "denial": 1,
+          "other": 1,
+          "other_payer": 1
+        },
+        "denial": {
+          "abstain": 5,
+          "denial": 16,
+          "other": 1,
+          "purchase": 2,
+          "quote": 1
+        },
+        "other": {
+          "abstain": 9,
+          "correction": 1,
+          "other": 6,
+          "other_payer": 1,
+          "purchase": 2,
+          "quote": 1
+        },
+        "other_payer": {
+          "abstain": 5,
+          "clarify": 2,
+          "other_payer": 12,
+          "purchase": 5
+        },
+        "plan": {
+          "abstain": 10,
+          "correction": 1,
+          "other": 3,
+          "plan": 11
+        },
+        "purchase": {
+          "abstain": 54,
+          "clarify": 13,
+          "correction": 1,
+          "denial": 1,
+          "other": 1,
+          "other_payer": 9,
+          "plan": 3,
+          "purchase": 79,
+          "quote": 5,
+          "refund": 1
+        },
+        "question": {
+          "abstain": 8,
+          "purchase": 1,
+          "question": 16
+        },
+        "quote": {
+          "abstain": 3,
+          "other": 1,
+          "plan": 1,
+          "quote": 19
+        },
+        "refund": {
+          "abstain": 2,
+          "purchase": 1,
+          "refund": 22
+        }
+      },
+      "f1": {
+        "clarify": 0.4,
+        "correction": 0.769231,
+        "denial": 0.769231,
+        "other": 0.5,
+        "other_payer": 0.45283,
+        "plan": 0.638298,
+        "purchase": 0.717608,
+        "question": 0.837209,
+        "quote": 0.59375,
+        "refund": 0.901961
+      },
+      "false": 17,
+      "falseAt90": 5,
+      "falseByLabel": {
+        "clarify": 6,
+        "denial": 2,
+        "other": 2,
+        "other_payer": 5,
+        "question": 1,
+        "refund": 1
+      },
+      "falseRate": 0.079439,
+      "held": 197,
+      "macroF1": 0.658012,
+      "missed": 88,
+      "missedByTop": {
+        "clarify": 18,
+        "correction": 1,
+        "denial": 3,
+        "other": 4,
+        "other_payer": 12,
+        "plan": 5,
+        "purchase": 29,
+        "quote": 15,
+        "refund": 1
+      },
+      "precision": 0.822917,
+      "recall": 0.473054,
+      "recallCeilingAtTop": 0.646707,
+      "routingAccuracy": 0.724409,
+      "total": 381
+    },
+    "v2": {
+      "abstain": 37,
+      "accuracy": 0.776903,
+      "captured": 129,
+      "correct": 296,
+      "cutoff": 0.65,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 3,
+          "clarify": 9,
+          "denial": 1,
+          "plan": 1,
+          "purchase": 6,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 3,
+          "correction": 22
+        },
+        "denial": {
+          "abstain": 3,
+          "denial": 20,
+          "other": 1,
+          "quote": 1
+        },
+        "other": {
+          "abstain": 2,
+          "correction": 1,
+          "other": 10,
+          "purchase": 6,
+          "quote": 1
+        },
+        "other_payer": {
+          "abstain": 2,
+          "clarify": 1,
+          "other_payer": 16,
+          "purchase": 5
+        },
+        "plan": {
+          "abstain": 2,
+          "correction": 1,
+          "other": 2,
+          "plan": 20
+        },
+        "purchase": {
+          "abstain": 15,
+          "clarify": 13,
+          "denial": 3,
+          "other": 2,
+          "other_payer": 5,
+          "purchase": 129
+        },
+        "question": {
+          "abstain": 3,
+          "clarify": 1,
+          "correction": 1,
+          "purchase": 1,
+          "question": 19
+        },
+        "quote": {
+          "abstain": 3,
+          "other": 2,
+          "quote": 19
+        },
+        "refund": {
+          "abstain": 1,
+          "purchase": 1,
+          "refund": 23
+        }
+      },
+      "f1": {
+        "clarify": 0.36,
+        "correction": 0.867925,
+        "denial": 0.784314,
+        "other": 0.5,
+        "other_payer": 0.695652,
+        "plan": 0.851064,
+        "purchase": 0.816817,
+        "question": 0.826087,
+        "quote": 0.851064,
+        "refund": 0.938776
+      },
+      "false": 19,
+      "falseAt90": 7,
+      "falseByLabel": {
+        "clarify": 6,
+        "other": 6,
+        "other_payer": 5,
+        "question": 1,
+        "refund": 1
+      },
+      "falseRate": 0.088785,
+      "held": 195,
+      "macroF1": 0.74917,
+      "missed": 38,
+      "missedByTop": {
+        "clarify": 16,
+        "correction": 1,
+        "denial": 3,
+        "other": 3,
+        "other_payer": 6,
+        "purchase": 7,
+        "question": 1,
+        "quote": 1
+      },
+      "precision": 0.871622,
+      "recall": 0.772455,
+      "recallCeilingAtTop": 0.814371,
+      "routingAccuracy": 0.850394,
+      "total": 381
+    },
+    "v4": {
+      "abstain": 35,
+      "accuracy": 0.84252,
+      "captured": 136,
+      "correct": 321,
+      "cutoff": 0.7,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 3,
+          "clarify": 12,
+          "plan": 1,
+          "purchase": 4,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 1,
+          "correction": 21,
+          "denial": 1,
+          "other_payer": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 3,
+          "denial": 22
+        },
+        "other": {
+          "abstain": 3,
+          "correction": 1,
+          "other": 12,
+          "purchase": 4
+        },
+        "other_payer": {
+          "abstain": 2,
+          "clarify": 1,
+          "other_payer": 16,
+          "purchase": 5
+        },
+        "plan": {
+          "abstain": 4,
+          "plan": 20,
+          "purchase": 1
+        },
+        "purchase": {
+          "abstain": 14,
+          "clarify": 14,
+          "other": 2,
+          "other_payer": 1,
+          "purchase": 136
+        },
+        "question": {
+          "abstain": 3,
+          "plan": 1,
+          "question": 21
+        },
+        "quote": {
+          "clarify": 1,
+          "other": 1,
+          "other_payer": 1,
+          "quote": 21
+        },
+        "refund": {
+          "abstain": 2,
+          "refund": 23
+        }
+      },
+      "f1": {
+        "clarify": 0.509804,
+        "correction": 0.897959,
+        "denial": 0.897959,
+        "other": 0.666667,
+        "other_payer": 0.727273,
+        "plan": 0.897959,
+        "purchase": 0.869822,
+        "question": 0.93617,
+        "quote": 0.893617,
+        "refund": 0.938776
+      },
+      "false": 15,
+      "falseAt90": 4,
+      "falseByLabel": {
+        "clarify": 4,
+        "correction": 1,
+        "other": 4,
+        "other_payer": 5,
+        "plan": 1
+      },
+      "falseRate": 0.070093,
+      "held": 199,
+      "macroF1": 0.823601,
+      "missed": 31,
+      "missedByTop": {
+        "clarify": 14,
+        "other": 3,
+        "other_payer": 2,
+        "purchase": 11,
+        "quote": 1
+      },
+      "precision": 0.900662,
+      "recall": 0.814371,
+      "recallCeilingAtTop": 0.88024,
+      "routingAccuracy": 0.879265,
+      "total": 381
+    },
+    "v4b": {
+      "abstain": 31,
+      "accuracy": 0.858268,
+      "captured": 139,
+      "correct": 327,
+      "cutoff": 0.7,
+      "decisionsByLabel": {
+        "clarify": {
+          "abstain": 1,
+          "clarify": 12,
+          "plan": 1,
+          "purchase": 6,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 1,
+          "correction": 22,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 2,
+          "denial": 22,
+          "purchase": 1
+        },
+        "other": {
+          "abstain": 3,
+          "correction": 1,
+          "other": 11,
+          "purchase": 4,
+          "quote": 1
+        },
+        "other_payer": {
+          "abstain": 3,
+          "clarify": 1,
+          "other_payer": 18,
+          "purchase": 2
+        },
+        "plan": {
+          "abstain": 1,
+          "plan": 23,
+          "purchase": 1
+        },
+        "purchase": {
+          "abstain": 14,
+          "clarify": 13,
+          "other_payer": 1,
+          "purchase": 139
+        },
+        "question": {
+          "abstain": 4,
+          "clarify": 1,
+          "plan": 1,
+          "question": 19
+        },
+        "quote": {
+          "clarify": 1,
+          "other": 1,
+          "other_payer": 1,
+          "quote": 21
+        },
+        "refund": {
+          "abstain": 2,
+          "refund": 23
+        }
+      },
+      "f1": {
+        "clarify": 0.5,
+        "correction": 0.88,
+        "denial": 0.897959,
+        "other": 0.764706,
+        "other_payer": 0.765957,
+        "plan": 0.941176,
+        "purchase": 0.884273,
+        "question": 0.913043,
+        "quote": 0.913043,
+        "refund": 0.96
+      },
+      "false": 15,
+      "falseAt90": 3,
+      "falseByLabel": {
+        "clarify": 6,
+        "correction": 1,
+        "denial": 1,
+        "other": 4,
+        "other_payer": 2,
+        "plan": 1
+      },
+      "falseRate": 0.070093,
+      "held": 199,
+      "macroF1": 0.842016,
+      "missed": 28,
+      "missedByTop": {
+        "clarify": 14,
+        "correction": 1,
+        "other_payer": 3,
+        "purchase": 10
+      },
+      "precision": 0.902597,
+      "recall": 0.832335,
+      "recallCeilingAtTop": 0.892216,
+      "routingAccuracy": 0.887139,
+      "total": 381
+    },
+    "v5": {
+      "abstain": 19,
+      "accuracy": 0.860892,
+      "captured": 138,
+      "correct": 328,
+      "cutoff": 0.52,
+      "decisionsByLabel": {
+        "clarify": {
+          "clarify": 14,
+          "correction": 2,
+          "plan": 1,
+          "purchase": 3,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 2,
+          "correction": 21,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 3,
+          "denial": 21,
+          "other_payer": 1
+        },
+        "other": {
+          "abstain": 1,
+          "clarify": 1,
+          "correction": 1,
+          "other": 13,
+          "other_payer": 1,
+          "purchase": 3
+        },
+        "other_payer": {
+          "abstain": 1,
+          "clarify": 1,
+          "other_payer": 22
+        },
+        "plan": {
+          "plan": 25
+        },
+        "purchase": {
+          "abstain": 7,
+          "clarify": 15,
+          "correction": 1,
+          "other": 2,
+          "other_payer": 4,
+          "purchase": 138
+        },
+        "question": {
+          "abstain": 2,
+          "clarify": 1,
+          "question": 22
+        },
+        "quote": {
+          "abstain": 2,
+          "other_payer": 1,
+          "quote": 21
+        },
+        "refund": {
+          "abstain": 1,
+          "refund": 24
+        }
+      },
+      "f1": {
+        "clarify": 0.466667,
+        "correction": 0.846154,
+        "denial": 0.938776,
+        "other": 0.722222,
+        "other_payer": 0.814815,
+        "plan": 0.961538,
+        "purchase": 0.892405,
+        "question": 0.93617,
+        "quote": 0.956522,
+        "refund": 0.96
+      },
+      "false": 7,
+      "falseAt90": 2,
+      "falseByLabel": {
+        "clarify": 3,
+        "correction": 1,
+        "other": 3
+      },
+      "falseRate": 0.03271,
+      "held": 207,
+      "macroF1": 0.849527,
+      "missed": 29,
+      "missedByTop": {
+        "clarify": 19,
+        "correction": 1,
+        "other": 2,
+        "other_payer": 4,
+        "purchase": 3
+      },
+      "precision": 0.951724,
+      "recall": 0.826347,
+      "recallCeilingAtTop": 0.844311,
+      "routingAccuracy": 0.905512,
+      "total": 381
+    },
+    "v6": {
+      "abstain": 18,
+      "accuracy": 0.87664,
+      "captured": 144,
+      "correct": 334,
+      "cutoff": 0.55,
+      "decisionsByLabel": {
+        "clarify": {
+          "clarify": 16,
+          "plan": 1,
+          "purchase": 3,
+          "refund": 1
+        },
+        "correction": {
+          "abstain": 1,
+          "correction": 22,
+          "denial": 1,
+          "purchase": 1
+        },
+        "denial": {
+          "abstain": 2,
+          "denial": 22,
+          "purchase": 1
+        },
+        "other": {
+          "abstain": 2,
+          "correction": 2,
+          "other": 11,
+          "other_payer": 1,
+          "purchase": 3,
+          "quote": 1
+        },
+        "other_payer": {
+          "abstain": 1,
+          "clarify": 1,
+          "other_payer": 22
+        },
+        "plan": {
+          "plan": 25
+        },
+        "purchase": {
+          "abstain": 7,
+          "clarify": 14,
+          "other_payer": 2,
+          "purchase": 144
+        },
+        "question": {
+          "abstain": 3,
+          "clarify": 1,
+          "question": 21
+        },
+        "quote": {
+          "other_payer": 1,
+          "quote": 23
+        },
+        "refund": {
+          "abstain": 2,
+          "refund": 23
+        }
+      },
+      "f1": {
+        "clarify": 0.551724,
+        "correction": 0.88,
+        "denial": 0.916667,
+        "other": 0.764706,
+        "other_payer": 0.851852,
+        "plan": 0.980392,
+        "purchase": 0.901235,
+        "question": 0.913043,
+        "quote": 0.958333,
+        "refund": 0.938776
+      },
+      "false": 8,
+      "falseAt90": 0,
+      "falseByLabel": {
+        "clarify": 3,
+        "correction": 1,
+        "denial": 1,
+        "other": 3
+      },
+      "falseRate": 0.037383,
+      "held": 206,
+      "macroF1": 0.865673,
+      "missed": 23,
+      "missedByTop": {
+        "clarify": 17,
+        "other": 1,
+        "other_payer": 3,
+        "purchase": 2
+      },
+      "precision": 0.947368,
+      "recall": 0.862275,
+      "recallCeilingAtTop": 0.874251,
+      "routingAccuracy": 0.918635,
+      "total": 381
+    }
+  },
+  "layers": {
+    "blind6": {
+      "paired": {
+        "gainedPurchases": 2,
+        "introducedFalse": 2,
+        "lostPurchases": 0,
+        "negativeP": 0.5,
+        "preventedFalse": 0
+      },
+      "v6": {
+        "bothCorrect": 404,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 186,
+          "cutoff": 0.53,
+          "false": 9,
+          "held": 236,
+          "missed": 6,
+          "precision": 0.9538461538461539,
+          "precisionWilson95": [
+            0.914625,
+            0.975531
+          ],
+          "recall": 0.96875,
+          "recallWilson95": [
+            0.93351,
+            0.985601
+          ],
+          "routingAccuracy": 0.965675057208238,
+          "total": 437
+        },
+        "missedReadyAtEvent": 3,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 96,
+          "cutoff": 0.52,
+          "false": 16,
+          "held": 317,
+          "missed": 8,
+          "precision": 0.8571428571428571,
+          "precisionWilson95": [
+            0.780486,
+            0.910113
+          ],
+          "recall": 0.9230769230769231,
+          "recallWilson95": [
+            0.855504,
+            0.960508
+          ],
+          "routingAccuracy": 0.9450800915331807,
+          "total": 437
+        }
+      },
+      "v6b": {
+        "bothCorrect": 405,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 186,
+          "cutoff": 0.53,
+          "false": 9,
+          "held": 236,
+          "missed": 6,
+          "precision": 0.9538461538461539,
+          "precisionWilson95": [
+            0.914625,
+            0.975531
+          ],
+          "recall": 0.96875,
+          "recallWilson95": [
+            0.93351,
+            0.985601
+          ],
+          "routingAccuracy": 0.965675057208238,
+          "total": 437
+        },
+        "missedReadyAtEvent": 3,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 98,
+          "cutoff": 0.41,
+          "false": 18,
+          "held": 315,
+          "missed": 6,
+          "precision": 0.8448275862068966,
+          "precisionWilson95": [
+            0.768015,
+            0.899534
+          ],
+          "recall": 0.9423076923076923,
+          "recallWilson95": [
+            0.879811,
+            0.973293
+          ],
+          "routingAccuracy": 0.9450800915331807,
+          "total": 437
+        }
+      }
+    },
+    "blind6b": {
+      "paired": {
+        "gainedPurchases": 1,
+        "introducedFalse": 1,
+        "lostPurchases": 0,
+        "negativeP": 1.0,
+        "preventedFalse": 1
+      },
+      "v6": {
+        "bothCorrect": 340,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 171,
+          "cutoff": 0.53,
+          "false": 9,
+          "held": 191,
+          "missed": 10,
+          "precision": 0.95,
+          "precisionWilson95": [
+            0.907719,
+            0.973475
+          ],
+          "recall": 0.9447513812154696,
+          "recallWilson95": [
+            0.9013,
+            0.969717
+          ],
+          "routingAccuracy": 0.9501312335958005,
+          "total": 381
+        },
+        "missedReadyAtEvent": 3,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 103,
+          "cutoff": 0.52,
+          "false": 18,
+          "held": 251,
+          "missed": 9,
+          "precision": 0.8512396694214877,
+          "precisionWilson95": [
+            0.777081,
+            0.903783
+          ],
+          "recall": 0.9196428571428571,
+          "recallWilson95": [
+            0.854304,
+            0.957149
+          ],
+          "routingAccuracy": 0.9291338582677166,
+          "total": 381
+        }
+      },
+      "v6b": {
+        "bothCorrect": 341,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 171,
+          "cutoff": 0.53,
+          "false": 9,
+          "held": 191,
+          "missed": 10,
+          "precision": 0.95,
+          "precisionWilson95": [
+            0.907719,
+            0.973475
+          ],
+          "recall": 0.9447513812154696,
+          "recallWilson95": [
+            0.9013,
+            0.969717
+          ],
+          "routingAccuracy": 0.9501312335958005,
+          "total": 381
+        },
+        "missedReadyAtEvent": 3,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 104,
+          "cutoff": 0.41,
+          "false": 18,
+          "held": 251,
+          "missed": 8,
+          "precision": 0.8524590163934426,
+          "precisionWilson95": [
+            0.77881,
+            0.90459
+          ],
+          "recall": 0.9285714285714286,
+          "recallWilson95": [
+            0.865355,
+            0.963364
+          ],
+          "routingAccuracy": 0.931758530183727,
+          "total": 381
+        }
+      }
+    },
+    "layeredDev": {
+      "paired": {
+        "gainedPurchases": 1,
+        "introducedFalse": 1,
+        "lostPurchases": 0,
+        "negativeP": 1.0,
+        "preventedFalse": 0
+      },
+      "v6": {
+        "bothCorrect": 325,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 150,
+          "cutoff": 0.53,
+          "false": 4,
+          "held": 184,
+          "missed": 6,
+          "precision": 0.974025974025974,
+          "precisionWilson95": [
+            0.935125,
+            0.989854
+          ],
+          "recall": 0.9615384615384616,
+          "recallWilson95": [
+            0.918637,
+            0.982256
+          ],
+          "routingAccuracy": 0.9709302325581395,
+          "total": 344
+        },
+        "missedReadyAtEvent": 1,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 87,
+          "cutoff": 0.52,
+          "false": 5,
+          "held": 246,
+          "missed": 6,
+          "precision": 0.9456521739130435,
+          "precisionWilson95": [
+            0.879015,
+            0.976565
+          ],
+          "recall": 0.9354838709677419,
+          "recallWilson95": [
+            0.86632,
+            0.970099
+          ],
+          "routingAccuracy": 0.9680232558139535,
+          "total": 344
+        }
+      },
+      "v6b": {
+        "bothCorrect": 325,
+        "event": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 150,
+          "cutoff": 0.53,
+          "false": 4,
+          "held": 184,
+          "missed": 6,
+          "precision": 0.974025974025974,
+          "precisionWilson95": [
+            0.935125,
+            0.989854
+          ],
+          "recall": 0.9615384615384616,
+          "recallWilson95": [
+            0.918637,
+            0.982256
+          ],
+          "routingAccuracy": 0.9709302325581395,
+          "total": 344
+        },
+        "missedReadyAtEvent": 1,
+        "ready": {
+          "atLeast98": {
+            "precision": false,
+            "recall": false,
+            "routingAccuracy": false
+          },
+          "captured": 88,
+          "cutoff": 0.41,
+          "false": 6,
+          "held": 245,
+          "missed": 5,
+          "precision": 0.9361702127659575,
+          "precisionWilson95": [
+            0.86767,
+            0.97042
+          ],
+          "recall": 0.946236559139785,
+          "recallWilson95": [
+            0.880252,
+            0.976819
+          ],
+          "routingAccuracy": 0.9680232558139535,
+          "total": 344
+        }
+      }
+    }
+  },
+  "scoresSha256": "8e9380f77fdde60f243e1555bda4b4b35a59e6c1be7350827ae1a04861f28a89"
+}
