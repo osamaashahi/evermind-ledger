@@ -222,6 +222,41 @@ final class PurchaseFlowTests: XCTestCase {
         answer("USD 378.00")
     }
 
+    func testOnDeviceSuggestionWaitsForConfirmationAndFirstCurrency() {
+        start(manual: false)
+        let message = "Just spent 4.75 on a latte."
+        post(message, expecting: "Review")
+
+        // The first unresolved message loads the bundled model. A fast device
+        // can finish before XCTest sees the progress indicator.
+        let suggestion = app.staticTexts["modelSuggested"]
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 60), "Expected an on-device suggestion")
+        checkDraftTotal("4.75")
+        checkSpentToday("0")
+        XCTAssertFalse(app.buttons["currencySuggestion"].exists)
+        XCTAssertFalse(app.buttons["saved-latte"].exists)
+        XCTAssertTrue(app.buttons["dismissMessage"].exists)
+        capture("17 On-device suggestion before confirmation")
+
+        tap(app.buttons["editDraft"])
+        let item = app.textFields["reviewItem"]
+        XCTAssertTrue(item.waitForExistence(timeout: 25))
+        XCTAssertEqual(item.value as? String, "latte")
+        XCTAssertEqual(app.textFields["reviewAmount"].value as? String, "4.75")
+        tap(app.buttons["Cancel"])
+        checkSpentToday("0")
+
+        tap(app.buttons["confirmDraft"])
+        tap(app.buttons["currencySuggestion"])
+        checkSpentToday("USD 4.75")
+        XCTAssertFalse(suggestion.exists)
+        XCTAssertFalse(app.buttons["confirmDraft"].exists)
+        tap(app.buttons["saved-latte"])
+        let source = app.staticTexts["sourceMessage"]
+        XCTAssertTrue(source.waitForExistence(timeout: 25))
+        XCTAssertEqual(source.label, message)
+    }
+
     func testEditOneDraftPriceAndUndoOneExpense() {
         start(manual: false)
         post("Bought milk for 220 and bread for 150", expecting: "Review")

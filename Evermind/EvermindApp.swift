@@ -3,7 +3,8 @@ import UIKit
 
 @main
 struct EvermindApp: App {
-    @State private var ledger = LedgerSession()
+    private static let model = V13Runtime()
+    @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30))
 
     var body: some Scene {
         WindowGroup {
@@ -13,7 +14,13 @@ struct EvermindApp: App {
                 .task { await ledger.load() }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIApplication.protectedDataWillBecomeUnavailableNotification
-                )) { _ in ledger.lock() }
+                )) { _ in
+                    ledger.lock()
+                    Task { await Self.model.unload() }
+                }
+                .onReceive(NotificationCenter.default.publisher(
+                    for: UIApplication.didReceiveMemoryWarningNotification
+                )) { _ in Task { await Self.model.unload() } }
                 .onReceive(NotificationCenter.default.publisher(
                     for: UIApplication.protectedDataDidBecomeAvailableNotification
                 )) { _ in Task { await ledger.load() } }

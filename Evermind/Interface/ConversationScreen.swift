@@ -116,6 +116,9 @@ struct ConversationScreen: View {
                     awaitingAnswer = current.messages.last?.query == nil ? nil : id
                     scrollToEnd(proxy)
                 }
+                .onChange(of: current.messages.last?.suggestionAttempt) { old, new in
+                    if old != nil, new == nil, !typing, sheet == nil { scrollToEnd(proxy) }
+                }
                 .onChange(of: typing) { _, value in if value { scrollToEnd(proxy) } }
                 .onChange(of: current.pending.map(\.id)) { old, new in
                     guard current.currency == nil, new.contains(where: { !old.contains($0) }) else { return }
@@ -231,6 +234,11 @@ struct ConversationScreen: View {
         }
         for part in new.waitingForPrice where !waiting.contains(part.id) {
             notes.append("\(part.item) still needs a price.")
+        }
+        if let last = new.messages.last, last.state == .review, last.suggestionAttempt == nil,
+           old.messages.last?.id == last.id, old.messages.last?.suggestionAttempt != nil,
+           sheet == nil, !manual {
+            notes.append(last.proposal != nil ? "Expense ready for review." : "Enter the expense details manually.")
         }
         if !notes.isEmpty {
             UIAccessibility.post(notification: .announcement, argument: notes.joined(separator: " "))

@@ -265,7 +265,7 @@ extension LedgerStore {
             UPDATE chat_messages SET state=?,attempt=?,query=?,suggestion_attempt=NULL,v13_prediction=NULL WHERE id=?
             """,
             [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null,
-                              try query.map(Self.json) ?? .null, .id(id)])
+             try query.map(Self.json) ?? .null, .id(id)])
     }
 
     private static func json<T: Encodable>(_ value: T) throws -> SQLValue {

@@ -91,6 +91,22 @@ struct ChatTurn: View {
                         dismissButton
                     }
                 }
+            } else if message.suggestionAttempt != nil {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 10) {
+                        ProgressView().controlSize(.small).accessibilityHidden(true)
+                        Text("Checking this expense on your device…")
+                            .font(.headline)
+                            .accessibilityIdentifier("checkingExpense")
+                    }
+                    Text("You’ll review it before anything is saved.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    actions {
+                        Button("Enter manually") { present(.review(message)) }
+                            .fontWeight(.semibold).accessibilityIdentifier("manualWhileChecking")
+                        dismissButton
+                    }
+                }
             } else if let proposal = message.proposal {
                 ExpenseDraftCard(proposal: proposal, today: today,
                                  confirm: { change(.confirmProposal(proposal)) },

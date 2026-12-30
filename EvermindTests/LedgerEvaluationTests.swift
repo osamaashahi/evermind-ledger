@@ -83,15 +83,28 @@ private struct RoutingComparison {
 final class LedgerEvaluationTests: XCTestCase {
     private let day = "2026-02-01"
 
-    /// Exercise the shipping session separately from all interpreter experiments.
+    /// Keep the parser-only pilot as the control for the bundled model.
+    @MainActor
+    func testConfirmationFirstConversation() async throws {
+        try await replayConfirmation(suggestionModel: nil)
+    }
+
+    #if canImport(JavaScriptCore)
+    @MainActor
+    func testV13ConfirmationFirstConversation() async throws {
+        try await replayConfirmation(suggestionModel: V13Runtime())
+    }
+    #endif
+
     /// Simulate tapping the visible confirmation even on a wrong suggestion to
     /// catch any unsafe proposal. Never use a reference label to choose an action.
     @MainActor
-    func testConfirmationFirstConversation() async throws {
+    private func replayConfirmation(suggestionModel: (any SuggestionModel)?) async throws {
         var counts: [Outcome: Int] = [:]
-        var drafts = 0
+        var drafts = 0, modelDrafts = 0
         for example in ExpenseExample.all {
-            let outcome = try await withSettledMessage(example, mode: nil) { session, baseline, sent, message, _, _ in
+            let outcome = try await withSettledMessage(example, mode: nil, suggestionModel: suggestionModel) {
+                session, baseline, sent, message, _, _ in
                 if message.state == .posted {
                     guard case .entries = ConversationParser.parse(message.input, known: baseline.knownNames)
                     else { return Outcome.falsePost }
@@ -102,6 +115,7 @@ final class LedgerEvaluationTests: XCTestCase {
                 }
                 if let proposal = message.proposal {
                     drafts += 1
+                    if proposal.modelSuggested { modelDrafts += 1 }
                     try await session.apply(.confirmProposal(proposal))
                 }
                 let final = try XCTUnwrap(session.snapshot)
@@ -118,22 +132,33 @@ final class LedgerEvaluationTests: XCTestCase {
             }
         }
         let report = Outcome.allCases.map { "\($0.rawValue)=\(counts[$0, default: 0])" }.joined(separator: " ")
-        print("Confirmation pilot messages=\(ExpenseExample.all.count) drafts=\(drafts) \(report)")
         XCTAssertEqual(ExpenseExample.all.count, 144)
-        XCTAssertGreaterThanOrEqual(counts[.exactEntry, default: 0], 60)
+        if suggestionModel == nil {
+            print("Confirmation pilot messages=\(ExpenseExample.all.count) drafts=\(drafts) \(report)")
+            XCTAssertGreaterThanOrEqual(counts[.exactEntry, default: 0], 60)
+            XCTAssertEqual(modelDrafts, 0)
+        } else {
+            print("V13 confirmation messages=\(ExpenseExample.all.count) drafts=\(drafts) modelDrafts=\(modelDrafts) \(report)")
+            XCTAssertGreaterThanOrEqual(counts[.exactEntry, default: 0], 64)
+            XCTAssertGreaterThan(modelDrafts, 0)
+        }
         XCTAssertEqual(counts[.correctAnswer], 13)
         XCTAssertEqual(counts[.number], 3)
+    }
+
+    private func labeledNonPurchases() throws -> [IntentAssets.Fixture] {
+        let previous = try IntentAssets.fixtures().filter { !$0.id.hasPrefix("R") }
+        let fresh = try IntentAssets.fixtures("IntentV2Parity").filter { $0.id.hasPrefix("B") }
+        XCTAssertEqual(previous.count + fresh.count, 1335)
+        return (previous + fresh).filter { $0.expected != "purchase" }
     }
 
     /// These fixtures carry intent labels only. A purchase label cannot
     /// certify individual item names, dates or amounts.
     func testNoExpenseDraftOnPreviouslyLabeledNonPurchases() throws {
-        let previous = try IntentAssets.fixtures().filter { !$0.id.hasPrefix("R") }
-        let fresh = try IntentAssets.fixtures("IntentV2Parity").filter { $0.id.hasPrefix("B") }
-        XCTAssertEqual(previous.count + fresh.count, 1335)
         let format = AmountFormat(locale: Locale(identifier: "en_US"))
         let currency = LedgerCurrency(code: "USD", scale: 2)
-        for row in previous + fresh where row.expected != "purchase" {
+        for row in try labeledNonPurchases() {
             let input = ChatInput(text: row.text, day: day, format: format, currency: currency)
             let message = ChatMessage(input: input, currency: currency, state: .review, attempt: nil, query: nil)
             XCTAssertNil(message.proposal, row.id)
@@ -142,6 +167,31 @@ final class LedgerEvaluationTests: XCTestCase {
             }
         }
     }
+
+    #if canImport(JavaScriptCore)
+    func testV13NoExpenseDraftOnPreviouslyLabeledNonPurchases() async throws {
+        let model = V13Runtime()
+        let rows = try labeledNonPurchases()
+        let format = AmountFormat(locale: Locale(identifier: "en_US"))
+        let currency = LedgerCurrency(code: "USD", scale: 2)
+        var eligible = 0, modelDrafts = 0
+        for row in rows {
+            let input = ChatInput(text: row.text, day: day, format: format, currency: currency)
+            guard V13Prediction.canSuggest(input) else { continue }
+            eligible += 1
+            // Invoke the runtime directly so an inference failure cannot pass as a safe refusal.
+            let prediction = try await model.predict(input.text)
+            let message = ChatMessage(input: input, currency: currency, state: .review, attempt: nil,
+                                      query: nil, prediction: prediction)
+            if message.proposal?.modelSuggested == true {
+                modelDrafts += 1
+                XCTFail("Unexpected V13 expense draft for \(row.id) (\(row.expected)): \(row.text)")
+            }
+        }
+        print("V13 nonPurchases=\(rows.count) eligible=\(eligible) modelDrafts=\(modelDrafts)")
+        XCTAssertGreaterThan(eligible, 0)
+    }
+    #endif
 
     @MainActor
     func testOfflineLedger() async throws {
@@ -301,6 +351,7 @@ final class LedgerEvaluationTests: XCTestCase {
 
     @MainActor
     private func withSettledMessage<T>(_ example: ExpenseExample, mode: TrialMode?,
+        suggestionModel: (any SuggestionModel)? = nil,
         observe: @MainActor (LedgerSession, LedgerSnapshot, LedgerSnapshot, ChatMessage, String, Duration) async throws -> T
     ) async throws -> T {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -308,7 +359,8 @@ final class LedgerEvaluationTests: XCTestCase {
         let url = directory.appendingPathComponent("trial.sqlite")
         let store = try LedgerStore(url: url)
         let observer = mode.map { TrialInterpreter($0, example: example) }
-        let session = LedgerSession(evaluationInterpreter: observer) { store }
+        let session = LedgerSession(evaluationInterpreter: observer, suggestionModel: suggestionModel,
+                                    timeout: suggestionModel == nil ? .seconds(15) : .seconds(30)) { store }
         defer { session.lock() }
         await session.load()
         let format = example.format.amountFormat
@@ -323,10 +375,12 @@ final class LedgerEvaluationTests: XCTestCase {
         XCTAssertEqual(baseline.pendingCount, 0)
         XCTAssertEqual(baseline.messages.count, 2)
         let input = ChatInput(text: example.text, day: day, format: format, currency: currency)
+        let waitLimit: Duration = suggestionModel == nil ? .seconds(20) : .seconds(40)
         let start = ContinuousClock.now
         try await session.apply(.send(input))
-        while session.snapshot?.messages.last?.state == .processing && session.backgroundFailure == nil {
-            guard start.duration(to: .now) < .seconds(20) else {
+        while let last = session.snapshot?.messages.last, session.backgroundFailure == nil,
+              last.state == .processing || last.suggestionAttempt != nil {
+            guard start.duration(to: .now) < waitLimit else {
                 XCTFail("Send did not settle for \(example.text)")
                 throw CancellationError()
             }
@@ -339,6 +393,7 @@ final class LedgerEvaluationTests: XCTestCase {
         let message = try XCTUnwrap(snapshot.messages.last)
         XCTAssertEqual(message.input, input)
         XCTAssertNil(message.attempt)
+        XCTAssertNil(message.suggestionAttempt)
         XCTAssertEqual(snapshot.currency, currency)
         XCTAssertEqual(Array(snapshot.messages.dropLast()), baseline.messages)
         let reader = try LedgerStore(url: url)

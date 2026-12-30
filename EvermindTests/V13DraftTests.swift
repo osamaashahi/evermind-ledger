@@ -91,6 +91,21 @@ final class V13DraftTests: XCTestCase {
         XCTAssertEqual(replay, saved)
     }
 
+    func testCurrencyChosenWhileCheckingCanInvalidateThePrice() async throws {
+        let store = try LedgerStore(url: location())
+        let input = ChatInput(text: sentence, format: format)
+        let first = try await store.send(input, suggest: true)
+        let attempt = try XCTUnwrap(first.messages.first?.suggestionAttempt)
+        _ = try await store.send(ChatInput(text: "Milk 10", format: format))
+        _ = try await store.confirmCurrency(LedgerCurrency(code: "JPY", scale: 0))
+        let arrived = try await store.finishSuggestion(input.id, attempt: attempt, prediction: prediction)
+        XCTAssertEqual(arrived.messages.first?.state, .review)
+        XCTAssertNil(arrived.messages.first?.proposal)
+        XCTAssertNil(arrived.messages.first?.suggestionAttempt)
+        XCTAssertEqual(arrived.purchases.map(\.amountMinor), [10])
+        XCTAssertTrue(arrived.pending.isEmpty)
+    }
+
     func testLateResultCannotReplaceManualCorrectionOrDismissalOrRecoveredInput() async throws {
         for action in ["correct", "dismiss", "recover"] {
             let store = try LedgerStore(url: location())

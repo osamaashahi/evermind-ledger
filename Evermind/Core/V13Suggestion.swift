@@ -92,6 +92,46 @@ struct V13Prediction: Codable, Equatable, Sendable {
         "plus", "minus", "including", "except", "also", "another", "instead", "abroad"
     ]
 
+    /// The two predicted spans must describe the same payment. Reject a
+    /// quantity or product number masquerading as a price, a venue substituted
+    /// for the item, or an unexplained word omitted from a multiword name.
+    private static func hasPaymentEvidence(in text: String, item: Substring, price: Substring) -> Bool {
+        func words(_ slice: Substring) -> [String] {
+            slice.split(whereSeparator: \.isWhitespace).map { $0.lowercased() }
+        }
+        func withoutArticle(_ tokens: [String]) -> [String] {
+            guard let last = tokens.last, ["a", "an", "the", "my"].contains(last) else { return tokens }
+            return Array(tokens.dropLast())
+        }
+        let itemFirst = item.endIndex <= price.startIndex
+        let prefix = words(text[..<(itemFirst ? item.startIndex : price.startIndex)])
+        var tail = text[(itemFirst ? price.endIndex : item.endIndex)...]
+        while tail.last?.isWhitespace == true { tail.removeLast() }
+        if tail.last == "." { tail.removeLast() }
+        let rest = words(tail)
+        if let first = rest.first, rest != ["today"] {
+            // An unexplained trailing word could be part of the item or a
+            // currency. A place can follow shorthand, never replace the item.
+            let context = prefix.isEmpty ? ["at", "from"] : ["at", "from", "in", "on"]
+            guard rest.count > 1, context.contains(first) else { return false }
+        }
+        if itemFirst {
+            var lead = withoutArticle(prefix)
+            if lead.last == "up", lead.dropLast().last == "picked" { lead.removeLast() }
+            if let verb = lead.last, !paymentVerbs.contains(verb) { return false }
+            let link = words(text[item.endIndex..<price.startIndex])
+            guard !link.isEmpty else { return !lead.isEmpty || !rest.isEmpty }
+            if link == ["for"] { return true }
+            return link.count >= 3 && ["at", "from"].contains(link[0]) && link.last == "for"
+        }
+        // "Got 35 for ..." can be income. Never treat a number between
+        // product words as an amount, even if it has decimal places.
+        let link = withoutArticle(words(text[price.endIndex..<item.startIndex]))
+        if prefix.isEmpty { return link == ["for"] }
+        guard let verb = prefix.last, ["paid", "spent"].contains(verb) else { return false }
+        return link == ["for"] || link == ["on"] || link == ["in"]
+    }
+
     func verifiedEntry(for input: ChatInput) -> ChatEntry? {
         // In addition to the hybrid's own ready cutoff, require its intent
         // head to agree. A score is not an estimate of financial accuracy.
@@ -103,7 +143,8 @@ struct V13Prediction: Codable, Equatable, Sendable {
               name.endIndex <= literal.startIndex || literal.endIndex <= name.startIndex,
               name.first?.isLetter == true, name.last?.isWhitespace == false,
               input.text[..<name.startIndex].last?.isWhitespace != false,
-              name.split(whereSeparator: \.isWhitespace).allSatisfy(ConversationParser.isLabelWord)
+              name.split(whereSeparator: \.isWhitespace).allSatisfy(ConversationParser.isLabelWord),
+              Self.hasPaymentEvidence(in: input.text, item: name, price: literal)
         else { return nil }
         let suffix = input.text[name.endIndex...]
         guard suffix.first?.isWhitespace != false ||

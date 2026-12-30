@@ -29,6 +29,9 @@ extension ChatMessage {
     var proposal: ExpenseProposal? {
         guard state == .review else { return nil }
         if let entry = prediction?.verifiedEntry(for: input) {
+            // A currency selected after capture may allow fewer decimal places.
+            if let currency, let amount = entry.amount,
+               (try? input.format.minorUnits(amount, currency: currency)) == nil { return nil }
             return ExpenseProposal(id: id, day: input.day, currency: currency, format: input.format,
                                    entries: [entry], modelSuggested: true)
         }

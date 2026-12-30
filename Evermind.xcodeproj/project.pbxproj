@@ -32,6 +32,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E10000000000000000000004 /* Evermind */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (V13Assets,);
 			path = Evermind;
 			sourceTree = "<group>";
 		};
@@ -285,6 +286,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/System/EvermindInflate";
 				TARGETED_DEVICE_FAMILY = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_TESTABILITY = YES;
@@ -315,6 +317,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(SRCROOT)/System/EvermindInflate";
 				TARGETED_DEVICE_FAMILY = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				SWIFT_COMPILATION_MODE = wholemodule;

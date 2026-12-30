@@ -16,7 +16,13 @@ struct ExpenseDraftCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
                 Image(systemName: "doc.text").accessibilityHidden(true)
-                Text("Draft").fontWeight(.semibold)
+                if proposal.modelSuggested {
+                    Text("Suggested by Evermind")
+                        .fontWeight(.semibold)
+                        .accessibilityIdentifier("modelSuggested")
+                } else {
+                    Text("Draft").fontWeight(.semibold)
+                }
                 Spacer(minLength: 6)
                 Text(dayLabel(proposal.day, today: today)).foregroundStyle(.secondary)
             }

@@ -1,0 +1,6 @@
+// Linux test harness only. Apple platforms import their own system framework.
+module JavaScriptCore [system] {
+    header "shim.h"
+    link "javascriptcoregtk-4.1"
+    export *
+}

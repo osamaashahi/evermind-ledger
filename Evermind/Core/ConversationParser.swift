@@ -163,6 +163,7 @@ enum ConversationParser {
         "budget", "budgeted", "limit", "plan", "planned", "planning", "might", "may", "will",
         "want", "need", "should", "would", "could", "tomorrow", "later", "due", "owe", "owed",
         "price", "priced", "cost", "rate", "per", "each", "total", "subtotal", "quote", "quoted",
+        "quotes", "estimates", "bid", "bids", "offer", "offers", "offered", "asking", "advertised",
         "saw", "seen", "sale", "discount", "change", "refund", "refunded", "return", "returned",
         "income", "salary", "wages", "cashback", "reimbursement", "bonus", "received", "earned", "deposit", "transfer", "balance", "estimate", "estimated",
         "owes", "repay", "repaid", "borrowed", "lent", "reimbursed", "reversed", "reversal",

@@ -9,12 +9,14 @@ let package = Package(
     platforms: [.macOS(.v14)],
     targets: [
         .systemLibrary(name: "SQLite3", path: "System/SQLite3", pkgConfig: "sqlite3"),
+        .systemLibrary(name: "EvermindInflate", path: "System/EvermindInflate"),
         .target(
             name: "Evermind",
-            dependencies: [systemSQLite],
+            dependencies: [systemSQLite, "EvermindInflate"],
             path: "Evermind",
             exclude: ["EvermindApp.swift", "Interface", "Assets.xcassets"],
-            sources: ["Core", "Storage"]
+            sources: ["Core", "Storage"],
+            resources: [.copy("V13Assets")]
         ),
         .testTarget(
             name: "EvermindTests",
