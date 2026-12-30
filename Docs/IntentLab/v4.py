@@ -1,4 +1,4 @@
-"""Build the offline Evermind V4 comparison from frozen models and aggregate results."""
+"""Build the offline Evermind V4 or V5 comparison from frozen models and aggregate results."""
 import argparse
 import hashlib
 import json
@@ -35,6 +35,9 @@ def summarize(report, models):
     sections = [("aggregate", ("oldFixed",)), ("groups", GROUPS), ("subgroups", SUBGROUPS + PRICES)]
     if "independent" in models:
         sections.append(("development", ("original", "extra")))
+    if "v5" in models:
+        sections.extend((("aggregate", ("priorAll", "priorIntents")), ("groups", ("unseen",)),
+                         ("development", ("validation",))))
     for section, keys in sections:
         for key in keys:
             group = result[key] = {}
@@ -58,19 +61,28 @@ def summarize(report, models):
         for name in COUNTS:
             if sum(result[key][arm][name] for key in GROUPS if key not in ("blind", "followup")) != result["oldFixed"][arm][name]:
                 raise ValueError(f"Groups do not match oldFixed / {arm} / {name}")
+            if "v5" in models and sum(result[key][arm][name] for key in GROUPS) != result["priorAll"][arm][name]:
+                raise ValueError(f"Groups do not match priorAll / {arm} / {name}")
             if sum(result[key][arm][name] for key in SUBGROUPS) != result["previous"][arm][name]:
                 raise ValueError(f"Subgroups do not match previous / {arm} / {name}")
     return result
 
 
-def render(root=ROOT, independent_weights=None):
+def render(root=ROOT, independent_weights=None, v5=False):
     models = {arm: load(root / path) for arm, path in PATHS.items()}
+    if v5:
+        if not independent_weights:
+            raise ValueError("V5 requires --independent-weights")
+        first = load(root / "EvermindTests/IntentResearch/Assets/IntentModel.json")
+        models = {"v1": first, **models}
     labels = models["v2"]["labels"]
     for arm, model in models.items():
         if (model["labels"] != labels or len(labels) != 10 or labels[0] != "purchase"
                 or model["features"] != "mixed" or model.get("common") or not 0 <= model["cutoff"] <= 1):
             raise ValueError(f"Incompatible {arm} labels or purchase threshold")
     report_name = "independent_evaluation" if independent_weights else "v4b_evaluation"
+    if v5:
+        report_name = "v5_evaluation"
     report = load(root / f"Intelligence/Results/{report_name}.json")
     if independent_weights:
         raw = independent_weights.read_bytes()
@@ -80,11 +92,34 @@ def render(root=ROOT, independent_weights=None):
         if independent["labels"] != labels or independent["other_threshold"] != 0.5:
             raise ValueError("Incompatible independent labels or thresholds")
         models["independent"] = dict(independent, cutoff=independent["purchase_threshold"])
+    if v5:
+        directory = root / "Intelligence/V5"
+        retrained_raw = (directory / "retrained.json").read_bytes()
+        specialist_raw = (directory / "expanded.json").read_bytes()
+        recipe_raw = (directory / "recipe.json").read_bytes()
+        if (hashlib.sha256(retrained_raw).hexdigest() != report["retrainedSha256"]
+                or hashlib.sha256(specialist_raw).hexdigest() != report["specialistSha256"]
+                or hashlib.sha256(recipe_raw).hexdigest() != report["recipeSha256"]):
+            raise ValueError("V5 classifier weights do not match the evaluation")
+        retrained = json.loads(retrained_raw)
+        recipe = json.loads(recipe_raw)
+        specialist = json.loads(specialist_raw)
+        if retrained["labels"] != labels or retrained["other_threshold"] != 0.5:
+            raise ValueError("Incompatible retrained labels or thresholds")
+        if (recipe["labels"] != labels or recipe["method"] != "log" or recipe["mode"] != "reduce"
+                or recipe["expert"] != "expanded" or specialist["labels"][0] != "purchase"
+                or not set(specialist["labels"]) <= set(labels)):
+            raise ValueError("Unsupported V5 recipe or specialist")
+        models["retrained"] = dict(retrained, cutoff=retrained["purchase_threshold"])
+        models["v5"] = dict(recipe, weights=specialist)
     metrics = summarize(report, models)
     html = (LAB / "v4.html.in").read_text(encoding="utf-8")
     for key, path in (("STYLE", "v4.css"), ("CLASSIFIER", "classifier.js"), ("VIEW", "v4.js")):
         html = html.replace(f"@@{key}@@", (LAB / path).read_text(encoding="utf-8"))
     extra = (LAB / "independent_classifier.js").read_text(encoding="utf-8") if independent_weights else ""
+    if v5:
+        extra += "\n" + (LAB / "v5_specialist.js").read_text(encoding="utf-8")
+        html = html.replace("Docs/IntentV4.md", "Docs/IntentV5.md").replace("@@STUDY@@", "Version 5")
     html = html.replace("@@EXTRA_CLASSIFIER@@", extra).replace("@@REPORT@@", report_name)
     html = html.replace("@@STUDY@@", "Independent comparison" if independent_weights else "Version 4")
     return html.replace("@@METRICS@@", compact(metrics)).replace("@@MODELS@@", compact(models))
@@ -94,11 +129,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New .html file")
     parser.add_argument("--independent-weights", type=Path, help="frozen model_weights.json from the submission")
+    parser.add_argument("--v5", action="store_true", help="include V1, the retrained model and V5")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".html":
         parser.error("Choose an .html output path")
     try:
-        html = render(independent_weights=args.independent_weights)
+        html = render(independent_weights=args.independent_weights, v5=args.v5)
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(html)
     except FileNotFoundError as error:

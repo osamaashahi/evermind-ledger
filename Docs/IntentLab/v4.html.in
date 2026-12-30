@@ -37,6 +37,7 @@
         <h2><select id="candidate" aria-label="Model"></select> <span>compared with</span> <select id="reference" aria-label="Baseline"></select></h2>
         <div id="changes"></div>
       </div>
+      <div id="overview" hidden></div>
       <div id="table"></div>
       <p class="caption" id="caption"></p>
     </div>
@@ -71,23 +72,25 @@
       </div>
       <div>
         <h3>How to compare</h3>
-        <p>Choose two different models above to compare them on the same inputs. V4B adds training pairs about unclear purchases and who paid. Equal counts can hide changes in individual decisions. Recall differences are in percentage points (pp).</p>
+        <p id="compare-note">Choose two different models above to compare them on the same inputs. V4B adds training pairs about unclear purchases and who paid. Equal counts can hide changes in individual decisions. Recall differences are in percentage points (pp).</p>
       </div>
       <div>
         <h3>Limits of each set</h3>
-        <p>Both blind sets are synthetic. Only the second was unseen for V4B. Earlier sets were already available for inspection. The four subsets of earlier synthetic tests reuse those messages. Keep results separate when judging performance.</p>
+        <p id="limits">Both blind sets are synthetic. Only the second was unseen for V4B. Earlier sets were already available for inspection. The four subsets of earlier synthetic tests reuse those messages. Keep results separate when judging performance.</p>
       </div>
     </div>
     <details>
       <summary>Files, sources and licenses</summary>
       <p>The file includes the classifiers and aggregate results. The research package contains these source files.</p>
       <ul>
+        <li class="v5-source" hidden>V1 &nbsp; <code>EvermindTests/IntentResearch/Assets/IntentModel.json</code></li>
         <li>V2 &nbsp; <code>EvermindTests/IntentResearch/Assets/IntentV2.json</code></li>
         <li>V3 public &nbsp; <code>Intelligence/V3/public.json</code></li>
         <li>V3 combined &nbsp; <code>Intelligence/V3/combined.json</code></li>
         <li>V4 &nbsp; <code>Intelligence/V4/model.json</code></li>
         <li>V4B &nbsp; <code>Intelligence/V4/model-b.json</code></li>
         <li id="independent-source" hidden>Independent &nbsp; <code>model_weights.json</code> from the submitted ZIP</li>
+        <li class="v5-source" hidden>Retrained and V5 &nbsp; <code>Intelligence/V5/retrained.json</code>, <code>expanded.json</code> and <code>recipe.json</code></li>
         <li>Results &nbsp; <code>Intelligence/Results/@@REPORT@@.json</code></li>
         <li>Training licenses &nbsp; <code>Intelligence/V3/notices.json</code></li>
       </ul>

@@ -187,3 +187,49 @@ footer {font-size:13px;color:var(--sub);border-top:1px solid var(--line);border-
   .summary h2 span {max-width:none}
   .submitted .model {font-size:11px;gap:4px}
 }
+
+/* V5 keeps the nine-model overview readable at phone and desktop widths. */
+.v1 {--tone:#6f7a99}
+.retrained {--tone:#13788b}
+.v5 {--tone:#00784a}
+.tester .v1 {--tone:#c0c8df}
+.tester .retrained {--tone:#8addeb}
+.tester .v5 {--tone:#8bf0ba}
+.v5-lab #scores {overflow-x:auto}
+.v5-lab #scores table {min-width:900px}
+.v5-lab #scores th:first-child {width:100px;text-align:left;position:sticky;left:0;background:var(--forest)}
+.v5-lab #scores th[scope=col]:nth-child(4) {width:auto}
+#overview {padding:0 26px;font-size:15px;text-align:right}
+#overview table {text-align:right}
+#overview h3 {margin:20px 0 8px;text-align:left}
+#overview th:first-child {text-align:left;width:22%}
+#overview td,#overview th {padding:9px;border-bottom:1px solid #e3eae4}
+#overview thead {font-size:13px;color:var(--sub)}
+#overview .candidate {background:#e6f4e9;font-weight:700}
+#overview .reference {background:#f3f3ed}
+#overview .pair {display:grid;grid-template-columns:1fr 1fr}
+#overview small {margin-top:11px;text-align:left}
+@media(max-width:1050px) {
+  #overview {padding:0 20px}
+}
+@media(max-width:850px) {
+  #overview {padding:0 17px;font-size:14px}
+  #overview td,#overview th {padding:8px 4px}
+  #overview .pair {grid-template-columns:1fr}
+  #overview .pair span+span {color:var(--sub)}
+  #overview th:first-child {width:36%}
+  #overview th:nth-child(2) {width:18%}
+  #overview thead,#overview small {font-size:12px}
+}
+@media(max-width:420px) {
+  #overview {padding:0 12px;font-size:13px}
+  #overview td,#overview th {padding:7px 2px}
+  #overview .model {font-size:12px;gap:4px}
+  #overview .model:before {width:7px;height:7px}
+}
+@media(max-width:360px) {
+  #overview .model {font-size:11px;gap:0}
+  #overview .model:before {display:none}
+  #overview thead {font-size:11px}
+  #overview th:first-child {width:30%}
+}
