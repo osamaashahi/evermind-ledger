@@ -5,6 +5,12 @@
     "retained": 315,
     "retained_dialogues": 47
   },
+  "contrast": {
+    "dialogues": 704,
+    "raw": 1216,
+    "retained": 1181,
+    "retained_dialogues": 688
+  },
   "evaluation_sha256": {
     "Blind.tsv": "a7848b093ab8002800d87bed510d5d01d7e2b12e4cfa953fb75b049aaf0d60df",
     "Legacy.tsv": "851b29b36f024413683599c1d89affe8278b956b54036db88cba418afdd07fed",
@@ -21,10 +27,10 @@
     "retained_dialogues": 501
   },
   "train": {
-    "dialogues": 537,
-    "distinct": 1150,
-    "sha256": "7b7ba8019b580f01f74b4e75321eb7bcaa6bffaa29f9ef5d656858a771daefbc",
-    "turns": 1635
+    "dialogues": 1225,
+    "distinct": 1800,
+    "sha256": "35a4b8f5b6e78454f0a7343020af810945450bc3de4fde290104e3efe1c6f9d3",
+    "turns": 2816
   },
   "validation": {
     "dialogues": 11,

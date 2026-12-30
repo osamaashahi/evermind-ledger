@@ -43,6 +43,8 @@ def prepare():
         digest[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     generated = subprocess.check_output([sys.executable, "-BS", str(HERE / "augment.py")], text=True)
     sources = [("authored", (HERE / "Authored.tsv").read_text(encoding="utf-8")), ("generated", generated)]
+    contrast = subprocess.check_output([sys.executable, "-BS", str(HERE / "contrast.py")], text=True)
+    sources.append(("contrast", contrast))
     train, validation = [], []
     stats = {}
     for name, data in sources:

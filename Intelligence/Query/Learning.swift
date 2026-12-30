@@ -1,0 +1,183 @@
+import Foundation
+@testable import QueryLedger
+
+/// Score whole programs with a conditional log-linear model. A term can
+/// support multiple programs through a shared operation or edit. Normalize
+/// once over the legal programs, including clarification.
+private extension Program {
+    var factors: [String] {
+        let op = frame.op.rawValue
+        var result = ["metric." + op]
+        if frame.op == .clarify { return result }
+        result.append("items." + itemRole)
+        result.append("dates." + dateRole)
+        if repeats { result.append("reuse.operation") }
+        if relation != "-" { result.append("comparison." + relation) }
+        if itemRole == "inherit" && dateRole == "inherit" { result.append("reuse.both") }
+        if itemRole == "inherit" || dateRole == "inherit" { result.append("context." + op) }
+        return result
+    }
+}
+
+struct Ranking {
+    let frames: [Frame]
+    let scores: [Double]
+
+    var bestIndex: Int {
+        var i = 0
+        for j in scores.indices where scores[j] > scores[i] { i = j }
+        return i
+    }
+
+    var best: Frame { frames[bestIndex] }
+    var margin: Double {
+        let i = bestIndex
+        return scores[i] - (scores.indices.filter { $0 != i }.map { scores[$0] }.max() ?? -.infinity)
+    }
+}
+
+private struct Example {
+    let x: [Int]
+    let choices: [[Int]]
+    let correct: Int
+    let importance: Double
+}
+
+/// Fixed PRNG and stable string ordering keep the offline fit reproducible.
+private struct Shuffle {
+    var state: UInt64 = 9301
+    mutating func mix(_ order: inout [Int]) {
+        for i in order.indices.reversed() where i > 0 {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            order.swapAt(i, Int((state >> 16) % UInt64(i + 1)))
+        }
+    }
+}
+
+struct QueryModel: Codable {
+    static let version = 1
+    let format: Int
+    let features: [String: Int]
+    let factors: [String: Int]
+    private let weights: [Double]
+    private static let scale = 100_000.0
+
+    static func load(_ path: String) throws -> Self {
+        let m = try JSONDecoder().decode(Self.self, from: Data(contentsOf: URL(fileURLWithPath: path)))
+        guard m.format == Self.version, !m.features.isEmpty, !m.factors.isEmpty,
+              Set(m.features.values) == Set(0..<m.features.count),
+              Set(m.factors.values) == Set(0..<m.factors.count),
+              m.weights.count == m.features.count * m.factors.count, m.weights.allSatisfy(\.isFinite)
+        else { throw LabError.invalid("Unsupported or corrupt Q1 weights") }
+        return m
+    }
+
+    func save(_ path: String) throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        try encoder.encode(self).write(to: URL(fileURLWithPath: path), options: .atomic)
+    }
+
+    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int) -> Self {
+        var featureMap = [String: Int](), roles = [String: Int]()
+        var samples = [Example]()
+        var missed = 0
+        func index(_ key: String, in table: inout [String: Int]) -> Int {
+            if let id = table[key] { return id }
+            let id = table.count
+            table[key] = id
+            return id
+        }
+
+        for dialogue in dialogues {
+            var history = History()
+            for turn in dialogue {
+                // Supervision includes the previous gold frame only in the
+                // fit split. Replay always advances using the model's output.
+                defer { history.append(turn.answer) }
+                let e = Evidence(input: turn.input, lexicon: lexicon, history: history, reference: nil)
+                let options = e.programs()
+                guard let gold = options.firstIndex(where: { $0.frame == turn.answer }) else {
+                    if ProcessInfo.processInfo.environment["QUERY_DETAILS"] == "1" {
+                        print("unreachable \(turn.input.text) [\(turn.answer)]")
+                    }
+                    missed += 1
+                    continue
+                }
+                let x = e.attributes().map { index($0, in: &featureMap) }
+                let choices = options.map { p in p.factors.map { index($0, in: &roles) } }
+                // Reduce the relative influence of repeated synthetic stems.
+                let importance = turn.group.hasPrefix("aug") ? 1.0 : 2.4
+                samples.append(Example(x: x, choices: choices, correct: gold, importance: importance))
+            }
+        }
+        precondition(!samples.isEmpty)
+        let width = roles.count
+        var w = [Double](repeating: 0, count: featureMap.count * width)
+        var accum = [Double](repeating: 0.5, count: w.count)
+        var average = [Double](repeating: 0, count: w.count)
+        var count = 0
+        var shuffle = Shuffle()
+        var order = Array(samples.indices)
+        for epoch in 0..<epochs {
+            shuffle.mix(&order)
+            var loss = 0.0
+            for i in order {
+                let sample = samples[i]
+                let logits = factorLogits(sample.x, w, width)
+                let s = sample.choices.map { roles in roles.reduce(0) { $0 + logits[$1] } }
+                let peak = s.max()!
+                let expScores = s.map { exp($0 - peak) }
+                let total = expScores.reduce(0, +)
+                loss += log(total) + peak - s[sample.correct]
+                var gradient = [Double](repeating: 0, count: width)
+                for j in s.indices {
+                    let residual = (j == sample.correct ? 1.0 : 0.0) - expScores[j] / total
+                    for r in sample.choices[j] { gradient[r] += residual }
+                }
+                // AdaGrad on the joint log likelihood with explicit L2 decay.
+                for f in sample.x {
+                    let row = f * width
+                    for r in gradient.indices where abs(gradient[r]) > 1e-10 {
+                        let k = row + r
+                        let g = sample.importance * gradient[r] - 0.0003 * w[k]
+                        accum[k] += g * g
+                        w[k] += 0.085 * g / sqrt(accum[k])
+                    }
+                }
+            }
+            if epoch >= epochs / 2 {
+                for k in w.indices { average[k] += w[k] }
+                count += 1
+            }
+            if epoch == 0 || epoch == epochs - 1 {
+                print("epoch=\(epoch + 1) nll=\(String(format: "%.5f", loss / Double(samples.count)))")
+            }
+        }
+        let final = average.map { ($0 * Self.scale / Double(count)).rounded() / Self.scale }
+        print("fit=\(samples.count) unreachable=\(missed) features=\(featureMap.count) factors=\(width)")
+        return Self(format: Self.version, features: featureMap, factors: roles, weights: final)
+    }
+
+    private static func factorLogits(_ x: [Int], _ weights: [Double], _ width: Int) -> [Double] {
+        var values = [Double](repeating: 0, count: width)
+        for f in x {
+            let offset = f * width
+            for j in values.indices { values[j] += weights[offset + j] }
+        }
+        return values
+    }
+
+    func rank(_ e: Evidence) -> Ranking {
+        let options = e.programs()
+        let x = e.attributes().compactMap { features[$0] }
+        let logits = Self.factorLogits(x, weights, factors.count)
+        let scores = options.map { choice in
+            choice.factors.reduce(0.0) { value, key in
+                guard let i = factors[key] else { return value }
+                return value + logits[i]
+            }
+        }
+        return Ranking(frames: options.map(\.frame), scores: scores)
+    }
+}
