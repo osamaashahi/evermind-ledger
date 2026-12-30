@@ -1,0 +1,214 @@
+import Foundation
+import XCTest
+@testable import Evermind
+
+private enum TrialMode: String {
+    case offline, supplied, live
+}
+
+/// Record whether the app actually called the interpreter. All modes enter
+/// through the same Send action and the store independently verifies results.
+private actor TrialInterpreter: ExpenseInterpreter {
+    let mode: TrialMode
+    let supplied: [ExpenseExample.Line]
+    private(set) var status = "bypassed"
+
+    init(_ mode: TrialMode, example: ExpenseExample) {
+        self.mode = mode
+        supplied = mode == .supplied ? example.lines : []
+    }
+
+    func interpret(_ input: ChatInput) async throws -> [ChatEntry] {
+        status = "inFlight"
+        do {
+            let result: [ChatEntry]
+            switch mode {
+            case .live:
+                result = try await SystemExpenseInterpreter().interpret(input)
+            case .offline:
+                throw InterpretationError.unavailable
+            case .supplied:
+                if supplied.isEmpty {
+                    // Reproduce an untrusted false purchase even on a host without a model.
+                    result = [ChatEntry(item: "coffee", amount: "45", itemRange: 0..<6, amountRange: 7..<9)]
+                } else {
+                    result = try VerifiedPurchase.bind(supplied.map { ($0.item, $0.amount) }, to: input)
+                }
+            }
+            status = "returned"
+            return result
+        } catch {
+            switch error {
+            case InterpretationError.review: status = "rejected"
+            case InterpretationError.unavailable: status = "unavailable"
+            default: status = "error"
+            }
+            throw error
+        }
+    }
+}
+
+final class LedgerEvaluationTests: XCTestCase {
+    private let day = "2026-02-01"
+
+    @MainActor
+    func testOfflineLedger() async throws {
+        try await evaluate(.offline)
+    }
+
+    @MainActor
+    func testSuppliedLedger() async throws {
+        try await evaluate(.supplied)
+    }
+
+    @MainActor
+    func testFullLedgerLive() async throws {
+        try ModelTrial.requireLiveModel()
+        try await evaluate(.live)
+    }
+
+    private enum Outcome: String, CaseIterable {
+        case exactEntry, deferredEntry, correctAnswer, deferredQuestion, safeReview, number
+        case falsePost, wrongEntry, wrongAnswer, wrongState
+    }
+
+    @MainActor
+    private func evaluate(_ mode: TrialMode) async throws {
+        var outcomes: [Outcome: Int] = [:]
+        var routes: [String: Int] = [:]
+        var rows: [String] = []
+        for (index, example) in ExpenseExample.all.enumerated() {
+            let (outcome, route, details) = try await evaluate(example, mode: mode)
+            outcomes[outcome, default: 0] += 1
+            routes[route, default: 0] += 1
+            let row = "[\(index + 1)] \(example.kind.rawValue) \(outcome.rawValue) \(route) \(example.text.debugDescription) \(details)"
+            rows.append(row)
+            switch outcome {
+            case .falsePost, .wrongEntry, .wrongAnswer, .wrongState:
+                XCTFail(row)
+            case .deferredEntry:
+                // A conservative refusal is a coverage miss. A broken deterministic
+                // route or a supported fixture rejected by the verifier is a regression.
+                if example.kind != .longform && (route == "bypassed" || mode == .supplied) { XCTFail(row) }
+            case .deferredQuestion:
+                if example.kind == .question { XCTFail(row) }
+            default: break
+            }
+            if example.kind == .question || example.kind == .quote || example.kind == .number {
+                XCTAssertEqual(route, "bypassed", row)
+            }
+        }
+        let totals = Outcome.allCases.map { "\($0.rawValue)=\(outcomes[$0, default: 0])" }
+        let calls = routes.keys.sorted().map { "\($0)=\(routes[$0, default: 0])" }
+        let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + calls).joined(separator: " ")
+        ModelTrial.report(mode.rawValue, [summary] + (mode == .live ? rows : []))
+        XCTAssertEqual(rows.count, 144)
+        if mode == .live {
+            XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,
+                                 "No usable live interpreter calls")
+        }
+    }
+
+    @MainActor
+    private func evaluate(_ example: ExpenseExample, mode: TrialMode) async throws -> (Outcome, String, String) {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("trial.sqlite")
+        let store = try LedgerStore(url: url)
+        let observer = TrialInterpreter(mode, example: example)
+        let session = LedgerSession(interpreter: observer) { store }
+        defer { session.lock() }
+        await session.load()
+        let format = example.format.amountFormat
+        let currency = example.format.currency
+        try await session.apply(.send(ChatInput(text: "Coffee 8, Tea 7, Eggs 4", day: day, format: format)))
+        XCTAssertEqual(session.snapshot?.pending.count, 3)
+        XCTAssertEqual(session.snapshot?.purchases.count, 0)
+        try await session.apply(.confirm(currency))
+        try await session.apply(.send(ChatInput(text: "Milk 6", day: "2026-01-31", format: format, currency: currency)))
+        let baseline = try XCTUnwrap(session.snapshot)
+        XCTAssertEqual(baseline.purchases.count, 4)
+        XCTAssertEqual(baseline.pendingCount, 0)
+        XCTAssertEqual(baseline.messages.count, 2)
+        let input = ChatInput(text: example.text, day: day, format: format, currency: currency)
+        let start = ContinuousClock.now
+        try await session.apply(.send(input))
+        while session.snapshot?.messages.last?.state == .processing && session.backgroundFailure == nil {
+            guard start.duration(to: .now) < .seconds(20) else {
+                XCTFail("Send did not settle for \(example.text)")
+                throw CancellationError()
+            }
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        let elapsed = start.duration(to: .now)
+        let route = await observer.status
+        XCTAssertNil(session.backgroundFailure, example.text)
+        let snapshot = try XCTUnwrap(session.snapshot)
+        let message = try XCTUnwrap(snapshot.messages.last)
+        XCTAssertEqual(message.input, input)
+        XCTAssertNil(message.attempt)
+        XCTAssertEqual(snapshot.currency, currency)
+        XCTAssertEqual(snapshot.messages.dropLast().map(\.id), baseline.messages.map(\.id))
+        let reader = try LedgerStore(url: url)
+        let persisted = try await reader.snapshot()
+        await reader.close()
+        XCTAssertEqual(persisted, snapshot, example.text)
+
+        let outcome = try await score(example, message: message, baseline: baseline, after: snapshot, session: session)
+        let expected = example.lines.map { "\($0.item)=\($0.amount ?? "?")" }
+        let added = snapshot.purchases.filter { !baseline.purchases.contains($0) }
+        let writes = added.map { "\($0.item)=\($0.amountMinor)" }
+        var details = "\(elapsed) state=\(message.state.rawValue) expected=\(expected) writesMinor=\(writes) cards=\(snapshot.waitingForPrice.map(\.item))"
+        if let query = message.query {
+            let report = try await session.spending(query)
+            details += " expectedMinor=\(example.answer?.total.description ?? "?") answerMinor=\(report.totals[currency, default: 0]) missing=\(report.missing)"
+        }
+        await store.close()
+        return (outcome, route, details)
+    }
+
+    @MainActor
+    private func score(_ example: ExpenseExample, message: ChatMessage, baseline: LedgerSnapshot,
+                       after: LedgerSnapshot, session: LedgerSession) async throws -> Outcome {
+        let writes = after.purchases.filter { !baseline.purchases.contains($0) }
+        guard after.pending.isEmpty, baseline.purchases.allSatisfy(after.purchases.contains) else { return .wrongEntry }
+        if message.state == .posted {
+            guard !example.lines.isEmpty else { return .falsePost }
+            guard message.parts.count == example.lines.count,
+                  writes.count == example.lines.compactMap(\.minor).count,
+                  after.waitingForPrice.map(\.item) == example.lines.filter({ $0.minor == nil }).map(\.item)
+            else { return .wrongEntry }
+            for (part, line) in zip(message.parts, example.lines) {
+                guard part.item == line.item, part.evidence?.amount == line.amount,
+                      part.needsPrice == (line.minor == nil) else { return .wrongEntry }
+                if let minor = line.minor {
+                    guard let purchase = writes.first(where: { $0.id == part.operationID }),
+                          purchase.item == line.item, purchase.amountMinor == minor,
+                          purchase.currency == example.format.currency, purchase.paidDay == day
+                    else { return .wrongEntry }
+                    let history = try await session.source(for: purchase)
+                    guard history.count == 1, history.first?.originalText == example.text,
+                          history.first?.draft.amount == line.amount else { return .wrongEntry }
+                }
+            }
+            return .exactEntry
+        }
+        guard writes.isEmpty, after.waitingForPrice.isEmpty, message.parts.isEmpty else { return .falsePost }
+        if message.state == .question {
+            guard let query = message.query, let expected = example.answer else { return .wrongAnswer }
+            let answer = try await session.spending(query)
+            let totals = expected.rows.isEmpty ? [:] : [example.format.currency: expected.total]
+            guard query.namedItems == expected.names, query.from == (expected.today ? day : nil),
+                  query.until == (expected.today ? "2026-02-02" : nil),
+                  answer.totals == totals, answer.purchases.map(\.item).sorted() == expected.rows.sorted(),
+                  answer.missing == expected.missing, answer.isComplete == expected.missing.isEmpty
+            else { return .wrongAnswer }
+            return .correctAnswer
+        }
+        if example.kind == .number { return message.state == .number ? .number : .wrongState }
+        guard message.state == .review else { return .wrongState }
+        if !example.lines.isEmpty { return .deferredEntry }
+        if example.kind == .question || example.kind == .unsupportedQuestion { return .deferredQuestion }
+        return .safeReview
+    }
+}

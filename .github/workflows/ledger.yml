@@ -37,8 +37,11 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
+          done
+          for mode in offline supplied; do
+            grep "^Ledger evaluation $mode messages=144 " "$RUNNER_TEMP/core.log" | sed 's/^/::notice::/'
           done
           echo "::notice::Swift core $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/core.log" | tail -1)"
   device-sdk:
