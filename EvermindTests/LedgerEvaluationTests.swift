@@ -76,17 +76,29 @@ final class LedgerEvaluationTests: XCTestCase {
     private func evaluate(_ mode: TrialMode) async throws {
         var outcomes: [Outcome: Int] = [:]
         var routes: [String: Int] = [:]
+        var complete = 0, completeExact = 0, partial = 0, partialExact = 0
+        var bypassedMiss = 0, interpreterMiss = 0
         var rows: [String] = []
         for (index, example) in ExpenseExample.all.enumerated() {
             let (outcome, route, details) = try await evaluate(example, mode: mode)
             outcomes[outcome, default: 0] += 1
             routes[route, default: 0] += 1
+            if !example.lines.isEmpty {
+                if example.lines.contains(where: { $0.amount == nil }) {
+                    partial += 1
+                    if outcome == .exactEntry { partialExact += 1 }
+                } else {
+                    complete += 1
+                    if outcome == .exactEntry { completeExact += 1 }
+                }
+            }
             let row = "[\(index + 1)] \(example.kind.rawValue) \(outcome.rawValue) \(route) \(example.text.debugDescription) \(details)"
             rows.append(row)
             switch outcome {
             case .falsePost, .wrongEntry, .wrongAnswer, .wrongState:
                 XCTFail(row)
             case .deferredEntry:
+                if route == "bypassed" { bypassedMiss += 1 } else { interpreterMiss += 1 }
                 // A conservative refusal is a coverage miss. A broken deterministic
                 // route or a supported fixture rejected by the verifier is a regression.
                 if example.kind != .longform && (route == "bypassed" || mode == .supplied) { XCTFail(row) }
@@ -100,8 +112,11 @@ final class LedgerEvaluationTests: XCTestCase {
         }
         let totals = Outcome.allCases.map { "\($0.rawValue)=\(outcomes[$0, default: 0])" }
         let calls = routes.keys.sorted().map { "\($0)=\(routes[$0, default: 0])" }
-        let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + calls).joined(separator: " ")
-        ModelTrial.report(mode.rawValue, [summary] + (mode == .live ? rows : []))
+        let coverage = ["fullyPriced=\(completeExact)/\(complete)", "partial=\(partialExact)/\(partial)",
+                        "deferredBeforeInterpreter=\(bypassedMiss)", "deferredAfterInterpreter=\(interpreterMiss)"]
+        let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + coverage + calls).joined(separator: " ")
+        let detailed = mode == .live || ProcessInfo.processInfo.environment["EVERMIND_RUN_EVALUATION"] == "1"
+        ModelTrial.report(mode.rawValue, [summary] + (detailed ? rows : []))
         XCTAssertEqual(rows.count, 144)
         if mode == .live {
             XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,
@@ -148,7 +163,7 @@ final class LedgerEvaluationTests: XCTestCase {
         XCTAssertEqual(message.input, input)
         XCTAssertNil(message.attempt)
         XCTAssertEqual(snapshot.currency, currency)
-        XCTAssertEqual(snapshot.messages.dropLast().map(\.id), baseline.messages.map(\.id))
+        XCTAssertEqual(Array(snapshot.messages.dropLast()), baseline.messages)
         let reader = try LedgerStore(url: url)
         let persisted = try await reader.snapshot()
         await reader.close()

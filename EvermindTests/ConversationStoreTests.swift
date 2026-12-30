@@ -32,6 +32,16 @@ final class ConversationStoreTests: XCTestCase {
         XCTAssertEqual(question.messages.last?.state, .question)
         XCTAssertEqual(question.messages.last?.query?.namedItems, ["coffee"])
         XCTAssertNil(question.messages.last?.attempt)
+        let query = try XCTUnwrap(question.messages.last?.query)
+        let report = try await store.spending(query)
+        XCTAssertEqual(report.totals, [usd: 800])
+        XCTAssertEqual(report.purchases, baseline.purchases)
+        XCTAssertEqual(report.unfinishedCount, 1) // the repair quote is still in review
+        XCTAssertFalse(report.isComplete)
+        let source = try await store.source(for: XCTUnwrap(report.purchases.first))
+        XCTAssertEqual(source.first?.originalText, "Coffee 8")
+        let original = try XCTUnwrap(question.messages.last?.input)
+        XCTAssertThrowsError(try VerifiedPurchase.bind([("coffee", "45")], to: original))
 
         let cartons = input("I bought two cartons for 30.", usd)
         let processing = try await store.send(cartons)
