@@ -16,12 +16,12 @@ swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift Ev
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 if [[ $mode == quick ]]; then
-  swift test --filter 'Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|V13SuggestionTests|V13DraftTests|V13RuntimeTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
+  swift test --filter 'ChatHistoryTests|ExpenseEditHistoryTests|Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|V13SuggestionTests|V13DraftTests|V13RuntimeTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
 else
   swift test 2>&1 | tee "$log"
 fi
 # A filter typo or missing SQLite module can otherwise lead to a green empty run.
-for suite in ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests; do
+for suite in ChatHistoryTests ExpenseEditHistoryTests ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests; do
   if ! grep -q "Test Suite '$suite' passed" "$log"; then
     echo "Missing passing suite $suite" >&2
     exit 1

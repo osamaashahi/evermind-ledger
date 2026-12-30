@@ -243,8 +243,32 @@ enum LedgerSchema {
                  (state='review' AND suggestion_attempt IS NULL AND json_valid(v13_prediction)));
         """
 
+    // The generated key uses the immutable capture, including on replay.
+    // Existing messages predate threadID and belong to the original chat.
+    static let v5 = """
+        CREATE TABLE chats (
+            id TEXT PRIMARY KEY,
+            title TEXT CHECK (title IS NULL OR length(trim(title)) > 0)
+        ) STRICT;
+        INSERT INTO chats(id) VALUES('\(LedgerChat.originalID.uuidString)');
+        CREATE TABLE chat_selection (
+            singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+            chat_id TEXT NOT NULL REFERENCES chats(id)
+        ) STRICT;
+        INSERT INTO chat_selection VALUES(1,'\(LedgerChat.originalID.uuidString)');
+        ALTER TABLE chat_messages ADD COLUMN chat_id TEXT GENERATED ALWAYS AS
+            (coalesce(json_extract(input, '$.threadID'),'\(LedgerChat.originalID.uuidString)'))
+            VIRTUAL REFERENCES chats(id);
+        CREATE INDEX messages_by_chat ON chat_messages(chat_id);
+        CREATE TRIGGER check_reply_chat BEFORE UPDATE OF number_message ON chat_parts
+        WHEN NEW.number_message IS NOT NULL AND
+             (SELECT chat_id FROM chat_messages WHERE id=NEW.message_id) IS NOT
+             (SELECT chat_id FROM chat_messages WHERE id=NEW.number_message)
+        BEGIN SELECT RAISE(ABORT, 'different chat'); END;
+        """
+
     static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
-                             Migration(version: 4, sql: v4)]
+                             Migration(version: 4, sql: v4), Migration(version: 5, sql: v5)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -304,6 +328,12 @@ enum LedgerSchema {
         }
         if version >= 4 {
             try database.script("SELECT suggestion_attempt,v13_prediction FROM chat_messages LIMIT 0;")
+        }
+        if version >= 5 {
+            try database.script("SELECT id,title FROM chats LIMIT 0; SELECT chat_id FROM chat_messages LIMIT 0;")
+            guard try database.integer("SELECT count(*) FROM chat_selection WHERE singleton=1") == 1,
+                  try database.integer("SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name='check_reply_chat'") == 1
+            else { throw LedgerError.unsupported }
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

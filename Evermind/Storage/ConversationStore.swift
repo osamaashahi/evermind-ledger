@@ -13,7 +13,7 @@ extension LedgerStore {
                 else { throw LedgerError.conflict }
                 return
             }
-            guard try currency() == input.currency else { throw LedgerError.conflict }
+            guard try selectedChat() == input.chatID, try currency() == input.currency else { throw LedgerError.conflict }
             try database.insert("""
                 INSERT INTO chat_messages(id,input,received_ms,time_zone,bound_code,state)
                 VALUES (?,?,?,?,?,'received')
@@ -219,7 +219,8 @@ extension LedgerStore {
             }
             if let numberID = reply.numberMessage {
                 let number = try message(numberID)
-                guard number.state == .number, number.input.text == reply.amount, number.input.format == reply.format
+                guard number.input.chatID == original.input.chatID, number.state == .number,
+                      number.input.text == reply.amount, number.input.format == reply.format
                 else { throw LedgerError.conflict }
                 try update(numberID, .linked)
             }

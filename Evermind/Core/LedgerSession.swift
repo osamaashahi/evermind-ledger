@@ -69,6 +69,9 @@ final class LedgerSession {
     }
 
     enum Change {
+        case newChat(keepingDrafts: Set<UUID> = [])
+        case selectChat(UUID)
+        case renameChat(UUID, String)
         case send(ChatInput)
         case price(PriceReply)
         case confirmProposal(ExpenseProposal)
@@ -93,6 +96,9 @@ final class LedgerSession {
         defer { if generation == token { isBusy = false } }
         let next: LedgerSnapshot
         switch change {
+        case .newChat(let drafts): next = try await store.newChat(keepingDrafts: drafts)
+        case .selectChat(let id): next = try await store.selectChat(id)
+        case .renameChat(let id, let title): next = try await store.renameChat(id, title: title)
         case .send(let input):
             do {
                 next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil,

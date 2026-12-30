@@ -226,7 +226,8 @@ actor LedgerStore {
         let purchases = try database.rows("SELECT * FROM active_purchases ORDER BY paid_day DESC, seq DESC",
                                           read: Self.purchase)
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),
-                                  messages: messages(), knownNames: knownLabels())
+                                  messages: messages(), knownNames: knownLabels(), editHistory: editHistory(),
+                                  chats: chats(), activeChatID: selectedChat())
     }
 }
 

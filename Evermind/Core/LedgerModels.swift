@@ -6,6 +6,11 @@ struct LedgerSnapshot: Sendable, Equatable {
     let pending: [PurchaseDraft]
     var messages: [ChatMessage] = []
     var knownNames: Set<String> = []
+    /// Superseded revisions in chronological order, keyed by stable payment ID.
+    /// Only purchases in the current snapshot can contribute to spending.
+    var editHistory: [UUID: [Purchase]] = [:]
+    var chats: [LedgerChat] = []
+    var activeChatID: UUID = LedgerChat.originalID
 }
 
 struct Purchase: Identifiable, Codable, Equatable, Sendable {

@@ -2,6 +2,21 @@
 import Foundation
 
 extension LedgerStore {
+    /// The same snapshot as active purchases, in one pass across all edits.
+    /// A void also supersedes a revision, so its last paid details are still
+    /// available in chat even when the expense has left the current ledger.
+    func editHistory() throws -> [UUID: [Purchase]] {
+        let previous = try database.rows("""
+            SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
+                   r.code, r.scale, r.paid_day
+            FROM revisions next
+            JOIN revisions r ON r.seq = next.replaces
+            JOIN lines l ON l.revision = r.seq
+            ORDER BY r.seq
+            """, read: Self.purchase)
+        return Dictionary(grouping: previous, by: \.id)
+    }
+
     /// Each report observes one WAL snapshot. Its purchases are the actual
     /// operands of its totals, including the revision IDs used for drill-down.
     func spending(_ request: SpendingQuery, through cutoff: SpendingCheckpoint? = nil) throws -> SpendingReport {

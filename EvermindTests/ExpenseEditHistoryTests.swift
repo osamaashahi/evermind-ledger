@@ -1,0 +1,91 @@
+#if canImport(SQLite3)
+import Foundation
+import XCTest
+@testable import Evermind
+
+final class ExpenseEditHistoryTests: XCTestCase {
+    private let usd = LedgerCurrency(code: "USD", scale: 2)
+    private let format = AmountFormat(locale: Locale(identifier: "en_US"))
+    private let day = "2026-02-01"
+
+    private func location() -> URL {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
+        return directory.appendingPathComponent("edits.sqlite")
+    }
+
+    private func draft(_ item: String, _ amount: String, on editedDay: String? = nil) -> PurchaseDraft {
+        PurchaseDraft(id: UUID(), item: item, amount: amount, format: format, paidDay: editedDay ?? day)
+    }
+
+    func testDistinctEditsStayWithTheirPaymentAcrossRestartAndUndo() async throws {
+        let url = location()
+        let store = try LedgerStore(url: url)
+        let message = ChatInput(text: "Yogurt 150, Yogurt 60", day: day, format: format)
+        _ = try await store.send(message)
+        let initial = try await store.confirmCurrency(usd)
+        let first = try XCTUnwrap(initial.purchases.first { $0.amountMinor == 15000 })
+        let other = try XCTUnwrap(initial.purchases.first { $0.amountMinor == 6000 })
+        XCTAssertTrue(initial.editHistory.isEmpty)
+        let edited = try await store.edit(draft("Yogurt", "180"), replacing: first)
+        let second = try XCTUnwrap(edited.purchases.first { $0.id == first.id })
+        XCTAssertEqual(edited.editHistory[first.id], [first])
+        XCTAssertNil(edited.editHistory[other.id])
+        XCTAssertEqual(try edited.totals(on: day), [usd: 24000])
+        let repeated = try await store.edit(draft("Yogurt", "180"), replacing: second)
+        let third = try XCTUnwrap(repeated.purchases.first { $0.id == first.id })
+        XCTAssertEqual(third.priorValues(in: repeated.editHistory[first.id] ?? []), [first])
+        let changed = try await store.edit(draft("Yogurt", "150"), replacing: third)
+        let fourth = try XCTUnwrap(changed.purchases.first { $0.id == first.id })
+        XCTAssertEqual(fourth.priorValues(in: changed.editHistory[first.id] ?? []), [first, third])
+        let moved = try await store.edit(draft("Greek yogurt", "150", on: "2026-01-31"), replacing: fourth)
+        let latest = try XCTUnwrap(moved.purchases.first { $0.id == first.id })
+        XCTAssertEqual(latest.priorValues(in: moved.editHistory[first.id] ?? []), [first, third, fourth])
+        XCTAssertEqual(try moved.totals(on: day), [usd: 6000])
+        XCTAssertEqual(try moved.totals(on: "2026-01-31"), [usd: 15000])
+        await store.close()
+        let opened = try LedgerStore(url: url)
+        let history = try await opened.recoverConversation()
+        XCTAssertEqual(history.editHistory[first.id], [first, second, third, fourth])
+        XCTAssertEqual(history.messages.first?.input.text, message.text)
+        XCTAssertEqual(history.messages.first?.parts.first?.operationID, first.id)
+        let source = try await opened.source(for: latest)
+        XCTAssertEqual(source.map(\.purchase), [latest, fourth, third, second, first])
+        let undone = try await opened.undo(latest, operationID: UUID())
+        XCTAssertEqual(undone.purchases, [other])
+        XCTAssertEqual(undone.editHistory[first.id]?.last, latest)
+    }
+
+    func testChangedDraftIsNeverAPreviousPayment() async throws {
+        let store = try LedgerStore(url: location())
+        let input = ChatInput(text: "Bought yogurt for 150 and bread for 10", day: day, format: format)
+        _ = try await store.send(input)
+        _ = try await store.review(input.id, items: [.priced(draft("bread", "10.00")), .priced(draft("yogurt", "180"))])
+        let saved = try await store.confirmCurrency(usd)
+        let message = try XCTUnwrap(saved.messages.first)
+        let yogurt = try XCTUnwrap(saved.purchases.first { $0.item == "yogurt" })
+        let bread = try XCTUnwrap(saved.purchases.first { $0.item == "bread" })
+        XCTAssertEqual(message.earlierInputPrice(for: yogurt), "150")
+        XCTAssertNil(message.earlierInputPrice(for: bread))
+        XCTAssertTrue(saved.editHistory.isEmpty)
+        XCTAssertEqual(try saved.totals(on: day), [usd: 19000])
+        let other = ChatInput(text: "Bought yogurt for 3 and yogurt for 4", day: day, format: format, currency: usd)
+        _ = try await store.send(other)
+        let changed = try await store.review(other.id, items: [.priced(draft("yogurt", "7"))])
+        let renamed = try XCTUnwrap(changed.purchases.first { $0.amountMinor == 700 })
+        XCTAssertNil(changed.messages.last?.earlierInputPrice(for: renamed))
+    }
+
+    func testFirstCurrencyPriceRepairKeepsTypedPriceSeparate() async throws {
+        let store = try LedgerStore(url: location())
+        let input = ChatInput(text: "Yogurt 150", day: day, format: format)
+        let sent = try await store.send(input)
+        let draftID = try XCTUnwrap(sent.pending.first?.id)
+        let saved = try await store.confirmCurrency(usd, prices: [draftID: "180"])
+        let purchase = try XCTUnwrap(saved.purchases.first)
+        XCTAssertEqual(saved.messages.first?.earlierInputPrice(for: purchase), "150")
+        XCTAssertTrue(saved.editHistory.isEmpty)
+        XCTAssertEqual(try saved.totals(on: day), [usd: 18000])
+    }
+}
+#endif

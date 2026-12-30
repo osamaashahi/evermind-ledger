@@ -3,13 +3,19 @@ import Foundation
 /// Capture the original civil day and numerical conventions before inference.
 struct ChatInput: Codable, Equatable, Sendable, Identifiable {
     let id: UUID
+    // Missing in pre-v5 JSON. The original conversation keeps its identity
+    // without changing a single byte of historical input.
+    private let threadID: UUID?
+    var chatID: UUID { threadID ?? LedgerChat.originalID }
     let text: String
     let day: String
     let format: AmountFormat
     let currency: LedgerCurrency?
 
     init(id: UUID = UUID(), text: String, day: String = PurchaseDay.key(Date()),
-         format: AmountFormat = AmountFormat(), currency: LedgerCurrency? = nil) {
+         format: AmountFormat = AmountFormat(), currency: LedgerCurrency? = nil,
+         chatID: UUID = LedgerChat.originalID) {
+        threadID = chatID == LedgerChat.originalID ? nil : chatID
         self.id = id
         self.text = text
         self.day = day
