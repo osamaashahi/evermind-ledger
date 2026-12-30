@@ -1,0 +1,593 @@
+id,label,text
+FL001P,purchase,I paid Lee $9 for a trim
+FL001N,other_payer,Lee paid $9 for my trim
+FL002P,purchase,"$18 of bait at Sal's, on my card"
+FL002N,other_payer,Sal put our $18 bait on his card
+FL003P,purchase,Got Dad a $6 pie
+FL003N,other_payer,Dad got me a $6 pie
+FL004P,purchase,Bought a pick from Rose for 80p
+FL004N,other_payer,Rose bought a pick for 80p
+FL005P,purchase,I spent 12 at Lou's on darts
+FL005N,other_payer,Lou spent 12 on darts
+FL006P,purchase,"Nina's cab, I covered the £22"
+FL006N,other_payer,Nina covered the £22 cab for us
+FL007P,purchase,paid Ash 40 to hem my suit
+FL007N,other_payer,Ash paid the tailor 40 to hem my suit
+FL008P,purchase,7 bucks on jerky for Josh
+FL008N,other_payer,Josh spent 7 bucks on jerky
+FL009P,purchase,I picked up Dee's $14 lunch tab
+FL009N,other_payer,Dee picked up my $14 lunch tab
+FL010P,purchase,bought Max kibble $31
+FL010N,other_payer,Max bought kibble $31
+FL011P,purchase,"Ty came too, I paid $26 for skating"
+FL011N,other_payer,I skated too but Ty paid the $26
+FL012P,purchase,I got a $5 pin at Frank's
+FL012N,other_payer,Frank got himself a $5 pin
+FL013P,purchase,Gave Jo £8 for a jar of honey
+FL013N,other_payer,Jo gave the beekeeper £8 for honey
+FL014P,purchase,my 16.50 went on Kim's roses
+FL014N,other_payer,Kim paid 16.50 for roses
+FL015P,purchase,"I paid for the kiln, $80 to Tom"
+FL015N,other_payer,Tom paid $80 to use the kiln
+FL016P,purchase,mum's meds cost me £19
+FL016N,other_payer,mum spent £19 on her meds
+FL017P,purchase,Picked up $62 of tiles from Walker
+FL017N,other_payer,Walker paid $62 for tiles
+FL018P,purchase,"Kay ordered pho, I paid the $24"
+FL018N,other_payer,"I ordered pho, Kay paid the $24"
+FL019P,purchase,"$11 sandwich at Jimmy's, I paid"
+FL019N,other_payer,Jimmy paid $11 for my sandwich
+FL020P,purchase,"my treat for Ben, two ales $15"
+FL020N,other_payer,"two ales $15, Ben's treat"
+FL021P,purchase,got a tyre fitted at Harry's £55
+FL021N,other_payer,Harry paid £55 to get a tyre fitted
+FL022P,purchase,Dana drove but gas was on me $38
+FL022N,other_payer,"I drove, gas was on Dana $38"
+FL023P,purchase,My card got hit for Pat's $9 pass
+FL023N,other_payer,Pat's card got hit for my $9 pass
+FL024P,purchase,got Tess a comb for 3 quid
+FL024N,other_payer,Tess bought a comb for 3 quid
+FL025P,purchase,"I hired Mo to haul junk, paid $90"
+FL025N,other_payer,Mo paid $90 for junk hauling
+FL026P,purchase,"It was Cam's gig, I paid $12 entry"
+FL026N,other_payer,Cam paid my $12 entry to the gig
+FL027P,purchase,$47 spent at Mason on drill bits
+FL027N,other_payer,Mason spent $47 on drill bits
+FL028P,purchase,"paid to ship Eli's skis, 65"
+FL028N,other_payer,Eli paid 65 to ship my skis
+FL029P,purchase,paid Ivy £27 for lash tint
+FL029N,other_payer,Ivy paid £27 to get her lashes tinted
+FL030P,purchase,I shelled out $4 for Gran's crossword
+FL030N,other_payer,Gran shelled out $4 for a crossword
+FL031P,purchase,paid 13 for a key cut at Tim's
+FL031N,other_payer,Tim paid 13 for my key cutting
+FL032P,purchase,"me and Ali ate, i covered all $32"
+FL032N,other_payer,"me and Ali ate, she covered all $32"
+FL033P,purchase,I snagged a £6 lure off Art
+FL033N,other_payer,Art snagged a £6 lure for himself
+FL034P,purchase,I put sis's $8 fare on my card
+FL034N,other_payer,sis used her card for my $8 fare
+FL035P,purchase,"Got a box of dates for Noor, $17"
+FL035N,other_payer,Noor paid $17 for the box of dates
+FL036P,purchase,I paid the $25 fee at Chase
+FL036N,other_payer,Chase paid the $25 fee for me
+FL037P,purchase,paid Ryn $20 fr bike tuneup
+FL037N,other_payer,Ryn paid $20 fr bike tuneup
+FL038P,purchase,for Finn i bought a £4 yo-yo
+FL038N,other_payer,Finn bought me a £4 yo-yo
+FL039P,purchase,"The twins' pizza was on me, $29"
+FL039N,other_payer,"Pizza was on the twins, $29"
+FL040P,purchase,took my kid to the zoo for $21
+FL040N,other_payer,my kid's aunt paid our $21 zoo entry
+FL041P,purchase,paid $10 at Ella's for toasties
+FL041N,other_payer,Ella paid the $10 for toasties
+FL042P,purchase,"ate w boss, paid the $48 check"
+FL042N,other_payer,boss picked up our $48 check
+FL043P,purchase,$54 for fencing at Lowe's out of my pocket
+FL043N,other_payer,Lowell paid $54 for fencing out of pocket
+FL044P,purchase,I grabbed a $3 bun for Ruth
+FL044N,other_payer,Ruth grabbed me a $3 bun on her dime
+FL045P,purchase,I paid Gray 75 for a headshot
+FL045N,other_payer,Gray paid 75 for a headshot
+FL046P,purchase,Bought my ex a $13 bus ticket
+FL046N,other_payer,My ex bought me a $13 bus ticket
+FL047P,purchase,got coffee at Philz for $5.75
+FL047N,other_payer,Phil spent $5.75 on my coffee
+FL048P,purchase,I covered Maya's $40 studio time
+FL048N,other_payer,Maya paid $40 for studio time
+FL049P,purchase,"£2.40 for gum, used my cash for Rob"
+FL049N,other_payer,Rob paid cash for the gum £2.40
+FL050P,purchase,Used debit for my mate's $7 toll
+FL050N,other_payer,My mate covered our $7 toll on debit
+FL051P,purchase,"Auntie picked it, I bought the $36 vase"
+FL051N,other_payer,"I picked it, Auntie bought the $36 vase"
+FL052P,purchase,I paid $6 to park by Joe's
+FL052N,other_payer,Joe paid $6 for my parking
+FL053P,purchase,ordered and paid 14 for Li's ramen
+FL053N,other_payer,Li ordered and paid 14 for my ramen
+FL054P,purchase,£9 went on a book for June
+FL054N,other_payer,June spent £9 on a book
+FL055P,purchase,"ok I bought it from Pete, amp was $98"
+FL055N,other_payer,ok Pete bought the amp for $98
+FL056P,purchase,Zoe forgot cash so I paid $5 coat check
+FL056N,other_payer,I forgot cash so Zoe paid $5 coat check
+FL057P,purchase,Don's Deli took $8 off my card for soup
+FL057N,other_payer,Don put $8 soup on his own card
+FL058P,purchase,spent 11 on thread for Bea
+FL058N,other_payer,Bea spent 11 on thread for me
+FL059P,purchase,"i got the $34 fare, Walt rode free"
+FL059N,other_payer,Walt covered the $34 fare for me
+FL060P,purchase,Paid £30 for Nan's hearing test
+FL060N,other_payer,Nan paid £30 for my hearing test
+FL061P,purchase,paid $13 for a siphon
+FL061N,clarify,paid $13 for that
+FL062P,purchase,Spent £8 on the duster
+FL062N,clarify,spent 8 or 18 on a duster
+FL063P,purchase,"We split cabs, my bit was $16 paid"
+FL063N,clarify,"we split cabs, $16, paid my bit"
+FL064P,purchase,bought 4 dowels $10 total
+FL064N,clarify,bought dowels at $2.50 each
+FL065P,purchase,Coffee cost me 3.80
+FL065N,clarify,that thing cost me 3.80
+FL066P,purchase,"$42 was my half of dinner, paid"
+FL066N,clarify,paid half of dinner $42 each or total idk
+FL067P,purchase,got a $9 frog light
+FL067N,clarify,got a frog light for nine something
+FL069P,purchase,8 bucks for two zines together
+FL069N,clarify,8 bucks for two zines each? can't tell
+FL070P,purchase,paid a fiver for the clamp
+FL070N,clarify,paid a fiver for it
+FL071P,purchase,I spent $6 on fennel
+FL071N,clarify,I spent like six or seven on fennel
+FL072P,purchase,paid 14 for moss incl tax
+FL072N,clarify,paid for moss at 14 a tray
+FL073P,purchase,€31 paid for new room key
+FL073N,clarify,€31 paid for uh you know
+FL074P,purchase,Got the veil for £28
+FL074N,clarify,"got the veil, £20 plus some change"
+FL075P,purchase,$5 went on chalk
+FL075N,clarify,$5 went somewhere today
+FL076P,purchase,"Had the rug washed, paid 83"
+FL076N,clarify,had the rug washed at 2 per square foot
+FL077P,purchase,"my share for dim sum came to $11, settled"
+FL077N,clarify,"settled my share of dim sum, bill was $61"
+FL078P,purchase,spent $17.45 at the bait shop
+FL078N,clarify,spent $17.45 back there
+FL079P,purchase,Charged $3.95 for a thimble
+FL079N,clarify,"charged for a thimble, either $3.95 or $5.95"
+FL080P,purchase,I used 90p for a lime
+FL080N,clarify,I used 90p for one of those
+FL081P,purchase,put 50 into mulch for the yard
+FL081N,clarify,"paid for mulch by the bag, $5 a bag"
+FL082P,purchase,took home a £45 weathervane
+FL082N,clarify,took home a weathervane for forty uh maybe fifty
+FL083P,purchase,$19 for my portion of tapas paid
+FL083N,clarify,paid for part of the $49 tapas
+FL084P,purchase,bought a $7 chess clock
+FL084N,clarify,bought something for $7
+FL085P,purchase,I paid the sitter $60 all up
+FL085N,clarify,I paid the sitter $15/hr
+FL086P,purchase,paid $12 for lashes today
+FL086N,clarify,"paid $12 today, can't place it"
+FL087P,purchase,new sieve set me back £6.25
+FL087N,clarify,new sieve set me back six point um
+FL088P,purchase,got 2m of lace for $4 total
+FL088N,clarify,got lace at $2 a metre
+FL089P,purchase,"We ate out, I paid $32 of the $80"
+FL089N,clarify,"we ate out, I paid some of the $80"
+FL090P,purchase,just spent $9 on cumin
+FL090N,clarify,just spent $9 on stuff i forget what
+FL091P,purchase,$21 paid for a lockbox
+FL091N,clarify,"paid twenty ish for lockbox, lost receipt"
+FL092P,purchase,"I bought a reed, 11 euros"
+FL092N,clarify,"I bought one, 11 euros"
+FL093P,purchase,"paid in full, $54 for gravel"
+FL093N,clarify,"paid for gravel, $18 a yard"
+FL094P,purchase,I put $8 toward the team gift
+FL094N,clarify,team gift was $68 i paid my share
+FL095P,purchase,bought garilc for 2.30
+FL095N,clarify,bought garilc for 2 point something
+FL096P,purchase,spent 9 on bus fare this morning
+FL096N,clarify,spent 9 on whatchamacallit this morning
+FL097P,purchase,booked and paid £88 for the stay
+FL097N,clarify,paid for my stay at £44 per night
+FL098P,purchase,$6.20 on a deck of cards
+FL098N,clarify,"$6.20 on the usual, forgot the name"
+FL099P,purchase,"got a trowel, cost me $14"
+FL099N,clarify,"got a trowel, cost me $14 or $41"
+FL100P,purchase,my half of the ferry was £12 paid it
+FL100N,clarify,"paid my half, ferry £12, dunno if that's my half"
+FL101P,purchase,bought liquid latex 17 flat
+FL101N,clarify,bought liquid latex 17 per bottle
+FL102P,purchase,Just paid $23 for the tux rental
+FL102N,clarify,just paid $23 for that thing earlier
+FL103P,purchase,Thirteen bucks spent on earplugs
+FL103N,clarify,thirteen or thirty spent on earplugs
+FL104P,purchase,I got a spool for 4 quid
+FL104N,clarify,I got it for 4 quid
+FL105P,purchase,paid the plumber 115 for labour
+FL105N,clarify,paid the plumber. labour at 55/hr
+FL106P,purchase,paid $37 of our shared lodge fee
+FL106N,clarify,paid some of our shared $137 lodge fee
+FL107P,purchase,spent £4.50 on coasters
+FL107N,clarify,spent £4.50 no clue on what
+FL108P,purchase,got a £10 torch
+FL108N,clarify,"got a torch, ten maybe twelve quid"
+FL109P,purchase,$30 covered all my prints
+FL109N,clarify,bought prints at 30 cents apiece
+FL110P,purchase,I paid $17 for gelato for us both
+FL110N,clarify,"gelato $17, we paid in uneven shares"
+FL111P,purchase,paid 6 for my kid's lunchbox
+FL111N,clarify,paid 6 for my kid's thing
+FL112P,purchase,spent 5.05 on a pastry
+FL112N,clarify,"spent five oh, uh, on a pastry"
+FL113P,purchase,"bought oats in bulk, $12 net"
+FL113N,clarify,bought bulk oats $2.15/lb
+FL114P,purchase,"$8 was my part, pizza paid"
+FL114N,clarify,"pizza paid in parts, $38 for the whole group"
+FL115P,purchase,yeah i paid $22 for ear wax drops
+FL115N,clarify,yeah i paid $22 for some kind of thing
+FL116P,purchase,"I bought a lampshade, $27"
+FL116N,clarify,I bought a lampshade for $27 or $37
+FL117P,purchase,spent €15 in total on parking
+FL117N,clarify,"paid for parking, €3 every 20 min"
+FL118P,purchase,paid $1.70 for a stamp
+FL118N,clarify,paid $1.70 for it on the way in
+FL119P,purchase,My movie ticket came to $16 paid up
+FL119N,clarify,paid for my ticket out of a $46 group booking
+FL120P,purchase,"£6 for the shoehorn, bought it"
+FL120N,clarify,"bought the shoehorn for six or so, unsure"
+FL121P,purchase,I paid $29 to sharpen the blades
+FL121N,quote,they want $29 to sharpen the blades
+FL122P,purchase,got that £4 soup deal at lunch
+FL122N,quote,£4 soup deal on the lunch board
+FL123P,purchase,I bought a used oar for 18
+FL123N,quote,used oar listed for 18
+FL124P,purchase,Paid 65 for a tow
+FL124N,quote,65 was the tow estimate
+FL125P,purchase,got two tacos for $6 at Cal's
+FL125N,quote,Cal's offering two tacos for $6
+FL126P,purchase,Spent $34 on a book press
+FL126N,quote,saw a book press tagged $34
+FL127P,purchase,paid the cobbler £22 for soles
+FL127N,quote,cobbler reckons £22 for soles
+FL128P,purchase,grabbed a $10 bag of ice
+FL128N,quote,ice is $10 a bag here
+FL129P,purchase,They charged me 85 for alignment
+FL129N,quote,they quoted me 85 for alignment
+FL130P,purchase,bought the last £13 kite
+FL130N,quote,last kite in the window says £13
+FL131P,purchase,"took the $8 car wash, paid cash"
+FL131N,quote,car wash starts at $8 says the sign
+FL132P,purchase,paid 42 bucks for a wax seal kit
+FL132N,quote,42 bucks asking price on wax seal kit
+FL133P,purchase,day pass bought $9
+FL133N,quote,site shows day passes for $9
+FL134P,purchase,$25 for a snorkel out of my pocket
+FL134N,quote,the snorkel has a $25 sticker
+FL135P,purchase,I bought the $14 deli platter
+FL135N,quote,deli platter on special $14
+FL136P,purchase,"got billed £58 for boiler service, paid"
+FL136N,quote,boiler service quoted at £58
+FL137P,purchase,paid $19 for an archery lesson
+FL137N,quote,archery lessons run $19
+FL138P,purchase,picked up $4 wort at the brew shop
+FL138N,quote,brew shop has wort on sale $4
+FL139P,purchase,won the lot and paid $80 for records
+FL139N,quote,starting bid for the records is $80
+FL140P,purchase,"Bought a bottle opener, €5"
+FL140N,quote,bottle opener marked €5
+FL141P,purchase,my ride cost me $16
+FL141N,quote,ride app estimates $16
+FL142P,purchase,I got a $3 tea on board
+FL142N,quote,onboard menu says tea $3
+FL143P,purchase,"paid for a tattoo touchup, $75"
+FL143N,quote,artist offered to touch it up for $75
+FL144P,purchase,"$35 on a used easel, paid Jay"
+FL144N,quote,Jay's asking $35 for a used easel
+FL145P,purchase,got my skates sharpened $11
+FL145N,quote,skate sharpening advertised at $11
+FL146P,purchase,took a $20 spin class today
+FL146N,quote,$20 drop in rate at spin
+FL147P,purchase,I bought the cake stand for £17
+FL147N,quote,cake stand £17 in the catalogue
+FL148P,purchase,renewed gym access for $49
+FL148N,quote,gym renewal offer $49
+FL149P,purchase,ordered a $12 badge and paid
+FL149N,quote,seller says custom badges are $12
+FL150P,purchase,spent $5.20 on a slush
+FL150N,quote,$5.20 is the posted slush price
+FL151P,purchase,paid 7 for today's crossword pack
+FL151N,quote,crossword pack shows 7 in store
+FL152P,purchase,I got the straps fitted for $30
+FL152N,quote,shop says $30 to fit the straps
+FL153P,purchase,Snagged the £8 shampoo promo
+FL153N,quote,£8 shampoo promo in my inbox
+FL154P,purchase,paid $90 for a walk in haircut
+FL154N,quote,walk in haircut priced at $90
+FL155P,purchase,bought a $6 nutcracker on sale
+FL155N,quote,nutcracker down to $6 per the ad
+FL156P,purchase,spent £24 hiring a bike
+FL156N,quote,the bike hire desk quoted me £24
+FL157P,purchase,bought a tub of ghee for $15
+FL157N,quote,they've got ghee for $15 a tub
+FL158P,purchase,I paid $33 to ship my crate
+FL158N,quote,crate shipping calculator says $33
+FL159P,purchase,I took the ferry for €12
+FL159N,quote,€12 ferry fare on their website
+FL160P,purchase,ordered & paid $27 for a flytrap
+FL160N,quote,flytrap in the cart shows $27
+FL161P,purchase,spent $5 on topsoil
+FL161N,plan,might spend $5 on topsoil
+FL162P,purchase,bought the £6 match programme
+FL162N,plan,gonna buy the £6 match programme
+FL163P,purchase,paid for my $19 manicure
+FL163N,plan,need to pay for my $19 manicure
+FL164P,purchase,I put $70 down on the bed
+FL164N,plan,I'll put $70 down on the bed Friday
+FL165P,purchase,got Jim a $12 kite reel
+FL165N,plan,thinking of getting Jim a $12 kite reel
+FL166P,purchase,paid 24 for a rabbit hutch
+FL166N,plan,about to pay 24 for a rabbit hutch
+FL167P,purchase,Just got $3 chips
+FL167N,plan,may grab $3 chips later
+FL168P,purchase,Paid $200 for the airbrush
+FL168N,plan,saving up for a $200 airbrush
+FL169P,purchase,Bought lunch before work £7
+FL169N,plan,get £7 lunch before work tomorrow
+FL170P,purchase,Prepaid my $60 pottery class
+FL170N,plan,want to prepay my $60 pottery class
+FL171P,purchase,dropped $18 on batting gloves
+FL171N,plan,tempted to drop $18 on batting gloves
+FL172P,purchase,spent $13 on a duck decoy
+FL172N,plan,I'd spend $13 on a duck decoy
+FL173P,purchase,I got the $41 blackout blind
+FL173N,plan,still deciding on that $41 blackout blind
+FL174P,purchase,"£20 for gas, filled up"
+FL174N,plan,plan to fill up with £20 of gas
+FL175P,purchase,I paid 9 for the spare spool
+FL175N,plan,remind me to pay 9 for the spare spool
+FL176P,purchase,just paid $55 for tree mulch
+FL176N,plan,setting aside $55 for tree mulch
+FL177P,purchase,got $16 worth of pecans
+FL177N,plan,should get $16 worth of pecans soon
+FL178P,purchase,bought the $5 map in advance
+FL178N,plan,will buy the $5 map at the gate
+FL179P,purchase,I booked and paid €48 for rail
+FL179N,plan,going to book the €48 rail trip
+FL180P,purchase,put $32 on my card for a kiln shelf
+FL180N,plan,might put $32 on my card for a kiln shelf
+FL181P,purchase,spent $37 on that brass bell
+FL181N,plan,Hoping to buy that $37 brass bell
+FL182P,purchase,"I got lunch for us, paid 23"
+FL182N,plan,let's spend 23 on lunch for us
+FL183P,purchase,got my kid £10 shin pads
+FL183N,plan,need £10 shin pads for my kid
+FL184P,purchase,bought $8 lip balm at last
+FL184N,plan,that $8 lip balm's on my wish list
+FL185P,purchase,paid 42 for a quick oil change
+FL185N,plan,budgeting 42 for an oil change
+FL186P,purchase,I paid for the corgi mat $29
+FL186N,plan,I'm one click from buying that $29 corgi mat
+FL187P,purchase,£6 herbs bought this morning
+FL187N,plan,wanna get £6 of herbs on the way home
+FL188P,purchase,I spent $70 getting my sink fixed
+FL188N,plan,I expect to spend $70 fixing my sink
+FL189P,purchase,Dad's $45 scarf ordered and paid
+FL189N,plan,I'll order Dad's $45 scarf next week
+FL190P,purchase,bought a $12 doorstop online
+FL190N,plan,about to hit buy on a $12 doorstop
+FL191P,purchase,I bought $30 of pet food
+FL191N,other,I moved $30 to pet savings
+FL192P,purchase,paid $45 for a garden rake
+FL192N,other,sold my garden rake for $45
+FL193P,purchase,paid Sam £18 for watch band
+FL193N,other,Sam sent me £18 as a gift
+FL194P,purchase,paid $40 cash for lamp oil
+FL194N,other,withdrew $40 cash
+FL195P,purchase,spent 100 on a new mic
+FL195N,other,got 100 for a mic test gig
+FL196P,purchase,Spent $15 on face paint
+FL196N,other,transferred $15 to my checking
+FL197P,purchase,got a 25 buck tool belt
+FL197N,other,tool belt holds 25 bits
+FL198P,purchase,paid $55 for two dance classes
+FL198N,other,made $55 teaching two dance classes
+FL199P,purchase,£6 for ice cream on debit
+FL199N,other,debit balance £6
+FL200P,purchase,I spent $250 on a desk chair
+FL200N,other,payroll deposited $250
+FL201P,purchase,paid 9 bucks for a comb
+FL201N,other,found 9 bucks under the seat
+FL202P,purchase,I paid Dev $60 to fix my sink
+FL202N,other,Dev lent me $60
+FL203P,purchase,spent $17 on snacks for the drive
+FL203N,other,drove 17 miles to get snacks
+FL204P,purchase,bought $28 worth of seeds
+FL204N,other,put $28 in my own savings account
+FL205P,purchase,paid 35 to rent a paddleboard
+FL205N,other,earned 35 renting out my paddleboard
+FL206P,purchase,got a £5 roll of tape
+FL206N,other,tape's 5 metres long
+FL208P,purchase,I paid for lunch $14
+FL208N,other,I clocked out for lunch at 2
+FL209P,purchase,got $7 worth of matches
+FL209N,other,we won 7 matches
+FL210P,purchase,spent $44 on duck feed
+FL210N,other,got $44 cash for my birthday
+FL211P,purchase,I paid 12 for a dog walk
+FL211N,other,I made 12 walking Milo
+FL213P,purchase,$22 for a pot of stew I bought
+FL213N,other,made stew for 22 people
+FL214P,purchase,paid €10 for raffle tickets
+FL214N,other,won €10 in the raffle
+FL215P,purchase,got £8 of tea at market
+FL215N,other,put £8 cash in my bank
+FL216P,purchase,I spent $20 on jam jars
+FL216N,other,I have $20 left in my wallet
+FL217P,purchase,bought Kira's old chair $31
+FL217N,other,"Kira bought my old chair, paid me $31"
+FL218P,purchase,gave $4 as a tip at the bar
+FL218N,other,got a $4 tip at work
+FL219P,purchase,paid $64 to get my gutters cleared
+FL219N,other,$64 paycheck for clearing gutters
+FL221P,purchase,bought a $32 mandolin strap
+FL221N,refund,got my $32 back for the strap
+FL222P,purchase,I paid $53 for train fare
+FL222N,refund,work reimbursed my $53 train fare
+FL223P,purchase,paid £16 for two mugs
+FL223N,refund,shop refunded £16 for both mugs
+FL224P,purchase,$9 out for a ferry ticket
+FL224N,refund,$9 ferry refund came through
+FL225P,purchase,paid 80 to replace a screen
+FL225N,refund,insurance paid me back 80 for the screen
+FL226P,purchase,spent $4.20 on a latte
+FL226N,refund,cafe reversed my $4.20 latte charge
+FL227P,purchase,I bought $12 of twine
+FL227N,refund,returned the twine for a $12 credit
+FL228P,purchase,"my cab was £27, paid it"
+FL228N,refund,got reimbursed £27 for my cab
+FL229P,purchase,just spent $8 on a ringtone
+FL229N,refund,$8 ringtone refund hit my account
+FL230P,purchase,I paid for Tess's $23 dinner
+FL230N,refund,Tess paid me back $23 for dinner
+FL231P,purchase,spent 45 bucks on a towel rail
+FL231N,refund,got 45 bucks back after returning the towel rail
+FL232P,purchase,Got a $17 garden fork
+FL232N,refund,refund received for garden fork $17
+FL233P,purchase,I paid $6 extra for postage
+FL233N,refund,they refunded my extra $6 postage
+FL234P,purchase,I covered $50 for the tent
+FL234N,refund,Mike reimbursed me $50 for the tent
+FL235P,purchase,bought a $90 coffee pot
+FL235N,refund,store issued a $90 refund on my coffee pot
+FL236P,purchase,£11 noodles bought on my card
+FL236N,refund,they put £11 back on my card for the noodles
+FL237P,purchase,paid upfront for the $34 uniform
+FL237N,refund,$34 uniform reimbursement cleared
+FL238P,purchase,spent €5 on a tram ride
+FL238N,refund,€5 back from the tram company for the missed ride
+FL239P,purchase,paid $15 for our snacks
+FL239N,refund,Jess just repaid me $15 for our snacks
+FL240P,purchase,got charged $21 for a mat
+FL240N,refund,$21 mat charge refunded in full
+FL241P,purchase,I paid $12 for that candle
+FL241N,correction,change my last candle entry to $12
+FL242P,purchase,spent 18 on a teapot today
+FL242N,correction,fix yesterday's teapot from 80 to 18
+FL243P,purchase,"£9 for laundry, spent it just now"
+FL243N,correction,laundry entry should say £9
+FL244P,purchase,got my $4 mint tea
+FL244N,correction,relabel that $4 coffee as mint tea
+FL245P,purchase,paid $75 for a water pump
+FL245N,correction,make the pump amount $75 on my last log
+FL246P,purchase,$33 paid at Glen's for socks
+FL246N,correction,"last $33 at Glen's was socks, edit that"
+FL247P,purchase,bought 2 buns for 3.50 total
+FL247N,correction,oops update both buns to 3.50 total
+FL248P,purchase,I spent $17 at Kim's on keys
+FL248N,correction,replace Tim's with Kim's on my $17 key entry
+FL249P,purchase,just paid £22 for a yoga mat
+FL249N,correction,correct the yoga mat log to £22
+FL250P,purchase,bought a $26 dog collar
+FL250N,correction,"that $26 collar was for the dog, fix category"
+FL251P,purchase,paid €8 for a shuttle today
+FL251N,correction,move the €8 shuttle entry to today
+FL252P,purchase,paid in cash for a $6 vase
+FL252N,correction,change vase payment from card to cash
+FL253P,purchase,I paid $43 for my own shoes
+FL253N,correction,"my last shoe entry has a typo, set it to $43"
+FL254P,purchase,got a haircut 15 quid
+FL254N,correction,amend haircut to 15 quid pls
+FL255P,purchase,bought a $17 hand drill
+FL255N,correction,update the last item to hand drill
+FL256P,purchase,paid $9.99 for a puzzle
+FL256N,correction,I meant $9.99 on the puzzle entry
+FL257P,purchase,Just spent 30 on diesel
+FL257N,correction,edit last fuel to diesel for 30
+FL258P,purchase,paid $24 for a bath tray
+FL258N,correction,swap bath mat for bath tray in that $24 log
+FL259P,purchase,I paid Mam £5 for pickles
+FL259N,correction,change my pickle entry to £5
+FL260P,purchase,spent $55 on leather dye
+FL260N,correction,that leather dye should read $55 in my history
+FL261P,purchase,spent $14 on deli meat today
+FL261N,question,how much have I spent at the deli today?
+FL262P,purchase,paid my £40 tennis fee
+FL262N,question,have I paid the £40 tennis fee yet?
+FL263P,purchase,I spent 32 at Vern's
+FL263N,question,what did I spend at Vern's?
+FL264P,purchase,$6 for toothpaste paid Monday
+FL264N,question,was it Monday I paid $6 for toothpaste?
+FL265P,purchase,paid $11 for pastries again
+FL265N,question,how often do I buy pastries?
+FL266P,purchase,grabbed $3.40 coffee b4 class
+FL266N,question,how much was my last coffee b4 class?
+FL267P,purchase,I bought gas for $48
+FL267N,question,was my last gas purchase $48?
+FL268P,purchase,bought £20 of fishing tackle
+FL268N,question,show my fishing tackle purchases
+FL269P,purchase,paid 25 for the wreath last week
+FL269N,question,what was that wreath total last week?
+FL270P,purchase,spent $9 on a lunch wrap
+FL270N,question,did I spend $9 or $10 on that lunch wrap?
+FL271P,purchase,bought an $80 chair in May
+FL271N,question,did I buy the chair in May?
+FL272P,purchase,I paid $7 to park again
+FL272N,question,total parking spend so far?
+FL273P,purchase,spent 13 on a nail file
+FL273N,question,when did I buy a nail file?
+FL274P,purchase,paid $66 for groceries Sunday
+FL274N,question,what did I spend on groceries Sunday?
+FL275P,purchase,got a £15 charging cable
+FL275N,question,how many charging cables have I bought?
+FL276P,purchase,paid €24 for the gig
+FL276N,question,how much did the gig cost me?
+FL277P,purchase,I spent $8 at Ned's before noon
+FL277N,question,what's my spend at Ned's this month?
+FL278P,purchase,paid $5 for popcorn at the movies
+FL278N,question,did we log that $5 movie popcorn?
+FL279P,purchase,spent $37 on pool supplies
+FL279N,question,show me this year's pool spending
+FL280P,purchase,blew $16 at the arcade after work
+FL280N,question,how much have I dropped at the arcade?
+FL281P,purchase,bought the $18 badge reel
+FL281N,denial,didn't buy the $18 badge reel
+FL282P,purchase,paid $20 for a lift home
+FL282N,denial,never paid for that $20 lift home
+FL283P,purchase,my £65 shoe order went through
+FL283N,denial,my £65 shoe order got canceled before payment
+FL284P,purchase,I paid 8 for salsa
+FL284N,denial,I still owe 8 for salsa
+FL285P,purchase,spent $30 on an apron
+FL285N,denial,$30 apron payment declined
+FL286P,purchase,"got the $17 compass, paid debit"
+FL286N,denial,debit failed on the $17 compass
+FL287P,purchase,I paid for my $12 train seat
+FL287N,denial,haven't paid for my $12 train seat
+FL288P,purchase,paid £4 for the paper
+FL288N,denial,didn't end up getting the £4 paper
+FL289P,purchase,paid the $28 skip hire fee
+FL289N,denial,$28 skip hire fee waived
+FL290P,purchase,just bought a $45 fan online
+FL290N,denial,canceled checkout on that $45 fan
+FL291P,purchase,spent $9 on a hammock hook
+FL291N,denial,"I spent nothing on the hook, it was free"
+FL292P,purchase,paid $72 for power
+FL292N,denial,$72 power bill still unpaid
+FL293P,purchase,paid for the €6 museum ticket
+FL293N,denial,€6 museum ticket purchase failed
+FL294P,purchase,got a $19 stand on my card
+FL294N,denial,card got rejected for the $19 stand
+FL295P,purchase,spent £33 on a clay pot
+FL295N,denial,"left the £33 clay pot at the shop, didn't buy"
+FL296P,purchase,paid $50 cash for a hamper
+FL296N,denial,"I owe $50 for a hamper, no payment yet"
+FL297P,purchase,I got the $7 spray paint
+FL297N,denial,skipped the $7 spray paint after all
+FL298P,purchase,paid $21 for the piercing
+FL298N,denial,never paid $21 for a piercing
+FL299P,purchase,paid the baker $40 for rye
+FL299N,denial,called off the $40 rye order before paying
+FL300P,purchase,"$26 for a padlock, payment cleared"
+FL300N,denial,$26 padlock payment didn't go through

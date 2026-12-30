@@ -14,11 +14,11 @@ WEIGHTS = ASSETS / "IntentV2.json"
 GRID = [x / 100 for x in range(35, 100, 5)] + [0.98, 0.99, 0.999]
 
 
-def robust_fit(old, new, *, dropout, repeats):
+def robust_fit(old, new, *, dropout, repeats, common=None, seed=2319):
     # Each of the 810 synthetic seed families already contributes six rows.
     # Blend new independent wording more heavily than an individual slot fill.
     rows = old + new
-    source = [features(r.text, "mixed") for r in rows]
+    source = [features(r.text, "mixed", common) for r in rows]
     counts = Counter(key for x in source for key in x)
     names = sorted(k for k in counts if counts[k] >= 2)
     index = {k: i for i, k in enumerate(names)}
@@ -29,7 +29,7 @@ def robust_fit(old, new, *, dropout, repeats):
     bias = [0.0] * len(LABELS)
     avg = [[0.0] * len(LABELS) for _ in names]
     offset = [0.0] * len(LABELS)
-    rng = random.Random(2319)
+    rng = random.Random(seed)
     for epoch in range(8):
         rng.shuffle(order)
         for pos in order:
@@ -61,7 +61,8 @@ def robust_fit(old, new, *, dropout, repeats):
     def scale(row):
         return [round(x * (1 - dropout), 7) for x in row]
 
-    return dict(version=1, design="subword", features="mixed", labels=list(LABELS),
+    return dict(version=2 if common else 1, design="subword", features="mixed", labels=list(LABELS),
+                **({"common": common} if common else {}),
                 bias=[round(b, 7) for b in offset],
                 weights={key: scale(w) for key, w in zip(names, avg, strict=True)})
 

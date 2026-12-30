@@ -1,0 +1,593 @@
+id,label,text
+FA001P,purchase,I spent some money on a new desk.
+FA001N,other,I spent the morning moving my desk.
+FA002P,purchase,I bought a ticket to the lecture.
+FA002N,other,I didn't buy the speaker's argument.
+FA003P,purchase,I paid for a new rear tire.
+FA003N,other,I paid close attention to the rear tire on the drive home.
+FA004P,purchase,I purchased a set of watercolor paints.
+FA004N,other,I spent all afternoon painting by the river.
+FA005P,purchase,I bought some fresh rolls before work.
+FA005N,other,I buy fresh rolls most mornings before work.
+FA006P,purchase,I paid for my father's lunch.
+FA006N,other,I paid my father a visit at lunch.
+FA007P,purchase,I spent the rest of my cash on plants.
+FA007N,other,I spent the rest of the day watering the plants.
+FA008P,purchase,I bought a second phone charger.
+FA008N,other,I bought myself some time by asking to charge my phone.
+FA009P,purchase,I paid the fee for a dance class.
+FA009N,other,All that dance practice finally paid off.
+FA010P,purchase,I bought a large bag of rice.
+FA010N,other,We usually buy our rice in large bags.
+FA011P,purchase,I charged a pair of sandals to my card.
+FA011N,other,I charged my phone while I looked for my sandals.
+FA012P,purchase,I paid for the flowers at the door.
+FA012N,other,I paid her a compliment on the flowers.
+FA013P,purchase,I bought myself a winter coat.
+FA013N,other,I spend every winter with my cousins.
+FA014P,purchase,I spent my birthday money on a guitar.
+FA014N,other,I spent my birthday playing guitar.
+FA015P,purchase,I covered the cost of the sofa.
+FA015N,other,I covered the sofa with a sheet.
+FA016P,purchase,I bought a bottle of apple juice.
+FA016N,other,I never buy juice in bottles.
+FA017P,purchase,I paid for a seat by the window.
+FA017N,other,I spent the flight staring out the window.
+FA018P,purchase,I bought a copy of the detective novel.
+FA018N,other,I just don't buy the detective's story.
+FA019P,purchase,I paid to have my shoes repaired.
+FA019N,other,It pays to take care of your shoes.
+FA020P,purchase,I bought a raincoat for the trip.
+FA020N,other,I spent much of the trip in my raincoat.
+FA021P,purchase,I paid for our museum tickets.
+FA021N,other,I paid a visit to the museum on my way home.
+FA022P,purchase,I bought an extra bag of coffee.
+FA022N,other,I buy coffee whenever this shop has a sale.
+FA023P,purchase,I spent some of my savings on a bicycle.
+FA023N,other,I spent a week learning to ride a bicycle.
+FA024P,purchase,I paid for a birthday cake.
+FA024N,other,I spent ages trying to get the cake out of the pan.
+FA025P,purchase,I purchased a replacement battery.
+FA025N,other,The old battery was completely spent.
+FA026P,purchase,I bought a book about investing.
+FA026N,other,I'm slowly buying into the idea of investing.
+FA027P,purchase,I paid for a private swimming lesson.
+FA027N,other,I paid attention when the instructor showed us how to float.
+FA028P,purchase,I bought a packet of seeds.
+FA028N,other,I tend to buy seeds in early spring.
+FA029P,purchase,I picked up the bill for dinner.
+FA029N,other,I picked up a few cooking tips over dinner.
+FA030P,purchase,I spent my spare change on a snack.
+FA030N,other,I spent my break looking for a place to eat.
+FA031P,purchase,I spent twenty dollars on a haircut.
+FA031N,other,I spent twenty minutes waiting for a haircut.
+FA032P,purchase,I bought two folding chairs for forty dollars.
+FA032N,other,I spent nearly an hour folding chairs after the show.
+FA033P,purchase,I paid six dollars for the bus ride.
+FA033N,other,I spent six hours on a bus.
+FA034P,purchase,My new glasses cost me eighty dollars at checkout.
+FA034N,other,I spent half the morning looking for my glasses.
+FA035P,purchase,I paid twelve dollars for the tour.
+FA035N,other,I paid little attention to the tour guide.
+FA036P,purchase,I bought a puzzle for nine dollars.
+FA036N,other,I spent nine evenings working on that puzzle.
+FA037P,purchase,I spent thirty dollars on garden tools.
+FA037N,other,I spend a lot of time in the garden these days.
+FA038P,purchase,I paid a dollar for a postcard.
+FA038N,other,I spent a minute writing the postcard.
+FA039P,purchase,I bought a science magazine for five dollars.
+FA039N,other,I don't buy that magazine's explanation of the results.
+FA040P,purchase,I put a fifty-dollar deposit on the rental car.
+FA040N,other,The rental car spent the whole weekend in the garage.
+FA041P,purchase,I paid $18 for a replacement key.
+FA041N,other,I spent 18 minutes searching for my key.
+FA042P,purchase,I spent $42 on groceries after work.
+FA042N,other,I usually spend about $42 a week on groceries.
+FA043P,purchase,I bought a $7 sandwich at the station.
+FA043N,other,I spent 7 hours at the station.
+FA044P,purchase,I paid $25 for the concert recording.
+FA044N,other,The musicians paid tribute to their teacher at the concert.
+FA045P,purchase,I paid $3.50 for a small towel.
+FA045N,other,I spent a few minutes folding towels.
+FA046P,purchase,I bought a phone case for $16.
+FA046N,other,I generally buy a new case every time I change phones.
+FA047P,purchase,I paid $90 for the repair manual.
+FA047N,other,Reading the repair manual paid off in the end.
+FA048P,purchase,I spent $8 on a crossword book.
+FA048N,other,I spent 8 minutes on the last clue.
+FA049P,purchase,I bought my train ticket for $31.
+FA049N,other,I spent most of the train ride asleep.
+FA050P,purchase,I paid $12 to get into the pool.
+FA050N,other,I spent the afternoon in the pool with my kids.
+FA051P,purchase,I paid for a wreath for the memorial.
+FA051N,other,I went to the memorial to pay my respects.
+FA052P,purchase,I bought extra storage for my laptop.
+FA052N,other,Deleting old files bought me a little time.
+FA053P,purchase,I paid for a taxi back to the hotel.
+FA053N,other,I spent the ride back to the hotel catching up on messages.
+FA054P,purchase,I bought my daughter a sketchbook.
+FA054N,other,I buy my daughter a sketchbook every year.
+FA055P,purchase,I spent real money on better headphones.
+FA055N,other,I spent the night listening to music through my headphones.
+FA056P,purchase,I paid for a checkup at the clinic.
+FA056N,other,I paid the clinic a visit on my way to work.
+FA057P,purchase,I bought a waterproof watch.
+FA057N,other,I didn't buy the claim that the watch was waterproof.
+FA058P,purchase,I paid for the bride's bouquet.
+FA058N,other,I paid the bride a compliment as she passed.
+FA059P,purchase,I bought a new floor lamp online.
+FA059N,other,I only buy lamps that let me adjust the brightness.
+FA060P,purchase,I put the hotel room on my credit card.
+FA060N,other,I put in a long day cleaning hotel rooms.
+FA061P,purchase,I just bought tickets for a comedy show.
+FA061N,other,I spent the whole show laughing.
+FA062P,purchase,I paid the entry fee for the race.
+FA062N,other,I paid the price for starting the race too fast.
+FA063P,purchase,I spent fourteen dollars on a model airplane.
+FA063N,other,I spent fourteen hours building a model airplane.
+FA064P,purchase,I bought a box of tea for eight dollars.
+FA064N,other,"I always buy the same tea, even at eight dollars a box."
+FA065P,purchase,I paid sixty dollars for a massage.
+FA065N,other,I spent an hour on the massage table.
+FA066P,purchase,I spent four dollars on a cup of soup.
+FA066N,other,I spent four days living on soup.
+FA067P,purchase,I paid $65 for a new lock.
+FA067N,other,I spent 65 minutes trying to open the old lock.
+FA068P,purchase,I spent $10 at the arcade playing pinball.
+FA068N,other,I spend $10 at the arcade most weekends.
+FA069P,purchase,I bought $23 worth of cleaning supplies.
+FA069N,other,I spent 23 minutes cleaning the kitchen.
+FA070P,purchase,I paid $39 for a cooking course.
+FA070N,other,I paid particular attention to the part about food safety.
+FA071P,purchase,I bought a used camera today.
+FA071N,other,I sold my old camera and got the money today.
+FA072P,purchase,I paid for a piano lesson.
+FA072N,other,I got paid for giving a piano lesson.
+FA073P,purchase,I covered the grocery bill.
+FA073N,other,My roommate paid me back for groceries.
+FA074P,purchase,I bought a table at the weekend market.
+FA074N,other,I made some money selling tables at the weekend market.
+FA075P,purchase,I paid a dog walker this morning.
+FA075N,other,I earned some extra cash walking dogs this morning.
+FA076P,purchase,I paid for the delivery of our boxes.
+FA076N,other,I got a tip for delivering those boxes.
+FA077P,purchase,I bought a leather wallet with cash.
+FA077N,other,I received some cash for my birthday.
+FA078P,purchase,I paid for the photos from the wedding.
+FA078N,other,The couple paid me for taking their wedding photos.
+FA079P,purchase,I bought a monthly membership at the gym.
+FA079N,other,My gym membership refund just came through.
+FA080P,purchase,I paid twenty dollars for a drawing.
+FA080N,other,I earned twenty dollars from a drawing I sold.
+FA081P,purchase,I bought a shelf for thirty dollars.
+FA081N,other,I received thirty dollars for putting up a shelf.
+FA082P,purchase,I spent a hundred dollars on a secondhand printer.
+FA082N,other,I got a hundred dollars back as a rebate on my printer.
+FA083P,purchase,I paid $55 for a night of babysitting.
+FA083N,other,I made $55 babysitting last night.
+FA084P,purchase,I bought a bike helmet for $28.
+FA084N,other,I got a $28 refund for the bike helmet.
+FA085P,purchase,I paid $150 for a room for the night.
+FA085N,other,A guest paid me $150 to stay in my spare room.
+FA086P,purchase,I paid for my sister's breakfast.
+FA086N,other_payer,My sister paid for my breakfast.
+FA087P,purchase,I bought a backpack for Alex.
+FA087N,other_payer,Alex bought a backpack for me.
+FA088P,purchase,I paid the dentist for my cleaning.
+FA088N,other_payer,My parents covered the cost of my dental cleaning.
+FA089P,purchase,I bought a blanket on the way home.
+FA089N,other_payer,"On the way home, she bought a blanket."
+FA090P,purchase,I spent some cash on sandwiches for the team.
+FA090N,other_payer,Our coach spent his own money on sandwiches for the team.
+FA091P,purchase,I bought my own theater ticket.
+FA091N,other_payer,My date bought both theater tickets.
+FA092P,purchase,I paid for the oil change myself.
+FA092N,other_payer,The dealer paid for my oil change.
+FA093P,purchase,I bought the kids some ice cream.
+FA093N,other_payer,Their grandfather treated the kids to ice cream.
+FA094P,purchase,I paid for a subscription to the paper.
+FA094N,other_payer,He paid for my newspaper subscription.
+FA095P,purchase,I bought a vase for fifteen dollars.
+FA095N,other_payer,Mia bought that vase for fifteen dollars.
+FA096P,purchase,I paid eleven dollars for lunch at the cafe.
+FA096N,other_payer,They covered my eleven-dollar lunch at the cafe.
+FA097P,purchase,I spent seventy dollars on a new suitcase.
+FA097N,other_payer,My partner spent seventy dollars on a suitcase for me.
+FA098P,purchase,I bought a $9 box of chocolates.
+FA098N,other_payer,Ben picked up a box of chocolates for $9 and paid in cash.
+FA099P,purchase,I paid $40 for a new screen.
+FA099N,other_payer,The store paid $40 to replace the screen for me.
+FA101P,purchase,I bought us a bag of popcorn.
+FA101N,other_payer,Sam bought us a bag of popcorn.
+FA102P,purchase,I paid for my uniform out of pocket.
+FA102N,other_payer,My employer paid for the uniform I wear.
+FA103P,purchase,I bought the last loaf of bread.
+FA103N,other_payer,The woman ahead of me bought the last loaf of bread.
+FA104P,purchase,I covered our parking fee.
+FA104N,other_payer,The driver covered our parking fee.
+FA105P,purchase,I paid for the coffee when we met.
+FA105N,other_payer,"When we met, he insisted on paying and picked up the coffee bill."
+FA106P,purchase,I purchased a new microphone for the studio.
+FA106N,other_payer,The studio owner purchased a microphone for me to use.
+FA107P,purchase,I bought my nephew a toy truck.
+FA107N,other_payer,My nephew bought a toy truck with his own money.
+FA108P,purchase,I paid for a ride to the airport.
+FA108N,other_payer,My manager put my airport ride on her card.
+FA109P,purchase,I bought a pair of reading glasses.
+FA109N,other_payer,Dad bought himself a pair of reading glasses.
+FA110P,purchase,I settled the bill for the car rental.
+FA110N,other_payer,The organizer settled the bill for our rental car.
+FA111P,purchase,I bought a round of drinks.
+FA111N,other_payer,My friends bought the first round of drinks.
+FA112P,purchase,I paid for a new shower head.
+FA112N,other_payer,The landlord paid for the new shower head in my bathroom.
+FA113P,purchase,I spent money on matching mugs.
+FA113N,other_payer,It was Ella who spent her money on the matching mugs.
+FA114P,purchase,I paid to get the kitchen sink fixed.
+FA114N,other_payer,The building owner paid the plumber to fix my sink.
+FA115P,purchase,I bought a box of oranges for the office.
+FA115N,other_payer,Someone from the office bought a box of oranges.
+FA116P,purchase,I paid for our seats on the ferry.
+FA116N,other_payer,They paid for our ferry crossing while I waited outside.
+FA117P,purchase,I bought a book my cousin recommended.
+FA117N,other_payer,My cousin bought the book I recommended.
+FA118P,purchase,I bought dinner for everyone at the table.
+FA118N,other_payer,Dinner was on my uncle tonight.
+FA119P,purchase,I paid for a course in first aid.
+FA119N,other_payer,The school paid for my first aid course.
+FA120P,purchase,I bought a charger for the car.
+FA120N,other_payer,She bought me a car charger as a surprise.
+FA121P,purchase,I paid the tailor for a new shirt.
+FA121N,other_payer,Jordan paid the tailor for his new shirt.
+FA122P,purchase,I paid for a photo album as a gift.
+FA122N,other_payer,My aunt bought me a photo album as a gift.
+FA123P,purchase,I bought a set of sheets on sale.
+FA123N,other_payer,"At the sale, my roommate bought a set of sheets."
+FA124P,purchase,I covered the cost of printing the invitations.
+FA124N,other_payer,The bride's family covered the printing costs.
+FA125P,purchase,I paid for my dog's medicine.
+FA125N,other_payer,My brother paid for the medicine my dog needed.
+FA126P,purchase,I bought a small freezer with my savings.
+FA126N,other_payer,My neighbors used their savings to buy a small freezer.
+FA127P,purchase,I paid for the drinks at the counter.
+FA127N,other_payer,"By the time I reached the counter, Lee had paid for the drinks."
+FA128P,purchase,I bought a desk fan for work.
+FA128N,other_payer,Our assistant bought a desk fan for the office.
+FA129P,purchase,I paid to have the curtains cleaned.
+FA129N,other_payer,The previous tenants paid to have the curtains cleaned.
+FA130P,purchase,I bought a new collar for my cat.
+FA130N,other_payer,My son bought our cat a new collar.
+FA131P,purchase,I paid seven dollars for a bowl of noodles.
+FA131N,other_payer,She paid seven dollars for my noodles.
+FA132P,purchase,I spent twenty dollars on a board game.
+FA132N,other_payer,My friend spent twenty dollars on a board game we could play together.
+FA133P,purchase,I bought a scarf for sixteen dollars.
+FA133N,other_payer,The customer behind me bought that scarf for sixteen dollars.
+FA134P,purchase,I paid forty dollars to join the club.
+FA134N,other_payer,The captain paid my forty-dollar membership fee.
+FA135P,purchase,I paid ten dollars for a phone mount.
+FA135N,other_payer,Noah bought a phone mount for ten dollars.
+FA136P,purchase,I spent five dollars on a birthday card.
+FA136N,other_payer,A friend of mine spent five dollars on a birthday card.
+FA137P,purchase,I bought a used guitar for ninety dollars.
+FA137N,other_payer,My daughter saved up and bought a used guitar for ninety dollars.
+FA138P,purchase,I paid fifty dollars to have the windows cleaned.
+FA138N,other_payer,Pat paid the window cleaner fifty dollars before I got home.
+FA139P,purchase,I spent six dollars on a box of tissues.
+FA139N,other_payer,He spent six dollars on tissues for the office.
+FA140P,purchase,I bought a pair of boots for sixty dollars.
+FA140N,other_payer,My cousin found some boots in my size and paid sixty dollars for them.
+FA141P,purchase,I paid $32 for the taxi home.
+FA141N,other_payer,The host paid our $32 taxi fare.
+FA142P,purchase,I bought a $15 gift card for Ava.
+FA142N,other_payer,Ava bought me a $15 gift card.
+FA143P,purchase,I spent $6.75 on a smoothie.
+FA143N,other_payer,The person I was with paid $6.75 for my smoothie.
+FA144P,purchase,I paid $110 for the eye exam.
+FA144N,other_payer,My insurer paid $110 for the eye exam.
+FA145P,purchase,I bought a camping stove for $46.
+FA145N,other_payer,My camping partner bought the stove for $46.
+FA146P,purchase,I paid $5 to rent a locker.
+FA146N,other_payer,The guide paid $5 to rent us a locker.
+FA147P,purchase,I charged the $84 repair to my card.
+FA147N,other_payer,Chris put the $84 repair on his card.
+FA148P,purchase,I spent $27 on a picnic basket.
+FA148N,other_payer,Our guests spent $27 on a picnic basket for us.
+FA149P,purchase,I paid $14 for a bag of dog food.
+FA149N,other_payer,My wife paid $14 for dog food while I waited in the car.
+FA150P,purchase,I bought a pair of speakers for $95.
+FA150N,other_payer,They bought a pair of speakers for $95 after I left.
+FA151P,purchase,I bought rain boots for the children.
+FA151N,other_payer,Their mother bought the children rain boots.
+FA152P,purchase,I paid for hot drinks on the way back.
+FA152N,other_payer,"On the way back, Robin bought us hot drinks."
+FA153P,purchase,I paid for delivery of the washing machine.
+FA153N,other_payer,The seller covered the delivery charge for my washing machine.
+FA154P,purchase,I bought my own badminton racket.
+FA154N,other_payer,A teammate bought me a badminton racket.
+FA155P,purchase,I bought a new pan for the kitchen.
+FA155N,other_payer,My husband bought a new pan while I was at work.
+FA156P,purchase,I paid for all the snacks on the trip.
+FA156N,other_payer,The tour company paid for all our snacks.
+FA157P,purchase,I spent nineteen dollars on a flowerpot.
+FA157N,other_payer,Grace spent nineteen dollars on a pot for my plant.
+FA158P,purchase,I paid three dollars for a bottle of water.
+FA158N,other_payer,The passenger beside me bought a bottle of water for three dollars.
+FA159P,purchase,I paid $75 for a fitness assessment.
+FA159N,other_payer,My trainer's employer paid $75 for my fitness assessment.
+FA160P,purchase,I spent $11 on decorations for the party.
+FA160N,other_payer,The party host spent $11 on decorations.
+FA161P,purchase,I bought a loaf of sourdough on the way in.
+FA161N,clarify,I bought something on the way in.
+FA162P,purchase,I paid for the red notebook.
+FA162N,clarify,I paid for the red one.
+FA163P,purchase,I bought our tickets last night.
+FA163N,clarify,I bought them last night.
+FA164P,purchase,I finally bought a new mattress.
+FA164N,clarify,I finally made the purchase.
+FA165P,purchase,I spent my last bit of cash on milk.
+FA165N,clarify,I spent my last bit of cash.
+FA166P,purchase,I paid the electricity bill this morning.
+FA166N,clarify,I made a payment this morning.
+FA167P,purchase,I bought a pack of pens at lunch.
+FA167N,clarify,I bought a few things at lunch.
+FA168P,purchase,I paid for a bicycle pump with my card.
+FA168N,clarify,I used my card to pay for it.
+FA169P,purchase,I just bought a kitchen scale.
+FA169N,clarify,I just bought one.
+FA170P,purchase,I paid for the cake and the candles.
+FA170N,clarify,I paid for both of those.
+FA171P,purchase,I bought some toothpaste before heading home.
+FA171N,clarify,I bought some stuff before heading home.
+FA173P,purchase,I picked out a travel bag and bought it.
+FA173N,clarify,I picked one out and bought it.
+FA174P,purchase,I bought the larger coffee maker.
+FA174N,clarify,I went ahead and bought the larger one.
+FA175P,purchase,I paid for the whole pizza.
+FA175N,clarify,I paid the whole amount.
+FA176P,purchase,I bought a birthday present for my niece.
+FA176N,clarify,I bought her something.
+FA177P,purchase,I spent money on new curtains today.
+FA177N,clarify,I spent money today.
+FA178P,purchase,I paid for the rental of a kayak.
+FA178N,clarify,I've already paid for that.
+FA179P,purchase,I bought a set of kitchen knives online.
+FA179N,clarify,I made an online purchase.
+FA180P,purchase,I paid for the flowers at checkout.
+FA180N,clarify,I paid the total at checkout.
+FA182P,purchase,I paid for lunch on the way out.
+FA182N,clarify,I settled up on the way out.
+FA183P,purchase,I bought an air filter over the weekend.
+FA183N,clarify,I did some shopping over the weekend.
+FA184P,purchase,I paid the bill for my phone service.
+FA184N,clarify,I paid what they asked.
+FA185P,purchase,I spent thirteen dollars on a salad.
+FA185N,clarify,I spent thirteen dollars.
+FA186P,purchase,I paid twenty dollars to have my jacket cleaned.
+FA186N,clarify,I paid twenty dollars for it.
+FA187P,purchase,For eight dollars I bought a small lantern.
+FA187N,clarify,I bought something for eight dollars.
+FA188P,purchase,I paid thirty dollars for our seats.
+FA188N,clarify,The total came to thirty dollars.
+FA189P,purchase,I spent ten dollars on peaches at the market.
+FA189N,clarify,I spent ten dollars there.
+FA190P,purchase,I bought two towels for twelve dollars.
+FA190N,clarify,I bought two for twelve dollars.
+FA191P,purchase,I paid four dollars for a jar of jam.
+FA191N,clarify,I paid four dollars each.
+FA192P,purchase,I bought a backpack for sixty dollars in the end.
+FA192N,clarify,In the end I paid sixty dollars.
+FA194P,purchase,I spent $45 on fresh fish.
+FA194N,clarify,I spent $45 in total.
+FA195P,purchase,I paid $20 for a bag of compost.
+FA195N,clarify,I made a $20 payment.
+FA196P,purchase,I bought two lamps at $19 each.
+FA196N,clarify,I bought them at $19 each.
+FA197P,purchase,I paid $62 for a dental exam.
+FA197N,clarify,My share came to $62.
+FA198P,purchase,I paid $9.99 for a music download.
+FA198N,clarify,$9.99 came off my card.
+FA199P,purchase,I spent $24 on a baking dish.
+FA199N,clarify,I spent $24 on the second one.
+FA200P,purchase,I paid $50 for a garden bench.
+FA200N,clarify,I handed over $50 for that.
+FA201P,purchase,I stopped on my way home and bought some grapes.
+FA201N,clarify,I stopped on my way home and bought a few things.
+FA202P,purchase,I bought that blue sweater I liked.
+FA202N,clarify,I bought the one I liked.
+FA203P,purchase,I've paid for the rug in full now.
+FA203N,clarify,It's paid in full now.
+FA204P,purchase,I used my debit card to buy a pair of gloves.
+FA204N,clarify,I used my debit card for the purchase.
+FA205P,purchase,I bought a thermos because my old one broke.
+FA205N,clarify,I bought a replacement for it.
+FA206P,purchase,I paid for a haircut during my break.
+FA206N,clarify,I made another payment during my break.
+FA207P,purchase,I bought each child a coloring book.
+FA207N,clarify,I bought one for each of them.
+FA208P,purchase,I bought some fresh pasta for tonight.
+FA208N,clarify,I bought what we needed for tonight.
+FA209P,purchase,I paid the full price for the tennis shoes.
+FA209N,clarify,I paid the full price.
+FA210P,purchase,I've just paid for the carpet cleaning.
+FA210N,clarify,I've just paid someone.
+FA211P,purchase,I ended up buying the wool hat.
+FA211N,clarify,I ended up buying that one instead.
+FA212P,purchase,I paid for breakfast before leaving.
+FA212N,clarify,I took care of the payment before leaving.
+FA213P,purchase,I used the last of my cash to buy a newspaper.
+FA213N,clarify,I used the last of my cash to buy it.
+FA214P,purchase,I bought sunscreen while I was out.
+FA214N,clarify,I made a couple of purchases while I was out.
+FA215P,purchase,I paid for my share of the campsite rental.
+FA215N,clarify,I paid my share yesterday.
+FA216P,purchase,I bought a backup pair of headphones.
+FA216N,clarify,I bought another pair.
+FA217P,purchase,I've already paid for the train ride home.
+FA217N,clarify,I've already paid for everything.
+FA218P,purchase,I bought a new set of measuring cups.
+FA218N,clarify,I bought a whole set of them.
+FA219P,purchase,I spent a little money on a new cookbook.
+FA219N,clarify,I spent a little more than planned.
+FA220P,purchase,I went back and paid for the umbrella.
+FA220N,clarify,I went back and paid.
+FA221P,purchase,I paid for the curtain fabric by the meter.
+FA221N,clarify,I paid by the meter.
+FA222P,purchase,I bought a pillow and a pillowcase together.
+FA222N,clarify,I bought the two together.
+FA223P,purchase,I paid the babysitter for last night.
+FA223N,clarify,I paid her last night.
+FA224P,purchase,I bought a tool kit at a discount.
+FA224N,clarify,I got a discount on what I bought.
+FA225P,purchase,I bought a bag of walnuts in the end.
+FA225N,clarify,I bought some after all.
+FA226P,purchase,I paid for a locker for the entire day.
+FA226N,clarify,I paid the daily rate.
+FA227P,purchase,I bought a toothbrush while waiting for my prescription.
+FA227N,clarify,I bought a little something while I waited.
+FA228P,purchase,I spent twenty dollars on a set of bowls.
+FA228N,clarify,That came to twenty dollars altogether.
+FA229P,purchase,It cost me eighty dollars to renew my car registration today.
+FA229N,clarify,I paid eighty dollars for the first one.
+FA230P,purchase,I spent seven dollars on a travel mug this morning.
+FA230N,clarify,This morning I spent seven dollars.
+FA231P,purchase,I bought a string of lights for nine dollars.
+FA231N,clarify,It was nine dollars with tax.
+FA232P,purchase,I paid the gardener fifteen dollars an hour for today's work.
+FA232N,clarify,I paid fifteen dollars an hour.
+FA233P,purchase,I bought a toy train for thirty dollars.
+FA233N,clarify,I paid thirty dollars by card.
+FA234P,purchase,I spent six dollars on tomatoes and onions.
+FA234N,clarify,I spent six dollars between the two of them.
+FA235P,purchase,I bought a spare wheel for seventy dollars.
+FA235N,clarify,I bought mine for seventy dollars.
+FA236P,purchase,I paid two dollars for a pen refill.
+FA236N,clarify,Two dollars each was what I paid.
+FA237P,purchase,I paid $38 for a new door handle.
+FA237N,clarify,I paid $38 just now.
+FA238P,purchase,The bag of apples I bought came to $4.20.
+FA238N,clarify,The final total was $4.20.
+FA239P,purchase,I bought a fishing rod for $56.
+FA239N,clarify,I bought the cheaper one for $56.
+FA240P,purchase,I spent $12.50 on a map of the trails.
+FA240N,clarify,I spent about $12.50 on it.
+FA241P,purchase,I paid $16 for overnight parking.
+FA241N,clarify,I paid the $16 overnight rate.
+FA242P,purchase,I bought the whole set of plates for $33.
+FA242N,clarify,I paid $33 for the lot.
+FA243P,purchase,I paid $130 to have the walls painted.
+FA243N,clarify,I paid them $130 for the job.
+FA244P,purchase,I bought some earrings for $21 on my way back.
+FA244N,clarify,I spent another $21 on the way back.
+FA245P,purchase,I paid $5 per day to rent a bicycle last week.
+FA245N,clarify,I paid $5 per day last week.
+FA246P,purchase,I bought a carton of eggs.
+FA246N,quote,A carton of eggs costs four dollars.
+FA247P,purchase,I paid for a replacement windshield.
+FA247N,quote,The garage quoted $320 for a replacement windshield.
+FA248P,purchase,I bought the small fruit basket.
+FA248N,quote,The small fruit basket is marked at $18.
+FA249P,purchase,I bought a picnic blanket for twenty dollars.
+FA249N,quote,They want twenty dollars for a picnic blanket.
+FA250P,purchase,I paid $6 for a glass of lemonade.
+FA250N,quote,The menu lists lemonade at $6 a glass.
+FA251P,purchase,I bought a bag of flour at the corner store.
+FA251N,quote,Flour is three dollars a bag at the corner store.
+FA252P,purchase,I paid for a family pass to the zoo.
+FA252N,quote,The zoo charges $45 for a family pass.
+FA253P,purchase,I bought a pair of silver earrings.
+FA253N,quote,I saw a pair of silver earrings priced at $28.
+FA254P,purchase,I paid for a large cheese pizza.
+FA254N,quote,A large cheese pizza would cost me sixteen dollars there.
+FA255P,purchase,I bought a bottle of olive oil on sale.
+FA255N,quote,Olive oil is on sale for $8 a bottle.
+FA256P,purchase,I paid the entrance fee at the park.
+FA256N,quote,The sign says admission to the park is five dollars.
+FA257P,purchase,I bought a new filter for the vacuum.
+FA257N,quote,The price of a new vacuum filter went up to $19.
+FA258P,purchase,I paid for a round trip on the shuttle.
+FA258N,quote,They charge $12 for a round trip on the shuttle.
+FA259P,purchase,I bought the wooden cutting board.
+FA259N,quote,The price tag on the wooden cutting board says thirty dollars.
+FA260P,purchase,I paid for a night at a small hotel.
+FA260N,quote,The hotel quoted me $95 a night.
+FA261P,purchase,I bought a jacket from the clearance rack.
+FA261N,quote,Every jacket on the clearance rack is $35 today.
+FA262P,purchase,I ordered and paid for a bowl of vegetable soup.
+FA262N,quote,Vegetable soup is six dollars a bowl here.
+FA263P,purchase,I paid for a new set of brake pads.
+FA263N,quote,The estimate for the brake pads alone is $80.
+FA264P,purchase,I bought a birthday balloon.
+FA264N,quote,The balloons start at two dollars each.
+FA265P,purchase,I paid for a monthly bus pass.
+FA265N,quote,A monthly bus pass now costs $52.
+FA266P,purchase,I bought some dried apricots.
+FA266N,quote,The shop sells dried apricots for $4 a pack.
+FA267P,purchase,I paid for a seat near the stage.
+FA267N,quote,Seats near the stage cost twice as much at sixty dollars each.
+FA268P,purchase,I bought a set of bath towels.
+FA268N,quote,The bath towels are listed online for $22 a set.
+FA269P,purchase,I spent eighteen dollars on a lunch box.
+FA269N,quote,The lunch box has an eighteen-dollar price tag.
+FA270P,purchase,I paid five dollars for an hour of parking.
+FA270N,quote,Parking costs five dollars an hour.
+FA271P,purchase,I bought a cake for forty dollars.
+FA271N,quote,The bakery gave me a price of forty dollars for the cake.
+FA272P,purchase,I bought a pack of envelopes for three dollars.
+FA272N,quote,The envelopes were priced at three dollars a pack.
+FA273P,purchase,I paid thirty dollars for a guitar lesson.
+FA273N,quote,A guitar lesson here runs about thirty dollars.
+FA274P,purchase,I spent eleven dollars on a phone cable.
+FA274N,quote,They sell that phone cable for eleven dollars.
+FA275P,purchase,I paid $26 to have my pants shortened.
+FA275N,quote,The tailor quoted me $26 to shorten my pants.
+FA276P,purchase,I bought a bicycle bell for $7.
+FA276N,quote,There's a $7 bicycle bell in the window.
+FA277P,purchase,I bought a used monitor for $89.
+FA277N,quote,The asking price for the used monitor is $89.
+FA278P,purchase,I spent $3.25 on a cinnamon roll.
+FA278N,quote,The bakery charges $3.25 per cinnamon roll.
+FA279P,purchase,I paid $60 for a day of sailing lessons.
+FA279N,quote,The advertised price for a day of sailing lessons was $60.
+FA280P,purchase,I bought a folding table for $38.
+FA280N,quote,I checked the price of the folding table and it's $38.
+FA281P,purchase,I paid for next month's yoga classes.
+FA281N,plan,I'll pay for next month's yoga classes on Friday.
+FA282P,purchase,I bought a spare pair of glasses.
+FA282N,plan,I'm thinking of buying a spare pair of glasses.
+FA283P,purchase,I already paid the internet bill.
+FA283N,plan,I still need to pay the internet bill.
+FA284P,purchase,I bought a small tent for our trip.
+FA284N,plan,I might buy a small tent if the trip goes ahead.
+FA285P,purchase,I paid for the food we ordered.
+FA285N,plan,We ordered the food and I'll pay when it gets here.
+FA286P,purchase,I bought a new bed for the dog.
+FA286N,plan,I'm saving up to buy a new bed for the dog.
+FA287P,purchase,I paid for my seat on the flight.
+FA287N,plan,I've picked my seat on the flight but haven't paid yet.
+FA288P,purchase,I bought the last book in the series.
+FA288N,plan,I want to buy the last book in the series.
+FA289P,purchase,I bought a larger mixing bowl.
+FA289N,plan,I'd buy a larger mixing bowl if I had the space.
+FA290P,purchase,I paid the plumber for the repair.
+FA290N,plan,I owe the plumber for the repair and plan to pay tomorrow.
+FA291P,purchase,I bought a bunch of bananas after work.
+FA291N,plan,I'm going to buy some bananas after work.
+FA292P,purchase,I bought my son a helmet for skating.
+FA292N,plan,I've set aside some money to buy my son a skating helmet.
+FA293P,purchase,I paid ten dollars for a train ticket.
+FA293N,plan,I'm willing to pay ten dollars for a train ticket.
+FA294P,purchase,I spent fifty dollars on school supplies.
+FA294N,plan,I plan to spend fifty dollars on school supplies.
+FA295P,purchase,I bought a canvas bag for eight dollars.
+FA295N,plan,I would buy that canvas bag for eight dollars.
+FA296P,purchase,I paid twenty dollars for a replacement handle.
+FA296N,plan,I need to pay twenty dollars for a replacement handle.
+FA297P,purchase,I bought a pair of jeans for $34.
+FA297N,plan,I might buy those jeans if they drop to $34.
+FA298P,purchase,I paid $120 for a weekend course.
+FA298N,plan,I'll pay the $120 course fee when I register.
+FA299P,purchase,I spent $15 on snacks for the drive.
+FA299N,plan,I'm budgeting $15 for snacks for the drive.
+FA300P,purchase,I bought a new computer mouse for $25.
+FA300N,plan,I'm planning to buy a $25 mouse for my computer.

@@ -1,0 +1,359 @@
+id,label,text
+FS001P,purchase,I paid $38 for the shuttle from the airport to our rental.
+FS001N,clarify,"I paid $38 just after we landed, and now I'm drawing a blank on what that was for."
+FS002P,purchase,The locksmith charged me ninety dollars to get back into my apartment.
+FS002N,clarify,The locksmith charged me ninety for something and another fee to come out. I can't remember the fee.
+FS003P,purchase,I spent £16.50 on sandwiches and tea for the train.
+FS003N,clarify,I picked up sandwiches and tea for the train and paid by card. I'll have to check how much.
+FS004P,purchase,I got my boots resoled for $64 out of pocket.
+FS004N,clarify,I paid to have my boots resoled. It was either $46 or $64.
+FS005P,purchase,In the end I paid twenty euros for the whole basket of peaches.
+FS005N,clarify,"I bought a basket of peaches at two euros a kilo, but I've forgotten how heavy it was."
+FS006P,purchase,I handed the porter $12 for taking all those bags upstairs.
+FS006N,clarify,"I tipped the porter a couple of bills, no idea which ones."
+FS007P,purchase,I spent $135 on a half day of kayaking lessons with Lu.
+FS007N,clarify,Lu and I each paid for our own kayaking lessons. The combined charge was $135 and we did different sessions.
+FS008P,purchase,I paid eight bucks to leave my suitcase in a locker downtown.
+FS008N,clarify,"I paid eight bucks downtown for, uh, what was it again?"
+FS010P,purchase,My optician charged me $29 for a new pair of frames after insurance.
+FS010N,clarify,I paid the balance on my new frames after insurance covered part of the $129. I forget what my share came to.
+FS011P,purchase,I spent forty pounds at the garden centre on compost and two pots.
+FS011N,clarify,I spent forty pounds on my way home. Can't quite place the shop.
+FS012P,purchase,I paid $4.75 to print my boarding pass at the front desk.
+FS012N,clarify,The front desk charged me for printing my boarding pass. I didn't catch the amount.
+FS013P,purchase,I paid the guide 850 pesos for a walk through the old town.
+FS013N,clarify,I paid the guide 850 for the walk but I can't tell if that receipt's in pesos or baht.
+FS014P,purchase,I spent sixty dollars on fabric for the living room curtains.
+FS014N,clarify,I bought the curtain fabric at twelve dollars a yard and lost the slip with the length on it.
+FS015P,purchase,"My taxi home from the gala came to $27 with the tip, which I paid in cash."
+FS015N,clarify,I covered the taxi home from the gala. I remember the $5 tip but the fare escapes me.
+FS016P,purchase,"I paid $220 for the cabin, including the cleaning fee."
+FS016N,clarify,I paid for the cabin plus a cleaning fee. The cabin alone was $185 and I need to look up the rest.
+FS017P,purchase,I spent $13.49 on cold medicine at the pharmacy this morning.
+FS017N,clarify,"I spent $13.49 this morning. Hang on, let me find out where."
+FS018P,purchase,I paid thirty dollars for the pair of folding chairs at the yard sale.
+FS018N,clarify,"I bought two folding chairs at the yard sale. I remember thirty dollars, just can't remember if that was each or for both."
+FS019P,purchase,I paid $82 to have my tax return checked before I filed it.
+FS019N,clarify,"I paid to get my tax return checked, somewhere between $70 and $90."
+FS020P,purchase,I put €45 on my card for dinner at the little place by the canal.
+FS020N,clarify,I picked up dinner by the canal. The receipt says €60 before the discount and I don't have the final charge.
+FS021P,purchase,I paid a hundred and ten dollars for the piano tuning yesterday.
+FS021N,clarify,I paid the piano tuner his hourly rate of fifty-five dollars. No clue how long he was here.
+FS022P,purchase,I spent $32 on a haircut and beard trim during my lunch break.
+FS022N,clarify,"I paid $32 over lunch for, let's see, it might have been the haircut or the food."
+FS023P,purchase,I bought a ferry pass for £24 on the way to the island.
+FS023N,clarify,I bought a ferry pass on the way over. Was it £24 or £42 that came off my card?
+FS024P,purchase,I paid the sitter seventy-five bucks for last night.
+FS024N,clarify,"I paid the sitter for last night at fifteen bucks an hour, but I didn't write down when she left."
+FS025P,purchase,I spent $18 on a sketchbook and two pens at the museum shop.
+FS025N,clarify,I bought a sketchbook and a couple of pens. The pens were $3 each and I forget the price of the book.
+FS026P,purchase,I paid $149 to get a cracked phone screen replaced.
+FS026N,clarify,I paid to get my phone screen fixed. I know I got $11 change but I forget what I handed over.
+FS027P,purchase,I paid six dollars for a bowl of soup on the pier.
+FS027N,clarify,I spent six dollars down at the pier on something or other.
+FS028P,purchase,The vet charged me $93 for Pepper's shots this afternoon.
+FS028N,clarify,I paid for Pepper's shots this afternoon. I still need to check what the vet charged me.
+FS029P,purchase,I paid $250 for my share of the fishing charter.
+FS029N,clarify,I paid my share of the $900 fishing charter. We split it based on how long each of us stayed out.
+FS030P,purchase,"I spent 1,600 yen on a ticket to the aquarium in Osaka."
+FS030N,clarify,"I spent 1,600 yen somewhere in Osaka and I can't read the name on the receipt."
+FS031P,purchase,I got a bus ticket to Portland for $23.
+FS031N,quote,The bus to Portland is listed at $23 on the app.
+FS032P,purchase,I paid the plumber a hundred and eighty dollars to replace the kitchen tap.
+FS032N,quote,The plumber quoted me a hundred and eighty dollars to replace that tap in the kitchen.
+FS033P,purchase,I spent €7.50 on a slice of cake and an espresso.
+FS033N,quote,There's a sign by the till that says cake and espresso for €7.50.
+FS034P,purchase,The salon charged me $55 for a gel manicure.
+FS034N,quote,I called the salon yesterday and they said a gel manicure was $55.
+FS035P,purchase,I bought a day pass to the climbing gym for sixteen bucks.
+FS035N,quote,"Sixteen bucks gets you a whole day at the climbing gym, according to their site."
+FS036P,purchase,I paid £89 for one night at the inn near the station.
+FS036N,quote,The inn near the station was asking £89 a night when I looked this morning.
+FS037P,purchase,I paid $12 for a bag of ice and some firewood.
+FS037N,quote,They had ice and firewood bundled together for $12 at the campground.
+FS038P,purchase,I spent two hundred dollars on a family portrait session.
+FS038N,quote,"I got an estimate of two hundred dollars for a family portrait session, prints extra."
+FS039P,purchase,That last-minute flight to Denver cost me $318.
+FS039N,quote,The cheapest flight to Denver I could find last night was $318.
+FS040P,purchase,I paid $36 at the box office for two seats in the balcony.
+FS040N,quote,The box office told me two balcony seats would come to $36.
+FS041P,purchase,I dropped forty-five bucks on a used turntable at the flea market.
+FS041N,quote,I saw a used turntable at the flea market with a forty-five dollar price tag.
+FS042P,purchase,I paid $95 for a massage on the last day of the cruise.
+FS042N,quote,A massage was $95 on the spa menu they left in our cabin.
+FS043P,purchase,I spent $19.99 on a weatherproof cover for my bike.
+FS043N,quote,The bike cover's down to $19.99 in this week's flyer.
+FS044P,purchase,I bought a jar of honey for eight pounds from the beekeeper.
+FS044N,quote,The beekeeper wanted eight pounds a jar for that honey.
+FS045P,purchase,I paid €14 to tour the wine cellars under the square.
+FS045N,quote,I checked at the tourist office and the cellar tour was €14 per adult.
+FS046P,purchase,I paid $70 for the dog groomer to wash and trim Finn.
+FS046N,quote,The dog groomer gave me a starting price of $70 for a wash and trim.
+FS047P,purchase,I spent thirty dollars on a wool scarf at the winter market.
+FS047N,quote,Every wool scarf on that rack was marked thirty dollars.
+FS048P,purchase,I paid $480 to have a moving crew take my furniture across town.
+FS048N,quote,One moving company came back with a $480 estimate to take my furniture across town.
+FS049P,purchase,I paid $3.25 for a single ride on the streetcar.
+FS049N,quote,I read that the new streetcar fare is $3.25 a ride.
+FS050P,purchase,I bought a secondhand desk from my neighbor for fifty bucks.
+FS050N,quote,My neighbor's asking fifty bucks for the desk in his garage.
+FS051P,purchase,I paid the notary $15 to witness my signature.
+FS051N,quote,I was told it would be $15 to have a notary witness my signature.
+FS052P,purchase,I spent £62 on a weekend pottery workshop.
+FS052N,quote,The leaflet says the weekend pottery workshop costs £62 with materials.
+FS053P,purchase,I paid twelve dollars for a window seat on the flight back.
+FS053N,quote,"When I checked the seat map, a window seat was an extra twelve dollars."
+FS054P,purchase,I shelled out $104 for a replacement laptop battery.
+FS054N,quote,The repair shop priced a replacement laptop battery at $104 over the phone.
+FS055P,purchase,I spent $26 on a pitcher of lemonade and a plate of nachos for our table.
+FS055N,quote,I added it up from the menu. A pitcher of lemonade and a plate of nachos come to $26.
+FS056P,purchase,I paid seventy euros for a ride in a hot air balloon at sunrise.
+FS056N,quote,The sunrise balloon rides were advertised at seventy euros this week.
+FS057P,purchase,I bought a prepaid SIM for 300 baht at the arrivals counter.
+FS057N,quote,I spotted a prepaid SIM deal for 300 baht at arrivals.
+FS058P,purchase,I paid $150 to have the gutters cleaned before the storm.
+FS058N,quote,The guy across the street offered to clean my gutters for $150.
+FS059P,purchase,I spent $11 on matinee tickets for the kids.
+FS059N,quote,At the cinema I noticed a poster for kids' matinee tickets at $11 for two.
+FS060P,purchase,I paid $39.95 for a month of access to the shared office downtown.
+FS060N,quote,Their introductory rate for the shared office downtown was $39.95 for the first month.
+FS061P,purchase,I paid sixty dollars up front for a surf lesson on Saturday.
+FS061N,plan,I'll pay sixty dollars for a surf lesson on Saturday if the waves are any good.
+FS062P,purchase,I spent $28.40 on gas before heading over the pass.
+FS062N,plan,I need to put about $28.40 worth of gas in the car before we head over the pass.
+FS063P,purchase,I paid £125 for a ticket to the cup final.
+FS063N,plan,I'd spend £125 on a ticket to the cup final in a heartbeat.
+FS064P,purchase,I paid my accountant the full three hundred dollars for doing the books.
+FS064N,plan,I still owe my accountant three hundred dollars for doing the books.
+FS065P,purchase,I bought a pack of trail maps for $9 at the ranger station.
+FS065N,plan,Remind me to buy the $9 trail maps when we get to the ranger station.
+FS066P,purchase,I spent $42 on a taxi to the wedding after the bus broke down.
+FS066N,plan,If the bus breaks down again I might have to spend $42 on a taxi to the wedding.
+FS067P,purchase,"I paid for our room service breakfast, twenty-seven euros all in."
+FS067N,plan,Let's budget twenty-seven euros for breakfast in the room tomorrow.
+FS068P,purchase,I paid the electrician $115 to install the ceiling fan.
+FS068N,plan,The fan's up and the electrician's $115 invoice is sitting in my inbox waiting for me to pay it.
+FS069P,purchase,I picked up a pair of ski goggles for $48.
+FS069N,plan,I've got those $48 ski goggles in my online cart and I'm waiting for payday.
+FS070P,purchase,I paid fifteen pounds to join the walking tour of the docks.
+FS070N,plan,I was thinking of spending fifteen pounds on that walking tour of the docks.
+FS071P,purchase,I spent $86 on dog boarding during my work trip.
+FS071N,plan,I set aside $86 to board the dog when I go away for work next week.
+FS072P,purchase,"I paid $24 for lunch at the food trucks, even though I only meant to spend $15."
+FS072N,plan,"I usually budget $15 for lunch, but I could go up to $24 at the food trucks tomorrow."
+FS073P,purchase,I paid my driving instructor eighty bucks for a double lesson.
+FS073N,plan,I'm due to pay my driving instructor eighty bucks after our double lesson on Friday.
+FS074P,purchase,I bought two return tickets to York for £73 altogether.
+FS074N,plan,I'm going to book the £73 return tickets to York as soon as Pat confirms the dates.
+FS075P,purchase,I paid $50 as a deposit on the $320 canoe trip.
+FS075N,plan,The $50 deposit for our $320 canoe trip is due next Tuesday.
+FS076P,purchase,I paid a hundred dollars for a year of roadside assistance.
+FS076N,plan,I'd probably pay a hundred dollars a year for roadside assistance if we had an older car.
+FS077P,purchase,I spent €22 on a picnic for the train ride south.
+FS077N,plan,We should have €22 left to spend on a picnic for the train ride south.
+FS078P,purchase,I paid $18 in cash for same-day delivery of the flowers.
+FS078N,plan,I'm trying to decide whether to pay $18 for same-day delivery or pick the flowers up myself.
+FS079P,purchase,I spent nine dollars on a bag of coffee beans at the roastery.
+FS079N,plan,Next time I'm at the roastery I'll grab a nine dollar bag of beans.
+FS080P,purchase,I paid $65 for a home visit from the physical therapist.
+FS080N,plan,I booked a home visit with the physical therapist and I'll pay the $65 when she comes over.
+FS081P,purchase,I paid $37.50 for brunch with my cousin.
+FS081N,plan,I owe the cafe $37.50 for brunch because my card wouldn't go through.
+FS082P,purchase,I spent fifty euros on a boat ride to the caves.
+FS082N,plan,I'd have spent fifty euros on that boat ride to the caves if the weather had held up.
+FS083P,purchase,I paid $225 for a new windshield after a rock hit the car.
+FS083N,plan,I need to save up $225 to get a new windshield after that rock hit the car.
+FS084P,purchase,I paid $14 for the express bus this morning and work will reimburse me on Friday.
+FS084N,plan,I'll pay $14 for the express bus tomorrow morning if work agrees to reimburse me.
+FS085P,purchase,I spent $56 on groceries for the first night at the cottage.
+FS085N,plan,I've made a $56 grocery list for our first night at the cottage.
+FS086P,purchase,I picked up the $68 dinner tab for my parents last night.
+FS086N,other_payer,My parents picked up our $68 dinner tab last night.
+FS087P,purchase,I paid the cabbie twenty bucks to take my sister to the hotel.
+FS087N,other_payer,My sister paid the cabbie twenty bucks to take me to the hotel.
+FS088P,purchase,I spent $120 of my own money on a ticket to the design conference.
+FS088N,other_payer,Work bought my $120 conference ticket directly from the organizers.
+FS089P,purchase,I paid $7.80 for two iced coffees on my way into the office.
+FS089N,other_payer,I got to the office and Nina had already spent $7.80 on iced coffees for us.
+FS090P,purchase,I bought my niece a bike helmet for thirty-five pounds.
+FS090N,other_payer,My niece bought her own helmet with thirty-five pounds of birthday money.
+FS091P,purchase,I paid €90 for the rental car and Jo covered the €25 tank of gas.
+FS091N,other_payer,Jo covered both the €90 car rental and the €25 tank of gas while I did the driving.
+FS092P,purchase,I paid $44 for our drinks at the rooftop bar.
+FS092N,other_payer,I offered to cover the drinks at the rooftop bar but Dev had already paid the $44.
+FS093P,purchase,I spent ten dollars on popcorn for the kids at the ballpark.
+FS093N,other_payer,The kids spent ten dollars of their allowance on popcorn at the ballpark.
+FS094P,purchase,I paid the mechanic $260 to replace the front brakes on my car.
+FS094N,other_payer,The dealer paid my mechanic $260 for the front brakes under warranty.
+FS095P,purchase,"I paid $31 for a ride home, which the airline should reimburse."
+FS095N,other_payer,The airline paid the driver $31 to bring me home after the cancellation.
+FS096P,purchase,I paid sixty pounds to get the oven cleaned before we moved out.
+FS096N,other_payer,Our landlord took care of the sixty pound oven cleaning bill before we moved out.
+FS097P,purchase,I spent $17 on a birthday cake for the intern.
+FS097N,other_payer,The intern brought in a birthday cake he'd bought for $17.
+FS098P,purchase,I paid $98 at the hotel desk to upgrade us to a suite.
+FS098N,other_payer,I went up to the room while Ben paid the $98 for our suite upgrade.
+FS099P,purchase,"I bought lunch for the crew, which set me back eighty dollars."
+FS099N,other_payer,Our foreman treated the crew to lunch and told me it set him back eighty dollars.
+FS100P,purchase,I paid £21 for my mum's train fare to Bath.
+FS100N,other_payer,Mum paid £21 for my train fare to Bath as a treat.
+FS101P,purchase,I paid $145 for my dental cleaning and the insurer covered the rest.
+FS101N,other_payer,My insurer paid the full $145 for my dental cleaning.
+FS102P,purchase,I bought the three of us museum tickets for forty-two euros total.
+FS102N,other_payer,Our host had already bought museum tickets for all three of us for forty-two euros.
+FS103P,purchase,I spent $11.25 on bagels for the staff meeting.
+FS103N,other_payer,I put in the bagel order for the staff meeting and my supervisor paid the $11.25 on her card.
+FS104P,purchase,I paid $74 for the dog walker while Kim was away.
+FS104N,other_payer,Kim had her roommate pay the dog walker $74 while she was away.
+FS105P,purchase,I covered the twenty dollar admission fee for the craft fair.
+FS105N,other_payer,The craft fair organizer paid my twenty dollar admission fee out of the volunteer fund.
+FS106P,purchase,I paid $53 for groceries after my roommate chipped in $20.
+FS106N,other_payer,"My roommates paid for the groceries between them, $53 from Cam and $20 from Mel."
+FS107P,purchase,I spent €160 on a rail pass for my trip through Austria.
+FS107N,other_payer,My grandfather surprised me with a rail pass he'd bought for €160 for my trip through Austria.
+FS108P,purchase,I paid $29 to have a spare key cut for the office.
+FS108N,other_payer,I took the office key to the hardware store and the office manager paid the $29 bill by phone.
+FS109P,purchase,I bought two tickets to the planetarium for $34 with my debit card.
+FS109N,other_payer,I used the planetarium tickets my aunt had paid $34 for.
+FS110P,purchase,I paid $410 to rent a van for the band and I'm waiting on everyone's share.
+FS110N,other_payer,Our drummer fronted the whole $410 for the van and is waiting for me to send my share.
+FS111P,purchase,I spent $40 on snacks and bottled water for the road trip.
+FS111N,other,I took $40 out of the ATM before our road trip.
+FS112P,purchase,I paid a tutor twenty-five dollars to help me brush up on Spanish.
+FS112N,other,I made twenty-five dollars tutoring Spanish after school.
+FS113P,purchase,I paid £18 for a guided walk around the castle grounds.
+FS113N,other,I spent 18 minutes walking around the castle grounds before the rain started.
+FS114P,purchase,I bought $300 worth of patio furniture for the new place.
+FS114N,other,I transferred $300 from checking to savings for the new place.
+FS115P,purchase,I spent six dollars on a sandwich while I waited for my flight.
+FS115N,other,I spent six hours waiting for my flight at the airport.
+FS116P,purchase,I paid $85 for a night at the motel outside Reno.
+FS116N,other,I've got $85 left in my wallet after our night in Reno.
+FS117P,purchase,I spent €15 on postcards and stamps in Lisbon.
+FS117N,other,I mailed 15 postcards from Lisbon on the last day of the trip.
+FS118P,purchase,I paid a hundred bucks for someone to detail my car.
+FS118N,other,I earned a hundred bucks detailing cars over the weekend.
+FS119P,purchase,I bought a $50 gift card for my brother's graduation.
+FS119N,other,My brother gave me $50 in cash for graduation.
+FS120P,purchase,I spent $22 at the coin laundry getting the duvets washed.
+FS120N,other,I changed a $20 bill and two singles into $22 in quarters at the coin laundry.
+FS121P,purchase,I paid twelve pounds for a map of the coastal path.
+FS121N,other,I covered twelve miles of the coastal path before lunch.
+FS122P,purchase,I paid $975 to rent the studio for a month.
+FS122N,other,I collected $975 in rent from my studio tenant this month.
+FS123P,purchase,I paid $180 for a sailing course at the lake.
+FS123N,other,I moved $180 between my two accounts at the credit union by the lake.
+FS124P,purchase,I spent forty dollars on a new backpack for camp.
+FS124N,other,I found forty dollars tucked into the side pocket of my camp backpack.
+FS125P,purchase,I paid $13 for parking by the convention center.
+FS125N,other,I parked on level 2 in space 13 by the convention center.
+FS126P,purchase,I bought a used guitar for $210 from the shop near me.
+FS126N,other,I sold my old guitar to the shop near me and got $210 for it.
+FS127P,purchase,I paid eight euros for a pastry and a coffee near the station.
+FS127N,other,I had eight euros in loose change when I got to the station.
+FS128P,purchase,I paid $60 to have a conference poster printed.
+FS128N,other,I deposited a $60 check from the conference organizers into my account.
+FS129P,purchase,I spent £45 on a consultation with a career coach.
+FS129N,other,I spent 45 minutes talking through my options with a career coach.
+FS130P,purchase,I paid $32 for a new gym bag and a water bottle.
+FS130N,other,I lent my gym buddy $32 until Friday.
+FS131P,purchase,I paid $19 for parking at the stadium on Sunday.
+FS131N,question,Did I pay $19 for parking at the stadium on Sunday or was that a different game?
+FS132P,purchase,I spent thirty dollars on fruit at the farmers market this week.
+FS132N,question,Have I spent more than thirty dollars on fruit at the farmers market this week?
+FS133P,purchase,I paid £78 for my last train ticket to Edinburgh.
+FS133N,question,How much did I pay for my last train ticket to Edinburgh?
+FS134P,purchase,I spent $240 on the hotel for our trip to Santa Fe.
+FS134N,question,Can you check if I spent $240 on the hotel in Santa Fe?
+FS135P,purchase,I bought a day pass for the pool for five bucks.
+FS135N,question,When did I last buy one of those five buck pool passes?
+FS136P,purchase,I paid the barber $28 including the tip.
+FS136N,question,Did the $28 I paid the barber include his tip?
+FS137P,purchase,I paid €65 for dinner the night we arrived in Nice.
+FS137N,question,What did I spend on dinner the night we arrived in Nice?
+FS138P,purchase,I spent a hundred dollars on rides to work last week.
+FS138N,question,How often have I spent a hundred dollars or more in a week on rides to work?
+FS139P,purchase,I spent $17.90 on takeout from the noodle place on Oak Street.
+FS139N,question,Was that $17.90 charge from the noodle place on Oak Street?
+FS140P,purchase,I paid $59 to renew my hiking club membership in May.
+FS140N,question,Which month did I pay the $59 hiking club renewal?
+FS141P,purchase,I spent twenty pounds on souvenirs at the seaside.
+FS141N,question,Do you have a record of me spending twenty pounds on souvenirs at the seaside?
+FS142P,purchase,I paid $105 for my eye exam last Thursday.
+FS142N,question,Was my eye exam last Thursday $105 or am I remembering the one from last year?
+FS143P,purchase,I paid $46 for gas on the drive to my dad's.
+FS143N,question,How much did I spend on gas driving to my dad's and back?
+FS144P,purchase,I bought $22 worth of art supplies at the campus store this morning.
+FS144N,question,What's my running total at the campus store after this morning's $22 art supply run?
+FS145P,purchase,I spent $81 on a replacement suitcase at the airport.
+FS145N,question,Can you find the date I bought that $81 suitcase at the airport?
+FS146P,purchase,I paid twelve dollars to check my coat and bag at the theatre.
+FS146N,denial,I didn't pay the twelve dollars to check my coat and bag. I kept them with me.
+FS147P,purchase,I bought the $49 mini fan I'd been eyeing at the hardware store.
+FS147N,denial,I left the $49 mini fan on the shelf and walked out empty-handed.
+FS148P,purchase,I paid $30 to take the toll road all the way back.
+FS148N,denial,I didn't spend $30 on tolls going home. I took the free route.
+FS149P,purchase,I spent eighty euros on a cooking class in Rome.
+FS149N,denial,I never signed up or paid for that eighty euro cooking class in Rome.
+FS150P,purchase,I paid £45 to have my jacket altered.
+FS150N,denial,I decided against the £45 alterations and took my jacket home as it was.
+FS151P,purchase,I spent $8 on a smoothie after the run.
+FS151N,denial,I skipped the $8 smoothie after the run and had water from home instead.
+FS152P,purchase,I paid a hundred and fifty dollars for a used camera lens.
+FS152N,denial,I didn't buy that used lens for a hundred and fifty dollars. There was a scratch across the glass.
+FS153P,purchase,I bought $27 worth of raffle tickets at the fundraiser.
+FS153N,denial,I went to the fundraiser but I didn't buy any of those $27 raffle packs.
+FS154P,purchase,I paid $95 for the express passport service.
+FS154N,denial,"No, I never paid the $95 fee to rush my passport."
+FS155P,purchase,I spent six pounds on a rain poncho at the festival.
+FS155N,denial,I passed on the six pound poncho at the festival and borrowed a raincoat.
+FS156P,purchase,I paid $210 for a guided snowmobile ride on the mountain.
+FS156N,denial,I backed out of the $210 snowmobile ride before I paid anything.
+FS157P,purchase,I bought a new phone case for $16 at the mall kiosk.
+FS157N,denial,I didn't end up buying the $16 phone case at the mall kiosk.
+FS158P,purchase,I paid fifty dollars to check an extra bag on my flight.
+FS158N,denial,I squeezed everything into my carry-on so I never paid the fifty dollars for an extra bag.
+FS159P,purchase,I paid $33 for a box of chocolates at the station.
+FS159N,denial,I put the $33 box of chocolates back at the station without buying it.
+FS160P,purchase,I spent $125 on a concert ticket the day they went on sale.
+FS160N,denial,I tried to buy a $125 concert ticket but the payment failed and I never got charged.
+FS161P,purchase,I paid $68 for a pair of hiking shoes at the outlet.
+FS161N,refund,The outlet refunded the full $68 to my card when I returned the hiking shoes.
+FS162P,purchase,I spent twenty dollars on a ticket to the outdoor movie.
+FS162N,refund,The outdoor movie got rained out and I got my twenty dollars back.
+FS163P,purchase,I paid €110 for a hotel room in Madrid.
+FS163N,refund,The hotel in Madrid sent me a €30 refund for the broken shower in my €110 room.
+FS164P,purchase,I paid $39 for a cake decorating kit online.
+FS164N,refund,I sent the cake decorating kit back and the $39 refund just cleared.
+FS165P,purchase,I spent thirty pounds on a ferry booking for the car.
+FS165N,refund,The ferry company credited thirty pounds back to my account for the car booking.
+FS166P,purchase,I paid $75 to reserve a spot at the photography seminar.
+FS166N,refund,I received a $75 refund this morning for the canceled photography seminar.
+FS167P,purchase,I bought two glass vases for $52 together.
+FS167N,refund,One of the two vases arrived broken so the store refunded me $26 of the $52.
+FS168P,purchase,I paid the boat rental desk a hundred bucks for the afternoon.
+FS168N,refund,The boat rental desk handed me back my hundred bucks when the lake closed.
+FS169P,purchase,I spent $14.99 on a subscription to a recipe app.
+FS169N,refund,That $14.99 recipe app refund finally showed up on my statement.
+FS170P,purchase,I paid £84 for an overnight coach to London.
+FS170N,refund,The coach operator refunded half my £84 fare and the £42 is back in my bank account.
+FS171P,purchase,"I paid $43 for a cab from the station, a little more than the $34 estimate."
+FS171N,correction,Change my cab fare from the station to $43. I typed $34 by mistake.
+FS172P,purchase,I spent eighteen dollars on a new yoga mat.
+FS172N,correction,I got the yoga mat entry wrong. Make it eighteen dollars instead of eighty.
+FS173P,purchase,I paid $117 for a plumber to clear the shower drain on Tuesday.
+FS173N,correction,Move the $117 plumbing expense from Monday to Tuesday in my diary.
+FS174P,purchase,"I spent €25 on pastries for the office, leaving €5 of my budget."
+FS174N,correction,Please fix that office pastry purchase I just logged. It was €25 and the €5 was my change.
+FS175P,purchase,I paid sixty pounds for my return flight to Belfast.
+FS175N,correction,"Edit my last entry for sixty pounds. That flight was to Belfast, not Bristol."
+FS176P,purchase,I paid the tour company $90 for a sightseeing trip and my friend owes me $45.
+FS176N,correction,Replace the $90 sightseeing charge I entered with my share of $45.
+FS177P,purchase,I spent $23.60 on lunch at the hotel before checking out.
+FS177N,correction,Could you recategorize the $23.60 hotel charge as lunch? I put it under lodging by accident.
+FS178P,purchase,I paid seven dollars for a luggage cart by the baggage claim.
+FS178N,correction,That seven dollar entry I just called baggage fees should say luggage cart.
+FS179P,purchase,I paid $64 for the oil change after they knocked $10 off.
+FS179N,correction,Update yesterday's oil change from $74 to $64. I forgot to take off the $10 coupon.
+FS180P,purchase,I bought $38 worth of bread and cheese for the neighborhood picnic.
+FS180N,correction,I recorded the $38 for picnic food twice. Take out the duplicate bread and cheese entry.

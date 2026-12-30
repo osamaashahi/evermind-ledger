@@ -5,6 +5,7 @@ import random
 import re
 import unicodedata
 
+from context_features import add_context
 from dataset import LABELS
 
 CLASSES = range(len(LABELS))
@@ -20,7 +21,7 @@ def tokens(text):
             for t in re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)*|\d+(?:[.,]\d+)*|\?", chars)]
 
 
-def features(text, mode):
+def features(text, mode, common=None):
     words = tokens(text)
     seq = ["^", *words, "$"]
     f = {"w:" + word: 1.0 for word in words}
@@ -36,6 +37,8 @@ def features(text, mode):
                 f["c:" + padded[i:i+3]] = 0.35
         f["length:" + str(min(len(words), 6))] = 0.5
         f["numbers:" + str(min(words.count("#"), 3))] = 0.5
+    if common:
+        add_context(f, words, text, common)
     return f
 
 
@@ -48,7 +51,7 @@ def probabilities(logits):
 
 def scores(model, text):
     vector = model["bias"].copy()
-    for feature, value in sorted(features(text, model["features"]).items()):
+    for feature, value in sorted(features(text, model["features"], model.get("common")).items()):
         weights = model["weights"].get(feature)
         if weights:
             for k in CLASSES:
