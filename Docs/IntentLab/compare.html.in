@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evermind · V2 intent results</title>
+<style>
+@@STYLES@@
+h1{font-size:clamp(34px,6vw,52px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{border-radius:18px}
+.decision{font:normal 34px Georgia,serif;margin:8px 0}
+.v1{background:#eef1e8;color:var(--ink);border:1px solid var(--hair)}
+.v1 .eyebrow,.v1 small{color:var(--dim)}
+.v1 .track{background:#d0dcd6}.v1 .fill{background:#43866b}
+select{max-width:100%}.grid{margin-bottom:10px}
+.metric b{font-size:34px}.metric small{display:block}
+.summary{height:2em}#reason{padding-top:4px}
+@media(max-width:660px){.duo{grid-template-columns:1fr}.results{padding:15px}td:nth-child(2){display:block}}
+</style></head><body><main>
+<header><div class="logo">Evermind &nbsp; / &nbsp; Intent lab</div><span class="tag">Offline research · V2</span></header>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; Test a message</div>
+<h1>Did you make a purchase?</h1>
+<p>Compare the two intent classifiers on a fictional sentence. A purchase decision suggests checking the details. This file has no access to a ledger and cannot save expenses. Nothing you type is sent anywhere.</p>
+<textarea id="phrase" rows="2" aria-label="Fictional message" maxlength="480" autocomplete="off" autocorrect="off" spellcheck="false">I paid 8 for coffee.</textarea>
+<div class="samples" id="samples"></div>
+<div id="reference" class="small"></div>
+<div class="duo" aria-live="polite">
+<div class="results v1" id="before"></div>
+<div class="results" id="after"></div>
+</div>
+<small>Each bar shows a model score. Scores are uncalibrated, so a high score can still be wrong. Each message is evaluated independently.</small>
+</section>
+<section class="stats">
+<div class="eyebrow">02 &nbsp; / &nbsp; Paired results</div>
+<div class="line"><h2 id="total"></h2>
+<select id="group" aria-label="Test set">
+<option value="fresh">New synthetic messages</option>
+<option value="previous">Previous synthetic challenge</option>
+<option value="regression">Original ledger cases</option>
+<option value="public">CLINC150 nonpurchases</option>
+</select></div>
+<p id="note"></p>
+<div class="grid" id="metrics"></div>
+<div id="reason" class="small"></div>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; / &nbsp; Case explorer</div>
+<h2>What changed?</h2>
+<p>Choose any message to try a variation above. The table shows decisions after applying cutoffs. The accuracy metric uses the highest score before cutoffs.</p>
+<div class="filters"><input id="search" type="search" placeholder="Search by text or ID" aria-label="Search cases" autocomplete="off">
+<select id="filter" aria-label="Routing filter">
+<option value="all">All decisions</option>
+<option value="gain">Purchases V2 recovered</option>
+<option value="loss">Purchases V2 lost</option>
+<option value="miss">All purchases V2 missed</option>
+<option value="risk">Incorrect V2 purchase suggestions</option>
+<option value="fix">Incorrect suggestions V2 avoided</option>
+<option value="abstain">V2 abstentions</option>
+</select></div>
+<div class="small summary" id="summary" aria-live="polite"></div>
+<table><thead><tr><th>ID</th><th>Message</th><th>Expected</th><th>V1</th><th>V2</th></tr></thead><tbody id="body"></tbody></table>
+<div class="actions"><button id="prev">← Previous</button><div id="page" class="small"></div><button id="next">Next →</button></div>
+</section>
+<footer>Evermind Intelligence · The V2 training set adds AI-authored English and 156 selected, relabeled human messages from CLINC150. The public test uses a separate 85 messages. Credit to Clinc and Stefan Larson et al., <a href="https://github.com/clinc/oos-eval">An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction</a> (2019), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. No completed-purchase data from the proposed human pilot are included. The research model has no authority over payments.</footer>
+</main>
+<script type="application/json" id="old">@@MODEL@@</script>
+<script type="application/json" id="oldRows">@@ROWS@@</script>
+<script type="application/json" id="new">@@NEW@@</script>
+<script type="application/json" id="newRows">@@CASES@@</script>
+<script>
+const el = id => document.getElementById(id)
+const read = id => JSON.parse(el(id).textContent)
+const fmt = s => s==='other_payer'?'Other payer':s[0].toUpperCase()+s.slice(1)
+const pct = (a,b) => b?(100*a/b).toFixed(1)+'%':'—'
+function predictor(model){
+@@ENGINE@@
+ return {classify,labels:model.labels,cutoff:model.cutoff}
+}
+const v1=predictor(read('old')), v2=predictor(read('new'))
+const cases=read('newRows')
+function checked(predictor,row){
+ const p=predictor.classify(row.text)
+ if(p.label!==row.label || p.decision!==row.decision ||
+    !p.scores.every((x,i)=>Math.abs(x-row.scores[i])<=1e-9))throw Error('Score mismatch')
+}
+function showVersion(id,name,model,text){
+ const box=el(id)
+ box.innerHTML='<div class="eyebrow"></div><div class="decision"></div>'
+ box.firstChild.textContent=name+' · Purchase cutoff '+model.cutoff.toFixed(2)
+ if(!text){box.lastChild.textContent='Enter a message';return}
+ const p=model.classify(text)
+ box.lastChild.textContent=fmt(p.decision)
+ const ranked=p.scores.map((v,i)=>({v,label:model.labels[i]})).sort((a,b)=>b.v-a.v)
+ for(const entry of ranked.slice(0,3)){
+  const row=document.createElement('div')
+  row.className='score'
+  row.innerHTML='<span></span><div class="track"><div class="fill"></div></div><strong></strong>'
+  row.firstChild.textContent=fmt(entry.label)
+  row.lastChild.textContent=entry.v.toFixed(3)
+  row.querySelector('.fill').style.width=100*entry.v+'%'
+  box.append(row)
+ }
+}
+function inspect(){
+ const text=el('phrase').value.trim(), row=cases.find(r=>r.text===text)
+ el('reference').textContent=row?'Case '+row.id+' · '+(row.expected==='hold'?'Expected to stay out of purchases':'Expected '+fmt(row.expected)):'Custom message'
+ showVersion('before','V1',v1,text)
+ showVersion('after','V2',v2,text)
+}
+function use(row){
+ el('phrase').value=row.text
+ inspect()
+ el('phrase').scrollIntoView({block:'center'})
+}
+const notes={
+ fresh:'Separately authored AI messages scored after both models were frozen. These results still need confirmation from people describing their own fictional purchases.',
+ previous:'The original challenge informed V2 development. This is a regression check.',
+ regression:'These are purchase versus hold decisions. Hold includes invalid prices and incomplete requests. No payment totals are evaluated here.',
+ public:'Crowdsourced CLINC150 scenarios with zero purchases. Recall cannot be measured here. These are different rows from the CLINC150 training subset.'
+}
+let group=[], page=0
+function changeGroup(){
+ const key=el('group').value
+ group=cases.filter(r=>r.group===key)
+ el('total').textContent=group.length.toLocaleString('en-US')+' messages'
+ el('note').textContent=notes[key]
+ const purchases=group.filter(r=>r.expected==='purchase').length
+ const values=['before','after'].map(version=>{
+  const proposed=group.filter(r=>r[version].decision==='purchase')
+  const yes=proposed.filter(r=>r.expected==='purchase').length
+  const exact=group.filter(r=>r[version].label===r.expected).length
+  return {accuracy:key==='regression'?'—':pct(exact,group.length),recall:pct(yes,purchases),
+          precision:purchases?pct(yes,proposed.length):'—',yes,wrong:proposed.length-yes,
+          abstain:group.filter(r=>r[version].decision==='abstain').length}
+ })
+ el('metrics').replaceChildren()
+ for(const [k,name] of [['accuracy','Top intent accuracy'],['recall','Purchase recall'],['precision','Purchase precision']]){
+  const cell=document.createElement('div')
+  cell.className='metric'
+  cell.innerHTML='<span></span><b></b><small></small>'
+  cell.firstChild.textContent=name
+  cell.children[1].textContent=values[1][k]
+  cell.lastChild.textContent='V1 · '+values[0][k]
+  el('metrics').append(cell)
+ }
+ el('reason').textContent=values.map((v,i)=>'V'+(i+1)+' found '+v.yes+' of '+purchases+' purchases, made '+v.wrong+' incorrect purchase suggestions and abstained '+v.abstain+' times.').join(' ')
+ el('search').value=''
+ el('filter').value='all'
+ reset()
+}
+function reset(){page=0;list()}
+function list(){
+ const query=el('search').value.toLowerCase().trim(), filter=el('filter').value
+ const rows=group.filter(r=>{
+  const yes=r.expected==='purchase', a=r.before.decision==='purchase', b=r.decision==='purchase'
+  return (r.id+' '+r.text).toLowerCase().includes(query)&&
+   ({all:true,gain:yes&&!a&&b,loss:yes&&a&&!b,miss:yes&&!b,risk:!yes&&b,fix:!yes&&a&&!b,abstain:r.decision==='abstain'})[filter]
+ })
+ const size=8, total=rows.length
+ el('summary').textContent=total+' matching message'+(total===1?'':'s')
+ el('page').textContent=total?'Page '+(page+1)+' of '+Math.ceil(total/size):'No matches'
+ el('prev').disabled=!page
+ el('next').disabled=(page+1)*size>=total
+ el('body').replaceChildren()
+ for(const r of rows.slice(page*size,(page+1)*size)){
+  const tr=el('body').insertRow()
+  tr.insertCell().textContent=r.id
+  const button=document.createElement('button')
+  button.textContent=r.text
+  button.onclick=()=>use(r)
+  tr.insertCell().append(button)
+  for(const [name,value] of [['Expected',r.expected],['V1',r.before.decision],['V2',r.decision]]){
+   const cell=tr.insertCell()
+   cell.dataset.key=name
+   cell.textContent=fmt(value)
+   if((r.expected==='purchase')!==(value==='purchase'))cell.className='risk'
+  }
+ }
+}
+function start(){
+ for(const r of read('oldRows'))checked(v1,r)
+ for(const r of cases){
+  checked(v2,r)
+  r.group=({B:'fresh',J:'public',R:'regression'})[r.id[0]]||'previous'
+  r.before=v1.classify(r.text)
+  r.after={decision:r.decision,label:r.label}
+ }
+ for(const [id,name] of [['R001','Coffee'],['R004','Question'],['R005','Two cartons'],['T020','Fuel'],['E132','Insurance']]){
+  const button=document.createElement('button')
+  button.textContent=name
+  button.onclick=()=>use(cases.find(r=>r.id===id))
+  el('samples').append(button)
+ }
+ el('phrase').oninput=inspect
+ el('group').onchange=changeGroup
+ el('search').oninput=reset
+ el('filter').onchange=reset
+ el('prev').onclick=()=>{page--;list()}
+ el('next').onclick=()=>{page++;list()}
+ inspect()
+ changeGroup()
+}
+try{start()}catch(err){
+ document.querySelector('main').textContent='This browser could not reproduce the frozen scores. Try a current browser.'
+ throw err
+}
+</script></body></html>

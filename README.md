@@ -50,7 +50,7 @@ On a supported Apple silicon Mac, run `bash Scripts/evaluate.sh` to compare the 
 
 ### Evermind Intelligence
 
-The [intent experiment](Docs/IntentResearch.md) trained three English classifiers in-house. The selected classifier runs only in tests. [Reproduce the results](Intelligence/README.md) or try fictional messages locally with `python3 -B -S Intelligence/inspect_intent.py`. Neither requires Apple Intelligence, a network connection or access to a ledger.
+The [V2 comparison](Docs/IntentV2.md) improves English intent accuracy and recall on synthetic messages, with more incorrect purchase referrals than [V1](Docs/IntentResearch.md). [Try both models offline](Docs/IntentV2.md#run-locally) or [prepare a private writing study](Docs/Study/README.md). The selected classifier runs only in tests. [Reproduce the results](Intelligence/README.md) or try V1 on fictional messages locally with `python3 -B -S Intelligence/inspect_intent.py`. Neither requires Apple Intelligence, a network connection or access to a ledger.
 
 ## Run the storage checks
 
