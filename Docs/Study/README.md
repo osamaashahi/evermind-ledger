@@ -29,3 +29,15 @@ The second command creates a unique `private/W….md` form with shuffled cards, 
 2. Keep study records encrypted and access restricted. Store compensation records separately. Remove identifying submissions, copied prompts and AI-generated text. Honor withdrawals across copies, labels and exports using the writer code. Wait until the withdrawal window closes before model use. Delete linked records on schedule.
 3. Copy accepted text verbatim into `private/Responses.csv`. Assign fresh random message IDs. Import CSV fields as plain text with formula execution disabled. Give each of two reviewers only `review/Guide.md` and a separate `review/Review.csv` populated with shuffled IDs and exact wording. Hide writers, scenarios, split, key, predictions and the other review. Preserve both independent decisions. A third reader resolves disagreements from the wording alone in a separate final copy. The key describes prompt intent. Actual messages can differ.
 4. Have a separate custodian remove cross-split duplicates, including case, punctuation and number variants. Lock labels and model settings before blind scoring. Keep blind text away from developers. Report author counts, exclusions, reviewer agreement, typed and dictated counts, missed purchases, false referrals and exact verified outcomes separately. A balanced pilot cannot estimate real-world prevalence.
+
+## Compare frozen models on a private test cohort
+
+A custodian can run the optional scorer from an Evermind checkout. Create a separate private test-only copy of this packet outside the repository. Include only responses permitted for blind scoring. Ensure the training and development records are separate. Preserve the two reviews, then save adjudicated rows using the same columns in `review/Final.csv`. IDs and wording must match the accepted `private/Responses.csv` exactly. In `private/Permissions.csv` use `active`, `test`, `TRAIN` or `TEST`, the form version and assigned deck. Enter consent, withdrawal and deletion dates as YYYY-MM-DD. Use a conservative last withdrawal day in the custodian's time zone.
+
+From the checkout, substitute the private folder path.
+
+~~~sh
+python3 -B -S Docs/Study/score.py /path/to/private-test-cohort
+~~~
+
+Scoring requires the withdrawal day to have passed and the deletion day to be in the future. It prints only counts and aggregate metrics, including a second analysis excluding messages that repeat training or development wording after normalization. No responses are saved or uploaded by the scorer. It relies on the custodian for consent, withdrawals, split integrity, two independent reviews and label quality. Keep even aggregate results private until disclosure risk has been checked.
