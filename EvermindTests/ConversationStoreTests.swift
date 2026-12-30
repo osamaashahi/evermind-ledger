@@ -19,6 +19,34 @@ final class ConversationStoreTests: XCTestCase {
         ChatInput(text: text, day: day, format: format, currency: currency)
     }
 
+    func testProbeQuoteQuestionAndAmbiguousQuantityCannotAutoPost() async throws {
+        let store = try LedgerStore(url: location())
+        _ = try await store.send(input("Coffee 8"))
+        let baseline = try await store.confirmCurrency(usd)
+
+        let quote = try await store.send(input("They quoted 45 for a repair.", usd))
+        XCTAssertEqual(quote.messages.last?.state, .review)
+        XCTAssertNil(quote.messages.last?.attempt)
+
+        let question = try await store.send(input("How much did I spend on coffee?", usd))
+        XCTAssertEqual(question.messages.last?.state, .question)
+        XCTAssertEqual(question.messages.last?.query?.namedItems, ["coffee"])
+        XCTAssertNil(question.messages.last?.attempt)
+
+        let cartons = input("I bought two cartons for 30.", usd)
+        let processing = try await store.send(cartons)
+        let attempt = try XCTUnwrap(processing.messages.last?.attempt)
+        // Even a proposed purchase with verbatim spans cannot resolve the price basis.
+        let proposal = ChatEntry(item: "two cartons", amount: "30", itemRange: 9..<20, amountRange: 25..<27)
+        let checked = try await store.finishInterpretation(cartons.id, attempt: attempt, entries: [proposal])
+        XCTAssertEqual(checked.messages.last?.state, .review)
+        for snapshot in [quote, question, processing, checked] {
+            XCTAssertEqual(snapshot.purchases, baseline.purchases)
+            XCTAssertTrue(snapshot.pending.isEmpty)
+            XCTAssertTrue(snapshot.waitingForPrice.isEmpty)
+        }
+    }
+
     func testNaturalQuestionAndVerifiedProposalUseTheSameFiveTurns() async throws {
         let file = location()
         let store = try LedgerStore(url: file)

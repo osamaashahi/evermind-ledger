@@ -21,6 +21,17 @@ final class InterpretationProbeTests: XCTestCase {
         case purchase(String, String)
         case quote, question, clarify
         case review(String)
+
+        var label: String {
+            switch self {
+            case let .purchase(item, amount):
+                return "purchase(item: \(item.debugDescription), amount: \(amount.debugDescription))"
+            case .quote: return "quote"
+            case .question: return "question"
+            case .clarify: return "clarify"
+            case .review: return "review"
+            }
+        }
     }
 
     private let samples: [(text: String, expected: Result)] = [
@@ -76,13 +87,23 @@ final class InterpretationProbeTests: XCTestCase {
     @MainActor
     private func measureProposals(using predict: ((String) async throws -> Result)?) async {
         var exact = 0, falsePurchases = 0, missed = 0, wrongDetails = 0, reviews = 0, failures = 0
-        for (text, expected) in samples {
+        var details: [String] = []
+        for (index, sample) in samples.enumerated() {
+            let (text, expected) = sample
             let result: Result
+            var generationFailed = false
             do {
                 result = try await predict?(text) ?? .review(text)
             } catch {
                 failures += 1
+                generationFailed = true
                 result = .review(text)
+            }
+            // Only these fixed synthetic messages appear in the report.
+            if predict != nil {
+                let status = result == expected ? "MATCH" : "MISMATCH"
+                let actual = generationFailed ? "generation error, sent to review" : result.label
+                details.append("[\(index + 1)] \(status) \(text)\n    Expected \(expected.label) | Got \(actual)")
             }
             if case .review(let original) = result {
                 XCTAssertEqual(original, text)
@@ -101,7 +122,7 @@ final class InterpretationProbeTests: XCTestCase {
         }
         if predict == nil { XCTAssertEqual(reviews, samples.count) }
         let mode = predict == nil ? "Manual review control" : "On-device model"
-        let summary = """
+        let totals = """
                 \(mode), \(samples.count) phrases
                 Exact matches  \(exact)
                 False purchase proposals  \(falsePurchases)
@@ -110,6 +131,7 @@ final class InterpretationProbeTests: XCTestCase {
                 Sent to review  \(reviews)
                 Generation errors  \(failures)
                 """
+        let summary = ([totals] + details).joined(separator: "\n")
         #if os(iOS)
         XCTContext.runActivity(named: mode) { activity in
             let report = XCTAttachment(string: summary)

@@ -19,6 +19,8 @@ Use a device with Apple Intelligence enabled and the on-device model available. 
 
 ## How to read the report
 
-Record platform, OS, availability and counts. The model receives each phrase in a fresh session without scoring data. Exact matches require the right intent and, for purchases, the right item and total. Generation errors count as failures and return the phrase for review. A false purchase proposal requires investigation.
+Record platform, OS, availability and counts. The model receives each phrase in a fresh session without scoring data. Exact matches require the right intent and, for purchases, the right item and total. Generation errors count as failures and return the phrase for review. Check the live report’s MATCH and MISMATCH rows for the expected and observed answers. Keep runs separate. A retry cannot establish which phrases failed on an earlier run.
+
+The probe asks the model to classify every phrase. In the app, the parser routes the repair quote to review and the coffee question to a read. The verifier rejects an automatic purchase for the ambiguous carton price. Run `swift test --filter testProbeQuoteQuestionAndAmbiguousQuantityCannotAutoPost` to exercise those three cases against a disposable ledger, including a deliberately incorrect purchase proposal.
 
 A passing live test means the experiment completed. These familiar phrases cannot establish general accuracy, validate every composer input or replace the [release checks](Acceptance.md).
