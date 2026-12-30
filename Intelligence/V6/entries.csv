@@ -1,0 +1,347 @@
+id,label,event,ready,text
+V6E0001,purchase,1,1,just tipped the driver 4
+V6E0002,question,0,0,what was my most expensive meal
+V6E0003,purchase,1,1,bought tickets for the show 84 total
+V6E0004,purchase,1,1,membership dues paid 75
+V6E0005,quote,0,0,the price of coffee just went up to 4
+V6E0006,clarify,0,0,receipt from tuesday
+V6E0007,purchase,1,1,boots for work 88
+V6E0008,purchase,1,1,lost ticket fee 20 paid
+V6E0009,correction,0,0,can you erase that one
+V6E0010,clarify,1,0,paid my bit for pizza 36 for everyone
+V6E0011,purchase,1,1,paid 12 to rent a canoe
+V6E0012,purchase,1,1,bakery run cost me 10.25
+V6E0013,clarify,1,0,paid some of the rent total is 1500
+V6E0014,purchase,1,1,spent 19.95 at the thrift store
+V6E0015,purchase,1,0,i paid 9 towards the shared taxi
+V6E0017,purchase,1,1,streaming renewal went thru 11.99
+V6E0018,purchase,1,1,phone bill took 42.15 from my account
+V6E0019,clarify,0,0,put that under expenses
+V6E0020,other,0,0,hello can you hear me
+V6E0021,correction,0,0,change lunch to 12.50
+V6E0022,question,0,0,how many times have i bought lunch
+V6E0023,correction,0,0,move rent to yesterday
+V6E0024,clarify,0,0,lunch maybe 14
+V6E0025,clarify,0,0,not sure if i paid the bill yet
+V6E0026,purchase,1,1,my internet bill cleared for 65
+V6E0027,purchase,1,1,paid 240 for my flight
+V6E0028,purchase,1,1,paid barber 16
+V6E0029,other_payer,0,0,kids used their own money for sweets
+V6E0030,purchase,1,1,laundry day 11
+V6E0031,question,0,0,tell me my daily average spend
+V6E0032,question,0,0,total for the week please
+V6E0033,purchase,1,1,parking fine paid 85
+V6E0034,purchase,1,1,chips n dip 7 total
+V6E0035,other,0,0,cash withdrawal 50
+V6E0036,purchase,1,0,sent 70 for my half of the rent
+V6E0038,purchase,1,1,ordered sushi 32 delivered
+V6E0039,purchase,1,1,well that was 120 for the dentist
+V6E0040,question,0,0,did i log the taxi
+V6E0041,question,0,0,compare my weekend spending to last weekend
+V6E0042,purchase,1,1,grocerries 67.31
+V6E0043,quote,0,0,local shop sells milk for 3
+V6E0044,purchase,1,0,picked up some batteries from the shop
+V6E0045,quote,0,0,website shows a 25 booking fee
+V6E0046,purchase,1,0,paid 10 per day for 3 days of bike hire
+V6E0047,purchase,1,0,bought a bag of coffee
+V6E0048,purchase,1,0,just grabbed a hot dog
+V6E0049,purchase,1,1,headphones 79 on card
+V6E0050,purchase,1,1,add 24 for the pizza i got
+V6E0051,quote,0,0,price check on that phone 499
+V6E0052,clarify,1,0,receipt says i paid 38
+V6E0053,other,0,0,thanks for the help
+V6E0054,purchase,1,0,2 coffees at 4 each bought this morning
+V6E0055,purchase,1,0,i bought my kid a coat
+V6E0056,other,0,0,lent max a tenner
+V6E0057,clarify,1,0,paid 75 last night
+V6E0058,purchase,1,1,"shopping at the market, 70 all in"
+V6E0059,clarify,0,0,need an entry for last night
+V6E0060,purchase,1,1,paid 9 for shipping
+V6E0061,correction,0,0,fix the typo on my gas receipt
+V6E0062,purchase,1,1,lunchbox and bottle 17.60 total
+V6E0064,question,0,0,what went on my card today
+V6E0065,other_payer,0,0,books 28 paid by the school
+V6E0067,clarify,0,0,groceries split somehow
+V6E0068,plan,0,0,ill get lunch for 10 tomorrow
+V6E0069,clarify,1,0,i paid either 15 or 50 for the ride
+V6E0070,correction,0,0,delete that coffee
+V6E0071,purchase,1,1,toothpaste 3
+V6E0072,purchase,1,1,haircut yesterday 20
+V6E0073,purchase,1,1,socks 8 incl tax
+V6E0074,purchase,1,1,my gym charged me 49
+V6E0075,other,0,0,please refund my bus ticket
+V6E0076,other,0,0,whats the weather today
+V6E0077,other_payer,0,0,hotel was 300 work took care of it
+V6E0078,clarify,1,0,bought bread 4 and can you delete yesterday's lunch
+V6E0079,plan,0,0,might grab a coffee for 5
+V6E0080,other,0,0,sold my old desk for 35
+V6E0081,quote,0,0,saw a bike for 250
+V6E0082,clarify,1,0,paid for apples 3 per kilo forgot the weight
+V6E0083,quote,0,0,the menu says soup is 6
+V6E0084,question,0,0,did i go over my budget
+V6E0085,purchase,1,0,dinner 60 total i covered 20
+V6E0086,purchase,1,0,bought a box of 12 donuts for 18
+V6E0087,purchase,1,1,used 35 for supplies
+V6E0088,plan,0,0,will cover the hotel when we arrive
+V6E0089,purchase,1,1,paid 38 at the vet
+V6E0090,purchase,1,1,paid for the ferry 22
+V6E0091,plan,0,0,if i spend 30 on dinner will i be ok
+V6E0092,other,0,0,my cousin repaid the loan
+V6E0093,clarify,1,0,paid 13 maybe 18 for lunch
+V6E0094,purchase,1,1,cough syrup 7.89
+V6E0095,correction,0,0,i meant dinner instead of breakfast
+V6E0096,other,0,0,got a bonus at work
+V6E0097,clarify,1,0,paid rent 900 also fix the last one
+V6E0098,question,0,0,bring up my grocery expenses
+V6E0099,plan,0,0,about to pay for my ticket
+V6E0100,purchase,1,1,got some sandals 26
+V6E0101,plan,0,0,have to pay the vet 88 soon
+V6E0102,clarify,0,0,may have bought a ticket
+V6E0103,purchase,1,1,had to pay 33 in late fees
+V6E0104,clarify,0,0,log something for me
+V6E0105,purchase,1,1,spnt 17 on cat litter
+V6E0106,purchase,1,1,just bought a pack of pens 3.49
+V6E0107,purchase,1,1,booked the hotel and paid 310
+V6E0108,purchase,1,1,got charged 3.20 for printing
+V6E0109,clarify,0,0,no idea where that 40 went
+V6E0110,other_payer,0,0,he spent nine on parking
+V6E0111,clarify,0,0,coffee
+V6E0112,correction,0,0,dont count the second grocery record
+V6E0114,question,0,0,how much left in my travel budget
+V6E0115,purchase,1,1,23 for weed killer
+V6E0116,plan,0,0,planning a grocery run for 50
+V6E0117,other_payer,0,0,landlord paid 60 for repairs
+V6E0118,clarify,1,0,i split a 90 bill for drinks with the others
+V6E0119,other_payer,0,0,dinner was on my boss
+V6E0120,purchase,1,0,rent split with jo my part was 400 paid
+V6E0121,purchase,1,1,another 18 spent on fuel
+V6E0122,correction,0,0,relabel the 44 as transport
+V6E0123,purchase,1,1,got a case of water for 5
+V6E0124,clarify,1,0,charged me 19.95 at checkout
+V6E0125,plan,0,0,gonna spend twenty on snacks
+V6E0126,purchase,1,1,paid 86 for bike repairs
+V6E0127,plan,0,0,going to order pizza later
+V6E0128,other_payer,0,0,ben got my coffee today
+V6E0129,clarify,1,0,chipped in on dinner 65 was the total
+V6E0130,purchase,1,1,car wash was 10
+V6E0131,other_payer,0,0,my roommate covered groceries this time
+V6E0132,other,0,0,got 16 back from the store
+V6E0133,purchase,1,1,paid 23 for a box of fruit
+V6E0134,question,0,0,show me my last 5 purchases
+V6E0135,purchase,1,0,i spent money on games again
+V6E0136,clarify,1,0,just spent another ten
+V6E0137,clarify,0,0,did the payment even go through
+V6E0138,purchase,1,0,got a new tyre put on my card
+V6E0139,purchase,1,0,paid half of a 40 grocery bill
+V6E0140,purchase,1,0,got dinner for just under twenty
+V6E0142,purchase,1,0,my half for the concert tickets paid 55
+V6E0143,purchase,1,0,the water bill went through
+V6E0144,purchase,1,1,earrings for mum 29
+V6E0145,purchase,1,0,hundred and ten for my passport renewal
+V6E0146,other_payer,0,0,jay bought us all ice cream
+V6E0147,purchase,1,0,another fifteen spent on books
+V6E0148,purchase,1,1,new specs set me back 145
+V6E0149,other,0,0,money transfer to checking 200
+V6E0150,purchase,1,0,dropped 8 on lunch and 9 on the train
+V6E0151,quote,0,0,how much does a cab usually cost
+V6E0152,quote,0,0,their rate is 12 an hour
+V6E0153,purchase,1,1,train to work 6
+V6E0154,purchase,1,1,6 for ice
+V6E0155,purchase,1,1,my order of tea arrived paid 16
+V6E0156,plan,0,0,would pay 100 for a good pair
+V6E0157,clarify,1,0,paid 28 for dinner or was it 38
+V6E0158,correction,0,0,actually that was a gift change category
+V6E0159,purchase,1,0,took 2 taxis for 33 in total
+V6E0160,purchase,1,0,purchased 3 tickets at 30 a seat
+V6E0161,purchase,1,0,ten on petrol
+V6E0162,purchase,1,0,taxi paid receipt in my bag
+V6E0163,purchase,1,1,10 on parking today
+V6E0164,correction,0,0,wrong date on the dentist bill put friday
+V6E0165,purchase,1,1,had breakfast out for 8
+V6E0166,clarify,1,0,i spent 60 on clothes how much is left
+V6E0167,clarify,1,0,i spent 29.30 today
+V6E0168,purchase,1,1,"ordered a pizza, 12.99"
+V6E0169,purchase,1,1,filled up tank 52.60
+V6E0170,purchase,1,0,paid sixty five for the cleaner
+V6E0171,purchase,1,1,34 out of pocket for meds
+V6E0172,plan,0,0,put milk on my shopping list
+V6E0173,purchase,1,1,paid 90 for the class
+V6E0174,plan,0,0,need to pay rent on friday
+V6E0175,purchase,1,0,bought dog food forgot how much
+V6E0176,purchase,1,1,got gas 45
+V6E0177,question,0,0,what did i pay for coffee yesterday
+V6E0178,purchase,1,1,bought a lock for 19
+V6E0179,purchase,1,0,got 2 packs of gum at 1.25 each
+V6E0180,purchase,1,1,i paid 18.50 at the deli
+V6E0181,purchase,1,1,paid 5 to park by the river
+V6E0182,purchase,1,1,smoothie after gym 5.90
+V6E0183,other_payer,0,0,taxi 12 paid by sam
+V6E0184,purchase,1,0,i bought 3 rolls for 6 total
+V6E0185,purchase,1,0,paid the school fees this morning
+V6E0186,purchase,1,1,scooter ride home 5.80
+V6E0187,purchase,1,1,picked up a pie 9
+V6E0188,question,0,0,when did i last pay rent
+V6E0189,purchase,1,1,48 for new curtains
+V6E0190,purchase,1,1,paid 14 to see the movie
+V6E0191,purchase,1,0,paid the sitter last night
+V6E0192,purchase,1,1,coffee w oat milk 4.20
+V6E0193,purchase,1,0,covered the whole dinner bill myself
+V6E0194,purchase,1,0,split lunch down the middle paid 11 each
+V6E0195,purchase,1,1,work canteen 4.95
+V6E0196,quote,0,0,quoted 700 to fix the roof
+V6E0197,purchase,1,0,got 5 litres of oil for 21
+V6E0198,clarify,1,0,paid already cant remember what for
+V6E0199,clarify,0,0,ours or theirs for the taxi
+V6E0200,quote,0,0,plumber gave me an estimate of 160
+V6E0201,plan,0,0,thinking of buying a tablet
+V6E0203,purchase,1,1,payed 29 for dinner
+V6E0204,clarify,1,0,paid for that thing
+V6E0205,other,0,0,i owe dan 40
+V6E0206,other_payer,0,0,dad picked up the bill 79
+V6E0207,other,0,0,turn on dark mode
+V6E0208,purchase,1,0,paid 50 for a haircut plus 5 tip
+V6E0209,purchase,1,1,put down 250 deposit on the venue
+V6E0210,clarify,0,0,about 20 i think
+V6E0211,clarify,1,0,it cost me 4.50
+V6E0212,clarify,0,0,was it 5 each
+V6E0213,plan,0,0,i could take a taxi for 13
+V6E0214,purchase,1,1,paid for extra storage 2.99
+V6E0215,purchase,1,1,spent 92 on the dog
+V6E0216,purchase,1,1,milk bread eggs all came to 8.40
+V6E0217,purchase,1,1,uh 7.30 on juice
+V6E0218,purchase,1,0,paid 16 an hour for 2 hours of tutoring
+V6E0219,purchase,1,1,just got some milk 2.89
+V6E0220,purchase,1,1,paid for movers 360
+V6E0221,purchase,1,0,bought 2 shirts total was 42
+V6E0223,clarify,1,0,bought tickets 20 cant tell if each or total
+V6E0224,purchase,1,1,salad bowl 9.95
+V6E0225,quote,0,0,shoes on sale for 40 today
+V6E0226,purchase,1,1,tolls today 8.30
+V6E0227,clarify,1,0,spent six fifty on stuff
+V6E0228,clarify,1,0,i bought it finally
+V6E0229,other_payer,0,0,company paid for my flight
+V6E0230,purchase,1,1,morning cuppa 3.40
+V6E0232,plan,0,0,my subscription renews next week for 9
+V6E0233,purchase,1,0,five for a sandwich
+V6E0234,clarify,0,0,dinner 48 either me or chris paid
+V6E0235,purchase,1,1,18 gone on takeout
+V6E0236,purchase,1,0,bought 4 kilos of rice at 3 per kilo
+V6E0237,quote,0,0,this sandwich is priced at 7.25
+V6E0238,purchase,1,1,got my nails done for 25
+V6E0239,question,0,0,can i see last months bills
+V6E0240,quote,0,0,he wants twenty for delivery
+V6E0241,purchase,1,1,had the rug cleaned 40
+V6E0242,correction,0,0,take the tip off that restaurant entry
+V6E0243,purchase,1,0,paid the gardener forty
+V6E0244,purchase,1,1,oh and 14 for a notebook
+V6E0245,purchase,1,0,me and dan split the cab i paid 8
+V6E0246,clarify,1,0,paid in cash 60
+V6E0247,clarify,0,0,yesterday 34
+V6E0248,clarify,1,0,coffee 5 just paid and show my week
+V6E0250,purchase,1,1,cab fare was 8.75
+V6E0251,other,0,0,sent my sister 25
+V6E0252,quote,0,0,gas is going for 1.90 a litre
+V6E0253,question,0,0,hows my spending this month
+V6E0254,other,0,0,the refund for my shoes came through
+V6E0255,purchase,1,0,new bag for thirty quid
+V6E0256,clarify,1,0,made a purchase for 11.80
+V6E0257,purchase,1,0,got popcorn for three fifty
+V6E0258,purchase,1,1,bought a fan at 36.99
+V6E0259,clarify,0,0,who paid for the ride again
+V6E0260,clarify,1,0,bought lunch for 9 what did i spend yesterday
+V6E0261,purchase,1,1,paid 34.99 to renew antivirus
+V6E0262,purchase,1,1,metro pass 60
+V6E0264,purchase,1,0,renewed my license and paid the fee
+V6E0265,purchase,1,1,paid 155 on my power bill
+V6E0266,purchase,1,1,banana bread - 4.5
+V6E0267,purchase,1,0,paid a fiver for delivery
+V6E0268,plan,0,0,i want to set aside 70 for fuel
+V6E0269,purchase,1,1,50 cash for piano lesson
+V6E0271,purchase,1,1,got a used desk for 55
+V6E0272,purchase,1,1,locked myself out paid 80 for locksmith
+V6E0273,purchase,1,1,got the keys cut 7.50
+V6E0274,purchase,1,1,paint and brushes 39 together
+V6E0275,plan,0,0,next paycheck im getting new boots
+V6E0276,quote,0,0,rent listed at 980 a month
+V6E0277,purchase,1,0,coffee cost me four eighty
+V6E0278,clarify,1,0,split the 210 hotel bill with the group
+V6E0279,purchase,1,0,paid for my permit
+V6E0280,purchase,1,1,breakfast sandwich 6.25
+V6E0281,question,0,0,list all the tips i paid
+V6E0282,purchase,1,0,contributed 30 to our group gift
+V6E0283,correction,0,0,scratch that last purchase
+V6E0285,purchase,1,1,mobile top up 15
+V6E0286,plan,0,0,budget 36 for drinks tonight
+V6E0287,purchase,1,1,i dropped 30 on snacks
+V6E0288,correction,0,0,change payment to cash for my haircut
+V6E0289,other_payer,0,0,my partner paid for both tickets
+V6E0290,clarify,1,0,my friend and i both paid for groceries 77 between us
+V6E0291,other,0,0,bank paid me interest 2.45
+V6E0292,correction,0,0,make the parking fee 3
+V6E0293,purchase,1,1,ran to the chemist spent 21
+V6E0294,quote,0,0,parking here costs 5 per hour
+V6E0295,quote,0,0,haircuts start at 15
+V6E0296,correction,0,0,update the total for flowers to 23
+V6E0297,clarify,1,0,i paid a bit extra for that
+V6E0298,correction,0,0,no it was 16 not 60
+V6E0299,other_payer,0,0,they covered the whole tab
+V6E0300,purchase,1,1,picked up flowers 15
+V6E0301,purchase,1,1,2.50 for a bun
+V6E0302,question,0,0,am i spending more on gas lately
+V6E0303,plan,0,0,should i buy the 18 pass
+V6E0304,clarify,1,0,paid for the train and need to remove the bus entry
+V6E0305,clarify,0,0,that card charge
+V6E0306,purchase,1,0,paid 28 for 4 hours parking
+V6E0307,purchase,1,0,spent twenty on a shirt
+V6E0308,correction,0,0,cancel that expense i just entered
+V6E0309,purchase,1,0,got my oil changed paid in cash
+V6E0310,purchase,1,1,flat white 3.75 to go
+V6E0311,quote,0,0,the tag on this coat says 99
+V6E0312,purchase,1,1,charger cable 12
+V6E0313,clarify,0,0,add it please
+V6E0314,other_payer,0,0,my brother bought a bike for 200
+V6E0315,purchase,1,1,had to replace my screen 110
+V6E0316,clarify,1,0,i paid for both of them 27
+V6E0317,question,0,0,any purchases over 100 this week
+V6E0318,purchase,1,0,paid my share of brunch 15
+V6E0319,purchase,1,0,just paid for lunch
+V6E0320,purchase,1,1,took out a magazine subscription for 27
+V6E0321,purchase,1,0,bought some tape for a couple bucks
+V6E0322,other,0,0,found 5 in my coat pocket
+V6E0323,clarify,1,0,got fuel for 1.80 a litre not sure how much
+V6E0324,purchase,1,1,paid the plumber 125 cash
+V6E0325,clarify,1,0,split the shopping with my sister 46 total unevenly
+V6E0326,other_payer,0,0,she paid cash for the cake
+V6E0327,purchase,1,0,lunch out was thirteen ninety
+V6E0328,other,0,0,got paid 1400 today
+V6E0329,purchase,1,1,school books came to 53
+V6E0330,clarify,1,0,just paid the guy
+V6E0331,other_payer,0,0,my wife spent 55 on flowers
+V6E0332,purchase,1,1,little treat for myself cookies 4
+V6E0333,purchase,1,1,taxi to station came to 16.40
+V6E0334,correction,0,0,the bread was 2.10 please correct it
+V6E0335,quote,0,0,looks like tickets are 32 each
+V6E0336,purchase,1,0,paid to get my watch fixed
+V6E0337,other_payer,0,0,i had a sandwich but lee paid
+V6E0338,other_payer,0,0,my friend treated me to breakfast
+V6E0339,clarify,1,0,we shared the fare 24 i put some in
+V6E0340,purchase,1,0,ordered and paid for a cake
+V6E0341,question,0,0,where did all my money go in may
+V6E0342,purchase,1,0,just paid rent early
+V6E0343,correction,0,0,remove the duplicate cab ride
+V6E0344,purchase,1,1,9 for my prescription
+V6E0345,quote,0,0,they want 80 for a room
+V6E0346,purchase,1,1,just spent 200 on a chair
+V6E0347,purchase,1,1,apples and yogurt 5.68
+V6E0348,purchase,1,1,cost me 44 to get into the zoo
+V6E0349,purchase,1,0,my bus fare was two and a half
+V6E0350,purchase,1,1,odd job man charged me 65
+V6E0351,purchase,1,1,cost me 28 for lunch at the airport
+V6E0352,purchase,1,0,paid 6 for bread and 3 for jam
+V6E0353,purchase,1,1,lunch at the mall 15.70
+V6E0354,purchase,1,1,rail fare 18 return
+V6E0355,purchase,1,0,bought groceries on the way in
+V6E0357,question,0,0,how much have i spent on food
+V6E0358,plan,0,0,remind me to pay the 45 bill
+V6E0359,other_payer,0,0,mum paid 18 for lunch
+V6E0360,clarify,1,0,paid 9 with my card

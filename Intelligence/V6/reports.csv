@@ -1,0 +1,496 @@
+id,label,event,ready,text
+V6R0001,purchase,1,1,Happy hour wings 8.99 🍗
+V6R0002,quote,0,0,Rent around here starts at 1200
+V6R0003,purchase,1,0,Log my movie ticket from yesterday please
+V6R0004,purchase,1,1,After the coupon I paid 17.80 for dog treats and shampoo
+V6R0005,purchase,1,0,That 30 minute lesson ended up costing me 25
+V6R0006,question,0,0,List my purchases over 20
+V6R0007,clarify,1,0,I just paid a $25 or $35 fee to check my luggage
+V6R0008,clarify,1,0,That ended up costing me quite a bit
+V6R0009,correction,0,0,The coffee was on my boss so undo that one
+V6R0010,purchase,1,1,Dropped $29 on pierogi for the family
+V6R0011,other_payer,0,0,My neighbor bought the paint for 33
+V6R0012,clarify,0,0,We got dinner and somebody paid 55
+V6R0013,purchase,1,1,Logged back in and saw my domain renewed for $13.95
+V6R0014,purchase,1,1,Bought a used guitar for £180 off my neighbor
+V6R0015,question,0,0,Show my automatic payments from November
+V6R0016,other,0,0,I borrowed 100 from a friend
+V6R0017,clarify,1,0,The bill was 70 for groceries and I covered whatever Sam didn't
+V6R0018,purchase,1,0,I renewed my monthly plan at $19 a month and paid today
+V6R0019,purchase,1,1,The museum got 15 out of me for a guided tour
+V6R0020,purchase,1,1,Forked over 36 to get my ears pierced
+V6R0021,question,0,0,Did I spend much on takeout last month?
+V6R0022,other,0,0,Can you recommend a good place for lunch?
+V6R0023,purchase,1,0,"Bought some shampoo after work, will dig up the receipt"
+V6R0024,question,0,0,Was the book renewal my only expense today?
+V6R0025,purchase,1,1,"Grabbed milk and a bag of rice on my way back, came out to 9.60"
+V6R0026,clarify,1,0,"Paid the hotel 100 including a refundable hold, no breakdown yet"
+V6R0027,quote,0,0,There's a bike listed for 200 near me
+V6R0028,quote,0,0,They want $28 for a haircut now
+V6R0029,clarify,0,0,I can't remember if I paid the water bill
+V6R0030,purchase,1,1,"Went to see a play last night, spent 45 on admission"
+V6R0031,purchase,1,1,Put down the 4 I paid to use the luggage carts
+V6R0032,purchase,1,1,Need the 132 for my vet visit put on the books please
+V6R0033,question,0,0,What's the average I spend on dates?
+V6R0034,purchase,1,0,Just got 4 coffees for 3.75 apiece
+V6R0035,quote,0,0,Delivery shows as 6 at checkout
+V6R0036,purchase,1,0,My podcast membership renewed again last night
+V6R0037,other_payer,0,0,"I got a new bike as a gift, Mum spent 240"
+V6R0038,correction,0,0,Set the price of my lunch to 14.20
+V6R0039,purchase,1,1,"Booked and paid for the pottery class next month, £47"
+V6R0040,clarify,1,0,Paid for the shoes but I can't recall whether it was 40 before or after the discount
+V6R0041,question,0,0,Was that $18 parking charge already logged?
+V6R0042,purchase,1,1,While I'm thinking of it add the 22 I paid for my eye test
+V6R0043,correction,0,0,Erase yesterday's hotel bill
+V6R0044,purchase,1,1,Once the dust settled my kitchen remodel cost me 4600
+V6R0045,purchase,1,1,For once I remembered cash so I got berries at the farm stand for 7.50
+V6R0046,clarify,1,0,I chipped in for gas at the rest stop
+V6R0047,purchase,1,0,Spotted a deal on 2 pairs of jeans and paid 48 for both
+V6R0048,other_payer,0,0,The airline covered my taxi when the flight was late
+V6R0049,quote,0,0,I asked for a price and they said 32 including tax
+V6R0050,purchase,1,1,The new charger set me back ₹899 even with my discount
+V6R0051,purchase,1,1,Had an awkward moment when my card declined but I paid 30 cash for the massage
+V6R0052,purchase,1,1,Had to cough up 8.50 to print my thesis
+V6R0053,purchase,1,0,The heat's out so I paid someone to come take a look
+V6R0054,purchase,1,1,"Already bought my ticket for Saturday, €17"
+V6R0055,plan,0,0,Once I get paid I'm buying that chair
+V6R0056,purchase,1,1,"I actually did pay for the wine, 19.99 at the corner shop"
+V6R0057,purchase,1,1,Can I get you to log my annual swim pass? Paid 115 yesterday.
+V6R0058,purchase,1,1,"£35 for the heating bill, paid in full today"
+V6R0059,purchase,1,1,"It's raining again so I splurged on a raincoat, 94"
+V6R0060,correction,0,0,Move yesterday's pizza to Friday
+V6R0061,clarify,1,0,Just paid that bill for 58
+V6R0062,purchase,1,1,I ordered a cake for Friday and paid $47 up front
+V6R0063,purchase,1,1,After my free months ended the paper charged me £9
+V6R0064,purchase,1,0,I was charged a late fee by the bank
+V6R0065,other,0,0,Can you help me reset my password?
+V6R0066,purchase,1,1,Found a used stroller for 40 and took it home
+V6R0067,clarify,0,0,My app says 82 pending but I don't know what for
+V6R0069,clarify,1,0,Got $4 tea and a $12 sandwich on separate orders
+V6R0071,correction,0,0,Can you shift the rent I logged to last month?
+V6R0072,clarify,1,0,Can we add what I spent this morning? It was 19
+V6R0073,plan,0,0,My gym is due to charge me $29 tonight
+V6R0074,purchase,1,1,Grocery run came to 83.11 and I still forgot onions lol
+V6R0075,purchase,1,1,On the bright side the new key only cost me 4.90
+V6R0076,clarify,0,0,"Hold on, was it me or Kate who covered lunch"
+V6R0077,purchase,1,1,I wound up paying 49.50 for a sweater even though it's basically summer.
+V6R0078,purchase,1,1,"No luck getting it waived, I had to pay the $25 luggage fee"
+V6R0079,other_payer,0,0,Jess put the full 72 on her own card
+V6R0080,correction,0,0,Make that 56 instead
+V6R0081,purchase,1,0,Had to pay thirty five for a ride to the hospital
+V6R0082,plan,0,0,Remind me to pay the dog walker
+V6R0083,clarify,1,0,I spent 18 and 24 on a hat and gloves but forgot which cost which
+V6R0084,question,0,0,Which day did I spend the least this week?
+V6R0085,plan,0,0,Could I afford a $45 haircut tomorrow?
+V6R0086,question,0,0,How often have I bought lunch at work lately
+V6R0087,question,0,0,I need my total without the car payment
+V6R0088,purchase,1,1,I paid $85 to get the van detailed before selling it
+V6R0089,purchase,1,1,Bus fare back from campus 2.25 please
+V6R0090,purchase,1,1,The tire was fine but they charged me 35 for the alignment.
+V6R0091,clarify,1,0,Bought bread for 3 and sold an old chair for 25
+V6R0092,purchase,1,1,I got the screen repaired at last. 89 after tax.
+V6R0093,other_payer,0,0,"No cost to me, my landlord paid 90 to repair the tap"
+V6R0094,purchase,1,0,Dinner out cost me just shy of fifty dollars
+V6R0095,purchase,1,1,oh and my laundry tokens were 3
+V6R0096,purchase,1,1,"I went ahead and bought those earrings, 55"
+V6R0097,purchase,1,1,My music subscription came out of checking today for 10.99
+V6R0099,clarify,1,0,Paid for my ticket out of the group rate of 300
+V6R0100,other,0,0,The store reversed the card charge
+V6R0101,purchase,1,0,The $45 I paid toward our shared power bill came out today
+V6R0102,quote,0,0,They offered me the room at 79 per night
+V6R0103,purchase,1,1,That little shop by the pier had the postcards I wanted. I spent 8.25 there on cards.
+V6R0104,clarify,0,0,Can I enter something without knowing the cost?
+V6R0105,purchase,1,0,Paid 80 for 4 weeks of pilates
+V6R0106,question,0,0,What's my biggest purchase this year
+V6R0107,quote,0,0,The car wash sign says 17 for deluxe
+V6R0108,other_payer,0,0,Alex's phone bill went out for 44
+V6R0109,clarify,0,0,Can you put that down too?
+V6R0110,purchase,1,1,Turns out my audiobook trial rolled over and they billed me 14.99.
+V6R0111,question,0,0,How much of my pay went on bills
+V6R0112,purchase,1,1,"I took the toll road by mistake, got dinged $4.75"
+V6R0113,other_payer,0,0,"Dad got the check for dinner, I paid nothing"
+V6R0114,purchase,1,0,My brother couldn't make it so I bought the train ticket for myself
+V6R0115,clarify,1,0,My roommate and I both paid toward the 960 rent
+V6R0116,other,0,0,Received my tax rebate of 380
+V6R0118,purchase,1,1,Got charged 62 for taking the ferry over
+V6R0119,purchase,1,1,Farmers market haul 39 all together
+V6R0120,purchase,1,0,"I paid my half of the cab, my part came to $14"
+V6R0121,clarify,0,0,The usual for today
+V6R0122,purchase,1,1,The internet provider pulled 59 from my account as usual
+V6R0123,question,0,0,Any charges for the gym this month?
+V6R0124,plan,0,0,Might book flights tonight if they're still 310
+V6R0125,purchase,1,1,Sushi and drinks last night $64 total
+V6R0126,question,0,0,Did I pay more than 40 for dinner on Friday?
+V6R0127,plan,0,0,Need to renew my license next week for 40
+V6R0128,purchase,1,0,The cleaners took ninety off my debit card as agreed
+V6R0129,purchase,1,1,I prepaid the whole session with my tutor for 40
+V6R0130,purchase,1,0,Picked up 2 little pizzas at $8 each
+V6R0131,other_payer,0,0,My kid bought a comic with his allowance
+V6R0132,correction,0,0,Please take the rent payment off my list
+V6R0133,purchase,1,0,I paid $36 by card and $5 cash for the headphones
+V6R0134,plan,0,0,I want to buy a painting for the hallway
+V6R0135,purchase,1,1,Even with the student rate I paid 43 for software
+V6R0136,clarify,0,0,My card is showing a mystery debit
+V6R0137,correction,0,0,Change the cab fare to include the tip
+V6R0138,clarify,1,0,Can you track the $45 haircut I got and tell me today's total?
+V6R0139,clarify,1,0,"I went in on the new sofa with my sister, the store got 600 from us"
+V6R0140,question,0,0,Show last night's tab
+V6R0141,question,0,0,Compare my food costs for June and July
+V6R0142,other,0,0,What's the weather looking like tomorrow
+V6R0143,clarify,1,0,I handed over $12 and went home
+V6R0144,purchase,1,0,"Went ahead with the new boots, just ordered and paid"
+V6R0145,clarify,1,0,Record my 8 bus fare from this morning and remind me to reload tomorrow
+V6R0146,purchase,1,1,"Topped off the tank outside Nashville, $41.08"
+V6R0147,clarify,0,0,"Maybe I bought that yesterday, not sure"
+V6R0148,purchase,1,1,"The kids loved the aquarium, my total for tickets was $48"
+V6R0149,purchase,1,1,I got $34 worth of fabric from that place you like
+V6R0150,question,0,0,Tell me where my money went yesterday
+V6R0151,purchase,1,1,"Already settled the electric bill for this month, $96.37."
+V6R0152,purchase,1,1,Found an outlet at the mall and paid 23 for a backpack
+V6R0153,purchase,1,1,Ran in for eggs and came out with $70 worth of groceries
+V6R0154,purchase,1,0,Can you log the $22 I paid for dinner at 7 tonight?
+V6R0155,purchase,1,0,"We split the hotel charge at reception, mine was 96"
+V6R0156,purchase,1,1,I resisted the shoes but bought socks for 6
+V6R0157,purchase,1,1,I thought I had a free ride left. Turns out the tram took 2.80 off my card.
+V6R0158,other_payer,0,0,The school bought all our supplies
+V6R0159,purchase,1,1,Was meant to bring my own lunch. Bought a sandwich for 6.90 instead.
+V6R0160,purchase,1,0,Ten euros for lunch today
+V6R0161,other_payer,0,0,Someone else bought the groceries
+V6R0162,correction,0,0,"I put those books under gifts by mistake, switch them to school"
+V6R0163,other,0,0,Got 15 cashback from the bank
+V6R0164,purchase,1,1,Lost track of time and had to pay a fine of 25 at the library
+V6R0165,plan,0,0,I owe the plumber 65 and I'll settle it soon
+V6R0166,correction,0,0,"I made a mistake on the internet bill, update it to 62"
+V6R0167,purchase,1,1,Add a line for the $28 I spent getting my car washed
+V6R0168,purchase,1,1,Need to track the $99 I paid to renew my license
+V6R0169,correction,0,0,"That wasn't my coffee, delete it"
+V6R0170,quote,0,0,The gym advertises 50 a month
+V6R0171,purchase,1,0,My 10 mile cab ride cost 24.80
+V6R0172,other,0,0,My paycheck finally cleared
+V6R0173,quote,0,0,I checked what the train costs and it's €31
+V6R0174,purchase,1,1,"Splurged on a nice hotel for our anniversary, paid 225"
+V6R0175,other,0,0,I found 10 in an old coat
+V6R0176,purchase,1,1,Ordered in for lunch and my card was charged 22.85
+V6R0177,clarify,1,0,"I paid my share for the drinks, the whole tab was $65"
+V6R0178,purchase,1,0,I bought 2 tickets at 24 a head
+V6R0179,purchase,1,1,"Just a little treat after work, 5 for bubble tea"
+V6R0180,purchase,1,1,"Didn't feel like cooking so I got Thai delivered, $27 all in."
+V6R0181,purchase,1,1,"The service fee for my checking account just posted, 12"
+V6R0182,purchase,1,1,I got a flu shot and paid 20 out of pocket
+V6R0183,other,0,0,The train company refunded my fare
+V6R0184,quote,0,0,My mechanic quoted me 350 for the brakes
+V6R0185,purchase,1,0,I paid my $20 share of the pizza order in cash
+V6R0186,purchase,1,1,Make a note of my $20 tip for the movers will you
+V6R0187,other_payer,0,0,My roommate settled the water bill this time
+V6R0188,purchase,1,1,"The dentist called to say they ran my card for the filling, 150."
+V6R0189,other,0,0,My cousin paid back the 50 he owed me
+V6R0190,purchase,1,0,My card was charged twelve dollars for video rental
+V6R0191,purchase,1,0,Add six bucks for the soup I had
+V6R0192,purchase,1,1,Mail forwarding charge of 2.10 posted to my account
+V6R0193,purchase,1,1,"Travel cover for the holiday came to 28, paid already"
+V6R0194,question,0,0,What did the haircut set me back again?
+V6R0195,clarify,0,0,Did the bakery get my money or did the card fail?
+V6R0196,quote,0,0,Free trial then it's 9.99 a month according to the site
+V6R0197,purchase,1,0,"Stayed at a motel for 80 a night, already checked out and paid"
+V6R0198,clarify,1,0,"The pharmacy charged me about $30 for pills, possibly closer to $40"
+V6R0199,purchase,1,0,Please track the forty I spent at the fair on rides
+V6R0200,question,0,0,Coffee total for May please
+V6R0201,plan,0,0,Would it be silly to spend 90 on running shoes?
+V6R0202,purchase,1,1,Our kitchen needed some color so I bought curtains for 31
+V6R0203,purchase,1,1,I'll need a bigger shelf after spending 54 on cookbooks today
+V6R0204,other_payer,0,0,Tom spent 18 on a present for me
+V6R0205,purchase,1,1,First stop was the food truck where I spent 9 on tacos
+V6R0206,other,0,0,Got a $14 refund for those noodles
+V6R0207,purchase,1,0,Bought 3 notebooks for class this afternoon
+V6R0208,purchase,1,1,My web hosting renewed overnight for USD 24.
+V6R0209,plan,0,0,I might order sushi for dinner
+V6R0210,purchase,1,1,"Such a long line at the fair, anyway my admission was 10 cash."
+V6R0211,quote,0,0,The bakery lists croissants at 4 each
+V6R0212,purchase,1,1,Found a book for my sister and bought it for $12
+V6R0213,purchase,1,1,Couldn't find my umbrella so I picked up a cheap one for £5 near work
+V6R0214,other_payer,0,0,I thought I'd have to pay but Erin covered my cab
+V6R0215,purchase,1,0,Picked up some oranges for eight quid
+V6R0216,other_payer,0,0,"I didn't pay for parking, Ben did"
+V6R0217,purchase,1,1,The ice rink charged me 11 to get in
+V6R0218,other,0,0,They reimbursed me for the hotel
+V6R0219,other,0,0,My card was declined so I left empty handed
+V6R0220,purchase,1,1,"Yikes, another £42 gone on cat litter"
+V6R0221,purchase,1,0,The 4 of us split the check and I paid my $22
+V6R0222,purchase,1,1,Not a huge deal but I did spend 6 on a locker at the pool
+V6R0223,other,0,0,Just sold my old keyboard for 35
+V6R0224,purchase,1,1,I paid a whopping 6 for a bottle of water at the airport
+V6R0225,purchase,1,0,My contribution to our grocery shop was 31 and that's paid
+V6R0226,correction,0,0,Please edit that description to say birthday cake
+V6R0227,purchase,1,1,Please jot down my 7.50 spend on a lunch salad
+V6R0228,question,0,0,Do I have a receipt entry for my new shoes?
+V6R0229,other_payer,0,0,They charged the host for my room
+V6R0230,quote,0,0,That ticket is priced at 44 before fees
+V6R0231,other_payer,0,0,My boss paid for the course directly
+V6R0233,correction,0,0,Actually I paid in pounds for the concert tickets
+V6R0234,purchase,1,1,Gave in and ordered the desk lamp I'd been eyeing. 32 delivered.
+V6R0235,clarify,1,0,Paid 8 just now
+V6R0236,purchase,1,0,Bought 1.5 kilos of apples at €3 a kilo
+V6R0237,plan,0,0,If I took a cab home I'd spend 23
+V6R0238,purchase,1,1,Caught the early show for 8 which I paid online
+V6R0239,purchase,1,1,"No fancy gear this time, I only picked up a yoga strap for 7"
+V6R0240,clarify,1,0,I spent $34 at that place around the corner
+V6R0241,purchase,1,1,Toss in 36 for those towels I bought last week please
+V6R0242,other_payer,0,0,The bride paid for everyone's hair including mine
+V6R0243,clarify,1,0,"Got my car washed, probably spent 10 to 15"
+V6R0244,plan,0,0,Thinking of spending 80 on new jeans
+V6R0245,plan,0,0,I'd have bought the scarf for 15 if it came in blue
+V6R0246,clarify,1,0,"Dinner was 112 in total, I put in some cash but I've forgotten how much"
+V6R0247,purchase,1,1,The car park machine swallowed 3 quid for parking
+V6R0248,purchase,1,0,Cashed in a $5 voucher and paid the remaining $12 for the album
+V6R0249,purchase,1,1,€6.20 for coffee and a bun at the station this morning
+V6R0250,correction,0,0,Forget the $8 laundry charge I just added
+V6R0251,other_payer,0,0,Sam took care of that $15 delivery charge
+V6R0252,purchase,1,0,6 lemons at 40 cents each from the grocer
+V6R0253,plan,0,0,"I haven't bought milk yet, will do after work"
+V6R0254,purchase,1,0,They finally took the insurance premium out of my account
+V6R0255,purchase,1,1,Will you add my 20 payment for violin tuning?
+V6R0256,plan,0,0,I'll grab a $6 sandwich later
+V6R0257,quote,0,0,"Look at that, 8 bucks for bottled water"
+V6R0258,clarify,1,0,Oh also I bought something for my room
+V6R0259,purchase,1,1,Could you log the $18 I spent on flowers for Mum yesterday?
+V6R0260,quote,0,0,The sticker price on that sofa is 780
+V6R0261,purchase,1,1,For the record the haircut I got before the reunion cost 28
+V6R0262,other_payer,0,0,Gran paid cash for my ticket
+V6R0263,purchase,1,1,Add 80 for the cleaning I had done at the dentist please
+V6R0264,purchase,1,0,Paid half a grand for a new mattress
+V6R0265,quote,0,0,Apparently a bus ticket is 2.25 now
+V6R0266,purchase,1,0,I spent a fiver on biscuits on the way in
+V6R0267,question,0,0,When was my last grocery run on here
+V6R0268,purchase,1,0,Finally got a new phone for $520 after trading in my old one for $90
+V6R0269,clarify,1,0,I spent another 80 last night
+V6R0270,plan,0,0,The dentist will run my card tomorrow
+V6R0271,question,0,0,How much have I put into fixing the car so far
+V6R0272,clarify,1,0,"I ordered a few bits from a seller on the internet, paid 50"
+V6R0273,purchase,1,1,I went with the plain phone case in the end. Paid $13 for it.
+V6R0274,quote,0,0,Not paying 40 for a T-shirt
+V6R0275,purchase,1,1,I had to pay 125 for the emergency callout even though the sink was fine.
+V6R0276,purchase,1,1,Decided against the big one and got the small rug for 79
+V6R0277,purchase,1,1,I did renew my fishing permit for $38
+V6R0278,purchase,1,0,Went halves with Dad on tools and paid my £60
+V6R0279,purchase,1,1,Please include the cab I took Sunday for 19.35
+V6R0280,purchase,1,1,The recycling center made me pay 18 to dump the mattress
+V6R0281,clarify,0,0,Either Dad bought the drinks or I did
+V6R0282,quote,0,0,The locksmith gave me a ballpark figure of 85
+V6R0283,clarify,1,0,Don't forget I paid in full yesterday
+V6R0284,purchase,1,1,I had the day off so I went bowling for 17.50
+V6R0285,question,0,0,Am I spending more on rent this year?
+V6R0286,purchase,1,1,The kids needed school shoes so I got some for 56
+V6R0287,clarify,0,0,It might have been 34?
+V6R0288,other,0,0,Moved my spare change into the holiday fund
+V6R0289,purchase,1,1,"So much for cutting back, I dropped 88 on art supplies"
+V6R0290,quote,0,0,Saw a phone case for 23 online
+V6R0291,purchase,1,0,Got my car back from the mechanic and paid for the oil change
+V6R0292,purchase,1,1,Would you please put in the $31 I paid for my passport photos and prints together
+V6R0293,purchase,1,1,Just saw my gym dues hit for $55
+V6R0294,purchase,1,1,"Unplanned stop at the nursery, spent 44 on herbs"
+V6R0295,purchase,1,1,Stuck in traffic long enough to spend 11 on drive thru fries
+V6R0296,purchase,1,1,"Finally some decent coffee, spent 15.99 on beans"
+V6R0297,purchase,1,0,I tipped the barista a couple of bucks
+V6R0298,other_payer,0,0,The guy ahead of me paid for my tea
+V6R0299,purchase,1,1,Kindly record the 650 I paid the plumber this afternoon
+V6R0300,purchase,1,1,Can you add my lunch from Friday? I spent 12 on soup.
+V6R0301,other,0,0,The bank credited 2.50 interest today
+V6R0302,plan,0,0,Saving up to get a 700 laptop
+V6R0303,clarify,0,0,"I was supposed to get the check, did I?"
+V6R0304,quote,0,0,15 for a slice of cake is ridiculous
+V6R0305,clarify,1,0,My tire repair was $80 plus tax I can't remember
+V6R0306,clarify,1,0,I shelled out a fortune today
+V6R0307,clarify,0,0,What about 16 for that thing again
+V6R0308,plan,0,0,Budget 18 for the ferry I'm taking Friday
+V6R0309,purchase,1,1,"No snacks for me, just a $3 soda I bought at halftime"
+V6R0310,other_payer,0,0,A friend treated me to brunch
+V6R0311,clarify,1,0,"My lunch was either 8 or 9, I paid with coins"
+V6R0312,clarify,1,0,I spent 120 shopping but it's all a blur
+V6R0313,purchase,1,1,"My cloud backup fee came out automatically, 2.99 this month"
+V6R0314,question,0,0,Can you pull up everything I spent in Italy
+V6R0315,purchase,1,1,My weekend rail pass worked out to 37 and I paid by card
+V6R0316,quote,0,0,No thanks to a $20 sandwich
+V6R0317,plan,0,0,"Let's say I spent 50 a week on takeout, how would that work?"
+V6R0318,purchase,1,0,I just paid twenty cash for a secondhand chair
+V6R0319,quote,0,0,I left the shoes on the shelf at 99
+V6R0320,clarify,1,0,"Something came off my card today for 11.50, I made the purchase but can't remember what"
+V6R0321,correction,0,0,Back out my last entry please
+V6R0322,plan,0,0,I'll treat the team to lunch on Monday
+V6R0323,purchase,1,0,The dress was marked 75 but I talked them down and paid 60
+V6R0324,purchase,1,0,Bought a 2 meter extension cord for £6
+V6R0325,purchase,1,1,"Dog grooming 67 incl tip, just paid"
+V6R0326,purchase,1,1,"Sat out the movie but joined them for pizza afterward, spent 16."
+V6R0327,correction,0,0,The 30 I logged as a haircut should say beard trim
+V6R0328,question,0,0,How many times did I take a taxi last week
+V6R0329,purchase,1,1,Landed late and had to fork out 72 for a cab.
+V6R0330,correction,0,0,I meant 4.50 when I typed 45 for tea
+V6R0331,purchase,1,1,No running water today so I bought jugs for 12
+V6R0332,purchase,1,1,I went for the discount matinee and paid 7 at the door
+V6R0333,plan,0,0,Maybe I'll spring for the deluxe wash next time
+V6R0334,quote,0,0,"I didn't buy the lamp, it was 48"
+V6R0335,purchase,1,1,"I didn't grab dinner downtown after all, just paid $8 for the bus home."
+V6R0336,purchase,1,1,Getting that parcel to Dad cost me $9.45 in postage
+V6R0337,purchase,1,1,Dentist parking 5 yesterday
+V6R0338,purchase,1,1,Spent 26.95 at the pet store keeping the goldfish fed
+V6R0339,other,0,0,I lent Max 30 until Friday
+V6R0340,purchase,1,1,Not sure what category it goes in but I spent 18 on a phone mount.
+V6R0341,question,0,0,Add up all my pharmacy visits
+V6R0342,purchase,1,0,"I joined a book club for $9 per month, first debit already went through"
+V6R0343,purchase,1,1,£16.75 on stationery for school today if you can note that
+V6R0344,quote,0,0,The menu says 15 for the veggie plate
+V6R0345,clarify,0,0,About that shop on Main Street
+V6R0346,purchase,1,1,Would you mind adding the $10 I spent on a puzzle today?
+V6R0347,purchase,1,1,Go ahead and enter yesterday's $29 skate rental for me.
+V6R0348,other_payer,0,0,My regular barista bought my coffee today
+V6R0349,correction,0,0,Undo both of today's test transactions
+V6R0350,correction,0,0,"No wait I got the bag for 80, correct the price"
+V6R0351,clarify,0,0,Add a new expense please
+V6R0352,correction,0,0,Change my dinner record from cash to card
+V6R0353,purchase,1,1,Remember to include the £78 I paid for concert tickets
+V6R0354,correction,0,0,Reclassify the subscription as a work expense
+V6R0355,correction,0,0,Use euros on that last purchase
+V6R0356,purchase,1,0,I had beans on toast at the cafe and paid in cash
+V6R0357,other,0,0,Moved 250 to savings this morning
+V6R0358,clarify,1,0,Got it on sale for 7
+V6R0359,purchase,1,1,I covered the whole $72 brunch as my gift
+V6R0360,purchase,1,1,I wasn't going to buy the game until payday but I caved. $39.
+V6R0361,clarify,1,0,Put in the 16 I paid for parking and show my travel spending
+V6R0362,plan,0,0,Planning a grocery run around 60 this weekend
+V6R0363,purchase,1,1,Turns out I spent $23 on sunscreen alone
+V6R0364,plan,0,0,I'm trying to decide whether to pay for a locker
+V6R0365,purchase,1,1,"On my way to get groceries I stopped for a bagel, paid 4"
+V6R0366,other,0,0,Received a cash bonus at work
+V6R0367,other_payer,0,0,I forgot my wallet so my date got the drinks
+V6R0368,clarify,1,0,My phone renewed at 15 and my broadband at 40 this morning
+V6R0369,purchase,1,0,I did pick up the groceries even though I wasn't feeling great
+V6R0370,purchase,1,1,Was out of data again so bought a top up for 199 rupees
+V6R0371,clarify,1,0,Just put 16 on my credit card at the mall
+V6R0372,purchase,1,0,I got the $100 repair done and tipped $10 on top
+V6R0373,purchase,1,1,That's another 90 I spent on fuel this week
+V6R0374,other,0,0,Just got paid for a freelance job
+V6R0375,plan,0,0,If the weather holds I'll rent a bike for 16
+V6R0376,other_payer,0,0,The client covered the meal and the tip
+V6R0377,other_payer,0,0,I ordered the cake but my aunt paid for it
+V6R0378,purchase,1,1,Quick coffee before my shift 3.75
+V6R0379,purchase,1,0,I filled up at 1.69 per litre
+V6R0380,clarify,1,0,"I bought lunch and split the $36 with Jo, unevenly"
+V6R0381,correction,0,0,"I entered the vet fee twice, drop a copy"
+V6R0382,quote,0,0,Insurance would run about 90 according to the agent
+V6R0383,purchase,1,1,I didn't get dessert but the burger still ran me $21
+V6R0384,purchase,1,1,The meal was free except for the 6 I left as a tip.
+V6R0385,purchase,1,1,My dentist took 60 for the exam regardless of insurance
+V6R0386,purchase,1,1,"I bought a spare tube before hitting the trails, 9 bucks"
+V6R0387,correction,0,0,Rename the corner store expense to snacks
+V6R0388,purchase,1,0,I spent way too much on a new jacket
+V6R0389,purchase,1,1,Since the tap water tasted weird I bought a filter jug for €21
+V6R0390,clarify,0,0,Not sure if the order went through
+V6R0391,purchase,1,1,I forgot my towel so I rented one for 2
+V6R0392,plan,0,0,The car goes in tomorrow and I expect to pay 200
+V6R0393,purchase,1,1,"I picked up batteries along with the flashlight, 18 for everything."
+V6R0394,clarify,0,0,Something at the checkout was 7
+V6R0395,purchase,1,0,I spent $13 on dumplings plus $2 for delivery
+V6R0396,correction,0,0,"Sorry that was 19 for the noodles, not 90"
+V6R0397,clarify,0,0,"We have a $70 bill between us, can't tell who's paying"
+V6R0398,quote,0,0,"Here's the estimate for fixing the sink, 145"
+V6R0399,question,0,0,Can we look at how much I paid for fuel in March
+V6R0400,purchase,1,0,They charged 25 an hour for tutoring and I settled up afterwards
+V6R0401,purchase,1,1,A late checkout cost me 50 on top of the usual rate
+V6R0402,purchase,1,0,Grabbed a 12 pack of seltzer for 7.49
+V6R0403,quote,0,0,She quoted 55 to clean the rugs
+V6R0404,purchase,1,1,This month's book box shipped and billed me 19
+V6R0405,purchase,1,0,I went and bought two coffees for seven dollars in all
+V6R0406,purchase,1,1,The watch battery finally died. Replacement ran me 14.
+V6R0407,purchase,1,1,"Just had the chimney swept, gave the guy 110"
+V6R0408,purchase,1,1,They let me skip the queue once I paid 15 for priority boarding
+V6R0409,other,0,0,Can you explain how categories work?
+V6R0410,clarify,0,0,There's a weird $29 charge and I don't recognize it
+V6R0411,clarify,1,0,Paid for it at the counter already
+V6R0412,purchase,1,1,"So I finally did it, bought a bike for 340"
+V6R0413,other,0,0,Mum sent me some birthday money
+V6R0414,purchase,1,1,"Didn't rent a car, used a bike instead and paid 6 for the whole trip"
+V6R0415,question,0,0,Give me a breakdown of my weekend expenses
+V6R0416,purchase,1,1,"Received my new slippers today, they cost me 18.50"
+V6R0417,purchase,1,1,Yoga studio autopay went through for 65 this morning
+V6R0418,purchase,1,1,Bumped into Jo on the way home and treated her to tea for 5
+V6R0419,clarify,0,0,I think my subscription may have renewed
+V6R0420,clarify,1,0,Could you record the 20 I spent on the way home
+V6R0421,purchase,1,1,Had a craving on the walk back so I spent 4.50 on gelato
+V6R0422,clarify,1,0,Went ahead with the purchase for $59.99
+V6R0423,purchase,1,0,I treated myself to a fancy haircut
+V6R0424,quote,0,0,Almost got the book but the sticker said 39
+V6R0425,clarify,0,0,I tapped to pay at the coffee shop but didn't see a confirmation
+V6R0426,purchase,1,0,Took route 29 to town and paid 2 for the bus
+V6R0427,purchase,1,1,By the way last night's noodles set me back 13
+V6R0428,purchase,1,1,"About that camping trip, my sleeping bag came to 64 bucks with tax."
+V6R0429,purchase,1,1,My pharmacy finally filled my prescription and I paid a copay of $15.
+V6R0430,plan,0,0,My broadband payment is scheduled for next Tuesday
+V6R0431,other_payer,0,0,Lunch came out of the company account
+V6R0432,correction,0,0,My grocery entry needs another 6 added to it
+V6R0433,clarify,0,0,Something to do with my bike I think
+V6R0434,purchase,1,1,Wasn't expecting it today but my home insurance debit cleared for 108.62
+V6R0435,correction,0,0,Oops missed a zero on the mattress amount
+V6R0436,purchase,1,1,My flight booking just went through at $318.45
+V6R0437,question,0,0,Have I crossed $500 in travel expenses yet
+V6R0438,clarify,1,0,"I got some stuff at the airport, 24 euros"
+V6R0439,correction,0,0,Remove the parking record since I got it validated
+V6R0440,purchase,1,1,The hotel collected 32 in resort fees when I checked out.
+V6R0441,purchase,1,1,Might return it but I paid 26 for a blender this morning.
+V6R0442,clarify,1,0,I spent 9 on lunch and another 17 on the taxi back
+V6R0443,plan,0,0,Going to leave a 10 tip when they bring the bill
+V6R0444,purchase,1,0,Put the subway pass I bought down as commuting
+V6R0445,other_payer,0,0,My sister paid the 25 for my haircut
+V6R0446,other,0,0,How do I set this app to dark mode?
+V6R0447,question,0,0,Find my last train fare
+V6R0448,purchase,1,0,I got 5 gallons of gas at 3.60 a gallon
+V6R0449,purchase,1,1,The garage didn't bill me for labor so I just paid 68 for parts.
+V6R0450,purchase,1,0,Paid for parking at the posted rate of $2 per hour
+V6R0451,purchase,1,1,"Got my boots resoled instead of replacing them, cost me 52"
+V6R0452,correction,0,0,Keep the larger of the duplicate fuel entries
+V6R0453,purchase,1,1,Finally paid off this year's property tax bill of 1850
+V6R0454,plan,0,0,Next time I go I'm getting the 12 burger
+V6R0455,clarify,1,0,"I paid $69 for dinner, also please delete my breakfast entry"
+V6R0456,plan,0,0,I'm about to pay the rent
+V6R0457,purchase,1,0,Made a last minute stop to buy diapers
+V6R0458,purchase,1,1,"Put me down for 12.40 at the deli for lunch, thanks!"
+V6R0459,purchase,1,0,I chipped in $12 for the group gift and everyone else covered the rest
+V6R0460,correction,0,0,"That petrol fill was on Sunday, can you fix the date"
+V6R0461,clarify,1,0,"Bought peaches, 4.50 on the slip could be the kilo price though"
+V6R0462,purchase,1,1,Breakfast was on the hotel but I paid 11 euros for parking.
+V6R0463,purchase,1,1,Please count the 40 I spent at the salon on my nails
+V6R0464,purchase,1,1,Just realized I forgot to mention the 46 I paid to board my dog
+V6R0465,purchase,1,1,My meal kit just auto renewed for 58.90
+V6R0466,purchase,1,0,I paid the dog walker at her rate of 15 per visit
+V6R0467,clarify,1,0,That thing I bought online turned out to be £23
+V6R0468,purchase,1,1,I had the curry for dinner last night and it came to 16.20
+V6R0469,purchase,1,0,Split dinner with May and my card got charged 28 for my share
+V6R0470,purchase,1,0,The new coffee grinder set me back a hundred
+V6R0471,purchase,1,1,Grabbed a pen before the exam 1.25
+V6R0472,purchase,1,0,I paid my phone bill on time for once
+V6R0473,purchase,1,1,"From yesterday, the ferry terminal sandwich cost me 9.30"
+V6R0474,purchase,1,1,Can we put the 45 I spent on potting soil under garden stuff?
+V6R0475,purchase,1,1,Our local bakery was shut so I ended up getting bread at the market for 3.50
+V6R0476,other,0,0,Transferred 600 between my own accounts
+V6R0477,other_payer,0,0,That was Liam's $8 sandwich on his card
+V6R0478,quote,0,0,The clerk told me the cover charge is 10
+V6R0479,purchase,1,1,No dinner out tonight but I did get lunch for 14
+V6R0480,other,0,0,Deposited my cash at the bank
+V6R0481,purchase,1,1,Remember that fridge making weird noises? Paid a guy 120 to fix it
+V6R0482,other_payer,0,0,My employer picked up the whole hotel bill
+V6R0483,purchase,1,0,Paid my rent of 950 on the 3rd
+V6R0484,clarify,1,0,We shared a $44 cab and I paid part of it
+V6R0485,other_payer,0,0,The gym took 49 from my wife's account
+V6R0486,question,0,0,"I can't remember what I spent at the vet, can you check"
+V6R0487,purchase,1,1,"I've paid the water bill early this time, 34.08"
+V6R0488,purchase,1,1,Could you include 1200 for my rent that went out yesterday?
+V6R0489,clarify,1,0,I just paid 30 for gas and need to change last week's amount
+V6R0490,clarify,0,0,"The debit says 22, could just be a hold"
+V6R0491,purchase,1,0,Shared a ride and paid 11 just for my seat
+V6R0492,plan,0,0,I'll put down a deposit when the shop opens
+V6R0493,clarify,1,0,I bought a 26 shirt and got a refund for some socks at the same time
+V6R0494,purchase,1,1,Ended up out of pocket 30 for dry cleaning after that wedding
+V6R0495,clarify,1,0,"I bought a pack of masks for 12, can't tell if that's per box or total"
+V6R0496,other,0,0,I returned that jacket and got my money back
+V6R0497,quote,0,0,These boots are on sale for £60
+V6R0498,clarify,1,0,The shopping came to 18 for my friend and me and we split it somehow
+V6R0499,purchase,1,1,"Finally picked up my suit, alterations came to 61"
+V6R0500,purchase,1,1,My train was cancelled so ended up spending 24 on the coach instead
