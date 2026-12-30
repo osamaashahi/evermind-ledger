@@ -16,3 +16,27 @@ The first command audits the splits. The second fits three candidates, selects f
 - **subword** adds character trigrams, short skip pairs and input shape features. This lets it share evidence across inflected words and some spelling variants.
 
 All three output ten scores normalized to sum to one. These are uncalibrated. Validation chooses the lowest tested purchase cutoff with the fewest false referrals, then the most correct referrals. Across models, ties at this operating point favor macro F1 and then smaller vocabulary. Nonpurchase predictions below 0.50 also abstain. An abstention keeps the message available for review. No prediction authorizes a payment.
+
+## Reproduce and inspect
+
+Run the Python unit tests, then reproduce the checked-in model, evaluation and Swift fixtures. These commands use only the standard library. They fail if the generated files have changed.
+
+~~~sh
+python3 -B -S -m unittest discover -s Intelligence -v
+python3 -B -S Intelligence/train.py --check
+python3 -B -S Intelligence/evaluate.py --check
+~~~
+
+Use `python3 -B -S Intelligence/inspect_intent.py` to try isolated fictional messages. Type one per line and end with Control-D. It prints the decision and three highest scores without saving the text or opening a ledger.
+
+On a Mac or Linux host with Swift 6 and SQLite, run the test-only Swift classifier and disposable ledger controls.
+
+~~~sh
+swift test --filter IntentShadowTests
+swift test --filter LedgerEvaluationTests.testUnfamiliarMessagesInOfflineLedger
+bash Scripts/evaluate.sh --controls
+~~~
+
+The first test checks every score and compares initial parser routes. The second sends all 1,020 unfamiliar messages to separate seeded ledgers with the interpreter unavailable. Only their intents are labeled. The controls compare 144 original messages with expected details, monetary outcomes and questions. The full [live evaluation](../Docs/InterpretationProbe.md) also prints these 144 shadow results on a compatible Mac. It requires explicit opt-in.
+
+[Validation](Results/validation.json) records the model comparison. [Evaluation](Results/evaluation.json) records held-out results and cutoff sensitivity. [Individual predictions](../EvermindTests/IntentResearch/Assets/IntentParity.json) include scores in the label order defined in [dataset.py](dataset.py). Only the 1,020 new cases have ten-class labels. For IDs starting with R, `hold` covers every case where the app must avoid a new purchase, including malformed amounts. Compare these cases on purchase versus hold only.

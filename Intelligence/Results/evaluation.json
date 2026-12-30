@@ -200,6 +200,57 @@
     "held": 743,
     "macroF1": 0.737975,
     "missed": 104,
+    "sensitivity": [
+      {
+        "captured": 162,
+        "cutoff": 0.5,
+        "false": 22,
+        "held": 738,
+        "missed": 98
+      },
+      {
+        "captured": 156,
+        "cutoff": 0.55,
+        "false": 17,
+        "held": 743,
+        "missed": 104
+      },
+      {
+        "captured": 121,
+        "cutoff": 0.7,
+        "false": 8,
+        "held": 752,
+        "missed": 139
+      },
+      {
+        "captured": 89,
+        "cutoff": 0.8,
+        "false": 5,
+        "held": 755,
+        "missed": 171
+      },
+      {
+        "captured": 60,
+        "cutoff": 0.9,
+        "false": 1,
+        "held": 759,
+        "missed": 200
+      },
+      {
+        "captured": 32,
+        "cutoff": 0.95,
+        "false": 1,
+        "held": 759,
+        "missed": 228
+      },
+      {
+        "captured": 5,
+        "cutoff": 0.99,
+        "false": 0,
+        "held": 760,
+        "missed": 255
+      }
+    ],
     "total": 1020
   },
   "everyday": {
@@ -459,7 +510,9 @@
     "held": 127,
     "macroF1": 0.67073,
     "missed": 60,
+    "pairsBothDecisionsExact": 54,
     "pairsBothRoutedCorrectly": 67,
+    "pairsBothTopLabelsCorrect": 65,
     "total": 260
   },
   "regression": {

@@ -38,12 +38,22 @@ def main():
         if name == "pairs":
             correct = [(r["decision"] == "purchase") == (r["expected"] == "purchase") for r in rows]
             stats["pairsBothRoutedCorrectly"] = sum(a and b for a, b in zip(correct[::2], correct[1::2]))
+            for field, metric in (("label", "pairsBothTopLabelsCorrect"),
+                                  ("decision", "pairsBothDecisionsExact")):
+                exact = [r[field] == r["expected"] for r in rows]
+                stats[metric] = sum(a and b for a, b in zip(exact[::2], exact[1::2]))
         summary[name] = stats
         fixtures.extend(rows)
-    summary["combined"], _ = evaluate(model, sum(partitions.values(), []))
+    combined = sum(partitions.values(), [])
+    summary["combined"], _ = evaluate(model, combined)
+    # Sensitivity analysis only. The Swift test fixture uses the cutoff
+    # selected in train.py, without access to any of these results.
+    vectors = [scores(model, r.text) for r in combined]
+    summary["combined"]["sensitivity"] = [routing(combined, vectors, t)
+                                            for t in (0.5, 0.55, 0.7, 0.8, 0.9, 0.95, 0.99)]
     summary["regression"], reg = evaluate(model, regression(), binary=True)
     for name, stats in summary.items():
-        print(name, {k: v for k, v in stats.items() if not isinstance(v, dict)})
+        print(name, {k: v for k, v in stats.items() if not isinstance(v, (dict, list))})
     publish(RESULTS / "evaluation.json", results(summary), args.check)
     # Every Swift fixture is also a readable record of the individual prediction.
     content = "[\n" + ",\n".join(map(packed, fixtures + reg)) + "\n]\n"

@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from pathlib import Path
 import random
 import re
-from string import Formatter
 import unicodedata
 
 ROOT = Path(__file__).resolve().parent
@@ -71,8 +70,9 @@ def expand(seeds, variants=6):
     """Generate on demand, never by duplicating rows of the test corpus."""
     examples = []
     for seed in seeds:
-        slots = [k for _, k, _, _ in Formatter().parse(seed.text) if k is not None]
-        if not slots or set(slots) - SLOTS.keys():
+        slots = re.findall(r"\{(\w+)\}", seed.text)
+        literal = re.sub(r"\{\w+\}", "", seed.text)
+        if not slots or set(slots) - SLOTS.keys() or "{" in literal or "}" in literal:
             raise ValueError(seed.id)
         rng = random.Random("evermind-v1-" + seed.id)
         columns = {slot: rng.sample(values, variants) for slot, values in SLOTS.items()}

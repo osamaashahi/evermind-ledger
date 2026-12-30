@@ -17,10 +17,8 @@ enum IntentAssets {
     static func load() throws -> IntentClassifier {
         try IntentClassifier(data: data("IntentModel"))
     }
-}
 
-final class IntentShadowTests: XCTestCase {
-    private struct Fixture: Decodable {
+    struct Fixture: Decodable {
         let id: String
         let expected: String
         let text: String
@@ -29,9 +27,15 @@ final class IntentShadowTests: XCTestCase {
         let decision: String
     }
 
+    static func fixtures() throws -> [Fixture] {
+        try JSONDecoder().decode([Fixture].self, from: data("IntentParity"))
+    }
+}
+
+final class IntentShadowTests: XCTestCase {
     func testPythonScoreParityAndShadowRouting() throws {
         let model = try IntentAssets.load()
-        let fixtures = try JSONDecoder().decode([Fixture].self, from: IntentAssets.data("IntentParity"))
+        let fixtures = try IntentAssets.fixtures()
         let regression = fixtures.filter { $0.id.hasPrefix("R") }
         let challenge = fixtures.filter { !$0.id.hasPrefix("R") }
         XCTAssertEqual(challenge.count, 1020)

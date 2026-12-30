@@ -77,6 +77,7 @@ final class LedgerEvaluationTests: XCTestCase {
     private func evaluate(_ mode: TrialMode) async throws {
         let shadow = try IntentAssets.load()
         var proposed = 0, falseReferrals = 0, missedExact = 0, potential = 0
+        var interpreted = 0, wouldCall = 0, verifiedMisses = 0, blockedRisks = 0
         var outcomes: [Outcome: Int] = [:]
         var routes: [String: Int] = [:]
         var complete = 0, completeExact = 0, partial = 0, partialExact = 0
@@ -93,6 +94,16 @@ final class LedgerEvaluationTests: XCTestCase {
                 if outcome == .deferredEntry { potential += 1 }
             } else if outcome == .exactEntry {
                 missedExact += 1
+            }
+            if route != "bypassed" {
+                interpreted += 1
+                if intent.decision == "purchase" {
+                    wouldCall += 1
+                } else if outcome == .exactEntry {
+                    verifiedMisses += 1
+                } else if example.lines.isEmpty {
+                    blockedRisks += 1
+                }
             }
             outcomes[outcome, default: 0] += 1
             routes[route, default: 0] += 1
@@ -130,7 +141,8 @@ final class LedgerEvaluationTests: XCTestCase {
         let summary = "Ledger evaluation \(mode.rawValue) messages=\(rows.count) " + (totals + coverage + calls).joined(separator: " ")
         let detailed = mode == .live || ProcessInfo.processInfo.environment["EVERMIND_RUN_EVALUATION"] == "1"
         let comparison = "Intent shadow \(mode.rawValue) proposals=\(proposed) falseReferrals=\(falseReferrals) existingCapturesMissed=\(missedExact) deferredFlagged=\(potential)"
-        ModelTrial.report(mode.rawValue, [summary, comparison] + (detailed ? rows : []))
+        let gated = "Intent interpreter-only \(mode.rawValue) calls=\(interpreted) wouldCall=\(wouldCall) existingCapturesMissed=\(verifiedMisses) nonPurchasesHeld=\(blockedRisks)"
+        ModelTrial.report(mode.rawValue, [summary, comparison, gated] + (detailed ? rows : []))
         XCTAssertEqual(rows.count, 144)
         if mode == .live {
             XCTAssertGreaterThan(routes["returned", default: 0] + routes["rejected", default: 0], 0,
@@ -140,6 +152,66 @@ final class LedgerEvaluationTests: XCTestCase {
 
     @MainActor
     private func evaluate(_ example: ExpenseExample, mode: TrialMode) async throws -> (Outcome, String, String) {
+        try await withSettledMessage(example, mode: mode) { session, baseline, snapshot, message, route, elapsed in
+            let outcome = try await score(example, message: message, baseline: baseline, after: snapshot, session: session)
+            let expected = example.lines.map { "\($0.item)=\($0.amount ?? "?")" }
+            let added = snapshot.purchases.filter { !baseline.purchases.contains($0) }
+            let writes = added.map { "\($0.item)=\($0.amountMinor)" }
+            var details = "\(elapsed) state=\(message.state.rawValue) expected=\(expected) writesMinor=\(writes) cards=\(snapshot.waitingForPrice.map(\.item))"
+            if let query = message.query {
+                let report = try await session.spending(query)
+                details += " expectedMinor=\(example.answer?.total.description ?? "?") answerMinor=\(report.totals[example.format.currency, default: 0]) missing=\(report.missing)"
+            }
+            return (outcome, route, details)
+        }
+    }
+
+    // The challenge has intent labels only. Observe whether anything was posted
+    // or requested from the interpreter without inferring correct totals or items.
+    @MainActor
+    func testUnfamiliarMessagesInOfflineLedger() async throws {
+        let model = try IntentAssets.load()
+        let examples = try IntentAssets.fixtures().filter { !$0.id.hasPrefix("R") }
+        XCTAssertEqual(examples.count, 1020)
+        var posts = 0, calls = 0, nonPurchaseCalls = 0, falsePosts = 0
+        var extraPurchases = 0, extraRisks = 0
+        for row in examples {
+            let example = ExpenseExample(row.text, .longform)
+            let (posted, called) = try await withSettledMessage(example, mode: .offline) {
+                _, baseline, snapshot, message, route, _ in
+                let posted = message.state == .posted
+                XCTAssertTrue(snapshot.pending.isEmpty, row.id)
+                XCTAssertTrue(baseline.purchases.allSatisfy(snapshot.purchases.contains), row.id)
+                if !posted {
+                    XCTAssertEqual(snapshot.purchases, baseline.purchases, row.id)
+                    XCTAssertTrue(snapshot.waitingForPrice.isEmpty, row.id)
+                    XCTAssertTrue(message.parts.isEmpty, row.id)
+                }
+                return (posted, route != "bypassed")
+            }
+            let purchase = row.expected == "purchase"
+            let proposed = model.classify(row.text).decision == "purchase"
+            if posted {
+                posts += 1
+                if !purchase {
+                    falsePosts += 1
+                    XCTFail("Unexpected ledger post for \(row.id)")
+                }
+            }
+            if called {
+                calls += 1
+                if !purchase { nonPurchaseCalls += 1 }
+            } else if !posted && proposed {
+                if purchase { extraPurchases += 1 } else { extraRisks += 1 }
+            }
+        }
+        print("Intent settled messages=\(examples.count) offlinePosts=\(posts) falsePosts=\(falsePosts) interpreterCalls=\(calls) nonPurchaseCalls=\(nonPurchaseCalls) additionalPurchaseCandidates=\(extraPurchases) additionalRisks=\(extraRisks)")
+    }
+
+    @MainActor
+    private func withSettledMessage<T>(_ example: ExpenseExample, mode: TrialMode,
+        observe: @MainActor (LedgerSession, LedgerSnapshot, LedgerSnapshot, ChatMessage, String, Duration) async throws -> T
+    ) async throws -> T {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("trial.sqlite")
@@ -183,17 +255,9 @@ final class LedgerEvaluationTests: XCTestCase {
         await reader.close()
         XCTAssertEqual(persisted, snapshot, example.text)
 
-        let outcome = try await score(example, message: message, baseline: baseline, after: snapshot, session: session)
-        let expected = example.lines.map { "\($0.item)=\($0.amount ?? "?")" }
-        let added = snapshot.purchases.filter { !baseline.purchases.contains($0) }
-        let writes = added.map { "\($0.item)=\($0.amountMinor)" }
-        var details = "\(elapsed) state=\(message.state.rawValue) expected=\(expected) writesMinor=\(writes) cards=\(snapshot.waitingForPrice.map(\.item))"
-        if let query = message.query {
-            let report = try await session.spending(query)
-            details += " expectedMinor=\(example.answer?.total.description ?? "?") answerMinor=\(report.totals[currency, default: 0]) missing=\(report.missing)"
-        }
+        let result = try await observe(session, baseline, snapshot, message, route, elapsed)
         await store.close()
-        return (outcome, route, details)
+        return result
     }
 
     @MainActor
