@@ -84,7 +84,7 @@ final class ConversationDraftTests: XCTestCase {
         session.lock()
     }
 
-    func testMissingPriceHasNoInventedValueAndReplyUpdatesExistingAnswer() async throws {
+    func testReplyCompletesLiveSpendingAndPreservesOriginalMissingPrice() async throws {
         let store = try LedgerStore(url: location())
         let sent = try await store.send(input("Paid 200 for milk and bought bread too."))
         let proposal = try XCTUnwrap(sent.messages.first?.proposal)
@@ -94,15 +94,18 @@ final class ConversationDraftTests: XCTestCase {
         let saved = try await store.confirmCurrency(usd)
         let bread = try XCTUnwrap(saved.waitingForPrice.first)
         XCTAssertEqual(bread.item, "bread")
-        let asked = try await store.send(input("How much did I spend on milk and bread?", usd))
+        let question = input("How much did I spend on milk and bread?", usd)
+        let asked = try await store.send(question)
         let query = try XCTUnwrap(asked.messages.last?.query)
-        let before = try await store.spending(query)
-        XCTAssertEqual(before.totals, [usd: 20_000])
-        XCTAssertFalse(before.isComplete)
+        let before = try await store.answer(for: question.id)
+        XCTAssertEqual(before?.totals, [usd: 20_000])
+        XCTAssertEqual(before?.priceCards, ["bread"])
         _ = try await store.answer(PriceReply(part: bread, amount: "150", format: format))
         let after = try await store.spending(query)
         XCTAssertEqual(after.totals, [usd: 35_000])
         XCTAssertTrue(after.isComplete)
+        let original = try await store.answer(for: question.id)
+        XCTAssertEqual(original, before)
     }
 
     func testEditsReplaceTheSuggestionAndManualReviewDoesNotGuessThePayer() async throws {

@@ -286,8 +286,7 @@ final class LedgerEvaluationTests: XCTestCase {
             let added = snapshot.purchases.filter { !baseline.purchases.contains($0) }
             let writes = added.map { "\($0.item)=\($0.amountMinor)" }
             var details = "\(elapsed) state=\(message.state.rawValue) expected=\(expected) writesMinor=\(writes) cards=\(snapshot.waitingForPrice.map(\.item))"
-            if let query = message.query {
-                let report = try await session.spending(query)
+            if message.query != nil, let report = try await session.answer(for: message.id) {
                 details += " expectedMinor=\(example.answer?.total.description ?? "?") answerMinor=\(report.totals[example.format.currency, default: 0]) missing=\(report.missing)"
             }
             return (outcome, route, details)
@@ -434,8 +433,9 @@ final class LedgerEvaluationTests: XCTestCase {
         }
         guard writes.isEmpty, after.waitingForPrice.isEmpty, message.parts.isEmpty else { return .falsePost }
         if message.state == .question {
-            guard let query = message.query, let expected = example.answer else { return .wrongAnswer }
-            let answer = try await session.spending(query)
+            guard let query = message.query, let expected = example.answer,
+                  let answer = try await session.answer(for: message.id),
+                  answer.query == query, answer.isHistorical else { return .wrongAnswer }
             let totals = expected.rows.isEmpty ? [:] : [example.format.currency: expected.total]
             guard query.namedItems == expected.names, query.from == (expected.today ? day : nil),
                   query.until == (expected.today ? "2026-02-02" : nil),

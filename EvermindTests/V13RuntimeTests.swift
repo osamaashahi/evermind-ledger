@@ -64,7 +64,7 @@ final class V13RuntimeTests: XCTestCase {
         await model.unload()
     }
 
-    func testYogurtEditAndLiveTotalsFromAnotherChat() async throws {
+    func testYogurtEditPreservesTheOriginalAnswerInAnotherChat() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let file = url.appendingPathComponent("chats.sqlite")
@@ -90,12 +90,20 @@ final class V13RuntimeTests: XCTestCase {
                                  format: format, currency: usd, chatID: second.activeChatID)
         let asked = try await store.send(question)
         let query = try XCTUnwrap(asked.currentChatMessages.first?.query)
-        let firstReport = try await store.spending(query)
-        XCTAssertEqual(firstReport.totals, [usd: 15_000])
+        let firstReport = try await store.answer(for: question.id)
+        XCTAssertEqual(firstReport?.totals, [usd: 15_000])
+        XCTAssertEqual(firstReport?.purchases, [original])
         let updated = PurchaseDraft(id: UUID(), item: original.item, amount: "180", format: format, paidDay: input.day)
         _ = try await store.edit(updated, replacing: original)
         await store.close()
         let reopened = try LedgerStore(url: file)
+        let previous = try await reopened.answer(for: question.id)
+        XCTAssertEqual(previous, firstReport)
+        let next = ChatInput(text: question.text, day: question.day, format: format,
+                             currency: usd, chatID: question.chatID)
+        _ = try await reopened.send(next)
+        let latest = try await reopened.answer(for: next.id)
+        XCTAssertEqual(latest?.totals, [usd: 18_000])
         let report = try await reopened.spending(query)
         XCTAssertEqual(report.totals, [usd: 18_000])
         XCTAssertEqual(report.purchases.count, 1)

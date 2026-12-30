@@ -194,6 +194,18 @@ final class LedgerSession {
         try await read { try await $0.spending(query) }
     }
 
+    // Saved answers outlive changes to the ledger version. Only locking or
+    // reopening the database can invalidate a read of an immutable answer.
+    func answer(for messageID: UUID) async throws -> SpendingReport? {
+        guard let store else { throw LedgerError.unavailable }
+        let token = generation
+        try Task.checkCancellation()
+        let report = try await store.answer(for: messageID)
+        try Task.checkCancellation()
+        guard token == generation else { throw CancellationError() }
+        return report
+    }
+
     func source(for purchase: Purchase) async throws -> [PurchaseSource] {
         try await read { try await $0.source(for: purchase) }
     }

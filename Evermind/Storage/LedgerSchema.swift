@@ -267,8 +267,23 @@ enum LedgerSchema {
         BEGIN SELECT RAISE(ABORT, 'different chat'); END;
         """
 
+    // Old questions have a scope but no recoverable answer. Only a new
+    // transition to question may write an answer, in the very same UPDATE.
+    static let v6 = """
+        ALTER TABLE chat_messages ADD COLUMN answer TEXT
+          CHECK (answer IS NULL OR (state='question' AND json_valid(answer)));
+        CREATE TRIGGER seal_answer BEFORE UPDATE ON chat_messages
+        WHEN (OLD.state='question' AND OLD.answer IS NOT NEW.answer)
+          OR (OLD.state!='question' AND NEW.state='question' AND NEW.answer IS NULL)
+        BEGIN SELECT RAISE(ABORT,'missing or replaced answer'); END;
+        CREATE TRIGGER capture_first BEFORE INSERT ON chat_messages
+        WHEN NEW.state='question'
+        BEGIN SELECT RAISE(ABORT,'capture question first'); END;
+        """
+
     static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
-                             Migration(version: 4, sql: v4), Migration(version: 5, sql: v5)]
+                             Migration(version: 4, sql: v4), Migration(version: 5, sql: v5),
+                             Migration(version: 6, sql: v6)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -334,6 +349,12 @@ enum LedgerSchema {
             guard try database.integer("SELECT count(*) FROM chat_selection WHERE singleton=1") == 1,
                   try database.integer("SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name='check_reply_chat'") == 1
             else { throw LedgerError.unsupported }
+        }
+        if version >= 6 {
+            try database.script("SELECT answer FROM chat_messages LIMIT 0;")
+            guard try database.integer("""
+                SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name IN ('seal_answer','capture_first')
+                """) == 2 else { throw LedgerError.unsupported }
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

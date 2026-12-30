@@ -35,7 +35,7 @@ final class SpendingFilterTests: XCTestCase {
     }
 
     @MainActor
-    func testSessionRefreshesEachAnswerAndRefusesBothReadsWhenLocked() async throws {
+    func testSessionRefreshesLiveSpendingAndRefusesReadsWhenLocked() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
         let file = folder.appendingPathComponent("ledger.sqlite")
@@ -55,6 +55,8 @@ final class SpendingFilterTests: XCTestCase {
         let saved = try await ledger.spending(query)
         XCTAssertTrue(saved.isComplete)
         XCTAssertEqual(saved.totals, [eur: 400])
+        let question = ChatInput(text: "/today", day: day, currency: eur)
+        try await ledger.apply(.send(question))
         let original = try XCTUnwrap(saved.purchases.first)
         try await ledger.apply(.setDefault(jpy))
         let edit = PurchaseDraft(id: UUID(), item: "Tea", amount: "6", format: AmountFormat(), paidDay: day)
@@ -66,6 +68,10 @@ final class SpendingFilterTests: XCTestCase {
         XCTAssertEqual(history.map(\.draft), [edit, tea])
         ledger.lock()
         do {
+            _ = try await ledger.answer(for: question.id)
+            XCTFail("A locked ledger returned a saved answer")
+        } catch LedgerError.unavailable {}
+        do {
             _ = try await ledger.spending(query)
             XCTFail("A locked ledger returned a spending report")
         } catch LedgerError.unavailable {}
@@ -74,6 +80,8 @@ final class SpendingFilterTests: XCTestCase {
             XCTFail("A locked ledger returned a source")
         } catch LedgerError.unavailable {}
         await ledger.load()
+        let prior = try await ledger.answer(for: question.id)
+        XCTAssertEqual(prior?.totals, [eur: 400])
         let restored = try await ledger.spending(query)
         XCTAssertEqual(restored, updated)
         XCTAssertEqual(ledger.snapshot?.currency, jpy)

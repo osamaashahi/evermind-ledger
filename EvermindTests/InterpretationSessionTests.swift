@@ -88,7 +88,7 @@ final class InterpretationSessionTests: XCTestCase {
     }
 
     @MainActor
-    func testDelayedPurchaseAllowsIndependentSaveAndLiveQuestion() async throws {
+    func testDelayedPurchaseUpdatesLedgerButPreservesEarlierAnswer() async throws {
         let (session, model, file) = try await fixture()
         defer { session.lock() }
         let input = milk
@@ -99,15 +99,17 @@ final class InterpretationSessionTests: XCTestCase {
 
         try await session.apply(.send(ChatInput(text: "Tea 150", day: day, format: format)))
         try await session.apply(.confirm(euro))
-        try await session.apply(.send(ChatInput(text: "/today", day: day, format: format, currency: euro)))
+        let request = ChatInput(text: "/today", day: day, format: format, currency: euro)
+        try await session.apply(.send(request))
         let question = try XCTUnwrap(session.snapshot?.messages.last?.query)
-        let partial = try await session.spending(question)
-        XCTAssertEqual(partial.totals, [euro: 15_000])
-        XCTAssertEqual(partial.unfinishedCount, 1)
-        XCTAssertFalse(partial.isComplete)
+        let partial = try await session.answer(for: request.id)
+        XCTAssertEqual(partial?.totals, [euro: 15_000])
+        XCTAssertEqual(partial?.unfinishedCount, 1)
 
         await model.release(0, entries: [purchase])
         try await waitUntil { session.snapshot?.messages.first?.state == .posted }
+        let original = try await session.answer(for: request.id)
+        XCTAssertEqual(original, partial)
         let complete = try await session.spending(question)
         XCTAssertTrue(complete.isComplete)
         XCTAssertEqual(complete.totals, [euro: 35_000])

@@ -55,7 +55,7 @@ extension LedgerStore {
             }
             try post(entries, to: message)
         case .query(let query):
-            try update(message.id, .question, query: query)
+            try saveAnswer(to: message.id, query: query)
         case .number:
             try update(message.id, .number)
         case .interpret where evaluateInterpreter:
@@ -260,16 +260,14 @@ extension LedgerStore {
         }
     }
 
-    private func update(_ id: UUID, _ state: ChatMessage.State, attempt: UUID? = nil,
-                        query: SpendingQuery? = nil) throws {
+    private func update(_ id: UUID, _ state: ChatMessage.State, attempt: UUID? = nil) throws {
         try database.execute("""
-            UPDATE chat_messages SET state=?,attempt=?,query=?,suggestion_attempt=NULL,v13_prediction=NULL WHERE id=?
+            UPDATE chat_messages SET state=?,attempt=?,suggestion_attempt=NULL,v13_prediction=NULL WHERE id=?
             """,
-            [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null,
-             try query.map(Self.json) ?? .null, .id(id)])
+            [.text(state.rawValue), attempt.map(SQLValue.id) ?? .null, .id(id)])
     }
 
-    private static func json<T: Encodable>(_ value: T) throws -> SQLValue {
+    static func json<T: Encodable>(_ value: T) throws -> SQLValue {
         .text(String(decoding: try JSONEncoder().encode(value), as: UTF8.self))
     }
 
@@ -302,7 +300,7 @@ extension LedgerStore {
         }
         return try database.rows("""
             SELECT m.id,m.input,coalesce(m.bound_code,''),c.scale,m.state,coalesce(m.attempt,''),coalesce(m.query,''),
-                   coalesce(m.suggestion_attempt,''),coalesce(m.v13_prediction,'')
+                   coalesce(m.suggestion_attempt,''),coalesce(m.v13_prediction,''),m.received_ms,m.time_zone
             FROM chat_messages m LEFT JOIN currency c ON c.code=m.bound_code
             WHERE ?1 IS NULL OR m.id=?1 ORDER BY m.rowid
             """, key) { row in
@@ -319,7 +317,8 @@ extension LedgerStore {
                                    parts: parts[input.id] ?? [],
                                    suggestionAttempt: row.text(7).isEmpty ? nil : row.id(7),
                                    prediction: prediction.isEmpty ? nil :
-                                       try? decoder.decode(V13Prediction.self, from: Data(prediction.utf8)))
+                                       try? decoder.decode(V13Prediction.self, from: Data(prediction.utf8)),
+                                   receivedMS: row.integer(9), timeZone: row.text(10))
         }
     }
 }

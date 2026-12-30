@@ -22,24 +22,102 @@ extension LedgerStore {
     func spending(_ request: SpendingQuery, through cutoff: SpendingCheckpoint? = nil) throws -> SpendingReport {
         let scope = try request.validated()
         return try database.transaction(write: false) {
-            let checkpoint = try checkedCheckpoint(cutoff)
-            let names = scope.namedItems
-            let alternatives = names?.flatMap(ItemName.spellings)
-            let encoded = try alternatives.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) }
-            let matches = try database.rows(Self.matchedPurchases, [
-                .integer(checkpoint.revision),
-                scope.from.map(SQLValue.text) ?? .null,
-                scope.until.map(SQLValue.text) ?? .null,
-                encoded.map(SQLValue.text) ?? .null
-            ], read: Self.purchase)
-            let totals = try matches.subtotals()
-            let work = try cutoff == nil ? outstanding(in: scope) : Outstanding()
-            var covered = Set(matches.map { ItemName.identity($0.item) })
-            covered.formUnion(work.names)
-            let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
-            return SpendingReport(query: scope, checkpoint: checkpoint, purchases: matches, totals: totals,
-                                  pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
-                                  isHistorical: cutoff != nil, priceCards: work.cards)
+            try report(scope, through: cutoff)
+        }
+    }
+
+    /// Called in the caller's transaction. Don't count the question itself
+    /// as a still-unprocessed expense while saving its answer.
+    private func report(_ scope: SpendingQuery, through cutoff: SpendingCheckpoint? = nil,
+                        excluding question: UUID? = nil) throws -> SpendingReport {
+        let checkpoint = try checkedCheckpoint(cutoff)
+        let names = scope.namedItems
+        let alternatives = names?.flatMap(ItemName.spellings)
+        let matches = try database.rows(Self.matchedPurchases, [
+            .integer(checkpoint.revision),
+            scope.from.map(SQLValue.text) ?? .null,
+            scope.until.map(SQLValue.text) ?? .null,
+            try alternatives.map(Self.json) ?? .null
+        ], read: Self.purchase)
+        let totals = try matches.subtotals()
+        let work = try cutoff == nil ? outstanding(in: scope, excluding: question) : Outstanding()
+        var covered = Set(matches.map { ItemName.identity($0.item) })
+        covered.formUnion(work.names)
+        let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
+        return SpendingReport(query: scope, checkpoint: checkpoint, purchases: matches, totals: totals,
+                              pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
+                              isHistorical: cutoff != nil, priceCards: work.cards)
+    }
+
+    /// Keep IDs of immutable evidence instead of copying the entire ledger
+    /// into each reply. Open prices and coverage cannot be recovered later
+    /// from a revision number alone.
+    private struct SavedAnswer: Codable {
+        let checkpoint: SpendingCheckpoint
+        let revisions: [Int64]
+        let totals: [LedgerCurrency: Int64]
+        let pendingIDs: [UUID]
+        let missing: [String]
+        let priceCards: [String]
+        let unfinishedCount: Int
+    }
+
+    private enum Answer: Codable {
+        case saved(SavedAnswer)
+        case overflow
+    }
+
+    func saveAnswer(to id: UUID, query: SpendingQuery) throws {
+        let scope = try query.validated()
+        let answer: Answer
+        do {
+            let result = try report(scope, excluding: id)
+            answer = .saved(SavedAnswer(checkpoint: result.checkpoint,
+                                        revisions: result.purchases.map(\.revision), totals: result.totals,
+                                        pendingIDs: result.pending.map(\.id), missing: result.missing,
+                                        priceCards: result.priceCards, unfinishedCount: result.unfinishedCount))
+        } catch SpendingError.overflow {
+            answer = .overflow
+        }
+        try database.execute("""
+            UPDATE chat_messages SET state='question',query=?,answer=? WHERE id=? AND state='received'
+            """, [try Self.json(scope), try Self.json(answer), .id(id)])
+    }
+
+    /// Older builds stored only the question. Never present a new calculation
+    /// as the answer that was shown in that chat.
+    func answer(for messageID: UUID) throws -> SpendingReport? {
+        try database.transaction(write: false) {
+            let rows = try database.rows("""
+                SELECT query, coalesce(answer,'') FROM chat_messages WHERE id=? AND state='question'
+                """, [.id(messageID)]) { try ($0.text(0), $0.text(1)) }
+            guard let (question, body) = rows.first else { throw LedgerError.conflict }
+            guard !body.isEmpty else { return nil }
+            let decoder = JSONDecoder()
+            let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
+            let answer = try decoder.decode(Answer.self, from: Data(body.utf8))
+            guard case .saved(let saved) = answer else { throw SpendingError.overflow }
+            let checkpoint = try checkedCheckpoint(saved.checkpoint)
+            let purchases = try database.rows("""
+                SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
+                       r.code, r.scale, r.paid_day
+                FROM json_each(?1) a JOIN revisions r ON r.seq = a.value
+                JOIN lines l ON l.revision = r.seq
+                WHERE r.seq <= ?2 AND NOT EXISTS (
+                    SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?2)
+                ORDER BY a.key
+                """, [try Self.json(saved.revisions), .integer(checkpoint.revision)], read: Self.purchase)
+            let drafts = try database.rows("""
+                SELECT r.draft, r.operation_id FROM json_each(?) a
+                JOIN receipts r ON r.operation_id = a.value ORDER BY a.key
+                """, [try Self.json(saved.pendingIDs)]) { try Self.decodeSource($0.text(0), id: $0.id(1)) }
+            guard purchases.map(\.revision) == saved.revisions,
+                  Set(purchases.map(\.id)).count == purchases.count,
+                  drafts.map(\.id) == saved.pendingIDs, try purchases.subtotals() == saved.totals
+            else { throw LedgerError.damaged }
+            return SpendingReport(query: query, checkpoint: checkpoint, purchases: purchases, totals: saved.totals,
+                                  pending: drafts, missing: saved.missing, unfinishedCount: saved.unfinishedCount,
+                                  isHistorical: true, priceCards: saved.priceCards)
         }
     }
 
@@ -81,7 +159,7 @@ extension LedgerStore {
 
     /// Pending changes can affect both their proposed scope and the scope
     /// of the revision under review. Never count a draft as confirmed money.
-    private func outstanding(in scope: SpendingQuery) throws -> Outstanding {
+    private func outstanding(in scope: SpendingQuery, excluding question: UUID?) throws -> Outstanding {
         let selected = scope.namedItems.map { Set($0.map(ItemName.identity)) }
         func matches(_ name: String, _ day: String) -> Bool {
             scope.includes(day: day) && (selected?.contains(ItemName.identity(name)) ?? true)
@@ -119,9 +197,11 @@ extension LedgerStore {
                 work.names.insert(ItemName.identity(name))
             }
         }
-        for day in try database.strings("""
-            SELECT json_extract(input,'$.day') FROM chat_messages WHERE state IN ('received','processing','review')
-            """) where scope.includes(day: day) { work.unknown += 1 }
+        let days = try database.rows("""
+            SELECT json_extract(input,'$.day') FROM chat_messages
+            WHERE state IN ('received','processing','review') AND id IS NOT ?
+            """, [question.map(SQLValue.id) ?? .null]) { try $0.text(0) }
+        for day in days where scope.includes(day: day) { work.unknown += 1 }
         return work
     }
 

@@ -89,7 +89,7 @@ struct SpendingQuery: Codable, Equatable, Sendable {
     }
 }
 
-struct SpendingCheckpoint: Equatable, Sendable {
+struct SpendingCheckpoint: Codable, Equatable, Sendable {
     let storeToken: String
     let revision: Int64
     let operationID: UUID?
