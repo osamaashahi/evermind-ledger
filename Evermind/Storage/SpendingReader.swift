@@ -22,8 +22,18 @@ extension LedgerStore {
     func spending(_ request: SpendingQuery, through cutoff: SpendingCheckpoint? = nil) throws -> SpendingReport {
         let scope = try request.validated()
         return try database.transaction(write: false) {
-            try report(scope, through: cutoff)
+            try reports(scope, through: cutoff)
         }
+    }
+
+    /// Both sides share a transaction, so an edit can never land between them.
+    private func reports(_ query: SpendingQuery, through cutoff: SpendingCheckpoint? = nil,
+                         excluding question: UUID? = nil) throws -> SpendingReport {
+        var result = try report(query, through: cutoff, excluding: question)
+        if let other = query.against {
+            result.reference = .report(try report(other.query, through: cutoff, excluding: question))
+        }
+        return result
     }
 
     /// Called in the caller's transaction. Don't count the question itself
@@ -39,12 +49,13 @@ extension LedgerStore {
             scope.until.map(SQLValue.text) ?? .null,
             try alternatives.map(Self.json) ?? .null
         ], read: Self.purchase)
-        let totals = try matches.subtotals()
+        let selected = scope.contributions(matches)
+        let totals = try selected.subtotals()
         let work = try cutoff == nil ? outstanding(in: scope, excluding: question) : Outstanding()
         var covered = Set(matches.map { ItemName.identity($0.item) })
         covered.formUnion(work.names)
         let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
-        return SpendingReport(query: scope, checkpoint: checkpoint, purchases: matches, totals: totals,
+        return SpendingReport(query: scope, checkpoint: checkpoint, purchases: selected, totals: totals,
                               pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
                               isHistorical: cutoff != nil, priceCards: work.cards)
     }
@@ -60,22 +71,39 @@ extension LedgerStore {
         let missing: [String]
         let priceCards: [String]
         let unfinishedCount: Int
+
+        init(_ report: SpendingReport) {
+            checkpoint = report.checkpoint
+            revisions = report.purchases.map(\.revision)
+            totals = report.totals
+            pendingIDs = report.pending.map(\.id)
+            missing = report.missing
+            priceCards = report.priceCards
+            unfinishedCount = report.unfinishedCount
+        }
     }
 
     private enum Answer: Codable {
         case saved(SavedAnswer)
+        case comparison(SavedAnswer, SavedAnswer)
+        case clarification
         case overflow
     }
 
     func saveAnswer(to id: UUID, query: SpendingQuery) throws {
-        let scope = try query.validated()
+        let scope = query == .clarification ? query : try query.validated()
         let answer: Answer
         do {
-            let result = try report(scope, excluding: id)
-            answer = .saved(SavedAnswer(checkpoint: result.checkpoint,
-                                        revisions: result.purchases.map(\.revision), totals: result.totals,
-                                        pendingIDs: result.pending.map(\.id), missing: result.missing,
-                                        priceCards: result.priceCards, unfinishedCount: result.unfinishedCount))
+            if scope.metric == .clarify {
+                answer = .clarification
+            } else {
+                let result = try reports(scope, excluding: id)
+                if let other = result.comparison {
+                    answer = .comparison(SavedAnswer(result), SavedAnswer(other))
+                } else {
+                    answer = .saved(SavedAnswer(result))
+                }
+            }
         } catch SpendingError.overflow {
             answer = .overflow
         }
@@ -96,29 +124,48 @@ extension LedgerStore {
             let decoder = JSONDecoder()
             let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
             let answer = try decoder.decode(Answer.self, from: Data(body.utf8))
-            guard case .saved(let saved) = answer else { throw SpendingError.overflow }
-            let checkpoint = try checkedCheckpoint(saved.checkpoint)
-            let purchases = try database.rows("""
-                SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-                       r.code, r.scale, r.paid_day
-                FROM json_each(?1) a JOIN revisions r ON r.seq = a.value
-                JOIN lines l ON l.revision = r.seq
-                WHERE r.seq <= ?2 AND NOT EXISTS (
-                    SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?2)
-                ORDER BY a.key
-                """, [try Self.json(saved.revisions), .integer(checkpoint.revision)], read: Self.purchase)
-            let drafts = try database.rows("""
-                SELECT r.draft, r.operation_id FROM json_each(?) a
-                JOIN receipts r ON r.operation_id = a.value ORDER BY a.key
-                """, [try Self.json(saved.pendingIDs)]) { try Self.decodeSource($0.text(0), id: $0.id(1)) }
-            guard purchases.map(\.revision) == saved.revisions,
-                  Set(purchases.map(\.id)).count == purchases.count,
-                  drafts.map(\.id) == saved.pendingIDs, try purchases.subtotals() == saved.totals
-            else { throw LedgerError.damaged }
-            return SpendingReport(query: query, checkpoint: checkpoint, purchases: purchases, totals: saved.totals,
-                                  pending: drafts, missing: saved.missing, unfinishedCount: saved.unfinishedCount,
-                                  isHistorical: true, priceCards: saved.priceCards)
+            switch answer {
+            case .overflow: throw SpendingError.overflow
+            case .clarification:
+                guard query == .clarification else { throw LedgerError.damaged }
+                return nil
+            case .saved(let saved):
+                guard query.against == nil, query.metric != .compare, query.metric != .clarify else {
+                    throw LedgerError.damaged
+                }
+                return try restore(saved, for: query)
+            case .comparison(let first, let second):
+                guard query.metric == .compare, let other = query.against, first.checkpoint == second.checkpoint
+                else { throw LedgerError.damaged }
+                var result = try restore(first, for: query)
+                result.reference = .report(try restore(second, for: other.query))
+                return result
+            }
         }
+    }
+
+    private func restore(_ saved: SavedAnswer, for query: SpendingQuery) throws -> SpendingReport {
+        let checkpoint = try checkedCheckpoint(saved.checkpoint)
+        let purchases = try database.rows("""
+            SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
+                   r.code, r.scale, r.paid_day
+            FROM json_each(?1) a JOIN revisions r ON r.seq = a.value
+            JOIN lines l ON l.revision = r.seq
+            WHERE r.seq <= ?2 AND NOT EXISTS (
+                SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?2)
+            ORDER BY a.key
+            """, [try Self.json(saved.revisions), .integer(checkpoint.revision)], read: Self.purchase)
+        let drafts = try database.rows("""
+            SELECT r.draft, r.operation_id FROM json_each(?) a
+            JOIN receipts r ON r.operation_id = a.value ORDER BY a.key
+            """, [try Self.json(saved.pendingIDs)]) { try Self.decodeSource($0.text(0), id: $0.id(1)) }
+        guard purchases.map(\.revision) == saved.revisions,
+              Set(purchases.map(\.id)).count == purchases.count,
+              drafts.map(\.id) == saved.pendingIDs, try purchases.subtotals() == saved.totals
+        else { throw LedgerError.damaged }
+        return SpendingReport(query: query, checkpoint: checkpoint, purchases: purchases, totals: saved.totals,
+                              pending: drafts, missing: saved.missing, unfinishedCount: saved.unfinishedCount,
+                              isHistorical: true, priceCards: saved.priceCards)
     }
 
     // A successor outside the selected dates or with a different label still
@@ -127,12 +174,13 @@ extension LedgerStore {
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
                r.code, r.scale, r.paid_day
         FROM revisions r JOIN lines l ON l.revision = r.seq
+        JOIN receipts origin ON origin.operation_id = r.payment_id
         WHERE r.seq <= ?1
           AND NOT EXISTS (SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?1)
           AND (?2 IS NULL OR r.paid_day >= ?2)
           AND (?3 IS NULL OR r.paid_day < ?3)
           AND (?4 IS NULL OR l.item_key IN (SELECT value FROM json_each(?4)))
-        ORDER BY r.paid_day DESC, r.seq DESC
+        ORDER BY r.paid_day DESC, origin.rowid DESC
         """
 
     private func checkedCheckpoint(_ cutoff: SpendingCheckpoint?) throws -> SpendingCheckpoint {

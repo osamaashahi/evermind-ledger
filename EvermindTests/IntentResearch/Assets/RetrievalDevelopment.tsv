@@ -1,0 +1,249 @@
+d01	how much did i pay yesterday	total	*	yesterday	-	-
+d01	and today?	total	*	today	-	-
+d01	Just coffee today please	total	coffee	today	-	-
+d01	what about tea instead?	total	tea	today	-	-
+d02	How much did I spend on milk and bread?	total	milk,bread	*	-	-
+d02	This week only	total	milk,bread	thisWeek	-	-
+d02	Same two things last week?	total	milk,bread	lastWeek	-	-
+d02	How much did I pay for eggs this month?	total	eggs	thisMonth	-	-
+d03	What's my total for this month?	total	*	thisMonth	-	-
+d03	And for last month	total	*	lastMonth	-	-
+d03	Compare this month with last month	compare	*	thisMonth	*	lastMonth
+d04	Can you tell me how much I spent on fuel last week?	total	fuel	lastWeek	-	-
+d04	Include parking too	total	fuel,parking	lastWeek	-	-
+d04	Actually just parking	total	parking	lastWeek	-	-
+d04	Show me my parking expenses for this year	list	parking	thisYear	-	-
+d05	total spent on coffee	total	coffee	*	-	-
+d05	make that coffee and tea	total	coffee,tea	*	-	-
+d05	How much were coffee and tea together yesterday?	total	coffee,tea	yesterday	-	-
+d05	what did i spend on lunch today	total	lunch	today	-	-
+d06	What did I spend this week?	total	*	thisWeek	-	-
+d06	Just on lunch	total	lunch	thisWeek	-	-
+d06	And how much was dinner this week?	total	dinner	thisWeek	-	-
+d06	How much did lunch and dinner add up to this week?	total	lunch,dinner	thisWeek	-	-
+d07	How much have I spent so far this year?	total	*	thisYear	-	-
+d07	How much of that was rent?	total	rent	thisYear	-	-
+d07	What did rent come to last month?	total	rent	lastMonth	-	-
+d08	What was my total spend on the bus last month?	total	bus	lastMonth	-	-
+d08	And the train?	total	train	lastMonth	-	-
+d08	Give me the total for bus and train this month	total	bus,train	thisMonth	-	-
+d08	How much did I spend on parking yesterday?	total	parking	yesterday	-	-
+d09	Total for today please	total	*	today	-	-
+d09	how much went on apples across all dates?	total	apples	*	-	-
+d09	Only yesterday	total	apples	yesterday	-	-
+d09	Show the individual payments for apples yesterday	list	apples	yesterday	-	-
+d10	Did I spend much on yogurt?	clarify	-	-	-	-
+d10	How much did I spend on yogurt over the last 7 days?	total	yogurt	last7	-	-
+d10	same period but for milk powder	total	milk powder	last7	-	-
+d10	What did milk powder cost me this month in total?	total	milk powder	thisMonth	-	-
+d11	What's my spending over the past seven days?	total	*	last7	-	-
+d11	show only the last 7 days of coffee spending	total	coffee	last7	-	-
+d11	How much have I spent on coffee all time?	total	coffee	*	-	-
+d11	And just this year?	total	coffee	thisYear	-	-
+d12	How much did i pay for milk powder yesterday	total	milk powder	yesterday	-	-
+d12	what about regular milk?	clarify	-	-	-	-
+d12	How much did I pay for milk yesterday?	total	milk	yesterday	-	-
+d12	Milk and milk powder together yesterday?	total	milk,milk powder	yesterday	-	-
+d13	Can I get a total for bread, milk and eggs this week?	total	bread,milk,eggs	thisWeek	-	-
+d13	Leave out the eggs	total	bread,milk	thisWeek	-	-
+d13	Just the bread then	total	bread	thisWeek	-	-
+d13	How much have I spent on bread this year?	total	bread	thisYear	-	-
+d14	How much did I spend today on lunch?	total	lunch	today	-	-
+d14	How about yesterday on lunch?	total	lunch	yesterday	-	-
+d14	Give me my total expenses for yesterday	total	*	yesterday	-	-
+d15	How many times did I buy coffee this week?	count	coffee	thisWeek	-	-
+d15	and last week?	count	coffee	lastWeek	-	-
+d15	how many times this month instead?	count	coffee	thisMonth	-	-
+d15	How much did I pay for coffee this month altogether?	total	coffee	thisMonth	-	-
+d16	Count my expenses today	count	*	today	-	-
+d16	What about yesterday?	count	*	yesterday	-	-
+d16	how many lunch entries yesterday	count	lunch	yesterday	-	-
+d16	how many times have I paid for lunch this week	count	lunch	thisWeek	-	-
+d17	How often have I paid for parking this month?	count	parking	thisMonth	-	-
+d17	I mean last month	count	parking	lastMonth	-	-
+d17	Can you list those?	list	parking	lastMonth	-	-
+d18	how many times did i get eggs?	count	eggs	*	-	-
+d18	only count this year	count	eggs	thisYear	-	-
+d18	How many purchases of eggs did I make in the past 7 days?	count	eggs	last7	-	-
+d18	What was the total for those?	total	eggs	last7	-	-
+d19	How many train payments are there this week?	count	train	thisWeek	-	-
+d19	And for the bus?	count	bus	thisWeek	-	-
+d19	count bus and train expenses this week	count	bus,train	thisWeek	-	-
+d19	What's the average of those payments?	average	bus,train	thisWeek	-	-
+d20	Number of purchases last week?	count	*	lastWeek	-	-
+d20	how many were for dinner?	count	dinner	lastWeek	-	-
+d20	How many times did I pay for dinner yesterday?	count	dinner	yesterday	-	-
+d20	list yesterday's dinner payments	list	dinner	yesterday	-	-
+d21	Can you count my fuel payments this year?	count	fuel	thisYear	-	-
+d21	For this month instead	count	fuel	thisMonth	-	-
+d21	Which of those was the largest?	largest	fuel	thisMonth	-	-
+d21	And the smallest?	smallest	fuel	thisMonth	-	-
+d22	How many coffee purchases have I logged?	count	coffee	*	-	-
+d22	Do the same for tea	count	tea	*	-	-
+d22	Count all my expenses this month	count	*	thisMonth	-	-
+d22	What have I paid in total this month?	total	*	thisMonth	-	-
+d23	What was my last purchase?	latest	*	*	-	-
+d23	and the one before that?	clarify	-	-	-	-
+d23	Show my first purchase this month	first	*	thisMonth	-	-
+d23	Now the latest one this month	latest	*	thisMonth	-	-
+d24	When did I last pay rent?	latest	rent	*	-	-
+d24	How much was my last rent payment this year?	latest	rent	thisYear	-	-
+d24	what was the first one this year?	first	rent	thisYear	-	-
+d25	What did I pay for coffee last time?	latest	coffee	*	-	-
+d25	What about the first time I bought coffee?	first	coffee	*	-	-
+d25	When did I first pay for tea?	first	tea	*	-	-
+d25	And most recently?	latest	tea	*	-	-
+d26	Show me the last thing I paid for yesterday	latest	*	yesterday	-	-
+d26	What was my first expense yesterday?	first	*	yesterday	-	-
+d26	And my first one today?	first	*	today	-	-
+d26	Show me all of today's expenses	list	*	today	-	-
+d27	Last payment for milk powder?	latest	milk powder	*	-	-
+d27	What was my latest purchase of milk?	latest	milk	*	-	-
+d27	just this week please	latest	milk	thisWeek	-	-
+d27	When did I buy milk for the first time this week?	first	milk	thisWeek	-	-
+d28	What's the most recent expense in my ledger?	latest	*	*	-	-
+d28	the earliest one?	first	*	*	-	-
+d28	Show the first payment I made last week	first	*	lastWeek	-	-
+d28	how much was my last expense last week	latest	*	lastWeek	-	-
+d29	When did I last buy fuel?	latest	fuel	*	-	-
+d29	What was the last fuel payment last month?	latest	fuel	lastMonth	-	-
+d29	what about the most recent one this month?	latest	fuel	thisMonth	-	-
+d30	Find my earliest train payment this year	first	train	thisYear	-	-
+d30	And my earliest bus payment?	first	bus	thisYear	-	-
+d30	What's the last bus expense I recorded this year?	latest	bus	thisYear	-	-
+d30	When was my last payment for parking?	latest	parking	*	-	-
+d31	What was my biggest expense today?	largest	*	today	-	-
+d31	smallest one today?	smallest	*	today	-	-
+d31	And the biggest one yesterday	largest	*	yesterday	-	-
+d31	What was the smallest payment yesterday?	smallest	*	yesterday	-	-
+d32	What's the most I've paid for dinner this month?	largest	dinner	thisMonth	-	-
+d32	And the least?	smallest	dinner	thisMonth	-	-
+d32	which dinner was the most expensive last month?	largest	dinner	lastMonth	-	-
+d32	How much did I spend on dinner last month in total?	total	dinner	lastMonth	-	-
+d33	Show me my largest expense of the year	largest	*	thisYear	-	-
+d33	How about just this month?	largest	*	thisMonth	-	-
+d33	What was my cheapest purchase this month?	smallest	*	thisMonth	-	-
+d33	Only show the smallest coffee payment this month	smallest	coffee	thisMonth	-	-
+d34	Highest payment for fuel?	largest	fuel	*	-	-
+d34	lowest?	smallest	fuel	*	-	-
+d34	What's the average fuel payment?	average	fuel	*	-	-
+d34	What was my biggest fuel purchase over the last seven days?	largest	fuel	last7	-	-
+d35	What's my smallest recorded expense?	smallest	*	*	-	-
+d35	And my largest?	largest	*	*	-	-
+d35	Restrict that to last week	largest	*	lastWeek	-	-
+d35	Which purchase cost me the most this week?	largest	*	thisWeek	-	-
+d36	What was my priciest lunch this week?	largest	lunch	thisWeek	-	-
+d36	Show me the cheapest lunch this week	smallest	lunch	thisWeek	-	-
+d36	How about the cheapest dinner this week?	smallest	dinner	thisWeek	-	-
+d37	Show me everything I spent money on today	list	*	today	-	-
+d37	and yesterday's list?	list	*	yesterday	-	-
+d37	show me just the coffee entries	list	coffee	yesterday	-	-
+d37	What's the total for those?	total	coffee	yesterday	-	-
+d38	List my payments for tea	list	tea	*	-	-
+d38	just the ones from this month	list	tea	thisMonth	-	-
+d38	Show me coffee and tea purchases this month	list	coffee,tea	thisMonth	-	-
+d38	How many of those are there?	count	coffee,tea	thisMonth	-	-
+d39	Can I see all my purchases last week?	list	*	lastWeek	-	-
+d39	Same for this week	list	*	thisWeek	-	-
+d39	Show me each lunch and dinner expense this week	list	lunch,dinner	thisWeek	-	-
+d39	What was the total for lunch and dinner this week?	total	lunch,dinner	thisWeek	-	-
+d40	Pull up my fuel expenses for this year	list	fuel	thisYear	-	-
+d40	Just last month please	list	fuel	lastMonth	-	-
+d40	Now show me every parking payment from last month	list	parking	lastMonth	-	-
+d40	what did all that add up to	total	parking	lastMonth	-	-
+d41	Show me my spending history for the past 7 days	list	*	last7	-	-
+d41	What was the biggest of those purchases?	largest	*	last7	-	-
+d41	List the payments I made for bread yesterday	list	bread	yesterday	-	-
+d41	Include milk too	list	bread,milk	yesterday	-	-
+d42	Can you show my expenses for train and bus this month?	list	train,bus	thisMonth	-	-
+d42	only train please	list	train	thisMonth	-	-
+d42	take me through my purchases yesterday	list	*	yesterday	-	-
+d42	How much did I pay for train yesterday?	total	train	yesterday	-	-
+d43	What's my average coffee purchase?	average	coffee	*	-	-
+d43	Just for this year	average	coffee	thisYear	-	-
+d43	how about last month instead	average	coffee	lastMonth	-	-
+d43	how much did I spend on coffee last month in total?	total	coffee	lastMonth	-	-
+d44	How much do I pay for lunch on average?	average	lunch	*	-	-
+d44	And for dinner?	average	dinner	*	-	-
+d44	Average cost per dinner this week?	average	dinner	thisWeek	-	-
+d44	what about the week before that?	average	dinner	lastWeek	-	-
+d45	What was the average amount I paid per purchase yesterday?	average	*	yesterday	-	-
+d45	average for today?	average	*	today	-	-
+d45	How many purchases is that based on?	count	*	today	-	-
+d45	list those entries	list	*	today	-	-
+d46	What's the average amount of my train payments this month?	average	train	thisMonth	-	-
+d46	Now bus, same month	average	bus	thisMonth	-	-
+d46	What was my average bus payment last month?	average	bus	lastMonth	-	-
+d46	What was the highest of those?	largest	bus	lastMonth	-	-
+d47	Can you work out the average payment for fuel last week?	average	fuel	lastWeek	-	-
+d47	How much was it this week on average?	average	fuel	thisWeek	-	-
+d47	What was my average fuel expense in the last 7 days?	average	fuel	last7	-	-
+d48	Did I pay rent this month?	exists	rent	thisMonth	-	-
+d48	and last month?	exists	rent	lastMonth	-	-
+d48	How much did I pay for rent last month?	total	rent	lastMonth	-	-
+d48	this month too?	total	rent	thisMonth	-	-
+d49	Have I bought eggs today?	exists	eggs	today	-	-
+d49	What about bread today?	exists	bread	today	-	-
+d49	Did I buy milk powder yesterday?	exists	milk powder	yesterday	-	-
+d49	And milk?	exists	milk	yesterday	-	-
+d50	Did I spend anything on parking this week?	exists	parking	thisWeek	-	-
+d50	at all last week?	exists	parking	lastWeek	-	-
+d50	How many times last week?	count	parking	lastWeek	-	-
+d50	How much did that come to?	total	parking	lastWeek	-	-
+d51	Have I logged any expenses today?	exists	*	today	-	-
+d51	Did I spend any money yesterday?	exists	*	yesterday	-	-
+d51	What did I buy yesterday?	list	*	yesterday	-	-
+d51	What was my last purchase yesterday?	latest	*	yesterday	-	-
+d52	Any coffee purchases this morning?	clarify	-	-	-	-
+d52	Have I bought coffee today?	exists	coffee	today	-	-
+d52	Or tea today?	exists	tea	today	-	-
+d52	Did I buy yogurt in the last seven days?	exists	yogurt	last7	-	-
+d53	Compare today's spending to yesterday's	compare	*	today	*	yesterday
+d53	Compare coffee today vs yesterday	compare	coffee	today	coffee	yesterday
+d53	How much did I spend on tea yesterday?	total	tea	yesterday	-	-
+d53	Compare that with today	compare	tea	yesterday	tea	today
+d54	How much have I spent this month?	total	*	thisMonth	-	-
+d54	How does that compare to last month?	compare	*	thisMonth	*	lastMonth
+d54	Compare my spending this year to my salary	clarify	-	-	-	-
+d54	What did I spend on lunch vs dinner this month?	compare	lunch	thisMonth	dinner	thisMonth
+d55	Did I spend more on tea or coffee this week?	compare	tea	thisWeek	coffee	thisWeek
+d55	Compare my spending on coffee and tea this month	compare	coffee	thisMonth	tea	thisMonth
+d55	How much have I spent on bus and train combined this month?	total	bus,train	thisMonth	-	-
+d55	Compare that total to last month	compare	bus,train	thisMonth	bus,train	lastMonth
+d56	This week vs last week, how much did I spend?	compare	*	thisWeek	*	lastWeek
+d56	How much did I pay for fuel this week?	total	fuel	thisWeek	-	-
+d56	compare it with last week	compare	fuel	thisWeek	fuel	lastWeek
+d56	What did I spend on fuel vs parking this year?	compare	fuel	thisYear	parking	thisYear
+d57	How much more did I spend today than yesterday?	compare	*	today	*	yesterday
+d57	Compare spending on milk with spending on milk powder last week	compare	milk	lastWeek	milk powder	lastWeek
+d57	What did I pay for bread yesterday?	total	bread	yesterday	-	-
+d57	compare that with eggs yesterday	compare	bread	yesterday	eggs	yesterday
+d58	compare bus vs train	compare	bus	*	train	*
+d58	How does my rent this month compare with last month?	compare	rent	thisMonth	rent	lastMonth
+d58	How much was dinner this week in total?	total	dinner	thisWeek	-	-
+d58	vs last week?	compare	dinner	thisWeek	dinner	lastWeek
+d59	Did I pay more for lunch this week than last week?	compare	lunch	thisWeek	lunch	lastWeek
+d59	Parking vs fuel last month	compare	parking	lastMonth	fuel	lastMonth
+d59	How much did I spend on tea and coffee together today?	total	tea,coffee	today	-	-
+d59	How does that compare with yesterday?	compare	tea,coffee	today	tea,coffee	yesterday
+d60	And the same for me?	clarify	-	-	-	-
+d60	What about the other one?	clarify	-	-	-	-
+d60	Can you compare that with last week?	clarify	-	-	-	-
+d60	How much did I spend on coffee or tea or maybe both?	clarify	-	-	-	-
+d61	What did Sam pay for lunch today?	clarify	-	-	-	-
+d61	How much did we each spend on dinner?	clarify	-	-	-	-
+d61	Did anyone pay me back for dinner last night?	clarify	-	-	-	-
+d61	What was my share of the rent this month?	clarify	-	-	-	-
+d62	How much did I spend at the cafe by work?	clarify	-	-	-	-
+d62	Which shop charged me the most for coffee?	clarify	-	-	-	-
+d62	How much did I pay for milk at the corner store?	clarify	-	-	-	-
+d62	Show my bus payments made by card this month	clarify	-	-	-	-
+d63	How much did I spend on lunch before the trip?	clarify	-	-	-	-
+d63	how much on coffee since payday?	clarify	-	-	-	-
+d63	How much did I pay for parking after 6 pm yesterday?	clarify	-	-	-	-
+d63	How much did I spend last spring?	clarify	-	-	-	-
+d64	What will I spend on fuel tomorrow?	clarify	-	-	-	-
+d64	Can I afford lunch today?	clarify	-	-	-	-
+d64	How much of my budget is left this month?	clarify	-	-	-	-
+d64	Are eggs getting cheaper per dozen?	clarify	-	-	-	-
+d64	How much tax did I pay on my purchases?	clarify	-	-	-	-

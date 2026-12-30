@@ -49,32 +49,59 @@ struct SpendingQuery: Codable, Equatable, Sendable {
         case named([String])
     }
 
+    enum Metric: String, Codable, Sendable {
+        case total, count, latest, first, largest, smallest, list, average, exists, compare, clarify
+    }
+
+    struct Scope: Equatable, Codable, Sendable {
+        let items: Selection
+        let from: String?
+        let until: String?
+
+        var query: SpendingQuery { SpendingQuery(items: items, from: from, until: until) }
+    }
+
     let items: Selection
     let from: String?
     let until: String?
+    // Before conversational retrieval, a saved scope always meant a total.
+    private let operation: Metric?
+    let against: Scope?
+    var metric: Metric { operation ?? .total }
+    var scope: Scope { Scope(items: items, from: from, until: until) }
 
     /// Civil dates, inclusive lower bound and exclusive upper bound.
-    init(items: Selection, from: String? = nil, until: String? = nil) {
+    init(items: Selection, from: String? = nil, until: String? = nil,
+         metric: Metric = .total, against: Scope? = nil) {
         self.items = items
         self.from = from
         self.until = until
+        self.operation = metric == .total ? nil : metric
+        self.against = against
     }
 
+    // A clarification is a read-only chat turn with no executable scope.
+    static let clarification = SpendingQuery(items: .named([]), metric: .clarify)
+
     func validated() throws -> SpendingQuery {
+        guard metric != .clarify, (metric == .compare) == (against != nil) else { throw SpendingError.emptySelection }
+        let other = try against?.query.validated().scope
         for day in [from, until].compactMap({ $0 }) {
             guard PurchaseDay.date(day, zone: .gmt) != nil else { throw SpendingError.invalidRange }
         }
         if let from, let until, from >= until { throw SpendingError.invalidRange }
+        let selection: Selection
         switch items {
         case .all:
-            return self
+            selection = .all
         case .named(let names):
             let labels = names.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             guard !labels.isEmpty, labels.allSatisfy({
                 !$0.isEmpty && !$0.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
             }) else { throw SpendingError.emptySelection }
-            return SpendingQuery(items: .named(ItemName.unique(labels)), from: from, until: until)
+            selection = .named(ItemName.unique(labels))
         }
+        return SpendingQuery(items: selection, from: from, until: until, metric: metric, against: other)
     }
 
     var namedItems: [String]? {
@@ -106,6 +133,12 @@ struct SpendingReport: Equatable, Sendable {
     let isHistorical: Bool
 
     var priceCards: [String] = []
+    indirect enum Reference: Equatable, Sendable { case report(SpendingReport) }
+    var reference: Reference?
+    var comparison: SpendingReport? {
+        guard case .report(let other) = reference else { return nil }
+        return other
+    }
 
     var isComplete: Bool { priceCards.isEmpty && pending.isEmpty && missing.isEmpty && unfinishedCount == 0 }
 }
@@ -154,7 +187,7 @@ struct SpendingFilter: Equatable {
     /// Chat questions supply all dates or a fixed half-open interval. Never
     /// turn an incomplete interval or an empty named selection into "all".
     init?(question: SpendingQuery) {
-        guard let scope = try? question.validated() else { return nil }
+        guard let scope = try? question.validated().scope.query else { return nil }
         self.init()
         selection = scope.items
         if scope.from == nil && scope.until == nil { return }
