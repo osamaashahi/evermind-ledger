@@ -24,6 +24,16 @@ enum InterpretationError: LocalizedError {
 
 struct SystemExpenseInterpreter: ExpenseInterpreter {
     func interpret(_ input: ChatInput) async throws -> [ChatEntry] {
+        let proposal = try await Self.propose(input)
+        guard proposal.intent == "purchase" else { throw InterpretationError.review }
+        // Compute source positions locally. Models can miscount Unicode bytes
+        // or point both occurrences of a repeated price at the first one.
+        return try VerifiedPurchase.bind(proposal.items, to: input)
+    }
+
+    /// Untrusted output, before verification. This boundary also lets the
+    /// evaluation suite measure the exact shipping prompt without copying it.
+    static func propose(_ input: ChatInput) async throws -> (intent: String, items: [(String, String?)]) {
         try Task.checkCancellation()
         #if canImport(FoundationModels) && (os(iOS) || os(macOS)) && !targetEnvironment(simulator)
         guard #available(iOS 26, macOS 26, *),
@@ -46,12 +56,9 @@ struct SystemExpenseInterpreter: ExpenseInterpreter {
             options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 256)
         ).content
         try Task.checkCancellation()
-        guard proposal.intent == "purchase" else { throw InterpretationError.review }
-        // Compute source positions locally. Models can miscount Unicode bytes
-        // or point both occurrences of a repeated price at the first one.
-        return try VerifiedPurchase.bind(proposal.items.map {
+        return (proposal.intent, proposal.items.map {
             ($0.item, $0.amount.isEmpty ? nil : $0.amount)
-        }, to: input)
+        })
         #else
         throw InterpretationError.unavailable
         #endif
