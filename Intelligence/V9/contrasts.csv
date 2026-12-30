@@ -1,0 +1,881 @@
+id,label,event,ready,item,paid,bill,reason,text
+V9S0001,purchase,1,0,jacket,,,missing_price,I bought the jacket 14 weeks ago.
+V9S0002,purchase,1,0,smoked salmon bagel,,,missing_price,I bought the smoked salmon bagel 4 days ago.
+V9S0003,purchase,1,0,dinner,,,missing_price,I bought the dinner 6 years ago.
+V9S0004,purchase,1,0,lawn mowing,,,missing_price,I bought the lawn mowing 12 days ago.
+V9S0005,purchase,1,0,house key,,,missing_price,I bought the house key 8 months ago.
+V9S0006,purchase,1,0,yoga mat,,,missing_price,I bought the yoga mat 12 hours ago.
+V9S0007,purchase,1,0,vintage wedding dress,,,missing_price,I bought the vintage wedding dress 2 minutes ago.
+V9S0008,purchase,1,0,maple syrup,,,missing_price,I bought the maple syrup 14 hours ago.
+V9S0009,purchase,1,0,driving lesson,,,missing_price,I bought the driving lesson 13 days ago.
+V9S0010,purchase,1,0,free range eggs,,,missing_price,I bought the free range eggs 5 days ago.
+V9S0011,purchase,1,0,escape room booking,,,missing_price,I bought the escape room booking 15 weeks ago.
+V9S0012,purchase,1,0,hotel room,,,missing_price,I bought the hotel room 7 months ago.
+V9S0013,purchase,1,0,priority boarding,,,missing_price,I bought the priority boarding 2 minutes ago.
+V9S0014,purchase,1,0,yoga class,,,missing_price,I bought the yoga class 13 weeks ago.
+V9S0015,purchase,1,0,brake pad replacement,,,missing_price,I bought the brake pad replacement 8 months ago.
+V9S0016,purchase,1,0,baseball cards,,,missing_price,I bought the baseball cards 3 minutes ago.
+V9S0017,purchase,1,0,swim goggles,,,missing_price,I bought the swim goggles 13 years ago.
+V9S0018,purchase,1,0,travel plug adapter,,,missing_price,I bought the travel plug adapter 15 minutes ago.
+V9S0019,purchase,1,0,crystal wine glasses,,,missing_price,I bought the crystal wine glasses 3 months ago.
+V9S0020,purchase,1,0,bar cart,,,missing_price,I bought the bar cart 14 months ago.
+V9S0021,purchase,1,0,Lunch,,,missing_price,got my Lunch just over 2 months back
+V9S0022,purchase,1,0,dry cleaning,,,missing_price,got my dry cleaning just over 12 months back
+V9S0023,purchase,1,0,graphics tablet,,,missing_price,got my graphics tablet just over 3 years back
+V9S0024,purchase,1,0,leather belt,,,missing_price,got my leather belt just over 11 hours back
+V9S0025,purchase,1,0,luggage storage,,,missing_price,got my luggage storage just over 7 years back
+V9S0026,purchase,1,0,wine,,,missing_price,got my wine just over 11 hours back
+V9S0027,purchase,1,0,full length mirror,,,missing_price,got my full length mirror just over 12 weeks back
+V9S0028,purchase,1,0,season ski pass,,,missing_price,got my season ski pass just over 8 hours back
+V9S0029,purchase,1,0,retractable leash,,,missing_price,got my retractable leash just over 11 days back
+V9S0030,purchase,1,0,calligraphy pens,,,missing_price,got my calligraphy pens just over 9 days back
+V9S0031,purchase,1,0,orthopedic insoles,,,missing_price,got my orthopedic insoles just over 11 minutes back
+V9S0032,purchase,1,0,music subscription,,,missing_price,got my music subscription just over 13 hours back
+V9S0033,purchase,1,0,miso paste,,,missing_price,got my miso paste just over 15 hours back
+V9S0034,purchase,1,0,dim sum,,,missing_price,got my dim sum just over 8 hours back
+V9S0035,purchase,1,0,anti slip clogs,,,missing_price,got my anti slip clogs just over 10 months back
+V9S0036,purchase,1,0,violin rosin,,,missing_price,got my violin rosin just over 9 hours back
+V9S0037,purchase,1,0,dog grooming,,,missing_price,got my dog grooming just over 3 months back
+V9S0038,purchase,1,0,cotton saree,,,missing_price,got my cotton saree just over 10 minutes back
+V9S0039,purchase,1,0,sunglasses,,,missing_price,got my sunglasses just over 13 weeks back
+V9S0040,purchase,1,0,earrings,,,missing_price,got my earrings just over 13 months back
+V9S0041,purchase,1,0,compressed air duster,,,missing_price,I bought a compressed air duster that lasted 6 hours.
+V9S0042,purchase,1,0,pizza,,,missing_price,I bought a pizza that lasted 10 weeks.
+V9S0043,purchase,1,0,scooter hire,,,missing_price,I bought a scooter hire that lasted 14 weeks.
+V9S0044,purchase,1,0,movie ticket,,,missing_price,I bought a movie ticket that lasted 5 days.
+V9S0045,purchase,1,0,Café de Flore,,,missing_price,I bought a Café de Flore that lasted 7 months.
+V9S0046,purchase,1,0,lock replacement,,,missing_price,I bought a lock replacement that lasted 7 weeks.
+V9S0047,purchase,1,0,beard trim,,,missing_price,I bought a beard trim that lasted 3 hours.
+V9S0048,purchase,1,0,aged gouda,,,missing_price,I bought a aged gouda that lasted 8 weeks.
+V9S0049,purchase,1,0,tomato ketchup,,,missing_price,I bought a tomato ketchup that lasted 10 months.
+V9S0050,purchase,1,0,rattan chair,,,missing_price,I bought a rattan chair that lasted 14 minutes.
+V9S0051,purchase,1,0,mini fridge,,,missing_price,I bought a mini fridge that lasted 9 months.
+V9S0052,purchase,1,0,car repairs,,,missing_price,I bought a car repairs that lasted 12 minutes.
+V9S0053,purchase,1,0,train ticket to Leeds,,,missing_price,I bought a train ticket to Leeds that lasted 12 days.
+V9S0054,purchase,1,0,electricity,,,missing_price,I bought a electricity that lasted 12 years.
+V9S0055,purchase,1,0,mason jars,,,missing_price,I bought a mason jars that lasted 3 hours.
+V9S0056,purchase,1,0,folding ladder,,,missing_price,I bought a folding ladder that lasted 6 hours.
+V9S0057,purchase,1,0,latte,,,missing_price,I bought a latte that lasted 7 years.
+V9S0058,purchase,1,0,chocolate hazelnut spread,,,missing_price,I bought a chocolate hazelnut spread that lasted 5 hours.
+V9S0059,purchase,1,0,anti slip clogs,,,missing_price,I bought a anti slip clogs that lasted 4 weeks.
+V9S0060,purchase,1,0,zip up hoodie,,,missing_price,I bought a zip up hoodie that lasted 10 days.
+V9S0061,purchase,1,0,lobster roll,,,missing_price,"I already paid for lobster roll, arriving in 2 weeks."
+V9S0062,purchase,1,0,course fee,,,missing_price,"I already paid for course fee, arriving in 13 years."
+V9S0063,purchase,1,0,tent pitch,,,missing_price,"I already paid for tent pitch, arriving in 15 months."
+V9S0064,purchase,1,0,polarized sunglasses,,,missing_price,"I already paid for polarized sunglasses, arriving in 14 hours."
+V9S0065,purchase,1,0,boerewors,,,missing_price,"I already paid for boerewors, arriving in 3 years."
+V9S0066,purchase,1,0,maple syrup,,,missing_price,"I already paid for maple syrup, arriving in 11 hours."
+V9S0067,purchase,1,0,wedding invitations,,,missing_price,"I already paid for wedding invitations, arriving in 15 days."
+V9S0068,purchase,1,0,biodegradable bin bags,,,missing_price,"I already paid for biodegradable bin bags, arriving in 7 hours."
+V9S0069,purchase,1,0,escape room booking,,,missing_price,"I already paid for escape room booking, arriving in 2 months."
+V9S0070,purchase,1,0,grass fed steak,,,missing_price,"I already paid for grass fed steak, arriving in 14 minutes."
+V9S0071,purchase,1,0,scrub pants,,,missing_price,"I already paid for scrub pants, arriving in 3 months."
+V9S0072,purchase,1,0,camera lens cap,,,missing_price,"I already paid for camera lens cap, arriving in 4 weeks."
+V9S0073,purchase,1,0,guitar strings,,,missing_price,"I already paid for guitar strings, arriving in 9 years."
+V9S0074,purchase,1,0,anti slip clogs,,,missing_price,"I already paid for anti slip clogs, arriving in 9 hours."
+V9S0075,purchase,1,0,mesh wifi extender,,,missing_price,"I already paid for mesh wifi extender, arriving in 13 weeks."
+V9S0076,purchase,1,0,digital game download,,,missing_price,"I already paid for digital game download, arriving in 8 hours."
+V9S0077,purchase,1,0,milk,,,missing_price,"I already paid for milk, arriving in 12 minutes."
+V9S0078,purchase,1,0,yoga mat,,,missing_price,"I already paid for yoga mat, arriving in 2 weeks."
+V9S0079,purchase,1,0,rattan chair,,,missing_price,"I already paid for rattan chair, arriving in 14 months."
+V9S0080,purchase,1,0,door mat,,,missing_price,"I already paid for door mat, arriving in 13 weeks."
+V9S0081,purchase,1,0,water bill,,,missing_price,I ordered the water bill and waited 8 months for delivery
+V9S0082,purchase,1,0,fuel,,,missing_price,I ordered the fuel and waited 6 months for delivery
+V9S0083,purchase,1,0,movie rental,,,missing_price,I ordered the movie rental and waited 12 hours for delivery
+V9S0084,purchase,1,0,taxi,,,missing_price,I ordered the taxi and waited 7 weeks for delivery
+V9S0085,purchase,1,0,fresh orange juice,,,missing_price,I ordered the fresh orange juice and waited 11 days for delivery
+V9S0086,purchase,1,0,black tights,,,missing_price,I ordered the black tights and waited 4 days for delivery
+V9S0087,purchase,1,0,taxi rides,,,missing_price,I ordered the taxi rides and waited 12 months for delivery
+V9S0088,purchase,1,0,sofa shampooing,,,missing_price,I ordered the sofa shampooing and waited 2 years for delivery
+V9S0089,purchase,1,0,swim goggles,,,missing_price,I ordered the swim goggles and waited 10 weeks for delivery
+V9S0090,purchase,1,0,guitar lesson,,,missing_price,I ordered the guitar lesson and waited 11 hours for delivery
+V9S0091,purchase,1,0,chicken fried rice,,,missing_price,I ordered the chicken fried rice and waited 9 hours for delivery
+V9S0092,purchase,1,0,wrapping paper,,,missing_price,I ordered the wrapping paper and waited 11 days for delivery
+V9S0093,purchase,1,0,brake pad replacement,,,missing_price,I ordered the brake pad replacement and waited 5 months for delivery
+V9S0094,purchase,1,0,annual domain renewal,,,missing_price,I ordered the annual domain renewal and waited 8 months for delivery
+V9S0095,purchase,1,0,takeout,,,missing_price,I ordered the takeout and waited 13 minutes for delivery
+V9S0096,purchase,1,0,clothes drying rack,,,missing_price,I ordered the clothes drying rack and waited 4 days for delivery
+V9S0097,purchase,1,0,car wash,,,missing_price,I ordered the car wash and waited 12 days for delivery
+V9S0098,purchase,1,0,steel lunch box,,,missing_price,I ordered the steel lunch box and waited 6 years for delivery
+V9S0099,purchase,1,0,rabies shot,,,missing_price,I ordered the rabies shot and waited 2 months for delivery
+V9S0100,purchase,1,0,premium petrol,,,missing_price,I ordered the premium petrol and waited 12 years for delivery
+V9S0101,purchase,1,0,beef brisket tacos,,,missing_price,My beef brisket tacos that I bought has a 5 year warranty.
+V9S0102,purchase,1,0,sweet potato puree,,,missing_price,My sweet potato puree that I bought has a 7 year warranty.
+V9S0103,purchase,1,0,boerewors,,,missing_price,My boerewors that I bought has a 7 year warranty.
+V9S0104,purchase,1,0,root canal treatment,,,missing_price,My root canal treatment that I bought has a 5 year warranty.
+V9S0105,purchase,1,0,garlic scapes,,,missing_price,My garlic scapes that I bought has a 12 year warranty.
+V9S0106,purchase,1,0,sandwich,,,missing_price,My sandwich that I bought has a 13 year warranty.
+V9S0107,purchase,1,0,overnight parking,,,missing_price,My overnight parking that I bought has a 12 year warranty.
+V9S0108,purchase,1,0,phone tripod,,,missing_price,My phone tripod that I bought has a 7 year warranty.
+V9S0109,purchase,1,0,nappy rash cream,,,missing_price,My nappy rash cream that I bought has a 8 year warranty.
+V9S0110,purchase,1,0,hand blender,,,missing_price,My hand blender that I bought has a 7 year warranty.
+V9S0111,purchase,1,0,bird seed,,,missing_price,My bird seed that I bought has a 5 year warranty.
+V9S0112,purchase,1,0,manicure,,,missing_price,My manicure that I bought has a 8 year warranty.
+V9S0113,purchase,1,0,camping permit,,,missing_price,My camping permit that I bought has a 15 year warranty.
+V9S0114,purchase,1,0,watercolour paints,,,missing_price,My watercolour paints that I bought has a 14 year warranty.
+V9S0115,purchase,1,0,asparagus tips,,,missing_price,My asparagus tips that I bought has a 4 year warranty.
+V9S0116,purchase,1,0,video streaming subscription,,,missing_price,My video streaming subscription that I bought has a 5 year warranty.
+V9S0117,purchase,1,0,jollof rice,,,missing_price,My jollof rice that I bought has a 12 year warranty.
+V9S0118,purchase,1,0,notary service,,,missing_price,My notary service that I bought has a 3 year warranty.
+V9S0119,purchase,1,0,books,,,missing_price,My books that I bought has a 14 year warranty.
+V9S0120,purchase,1,0,takeout,,,missing_price,My takeout that I bought has a 6 year warranty.
+V9S0121,purchase,1,0,rose water,,,missing_price,I bought a 3 kg rose water
+V9S0122,purchase,1,0,mosquito net,,,missing_price,I bought a 10 inch mosquito net
+V9S0123,purchase,1,0,feather duster,,,missing_price,I bought a 11 cm feather duster
+V9S0124,purchase,1,0,frozen coffee,,,missing_price,I bought a 7 oz frozen coffee
+V9S0125,purchase,1,0,airport transfer,,,missing_price,I bought a 3 inch airport transfer
+V9S0126,purchase,1,0,lawn mowing,,,missing_price,I bought a 5 cm lawn mowing
+V9S0127,purchase,1,0,weighted blanket,,,missing_price,I bought a 3 lbs weighted blanket
+V9S0128,purchase,1,0,stationery,,,missing_price,I bought a 7 mm stationery
+V9S0129,purchase,1,0,portable projector,,,missing_price,I bought a 9 cm portable projector
+V9S0130,purchase,1,0,leather bound journal,,,missing_price,I bought a 9 inch leather bound journal
+V9S0131,purchase,1,0,lobster roll,,,missing_price,I bought a 15 kg lobster roll
+V9S0132,purchase,1,0,baby wipes,,,missing_price,I bought a 5 lbs baby wipes
+V9S0133,purchase,1,0,move out cleaning,,,missing_price,I bought a 8 lbs move out cleaning
+V9S0134,purchase,1,0,denim jacket,,,missing_price,I bought a 12 mm denim jacket
+V9S0135,purchase,1,0,trouser alterations,,,missing_price,I bought a 2 inch trouser alterations
+V9S0136,purchase,1,0,cordless drill,,,missing_price,I bought a 4 mm cordless drill
+V9S0137,purchase,1,0,vet bill,,,missing_price,I bought a 10 litre vet bill
+V9S0138,purchase,1,0,deep tissue massage,,,missing_price,I bought a 11 lbs deep tissue massage
+V9S0139,purchase,1,0,ankle boots,,,missing_price,I bought a 3 mm ankle boots
+V9S0140,purchase,1,0,swimming lessons,,,missing_price,I bought a 13 mm swimming lessons
+V9S0141,purchase,1,0,cordless drill,,,missing_price,purchased the cordless drill in size 9
+V9S0142,purchase,1,0,boiler repair,,,missing_price,purchased the boiler repair in size 13
+V9S0143,purchase,1,0,premium petrol,,,missing_price,purchased the premium petrol in size 2
+V9S0144,purchase,1,0,ramen,,,missing_price,purchased the ramen in size 11
+V9S0145,purchase,1,0,bowling tickets,,,missing_price,purchased the bowling tickets in size 15
+V9S0146,purchase,1,0,books,,,missing_price,purchased the books in size 13
+V9S0147,purchase,1,0,wash and fold,,,missing_price,purchased the wash and fold in size 14
+V9S0148,purchase,1,0,admission,,,missing_price,purchased the admission in size 5
+V9S0149,purchase,1,0,inflatable paddle board,,,missing_price,purchased the inflatable paddle board in size 12
+V9S0150,purchase,1,0,rabies shot,,,missing_price,purchased the rabies shot in size 10
+V9S0151,purchase,1,0,tracked postage,,,missing_price,purchased the tracked postage in size 15
+V9S0152,purchase,1,0,laundry pickup,,,missing_price,purchased the laundry pickup in size 15
+V9S0153,purchase,1,0,baseball cards,,,missing_price,purchased the baseball cards in size 13
+V9S0154,purchase,1,0,fruit,,,missing_price,purchased the fruit in size 7
+V9S0155,purchase,1,0,guided walking tour,,,missing_price,purchased the guided walking tour in size 6
+V9S0156,purchase,1,0,tax preparation,,,missing_price,purchased the tax preparation in size 12
+V9S0157,purchase,1,0,fitness band strap,,,missing_price,purchased the fitness band strap in size 6
+V9S0158,purchase,1,0,movie ticket,,,missing_price,purchased the movie ticket in size 12
+V9S0159,purchase,1,0,takeout,,,missing_price,purchased the takeout in size 9
+V9S0160,purchase,1,0,airport shuttle,,,missing_price,purchased the airport shuttle in size 10
+V9S0161,purchase,1,0,car repairs,,,missing_price,I bought my car repairs in 2016 and it's still fine
+V9S0162,purchase,1,0,swimming lessons,,,missing_price,I bought my swimming lessons in 2018 and it's still fine
+V9S0163,purchase,1,0,gutter cleaning,,,missing_price,I bought my gutter cleaning in 2006 and it's still fine
+V9S0164,purchase,1,0,season ski pass,,,missing_price,I bought my season ski pass in 2006 and it's still fine
+V9S0165,purchase,1,0,birthday cupcakes,,,missing_price,I bought my birthday cupcakes in 2003 and it's still fine
+V9S0166,purchase,1,0,seafood linguine,,,missing_price,I bought my seafood linguine in 1994 and it's still fine
+V9S0167,purchase,1,0,move out cleaning,,,missing_price,I bought my move out cleaning in 2009 and it's still fine
+V9S0168,purchase,1,0,black tights,,,missing_price,I bought my black tights in 2007 and it's still fine
+V9S0169,purchase,1,0,driving lesson,,,missing_price,I bought my driving lesson in 2000 and it's still fine
+V9S0170,purchase,1,0,roasted seaweed snacks,,,missing_price,I bought my roasted seaweed snacks in 2023 and it's still fine
+V9S0171,purchase,1,0,gluten free pancake mix,,,missing_price,I bought my gluten free pancake mix in 1993 and it's still fine
+V9S0172,purchase,1,0,tea,,,missing_price,I bought my tea in 2011 and it's still fine
+V9S0173,purchase,1,0,desk chair,,,missing_price,I bought my desk chair in 2023 and it's still fine
+V9S0174,purchase,1,0,premium subscription,,,missing_price,I bought my premium subscription in 1991 and it's still fine
+V9S0175,purchase,1,0,water bill,,,missing_price,I bought my water bill in 1999 and it's still fine
+V9S0176,purchase,1,0,phone sling,,,missing_price,I bought my phone sling in 2021 and it's still fine
+V9S0177,purchase,1,0,dry cleaning,,,missing_price,I bought my dry cleaning in 2012 and it's still fine
+V9S0178,purchase,1,0,wheelchair rental,,,missing_price,I bought my wheelchair rental in 2011 and it's still fine
+V9S0179,purchase,1,0,hostel bed,,,missing_price,I bought my hostel bed in 1992 and it's still fine
+V9S0180,purchase,1,0,milk,,,missing_price,I bought my milk in 1992 and it's still fine
+V9S0181,purchase,1,0,matcha powder,,,missing_price,"I went for the matcha powder, bought it on the 6th."
+V9S0182,purchase,1,0,AC servicing,,,missing_price,"I went for the AC servicing, bought it on the 8th."
+V9S0183,purchase,1,0,mechanical keyboard,,,missing_price,"I went for the mechanical keyboard, bought it on the 4th."
+V9S0184,purchase,1,0,ethernet switch,,,missing_price,"I went for the ethernet switch, bought it on the 8th."
+V9S0185,purchase,1,0,PVC pipe,,,missing_price,"I went for the PVC pipe, bought it on the 4th."
+V9S0186,purchase,1,0,cupcake,,,missing_price,"I went for the cupcake, bought it on the 6th."
+V9S0187,purchase,1,0,blackout curtains,,,missing_price,"I went for the blackout curtains, bought it on the 2th."
+V9S0188,purchase,1,0,sandwich,,,missing_price,"I went for the sandwich, bought it on the 13th."
+V9S0189,purchase,1,0,smart doorbell,,,missing_price,"I went for the smart doorbell, bought it on the 9th."
+V9S0190,purchase,1,0,yoga mat,,,missing_price,"I went for the yoga mat, bought it on the 3th."
+V9S0191,purchase,1,0,violin rosin,,,missing_price,"I went for the violin rosin, bought it on the 10th."
+V9S0192,purchase,1,0,maple syrup,,,missing_price,"I went for the maple syrup, bought it on the 5th."
+V9S0193,purchase,1,0,weighted blanket,,,missing_price,"I went for the weighted blanket, bought it on the 6th."
+V9S0194,purchase,1,0,aquarium filter,,,missing_price,"I went for the aquarium filter, bought it on the 3th."
+V9S0195,purchase,1,0,movie rental,,,missing_price,"I went for the movie rental, bought it on the 15th."
+V9S0196,purchase,1,0,climbing lesson,,,missing_price,"I went for the climbing lesson, bought it on the 15th."
+V9S0197,purchase,1,0,kayak hire,,,missing_price,"I went for the kayak hire, bought it on the 8th."
+V9S0198,purchase,1,0,guitar lesson,,,missing_price,"I went for the guitar lesson, bought it on the 8th."
+V9S0199,purchase,1,0,compression stockings,,,missing_price,"I went for the compression stockings, bought it on the 9th."
+V9S0200,purchase,1,0,chocolate hazelnut spread,,,missing_price,"I went for the chocolate hazelnut spread, bought it on the 5th."
+V9S0201,purchase,1,0,paper plates,,,missing_price,I spent 15 weeks looking at the paper plates before I finally bought it.
+V9S0202,purchase,1,0,badminton racket,,,missing_price,I spent 15 months looking at the badminton racket before I finally bought it.
+V9S0203,purchase,1,0,canvas tote bag,,,missing_price,I spent 6 years looking at the canvas tote bag before I finally bought it.
+V9S0204,purchase,1,0,dog food,,,missing_price,I spent 3 days looking at the dog food before I finally bought it.
+V9S0205,purchase,1,0,espresso martini,,,missing_price,I spent 13 months looking at the espresso martini before I finally bought it.
+V9S0206,purchase,1,0,swim goggles,,,missing_price,I spent 11 hours looking at the swim goggles before I finally bought it.
+V9S0207,purchase,1,0,PlayStation controller,,,missing_price,I spent 11 months looking at the PlayStation controller before I finally bought it.
+V9S0208,purchase,1,0,duvet cover,,,missing_price,I spent 10 years looking at the duvet cover before I finally bought it.
+V9S0209,purchase,1,0,scrub pants,,,missing_price,I spent 8 weeks looking at the scrub pants before I finally bought it.
+V9S0210,purchase,1,0,French dictionary,,,missing_price,I spent 11 minutes looking at the French dictionary before I finally bought it.
+V9S0211,purchase,1,0,studded dog collar,,,missing_price,I spent 11 days looking at the studded dog collar before I finally bought it.
+V9S0212,purchase,1,0,silver charm bracelet,,,missing_price,I spent 5 hours looking at the silver charm bracelet before I finally bought it.
+V9S0213,purchase,1,0,courier,,,missing_price,I spent 3 minutes looking at the courier before I finally bought it.
+V9S0214,purchase,1,0,prescription sunglasses,,,missing_price,I spent 6 days looking at the prescription sunglasses before I finally bought it.
+V9S0215,purchase,1,0,salted egg croissant,,,missing_price,I spent 8 minutes looking at the salted egg croissant before I finally bought it.
+V9S0216,purchase,1,0,apple cider vinegar,,,missing_price,I spent 5 days looking at the apple cider vinegar before I finally bought it.
+V9S0217,purchase,1,0,pet transport,,,missing_price,I spent 10 hours looking at the pet transport before I finally bought it.
+V9S0218,purchase,1,0,frozen coffee,,,missing_price,I spent 2 days looking at the frozen coffee before I finally bought it.
+V9S0219,purchase,1,0,tinned sardines,,,missing_price,I spent 14 months looking at the tinned sardines before I finally bought it.
+V9S0220,purchase,1,0,sports bra,,,missing_price,I spent 9 days looking at the sports bra before I finally bought it.
+V9S0221,purchase,1,0,car insurance,,,missing_price,got a new car insurance for my 2 year old
+V9S0222,purchase,1,0,bath mat,,,missing_price,got a new bath mat for my 9 year old
+V9S0223,purchase,1,0,hotel room,,,missing_price,got a new hotel room for my 3 year old
+V9S0224,purchase,1,0,black forest ham,,,missing_price,got a new black forest ham for my 3 year old
+V9S0225,purchase,1,0,vaccine,,,missing_price,got a new vaccine for my 12 year old
+V9S0226,purchase,1,0,cassette deck,,,missing_price,got a new cassette deck for my 9 year old
+V9S0227,purchase,1,0,web hosting,,,missing_price,got a new web hosting for my 5 year old
+V9S0228,purchase,1,0,climbing lesson,,,missing_price,got a new climbing lesson for my 8 year old
+V9S0229,purchase,1,0,cinnamon roll,,,missing_price,got a new cinnamon roll for my 8 year old
+V9S0230,purchase,1,0,gym membership,,,missing_price,got a new gym membership for my 11 year old
+V9S0231,purchase,1,0,babysitting,,,missing_price,got a new babysitting for my 7 year old
+V9S0232,purchase,1,0,boba,,,missing_price,got a new boba for my 11 year old
+V9S0233,purchase,1,0,bread,,,missing_price,got a new bread for my 13 year old
+V9S0234,purchase,1,0,lingonberry jam,,,missing_price,got a new lingonberry jam for my 12 year old
+V9S0235,purchase,1,0,cinema ticket,,,missing_price,got a new cinema ticket for my 5 year old
+V9S0236,purchase,1,0,shea body butter,,,missing_price,got a new shea body butter for my 2 year old
+V9S0237,purchase,1,0,chicken fried rice,,,missing_price,got a new chicken fried rice for my 6 year old
+V9S0238,purchase,1,0,bookcase,,,missing_price,got a new bookcase for my 13 year old
+V9S0239,purchase,1,0,MagSafe phone case,,,missing_price,got a new MagSafe phone case for my 15 year old
+V9S0240,purchase,1,0,laundry detergent,,,missing_price,got a new laundry detergent for my 5 year old
+V9S0241,purchase,1,0,pulled pork sandwich,,,missing_price,grabbed pulled pork sandwich for 11 people
+V9S0242,purchase,1,0,hot chocolate,,,missing_price,grabbed hot chocolate for 13 people
+V9S0243,purchase,1,0,glacier cruise,,,missing_price,grabbed glacier cruise for 12 people
+V9S0244,purchase,1,0,dry cleaning,,,missing_price,grabbed dry cleaning for 12 people
+V9S0245,purchase,1,0,garden soil,,,missing_price,grabbed garden soil for 2 people
+V9S0246,purchase,1,0,peanut brittle,,,missing_price,grabbed peanut brittle for 4 people
+V9S0247,purchase,1,0,bacon cheeseburger,,,missing_price,grabbed bacon cheeseburger for 5 people
+V9S0248,purchase,1,0,rabies shot,,,missing_price,grabbed rabies shot for 12 people
+V9S0249,purchase,1,0,weatherproof extension cord,,,missing_price,grabbed weatherproof extension cord for 13 people
+V9S0250,purchase,1,0,rose water,,,missing_price,grabbed rose water for 2 people
+V9S0251,purchase,1,0,priority boarding,,,missing_price,grabbed priority boarding for 15 people
+V9S0252,purchase,1,0,beef brisket tacos,,,missing_price,grabbed beef brisket tacos for 12 people
+V9S0253,purchase,1,0,tent pegs,,,missing_price,grabbed tent pegs for 6 people
+V9S0254,purchase,1,0,wedding invitations,,,missing_price,grabbed wedding invitations for 4 people
+V9S0255,purchase,1,0,wooden train set,,,missing_price,grabbed wooden train set for 3 people
+V9S0256,purchase,1,0,fresh orange juice,,,missing_price,grabbed fresh orange juice for 14 people
+V9S0257,purchase,1,0,ferry ticket,,,missing_price,grabbed ferry ticket for 2 people
+V9S0258,purchase,1,0,annual domain renewal,,,missing_price,grabbed annual domain renewal for 15 people
+V9S0259,purchase,1,0,boiler repair,,,missing_price,grabbed boiler repair for 13 people
+V9S0260,purchase,1,0,unsalted butter,,,missing_price,grabbed unsalted butter for 14 people
+V9S0261,purchase,1,0,jasmine rice,,,missing_price,"My jasmine rice arrived today, I ordered it 3 hours earlier."
+V9S0262,purchase,1,0,water bill,,,missing_price,"My water bill arrived today, I ordered it 13 months earlier."
+V9S0263,purchase,1,0,audiobook player,,,missing_price,"My audiobook player arrived today, I ordered it 5 hours earlier."
+V9S0264,purchase,1,0,raincoat,,,missing_price,"My raincoat arrived today, I ordered it 7 months earlier."
+V9S0265,purchase,1,0,whale watching tour,,,missing_price,"My whale watching tour arrived today, I ordered it 10 minutes earlier."
+V9S0266,purchase,1,0,plastic storage bin,,,missing_price,"My plastic storage bin arrived today, I ordered it 12 months earlier."
+V9S0267,purchase,1,0,gel manicure,,,missing_price,"My gel manicure arrived today, I ordered it 5 minutes earlier."
+V9S0268,purchase,1,0,lactose free milk,,,missing_price,"My lactose free milk arrived today, I ordered it 4 days earlier."
+V9S0269,purchase,1,0,seat selection,,,missing_price,"My seat selection arrived today, I ordered it 10 hours earlier."
+V9S0270,purchase,1,0,unsalted butter,,,missing_price,"My unsalted butter arrived today, I ordered it 5 days earlier."
+V9S0271,purchase,1,0,cotton saree,,,missing_price,"My cotton saree arrived today, I ordered it 7 hours earlier."
+V9S0272,purchase,1,0,mini fridge,,,missing_price,"My mini fridge arrived today, I ordered it 5 months earlier."
+V9S0273,purchase,1,0,tonkotsu ramen,,,missing_price,"My tonkotsu ramen arrived today, I ordered it 15 minutes earlier."
+V9S0274,purchase,1,0,prepaid SIM card,,,missing_price,"My prepaid SIM card arrived today, I ordered it 8 hours earlier."
+V9S0275,purchase,1,0,streaming stick,,,missing_price,"My streaming stick arrived today, I ordered it 5 weeks earlier."
+V9S0276,purchase,1,0,dental cleaning,,,missing_price,"My dental cleaning arrived today, I ordered it 7 weeks earlier."
+V9S0277,purchase,1,0,bookcase,,,missing_price,"My bookcase arrived today, I ordered it 14 hours earlier."
+V9S0278,purchase,1,0,train pass,,,missing_price,"My train pass arrived today, I ordered it 5 days earlier."
+V9S0279,purchase,1,0,kitchen roll,,,missing_price,"My kitchen roll arrived today, I ordered it 4 months earlier."
+V9S0280,purchase,1,0,gluten free pancake mix,,,missing_price,"My gluten free pancake mix arrived today, I ordered it 3 years earlier."
+V9S0281,purchase,1,0,external hard drive,,,missing_price,Bought a external hard drive which weighs 10 gallon.
+V9S0282,purchase,1,0,rabies shot,,,missing_price,Bought a rabies shot which weighs 5 cm.
+V9S0283,purchase,1,0,kayak hire,,,missing_price,Bought a kayak hire which weighs 8 oz.
+V9S0284,purchase,1,0,admission,,,missing_price,Bought a admission which weighs 13 mm.
+V9S0285,purchase,1,0,scotch bonnet peppers,,,missing_price,Bought a scotch bonnet peppers which weighs 12 kg.
+V9S0286,purchase,1,0,mason jars,,,missing_price,Bought a mason jars which weighs 10 inch.
+V9S0287,purchase,1,0,steel toe work boots,,,missing_price,Bought a steel toe work boots which weighs 8 inch.
+V9S0288,purchase,1,0,cast iron skillet,,,missing_price,Bought a cast iron skillet which weighs 4 lbs.
+V9S0289,purchase,1,0,condenser microphone,,,missing_price,Bought a condenser microphone which weighs 6 oz.
+V9S0290,purchase,1,0,eyebrow threading,,,missing_price,Bought a eyebrow threading which weighs 7 inch.
+V9S0291,purchase,1,0,extra virgin olive oil,,,missing_price,Bought a extra virgin olive oil which weighs 13 inch.
+V9S0292,purchase,1,0,cat litter,,,missing_price,Bought a cat litter which weighs 10 litre.
+V9S0293,purchase,1,0,murder mystery novel,,,missing_price,Bought a murder mystery novel which weighs 13 kg.
+V9S0294,purchase,1,0,bamboo cutting board,,,missing_price,Bought a bamboo cutting board which weighs 6 mm.
+V9S0295,purchase,1,0,rent,,,missing_price,Bought a rent which weighs 8 cm.
+V9S0296,purchase,1,0,asparagus tips,,,missing_price,Bought a asparagus tips which weighs 5 inch.
+V9S0297,purchase,1,0,black forest ham,,,missing_price,Bought a black forest ham which weighs 9 mm.
+V9S0298,purchase,1,0,parking,,,missing_price,Bought a parking which weighs 4 oz.
+V9S0299,purchase,1,0,bowling tickets,,,missing_price,Bought a bowling tickets which weighs 6 inch.
+V9S0300,purchase,1,0,frozen blueberries,,,missing_price,Bought a frozen blueberries which weighs 8 oz.
+V9S0301,purchase,1,0,bike tune up,,,missing_price,paid for the bike tune up and have used it 15 times already
+V9S0302,purchase,1,0,audiobook,,,missing_price,paid for the audiobook and have used it 7 times already
+V9S0303,purchase,1,0,pumpkin seeds,,,missing_price,paid for the pumpkin seeds and have used it 15 times already
+V9S0304,purchase,1,0,swim goggles,,,missing_price,paid for the swim goggles and have used it 8 times already
+V9S0305,purchase,1,0,replacement laptop battery,,,missing_price,paid for the replacement laptop battery and have used it 3 times already
+V9S0306,purchase,1,0,ankle boots,,,missing_price,paid for the ankle boots and have used it 5 times already
+V9S0307,purchase,1,0,scale and polish,,,missing_price,paid for the scale and polish and have used it 2 times already
+V9S0308,purchase,1,0,bike repair,,,missing_price,paid for the bike repair and have used it 8 times already
+V9S0309,purchase,1,0,seat selection,,,missing_price,paid for the seat selection and have used it 4 times already
+V9S0310,purchase,1,0,earphnes,,,missing_price,paid for the earphnes and have used it 3 times already
+V9S0311,purchase,1,0,wool trench coat,,,missing_price,paid for the wool trench coat and have used it 12 times already
+V9S0312,purchase,1,0,leather belt,,,missing_price,paid for the leather belt and have used it 11 times already
+V9S0313,purchase,1,0,key cutting,,,missing_price,paid for the key cutting and have used it 9 times already
+V9S0314,purchase,1,0,fitted sheets,,,missing_price,paid for the fitted sheets and have used it 5 times already
+V9S0315,purchase,1,0,paint roller set,,,missing_price,paid for the paint roller set and have used it 7 times already
+V9S0316,purchase,1,0,scarf,,,missing_price,paid for the scarf and have used it 6 times already
+V9S0317,purchase,1,0,internet bill,,,missing_price,paid for the internet bill and have used it 10 times already
+V9S0318,purchase,1,0,smart watch,,,missing_price,paid for the smart watch and have used it 8 times already
+V9S0319,purchase,1,0,contact lens solution,,,missing_price,paid for the contact lens solution and have used it 9 times already
+V9S0320,purchase,1,0,shampoo,,,missing_price,paid for the shampoo and have used it 4 times already
+V9S0321,purchase,1,1,folding ladder,889.90,,clear,I only spent $889.90 on the folding ladder and I am happy with it.
+V9S0322,purchase,1,1,airport transfer,34,,clear,I only spent 34 on the airport transfer and I am happy with it.
+V9S0323,purchase,1,1,replacement remote,397,,clear,I only spent 397 on the replacement remote and I am happy with it.
+V9S0324,purchase,1,1,whole grain tortillas,374,,clear,I only spent $374 on the whole grain tortillas and I am happy with it.
+V9S0325,purchase,1,1,salted egg croissant,522.50,,clear,I only spent ¥522.50 on the salted egg croissant and I am happy with it.
+V9S0326,purchase,1,1,plasters,87,,clear,I only spent ¥87 on the plasters and I am happy with it.
+V9S0327,purchase,1,1,roasted seaweed snacks,734,,clear,I only spent 734 on the roasted seaweed snacks and I am happy with it.
+V9S0328,purchase,1,1,wifi router,547,,clear,I only spent £547 on the wifi router and I am happy with it.
+V9S0329,purchase,1,1,gluten free pancake mix,710.90,,clear,I only spent ₹710.90 on the gluten free pancake mix and I am happy with it.
+V9S0330,purchase,1,1,yoga class pass,331,,clear,I only spent 331 on the yoga class pass and I am happy with it.
+V9S0331,purchase,1,1,French dictionary,155,,clear,I only spent $155 on the French dictionary and I am happy with it.
+V9S0332,purchase,1,1,toilet paper,614,,clear,I only spent £614 on the toilet paper and I am happy with it.
+V9S0333,purchase,1,1,digital piano,437,,clear,I only spent $437 on the digital piano and I am happy with it.
+V9S0334,purchase,1,1,portable projector,62,,clear,I only spent ¥62 on the portable projector and I am happy with it.
+V9S0335,purchase,1,1,plastic storage bin,618,,clear,I only spent $618 on the plastic storage bin and I am happy with it.
+V9S0336,purchase,1,1,dry shampoo,205,,clear,I only spent ¥205 on the dry shampoo and I am happy with it.
+V9S0337,purchase,1,1,prescription sunglasses,252,,clear,I only spent ₹252 on the prescription sunglasses and I am happy with it.
+V9S0338,purchase,1,1,scented drawer liners,435.90,,clear,I only spent £435.90 on the scented drawer liners and I am happy with it.
+V9S0339,purchase,1,1,eye exam,564,,clear,I only spent 564 on the eye exam and I am happy with it.
+V9S0340,purchase,1,1,cold brew concentrate,59,,clear,I only spent 59 on the cold brew concentrate and I am happy with it.
+V9S0341,purchase,1,1,cleaning service,35,,clear,I bought a nice €35 cleaning service and would recommend it.
+V9S0342,purchase,1,1,sausage roll,724.90,,clear,I bought a nice ¥724.90 sausage roll and would recommend it.
+V9S0343,purchase,1,1,Dubai Duty Free,599,,clear,I bought a nice ₹599 Dubai Duty Free and would recommend it.
+V9S0344,purchase,1,1,truffle fries,506,,clear,I bought a nice 506 truffle fries and would recommend it.
+V9S0345,purchase,1,1,pulled pork sandwich,825,,clear,I bought a nice 825 pulled pork sandwich and would recommend it.
+V9S0346,purchase,1,1,football jerseys,517,,clear,I bought a nice £517 football jerseys and would recommend it.
+V9S0347,purchase,1,1,fitness band strap,336.50,,clear,I bought a nice €336.50 fitness band strap and would recommend it.
+V9S0348,purchase,1,1,rent,643,,clear,I bought a nice ¥643 rent and would recommend it.
+V9S0349,purchase,1,1,screen replacement,814,,clear,I bought a nice ¥814 screen replacement and would recommend it.
+V9S0350,purchase,1,1,paper plates,494,,clear,I bought a nice ¥494 paper plates and would recommend it.
+V9S0351,purchase,1,1,beef brisket tacos,760.50,,clear,I bought a nice ₹760.50 beef brisket tacos and would recommend it.
+V9S0352,purchase,1,1,PlayStation controller,274,,clear,I bought a nice £274 PlayStation controller and would recommend it.
+V9S0353,purchase,1,1,phone sling,879.90,,clear,I bought a nice €879.90 phone sling and would recommend it.
+V9S0354,purchase,1,1,salted egg croissant,361,,clear,I bought a nice 361 salted egg croissant and would recommend it.
+V9S0355,purchase,1,1,climbing lesson,563,,clear,I bought a nice $563 climbing lesson and would recommend it.
+V9S0356,purchase,1,1,mango sticky rice,179,,clear,I bought a nice 179 mango sticky rice and would recommend it.
+V9S0357,purchase,1,1,breakfast sausages,704,,clear,I bought a nice ¥704 breakfast sausages and would recommend it.
+V9S0358,purchase,1,1,flu vaccine,223,,clear,I bought a nice ₹223 flu vaccine and would recommend it.
+V9S0359,purchase,1,1,driving lesson,128,,clear,I bought a nice 128 driving lesson and would recommend it.
+V9S0360,purchase,1,1,laundry,815.50,,clear,I bought a nice ₹815.50 laundry and would recommend it.
+V9S0361,purchase,1,1,sandals,32.50,,clear,Picked up the sandals for ¥32.50 and haven't used it yet.
+V9S0362,purchase,1,1,batik shirt,452,,clear,Picked up the batik shirt for £452 and haven't used it yet.
+V9S0363,purchase,1,1,printer paper,766,,clear,Picked up the printer paper for 766 and haven't used it yet.
+V9S0364,purchase,1,1,cloud storage upgrade,277,,clear,Picked up the cloud storage upgrade for ¥277 and haven't used it yet.
+V9S0365,purchase,1,1,boot resoling,647,,clear,Picked up the boot resoling for 647 and haven't used it yet.
+V9S0366,purchase,1,1,bath mat,296.50,,clear,Picked up the bath mat for £296.50 and haven't used it yet.
+V9S0367,purchase,1,1,pad thai,698,,clear,Picked up the pad thai for 698 and haven't used it yet.
+V9S0368,purchase,1,1,dry shampoo,332,,clear,Picked up the dry shampoo for ₹332 and haven't used it yet.
+V9S0369,purchase,1,1,carving knife,314,,clear,Picked up the carving knife for 314 and haven't used it yet.
+V9S0370,purchase,1,1,ethernet switch,586,,clear,Picked up the ethernet switch for 586 and haven't used it yet.
+V9S0371,purchase,1,1,seat selection,169,,clear,Picked up the seat selection for ¥169 and haven't used it yet.
+V9S0372,purchase,1,1,tempered glass screen protector,792,,clear,Picked up the tempered glass screen protector for ¥792 and haven't used it yet.
+V9S0373,purchase,1,1,raincoat,356,,clear,Picked up the raincoat for ¥356 and haven't used it yet.
+V9S0374,purchase,1,1,French dictionary,551,,clear,Picked up the French dictionary for ₹551 and haven't used it yet.
+V9S0375,purchase,1,1,smoked haddock,676,,clear,Picked up the smoked haddock for 676 and haven't used it yet.
+V9S0376,purchase,1,1,stone chip repair,476.50,,clear,Picked up the stone chip repair for €476.50 and haven't used it yet.
+V9S0377,purchase,1,1,door mat,443,,clear,Picked up the door mat for $443 and haven't used it yet.
+V9S0378,purchase,1,1,phone case,626.50,,clear,Picked up the phone case for 626.50 and haven't used it yet.
+V9S0379,purchase,1,1,mushroom risotto,593,,clear,Picked up the mushroom risotto for 593 and haven't used it yet.
+V9S0380,purchase,1,1,windbreaker,119.90,,clear,Picked up the windbreaker for £119.90 and haven't used it yet.
+V9S0381,purchase,1,1,webcam,227,,clear,I paid a fee of $227 for webcam.
+V9S0382,purchase,1,1,braided charging cable,740,,clear,I paid a fee of ¥740 for braided charging cable.
+V9S0383,purchase,1,1,oil change,322.90,,clear,I paid a fee of ¥322.90 for oil change.
+V9S0384,purchase,1,1,lactose free milk,702,,clear,I paid a fee of ¥702 for lactose free milk.
+V9S0385,purchase,1,1,train pass,482.90,,clear,I paid a fee of 482.90 for train pass.
+V9S0386,purchase,1,1,climbing lesson,867,,clear,I paid a fee of $867 for climbing lesson.
+V9S0387,purchase,1,1,swim goggles,716,,clear,I paid a fee of $716 for swim goggles.
+V9S0388,purchase,1,1,maple syrup,870.90,,clear,I paid a fee of €870.90 for maple syrup.
+V9S0389,purchase,1,1,shaving cream,483,,clear,I paid a fee of 483 for shaving cream.
+V9S0390,purchase,1,1,cupcake,68,,clear,I paid a fee of 68 for cupcake.
+V9S0391,purchase,1,1,inflatable paddle board,546,,clear,I paid a fee of €546 for inflatable paddle board.
+V9S0392,purchase,1,1,charger,345.50,,clear,I paid a fee of 345.50 for charger.
+V9S0393,purchase,1,1,pork katsu sandwich,575,,clear,I paid a fee of €575 for pork katsu sandwich.
+V9S0394,purchase,1,1,deep tissue massage,218.90,,clear,I paid a fee of 218.90 for deep tissue massage.
+V9S0395,purchase,1,1,decaf coffee beans,55,,clear,I paid a fee of ₹55 for decaf coffee beans.
+V9S0396,purchase,1,1,pomegranate molasses,718.50,,clear,I paid a fee of 718.50 for pomegranate molasses.
+V9S0397,purchase,1,1,external hard drive,99,,clear,I paid a fee of £99 for external hard drive.
+V9S0398,purchase,1,1,dental cleaning,466,,clear,I paid a fee of £466 for dental cleaning.
+V9S0399,purchase,1,1,wallet,212.90,,clear,I paid a fee of ¥212.90 for wallet.
+V9S0400,purchase,1,1,guitar lessons,836.90,,clear,I paid a fee of ¥836.90 for guitar lessons.
+V9S0401,purchase,1,1,oil change,219.50,,clear,I bought my oil change used. It cost me $219.50.
+V9S0402,purchase,1,1,toilet paper,845.50,,clear,I bought my toilet paper used. It cost me £845.50.
+V9S0403,purchase,1,1,ankle boots,142,,clear,I bought my ankle boots used. It cost me 142.
+V9S0404,purchase,1,1,video streaming subscription,890.50,,clear,I bought my video streaming subscription used. It cost me $890.50.
+V9S0405,purchase,1,1,vitamin c serum,315,,clear,I bought my vitamin c serum used. It cost me ₹315.
+V9S0406,purchase,1,1,leather belt,340,,clear,I bought my leather belt used. It cost me ₹340.
+V9S0407,purchase,1,1,newspaper,755.50,,clear,I bought my newspaper used. It cost me 755.50.
+V9S0408,purchase,1,1,passport renewal,720,,clear,I bought my passport renewal used. It cost me €720.
+V9S0409,purchase,1,1,passport photos,86,,clear,I bought my passport photos used. It cost me $86.
+V9S0410,purchase,1,1,plush penguin,185.90,,clear,I bought my plush penguin used. It cost me £185.90.
+V9S0411,purchase,1,1,grilled cheese sandwich,215.50,,clear,I bought my grilled cheese sandwich used. It cost me 215.50.
+V9S0412,purchase,1,1,sushi,258.90,,clear,I bought my sushi used. It cost me 258.90.
+V9S0413,purchase,1,1,wine,534,,clear,I bought my wine used. It cost me £534.
+V9S0414,purchase,1,1,chino shorts,186,,clear,I bought my chino shorts used. It cost me £186.
+V9S0415,purchase,1,1,external hard drive,718.50,,clear,I bought my external hard drive used. It cost me 718.50.
+V9S0416,purchase,1,1,bread,627,,clear,I bought my bread used. It cost me €627.
+V9S0417,purchase,1,1,USB flash drive,633,,clear,I bought my USB flash drive used. It cost me £633.
+V9S0418,purchase,1,1,tacos,465,,clear,I bought my tacos used. It cost me 465.
+V9S0419,purchase,1,1,dog grooming,146,,clear,I bought my dog grooming used. It cost me $146.
+V9S0420,purchase,1,1,pumpkin spice latte,869,,clear,I bought my pumpkin spice latte used. It cost me €869.
+V9S0421,purchase,1,1,printing,759,,clear,printing that I purchased for 759 online
+V9S0422,purchase,1,1,subway ride,205.90,,clear,subway ride that I purchased for €205.90 online
+V9S0423,purchase,1,1,lactose free milk,643.90,,clear,lactose free milk that I purchased for ¥643.90 online
+V9S0424,purchase,1,1,audiobook player,372.90,,clear,audiobook player that I purchased for ₹372.90 online
+V9S0425,purchase,1,1,prenatal vitamins,545,,clear,prenatal vitamins that I purchased for $545 online
+V9S0426,purchase,1,1,studded dog collar,375.50,,clear,studded dog collar that I purchased for £375.50 online
+V9S0427,purchase,1,1,timing belt replacement,413,,clear,timing belt replacement that I purchased for ₹413 online
+V9S0428,purchase,1,1,toothpaste,312.50,,clear,toothpaste that I purchased for £312.50 online
+V9S0429,purchase,1,1,vitamin c serum,516.50,,clear,vitamin c serum that I purchased for €516.50 online
+V9S0430,purchase,1,1,ankle boots,583.90,,clear,ankle boots that I purchased for €583.90 online
+V9S0431,purchase,1,1,web hosting,311,,clear,web hosting that I purchased for 311 online
+V9S0432,purchase,1,1,croissant,237,,clear,croissant that I purchased for $237 online
+V9S0433,purchase,1,1,masala dosa,59.50,,clear,masala dosa that I purchased for 59.50 online
+V9S0434,purchase,1,1,music subscription,310.90,,clear,music subscription that I purchased for ₹310.90 online
+V9S0435,purchase,1,1,rose water,284.90,,clear,rose water that I purchased for €284.90 online
+V9S0436,purchase,1,1,printer paper,65.50,,clear,printer paper that I purchased for ₹65.50 online
+V9S0437,purchase,1,1,graduation gown,878.50,,clear,graduation gown that I purchased for 878.50 online
+V9S0438,purchase,1,1,PlayStation controller,277,,clear,PlayStation controller that I purchased for £277 online
+V9S0439,purchase,1,1,wildflower honey,571,,clear,wildflower honey that I purchased for $571 online
+V9S0440,purchase,1,1,apricot jam,46,,clear,apricot jam that I purchased for £46 online
+V9S0441,purchase,1,1,books,171.90,,clear,For my books I ended up having to pay ¥171.90.
+V9S0442,purchase,1,1,phone bill,614.90,,clear,For my phone bill I ended up having to pay $614.90.
+V9S0443,purchase,1,1,trouser alterations,325.50,,clear,For my trouser alterations I ended up having to pay 325.50.
+V9S0444,purchase,1,1,chino shorts,800,,clear,For my chino shorts I ended up having to pay ₹800.
+V9S0445,purchase,1,1,leather belt,842,,clear,For my leather belt I ended up having to pay £842.
+V9S0446,purchase,1,1,mineral sunscreen,189,,clear,For my mineral sunscreen I ended up having to pay 189.
+V9S0447,purchase,1,1,house key,842,,clear,For my house key I ended up having to pay €842.
+V9S0448,purchase,1,1,scarf,362.50,,clear,For my scarf I ended up having to pay ₹362.50.
+V9S0449,purchase,1,1,movie tickets,195.90,,clear,For my movie tickets I ended up having to pay 195.90.
+V9S0450,purchase,1,1,audiobook,81.50,,clear,For my audiobook I ended up having to pay ¥81.50.
+V9S0451,purchase,1,1,wheelchair rental,586,,clear,For my wheelchair rental I ended up having to pay €586.
+V9S0452,purchase,1,1,black tights,571.50,,clear,For my black tights I ended up having to pay ₹571.50.
+V9S0453,purchase,1,1,garden soil,441.90,,clear,For my garden soil I ended up having to pay ₹441.90.
+V9S0454,purchase,1,1,pain au chocolat,429,,clear,For my pain au chocolat I ended up having to pay 429.
+V9S0455,purchase,1,1,korean corn dog,559.90,,clear,For my korean corn dog I ended up having to pay ¥559.90.
+V9S0456,purchase,1,1,gel manicure,522,,clear,For my gel manicure I ended up having to pay €522.
+V9S0457,purchase,1,1,flu vaccine,716.50,,clear,For my flu vaccine I ended up having to pay 716.50.
+V9S0458,purchase,1,1,root canal treatment,498.90,,clear,For my root canal treatment I ended up having to pay ¥498.90.
+V9S0459,purchase,1,1,sunscreen,126,,clear,For my sunscreen I ended up having to pay ¥126.
+V9S0460,purchase,1,1,memory foam mattress topper,56.90,,clear,For my memory foam mattress topper I ended up having to pay $56.90.
+V9S0461,purchase,1,1,mango sticky rice,204,,clear,the mango sticky rice cost me another 204 on top of that
+V9S0462,purchase,1,1,bar cart,760,,clear,the bar cart cost me another ¥760 on top of that
+V9S0463,purchase,1,1,cat litter,889,,clear,the cat litter cost me another 889 on top of that
+V9S0464,purchase,1,1,climbing chalk,877.90,,clear,the climbing chalk cost me another £877.90 on top of that
+V9S0465,purchase,1,1,online pottery workshop,201,,clear,the online pottery workshop cost me another 201 on top of that
+V9S0466,purchase,1,1,wine,387.90,,clear,the wine cost me another ¥387.90 on top of that
+V9S0467,purchase,1,1,bouquet of tulips,636,,clear,the bouquet of tulips cost me another €636 on top of that
+V9S0468,purchase,1,1,lock replacement,456,,clear,the lock replacement cost me another €456 on top of that
+V9S0469,purchase,1,1,hot chocolate,530,,clear,the hot chocolate cost me another ¥530 on top of that
+V9S0470,purchase,1,1,roasted seaweed snacks,96,,clear,the roasted seaweed snacks cost me another 96 on top of that
+V9S0471,purchase,1,1,steel lunch box,527,,clear,the steel lunch box cost me another 527 on top of that
+V9S0472,purchase,1,1,Lunch,119,,clear,the Lunch cost me another £119 on top of that
+V9S0473,purchase,1,1,wash and fold,91,,clear,the wash and fold cost me another 91 on top of that
+V9S0474,purchase,1,1,black tights,763,,clear,the black tights cost me another 763 on top of that
+V9S0475,purchase,1,1,AC servicing,494,,clear,the AC servicing cost me another ¥494 on top of that
+V9S0476,purchase,1,1,shaving cream,788,,clear,the shaving cream cost me another ₹788 on top of that
+V9S0477,purchase,1,1,termite inspection,634,,clear,the termite inspection cost me another 634 on top of that
+V9S0478,purchase,1,1,swimming lessons,781,,clear,the swimming lessons cost me another 781 on top of that
+V9S0479,purchase,1,1,jigsaw puzzle,76.90,,clear,the jigsaw puzzle cost me another ₹76.90 on top of that
+V9S0480,purchase,1,1,backstage pass,789,,clear,the backstage pass cost me another 789 on top of that
+V9S0481,purchase,1,1,paint,392.50,,clear,"I actually went ahead and ordered the paint, 392.50 total."
+V9S0482,purchase,1,1,coconut cream,166,,clear,"I actually went ahead and ordered the coconut cream, ₹166 total."
+V9S0483,purchase,1,1,yoga class,482,,clear,"I actually went ahead and ordered the yoga class, ₹482 total."
+V9S0484,purchase,1,1,pizza,526,,clear,"I actually went ahead and ordered the pizza, ₹526 total."
+V9S0485,purchase,1,1,magazine subscription,422,,clear,"I actually went ahead and ordered the magazine subscription, 422 total."
+V9S0486,purchase,1,1,swedish massage,762,,clear,"I actually went ahead and ordered the swedish massage, $762 total."
+V9S0487,purchase,1,1,crochet hooks,333.50,,clear,"I actually went ahead and ordered the crochet hooks, €333.50 total."
+V9S0488,purchase,1,1,camping permit,802.90,,clear,"I actually went ahead and ordered the camping permit, ¥802.90 total."
+V9S0489,purchase,1,1,bar tab,93.50,,clear,"I actually went ahead and ordered the bar tab, €93.50 total."
+V9S0490,purchase,1,1,streaming stick,649,,clear,"I actually went ahead and ordered the streaming stick, €649 total."
+V9S0491,purchase,1,1,smart doorbell,545.50,,clear,"I actually went ahead and ordered the smart doorbell, ₹545.50 total."
+V9S0492,purchase,1,1,wireless earbuds,109,,clear,"I actually went ahead and ordered the wireless earbuds, 109 total."
+V9S0493,purchase,1,1,maple syrup,114.50,,clear,"I actually went ahead and ordered the maple syrup, 114.50 total."
+V9S0494,purchase,1,1,MagSafe phone case,431.90,,clear,"I actually went ahead and ordered the MagSafe phone case, 431.90 total."
+V9S0495,purchase,1,1,timing belt replacement,877.90,,clear,"I actually went ahead and ordered the timing belt replacement, 877.90 total."
+V9S0496,purchase,1,1,deep tissue massage,753,,clear,"I actually went ahead and ordered the deep tissue massage, ¥753 total."
+V9S0497,purchase,1,1,trouser alterations,402.90,,clear,"I actually went ahead and ordered the trouser alterations, ¥402.90 total."
+V9S0498,purchase,1,1,house key,48,,clear,"I actually went ahead and ordered the house key, 48 total."
+V9S0499,purchase,1,1,hotel room,215.50,,clear,"I actually went ahead and ordered the hotel room, ¥215.50 total."
+V9S0500,purchase,1,1,checked baggage,389,,clear,"I actually went ahead and ordered the checked baggage, $389 total."
+V9S0501,purchase,1,1,car rental,841.50,,clear,"For what it's worth, I got my car rental for €841.50 brand new"
+V9S0502,purchase,1,1,books,722.90,,clear,"For what it's worth, I got my books for £722.90 brand new"
+V9S0503,purchase,1,1,course fee,622.90,,clear,"For what it's worth, I got my course fee for £622.90 brand new"
+V9S0504,purchase,1,1,plastic storage bin,761,,clear,"For what it's worth, I got my plastic storage bin for £761 brand new"
+V9S0505,purchase,1,1,salted caramel gelato,292,,clear,"For what it's worth, I got my salted caramel gelato for ₹292 brand new"
+V9S0506,purchase,1,1,Miniso,664.50,,clear,"For what it's worth, I got my Miniso for €664.50 brand new"
+V9S0507,purchase,1,1,pizza delivery,821,,clear,"For what it's worth, I got my pizza delivery for $821 brand new"
+V9S0508,purchase,1,1,wood stain,599.90,,clear,"For what it's worth, I got my wood stain for 599.90 brand new"
+V9S0509,purchase,1,1,cleaning service,528,,clear,"For what it's worth, I got my cleaning service for $528 brand new"
+V9S0510,purchase,1,1,baseball cards,393.90,,clear,"For what it's worth, I got my baseball cards for ¥393.90 brand new"
+V9S0511,purchase,1,1,antivirus license,543.50,,clear,"For what it's worth, I got my antivirus license for £543.50 brand new"
+V9S0512,purchase,1,1,snacks,856,,clear,"For what it's worth, I got my snacks for 856 brand new"
+V9S0513,purchase,1,1,air purifier filter,228.50,,clear,"For what it's worth, I got my air purifier filter for ¥228.50 brand new"
+V9S0514,purchase,1,1,toilet plunger,83.50,,clear,"For what it's worth, I got my toilet plunger for £83.50 brand new"
+V9S0515,purchase,1,1,sewing kit,781.90,,clear,"For what it's worth, I got my sewing kit for €781.90 brand new"
+V9S0516,purchase,1,1,jigsaw puzzle,523.90,,clear,"For what it's worth, I got my jigsaw puzzle for £523.90 brand new"
+V9S0517,purchase,1,1,vanilla protein smoothie,482,,clear,"For what it's worth, I got my vanilla protein smoothie for 482 brand new"
+V9S0518,purchase,1,1,scented drawer liners,272,,clear,"For what it's worth, I got my scented drawer liners for 272 brand new"
+V9S0519,purchase,1,1,prescription sunglasses,107.90,,clear,"For what it's worth, I got my prescription sunglasses for ¥107.90 brand new"
+V9S0520,purchase,1,1,airport transfer,643,,clear,"For what it's worth, I got my airport transfer for ¥643 brand new"
+V9S0521,purchase,1,1,high waisted jeans,775,,clear,"I have just paid ₹775 for a new high waisted jeans, which should arrive tomorrow."
+V9S0522,purchase,1,1,baby wipes,306,,clear,"I have just paid ₹306 for a new baby wipes, which should arrive tomorrow."
+V9S0523,purchase,1,1,Sunday roast,793,,clear,"I have just paid ₹793 for a new Sunday roast, which should arrive tomorrow."
+V9S0524,purchase,1,1,birthday cupcakes,589.90,,clear,"I have just paid €589.90 for a new birthday cupcakes, which should arrive tomorrow."
+V9S0525,purchase,1,1,sparkling mineral water,224.90,,clear,"I have just paid ¥224.90 for a new sparkling mineral water, which should arrive tomorrow."
+V9S0526,purchase,1,1,electricity,378.50,,clear,"I have just paid 378.50 for a new electricity, which should arrive tomorrow."
+V9S0527,purchase,1,1,movie ticket,294,,clear,"I have just paid 294 for a new movie ticket, which should arrive tomorrow."
+V9S0528,purchase,1,1,steel toe work boots,877.50,,clear,"I have just paid $877.50 for a new steel toe work boots, which should arrive tomorrow."
+V9S0529,purchase,1,1,brunch,223,,clear,"I have just paid €223 for a new brunch, which should arrive tomorrow."
+V9S0530,purchase,1,1,driving lesson,707,,clear,"I have just paid ¥707 for a new driving lesson, which should arrive tomorrow."
+V9S0531,purchase,1,1,pork katsu sandwich,101,,clear,"I have just paid $101 for a new pork katsu sandwich, which should arrive tomorrow."
+V9S0532,purchase,1,1,salted egg croissant,424.50,,clear,"I have just paid $424.50 for a new salted egg croissant, which should arrive tomorrow."
+V9S0533,purchase,1,1,fast charger,681,,clear,"I have just paid $681 for a new fast charger, which should arrive tomorrow."
+V9S0534,purchase,1,1,mineral sunscreen,480,,clear,"I have just paid £480 for a new mineral sunscreen, which should arrive tomorrow."
+V9S0535,purchase,1,1,wheel alignment,682.90,,clear,"I have just paid 682.90 for a new wheel alignment, which should arrive tomorrow."
+V9S0536,purchase,1,1,yoga class pass,300,,clear,"I have just paid ₹300 for a new yoga class pass, which should arrive tomorrow."
+V9S0537,purchase,1,1,bike tune up,236.50,,clear,"I have just paid €236.50 for a new bike tune up, which should arrive tomorrow."
+V9S0538,purchase,1,1,tonkotsu ramen,85.50,,clear,"I have just paid $85.50 for a new tonkotsu ramen, which should arrive tomorrow."
+V9S0539,purchase,1,1,cargo pants,386,,clear,"I have just paid £386 for a new cargo pants, which should arrive tomorrow."
+V9S0540,purchase,1,1,childcare,513,,clear,"I have just paid ₹513 for a new childcare, which should arrive tomorrow."
+V9S0541,purchase,1,1,pumpkin spice latte,832.90,,clear,The shop charged me €832.90 for the pumpkin spice latte last Friday.
+V9S0542,purchase,1,1,backstage pass,514.50,,clear,The shop charged me €514.50 for the backstage pass last Friday.
+V9S0543,purchase,1,1,black tights,443,,clear,The shop charged me 443 for the black tights last Friday.
+V9S0544,purchase,1,1,Sunday roast,158,,clear,The shop charged me £158 for the Sunday roast last Friday.
+V9S0545,purchase,1,1,scotch bonnet peppers,788,,clear,The shop charged me ¥788 for the scotch bonnet peppers last Friday.
+V9S0546,purchase,1,1,thin sliced beef,121.90,,clear,The shop charged me ₹121.90 for the thin sliced beef last Friday.
+V9S0547,purchase,1,1,loaded nachos,177,,clear,The shop charged me 177 for the loaded nachos last Friday.
+V9S0548,purchase,1,1,lobster roll,315.50,,clear,The shop charged me ¥315.50 for the lobster roll last Friday.
+V9S0549,purchase,1,1,standing fan,144,,clear,The shop charged me 144 for the standing fan last Friday.
+V9S0550,purchase,1,1,train pass,54.90,,clear,The shop charged me 54.90 for the train pass last Friday.
+V9S0551,purchase,1,1,watermelon slush,530,,clear,The shop charged me £530 for the watermelon slush last Friday.
+V9S0552,purchase,1,1,plush penguin,130.50,,clear,The shop charged me £130.50 for the plush penguin last Friday.
+V9S0553,purchase,1,1,frozen coffee,104.50,,clear,The shop charged me £104.50 for the frozen coffee last Friday.
+V9S0554,purchase,1,1,croissant,636,,clear,The shop charged me $636 for the croissant last Friday.
+V9S0555,purchase,1,1,dishwasher tablets,443.50,,clear,The shop charged me ¥443.50 for the dishwasher tablets last Friday.
+V9S0556,purchase,1,1,fleece slippers,253.90,,clear,The shop charged me 253.90 for the fleece slippers last Friday.
+V9S0557,purchase,1,1,toast,445.50,,clear,The shop charged me ₹445.50 for the toast last Friday.
+V9S0558,purchase,1,1,coconut cream,115,,clear,The shop charged me ₹115 for the coconut cream last Friday.
+V9S0559,purchase,1,1,flip flops,640.50,,clear,The shop charged me $640.50 for the flip flops last Friday.
+V9S0560,purchase,1,1,beef brisket tacos,651.90,,clear,The shop charged me ¥651.90 for the beef brisket tacos last Friday.
+V9S0561,purchase,1,1,contact lens solution,87,,clear,Signed up for the contact lens solution for ₹87
+V9S0562,purchase,1,1,dried mango slices,641,,clear,Signed up for the dried mango slices for €641
+V9S0563,purchase,1,1,taxi fare,318,,clear,Signed up for the taxi fare for £318
+V9S0564,purchase,1,1,sewing kit,326,,clear,Signed up for the sewing kit for 326
+V9S0565,purchase,1,1,MagSafe phone case,373.50,,clear,Signed up for the MagSafe phone case for 373.50
+V9S0566,purchase,1,1,Tesco Extra,613.90,,clear,Signed up for the Tesco Extra for £613.90
+V9S0567,purchase,1,1,egg drop soup,125,,clear,Signed up for the egg drop soup for 125
+V9S0568,purchase,1,1,monthly bus pass,559.50,,clear,Signed up for the monthly bus pass for ₹559.50
+V9S0569,purchase,1,1,window washing,568.50,,clear,Signed up for the window washing for £568.50
+V9S0570,purchase,1,1,USB flash drive,42.50,,clear,Signed up for the USB flash drive for £42.50
+V9S0571,purchase,1,1,train ticket,342.90,,clear,Signed up for the train ticket for 342.90
+V9S0572,purchase,1,1,iced pistachio latte,356,,clear,Signed up for the iced pistachio latte for €356
+V9S0573,purchase,1,1,silk pajamas,451.90,,clear,Signed up for the silk pajamas for ¥451.90
+V9S0574,purchase,1,1,garden hose reel,536,,clear,Signed up for the garden hose reel for 536
+V9S0575,purchase,1,1,petrol,801,,clear,Signed up for the petrol for ¥801
+V9S0576,purchase,1,1,baby wipes,263,,clear,Signed up for the baby wipes for €263
+V9S0577,purchase,1,1,watercolour paints,669.90,,clear,Signed up for the watercolour paints for 669.90
+V9S0578,purchase,1,1,PVC pipe,555,,clear,Signed up for the PVC pipe for ₹555
+V9S0579,purchase,1,1,dry cleaning,469,,clear,Signed up for the dry cleaning for ¥469
+V9S0580,purchase,1,1,rice cooker,290.90,,clear,Signed up for the rice cooker for €290.90
+V9S0581,purchase,1,1,baseball cards,178,,clear,I purchased the baseball cards with my own money (178).
+V9S0582,purchase,1,1,wool trench coat,791,,clear,I purchased the wool trench coat with my own money (¥791).
+V9S0583,purchase,1,1,drinks,450.90,,clear,I purchased the drinks with my own money (£450.90).
+V9S0584,purchase,1,1,chocolate,519.90,,clear,I purchased the chocolate with my own money (¥519.90).
+V9S0585,purchase,1,1,boot resoling,881,,clear,I purchased the boot resoling with my own money ($881).
+V9S0586,purchase,1,1,vet bill,406,,clear,I purchased the vet bill with my own money (406).
+V9S0587,purchase,1,1,nonstick wok,61,,clear,I purchased the nonstick wok with my own money (61).
+V9S0588,purchase,1,1,pickled red onions,705.90,,clear,I purchased the pickled red onions with my own money (£705.90).
+V9S0589,purchase,1,1,fitness band strap,278,,clear,I purchased the fitness band strap with my own money (₹278).
+V9S0590,purchase,1,1,sandwich,325,,clear,I purchased the sandwich with my own money ($325).
+V9S0591,purchase,1,1,photo restoration,415.90,,clear,I purchased the photo restoration with my own money (415.90).
+V9S0592,purchase,1,1,internet bill,767.50,,clear,I purchased the internet bill with my own money (₹767.50).
+V9S0593,purchase,1,1,annual domain renewal,43,,clear,I purchased the annual domain renewal with my own money (£43).
+V9S0594,purchase,1,1,carving knife,323,,clear,I purchased the carving knife with my own money (€323).
+V9S0595,purchase,1,1,printing,854,,clear,I purchased the printing with my own money (£854).
+V9S0596,purchase,1,1,prescription,439,,clear,I purchased the prescription with my own money (€439).
+V9S0597,purchase,1,1,crochet hooks,411.90,,clear,I purchased the crochet hooks with my own money (£411.90).
+V9S0598,purchase,1,1,aquarium filter,180,,clear,I purchased the aquarium filter with my own money (€180).
+V9S0599,purchase,1,1,frozen coffee,855,,clear,I purchased the frozen coffee with my own money (₹855).
+V9S0600,purchase,1,1,avocado toast,619,,clear,I purchased the avocado toast with my own money (619).
+V9S0601,purchase,1,1,wireless mouse,335,,clear,"used wireless mouse bought for £335, I wouldn't pay any more than that"
+V9S0602,purchase,1,1,electric kettle,682,,clear,"used electric kettle bought for £682, I wouldn't pay any more than that"
+V9S0603,purchase,1,1,MagSafe phone case,150.90,,clear,"used MagSafe phone case bought for €150.90, I wouldn't pay any more than that"
+V9S0604,purchase,1,1,newspaper,663,,clear,"used newspaper bought for ¥663, I wouldn't pay any more than that"
+V9S0605,purchase,1,1,chino shorts,302.90,,clear,"used chino shorts bought for 302.90, I wouldn't pay any more than that"
+V9S0606,purchase,1,1,leather bound journal,186.50,,clear,"used leather bound journal bought for ₹186.50, I wouldn't pay any more than that"
+V9S0607,purchase,1,1,car detailing,402,,clear,"used car detailing bought for 402, I wouldn't pay any more than that"
+V9S0608,purchase,1,1,bath mat,115,,clear,"used bath mat bought for £115, I wouldn't pay any more than that"
+V9S0609,purchase,1,1,dried mango slices,752,,clear,"used dried mango slices bought for 752, I wouldn't pay any more than that"
+V9S0610,purchase,1,1,boot resoling,454,,clear,"used boot resoling bought for $454, I wouldn't pay any more than that"
+V9S0611,purchase,1,1,rent,432.90,,clear,"used rent bought for £432.90, I wouldn't pay any more than that"
+V9S0612,purchase,1,1,wireless charging pad,340,,clear,"used wireless charging pad bought for 340, I wouldn't pay any more than that"
+V9S0613,purchase,1,1,folding ladder,720,,clear,"used folding ladder bought for £720, I wouldn't pay any more than that"
+V9S0614,purchase,1,1,eyebrow threading,773,,clear,"used eyebrow threading bought for ¥773, I wouldn't pay any more than that"
+V9S0615,purchase,1,1,booking fee,571,,clear,"used booking fee bought for €571, I wouldn't pay any more than that"
+V9S0616,purchase,1,1,cloud storage,773.90,,clear,"used cloud storage bought for ₹773.90, I wouldn't pay any more than that"
+V9S0617,purchase,1,1,bird seed,167,,clear,"used bird seed bought for ¥167, I wouldn't pay any more than that"
+V9S0618,purchase,1,1,matatu fare,253,,clear,"used matatu fare bought for €253, I wouldn't pay any more than that"
+V9S0619,purchase,1,1,breakfast sausages,241,,clear,"used breakfast sausages bought for 241, I wouldn't pay any more than that"
+V9S0620,purchase,1,1,canvas tote bag,647,,clear,"used canvas tote bag bought for 647, I wouldn't pay any more than that"
+V9S0621,purchase,1,1,ice cream,286,,clear,I booked the ice cream on their website and had to pay ₹286 in cash
+V9S0622,purchase,1,1,late checkout,124,,clear,I booked the late checkout on their website and had to pay $124 in cash
+V9S0623,purchase,1,1,swedish massage,325.50,,clear,I booked the swedish massage on their website and had to pay 325.50 in cash
+V9S0624,purchase,1,1,pizza delivery,644,,clear,I booked the pizza delivery on their website and had to pay ₹644 in cash
+V9S0625,purchase,1,1,potting soil,514,,clear,I booked the potting soil on their website and had to pay 514 in cash
+V9S0626,purchase,1,1,tailored suit,174,,clear,I booked the tailored suit on their website and had to pay £174 in cash
+V9S0627,purchase,1,1,mason jars,561,,clear,I booked the mason jars on their website and had to pay $561 in cash
+V9S0628,purchase,1,1,climbing chalk,723,,clear,I booked the climbing chalk on their website and had to pay 723 in cash
+V9S0629,purchase,1,1,swim cap,788.90,,clear,I booked the swim cap on their website and had to pay ₹788.90 in cash
+V9S0630,purchase,1,1,sweet corn soup,185,,clear,I booked the sweet corn soup on their website and had to pay $185 in cash
+V9S0631,purchase,1,1,grass fed steak,59.50,,clear,I booked the grass fed steak on their website and had to pay 59.50 in cash
+V9S0632,purchase,1,1,wireless earbuds,376,,clear,I booked the wireless earbuds on their website and had to pay ¥376 in cash
+V9S0633,purchase,1,1,security camera,332,,clear,I booked the security camera on their website and had to pay €332 in cash
+V9S0634,purchase,1,1,climbing lesson,553.90,,clear,I booked the climbing lesson on their website and had to pay 553.90 in cash
+V9S0635,purchase,1,1,snacks,243.50,,clear,I booked the snacks on their website and had to pay 243.50 in cash
+V9S0636,purchase,1,1,basmati rice,180,,clear,I booked the basmati rice on their website and had to pay 180 in cash
+V9S0637,purchase,1,1,crochet hooks,60,,clear,I booked the crochet hooks on their website and had to pay $60 in cash
+V9S0638,purchase,1,1,cashmere scarf,118,,clear,I booked the cashmere scarf on their website and had to pay 118 in cash
+V9S0639,purchase,1,1,ballet shoes,446.50,,clear,I booked the ballet shoes on their website and had to pay $446.50 in cash
+V9S0640,purchase,1,1,glass coffee table,702.90,,clear,I booked the glass coffee table on their website and had to pay $702.90 in cash
+V9S0641,purchase,1,0,toll,258.50,,mixed,I got the toll for ¥258.50 about 2 years ago
+V9S0642,purchase,1,0,prescription,225,,mixed,I got the prescription for €225 about 8 weeks ago
+V9S0643,purchase,1,0,stone chip repair,76.90,,mixed,I got the stone chip repair for ₹76.90 about 14 months ago
+V9S0644,purchase,1,0,rattan chair,287,,mixed,I got the rattan chair for 287 about 5 hours ago
+V9S0645,purchase,1,0,inkjet printer,817,,mixed,I got the inkjet printer for 817 about 3 hours ago
+V9S0646,purchase,1,0,web hosting,425.50,,mixed,I got the web hosting for 425.50 about 11 hours ago
+V9S0647,purchase,1,0,blood tests,659,,mixed,I got the blood tests for £659 about 11 days ago
+V9S0648,purchase,1,0,maid of honor dress,123.50,,mixed,I got the maid of honor dress for 123.50 about 6 hours ago
+V9S0649,purchase,1,0,season ski pass,413.50,,mixed,I got the season ski pass for ₹413.50 about 12 months ago
+V9S0650,purchase,1,0,adjustable wrench,620,,mixed,I got the adjustable wrench for ¥620 about 11 weeks ago
+V9S0651,purchase,1,0,apricot jam,780,,mixed,I got the apricot jam for 780 about 4 minutes ago
+V9S0652,purchase,1,0,hair dryer,253.90,,mixed,I got the hair dryer for 253.90 about 15 minutes ago
+V9S0653,purchase,1,0,frozen blueberries,134.90,,mixed,I got the frozen blueberries for 134.90 about 8 minutes ago
+V9S0654,purchase,1,0,lawn mowing,796.90,,mixed,I got the lawn mowing for €796.90 about 9 minutes ago
+V9S0655,purchase,1,0,data analytics course,330,,mixed,I got the data analytics course for ¥330 about 14 days ago
+V9S0656,purchase,1,0,bluetooth turntable,61.90,,mixed,I got the bluetooth turntable for $61.90 about 11 minutes ago
+V9S0657,purchase,1,0,child seat rental,44,,mixed,I got the child seat rental for ¥44 about 9 years ago
+V9S0658,purchase,1,0,folding ladder,33.50,,mixed,I got the folding ladder for 33.50 about 7 minutes ago
+V9S0659,purchase,1,0,in game coins,378,,mixed,I got the in game coins for ₹378 about 5 weeks ago
+V9S0660,purchase,1,0,cheese,641,,mixed,I got the cheese for ¥641 about 9 years ago
+V9S0661,purchase,1,0,season ski pass,26.90,,mixed,Paid £26.90 for season ski pass in 1990.
+V9S0662,purchase,1,0,audiobook,835.50,,mixed,Paid 835.50 for audiobook in 2003.
+V9S0663,purchase,1,0,guided walking tour,785,,mixed,Paid ₹785 for guided walking tour in 2006.
+V9S0664,purchase,1,0,usb hub,175.50,,mixed,Paid $175.50 for usb hub in 2003.
+V9S0665,purchase,1,0,digital game download,597.50,,mixed,Paid ¥597.50 for digital game download in 2007.
+V9S0666,purchase,1,0,tacos,456,,mixed,Paid ¥456 for tacos in 2007.
+V9S0667,purchase,1,0,car rental,614,,mixed,Paid 614 for car rental in 2006.
+V9S0668,purchase,1,0,iced tea,276.50,,mixed,Paid ¥276.50 for iced tea in 1996.
+V9S0669,purchase,1,0,fitted sheets,87,,mixed,Paid £87 for fitted sheets in 1992.
+V9S0670,purchase,1,0,car detailing,347,,mixed,Paid £347 for car detailing in 2004.
+V9S0671,purchase,1,0,air purifier filter,294,,mixed,Paid 294 for air purifier filter in 2013.
+V9S0672,purchase,1,0,bike repair,69.90,,mixed,Paid 69.90 for bike repair in 2011.
+V9S0673,purchase,1,0,airport shuttle,254,,mixed,Paid €254 for airport shuttle in 2002.
+V9S0674,purchase,1,0,furniture delivery,725,,mixed,Paid 725 for furniture delivery in 2004.
+V9S0675,purchase,1,0,wiper blades,824.90,,mixed,Paid 824.90 for wiper blades in 1993.
+V9S0676,purchase,1,0,key cutting,541,,mixed,Paid $541 for key cutting in 2004.
+V9S0677,purchase,1,0,gel manicure,732.50,,mixed,Paid ₹732.50 for gel manicure in 1993.
+V9S0678,purchase,1,0,gold hoop earrings,801,,mixed,Paid 801 for gold hoop earrings in 1998.
+V9S0679,purchase,1,0,annual domain renewal,55,,mixed,Paid $55 for annual domain renewal in 2011.
+V9S0680,purchase,1,0,memory card,776.90,,mixed,Paid £776.90 for memory card in 2022.
+V9S0681,purchase,1,0,premium petrol,42.90,,mixed,I paid £42.90 for the 14 gallon premium petrol
+V9S0682,purchase,1,0,air purifier filter,776.90,,mixed,I paid 776.90 for the 14 litre air purifier filter
+V9S0683,purchase,1,0,avocado toast,345,,mixed,I paid ¥345 for the 11 gallon avocado toast
+V9S0684,purchase,1,0,petrol,18.50,,mixed,I paid ¥18.50 for the 5 cm petrol
+V9S0685,purchase,1,0,cargo pants,404,,mixed,I paid $404 for the 4 cm cargo pants
+V9S0686,purchase,1,0,monitor arm,419,,mixed,I paid $419 for the 6 mm monitor arm
+V9S0687,purchase,1,0,mini lemon tarts,112,,mixed,I paid $112 for the 11 kg mini lemon tarts
+V9S0688,purchase,1,0,lunch,857,,mixed,I paid 857 for the 5 inch lunch
+V9S0689,purchase,1,0,wiper blades,512,,mixed,I paid 512 for the 4 mm wiper blades
+V9S0690,purchase,1,0,in game coins,486,,mixed,I paid £486 for the 9 gallon in game coins
+V9S0691,purchase,1,0,Spanish lessons,198.50,,mixed,I paid €198.50 for the 2 lbs Spanish lessons
+V9S0692,purchase,1,0,plastic storage bin,32,,mixed,I paid $32 for the 11 inch plastic storage bin
+V9S0693,purchase,1,0,pickled red onions,140,,mixed,I paid $140 for the 11 kg pickled red onions
+V9S0694,purchase,1,0,road toll,307,,mixed,I paid ₹307 for the 8 litre road toll
+V9S0695,purchase,1,0,smart light bulbs,365.50,,mixed,I paid 365.50 for the 4 inch smart light bulbs
+V9S0696,purchase,1,0,bird seed,395,,mixed,I paid 395 for the 3 mm bird seed
+V9S0697,purchase,1,0,aged gouda,529,,mixed,I paid ₹529 for the 7 oz aged gouda
+V9S0698,purchase,1,0,car rental,791.90,,mixed,I paid $791.90 for the 3 lbs car rental
+V9S0699,purchase,1,0,audiobook player,610,,mixed,I paid €610 for the 7 kg audiobook player
+V9S0700,purchase,1,0,mason jars,851.90,,mixed,I paid 851.90 for the 8 inch mason jars
+V9S0701,purchase,1,0,replacement remote,210.90,,mixed,My replacement remote arrived after 5 hours and cost 210.90.
+V9S0702,purchase,1,0,sympathy flowers,26,,mixed,My sympathy flowers arrived after 14 months and cost ¥26.
+V9S0703,purchase,1,0,kitchen roll,853.90,,mixed,My kitchen roll arrived after 11 days and cost 853.90.
+V9S0704,purchase,1,0,Disneyland tickets,876,,mixed,My Disneyland tickets arrived after 8 hours and cost ¥876.
+V9S0705,purchase,1,0,paint,132,,mixed,My paint arrived after 14 minutes and cost ₹132.
+V9S0706,purchase,1,0,theory test,595,,mixed,My theory test arrived after 8 years and cost £595.
+V9S0707,purchase,1,0,sweet corn soup,689,,mixed,My sweet corn soup arrived after 13 minutes and cost 689.
+V9S0708,purchase,1,0,streaming stick,428,,mixed,My streaming stick arrived after 6 hours and cost ₹428.
+V9S0709,purchase,1,0,portable power bank,55.50,,mixed,My portable power bank arrived after 3 months and cost ₹55.50.
+V9S0710,purchase,1,0,trouser alterations,438.90,,mixed,My trouser alterations arrived after 15 hours and cost £438.90.
+V9S0711,purchase,1,0,calligraphy pens,54,,mixed,My calligraphy pens arrived after 11 weeks and cost ¥54.
+V9S0712,purchase,1,0,glass coffee table,445,,mixed,My glass coffee table arrived after 15 hours and cost €445.
+V9S0713,purchase,1,0,murder mystery novel,760.90,,mixed,My murder mystery novel arrived after 10 hours and cost 760.90.
+V9S0714,purchase,1,0,bus fare,372,,mixed,My bus fare arrived after 14 months and cost 372.
+V9S0715,purchase,1,0,cinema ticket,541,,mixed,My cinema ticket arrived after 15 minutes and cost 541.
+V9S0716,purchase,1,0,bamboo cutting board,171.50,,mixed,My bamboo cutting board arrived after 5 days and cost ₹171.50.
+V9S0717,purchase,1,0,flat white,618,,mixed,My flat white arrived after 6 minutes and cost £618.
+V9S0718,purchase,1,0,cab ride,789,,mixed,My cab ride arrived after 10 minutes and cost $789.
+V9S0719,purchase,1,0,hockey tickets,729,,mixed,My hockey tickets arrived after 13 weeks and cost €729.
+V9S0720,purchase,1,0,fuel,801.50,,mixed,My fuel arrived after 13 years and cost $801.50.
+V9S0721,quote,0,0,,,,none,A decent merino wool socks will cost you €731.
+V9S0722,quote,0,0,,,,none,A decent bus pass will cost you €157.
+V9S0723,quote,0,0,,,,none,A decent rabies shot will cost you 604.
+V9S0724,quote,0,0,,,,none,A decent printer paper will cost you £270.
+V9S0725,quote,0,0,,,,none,A decent steel toe work boots will cost you 837.50.
+V9S0726,quote,0,0,,,,none,A decent bowling tickets will cost you 359.
+V9S0727,quote,0,0,,,,none,A decent towing will cost you €689.90.
+V9S0728,quote,0,0,,,,none,A decent box braids will cost you 863.
+V9S0729,quote,0,0,,,,none,A decent graphic tee will cost you 861.50.
+V9S0730,quote,0,0,,,,none,A decent bubble tea will cost you ₹275.50.
+V9S0731,quote,0,0,,,,none,A decent guided walking tour will cost you $317.50.
+V9S0732,quote,0,0,,,,none,A decent in game coins will cost you 70.90.
+V9S0733,quote,0,0,,,,none,A decent egg drop soup will cost you $255.50.
+V9S0734,quote,0,0,,,,none,A decent car rental will cost you ₹754.
+V9S0735,quote,0,0,,,,none,A decent dog boarding will cost you ₹872.90.
+V9S0736,quote,0,0,,,,none,A decent climbing lesson will cost you ¥647.
+V9S0737,quote,0,0,,,,none,A decent glass coffee table will cost you €308.
+V9S0738,quote,0,0,,,,none,A decent cat food will cost you £834.
+V9S0739,quote,0,0,,,,none,A decent lobster roll will cost you €24.50.
+V9S0740,quote,0,0,,,,none,A decent laundry will cost you £439.50.
+V9S0741,quote,0,0,,,,none,They want ₹761.90 for the bathroom cleaner around here
+V9S0742,quote,0,0,,,,none,They want £336 for the mechanical keyboard around here
+V9S0743,quote,0,0,,,,none,They want €87 for the snow pants around here
+V9S0744,quote,0,0,,,,none,They want $568.90 for the dim sum around here
+V9S0745,quote,0,0,,,,none,They want ₹775 for the parking around here
+V9S0746,quote,0,0,,,,none,They want 385 for the prescription around here
+V9S0747,quote,0,0,,,,none,They want €239 for the mesh wifi extender around here
+V9S0748,quote,0,0,,,,none,They want 773 for the gutter cleaning around here
+V9S0749,quote,0,0,,,,none,They want $288.50 for the avocado toast around here
+V9S0750,quote,0,0,,,,none,They want €827 for the Guinness around here
+V9S0751,quote,0,0,,,,none,They want £886 for the pork katsu sandwich around here
+V9S0752,quote,0,0,,,,none,They want 660.90 for the passport renewal around here
+V9S0753,quote,0,0,,,,none,They want £79 for the snacks around here
+V9S0754,quote,0,0,,,,none,They want €851.50 for the tacos around here
+V9S0755,quote,0,0,,,,none,They want $505.90 for the lactose free milk around here
+V9S0756,quote,0,0,,,,none,They want ¥30 for the cotton saree around here
+V9S0757,quote,0,0,,,,none,They want 84.90 for the grass fed steak around here
+V9S0758,quote,0,0,,,,none,They want 588.50 for the peanut brittle around here
+V9S0759,quote,0,0,,,,none,They want $887 for the phone case around here
+V9S0760,quote,0,0,,,,none,They want ₹714.50 for the Home Bargains around here
+V9S0761,other,0,0,,,,none,I spent 14 months trying to fix my snacks.
+V9S0762,other,0,0,,,,none,I spent 3 years trying to fix my laundry detergent.
+V9S0763,other,0,0,,,,none,I spent 5 months trying to fix my water bottle.
+V9S0764,other,0,0,,,,none,I spent 8 years trying to fix my black beans.
+V9S0765,other,0,0,,,,none,I spent 9 days trying to fix my premium petrol.
+V9S0766,other,0,0,,,,none,I spent 14 minutes trying to fix my baggage.
+V9S0767,other,0,0,,,,none,I spent 8 months trying to fix my coconut cream.
+V9S0768,other,0,0,,,,none,I spent 10 days trying to fix my cassette deck.
+V9S0769,other,0,0,,,,none,I spent 9 minutes trying to fix my swim goggles.
+V9S0770,other,0,0,,,,none,I spent 5 years trying to fix my wine.
+V9S0771,other,0,0,,,,none,I spent 5 days trying to fix my silver charm bracelet.
+V9S0772,other,0,0,,,,none,I spent 15 days trying to fix my trouser alterations.
+V9S0773,other,0,0,,,,none,I spent 13 months trying to fix my jasmine rice.
+V9S0774,other,0,0,,,,none,I spent 3 weeks trying to fix my car detailing.
+V9S0775,other,0,0,,,,none,I spent 8 years trying to fix my priority boarding.
+V9S0776,other,0,0,,,,none,I spent 3 weeks trying to fix my calligraphy pens.
+V9S0777,other,0,0,,,,none,I spent 14 years trying to fix my scooter hire.
+V9S0778,other,0,0,,,,none,I spent 6 weeks trying to fix my compressed air duster.
+V9S0779,other,0,0,,,,none,I spent 5 weeks trying to fix my snow pants.
+V9S0780,other,0,0,,,,none,I spent 14 minutes trying to fix my aviator shades.
+V9S0781,other,0,0,,,,none,My smart watch weighs about 2 gallon.
+V9S0782,other,0,0,,,,none,My dinner weighs about 8 lbs.
+V9S0783,other,0,0,,,,none,My pad thai weighs about 15 gallon.
+V9S0784,other,0,0,,,,none,My microfiber towels weighs about 6 inch.
+V9S0785,other,0,0,,,,none,My coffee weighs about 7 lbs.
+V9S0786,other,0,0,,,,none,My wine weighs about 9 kg.
+V9S0787,other,0,0,,,,none,My room deposit weighs about 2 gallon.
+V9S0788,other,0,0,,,,none,My portable projector weighs about 13 mm.
+V9S0789,other,0,0,,,,none,My canvas tote bag weighs about 9 mm.
+V9S0790,other,0,0,,,,none,My airport transfer weighs about 9 inch.
+V9S0791,other,0,0,,,,none,My hotel room weighs about 15 inch.
+V9S0792,other,0,0,,,,none,My plastic storage bin weighs about 5 inch.
+V9S0793,other,0,0,,,,none,My desk organizer weighs about 14 mm.
+V9S0794,other,0,0,,,,none,My compressed air duster weighs about 14 cm.
+V9S0795,other,0,0,,,,none,My smoke detector weighs about 10 mm.
+V9S0796,other,0,0,,,,none,My child seat rental weighs about 9 kg.
+V9S0797,other,0,0,,,,none,My lingonberry jam weighs about 12 kg.
+V9S0798,other,0,0,,,,none,My window washing weighs about 3 litre.
+V9S0799,other,0,0,,,,none,My black beans weighs about 6 inch.
+V9S0800,other,0,0,,,,none,My flip flops weighs about 8 inch.
+V9S0801,plan,0,0,,,,none,I would have bought a music subscription for $135 if I could
+V9S0802,plan,0,0,,,,none,I would have bought a electric kettle for $89.90 if I could
+V9S0803,plan,0,0,,,,none,I would have bought a football jerseys for £405 if I could
+V9S0804,plan,0,0,,,,none,I would have bought a breakfast sausages for ¥324.90 if I could
+V9S0805,plan,0,0,,,,none,I would have bought a gold hoop earrings for 560.90 if I could
+V9S0806,plan,0,0,,,,none,I would have bought a data analytics course for ¥323.90 if I could
+V9S0807,plan,0,0,,,,none,I would have bought a course fee for ₹242 if I could
+V9S0808,plan,0,0,,,,none,I would have bought a cassette deck for ₹626 if I could
+V9S0809,plan,0,0,,,,none,I would have bought a spiral binding for ₹508 if I could
+V9S0810,plan,0,0,,,,none,I would have bought a swim goggles for 731 if I could
+V9S0811,plan,0,0,,,,none,I would have bought a Little River Market for ₹779 if I could
+V9S0812,plan,0,0,,,,none,I would have bought a roasted seaweed snacks for $192 if I could
+V9S0813,plan,0,0,,,,none,I would have bought a towing for 527.90 if I could
+V9S0814,plan,0,0,,,,none,I would have bought a Lunch for £97 if I could
+V9S0815,plan,0,0,,,,none,I would have bought a phone tripod for $387.90 if I could
+V9S0816,plan,0,0,,,,none,I would have bought a guitar strings for 31 if I could
+V9S0817,plan,0,0,,,,none,I would have bought a hand blender for 571 if I could
+V9S0818,plan,0,0,,,,none,I would have bought a sweet corn soup for ¥432.50 if I could
+V9S0819,plan,0,0,,,,none,I would have bought a bus pass for ₹77 if I could
+V9S0820,plan,0,0,,,,none,I would have bought a steel lunch box for ¥479.50 if I could
+V9S0821,other_payer,0,0,,,,none,A friend of mine bought the maths tutoring for ¥838.90 online.
+V9S0822,other_payer,0,0,,,,none,A friend of mine bought the compressed air duster for €31.90 online.
+V9S0823,other_payer,0,0,,,,none,A friend of mine bought the mushroom risotto for 117.90 online.
+V9S0824,other_payer,0,0,,,,none,A friend of mine bought the butter chicken combo for $306 online.
+V9S0825,other_payer,0,0,,,,none,A friend of mine bought the airport transfer for €367.50 online.
+V9S0826,other_payer,0,0,,,,none,A friend of mine bought the tampons for £648 online.
+V9S0827,other_payer,0,0,,,,none,A friend of mine bought the popcorn for ¥385.50 online.
+V9S0828,other_payer,0,0,,,,none,A friend of mine bought the bus pass for £68 online.
+V9S0829,other_payer,0,0,,,,none,A friend of mine bought the in game coins for 679 online.
+V9S0830,other_payer,0,0,,,,none,A friend of mine bought the graph paper for €611 online.
+V9S0831,other_payer,0,0,,,,none,A friend of mine bought the overnight parking for €823.50 online.
+V9S0832,other_payer,0,0,,,,none,A friend of mine bought the fresh orange juice for ₹487.50 online.
+V9S0833,other_payer,0,0,,,,none,A friend of mine bought the suit alterations for 488.90 online.
+V9S0834,other_payer,0,0,,,,none,A friend of mine bought the cargo pants for ₹828.50 online.
+V9S0835,other_payer,0,0,,,,none,A friend of mine bought the roasted seaweed snacks for ₹306 online.
+V9S0836,other_payer,0,0,,,,none,A friend of mine bought the puffer coat for 367.90 online.
+V9S0837,other_payer,0,0,,,,none,A friend of mine bought the salted egg croissant for 784 online.
+V9S0838,other_payer,0,0,,,,none,A friend of mine bought the data analytics course for ₹292 online.
+V9S0839,other_payer,0,0,,,,none,A friend of mine bought the cloud storage upgrade for £42.90 online.
+V9S0840,other_payer,0,0,,,,none,A friend of mine bought the potting soil for 844 online.
+V9S0841,question,0,0,,,,none,Do you think I paid too much for the scented drawer liners at 722.50?
+V9S0842,question,0,0,,,,none,Do you think I paid too much for the car air freshener at 292.50?
+V9S0843,question,0,0,,,,none,Do you think I paid too much for the maths tutoring at 444.50?
+V9S0844,question,0,0,,,,none,Do you think I paid too much for the stainless steel pressure cooker at $239.90?
+V9S0845,question,0,0,,,,none,Do you think I paid too much for the car repairs at €896.90?
+V9S0846,question,0,0,,,,none,Do you think I paid too much for the bath mat at €56?
+V9S0847,question,0,0,,,,none,Do you think I paid too much for the bucket hat at ₹581.90?
+V9S0848,question,0,0,,,,none,Do you think I paid too much for the sofa shampooing at £450?
+V9S0849,question,0,0,,,,none,Do you think I paid too much for the deep tissue massage at $269?
+V9S0850,question,0,0,,,,none,Do you think I paid too much for the hot chocolate at 245?
+V9S0851,question,0,0,,,,none,Do you think I paid too much for the toll at ¥830.90?
+V9S0852,question,0,0,,,,none,Do you think I paid too much for the dash cam at $784?
+V9S0853,question,0,0,,,,none,Do you think I paid too much for the mushroom risotto at $421?
+V9S0854,question,0,0,,,,none,Do you think I paid too much for the tutoring at ¥149.50?
+V9S0855,question,0,0,,,,none,Do you think I paid too much for the sofa bed at $67.50?
+V9S0856,question,0,0,,,,none,Do you think I paid too much for the climbing chalk at 293?
+V9S0857,question,0,0,,,,none,Do you think I paid too much for the monitor arm at 710?
+V9S0858,question,0,0,,,,none,Do you think I paid too much for the shea body butter at ¥622.50?
+V9S0859,question,0,0,,,,none,Do you think I paid too much for the boba at ¥719.50?
+V9S0860,question,0,0,,,,none,Do you think I paid too much for the checked baggage at 526.50?
+V9S0861,denial,0,0,,,,none,"I nearly spent ₹537 on that sofa shampooing, glad I didn't."
+V9S0862,denial,0,0,,,,none,"I nearly spent 79.50 on that taxi fare, glad I didn't."
+V9S0863,denial,0,0,,,,none,"I nearly spent 393 on that rain boots, glad I didn't."
+V9S0864,denial,0,0,,,,none,"I nearly spent £660.90 on that movie tickets, glad I didn't."
+V9S0865,denial,0,0,,,,none,"I nearly spent €301.90 on that HDMI adapter, glad I didn't."
+V9S0866,denial,0,0,,,,none,"I nearly spent 150 on that blackout curtains, glad I didn't."
+V9S0867,denial,0,0,,,,none,"I nearly spent ₹786 on that violin rosin, glad I didn't."
+V9S0868,denial,0,0,,,,none,"I nearly spent 238 on that weatherproof extension cord, glad I didn't."
+V9S0869,denial,0,0,,,,none,"I nearly spent 278 on that chewing gum, glad I didn't."
+V9S0870,denial,0,0,,,,none,"I nearly spent 305.50 on that dim sum, glad I didn't."
+V9S0871,denial,0,0,,,,none,"I nearly spent ₹338 on that vintage wedding dress, glad I didn't."
+V9S0872,denial,0,0,,,,none,"I nearly spent 460 on that glass coffee table, glad I didn't."
+V9S0873,denial,0,0,,,,none,"I nearly spent ₹179.50 on that data analytics course, glad I didn't."
+V9S0874,denial,0,0,,,,none,"I nearly spent £303 on that gas bill, glad I didn't."
+V9S0875,denial,0,0,,,,none,"I nearly spent 254 on that Café de Flore, glad I didn't."
+V9S0876,denial,0,0,,,,none,"I nearly spent €668 on that sleeper berth, glad I didn't."
+V9S0877,denial,0,0,,,,none,"I nearly spent ₹302 on that ice cream, glad I didn't."
+V9S0878,denial,0,0,,,,none,"I nearly spent €759.50 on that audiobook, glad I didn't."
+V9S0879,denial,0,0,,,,none,"I nearly spent $880 on that brunch, glad I didn't."
+V9S0880,denial,0,0,,,,none,"I nearly spent 20 on that soap, glad I didn't."

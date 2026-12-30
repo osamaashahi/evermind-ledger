@@ -1,6 +1,5 @@
 """V9 source boundaries, group assignments and training-only labels."""
 import csv
-from hashlib import sha256
 from dataset import ROOT
 from v5_data import signatures
 import v6_data
@@ -27,7 +26,7 @@ def development():
 def training(extra=True):
     # Preserve partially annotated examples.  No inference from missing labels.
     rows = v6_data.training() + v6b.pairs()
-    rows += [r for name in v7_data.TRAIN for r in v7_data.load(name)] + v8_data.fresh()
+    rows += [r for name in v7_data.TRAIN for r in v7_data.load(name)] + v8_data.fresh() + load("contrasts")
     if extra:
         rows += load("train")
     if len({r.id for r in rows}) != len(rows):
@@ -42,3 +41,36 @@ def annotations():
 def read_csv(path):
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def partition(group):
+    n = int(group[:8], 16) % 100
+    return "train" if n < 65 else "dev" if n < 80 else "public"
+
+
+def audit():
+    from V9.verify_sources import verify
+    v8_data.audit()
+    verify(V9)
+    old = previous()
+    seen = [set(g) for g in zip(*(signatures(r.text) for r in old))]
+    ids = {r.id for r in old}
+    assignments = {c["id"]: partition(c["author_group"]) for c in read_csv(V9 / "credits.csv")}
+    report = {}
+    for split in ("blind", "train", "dev", "public", "contrasts"):
+        rows = load(split)
+        for r in rows:
+            if r.id in ids or assignments.get(r.id) != (None if split in ("blind", "contrasts") else split):
+                raise ValueError(f"Unexpected row or partition at {r.id}")
+            ids.add(r.id)
+            for s, bucket in zip(signatures(r.text), seen, strict=True):
+                if s in bucket:
+                    raise ValueError(f"Repeated input {r.id}")
+                bucket.add(s)
+        report[split] = dict(rows=len(rows), events=sum(r.event for r in rows),
+                             ready=sum(r.ready for r in rows))
+    return report
+
+
+if __name__ == "__main__":
+    print(audit())

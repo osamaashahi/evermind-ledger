@@ -161,7 +161,7 @@ def compare(sections, gold, vs, ts, layers, recipes, xs, chosen):
     return report
 
 
-def export(directory, report, sections, gold, vs, ts, layers):
+def export(directory, report, sections, gold, vs, ts, layers, native=NATIVE):
     directory.mkdir(parents=True, exist_ok=True)
     prior.summary_csv(directory / "intent.csv", report, sections, vs)
 
@@ -196,9 +196,9 @@ def export(directory, report, sections, gold, vs, ts, layers):
 
     columns = ["dataset", "id", "expected"] + [f"{arm}_{k}" for arm in vs for k in ("top", "decision")]
     columns += ["event_expected", "ready_expected", "reason_expected"]
-    columns += [f"{arm}_{k}" for arm in layers for k in six.TASKS] + [f"{arm}_reason" for arm in NATIVE]
+    columns += [f"{arm}_{k}" for arm in layers for k in six.TASKS] + [f"{arm}_reason" for arm in native]
     columns += [f"{k}_{suffix}" for k in v7_data.FIELDS for suffix in
-                ("expected", "v7", "v7_offsets", "v8", "v8_offsets")]
+                ["expected", *(name for arm in native for name in (arm, arm+"_offsets"))]]
     rows = []
     swift = v7_original.regression_labels(sections["groups"]["regression"])
     for group, cases in (sections["groups"] | sections["development"]).items():
@@ -209,10 +209,10 @@ def export(directory, report, sections, gold, vs, ts, layers):
                 row.extend((top(v), decision(v, ts[arm])))
             row.extend(getattr(r, key, "") for key in ("event", "ready", "reason"))
             row.extend(int(output[r.id][task]) for output in layers.values() for task in six.TASKS)
-            row.extend(layers[k][r.id]["reason"] for k in NATIVE)
+            row.extend(layers[k][r.id]["reason"] for k in native)
             for j, k in enumerate(v7_data.FIELDS):
                 row.append(getattr(gold[r.id], k) if r.id in gold else swift.get(r.id, ("N/A",)*3)[j])
-                for arm in NATIVE:
+                for arm in native:
                     s = layers[arm][r.id]["spans"][k]
                     row.extend((r.text[s["start"]:s["end"]] if s else "",
                                 f'{s["start"]}:{s["end"]}' if s else ""))

@@ -86,7 +86,7 @@ def targets(r, tokens, gold):
         bill, _ = match(gold.bill, True)
     intent = -1 if r.id.startswith(("V6X", "V6Y")) else LABELS.index(r.label)
     reason = CLASSES.index(r.reason) if getattr(r, "reason", "") in CLASSES else -1
-    repeat = 4 if r.id.startswith("V9") else 1 if "-" in r.id else 2
+    repeat = 4 if r.id.startswith(("V9P", "V9T")) else 1 if "-" in r.id else 2
     return [intent, r.event, -1 if r.ready is None else r.ready, reason, item, end, paid, bill, repeat]
 
 
