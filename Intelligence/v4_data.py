@@ -1,5 +1,6 @@
 """Named train/development inputs and separate audits for the fourth experiment."""
 import csv
+import hashlib
 import re
 
 from dataset import LABELS, ROOT, Row, TESTS, read
@@ -59,14 +60,25 @@ def breakdown():
     return {name: read(name) for name in TESTS}
 
 
+def fingerprint(rows):
+    encoded = "".join(f"{r.id}\t{r.label}\t{r.text}\n" for r in rows).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def audit():
     audit_v3()
     old, recent, new, dev = training_sets()
     groups = evaluation_sets()
     if sum(breakdown().values(), []) != groups["previous"]:
         raise ValueError("Original subgroups changed")
-    distinct(old + recent + dev["original"] + sum(prior_tests().values(), []),
-             new + dev["extra"] + groups["blind"])
+    original = old + recent + dev["original"] + sum((v for k, v in groups.items() if k != "blind"), [])
+    added = new + dev["extra"] + groups["blind"]
+    distinct(original, added)
+    # Pin the texts, labels and order of both snapshots, including the old Swift fixtures.
+    if fingerprint(original) != "4fa8aa67559e2b624c3d7d4bbcd688285b048cdfd9b03e69eecd516d0469f5cf":
+        raise ValueError("Prior data changed from the V3 comparison")
+    if fingerprint(added) != "252f2ce2fc39e93d84b748052fd580e110ddc745ce6700491cb8d101f66397c4":
+        raise ValueError("V4 data changed after development")
     return dict(original=len(old) + len(recent), additions=len(new),
                 development={k: len(rows) for k, rows in dev.items()},
                 evaluation={k: len(rows) for k, rows in groups.items()})
