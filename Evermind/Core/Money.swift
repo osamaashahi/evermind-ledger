@@ -131,7 +131,7 @@ struct AmountFormat: Codable, Equatable, Sendable {
     }
 }
 
-private enum AmountError: LocalizedError {
+enum AmountError: LocalizedError {
     case invalid, nonpositive, grouping, overflow, unsupported
     case precision(LedgerCurrency)
 

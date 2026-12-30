@@ -10,7 +10,7 @@ Use an Apple silicon Mac with macOS 26 or later, Xcode 26 or later selected and 
 bash Scripts/evaluate.sh
 ```
 
-Allow several minutes for hundreds of on-device requests. The script runs each test in a separate Swift test process, prints summaries and writes one ignored `Evermind-evaluation-*.txt` in the repository root. It includes OS and toolchain versions, a revision when available, synthetic case IDs, model responses and observed ledger outcomes. It uses disposable databases. It does not read the app's ledger. Review the file before sharing it. A missing report, skipped live test or failing test stops the script and preserves the results collected so far.
+Allow several minutes for hundreds of on-device requests. The script runs each test in a separate Swift test process, prints summaries and writes one ignored `Evermind-evaluation-*.txt` in the repository root. It includes OS and toolchain versions, a revision when available, synthetic case IDs, model responses and observed ledger outcomes. It uses disposable databases. It does not read the app's ledger. Review the file before sharing it. The v2 exporter writes results directly to the file so console diagnostics cannot split a case. It checks the number of distinct case IDs in each section. A skipped, incomplete or failed run stops the script and preserves earlier results.
 
 Use `bash Scripts/evaluate.sh --controls` to run only the two model-free ledger checks on macOS or Linux. Ordinary `swift test` runs both controls, scoring and order checks. It skips live generation by default.
 

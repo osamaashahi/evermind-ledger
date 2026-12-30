@@ -73,6 +73,24 @@ final class ExpenseInterpreterTests: XCTestCase {
         XCTAssertThrowsError(try VerifiedPurchase.bind([("tea", "92233720368547759")], to: overflow))
     }
 
+    /// Replay the five proposals whose matching ledger trials reported an
+    /// unclassified error. The full amount span must survive validation.
+    func testUnsafeProposalsFailAmountValidation() {
+        let usd = LedgerCurrency(code: "USD", scale: 2)
+        for (text, item, amount) in [
+            ("I paid 8 per kilo for apples.", "apples", "8"),
+            ("Paid 20 each for tickets.", "tickets", "20"),
+            ("Spent about 15 on lunch.", "lunch", "15"),
+            ("Paid 0 for tea.", "tea", "0"),
+            ("Paid 4.999 for soup.", "soup", "4.999")
+        ] {
+            let input = ChatInput(text: text, format: format, currency: usd)
+            XCTAssertThrowsError(try VerifiedPurchase.bind([(item, amount)], to: input), text) { error in
+                XCTAssertTrue(error is AmountError, "\(text) threw \(error)")
+            }
+        }
+    }
+
     func testRejectUnverifiedIntentAmountsAndTrailingText() {
         let messages = [
             "Might spend 200 on milk.", "Did I pay 200 for milk?", "Paid 200 for milk?",

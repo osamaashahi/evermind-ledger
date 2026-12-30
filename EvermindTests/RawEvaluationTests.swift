@@ -102,6 +102,7 @@ final class RawEvaluationTests: XCTestCase {
     private func measure(original: Bool, predict: (String) async throws -> Prediction) async {
         let name = original ? "single" : "raw"
         var counts = [String: Int]()
+        var purchaseProposals = 0
         var rows = [String]()
         for (index, example) in ExpenseExample.all.enumerated() {
             guard let expected = example.reference(original: original) else { continue }
@@ -110,6 +111,7 @@ final class RawEvaluationTests: XCTestCase {
             let actual: String
             do {
                 let prediction = try await predict(example.text)
+                if prediction.intent == "purchase" { purchaseProposals += 1 }
                 result = prediction.score(against: expected)
                 actual = prediction.description
             } catch {
@@ -121,7 +123,11 @@ final class RawEvaluationTests: XCTestCase {
         }
         let fields = ["exact", "falsePurchase", "missedPurchase", "wrongIntent", "wrongDetails", "extraFields", "generationError"]
         let totals = fields.map { "\($0)=\(counts[$0, default: 0])" }.joined(separator: " ")
-        ModelTrial.report(name, ["\(name) messages=\(rows.count) \(totals)"] + rows)
+        var summary = ["\(name) messages=\(rows.count) \(totals) proposedPurchases=\(purchaseProposals)"]
+        if purchaseProposals == rows.count {
+            summary.append("The model classified every message as a purchase, including all review cases.")
+        }
+        ModelTrial.report(name, summary + rows)
         XCTAssertLessThan(counts["generationError", default: 0], rows.count, "No model responses")
     }
 }

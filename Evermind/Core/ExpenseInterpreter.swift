@@ -52,8 +52,7 @@ struct SystemExpenseInterpreter: ExpenseInterpreter {
             Never compute, infer a price or share a price between purchases.
             """)
         let proposal = try await session.respond(
-            to: input.text, generating: PurchaseProposal.self,
-            options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 256)
+            to: input.text, generating: PurchaseProposal.self, options: Self.generationOptions
         ).content
         try Task.checkCancellation()
         return (proposal.intent, proposal.items.map {
@@ -63,6 +62,19 @@ struct SystemExpenseInterpreter: ExpenseInterpreter {
         throw InterpretationError.unavailable
         #endif
     }
+
+    #if canImport(FoundationModels) && (os(iOS) || os(macOS))
+    @available(iOS 26, macOS 26, *)
+    private static var generationOptions: GenerationOptions {
+        // Keep the Xcode 26 SDK and OS 26 deployment targets supported.
+        #if compiler(>=6.4)
+        if #available(iOS 27, macOS 27, *) {
+            return GenerationOptions(samplingMode: .greedy, maximumResponseTokens: 256)
+        }
+        #endif
+        return GenerationOptions(sampling: .greedy, maximumResponseTokens: 256)
+    }
+    #endif
 }
 
 #if canImport(FoundationModels) && (os(iOS) || os(macOS))

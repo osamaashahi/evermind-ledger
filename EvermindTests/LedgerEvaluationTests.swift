@@ -41,7 +41,8 @@ private actor TrialInterpreter: ExpenseInterpreter {
             switch error {
             case InterpretationError.review: status = "rejected"
             case InterpretationError.unavailable: status = "unavailable"
-            default: status = "error"
+            case is AmountError: status = "invalidAmount"
+            default: status = "error.\(type(of: error))"
             }
             throw error
         }

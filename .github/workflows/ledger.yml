@@ -58,6 +58,8 @@ jobs:
           persist-credentials: false
       - name: Select the latest stable Xcode
         run: python3 .github/select_xcode.py
+      - name: Check the SwiftPM report on macOS without model access
+        run: bash Scripts/evaluate.sh --controls
       - name: Compile the app and physical device tests without signing
         run: |
           set -o pipefail

@@ -27,7 +27,21 @@ enum ModelTrial {
             activity.add(attachment)
         }
         #else
-        print("BEGIN EVERMIND \(name)\n\(body)\nEND EVERMIND \(name)")
+        let section = "BEGIN EVERMIND \(name)\n\(body)\nEND EVERMIND \(name)"
+        // XCTest and swift test can interleave diagnostics with long stdout
+        // writes. The runner pre-creates one file and runs trials sequentially.
+        guard let path = ProcessInfo.processInfo.environment["EVERMIND_EVALUATION_REPORT"] else {
+            print(section)
+            return
+        }
+        do {
+            let file = try FileHandle(forWritingTo: URL(fileURLWithPath: path))
+            defer { try? file.close() }
+            try file.seekToEnd()
+            try file.write(contentsOf: Data((section + "\n").utf8))
+        } catch {
+            XCTFail("Could not export \(name) results: \(error)")
+        }
         #endif
     }
 }
