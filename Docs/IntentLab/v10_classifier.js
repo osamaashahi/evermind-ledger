@@ -38,12 +38,13 @@ function v10Roles(text, tokens, z, labels) {
 
 // Intelligence/v10_model.py. Each field competes with its own null span. A
 // matching V9 vote is attached to a source interval, never to the number's value.
-function v10Fields(tokens, features, z, roles, previous, config) {
+function v10Fields(tokens, features, z, roles, previous, config, rawItems) {
   function votes(key, spans, logits) {
     const target = previous[key]
     const weight = key === 'item' ? config.item : config.amount
     return softmax(logits).map((p, i) => {
       const span = spans[i]
+      if (rawItems && key === 'item' && span) rawItems.set(span.start + ':' + span.end, p)
       const same = target?.start === span?.start && target?.end === span?.end
       return (1 - weight) * p + weight * Number(same)
     })
@@ -104,7 +105,7 @@ function v10Fields(tokens, features, z, roles, previous, config) {
 function roleTester(base, v7, v8, previous, model) {
   const classify = neuralTester(base, v7, v8, previous)
   const network = v9Ensemble(model, {layers: 3, sentence: 32, token: 13}, v10Features)
-  return text => {
+  return (text, includeEvidence = false) => {
     const {v9, evidence: {tokens, chosen, eligibility}} = classify(text, true)
     const {features, vector: z} = network(text, tokens)
     const roles = v10Roles(text, tokens, z, model.roles)
@@ -115,21 +116,25 @@ function roleTester(base, v7, v8, previous, model) {
     const weight = model.event.prior
     const eventScore = (1 - weight) * softmax(z.slice(10, 12))[1] + weight * v9.eventScore
     const event = eventScore >= model.event.cutoff
-    const spans = event ? v10Fields(tokens, features, z, roles, chosen, model.fields) :
-      {item: null, paid: null, bill: null}
+    // V11 also compares the pre-threshold selections of V9 and V10.
+    const recent = event || includeEvidence ? v10Fields(tokens, features, z, roles, chosen, model.fields) : null
+    const spans = event ? recent : {item: null, paid: null, bill: null}
     const reasons = softmax(z.slice(14, 21))
-    let readyScore = 0
-    if (event && spans.item && spans.paid && !spans.bill && safeAmount(text)) {
+    let recentEligibility = 0
+    if (recent?.item && recent.paid && !recent.bill && safeAmount(text)) {
       const [a, b, c, d] = model.ready.weights
-      const certainty = Math.min(spans.item.score, spans.paid.score)
-      const personal = roles.find(r => r.start === spans.paid.start).probabilities.paid
+      const certainty = Math.min(recent.item.score, recent.paid.score)
+      const personal = roles.find(r => r.start === recent.paid.start).probabilities.paid
       const score = a * softmax(z.slice(12, 14))[1] + b * reasons[0] + c * personal + d * eligibility
-      readyScore = score * (1 - model.ready.confidence * (1 - certainty))
+      recentEligibility = score * (1 - model.ready.confidence * (1 - certainty))
     }
+    const readyScore = event ? recentEligibility : 0
     const ready = readyScore >= model.ready.cutoff
     const reason = expenseReason(event, ready, spans, reasons, v8.reasons.labels)
     const values = expenseValues(text, spans)
-    return {v9, v10: {top: label, label, decision, scores, event, eventScore,
-                      ready, readyScore, reason, spans, values, roles}}
+    const result = {v9, v10: {top: label, label, decision, scores, event, eventScore,
+                              ready, readyScore, reason, spans, values, roles}}
+    if (includeEvidence) result.evidence = {tokens, chosen, eligibility, recent, recentEligibility}
+    return result
   }
 }
