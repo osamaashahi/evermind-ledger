@@ -12,3 +12,9 @@ The user target is 98–99% precision, recall and accuracy. Report the three sep
 6. The historical improvement check is at least 25% fewer false referrals than V4B with no loss of purchase count, at most 72 false referrals and at least 954 purchases. Also compare with the strongest historical recall of 988. A stricter check requires no drop on any purchase-bearing group. Report paired gains and losses and the exact two-sided paired test on negatives. The historical results informed the research question. Only the new blind set is fresh for V5. A small p-value on the old examples alone cannot establish usefulness in deployment.
 
 Keep the app, storage and accounting verification unchanged. Save code, weights, data lineage and research results as checkpoints. Keep the supplied third-party ZIP and its original programs outside Git.
+
+### Specialist and test isolation
+
+The two base classifiers use identical inputs. The additional specialist will train on hard negatives and real purchase labels from the training partition, plus separately authored synthetic contrasts. Its extra examples make it a test of the whole procedure. It is excluded from the matched two-model comparison. Test its effect against a blend with no specialist, including on development. Learn from word order, item context and the positions of number spans without looking up merchants, products or answers. No features use row identifiers.
+
+A new writer supplied 480 test messages. Three collided with existing messages after normalization. The 477 retained inputs contain 192 purchases and 285 negatives. A different writer supplied 420 development messages of which 412 were kept. Both writers worked independently from the repository. Screen overlaps with case and punctuation ignored, with model tokens after numeric masking, and with both number masking and punctuation removal.

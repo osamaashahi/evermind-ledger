@@ -1,0 +1,413 @@
+id,label,text
+V5D0001,purchase,I got a pastry for $3 before work
+V5D0002,refund,Just received a partial refund of 12.50 on the order
+V5D0003,clarify,I bought the $14 pan then took it back a minute later
+V5D0004,quote,They quoted me 400 to repaint the room
+V5D0005,plan,If it rains I'll get an umbrella for five bucks
+V5D0006,purchase,I paid the dog walker yesterday
+V5D0007,clarify,Spent another ten this morning
+V5D0008,clarify,"I chipped in on the $80 bar tab, forgot how much"
+V5D0009,purchase,got myself a new charger
+V5D0010,purchase,I paid to park near the museum
+V5D0011,clarify,bought 4 x milk 2.75?
+V5D0012,clarify,9 quid yesterday
+V5D0013,quote,Monthly pass is 68 according to the sign
+V5D0014,plan,Remind me to order batteries
+V5D0015,denial,I decided against buying the boots
+V5D0016,purchase,sent the cleaner $60 for today
+V5D0017,correction,Move the movie tickets back a day
+V5D0018,other,They gave me $25 for taking a survey
+V5D0019,refund,They credited my card for the canceled show
+V5D0020,purchase,I bought flour for tomorrow's bake sale
+V5D0021,other_payer,The office manager paid the $90 invoice
+V5D0022,question,What was my biggest expense over the holidays
+V5D0023,plan,About to pay the sitter
+V5D0024,other,I spent twenty minutes looking for my keys
+V5D0025,clarify,dinner was 90 split between us
+V5D0026,purchase,I paid $12 out of pocket for my prescription
+V5D0027,correction,Cancel that $10 snack entry
+V5D0028,purchase,I covered lunch for the interns
+V5D0029,other_payer,The new hire bought a round of drinks
+V5D0030,purchase,finally grabbed that $59 backpack
+V5D0031,question,Is my $15 haircut in there?
+V5D0032,other,transferred the rent money to our joint account
+V5D0033,purchase,I got the windshield fixed on my dime
+V5D0034,other_payer,$8 ticket paid by the tour company
+V5D0035,correction,Sorry I meant 18 for gas
+V5D0036,plan,Paying my $35 membership fee next Friday
+V5D0037,purchase,I spent 17 on dinner without a drink
+V5D0038,clarify,"One of those charges was mine and one was my sister's, 9 and 11"
+V5D0039,refund,The airline refunded my ticket in full
+V5D0040,denial,Couldn't bring myself to spend fifty on socks
+V5D0041,purchase,my card was charged $15 for luggage storage
+V5D0042,clarify,"$50, no clue what for"
+V5D0043,purchase,Spent $235 on groceries for the entire month
+V5D0044,other_payer,She bought the bread for £2.10
+V5D0045,purchase,A pair of socks cost me 7 euros
+V5D0046,purchase,$43 spent at the garden center on potting soil
+V5D0047,purchase,Ordered more filters for the coffee machine
+V5D0048,other_payer,Work covered my flight
+V5D0049,other,pulled $30 out of savings for the weekend
+V5D0050,purchase,"two coffees, $9 total"
+V5D0051,other,Made $20 selling an old chair
+V5D0052,other_payer,Taxi home was paid for by the venue
+V5D0053,denial,"Didn't have to pay for the museum, free entry"
+V5D0054,other_payer,They charged his debit card for my ticket
+V5D0055,purchase,My half of brunch was $21 and I paid it in cash
+V5D0056,question,Tell me how much I've paid in rent this year
+V5D0057,quote,$12.99 is what they charge for that plan
+V5D0058,purchase,$16 for noodles
+V5D0059,quote,"Found a deal on dog food, 15 a bag"
+V5D0061,purchase,I bought that book you mentioned
+V5D0062,quote,The cafe charges $3 per espresso
+V5D0063,other_payer,"Dad filled my tank for me, forty bucks"
+V5D0064,denial,Almost paid $75 for a cab but walked instead
+V5D0065,other_payer,Roommate paid for the toilet paper this time
+V5D0066,other_payer,I ordered the cab and Max paid the fare
+V5D0067,other,"My birthday money arrived, 60 bucks"
+V5D0068,purchase,Got the whole bunch of bananas for $2
+V5D0069,correction,Make the tip six instead of five
+V5D0070,other_payer,He just renewed his gym membership for $100
+V5D0071,purchase,Paid 29 for a phone case with shipping
+V5D0072,other_payer,On the way home my brother paid the tolls
+V5D0073,clarify,I paid for the food or maybe I just tipped
+V5D0074,other_payer,I drove and my passenger paid for gas
+V5D0075,question,Have I logged my $8 breakfast yet?
+V5D0076,other,I earned a hundred quid on my day off
+V5D0077,other_payer,$25 for parking came out of her account
+V5D0078,other,just finished my coffee
+V5D0079,other,I bought into his story for a while
+V5D0080,purchase,I put $25 worth of fuel in the scooter
+V5D0081,purchase,Market groceries 63.09
+V5D0082,denial,The train ticket purchase failed again
+V5D0083,purchase,Put the groceries on my card
+V5D0084,other,Got my ticket scanned at the door
+V5D0085,other_payer,my friend paid my share too
+V5D0086,purchase,topped up my bus pass this morning
+V5D0087,other_payer,She covered the bill when I forgot my wallet
+V5D0088,purchase,I picked up a loaf of rye on my walk home
+V5D0089,purchase,I paid a dollar to use the restroom
+V5D0090,other,Got 35 for babysitting
+V5D0091,correction,The one I just added should be in pounds
+V5D0092,plan,Next time I'll buy the family pass
+V5D0093,question,What's my total for the week so far?
+V5D0094,purchase,£3.20 sandwich
+V5D0095,purchase,laundromat $6 cash
+V5D0096,quote,I can get the same phone for 240 online
+V5D0097,refund,Jay paid me back for lunch
+V5D0098,purchase,The washing machine repair cost me £140
+V5D0099,clarify,about 18
+V5D0100,question,What did I spend on groceries in April?
+V5D0101,purchase,I picked up the check for $88
+V5D0102,clarify,"Remember my $10 taxi, also when was my last ride?"
+V5D0103,question,How much was that last taxi I took
+V5D0104,purchase,Renewed my passport yesterday for a hundred and thirty dollars
+V5D0105,purchase,I had to pay a late fee on my water bill
+V5D0106,other,Won a tenner on a scratch card
+V5D0107,clarify,I covered everything
+V5D0108,purchase,Just paid the annual membership fee of $120
+V5D0109,purchase,Gym dues $39.95
+V5D0110,purchase,I bought the pass but haven't used it yet
+V5D0111,denial,The $30 payment was declined
+V5D0112,other,the train comes at 7.30
+V5D0113,clarify,just put 87.90 on my card
+V5D0114,other,Received my salary just now
+V5D0115,clarify,They took thirty off me again
+V5D0116,purchase,filled the tank on the way in
+V5D0117,quote,The estimate for parts is $210
+V5D0118,purchase,$54 dinner incl tip
+V5D0119,purchase,sixteen quid for the train home
+V5D0120,purchase,Signed up for dance lessons and paid the $80 deposit
+V5D0121,purchase,"Needed new batteries, paid 8 for a pack"
+V5D0122,correction,I typed 33 but dinner was thirty
+V5D0123,plan,I'm saving for a $600 laptop
+V5D0124,correction,"I forgot to include tax on the lamp, total should be 31"
+V5D0125,clarify,two shirts for 15 each or maybe that's both
+V5D0126,purchase,I covered a $74 tab for us
+V5D0127,plan,I was thinking of taking a taxi for $19
+V5D0128,quote,My dentist wants 95 for a cleaning
+V5D0129,clarify,just ordered it for 23
+V5D0130,other,I worked a paid shift on Sunday
+V5D0131,purchase,paid the sitter for Friday night
+V5D0132,other,picked up a $200 bonus at work
+V5D0133,purchase,splurged on a nice pillow
+V5D0134,other_payer,that was her $19 purchase from the gift shop
+V5D0135,correction,"I accidentally logged my rent twice, delete one"
+V5D0136,purchase,My new glasses set me back two hundred dollars
+V5D0137,other,Spent the afternoon in the garden
+V5D0138,question,How often have I bought lunch this month
+V5D0139,denial,I haven't paid the phone bill yet
+V5D0141,clarify,don't remember if I actually paid the $65
+V5D0142,other_payer,A stranger paid for my $5 breakfast
+V5D0143,clarify,the usual for 8.95 please
+V5D0144,purchase,we split the pizza and I paid my $13 share
+V5D0145,quote,The plumber says it'll be 150 plus materials
+V5D0146,purchase,I paid the plumber even though the tap still drips
+V5D0147,purchase,bought myself an ice cream after the run
+V5D0148,quote,A new key runs about $8 at the hardware store
+V5D0149,purchase,I was going to skip dessert but got pie for six bucks
+V5D0150,purchase,"booked and paid for the campsite, 36 for the weekend"
+V5D0151,purchase,"I paid for breakfast, she drove"
+V5D0152,quote,They'll do delivery for an extra five
+V5D0153,purchase,covered my own flight this time
+V5D0154,refund,Work reimbursed my $45 taxi ride
+V5D0155,quote,"The ad says half off, now $22"
+V5D0156,purchase,My lunch order went through for $17.04
+V5D0157,clarify,paid my $9 fee and disputed my $25 charge
+V5D0158,other_payer,My aunt sent the florist $35 for roses
+V5D0159,purchase,One hundred and ten dollars went on my phone bill
+V5D0160,other_payer,the $60 lunch was on Steve
+V5D0161,clarify,Got some today for a fiver
+V5D0162,purchase,Grabbed tea after class for three fifty
+V5D0163,purchase,Just bought a secondhand desk for the study
+V5D0164,other,The book has 320 pages
+V5D0165,refund,She sent me $9 to cover her share of the pizza
+V5D0166,correction,Edit last week's phone bill to 79.95
+V5D0167,clarify,I paid $60 then they voided part of it
+V5D0168,clarify,3 gallons gas 3.49
+V5D0169,other,I paid attention in class today
+V5D0170,purchase,I paid 32.10 for a ride to the airport at 5am
+V5D0171,purchase,We were out of soap so I bought a few bars
+V5D0172,question,Pull up my last utility payment
+V5D0173,purchase,paid $66 to get the tires rotated
+V5D0174,purchase,Picked up a birthday card for 2.99
+V5D0175,quote,My usual sandwich went up to nine dollars
+V5D0176,purchase,renewed my library card for a fee
+V5D0177,purchase,The dog groomer charged me forty five dollars today
+V5D0178,other,I sold my watch for eighty
+V5D0179,purchase,8.50 bus ticket
+V5D0180,purchase,dry cleaning came to 22
+V5D0181,clarify,paid 40 for dinner and got 15 back from Dave
+V5D0182,quote,A train ride would cost me six quid
+V5D0183,clarify,got a bunch of postcards for a dollar each
+V5D0184,clarify,that was $15 well spent
+V5D0185,purchase,Travel mug from the corner shop cost me 8.90
+V5D0186,other_payer,my neighbor spent $15 on that plant
+V5D0187,clarify,6 rolls of tape 7.99
+V5D0188,question,Did I pay for parking yesterday?
+V5D0189,purchase,I covered the tolls on our trip
+V5D0190,clarify,seventy bucks
+V5D0191,plan,might grab a $12 lunch later
+V5D0192,purchase,paid for a car wash
+V5D0193,purchase,"I got the curtains for half price, paid $45"
+V5D0194,clarify,I bought one
+V5D0196,purchase,The cat needed a checkup and I paid the vet
+V5D0197,clarify,"half the gas was mine, $45?"
+V5D0198,purchase,"online class, 75 USD"
+V5D0199,clarify,"pairs of gloves, 2 at $9, can't tell if that's the total"
+V5D0200,purchase,$1.50 soda from the vending machine
+V5D0201,other_payer,the school bought all our books
+V5D0202,other,Our dinner reservation is at 8
+V5D0203,other_payer,I offered to pay but Ada took care of the whole $49
+V5D0204,clarify,I covered some of the $72 for groceries
+V5D0205,refund,"My half of dinner came back to me, 25 bucks"
+V5D0206,purchase,ten pounds on petrol
+V5D0207,quote,It says $44 at checkout before tax
+V5D0208,question,Which day did I spend the most last week?
+V5D0209,other,"rent came in from the tenants, $980"
+V5D0210,purchase,spent close to twenty dollars on craft supplies
+V5D0211,purchase,€7 for a sandwich and juice
+V5D0212,purchase,Bought tickets to the matinee!
+V5D0213,quote,Two for $5 on cereal this week
+V5D0214,other,I deposited $60 at the branch
+V5D0215,clarify,Got $30 from Sam and spent $6 at the bakery
+V5D0216,correction,remove that last coffee
+V5D0217,plan,Going to put $30 in the tank tomorrow
+V5D0218,purchase,2 movie tickets for 26 altogether
+V5D0219,purchase,The hotel billed my card 312 when I checked out
+V5D0220,purchase,Spent my change on a packet of gum
+V5D0221,purchase,I gave the driver a four dollar tip
+V5D0222,other,$12 in tips earned today
+V5D0223,question,Did I spend more on trains or cabs?
+V5D0224,purchase,Just ordered the green dress online
+V5D0225,purchase,Bought a round of coffees for the table
+V5D0226,other,Gave my roommate change for a five
+V5D0227,correction,switch my car wash from cash to credit
+V5D0228,purchase,Treated myself to a massage on payday
+V5D0229,purchase,I finally paid off that dentist bill
+V5D0230,other_payer,All I know is he spent 300 on shoes
+V5D0231,quote,Student tickets are just £4
+V5D0232,other,Mom sent me 50 to hold for her
+V5D0233,plan,We should split the cost of the trip
+V5D0234,plan,I hope to book the $80 room this evening
+V5D0235,other,I put 25 aside for concert tickets
+V5D0236,plan,Once I get paid I can buy those boots
+V5D0237,other_payer,He treated us to lunch for about 50
+V5D0238,purchase,14 on fish tacos last night
+V5D0239,clarify,"two large pizzas $18 each I think, receipt says 18"
+V5D0240,purchase,I ended up getting the hiking boots after all
+V5D0241,purchase,This morning I bought a peach for eighty cents
+V5D0242,purchase,Bought a day pass to the pool for each kid
+V5D0243,clarify,coffee for four $6
+V5D0244,correction,"Wait, it was the bakery not the butcher"
+V5D0245,purchase,"I did buy the concert shirt, couldn't resist"
+V5D0246,refund,"Gas money came through from my carpool, twenty"
+V5D0247,quote,The menu says $16 for pasta
+V5D0248,other_payer,Got a $70 meal courtesy of my in-laws
+V5D0250,other,The bank paid me 4.09 interest
+V5D0251,clarify,"a couple of rides, $25 per trip or combined?"
+V5D0252,other_payer,Jo bought the cake for my party
+V5D0253,purchase,$97 came out for my internet bill today
+V5D0254,plan,I'll pay the water bill tonight
+V5D0255,quote,Admission starts at $10
+V5D0256,purchase,"Bought some stamps, no idea what they cost now"
+V5D0257,purchase,paid my share of the rent
+V5D0258,other,Moved 250 into savings
+V5D0259,purchase,gas 42 bucks
+V5D0260,quote,Coffee here is four dollars now
+V5D0261,plan,Maybe I'll treat her to a movie
+V5D0262,other_payer,Ben put the $38 takeout on his card
+V5D0263,refund,I was reimbursed for the printer ink
+V5D0264,other,client finally paid me the 145 they owed for work
+V5D0265,other_payer,Jules spent a tenner at the arcade
+V5D0266,purchase,The movers got $400 from me on Saturday
+V5D0267,correction,Please rename that $25 charge to school supplies
+V5D0268,other,I got paid fifty for fixing a printer
+V5D0269,question,Who did I pay $20 to on Friday
+V5D0270,purchase,Paid $3 to print those forms
+V5D0271,purchase,I spent 13.45 on lunch even though I packed a salad
+V5D0272,purchase,paid the tutor 30 via bank transfer
+V5D0273,purchase,picked up diapers and wipes at the drugstore
+V5D0275,clarify,We paid a hundred for the hotel between us
+V5D0276,purchase,I paid to have a spare key cut
+V5D0277,purchase,I paid fifty in advance for next week's lesson
+V5D0278,purchase,I gave the barber a tenner for a quick shave
+V5D0279,purchase,pet food - $31
+V5D0280,purchase,The movers took cash so I paid them that way
+V5D0281,other_payer,Saw someone spend twenty on a single cookie
+V5D0282,correction,"I paid 40 for those shoes, not 14"
+V5D0283,purchase,paid upfront for the yoga course
+V5D0284,refund,Store gave me a tenner back on the broken kettle
+V5D0285,question,How many coffees did I pay for today?
+V5D0286,other_payer,Insurance paid the dentist in full
+V5D0287,question,Was it 65 I paid the mechanic?
+V5D0289,clarify,"split the bill with friends for 30, unsure if that was my share"
+V5D0290,clarify,bought $20 in supplies then sold some for $12
+V5D0291,purchase,chipped in for the office flowers
+V5D0292,purchase,got a couple of used records at the market
+V5D0293,clarify,shared a taxi $40
+V5D0294,correction,Can you move my $90 train fare to travel?
+V5D0295,plan,I can spend up to $45 on a gift
+V5D0296,purchase,out $9 for a replacement badge
+V5D0297,purchase,Spent the last twenty on a box of diapers
+V5D0298,purchase,just bought a ticket to the fair for eleven
+V5D0299,other_payer,Mom paid for my train ticket
+V5D0300,clarify,paid 22 for groceries and moved 100 into savings
+V5D0301,other_payer,Grandma bought us both ice cream
+V5D0302,question,List the things I spent over $50 on
+V5D0303,purchase,12 dollars on stationery
+V5D0304,purchase,My turn to buy the drinks so I did
+V5D0305,purchase,went halves with my brother on a gift for Dad
+V5D0306,other_payer,My boss bought me a $12 sandwich
+V5D0307,other_payer,My cousin treated me to the movies last night
+V5D0308,correction,Change yesterday's lunch to $13
+V5D0309,quote,He offered to cut my hair for £12
+V5D0310,other,Moving my emergency fund to a new bank
+V5D0311,denial,My $22 order was canceled before they took payment
+V5D0312,other,Can you pick up milk on the way?
+V5D0314,other_payer,My team lead paid for coffee while I found a table
+V5D0315,denial,My card wouldn't go through for the groceries
+V5D0316,other_payer,"It was my sister who paid the fee, not me"
+V5D0317,quote,Saw a jacket listed for eighty bucks
+V5D0318,purchase,Shelled out $70 for a new lock
+V5D0319,purchase,Just dropped ninety bucks on a used bike
+V5D0320,purchase,water bill paid 49.07
+V5D0321,clarify,sent the payment through
+V5D0322,clarify,"paid my rent and got my paycheck today, 1200"
+V5D0323,purchase,Purchased a game for my tablet
+V5D0324,plan,Planning to spend 200 on the party
+V5D0325,purchase,Just had to fork out 19.99 for another cable
+V5D0326,purchase,I didn't buy the coat but I spent $15 on gloves
+V5D0327,purchase,flat white 4.75
+V5D0328,denial,I never ordered that $16 meal
+V5D0329,clarify,picked up a few jars at five dollars apiece
+V5D0330,purchase,ordered more printer ink on my credit card
+V5D0331,refund,The $6 delivery fee was refunded
+V5D0332,quote,daycare costs 90 a day here
+V5D0333,other,Swapped a twenty for two tens
+V5D0334,clarify,delete the coffee and add the $8 sandwich I bought
+V5D0335,quote,asking price on that bike is fifty
+V5D0336,refund,They reversed my gym charge this morning
+V5D0337,quote,It's twenty per person to bowl
+V5D0339,plan,I'd pay ten bucks for decent coffee right now
+V5D0340,purchase,five bucks on fries
+V5D0341,refund,Got the hotel deposit back today
+V5D0342,other,Transferred £18 to my other account
+V5D0343,purchase,I treated Mom to dinner
+V5D0344,correction,"Fix my last entry, I missed a decimal point"
+V5D0345,refund,$30 refund landed in my account
+V5D0346,question,Can you find the charge for my new jacket?
+V5D0347,purchase,ordered sushi on my card for $27.65
+V5D0348,clarify,We went in on a $150 gift
+V5D0349,purchase,bought new laces instead of replacing my shoes
+V5D0350,denial,Left the shop without spending a penny
+V5D0351,purchase,"I covered the full $55 for bowling, no one's paid me back yet"
+V5D0352,other_payer,Our landlord paid $140 to fix the heater
+V5D0353,purchase,car insurance 115 monthly payment
+V5D0354,purchase,Paid the electric bill at last
+V5D0355,quote,Shoes marked down to 29.99
+V5D0356,purchase,Just bought another month of cloud storage
+V5D0357,purchase,cabs today $28
+V5D0358,other_payer,Her haircut cost her sixty
+V5D0359,denial,I didn't buy any coffee today
+V5D0360,purchase,$1800 May rent paid
+V5D0361,purchase,I ordered a burrito for pickup and paid through the app
+V5D0362,plan,Will probably cover dinner for the team
+V5D0363,purchase,That umbrella I bought was only 5 quid
+V5D0364,clarify,Rent split with roomies 950
+V5D0365,denial,Skipped lunch so I didn't spend that twelve
+V5D0366,other,Let's call it a day
+V5D0367,other,that paid off nicely
+V5D0368,other,Just sent my sister a hundred as a loan
+V5D0369,quote,The hotel gave me a rate of 130 per night
+V5D0370,other,sent $15 to Lee by mistake
+V5D0371,other_payer,My kid spent his allowance on trading cards
+V5D0372,clarify,"someone paid 20 for ice, was it me?"
+V5D0373,other_payer,They paid cash for their groceries
+V5D0374,clarify,bought juice for 3 and returned the $5 bottle
+V5D0375,clarify,3 muffins $4
+V5D0376,denial,No charge for parking after all
+V5D0377,purchase,Took the ferry across for $8.75
+V5D0378,other,put my loose change in the piggy bank
+V5D0379,other_payer,our host covered dinner
+V5D0380,correction,take a dollar off the bagel amount
+V5D0381,clarify,It came to $40 in the end
+V5D0382,clarify,"paid for the tickets, still need to pay 18 for parking"
+V5D0383,purchase,taxi home was on me
+V5D0384,purchase,I spent 6.25 on snacks while I waited
+V5D0385,clarify,"I spent 10 on breakfast, how much is left for the week?"
+V5D0386,purchase,"I bought a router, still need cables"
+V5D0387,question,Did I already add the dog food
+V5D0388,correction,That grocery run was on Tuesday actually
+V5D0389,clarify,"Our team split lunch, 16 on the receipt"
+V5D0390,correction,Undo the entry for the cab
+V5D0391,other,My $900 paycheck hit today
+V5D0392,clarify,$6 for the other one
+V5D0393,quote,Gas is 3.80 a gallon down the street
+V5D0394,quote,$7.25 is the going rate for a wash
+V5D0395,purchase,They charged me $5 to check my coat
+V5D0396,purchase,Paid for overnight shipping too
+V5D0397,plan,Need to buy bread on the way home
+V5D0398,purchase,Grabbed a bagel at the station with my own money
+V5D0399,purchase,bought a thermos and took it straight to work
+V5D0400,other,took out 40 cash from the ATM
+V5D0401,other_payer,My husband used his own card for the $75 flowers
+V5D0402,other,I wired 500 from checking to my brokerage account
+V5D0403,question,show me today's purchases
+V5D0404,purchase,went ahead and paid the registration fee
+V5D0405,other_payer,My parents covered every cent of the tuition
+V5D0406,other_payer,I got coffee but my date picked up the tab
+V5D0407,purchase,popped out and bought oat milk
+V5D0408,purchase,bought the kids matching hats for 20 total
+V5D0409,plan,If I bought it I'd be out 40
+V5D0410,purchase,thirty for a trim
+V5D0411,question,when did I buy these headphones
+V5D0412,other,Only got 5 hours of sleep
+V5D0413,purchase,Bought the set for 48 after using my coupon
+V5D0414,purchase,$4 parking downtown
+V5D0415,purchase,Got a haircut and paid cash
+V5D0416,purchase,9.99 music subscription
+V5D0417,quote,That shelf has a $30 price tag
+V5D0418,clarify,take out yesterday's lunch and record my new shoes for 50
+V5D0419,clarify,"I bought some tickets, ten a seat"
+V5D0420,purchase,eggs n milk 6.80
