@@ -11,7 +11,7 @@ Start first-use tests with **no currency selected**. For independent tests of la
 | Step | Exercise | Pass condition |
 | --- | --- | --- |
 | 1A · Storage | Start with a fresh native v1 file. Choose currency after the first manual entry. Add two more purchases, change a price and day, undo one, force-quit and reopen. Lock, unlock and retry. Simulate failure between header and line writes. | Each save has one matching line. No orphan, duplicate or lost purchase. IDs, revisions and sources survive. Verify database, WAL and SHM protection. Keep the prototype suite passing and verify native writes separately. |
-| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using production v2. Exercise production v3 → v4 and v4 → v5. Repeat with a synthetic v6. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
+| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using production v2. Exercise production v3 → v4, v4 → v5 and v5 → v6. Repeat with a synthetic v7. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
 | 1B · Retrieval | Enter onions 340, carrots 280 and flour 280. Use item and day controls. Include a historical fixture with another currency. Test a missing item, then a pending one. | Onions and carrots yield 620, both sources and no flour. Subtotals stay separate. Empty resolution cannot include everything. A live answer changes consistently after an edit. By 1B cover all 16 scenarios through the Swift caller. |
 | 1C · Conversation | Run the interrupted purchase below through the composer. Check the plain-language path and shorthand independently. | The shorthand and targeted controls complete the history without a model. Record whether natural wording was understood automatically. Review the interaction before expanding it. |
 
@@ -42,7 +42,7 @@ Start each row in a new QA ledger. The first choice uses the device suggestion u
 
 | Action | What to verify |
 | --- | --- |
-| Save “Yogurt for 150”, choose a currency and edit the price to 180. Start a new chat and ask “How much did I spend today?” Search for yogurt, reopen the original chat and relaunch. | The answer counts 180 once. The original message still says 150. A thin diagonal crosses 150 beside the stronger 180. VoiceOver announces the change. At large text sizes both prices remain readable. |
+| Save “Yogurt for 150”, choose a currency, ask about today, then edit the price to 180. Start a new chat and ask “How much did I spend today?” Search for yogurt, reopen the original chat and relaunch. | The new answer counts 180 once. The earlier answer and its read-only source retain 150. The original message still says 150. A thin diagonal crosses 150 beside the stronger 180. VoiceOver announces the change. At large text sizes both prices remain readable. |
 | Change the saved price again to 190, then rename the item. Tap the saved reply. | The chat shows 180 crossed out and 190 current. Expense history retains 150, 180 and 190. Only 190 counts. |
 | Send `Bread ?` in one chat. Start another and send `150`. | The other chat cannot apply the price to bread. Return to the first chat to resolve its pending item. |
 | Rename a chat. Leave unsent text in it, switch chats and return. Search by an earlier message. Relaunch. | Each chat keeps its own composer during switching. The name, sent messages and selection survive relaunch. The unsent text clears. |
@@ -76,7 +76,7 @@ Start each row separately. Use the same confirmed currency throughout a row.
 | Action | What to verify |
 | --- | --- |
 | Tap the question on the welcome screen. | The composer offers **Check spending**. Suggestions disappear while editing. Sending shows an empty answer for the date with no currency prompt or invented purchase. |
-| Send `Milk 200, Bread ?`, confirm the currency and ask “How much did I spend today?” | The answer includes Milk at 200. Bread appears as a missing price and contributes nothing. Use the pending count to find Bread. Enter 100. The same answer now shows 300 with both sources. **Spent today** opens the Today filter at 300. |
+| Send `Milk 200, Bread ?`, confirm the currency and ask “How much did I spend today?” | The answer includes Milk at 200. Bread appears as a missing price and contributes nothing. Use the pending count to find Bread. Enter 100. The same answer still shows 200 with a gap for Bread. Ask again and expect 300 with both sources. **View current spending** opens at 300. Choosing Bread shows 100 there and leaves both replies unchanged. |
 | Save a priced item with no pending work before asking any question. | The suggested question about today fills the composer on tap. Editing the draft stays possible. After the first question, the suggestion stops appearing. |
 | At an accessibility text size, tap `Coffee 4` and send it. | The action shows the intended item and price. The currency sheet opens only on Send. Repeat with a long list and scroll the purchase preview. Scrolling or tapping its text must leave the draft intact. |
 | With VoiceOver active, complete first currency selection, add another expense and finish a pending price. | Check the spoken item names, confirmed amounts and missing prices. Check each Edit, Undo, Enter price and Discard control in context. Reopening should not announce old purchases as new. |
@@ -100,7 +100,7 @@ Run each case without a model or seeded labels. Confirm currency on first use. T
 
 ### Step 1C · Delayed interpretation in the research harness
 
-Use an in-house test double for `ExpenseInterpreter` that can return after cancellation. Hold a free-form milk purchase of 200 in progress. Send `Tea 150` and `/today`. Expect 150 confirmed plus visible unfinished work. Release the first result. The live total must reach 350 once with the right sources.
+Use an in-house test double for `ExpenseInterpreter` that can return after cancellation. Hold a free-form milk purchase of 200 in progress. Send `Tea 150` and `/today`. Expect 150 confirmed plus visible unfinished work. Release the first result. The live total must reach 350 once with the right sources. The original reply must retain 150 and the unfinished work.
 
 Repeat with a timeout followed by manual Save, Discard or a new attempt in independent runs. Return the old result after each action, including a conversation switch. It must leave the current records, cards and totals unchanged. A fresh attempt may succeed once. No failure may send the message off device.
 
@@ -157,9 +157,11 @@ Repeat with an interruption just after raw capture and before interpretation. On
 | One missing name in a named question, then all names unresolved | Show the requested names, known subtotal and gap. With none resolved, ask or report no matching record. Never substitute all spending. |
 | Low storage, locked device or interrupted write | Keep the draft when possible, explain retry and never report a failed save as successful. After unlock, replay the same ID once. Query failure must never appear as zero spending. |
 
-### Verify a live answer after a correction
+### Verify a saved answer after a correction
 
-Ask for onions and carrots at 340 and 280. Verify the “Current” label and the displayed range. Correct carrots to 250. Both the refreshed card and a new question must show 590 and the matching sources. Purchase history retains the earlier carrot revision at 280. Reopen a dated question after midnight and verify its original date range. The separate Today control should have moved to the new day. No saved copy of the earlier answer is required.
+Ask for onions and carrots at 340 and 280. Verify **When you asked**, 620 and the displayed range. Correct carrots to 250. The old answer stays at 620 and its read-only carrot source shows 280. **View current spending** and a new question both show 590 with carrots at 250. Reopen after midnight and verify both original date ranges and totals. The separate Today control moves to the new day.
+
+Check that a sent draft has one tick and shows two only once every item is saved. Repeat with a missing price, a long message, large text, VoiceOver and dark mode. For a question from an older installation, verify the original question is present and the app explains the missing result without substituting a current total.
 
 ## 5. Grocery and receipt tests for later releases
 
@@ -206,6 +208,8 @@ The same build passed 25 Python tests, 95 Swift package tests and 79 iOS unit te
 The natural sentence succeeded with supplied, verified proposals in the native store test. Model accuracy and latency are unmeasured. The [live adapter trial](InterpretationProbe.md), physical lock and file protection checks, hands-on VoiceOver and Dynamic Type review, and an uncoached interaction review remain open. Continue using synthetic data.
 
 ### Step 1C conversation review · 29 December 2026
+
+This historical run predates saved chat answers. The v6 requirements above supersede the former live chat behavior.
 
 [The full run for 563efe8](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594952088) passed on an iPhone 17 Pro Simulator using Xcode 26.6, English and the en_US test locale. The macos-latest runner completed all six UI tests in 411.3 seconds of test time. The simulated OS version and time zone were absent from the summary. The [initial macOS 26 job](https://github.com/osamaashahi/evermind-ledger/actions/runs/52594027327/attempts/1) could not acquire a runner. Both workflows targeted the same app commit.
 

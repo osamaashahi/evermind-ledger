@@ -10,7 +10,7 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
 2. Choose **Product → Run**. Tap the milk and bread sentence to fill the composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
-3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Open a source, undo bread and check that the same answer updates to **200**.
+3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Undo bread on the saved purchase. The earlier answer stays at **350**. Ask again and expect **200**.
 4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
 5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Evermind** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
 6. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
@@ -22,8 +22,10 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 - All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. The app reopens the last selected chat. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
 - The examples fill an editable draft. The action above the field shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
 - Tap a saved reply to see the original entry. **Edit** and **Undo** act on that purchase. A pending price stays with its original message. Tap the pending count to return to it.
-- Save “Yogurt for 150” and edit the price to **180**. The original message stays intact. A thin diagonal line crosses 150 beside the current **180**. Only 180 counts. After another edit, tap the saved reply to see all the earlier amounts.
-- Try asking about today **before** adding the bread price. The answer shows the confirmed amount and explains what is still missing. Enter the price on the original message and check the same answer again. The total and its sources update together.
+- One tick means the message is saved to this chat. Two ticks mean all its expenses are in the ledger. A clock marks an interrupted send. Everything stays on this device.
+- Save “Yogurt for 150”, ask about today and then edit the price to **180**. The original message stays intact. A thin diagonal line crosses 150 beside the current **180**. Only 180 counts. Tap the purchase for its full edit history. The earlier answer still counts 150.
+- **When you asked** shows the original totals, purchases and missing prices. Tap a row to see its evidence at that time. **View current spending** opens a separate, editable filter for the same date range. Ask again to keep a new answer in chat.
+- Earlier app versions saved only the question. For those messages the app explains why the old result is unavailable and offers current spending.
 
 ### What the composer understands
 
@@ -96,7 +98,7 @@ The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression j
 
 From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Python with SQLite 3.38 or newer, strict tables and built-in JSON functions. Nine tests exercise the actual DDL embedded in [LedgerSchema.swift](Evermind/Storage/LedgerSchema.swift). Sixteen more cover the earlier flat prototype. Each test uses a disposable local store. No installation or network access is required.
 
-[SwiftPM replays the 16 reference histories](EvermindTests/ReferenceParityTests.swift) against the original SQL, including 31 conversations. The [native scale test](EvermindTests/RecallScaleTests.swift) separately reopens 10,000 payments and checks 429 matching revisions and two currency subtotals. The [conversation tests](EvermindTests/ConversationStoreTests.swift) cover single-conversation recovery, pending prices, original messages and linked replies. The [chat history tests](EvermindTests/ChatHistoryTests.swift) cover switching chats, search and price isolation. The [edit history tests](EvermindTests/ExpenseEditHistoryTests.swift) cover corrections before and after saving. See [coverage and limitations](Docs/Acceptance.md#step-1b-checks).
+[SwiftPM replays the 16 reference histories](EvermindTests/ReferenceParityTests.swift) against the original SQL, including 31 conversations. The [native scale test](EvermindTests/RecallScaleTests.swift) separately reopens 10,000 payments and checks 429 matching revisions and two currency subtotals. The [conversation tests](EvermindTests/ConversationStoreTests.swift) cover single-conversation recovery, pending prices, original messages and linked replies. The [chat history tests](EvermindTests/ChatHistoryTests.swift) cover switching chats, search and price isolation. The [edit history tests](EvermindTests/ExpenseEditHistoryTests.swift) cover corrections before and after saving. The [saved answer tests](EvermindTests/FrozenAnswerTests.swift) cover the original calculations, missing prices and cited revisions across restarts. See [coverage and limitations](Docs/Acceptance.md#step-1b-checks).
 
 ## Project boundaries
 

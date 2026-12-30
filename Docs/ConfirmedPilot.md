@@ -11,7 +11,7 @@
 
 ## Finding an edited expense
 
-Save “Yogurt for 150”, then edit it to 180. The original message stays visible. The reply crosses out 150 diagonally and shows **180** beside it. Tap the reply for the full history. If you changed 150 during review, the original message explains what you typed and 180 is the only saved version.
+Save “Yogurt for 150”, ask about today, then edit it to 180. The earlier answer and its read-only source still show 150. **View current spending** opens the updated total separately. The original message stays visible. The reply crosses out 150 diagonally and shows **180** beside it. Tap the reply for the full history. In a separate run, change 150 during review. The original message explains what you typed and 180 is the only saved version.
 
 Start a **New chat** and ask “How much did I spend today?” The same yogurt contributes 180 once. Use the top-left menu to search for the original message and return to it. When a price is missing, send the number in the chat that contains the open item.
 

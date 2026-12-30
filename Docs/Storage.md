@@ -44,11 +44,11 @@ Before calling a live total complete, check three things. Every requested name m
 
 While showing an answer, use the revision IDs from the same read for its citations. [history.sql](../Memory/history.sql) follows each selected revision back through its predecessors with the original message and decision evidence. A later edit must leave that citation reproducible.
 
-### Live answers in the first release
+### What a revision checkpoint can recover
 
-One SQL snapshot makes the fields within an answer agree. It does not imply that the app should archive every rendered answer. Label cards “Current”, show the actual date interval, and recompute their numbers, matching purchases, citations and gaps together on reopen or after a relevant change. Keep the original date interval even for “today”. Preserve the question and its explicit scope. If the scope cannot be recovered safely, ask instead of guessing. Replacing a visible result must not silently change its meaning.
+The manual spending view refreshes its totals, sources and gaps from one consistent read. A chat answer preserves the original calculation, including its absolute date range. A person can open current spending for that range separately.
 
-**Reproducible limit.** Saving an open carrot proposal after a confirmed onion payment changes the live gap count but leaves the maximum decision sequence at 1. A query through sequence 1 omits open proposals. Keep the decision chain for purchase audit. If testing later justifies frozen chat answers, separately persist the requested words, resolved scope and dates, mappings, currency totals, matching revisions, original gaps and erasure dependencies.
+**Reproducible limit.** Saving an open carrot proposal after a confirmed onion payment changes the live gap count but leaves the maximum decision sequence at 1. A query through sequence 1 omits open proposals. Keep the decision chain for purchase audit. The native v6 app separately captures the evidence needed to reopen an answer.
 
 ## Native v1 payments and lines
 
@@ -81,7 +81,7 @@ Step 1A creates the iPhone store directly in its first format. There is no app u
 | Review | Inspect the original, approve a proposed draft, edit its contents, manually record purchases or dismiss. Confirming a priced multiword name records its full lookup key. Intent checks still apply. |
 | Number | Choose one specific open card or dismiss. The typed price retains its original format. A successful link consumes this number once. |
 | Posted | Each ordered part has its own identity, literal item, optional UTF-8 evidence and either an open price card, a receipt or a dismissal. A receipt may still need first-currency confirmation. |
-| Question | Preserve the requested names and absolute half-open date range. Refresh matching revisions, sources, gaps and totals in one snapshot. A temporary filter adjustment never rewrites the question. |
+| Question | Preserve the requested names and absolute half-open date range. From v6 onward, save matching revisions, gaps and totals in the same transaction. A filter adjustment in live spending never rewrites the question or answer. |
 | Linked or discarded | A later reply or interpretation completion cannot reopen the original target. |
 
 A price reply must identify both its parent and part. Completing it writes the reply text, receipt and amount together. Before the first currency confirmation, a priced receipt stays pending. An explicit code different from a waiting first choice goes to review. Overriding a typed code in the picker requires a second explicit choice. Confirmation binds earlier open questions about prices to that currency. Later preference changes affect future purchases. The source sheet shows the original message and any later price reply.
@@ -108,6 +108,14 @@ The [chat view of a snapshot](../Evermind/Core/Chats.swift) filters messages and
 
 The [spending reader](../Evermind/Storage/SpendingReader.swift) groups earlier revisions by purchase ID. The [price comparison](../Evermind/Core/ExpenseEditHistory.swift) finds the last different amount even after a name or date correction. When someone changes a price before the first save, the chat can display an unambiguous typed price from the original text. That hint creates no payment or revision. Only the effective saved version contributes to spending.
 
+### Native v6 saved answers
+
+[LedgerSchema](../Evermind/Storage/LedgerSchema.swift) adds a nullable answer to each question. The original send first captures the message. [SpendingReader](../Evermind/Storage/SpendingReader.swift) excludes that message from unfinished expenses and writes the resolved question and answer together. A failed transaction leaves the input available for retry. SQLite rejects replacements, including attempts to backfill older questions with current figures.
+
+A saved answer contains the ledger checkpoint, ordered revision IDs, integer totals per currency, pending receipt IDs, open price labels, unmatched items and the count of other unfinished entries. On read, the store fetches the exact immutable rows and verifies the totals against them. New matching rules, later prices, edits and undos cannot change those sources. A total that overflowed keeps its error. An older question without an answer offers a separate live lookup. Its original figures cannot be verified.
+
+The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Future erasure must account for saved answers and their evidence.
+
 ### Preferences and money
 
 - **First price.** The ledger starts without a currency. Store the original text, number format and send ID before asking. Maintain one recoverable currency question per ledger. A suggestion has no authority to post spending. Confirm with one serialized operation that persists the selection and binds outstanding inputs to it. Resume each input by its original ID. A retry or crash must never count it twice.
@@ -122,7 +130,7 @@ The prototype already sets SQLite `user_version = 1` and leaves `application_id 
 Use one transaction per upgrade. The [production v1 → v2 migration](../Evermind/Storage/LedgerSchema.swift) preserves the code and scale referenced by existing payments, creates the default preference and assigns the ledger a stable identity. Validate the new schema, version and foreign keys before commit. A failure must leave the old file usable.
 
 1. **Success.** Reopen a populated v1 file twice. Verify exact source and line IDs, prices, prior repairs, edits, voids, pending drafts and the original currency. Verify an empty store still needs a first choice.
-2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4 and v4 → v5 migrations and a test-only v5 → v6 change to ensure the upgrade runner remains reusable.
+2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4, v4 → v5 and v5 → v6 migrations and a test-only v6 → v7 change to ensure the upgrade runner remains reusable.
 
 ### Step 2 · Quantities and clarification
 
@@ -149,7 +157,7 @@ For overall and merchant spending count each payment once. For item spending inc
 | Durable review | Preserve each open card’s version, choices, original operands and target revision. Restore a pending question after reopening without another model call. Discard or answer it once. |
 | Item and price evidence | Link each purchase to its exact item and amount ranges in the original message. Define half-open UTF-8 byte offsets. Check citations after emoji, accented names and repeated prices. Reject mismatched or out-of-bounds spans. |
 | Visible outcomes | Record why an input was ignored, rejected, saved or left open. A declined or stale reply must be distinguishable from an interruption that can resume. |
-| Live answer scope | Persist the question’s intended items and absolute day bounds. Recompute the answer after an edit and confirm that opening an old question never silently moves its dates. |
+| Saved answer scope | Reopen the original answer after an edit. Its amounts, sources, gaps and dates must stay fixed. Open the separate current view to see the edit. |
 
 ## Native storage and verification
 
