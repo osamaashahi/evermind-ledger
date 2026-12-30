@@ -36,7 +36,7 @@ struct PrivacyCover: ViewModifier {
             .overlay {
                 if phase != .active {
                     ZStack {
-                        Color.pine.ignoresSafeArea()
+                        Color.ink.ignoresSafeArea()
                         Wordmark()
                     }
                     .accessibilityHidden(true)

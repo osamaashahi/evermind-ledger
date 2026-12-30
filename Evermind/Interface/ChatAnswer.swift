@@ -17,7 +17,7 @@ struct ChatAnswer: View {
     }
 
     private func items(_ filter: SpendingFilter) -> String {
-        if filter.selection == .all { return "All items" }
+        if filter.selection == .all { return "All expenses" }
         return filter.labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
     }
 
@@ -28,78 +28,56 @@ struct ChatAnswer: View {
     }
 
     var body: some View {
-        if let original = SpendingFilter(question: query), ledger.snapshot != nil {
+        if let original = SpendingFilter(question: query), let snapshot = ledger.snapshot {
             let filter = adjustment ?? original
             VStack(alignment: .leading, spacing: 0) {
-                Button {
-                    editing = true
-                } label: {
-                    HStack(spacing: 12) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Current · \(filter.periodLabel)")
-                                .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
-                            Text(items(filter))
-                                .font(.headline)
-                        }
-                        .multilineTextAlignment(.leading)
-                        Spacer()
-                        Image(systemName: "slider.horizontal.3")
-                            .frame(width: 44, height: 44)
-                            .foregroundStyle(Color.accentColor)
-                            .background(Color.accentColor.opacity(0.1), in: Circle())
-                    }
-                    .padding(.leading, 16).padding(.trailing, 12).padding(.vertical, 12)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityHint("Adjust items or dates and see all expenses")
-                .accessibilityIdentifier("chatFilters")
-
+                filters(filter)
                 LiveSpending(ledger: ledger, filter: filter) { report in
-                    VStack(alignment: .leading, spacing: 4) {
-                        if report.purchases.isEmpty {
-                            Text(emptyReply(report))
-                                .font(.body.weight(.medium))
-                                .accessibilityIdentifier("chatEmpty")
-                        } else {
-                            SpendingAmounts(report: report, identifier: "chatTotal")
-                                .foregroundStyle(Color.accentColor)
-                            Text(summary(report)).font(.subheadline).foregroundStyle(.secondary)
-                        }
-                    }
-                    .padding(.horizontal, 16).padding(.bottom, 16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .onAppear(perform: answerReady)
+                    totals(report)
+                        .padding(.bottom, 14)
+                        .onAppear(perform: answerReady)
                     if !report.isComplete {
                         VStack(alignment: .leading, spacing: 8) {
                             SpendingGaps(report: report, inChat: true)
                         }
                         .font(.subheadline)
-                        .padding(16)
+                        .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.nectar.opacity(0.16))
+                        .background(Color.paper, in: RoundedRectangle(cornerRadius: 12))
+                        .padding(.bottom, 8)
                     }
                     ForEach(report.purchases.prefix(3)) { purchase in
+                        let history = snapshot.editHistory[purchase.id] ?? []
                         Divider()
-                        SpendingSourceLink(purchase: purchase, identifier: "chatSource") {
-                            inspecting = purchase
+                        VStack(alignment: .leading, spacing: 3) {
+                            SpendingSourceLink(purchase: purchase, identifier: "chatSource", history: history) {
+                                inspecting = purchase
+                            }
+                            ExpenseChanges(current: purchase, history: history,
+                                           identifier: "answerPrevious-\(purchase.item)")
                         }
-                        .padding(.horizontal, 16).padding(.vertical, 6)
+                        .padding(.vertical, 8)
                     }
                     if report.purchases.count > 3 {
                         Button("View all \(report.purchases.count) expenses") { editing = true }
-                            .frame(minHeight: 44).padding(.horizontal, 16)
+                            .frame(minHeight: 44)
                     }
                 }
 
                 if adjustment != nil {
                     Divider()
                     Button("Reset to question") { adjustment = nil }
-                        .frame(minHeight: 44).padding(.horizontal, 16)
+                        .frame(minHeight: 44)
                 }
             }
-            .background(Color.paper)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.14))
+                    .allowsHitTesting(false)
+            }
             .onChange(of: query) { _, _ in adjustment = nil }
             .sheet(isPresented: $editing) {
                 SpendingSheet(ledger: ledger, filter: filter) { next in
@@ -113,6 +91,44 @@ struct ChatAnswer: View {
         } else if ledger.snapshot != nil {
             Text("The items or dates could not be verified. Ask again to check spending.")
         }
+    }
+
+    private func filters(_ filter: SpendingFilter) -> some View {
+        Button { editing = true } label: {
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Current · \(filter.periodLabel)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(items(filter)).font(.body.weight(.medium))
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "slider.horizontal.3")
+                    .frame(width: 44, height: 44)
+                    .foregroundStyle(Color.accentColor)
+            }
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Adjust items or dates across the whole ledger")
+        .accessibilityIdentifier("chatFilters")
+    }
+
+    private func totals(_ report: SpendingReport) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if report.purchases.isEmpty {
+                Text(emptyReply(report))
+                    .font(.body)
+                    .accessibilityIdentifier("chatEmpty")
+            } else {
+                SpendingAmounts(report: report, identifier: "chatTotal")
+                Text(summary(report)).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
@@ -199,7 +215,7 @@ struct SpendingBalance: View {
         } else {
             SpendingAmounts(report: report, identifier: identifier)
             Text(report.isComplete ? "Confirmed spending" : "Confirmed spending so far")
-                .font(.subheadline).foregroundStyle(Color.mist)
+                .font(.subheadline).foregroundStyle(.secondary)
         }
     }
 }
@@ -212,7 +228,7 @@ private struct SpendingAmounts: View {
         ForEach(report.totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
             if let value = report.totals[currency] {
                 Text("\(currency.code) \(currency.formatted(value))")
-                    .font(.system(.title, design: .rounded, weight: .bold))
+                    .font(.title.weight(.semibold))
                     .monospacedDigit().minimumScaleFactor(0.6)
                     .accessibilityIdentifier("\(identifier)-\(currency.code)")
             }
@@ -248,6 +264,7 @@ struct SpendingGaps: View {
 struct SpendingSourceLink: View {
     let purchase: Purchase
     let identifier: String
+    var history: [Purchase] = []
     let inspect: () -> Void
 
     var body: some View {
@@ -277,12 +294,12 @@ struct SpendingSourceLink: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(purchase.item).font(.headline)
+            Text(verbatim: purchase.item).font(.body.weight(.medium))
             Text(dayLabel(purchase.paidDay, today: "")).font(.subheadline).foregroundStyle(.secondary)
         }
     }
 
     private var price: some View {
-        Text(purchase.price).fontWeight(.medium).monospacedDigit()
+        ExpensePrices(current: purchase, history: history)
     }
 }

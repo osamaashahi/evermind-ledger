@@ -33,25 +33,20 @@ struct ChatTurn: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Spacer(minLength: 25)
+            HStack(spacing: 0) {
+                Spacer(minLength: typeSize.isAccessibilitySize ? 16 : 44)
                 Text(verbatim: message.input.text)
-                    .padding(.horizontal, 15).padding(.vertical, 10)
-                    .foregroundStyle(.white)
-                    .background(Color.lagoon, in: UnevenRoundedRectangle(
-                        topLeadingRadius: 20, bottomLeadingRadius: 20,
-                        bottomTrailingRadius: 5, topTrailingRadius: 20
-                    ))
+                    .foregroundStyle(.primary)
+                    .textSelection(.enabled)
+                    .padding(.horizontal, 16).padding(.vertical, 11)
+                    .background(Color(uiColor: .secondarySystemBackground),
+                                in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .accessibilityIdentifier("chatMessage-\(message.id)")
             }
             if let query = message.query {
                 ChatAnswer(ledger: ledger, query: query, answerReady: answerReady)
-            } else if message.state == .posted {
-                response
             } else {
-                response
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(Color.paper, in: RoundedRectangle(cornerRadius: 20))
+                response.frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
@@ -119,12 +114,12 @@ struct ChatTurn: View {
         case .number:
             VStack(alignment: .leading, spacing: 6) {
                 Text("Which expense is this for?").font(.headline)
-                if snapshot.waitingForPrice.isEmpty {
-                    Text("No prices are missing. Send the item with the amount, like Coffee 4.")
+                if snapshot.chatWaitingForPrice.isEmpty {
+                    Text("No prices are missing in this chat. Send the item with the amount, like Coffee 4.")
                         .font(.subheadline).foregroundStyle(.secondary)
                 } else {
-                    ForEach(snapshot.waitingForPrice) { part in
-                        if let original = snapshot.messages.first(where: { $0.id == part.messageID }) {
+                    ForEach(snapshot.chatWaitingForPrice) { part in
+                        if let original = snapshot.currentChatMessages.first(where: { $0.id == part.messageID }) {
                             Button {
                                 present(.price(original, part, message))
                             } label: {
@@ -155,6 +150,12 @@ struct ChatTurn: View {
                         saved(purchase)
                     } else if let draft = snapshot.pending.first(where: { $0.id == part.operationID }) {
                         awaitingConfirmation(draft)
+                    } else if let id = part.operationID, let versions = snapshot.editHistory[id],
+                              let last = versions.last {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Undone · \(last.item) · \(last.price)").foregroundStyle(.secondary)
+                            ExpenseChanges(current: last, history: versions, identifier: "undonePrevious-\(last.item)")
+                        }
                     } else {
                         Text("\(part.item) · Undone").foregroundStyle(.secondary)
                     }
@@ -210,9 +211,8 @@ struct ChatTurn: View {
     private func priceCard(_ part: ChatPart) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "clock.fill")
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(Color.pine, Color.nectar)
+                Image(systemName: "clock")
+                    .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
                 Text("What did you pay for \(part.item)?")
                     .font(.headline).accessibilityIdentifier("needsPrice-\(part.item)")
@@ -223,7 +223,7 @@ struct ChatTurn: View {
                         .fontWeight(.semibold)
                         .padding(.horizontal, 16).padding(.vertical, 9)
                         .foregroundStyle(Color.white)
-                        .background(Color.lagoon, in: Capsule())
+                        .background(Color.accentColor, in: Capsule())
                 }
                 .accessibilityLabel("Enter price for \(part.item)")
                 .accessibilityIdentifier("price-\(part.item)")
@@ -234,29 +234,41 @@ struct ChatTurn: View {
             .font(.subheadline)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(Color.paper, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func saved(_ purchase: Purchase) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        let versions = snapshot.editHistory[purchase.id] ?? []
+        let originalPrice = message.earlierInputPrice(for: versions.first ?? purchase)
+        let prices = ExpensePrices(current: purchase, history: versions, entered: originalPrice)
+        return VStack(alignment: .leading, spacing: 0) {
             Button {
                 present(.source(purchase))
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 9) {
-                    Image(systemName: "checkmark.circle.fill")
+                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                    Image(systemName: "checkmark.circle")
                         .foregroundStyle(Color.accentColor).accessibilityHidden(true)
-                    Text("Saved \(Text(verbatim: purchase.item).bold()) for \(Text(verbatim: purchase.price).bold())")
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Text(verbatim: purchase.item).fontWeight(.medium).fixedSize()
+                            prices.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(verbatim: purchase.item).fontWeight(.medium)
+                            prices
+                        }
+                    }
+                    .multilineTextAlignment(.leading)
                     Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: prices.spokenSummary))
             .accessibilityHint("Inspect the original message and history")
             .accessibilityIdentifier("saved-\(purchase.item)")
+            ExpenseChanges(current: purchase, history: versions, identifier: "previous-\(purchase.item)")
+                .padding(.leading, 26)
             actions {
                 Text(dayLabel(purchase.paidDay, today: today)).foregroundStyle(.secondary)
                 HStack(spacing: 12) {
@@ -269,7 +281,7 @@ struct ChatTurn: View {
                 }
             }
             .font(.subheadline.weight(.medium))
-            .padding(.leading, 28)
+            .padding(.leading, 26)
         }
     }
 
@@ -284,7 +296,5 @@ struct ChatTurn: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(Color.paper, in: RoundedRectangle(cornerRadius: 20))
     }
 }

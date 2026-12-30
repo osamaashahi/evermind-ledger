@@ -9,106 +9,116 @@ struct ChatComposer: View {
     let submit: () -> Void
     let manual: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var heightClass
+
     var body: some View {
-        VStack(spacing: 9) {
-            HStack(alignment: .bottom, spacing: 10) {
+        let active = ready || sending
+        let label = active ? action : "Send message"
+        VStack(spacing: 4) {
+            // The arrow can commit shorthand immediately. Always show the
+            // exact effect above the field, even for a long list of items.
+            if active {
+                HStack(spacing: 4) {
+                    preview(label)
+                    if focus.wrappedValue { hideKeyboard }
+                }
+                .padding(.leading, 10)
+            }
+
+            HStack(alignment: .bottom, spacing: 2) {
                 Button(action: manual) {
                     Image(systemName: "plus")
-                        .font(.body.weight(.semibold))
-                        .frame(width: 46, height: 46)
-                        .background(Color.accentColor.opacity(0.12), in: Circle())
+                        .font(.system(size: 19, weight: .medium))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
                 }
                 .accessibilityLabel("Enter an expense manually")
 
-                HStack(spacing: 8) {
-                    TextField("Expense or question", text: $text, axis: .vertical)
-                        .lineLimit(1...4)
-                        .focused(focus)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.sentences)
-                        .submitLabel(.done)
-                        .onSubmit { focus.wrappedValue = false }
-                        .padding(.vertical, 11)
-                        .accessibilityIdentifier("chatInput")
-                    if focus.wrappedValue {
-                        Button { focus.wrappedValue = false } label: {
-                            Image(systemName: "keyboard.chevron.compact.down")
-                                .frame(width: 44, height: 44)
-                        }
-                        .accessibilityLabel("Dismiss keyboard")
-                    } else if text.isEmpty, let currency = snapshot.currency {
-                        Text(currency.code)
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .fixedSize()
-                            .padding(.trailing, 10)
-                    }
+                TextField("Expense or question", text: $text, axis: .vertical)
+                    .font(.body)
+                    .lineLimit(1...(typeSize.isAccessibilitySize || heightClass == .compact ? 2 : 4))
+                    .focused(focus)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.sentences)
+                    .submitLabel(.done)
+                    .onSubmit { focus.wrappedValue = false }
+                    .padding(.vertical, 9)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("chatInput")
+
+                if !active && focus.wrappedValue {
+                    hideKeyboard
+                } else if !active, let currency = snapshot.currency, !typeSize.isAccessibilitySize {
+                    Text(currency.code)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .fixedSize()
+                        .frame(minHeight: 44)
+                        .padding(.horizontal, 12)
+                } else {
+                    sendButton(label, active: active)
                 }
-                .padding(.leading, 16).padding(.trailing, 6)
-                .frame(minHeight: 46)
-                .background(Color.paper, in: RoundedRectangle(cornerRadius: 23))
-                .overlay { RoundedRectangle(cornerRadius: 23).stroke(.secondary.opacity(0.24), lineWidth: 1) }
             }
-            if ready || sending {
-                // Keep the entire purchase preview available even for a long
-                // list or an accessibility font size, without pushing out the field.
-                let label = action
-                ViewThatFits(in: .vertical) {
-                    sendButton(label).fixedSize(horizontal: false, vertical: true)
-                    longPreview(label)
-                }
-                .frame(maxHeight: 132)
+            .padding(4)
+            .background(Color.paper, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 26, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.08))
+                    .allowsHitTesting(false)
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
+        .buttonStyle(.plain)
+        .padding(.horizontal, 14)
+        .padding(.top, 6)
+        .padding(.bottom, heightClass == .compact ? 4 : 10)
         .background(Color.conversation)
     }
 
-    private func longPreview(_ label: String) -> some View {
-        HStack(alignment: .bottom, spacing: 10) {
-            ScrollView {
-                Text(label)
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-            }
-            .accessibilityHidden(true)
-            .frame(height: 132)
-            .background(Color.paper, in: RoundedRectangle(cornerRadius: 18))
-
-            Button(action: submit) {
-                sendIcon
-                    .frame(width: 48, height: 48)
-                    .foregroundStyle(.white)
-                    .background(Color.lagoon, in: Circle())
-            }
-            .disabled(sending)
-            .accessibilityLabel(label)
-            .accessibilityIdentifier("sendMessage")
+    private var hideKeyboard: some View {
+        Button { focus.wrappedValue = false } label: {
+            Image(systemName: "keyboard.chevron.compact.down")
+                .font(.system(size: 17))
+                .foregroundStyle(.secondary)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
+        .accessibilityLabel("Dismiss keyboard")
     }
 
-    @ViewBuilder private var sendIcon: some View {
-        if sending { ProgressView().tint(.white) }
-        else { Image(systemName: "arrow.up").fontWeight(.semibold) }
+    private func preview(_ label: String) -> some View {
+        let limit: CGFloat = heightClass == .compact ? 60 : 112
+        let copy = Text(verbatim: label)
+            .font(.subheadline.weight(.medium))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+        return ViewThatFits(in: .vertical) {
+            copy
+            ScrollView { copy.padding(.trailing, 8) }
+                .frame(height: limit)
+                .scrollIndicators(.visible)
+        }
+        .frame(maxHeight: limit)
+        .accessibilityHidden(true) // The arrow reads the complete preview.
     }
 
-    private func sendButton(_ label: String) -> some View {
+    private func sendButton(_ label: String, active: Bool) -> some View {
         Button(action: submit) {
-            HStack(spacing: 10) {
-                Text(label)
-                    .font(.subheadline.bold())
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 6)
-                sendIcon
+            Group {
+                if sending {
+                    ProgressView().tint(Color.conversation)
+                } else {
+                    Image(systemName: "arrow.up")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Color.conversation)
+                }
             }
-            .padding(.horizontal, 16).padding(.vertical, 10)
-            .frame(minHeight: 46)
-            .foregroundStyle(.white)
-            .background(Color.lagoon, in: RoundedRectangle(cornerRadius: 20))
+            .frame(width: 36, height: 36)
+            .background(Color.primary.opacity(active ? 1 : 0.28), in: Circle())
+            .frame(width: 44, height: 44)
+            .contentShape(Circle())
         }
-        .disabled(sending)
+        .disabled(!ready)
         .accessibilityLabel(label)
         .accessibilityIdentifier("sendMessage")
     }

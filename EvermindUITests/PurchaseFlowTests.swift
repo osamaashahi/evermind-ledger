@@ -222,6 +222,53 @@ final class PurchaseFlowTests: XCTestCase {
         answer("USD 378.00")
     }
 
+    func testYogurtCorrectionSurvivesChatSwitchAndRelaunch() {
+        start(manual: false)
+        post("Yogurt 150", expecting: "Choose currency")
+        tap(app.buttons["currencySuggestion"])
+        checkSpentToday("USD 150.00")
+        tap(app.buttons["edit-Yogurt"])
+        replaceAmount("180")
+        checkSpentToday("USD 180.00")
+        let updated = "Updated Yogurt from USD 150.00 to USD 180.00"
+        XCTAssertEqual(app.buttons["saved-Yogurt"].label, updated)
+        capture("18 Updated amount with crossed original")
+        tap(app.buttons["newChat"])
+        XCTAssertTrue(app.buttons["starterToday"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["saved-Yogurt"].exists)
+        post("How much did I spend today?", expecting: "Check spending")
+        answer("USD 180.00")
+        tap(app.buttons["chatHistory"])
+        tap(app.textFields["chatSearch"])
+        app.textFields["chatSearch"].typeText("yogurt")
+        let match = NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[c] %@", "chatRow-", "Yogurt")
+        tap(app.buttons.matching(match).firstMatch)
+        XCTAssertTrue(app.buttons["saved-Yogurt"].waitForExistence(timeout: 25))
+        app.terminate()
+        app.launch()
+        let saved = app.buttons["saved-Yogurt"]
+        XCTAssertTrue(saved.waitForExistence(timeout: 30))
+        XCTAssertEqual(saved.label, updated)
+        checkSpentToday("USD 180.00")
+        tap(saved)
+        XCTAssertTrue(app.staticTexts["sourceMessage"].waitForExistence(timeout: 25))
+        XCTAssertEqual(app.staticTexts["sourceMessage"].label, "Yogurt 150")
+    }
+
+    func testStandalonePriceOnlyTargetsTheCurrentChat() {
+        start(manual: false)
+        post("Bread ?", expecting: "Add price later")
+        XCTAssertTrue(app.buttons["price-Bread"].waitForExistence(timeout: 15))
+        tap(app.buttons["newChat"])
+        XCTAssertTrue(app.buttons["starterToday"].waitForExistence(timeout: 15))
+        post("30", expecting: "Choose an expense")
+        XCTAssertTrue(app.buttons["dismissMessage"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["target-Bread"].exists)
+        tap(app.buttons["chatPendingCount"])
+        XCTAssertTrue(app.buttons["price-Bread"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["dismissMessage"].exists)
+    }
+
     func testOnDeviceSuggestionWaitsForConfirmationAndFirstCurrency() {
         start(manual: false)
         let message = "Just spent 4.75 on a latte."
@@ -329,7 +376,8 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.staticTexts["chatEmpty"].exists)
         tap(app.buttons["sendMessage"])
         XCTAssertTrue(app.staticTexts["chatEmpty"].waitForExistence(timeout: 25))
-        XCTAssertTrue(app.staticTexts["How much did I spend today?"].exists)
+        let question = NSPredicate(format: "label == %@", "How much did I spend today?")
+        XCTAssertTrue(app.descendants(matching: .any).matching(question).firstMatch.exists)
         XCTAssertFalse(app.buttons["currencySuggestion"].exists)
         XCTAssertFalse(app.staticTexts["chatTotal-USD"].exists)
         capture("11 Empty spending answer")

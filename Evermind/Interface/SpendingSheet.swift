@@ -27,18 +27,17 @@ struct SpendingSheet: View {
                                 Spacer()
                                 Text(filter.periodLabel).font(.subheadline).multilineTextAlignment(.trailing)
                             }
-                            .foregroundStyle(Color.mist)
+                            .foregroundStyle(.secondary)
                             SpendingBalance(report: report, identifier: "spending")
                         }
-                        .foregroundStyle(.white)
                         .padding(.vertical, 8)
-                        .listRowBackground(Color.pine)
                         SpendingGaps(report: report, inChat: false)
                     }
                     if !report.purchases.isEmpty {
                         Section("Included expenses · \(report.purchases.count)") {
                             ForEach(report.purchases) { purchase in
-                                SpendingSourceLink(purchase: purchase, identifier: "source") {
+                                SpendingSourceLink(purchase: purchase, identifier: "source",
+                                                   history: ledger.snapshot?.editHistory[purchase.id] ?? []) {
                                     inspecting = purchase
                                 }
                             }

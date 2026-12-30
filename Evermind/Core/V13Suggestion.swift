@@ -132,6 +132,21 @@ struct V13Prediction: Codable, Equatable, Sendable {
         return link == ["for"] || link == ["on"] || link == ["in"]
     }
 
+    /// Review corrections intentionally have no payment evidence. To show
+    /// the original typed amount, require one literal matching item and
+    /// the same unambiguous price relationship used by the draft check.
+    /// This never proposes an entry or runs inference again.
+    static func typedPrice(in input: ChatInput, for item: String) -> String? {
+        let text = input.text
+        guard !item.isEmpty, let price = eligiblePrice(in: input),
+              let match = text.range(of: item), text[match.upperBound...].range(of: item) == nil,
+              match.upperBound <= price.startIndex || match.lowerBound >= price.endIndex,
+              text[..<match.lowerBound].last?.isWhitespace != false,
+              hasPaymentEvidence(in: text, item: text[match], price: price)
+        else { return nil }
+        return String(price)
+    }
+
     func verifiedEntry(for input: ChatInput) -> ChatEntry? {
         // In addition to the hybrid's own ready cutoff, require its intent
         // head to agree. A score is not an estimate of financial accuracy.

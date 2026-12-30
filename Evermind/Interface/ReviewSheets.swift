@@ -39,7 +39,7 @@ struct CurrencySheet: View {
                     } footer: {
                         Text("Choose a currency for new expenses. Existing prices and currencies stay the same.")
                     }
-                } else if mode == .firstChoice && search.isEmpty {
+                } else if mode == .firstChoice {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
                             LabeledContent(draft.item) {
@@ -53,11 +53,11 @@ struct CurrencySheet: View {
                             }
                         }
                     } header: {
-                        Text("Waiting to save")
+                        Text("Waiting to save · All chats")
                     } footer: {
-                        Text("Tap a price to correct it. Choose the currency to save these expenses and use it for future entries.")
+                        Text("Tap a price to correct it. Your choice saves these expenses across all chats and sets the currency for future entries.")
                     }
-                    if let suggested {
+                    if search.isEmpty, let suggested {
                         Section("Suggested") { row(suggested, suggested: true) }
                     }
                 }
@@ -133,7 +133,7 @@ struct CurrencySheet: View {
                 Text(currency.code)
                     .font(.subheadline.bold())
                     .frame(minWidth: 52, minHeight: 34)
-                    .background(Color.lagoon.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
+                    .background(Color.actionBlue.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
                 Text(currency.name).foregroundStyle(Color.primary)
                 Spacer()
                 Image(systemName: isCurrent ? "checkmark" : "arrow.right").font(.footnote.bold())

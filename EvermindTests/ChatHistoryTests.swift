@@ -69,7 +69,7 @@ final class ChatHistoryTests: XCTestCase {
         try await session.apply(.send(input("Coffee 10", chat: second, currency: usd)))
         try await session.apply(.send(input("How much did I spend today?", chat: second, currency: usd)))
         let state = try XCTUnwrap(session.snapshot)
-        XCTAssertEqual(state.currentChatTitle, "Coffee 10")
+        XCTAssertEqual(state.currentChatTitle, "Coffee")
         XCTAssertEqual(state.chatHistory().map(\.id), [second, original])
         XCTAssertEqual(state.chatHistory(matching: "GROC").first?.title, "Weekly groceries")
         XCTAssertEqual(state.chatHistory(matching: "yogurt").first?.preview, "Yogurt 150")
@@ -85,7 +85,7 @@ final class ChatHistoryTests: XCTestCase {
         XCTAssertEqual(back.currentChatTitle, "Weekly groceries")
         XCTAssertEqual(back.currentChatMessages.map(\.input.text), ["Yogurt 150", "Bread 30"])
         let renamed = try await reopened.renameChat(original, title: "")
-        XCTAssertEqual(renamed.currentChatTitle, "Yogurt 150")
+        XCTAssertEqual(renamed.currentChatTitle, "Yogurt")
         let moved = try await reopened.send(input("Tea 8", currency: usd))
         XCTAssertEqual(moved.chatHistory().map(\.id), [original, second])
     }
@@ -118,6 +118,24 @@ final class ChatHistoryTests: XCTestCase {
         XCTAssertEqual(saved.chatHistory().map(\.pending), [0, 1])
         let back = try await store.selectChat(original)
         XCTAssertEqual(back.chatWaitingForPrice, [first])
+    }
+
+    func testComposersKeepUnsentTextAndRetryIdentitySeparate() {
+        var drafts = ChatComposers()
+        let second = UUID()
+        drafts.update("Yogurt 150", in: original)
+        let first = drafts.input(in: original, day: "2026-01-01", currency: usd)
+        drafts.finish(first, succeeded: false)
+        drafts.update("Tea 30", in: second)
+        let tea = drafts.input(in: second, day: "2026-01-02", currency: usd)
+        XCTAssertEqual(tea.chatID, second)
+        XCTAssertEqual(tea.text, "Tea 30")
+        XCTAssertEqual(drafts.input(in: original, day: "2026-01-02", currency: usd), first)
+        drafts.update("Tea 40", in: second)
+        drafts.finish(tea, succeeded: true)
+        drafts.finish(first, succeeded: true)
+        XCTAssertEqual(drafts.texts, [second: "Tea 40"])
+        XCTAssertNotEqual(drafts.input(in: second, day: "2026-01-02", currency: usd).id, tea.id)
     }
 
     func testStaleSendsReplaysAndUnknownChatsCannotStealMessages() async throws {

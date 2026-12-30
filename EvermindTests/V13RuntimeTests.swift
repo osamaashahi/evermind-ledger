@@ -63,6 +63,52 @@ final class V13RuntimeTests: XCTestCase {
         XCTAssertEqual(replay, message.prediction)
         await model.unload()
     }
+
+    func testYogurtEditAndLiveTotalsFromAnotherChat() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let file = url.appendingPathComponent("chats.sqlite")
+        let store = try LedgerStore(url: file)
+        let format = AmountFormat(locale: Locale(identifier: "en_US"))
+        let usd = LedgerCurrency(code: "USD", scale: 2)
+        let input = ChatInput(text: "Yogurt for 150", day: "2026-02-01", format: format)
+        let pending = try await store.send(input, suggest: true)
+        let attempt = try XCTUnwrap(pending.currentChatMessages.first?.suggestionAttempt)
+        let model = V13Runtime()
+        let predicted = try await model.predict(input.text)
+        let result = try await store.finishSuggestion(input.id, attempt: attempt, prediction: predicted)
+        let proposal = try XCTUnwrap(result.currentChatMessages.first?.proposal)
+        XCTAssertTrue(proposal.modelSuggested)
+        XCTAssertTrue(result.purchases.isEmpty && result.pending.isEmpty)
+        _ = try await store.confirmProposal(proposal)
+        let paid = try await store.confirmCurrency(usd)
+        let original = try XCTUnwrap(paid.purchases.first)
+        XCTAssertEqual(original.amountMinor, 15_000)
+        XCTAssertEqual(original.item, "Yogurt")
+        let second = try await store.newChat()
+        let question = ChatInput(text: "How much did I spend today?", day: input.day,
+                                 format: format, currency: usd, chatID: second.activeChatID)
+        let asked = try await store.send(question)
+        let query = try XCTUnwrap(asked.currentChatMessages.first?.query)
+        let firstReport = try await store.spending(query)
+        XCTAssertEqual(firstReport.totals, [usd: 15_000])
+        let updated = PurchaseDraft(id: UUID(), item: original.item, amount: "180", format: format, paidDay: input.day)
+        _ = try await store.edit(updated, replacing: original)
+        await store.close()
+        let reopened = try LedgerStore(url: file)
+        let report = try await reopened.spending(query)
+        XCTAssertEqual(report.totals, [usd: 18_000])
+        XCTAssertEqual(report.purchases.count, 1)
+        let snapshot = try await reopened.selectChat(input.chatID)
+        let yogurt = try XCTUnwrap(snapshot.purchases.first)
+        XCTAssertEqual(snapshot.currentChatMessages.map(\.input.text), [input.text])
+        XCTAssertEqual(snapshot.currentChatTitle, "Yogurt")
+        XCTAssertEqual(ExpenseEdits(yogurt, history: snapshot.editHistory[original.id] ?? []).previousPrice, original)
+        XCTAssertEqual(yogurt.amountMinor, 18_000)
+        let source = try await reopened.source(for: yogurt)
+        XCTAssertEqual(source.map(\.purchase.amountMinor), [18_000, 15_000])
+        await reopened.close()
+    }
     #else
     func testUnavailableRuntimeFailsClosed() async {
         do {

@@ -20,26 +20,36 @@ struct SourceSheet: View {
                 } else if history.isEmpty {
                     ProgressView("Checking entry…")
                 } else {
+                    if let first = history.first, let message = first.originalText {
+                        Section {
+                            evidence("Original message", message, identifier: "sourceMessage")
+                            if let reply = first.replyText {
+                                evidence("Price reply", reply, identifier: "sourceReply")
+                            }
+                        }
+                    }
                     ForEach(history) { source in
                         Section {
                             LabeledContent("Item", value: source.draft.item)
-                            LabeledContent("Paid", value: source.purchase.price)
-                                .monospacedDigit()
-                                .accessibilityElement(children: .ignore)
-                                .accessibilityLabel("Paid \(source.purchase.price)")
+                            LabeledContent("Paid") {
+                                if source.purchase.amountMinor != purchase.amountMinor {
+                                    PreviousPrice(value: source.purchase.price)
+                                } else {
+                                    Text(verbatim: source.purchase.price)
+                                }
+                            }
+                            .monospacedDigit()
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Paid \(source.purchase.price)")
                             LabeledContent("Purchase date", value: dayLabel(source.draft.paidDay, today: ""))
                             LabeledContent("Amount entered", value: source.draft.amount)
                                 .accessibilityIdentifier("entered-\(source.id)")
                             if let earlier = source.priorDraft {
-                                LabeledContent("Before price correction", value: earlier.amount)
+                                LabeledContent("Before price correction") {
+                                    PreviousPrice(value: earlier.amount)
+                                }
                             }
                             LabeledContent("Recorded", value: recordedTime(source))
-                            if let message = source.originalText {
-                                evidence("Original message", message, identifier: "sourceMessage")
-                            }
-                            if let reply = source.replyText {
-                                evidence("Price reply", reply, identifier: "sourceReply")
-                            }
                         } header: {
                             if source.purchase == purchase {
                                 Text("Included in spending")

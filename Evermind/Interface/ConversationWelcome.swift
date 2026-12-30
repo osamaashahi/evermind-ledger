@@ -8,54 +8,53 @@ struct ConversationWelcome: View {
     let fill: (String) -> Void
 
     var body: some View {
-        VStack(spacing: 24) {
-            VStack(spacing: 10) {
-                if showExamples {
-                    Landscape(vignette: true)
-                        .frame(width: 112, height: 112)
-                        .clipShape(Circle())
-                        .padding(.bottom, 10)
-                }
-                Text("What did you buy?")
-                    .font(.system(.title, design: .rounded, weight: .bold))
-                    .accessibilityAddTraits(.isHeader)
-                Text("Tell me in a sentence. I’ll show you the items and total before you save.")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: 310)
-            }
-            .multilineTextAlignment(.center)
+        VStack(spacing: 26) {
+            Text("What did you spend?")
+                .font(.title.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
 
             if showExamples {
-                VStack(spacing: 10) {
+                VStack(spacing: 0) {
                     example("Bought milk for 220 and bread for 150", symbol: "cart", id: "starterSentence")
+                    separator
                     example("Coffee 4", symbol: "cup.and.saucer", id: "starterPurchase")
+                    separator
                     example("Milk 200, Bread ?", symbol: "basket", id: "starterMixed")
+                    separator
                     example(Self.todayQuestion, symbol: "calendar", id: "starterToday")
                 }
-                .frame(maxWidth: 380)
+                .frame(maxWidth: 364)
             }
         }
-        .padding(.vertical, 18)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 20)
         .frame(maxWidth: .infinity)
+    }
+
+    private var separator: some View {
+        Divider().padding(.leading, 36)
     }
 
     private func example(_ value: String, symbol: String, id: String) -> some View {
         Button { fill(value) } label: {
             HStack(spacing: 12) {
                 Image(systemName: symbol)
-                    .frame(minWidth: 24)
+                    .font(.system(size: 18))
+                    .frame(width: 24)
                     .foregroundStyle(Color.accentColor)
-                Text(value)
-                    .font(.body.weight(.medium))
+                Text(verbatim: value)
+                    .font(.body)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Image(systemName: "arrow.up.left").font(.footnote.bold()).foregroundStyle(.secondary)
+                Image(systemName: "arrow.up.left")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(.secondary)
             }
-            .padding(.horizontal, 16).padding(.vertical, 14)
-            .frame(minHeight: 52)
-            .background(Color.paper, in: RoundedRectangle(cornerRadius: 20))
+            .padding(.vertical, 14)
+            .frame(minHeight: 56)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

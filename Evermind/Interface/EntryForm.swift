@@ -52,7 +52,7 @@ struct LedgerButtonStyle: ButtonStyle {
             .foregroundStyle(.white)
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: 52)
-            .background(Color.lagoon, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(Color.actionBlue, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .opacity(!enabled ? 0.55 : configuration.isPressed ? 0.8 : 1)
             .contentShape(Rectangle())
     }
@@ -135,7 +135,7 @@ struct EntryForm: View {
             Label(dayLabel(fields.day, today: today), systemImage: "calendar")
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 11).padding(.vertical, 7)
-                .background(Color.lagoon.opacity(0.10), in: Capsule())
+                .background(Color.actionBlue.opacity(0.10), in: Capsule())
                 .frame(minHeight: 44)
                 .fixedSize()
         }

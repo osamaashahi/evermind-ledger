@@ -33,7 +33,7 @@ extension LedgerSnapshot {
     var currentChatTitle: String {
         if let title = chats.first(where: { $0.id == activeChatID })?.customTitle { return title }
         guard let first = messages.first(where: { $0.input.chatID == activeChatID }) else { return "New chat" }
-        return LedgerChat.title(first.input.text)
+        return first.automaticTitle
     }
 
     /// Message order, independent of any backdated purchases. A match deep
@@ -48,10 +48,12 @@ extension LedgerSnapshot {
             lastIndex[$0.id, default: .max] > lastIndex[$1.id, default: .max]
         }.compactMap { chat in
             let turns = grouped[chat.id] ?? []
-            let title = chat.customTitle ?? turns.first.map { LedgerChat.title($0.input.text) } ?? "New chat"
+            let title = chat.customTitle ?? turns.first?.automaticTitle ?? "New chat"
             let match = term.isEmpty ? nil : turns.last { $0.input.text.localizedStandardContains(term) }
             guard term.isEmpty || title.localizedStandardContains(term) || match != nil else { return nil }
-            let preview = (match ?? turns.last).map { LedgerChat.title($0.input.text) }
+            // A search result quotes the original. Avoid advertising the
+            // original amount as the current price in ordinary history.
+            let preview = match.map { LedgerChat.title($0.input.text) } ?? turns.last?.automaticTitle
             let waiting = turns.reduce(0) { count, message in
                 count + message.pendingCount(in: pendingIDs)
             }
@@ -62,6 +64,12 @@ extension LedgerSnapshot {
 }
 
 extension ChatMessage {
+    var automaticTitle: String {
+        guard !parts.isEmpty else { return LedgerChat.title(input.text) }
+        let labels = parts.prefix(3).map(\.item).joined(separator: ", ")
+        return LedgerChat.title(labels + (parts.count > 3 ? "…" : ""))
+    }
+
     func pendingCount(in drafts: Set<UUID>) -> Int {
         if unfinished { return 1 }
         return parts.filter { $0.needsPrice || $0.operationID.map(drafts.contains) == true }.count

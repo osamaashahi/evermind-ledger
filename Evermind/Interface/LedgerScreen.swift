@@ -11,14 +11,15 @@ struct LedgerScreen: View {
     @FocusState private var focused: EntryField?
 
     private enum Route: Identifiable {
-        case currency, about, spending, edit(Purchase)
+        case currency, about, spending, edit(Purchase), source(Purchase)
 
         var id: String {
             switch self {
             case .currency: return "currency"
             case .about: return "about"
             case .spending: return "spending"
-            case .edit(let record): return record.id.uuidString
+            case .edit(let record): return "edit-\(record.revision)"
+            case .source(let record): return "source-\(record.revision)"
             }
         }
     }
@@ -41,7 +42,8 @@ struct LedgerScreen: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.page.ignoresSafeArea())
+        .background(Color.conversation.ignoresSafeArea())
+        .navigationTitle("Ledger")
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             refreshDay()
         }
@@ -59,6 +61,7 @@ struct LedgerScreen: View {
                 switch sheet {
                 case .currency: CurrencySheet(ledger: ledger)
                 case .edit(let purchase): EditSheet(ledger: ledger, purchase: purchase)
+                case .source(let purchase): SourceSheet(ledger: ledger, purchase: purchase)
                 case .about: AboutSheet(ledger: ledger)
                 case .spending: SpendingSheet(ledger: ledger)
                 }
@@ -86,19 +89,15 @@ struct LedgerScreen: View {
         ScrollView {
             VStack(spacing: 0) {
                 header(snapshot)
-                VStack(spacing: 24) {
-                    if !snapshot.pending.isEmpty {
-                        recovery(snapshot)
-                    }
-                    entryCard(snapshot)
-                    recent(snapshot.purchases)
+                if !snapshot.pending.isEmpty {
+                    recovery(snapshot).padding(.bottom, 20)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 32)
-                .padding(.top, -28)
+                entryCard(snapshot)
+                recent(snapshot).padding(.top, 28)
             }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 32)
         }
-        .background(alignment: .top) { Color.pine.frame(height: 90).ignoresSafeArea(edges: .top) }
         .scrollDismissesKeyboard(.interactively)
         .disabled(ledger.isBusy)
         .toolbar {
@@ -110,57 +109,46 @@ struct LedgerScreen: View {
     }
 
     private func header(_ snapshot: LedgerSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 20) {
+        VStack(alignment: .leading, spacing: 2) {
             HStack {
-                Wordmark()
+                Text("Spent today")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
                 Spacer()
                 Button {
                     focused = nil
                     route = .spending
                 } label: {
                     ViewThatFits {
-                        Label("Spending", systemImage: "chart.bar.fill").fixedSize()
-                        Image(systemName: "chart.bar.fill")
+                        Label("Spending", systemImage: "chart.bar").fixedSize()
+                        Image(systemName: "chart.bar")
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12).padding(.vertical, 8)
-                    .background(.white.opacity(0.13), in: Capsule())
+                    .font(.subheadline.weight(.medium))
                     .frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel("View spending")
                 .accessibilityIdentifier("showSpending")
                 Button { route = .about } label: {
-                    Image(systemName: "info.circle")
-                        .font(.title3).foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
+                    Image(systemName: "info.circle").frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("About this ledger")
             }
-            VStack(alignment: .leading, spacing: 5) {
-                Text("Spent today")
-                    .font(.subheadline.weight(.medium)).foregroundStyle(Color.mist)
-                if let totals = try? snapshot.totals(on: today) {
-                    if totals.isEmpty {
-                        todayAmount(0, currency: snapshot.currency)
-                    } else {
-                        ForEach(totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
-                            if let value = totals[currency] { todayAmount(value, currency: currency) }
-                        }
-                    }
-                    if snapshot.pending.contains(where: { $0.paidDay == today }) {
-                        Text("Pending expenses excluded").font(.caption).foregroundStyle(Color.mist)
-                    }
+            if let totals = try? snapshot.totals(on: today) {
+                if totals.isEmpty {
+                    todayAmount(0, currency: snapshot.currency)
                 } else {
-                    Text("Total unavailable").font(.headline)
+                    ForEach(totals.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
+                        if let value = totals[currency] { todayAmount(value, currency: currency) }
+                    }
                 }
+                if snapshot.pending.contains(where: { $0.paidDay == today }) {
+                    Text("Pending expenses excluded").font(.caption).foregroundStyle(.secondary)
+                }
+            } else {
+                Text("Total unavailable").font(.headline)
             }
-            .foregroundStyle(.white)
-            .padding(.trailing, 78)
         }
-        .padding(.leading, 24).padding(.trailing, 12)
-        .padding(.top, 8).padding(.bottom, 64)
-        .background { Landscape() }
+        .padding(.vertical, 14)
     }
 
     private func todayAmount(_ amount: Int64, currency: LedgerCurrency?) -> some View {
@@ -170,7 +158,7 @@ struct LedgerScreen: View {
                 .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
                 .accessibilityIdentifier("todayAmount")
             if let currency {
-                Text(currency.code).font(.subheadline.weight(.semibold)).foregroundStyle(Color.mist)
+                Text(currency.code).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             }
         }
     }
@@ -203,7 +191,6 @@ struct LedgerScreen: View {
         }
         .padding(18)
         .background(Color.paper, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: .black.opacity(0.055), radius: 14, y: 6)
     }
 
     private func recovery(_ snapshot: LedgerSnapshot) -> some View {
@@ -237,8 +224,9 @@ struct LedgerScreen: View {
         .background(Color.paper, in: RoundedRectangle(cornerRadius: 24))
     }
 
-    private func recent(_ purchases: [Purchase]) -> some View {
-        LazyVStack(alignment: .leading, spacing: 0) {
+    private func recent(_ snapshot: LedgerSnapshot) -> some View {
+        let purchases = snapshot.purchases
+        return LazyVStack(alignment: .leading, spacing: 0) {
             Text("Expenses").font(.title3.bold()).padding(.bottom, 12)
                 .accessibilityAddTraits(.isHeader)
             if purchases.isEmpty {
@@ -253,7 +241,10 @@ struct LedgerScreen: View {
                 .padding(.vertical, 8)
             } else {
                 ForEach(purchases) { purchase in
-                    ExpenseRow(purchase: purchase, today: today) {
+                    ExpenseRow(purchase: purchase, today: today, history: snapshot.editHistory[purchase.id] ?? []) {
+                        focused = nil
+                        route = .source(purchase)
+                    } edit: {
                         focused = nil
                         route = .edit(purchase)
                     } undo: {
@@ -297,19 +288,35 @@ struct LedgerScreen: View {
 private struct ExpenseRow: View {
     let purchase: Purchase
     let today: String
+    let history: [Purchase]
+    let source: () -> Void
     let edit: () -> Void
     let undo: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ViewThatFits(in: .horizontal) {
+            Button(action: source) {
                 HStack {
-                    title.fixedSize()
-                    Spacer(minLength: 12)
-                    price.fixedSize()
+                    ViewThatFits(in: .horizontal) {
+                        HStack {
+                            title.fixedSize()
+                            Spacer(minLength: 12)
+                            price.fixedSize()
+                        }
+                        VStack(alignment: .leading) { title; price }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
                 }
-                VStack(alignment: .leading) { title; price }
+                .multilineTextAlignment(.leading)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: ExpensePrices(current: purchase, history: history).spokenSummary))
+            .accessibilityHint("Inspect the original entry and history")
+            .accessibilityIdentifier("ledgerSource-\(purchase.item)")
+            ExpenseChanges(current: purchase, history: history, identifier: "ledgerPrevious-\(purchase.item)")
             HStack {
                 Text(dayLabel(purchase.paidDay, today: today))
                     .font(.subheadline).foregroundStyle(.secondary)
@@ -330,6 +337,6 @@ private struct ExpenseRow: View {
     }
 
     private var price: some View {
-        Text(purchase.price).font(.body.weight(.semibold)).monospacedDigit()
+        ExpensePrices(current: purchase, history: history)
     }
 }

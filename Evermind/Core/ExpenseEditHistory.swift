@@ -1,17 +1,17 @@
 import Foundation
 
-extension Purchase {
-    /// Keep a real change back to the original price, but hide adjacent
-    /// unchanged saves. The source sheet still contains every revision.
-    func priorValues(in history: [Purchase]) -> [Purchase] {
-        var next = self
-        let distinct = history.reversed().filter { earlier in
-            guard earlier.id == id, earlier.revision < next.revision else { return false }
-            defer { next = earlier }
-            return earlier.item != next.item || earlier.amountMinor != next.amountMinor ||
-                earlier.paidDay != next.paidDay || earlier.currency != next.currency
-        }
-        return distinct.reversed()
+/// Compare each field independently, so renaming a purchase does not hide
+/// its last price correction. Unchanged saves remain visible in the source.
+struct ExpenseEdits {
+    let previousPrice: Purchase?
+    let previousItem: String?
+    let previousDay: String?
+
+    init(_ current: Purchase, history: [Purchase]) {
+        let earlier = history.lazy.filter { $0.id == current.id && $0.revision < current.revision }
+        previousPrice = earlier.last { $0.amountMinor != current.amountMinor || $0.currency != current.currency }
+        previousItem = earlier.last { $0.item != current.item }?.item
+        previousDay = earlier.last { $0.paidDay != current.paidDay }?.paidDay
     }
 }
 
@@ -30,8 +30,9 @@ extension ChatMessage {
             let entries = ExpenseSuggestion.entries(for: input) ??
                 ConversationParser.suggestedEntry(input).map { [$0] } ?? []
             let matches = entries.filter { $0.item == part.item }
-            guard matches.count == 1, parts.filter({ $0.item == part.item }).count == 1 else { return nil }
-            raw = matches.first?.amount
+            guard matches.count <= 1, parts.filter({ $0.item == part.item }).count == 1 else { return nil }
+            raw = matches.first?.amount ?? (parts.count == 1
+                ? V13Prediction.typedPrice(in: input, for: part.item) : nil)
         }
         guard let raw,
               (try? input.format.minorUnits(raw, currency: firstSave.currency)) != firstSave.amountMinor
