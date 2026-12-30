@@ -40,8 +40,8 @@ def check_fields(text, fields, key):
         raise ValueError(f"Duplicated bill and payment in {key}")
 
 
-def load(split):
-    with (V7 / (split + ".csv")).open(encoding="utf-8", newline="") as f:
+def load(split, directory=V7):
+    with (directory / (split + ".csv")).open(encoding="utf-8", newline="") as f:
         table = csv.DictReader(f)
         if table.fieldnames != ["id", "label", "event", "ready", *FIELDS, "reason", "text"]:
             raise ValueError("Unexpected field order")
@@ -50,7 +50,7 @@ def load(split):
     if not rows:
         raise ValueError("Empty data")
     for r in rows:
-        if (not re.fullmatch("V7[A-Z][0-9]{4}", r.id) or not r.text.strip() or not r.text.isprintable()
+        if (not re.fullmatch(re.escape(directory.name) + "[A-Z][0-9]{4}", r.id) or not r.text.strip() or not r.text.isprintable()
                 or r.label not in LABELS or r.reason not in REASONS or not 0 <= r.ready <= r.event <= 1
                 or (r.label == "purchase" and not r.event)
                 or (r.event and r.label not in ("purchase", "clarify"))
@@ -59,7 +59,7 @@ def load(split):
                 or (r.ready and (not r.item or not r.paid or r.bill or len(NUM.findall(r.text)) != 1))
                 or (r.reason in ("estimate", "rate", "missing_price") and r.paid)
                 or (r.reason == "missing_item" and r.item)):
-            raise ValueError(f"Invalid V7 example {r.id}")
+            raise ValueError(f"Invalid {directory.name} example {r.id}")
         check_fields(r.text, r.fields(), r.id)
     return rows
 
