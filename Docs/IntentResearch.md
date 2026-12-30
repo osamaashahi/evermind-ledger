@@ -110,7 +110,9 @@ The supplied control provides reference items for purchases and a deliberately u
 
 ### Reproduction and next decision
 
-[GitHub checks](https://github.com/osamaashahi/evermind-ledger/actions/runs/52698441438) retrain all candidates, check the frozen weights and fixtures, then run Swift with system SQLite. Swift agreed with Python on every top label, cutoff decision and all 11,640 scores to within 1e-9 across 1,164 inputs. Reproducing the arithmetic establishes portability. It cannot establish that the labels are right.
+[GitHub checks](https://github.com/osamaashahi/evermind-ledger/actions/runs/52700145507) retrain all candidates, check the frozen weights and fixtures, then run Swift with system SQLite. Swift agreed with Python on every top label, cutoff decision and all 11,640 scores to within 1e-9 across 1,164 inputs. Reproducing the arithmetic establishes portability. It cannot establish that the labels are right.
+
+The successful workflow at `5e4d555` used Xcode 26.3 and an iPhone 17 Pro Simulator on an Intel Mac runner. GitHub could not assign the two earlier Arm runners. The 31 Python tests passed. On Linux, 104 Swift tests passed and five skipped. On the Simulator, 88 unit tests passed, five skipped and all six UI walkthroughs passed. Both suites skip live Apple model checks in these environments. The unsigned device targets compiled. Physical iPhone behavior and live Apple Intelligence on the new experiment remain unverified.
 
 Use the [run instructions](../Intelligence/README.md), [validation sweep](../Intelligence/Results/validation.json), [held-out counts](../Intelligence/Results/evaluation.json) and [individual decisions](../EvermindTests/IntentResearch/Assets/IntentParity.json) to audit the result.
 
