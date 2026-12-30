@@ -1,0 +1,22 @@
+{
+  "features": {
+    "gate": 18538,
+    "span": 108744
+  },
+  "folds": {
+    "alternatives": 276428,
+    "hold": 9406,
+    "noCandidates": 6442,
+    "purchase": 3250,
+    "seen": 25102,
+    "unlabeled": 4950,
+    "unresolvedPositive": 1054
+  },
+  "v12": {
+    "alternatives": 1508,
+    "hold": 28,
+    "noCandidates": 18,
+    "purchase": 27,
+    "seen": 73
+  }
+}
