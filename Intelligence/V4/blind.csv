@@ -1,0 +1,301 @@
+id,label,text
+W0001,quote,the watermelons have a sticker that says £4 each
+W0002,denial,"I didn't pay for the repair, it was covered under warranty at no cost."
+W0003,purchase,"Put it under pets please, the emergency vet just took $212 from me."
+W0004,other,Got a bank alert that my savings earned $4.23 interest
+W0005,refund,I got my whole security deposit back yesterday!
+W0006,clarify,Add the 24 I spent on groceries and remove the old pharmacy record too please
+W0007,other,I sold my old phone for 90 bucks in cash.
+W0008,plan,If it's still sunny at noon I'll rent a kayak for an hour.
+W0009,purchase,I ordered a new phone case and the payment went through.
+W0010,refund,The insurance company reimbursed 75 of my physio costs.
+W0011,purchase,caved and bought a bag of sour candy for 2.15 at the checkout
+W0012,quote,Tickets start at €45 before the service fee.
+W0013,other,Trying to get more sleep this week
+W0014,purchase,oil change cost me $51
+W0015,purchase,the twenty one dollars i paid at gull cafe was for the office lunch
+W0016,purchase,This month's rent came out of my account overnight.
+W0017,purchase,breakfst 8 bucks spent
+W0018,other_payer,The guy ahead of me paid for my toll!
+W0019,purchase,I bought my sister a set of mixing bowls.
+W0020,plan,"Haven't settled the $110 clinic bill yet, it's due Friday."
+W0021,purchase,Just spent fourteen bucks on range balls at the golf club.
+W0022,question,I can't remember whether I entered the co-pay twice. Can you check my history?
+W0023,quote,my usual milk is up to 3.90 a carton now
+W0024,clarify,"Spent 17.80, can't think what it was for"
+W0025,purchase,I swiped my card for $5.75 worth of photocopies at the print shop.
+W0026,other_payer,The $19.50 for the prints went on my supervisor's card.
+W0027,correction,Replace “plastic bins” with “plant pots” on yesterday's receipt
+W0028,question,List the things I paid cash for on the road trip
+W0029,correction,"It was 9.04 for toothpaste, I got the digits backwards in my entry."
+W0030,denial,I put the book back on the shelf instead of buying it.
+W0031,purchase,topped up transit card £20
+W0032,refund,My office repaid the conference registration cost in today's paycheck.
+W0033,purchase,I covered the bill for dinner with the cousins.
+W0034,purchase,"laundromat, $7 gone"
+W0035,purchase,£26 petrol yesterday
+W0036,quote,A regular burrito there costs $8.95.
+W0037,purchase,pizza after practice 22 incl tip
+W0038,clarify,"coffee and a muffin, 5 each or was that together, I forget"
+W0039,purchase,bought another bag of that grain free dog food
+W0040,clarify,"bought a few of the little paint pots at 3.50 apiece, no clue how many"
+W0041,purchase,Went ahead and paid for that dental cleaning
+W0042,other_payer,The cab driver took the fare from Max's card.
+W0043,purchase,coffee 3.75 cash
+W0044,other,what's a good name for a grey kitten
+W0045,correction,Move that lunch I logged into business meals.
+W0046,denial,i almost spent 400 on a watch but i walked away
+W0047,denial,"We skipped the concert, never bought tickets."
+W0048,clarify,Count my new $14 lunch and tell me what I spent here last month.
+W0049,other_payer,My partner just paid $36 for an oil change on their truck
+W0050,purchase,"320 for tyres, paid"
+W0051,clarify,"That one from earlier, make it the other amount."
+W0052,purchase,"I paid the 30 late fee on my library account yesterday, unfortunately."
+W0053,plan,"I've got $34 worth of stuff in my cart, still browsing."
+W0054,purchase,I paid my brother $75 for his old monitor over the weekend.
+W0055,purchase,snacks + pop 6.30 total
+W0056,question,Have I paid the gym anything since I paused the membership?
+W0057,other,I found a ten dollar bill in the pocket of my winter coat.
+W0058,refund,Got the $64 back from the shoe shop this afternoon.
+W0059,question,How much have I spent on my car this year?
+W0060,refund,I can see the $90 from my returned headphones in my balance now.
+W0061,quote,i got an estimate of $95 to fix my glasses
+W0062,plan,I'll probably grab a sandwich for six on my way in
+W0063,purchase,Bought potting compost at the garden centre this afternoon.
+W0064,question,How many times did I get takeout in the last 30 days
+W0065,other,just testing voice input one two three
+W0066,other,My monthly pension came in a day early.
+W0067,purchase,"cleaner paid in full, $70"
+W0068,clarify,The parking I paid for was $4 an hour. I lost track of how long we stayed.
+W0069,other_payer,It was my neighbor who spent 55 on that hedge trimmer.
+W0070,denial,Decided against signing up for the class so I didn't pay a deposit.
+W0071,denial,I was wrong about needing cat litter so I didn't get any.
+W0072,purchase,"I paid for a load of gravel for the drive today, came to 104 even."
+W0073,purchase,Wasn't planning to eat out tonight but I did. £17.90 for curry.
+W0074,denial,They waived the entire delivery fee so I paid zero for shipping.
+W0075,purchase,My bank shows a $112.86 debit for home internet. That went through earlier today.
+W0076,purchase,"vat included, paid 90 for glasses"
+W0077,quote,Just saw a sign for diesel at 1.52 a litre.
+W0078,correction,Oops edit Thursday's date night total to 112.40
+W0079,denial,Nothing came out of my account for the trial as I cancelled it in time
+W0080,purchase,11.40 spent @ bakery
+W0081,purchase,My big purchase today was a secondhand sewing machine.
+W0082,purchase,I used the last 9 euros in my wallet to buy a beach towel.
+W0083,question,Total on coffee so far today?
+W0084,clarify,Bought some pears at £2.40 a kilo and forgot to check the weight or total.
+W0085,quote,A private room would be an extra 80 a night according to the front desk
+W0086,purchase,$56.30 groceries on visa
+W0087,clarify,"I got charged twenty something for gas, could've been closer to thirty"
+W0088,denial,The florist tried to run the $29 payment twice and it failed both times.
+W0089,refund,I finally got cash back for the sweater I returned last week.
+W0090,purchase,bus fare $2.25 paid
+W0091,purchase,Phew finally paid off the balance on my wedding dress!
+W0092,other,My client finally paid my invoice for the illustrations.
+W0093,clarify,"Split a 96 dollar meal with the group, can't remember what my part was."
+W0094,purchase,I just renewed my fishing license on my debit card.
+W0095,plan,About to pay the cleaner once I find my wallet
+W0096,other_payer,Grandma treated me to a £40 manicure.
+W0097,purchase,Forgot my own mat so I paid the yoga place 3 to rent one for class
+W0098,quote,Saw the same blender for $29 over at Pines
+W0099,purchase,Paid off that outstanding £92 balance at the dentist while I was there.
+W0100,purchase,32.99 game purchase
+W0101,purchase,It said free delivery and then they charged me $6 for shipping anyway.
+W0102,other_payer,"Got a new backpack for my birthday, my aunt spent eighty bucks on it."
+W0103,purchase,paid 27 for bike chain
+W0104,purchase,I did end up buying the fancy hand soap after all
+W0105,purchase,"$29 at the florist, debit"
+W0106,question,Out of my last ten purchases how many were online?
+W0107,refund,"Ticket refund came through this morning, 2 seats worth"
+W0108,correction,"I said twenty, you have it down as twelve. Fix the last one."
+W0109,purchase,I was quoted 300 for the windshield and that's exactly what I paid at pickup today.
+W0110,other_payer,"dinner was on Nia tonight, she tipped too"
+W0111,purchase,that was eight dollars and fifty cents i just spent on a smoothie
+W0112,purchase,"12 bucks for a trim, logged late"
+W0113,quote,Apparently roller skate hire is six quid an hour
+W0114,purchase,Just got charged 19.95 for another month of cloud storage.
+W0115,purchase,"I paid the gas bill just now, can you put that in?"
+W0116,purchase,I spent $37.20 at Juniper Drugs picking up my inhaler.
+W0117,purchase,I gave the pianist a ten dollar tip at the bar last night.
+W0118,purchase,picked up and paid for my cat's prescription this morning
+W0119,purchase,I got my coat dry cleaned and settled up yesterday
+W0120,correction,the phone bill in there for april actually belongs to may
+W0121,purchase,A bit random but I bought a miniature train for 31.80 during lunch.
+W0122,purchase,Already paid the registration fee for the charity run.
+W0123,other,The carrots in the fridge are starting to sprout.
+W0124,purchase,fruit stand 6.25 out of pocket
+W0125,correction,the second $6 wash in today's log was a mistake can ya erase it
+W0126,purchase,I finally got my bike back! Paid the shop 65 for the tuneup.
+W0127,purchase,"Pretty quiet day, all I spent money on was a newspaper."
+W0128,clarify,Paid my share of the deposit. Total was $600 and we all chipped in different amounts.
+W0129,purchase,"I bought the last two seats for the comedy night, $39 for the pair."
+W0130,plan,"I have to pick up dish soap after work, maybe sponges too"
+W0131,quote,The woman on the phone said the fitting fee is 25.
+W0132,other_payer,Someone else at our table paid for the wine.
+W0133,clarify,"I paid either 13 or 30 for lunch, the receipt's smudged."
+W0134,question,Which week in March was most expensive for groceries?
+W0135,clarify,put that down for me as well
+W0136,purchase,i finally bought those waterproof socks
+W0137,question,Give me a breakdown of what I spent on vacation by category.
+W0138,purchase,took out sushi for $24
+W0139,purchase,We split brunch and I paid my part by card.
+W0140,other,"Paycheck landed, $2180 after taxes."
+W0141,plan,"Going to send my share of the hotel bill tonight, $86."
+W0142,purchase,I put the cab ride home on my credit card
+W0143,correction,Roll those two pet store entries into one for $47.
+W0144,purchase,My new desk arrived today but I paid the $149 for it last Friday.
+W0145,other_payer,Dad picked up the tab for all six of us.
+W0146,purchase,My kid picked out a kite at the pier and I bought it for $16.99.
+W0147,purchase,Just paid my share of the electricity bill.
+W0148,refund,My cousins have all paid me back for their tickets to the game
+W0149,purchase,chipotle bowl $10.61 lunch
+W0150,purchase,"so uh i paid like, let me check, yep twelve fifty for the car wash"
+W0151,purchase,"The school photo order's in, $46 came off my card."
+W0152,purchase,"Bought a drawing app on my tablet, the full version."
+W0153,correction,"My last charge was for fuel for the boat, recategorize it as recreation."
+W0154,refund,Mira paid me back her 18 for brunch
+W0155,correction,"Drop the taxi from my trip expenses, that one's on my work account."
+W0156,purchase,spent 18 on ramen
+W0157,purchase,paid $8 to cross bridge
+W0158,purchase,add 4 quid for my parking
+W0159,plan,thinking of getting those black trainers on payday
+W0160,clarify,I spent the rest of it on the same stuff again.
+W0161,correction,"The cab fare you logged needs to include the tip, make it $26 total."
+W0162,plan,Next time I'm downtown I'm buying that old map.
+W0163,other_payer,My flatmate paid the whole water bill this time.
+W0164,question,Are my lunch costs up compared to last month?
+W0165,purchase,"Last night I put fifty dollars in the meter for the rehearsal studio, can you log that"
+W0166,other_payer,I picked the cake and Liv paid for it at the bakery
+W0167,correction,I messed up the parking expense. The decimal needs to go one place left.
+W0168,denial,I didn't buy anything at the fair today.
+W0169,question,What was the last thing I bought in May?
+W0170,refund,the dentist sent back what i overpaid last month
+W0171,other_payer,"That coffees on my sister, she just handed them the cash"
+W0172,purchase,podcast sub charged 5.99
+W0173,other,My birthday card had fifty quid inside!
+W0174,purchase,the kids needed a snack so i spent six fifty on pretzles
+W0175,purchase,80p spent on gum
+W0176,quote,That camera's going for about 700 used.
+W0177,other,Is the train to the airport running on time?
+W0178,other,I moved 350 from checking over to my emergency fund.
+W0179,purchase,Went to the box office and bought our tickets for the puppet show
+W0180,purchase,"Had my nails done for the wedding and paid 42, tip included."
+W0181,purchase,"They gave me 20% off the boots, I actually paid €72."
+W0182,quote,"Quoting from the leaflet, family pass is seventy and kids under five are free."
+W0183,plan,We might book the chalet if they'll let us bring the dog.
+W0184,other,Tell me a joke about accountants
+W0185,purchase,Coffee was on the house so all I paid was 2.80 for a croissant
+W0186,other,Transferred my whole vacation balance back to my main account.
+W0187,purchase,museum entry €9 on card
+W0188,refund,£12.40 credit just posted for that cancelled bus ride
+W0189,purchase,my portion of the cabin was $165 and I sent that to Tess this morning for lodging
+W0190,denial,Cancelled the lunch order before they took payment.
+W0191,question,What did I say the new router cost me again
+W0192,purchase,Paid 18 by phone for my train ticket for tomorrow morning.
+W0193,plan,I need to put aside €250 for the next rail pass.
+W0194,correction,Delete the duplicate from the bike shop please
+W0195,denial,"No coffee expense this morning, I made my own."
+W0196,other_payer,Our sponsor covered the flight and hotel directly.
+W0197,purchase,yday 13.75 taxi fare
+W0198,refund,Store gave me €28 back when I brought in the faulty lamp.
+W0199,purchase,Paid the locksmith to get me back in the flat.
+W0200,denial,"Couldn't get the vending machine to take my dollar, didn't buy the chips"
+W0201,purchase,ice skating - paid 16
+W0202,other,"Had a great time at the lake yesterday, sunburn and all"
+W0203,other_payer,The club treasurer used the club cheque book to pay this year's insurance.
+W0204,question,do u know how much i've spent since payday
+W0205,quote,Hill Street Garage has oil changes for 35 this week
+W0206,other_payer,the theatre group bought our costumes out of its own funds
+W0207,denial,Left the shoes at the till and went home empty handed.
+W0208,plan,I'm saving up for laser eye surgery.
+W0209,purchase,I paid the guy who mowed my lawn today.
+W0210,refund,Hotel credited my card for one night because the heat was out.
+W0211,clarify,"Paid for two scarves for 16, not sure if that's per scarf or for both."
+W0212,purchase,$1280 left my checking account this morning for April rent.
+W0213,denial,the order got voided before it hit my card
+W0214,correction,change the date on my most recent grocery run to the 3rd
+W0215,correction,"Take the 85 out of utilities, put it under repairs instead."
+W0216,purchase,I forgot to tell you I spent $3.49 renting a movie on Sunday
+W0217,other,Explain the difference between a debit card and a credit card.
+W0218,quote,The book's cover price says £16.99.
+W0219,quote,The travel agent quoted me 640 for the return flight.
+W0220,plan,Set a reminder to pay the electric bill on Monday.
+W0221,purchase,"After the voucher I only had to pay £4 at the cinema, used my debit card."
+W0222,purchase,Lunch came to 48 for us both. I handed over 24 for my half.
+W0223,correction,Can you knock £2 off the lunch I just entered? I counted the drink twice.
+W0224,correction,please undo that entry i hit send too soon
+W0225,purchase,Got a flat on the way home so i ended up spending 23.67 on a puncture kit
+W0226,purchase,I treated myself to a haircut and paid at the desk.
+W0227,purchase,"I bought a blue linen jacket off a coworker for thirty quid, in cash."
+W0228,refund,My work reimbursed me for the mileage on my last trip.
+W0229,purchase,6 euros locker rental paid
+W0230,denial,That $79 charge didn't go through and I told them to forget it.
+W0231,purchase,4.19 cough drops bought
+W0232,purchase,"Hey put down £10.50, that's what the bus and tram day pass cost me."
+W0233,question,can i see where that 40 dollars went yesterday
+W0234,purchase,train home 8.90 debit
+W0235,quote,A bottle of that shampoo retails for twelve dollars
+W0236,plan,My streaming renewal is scheduled to come out tomorrow for 12.99.
+W0237,clarify,Can you erase yesterday's movie and log the 6 I paid for a ride home?
+W0238,correction,That coffeeshop charge on the list should be marked cash.
+W0239,purchase,"Bought a jar of local honey for 7 at the weekend market, cash as usual"
+W0240,refund,The rental place returned my £50 key deposit at checkout.
+W0241,plan,"i owe the sitter 45 for today, will pay her later"
+W0242,question,is there a $23 entry from orchard books on saturday
+W0243,purchase,it was exactly forty canadian dollars i spent on maple syrup to bring back
+W0244,other_payer,My son's bought a used motorbike for 800 with his savings.
+W0245,other,do you support dark mode on here
+W0246,purchase,i paid for parking by the river
+W0247,denial,"My card was declined at the pump, no charge."
+W0248,quote,Their annual plan is 59.99 according to the website.
+W0249,quote,Price check came back $11.38 including tax for that cable.
+W0250,other_payer,I was going to cover the parking but Jules beat me to it and paid.
+W0251,clarify,I paid for that thing we talked about.
+W0252,purchase,Spent 14 on a bouquet for Mum to take to the hospital
+W0253,plan,I'd like to keep the cost of my new bike under 500.
+W0254,question,Did I go over my $75 entertainment budget last week?
+W0255,denial,"Today's a no spend day, not a cent paid out."
+W0256,refund,That fare dispute went my way and the money was credited today.
+W0257,plan,"The coffee shop's processing my card payment, still says pending"
+W0258,refund,"The duplicate charge for pizza was reversed, money's back in my account."
+W0259,clarify,Use the amount on the slip for the new one
+W0260,purchase,Ordered dishwasher tabs online. Card payment of $18.44 confirmed.
+W0261,purchase,dog wash 15 cash today
+W0262,purchase,bought bolts $3
+W0263,purchase,"Had to pay 900 rupees to have the ceiling fan fitted today, all settled."
+W0264,purchase,used my own money to buy crayons for the whole class
+W0265,other_payer,My boss paid the vendor direct for the replacement screen.
+W0266,purchase,paid 68.50 water bill
+W0267,correction,My entry for the airport shuttle says USD but it was in Canadian dollars
+W0268,plan,"Dinner's ordered, we're paying the driver 28 when he gets here."
+W0269,denial,"I turned down the upgrade at check in, no extra payment."
+W0270,clarify,"They billed me for the day pass in a different currency. It was 80 or 8 in mine, I can't tell."
+W0271,purchase,For the records I went ahead with the pottery course and paid the £60 deposit.
+W0272,refund,the bank refunded the overdraft fee and it's cleared already
+W0273,question,Which place got the most of my money for food last month
+W0274,purchase,bought stamps for £6.80
+W0275,question,show me all my card purchases from last Thursday
+W0276,clarify,I bought one of those for a tenner
+W0277,purchase,I took care of the invoice for the roof repair.
+W0278,question,Did I already log the locksmith charge?
+W0279,correction,Rename that last place Westway Market please.
+W0280,purchase,"Took the ferry to North Point yesterday and paid 11 each way, 22 total."
+W0281,refund,"They refunded the full price of the broken vase, no questions asked."
+W0282,other_payer,Usual lunch today except it was the intern's turn to buy and he did.
+W0283,other,I took $60 out at the ATM and put it in my wallet.
+W0284,purchase,paid babysitter forty
+W0285,plan,Should I spend the extra ten bucks for faster delivery?
+W0286,purchase,"Quick update before I forget, I bought groceries on the way back."
+W0287,purchase,I shelled out $260 for two hours with the movers today.
+W0288,quote,Piano lessons at the community center run 30 per session.
+W0289,purchase,donated 25 to shelter
+W0290,denial,nope didn't spend that 15 on games
+W0291,purchase,$14.00 bought sunblock
+W0292,quote,The menu lists the seafood platter at 42 for two.
+W0293,refund,just received a partial refund of 3.25 for the missing fries
+W0294,purchase,tipped the porter a fiver
+W0295,question,When was the last time I shelled out over a hundred on shoes?
+W0296,other,What's 18 percent of 75?
+W0297,purchase,Can you record the 34 dollars I just paid my guitar teacher?
+W0298,plan,planning to donate a hundred dollars to the school fundraiser next month
+W0299,purchase,We'd talked about splitting the cost of the tent but I paid the whole 85 in the end.
+W0300,purchase,"grabbed a ham roll on the way to work, paid cash"
