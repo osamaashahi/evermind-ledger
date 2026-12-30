@@ -1,0 +1,112 @@
+id,label,event,ready,item,paid,bill,reason,text
+V11P0011,purchase,1,0,"Schengen fees, Swisscare Schengen insurance, and roundtrip nonrefundable flight tickets",300,,mixed,"paid 300 pounds for my Schengen fees, Swisscare Schengen insurance, and roundtrip nonrefundable flight tickets with Swiss Air."
+V11P0025,quote,0,0,,,,none,"I needed to purchase an extra checked bag, so since my ticket was issued under AF, I checked the website, which says the price is 100EUR."
+V11P0033,purchase,1,0,FR3,,,missing_price,I bought an FR3 and it removed the freewheel in a few seconds.
+V11P0035,question,0,0,,,,none,Am I going to be charged with an extra piece of luggage (10Kg) by LOT Polish Airlines?
+V11P0037,quote,0,0,,,,none,Currently the cheapest option I've found is a National Rail season pass which is at 140£/month.
+V11P0039,purchase,1,0,fee,,,estimate,The fee that I paid the officer was only about $40-60.
+V11P0054,clarify,1,0,scooter,,,rate,I rent a scooter while ago for as low as $4/day (excl gasoline).
+V11P0072,question,0,0,,,,none,"Is there some travel company, or flight company which allows me to buy a large amount of travel tickets, say 20 return tickets with same departure/return airport, but with a price that is substantially smaller than if I bought it each time?"
+V11P0077,purchase,1,0,mountain bike,,,estimate,"I bought a mountain bike for my daughter at a yard sale recently. It's not a high-end bike (a Huffy, but probably the walmart or academy sports variety), but it was very cheap (under $20) and effectively brand new..."
+V11P0088,question,0,0,,,,none,Am I allowed to buy a cheap flight one way for 15$ just so that i can get through security in order to use duty free.
+V11P0096,clarify,1,0,,500,,missing_item,I had to pay 500 regardless.
+V11P0102,purchase,1,0,flight,239,,mixed,"Well it's about bloody time, last time I booked a so-called £29 flight from Inverness to Gatwick it ended up costing £239!"
+V11P0104,purchase,1,0,4 cup musa,,,missing_price,We bought a 4 cup musa
+V11P0106,clarify,1,0,,,,missing_item,I was charged $0.25 per mile and $25 per state line that I crossed.
+V11P0109,quote,0,0,,,,none,Buying another Roval carbon 28 spoke wheel and building dynamo on it myself would cost me probably 2.5x the price.
+V11P0113,purchase,1,0,wheel,,,missing_price,I bought a second hand wheel which has a DT Swiss 370 hub.
+V11P0116,other,0,0,,,,none,About 30 pounds of pressure.
+V11P0117,purchase,1,0,250g resealable foil bags,,,missing_price,I bought a stack of 250g resealable foil bags with the one-way valve from a local roaster
+V11P0123,denial,0,0,,,,none,"Hello all, I've won this triathlon frame on Ebay for £150 but have yet to pay."
+V11P0133,other,0,0,,,,none,"Given that, it seems that bartenders could technically be paid a minimum wage of $2.13/hr."
+V11P0134,plan,0,0,,,,none,"We're looking for two entry level bikes, each up to the price of 350 USD."
+V11P0135,quote,0,0,,,,none,"The rear der on that bike will cost you at most $20 US, but if you take what's left of the jockey wheel to your LBS (local bike shop) they should be able to hook you up with a new or used part for less than $5 us."
+V11P0138,quote,0,0,,,,none,I was told greyhound was not supposed to charge military personnel $20.00 charge for changing tickets.
+V11P0139,purchase,1,1,rescheduled my Stockholm Emirates tickets,180,,clear,Paid $180 extra and rescheduled my Stockholm Emirates tickets from Madrid
+V11P0154,purchase,1,1,ticket,40,,clear,In the end I ended buying a $40 ticket at the airport which I never used.
+V11P0155,other,0,0,,,,none,"Perhaps set a budget of £175 for a second-hand machine, then you've got some cash to spare on a service and a few bits."
+V11P0171,purchase,1,0,Felt Virtue 2015 aluminum frame,,,missing_price,I recently bought a Felt Virtue 2015 aluminum frame.
+V11P0180,purchase,1,0,Garmin Edge 800,,,missing_price,I've bought a second hand Garmin Edge 800 for a while ago.
+V11P0189,other,0,0,,,,none,"If your carry-on, including any handbags or computer bags, exceeds 7kg you will be charged a high price."
+V11P0193,purchase,1,0,bikes,,,missing_price,I have bought 6 bikes in the last 5 years.
+V11P0197,purchase,1,1,checked bag,100,,clear,And yes I had to pay $100 for my one checked bag.
+V11P0198,quote,0,0,,,,none,"It's pricey, $75, but I've used their similar 5-speed freewheel on my own resto-mod projects, and have been happy with it."
+V11P0203,quote,0,0,,,,none,"I think it allowed for unlimited train travel for the day for 1,000 yen."
+V11P0211,other,0,0,,,,none,"But home roasting takes time too, about an hour per pound for my SR500."
+V11P0214,other_payer,0,0,,,,none,She was taken aside and given a 40 Euro fine.
+V11P0239,plan,0,0,,,,none,That's because when I buy foreign currency I'll pay together more 6% of fees over the amount bought.
+V11P0247,clarify,1,0,,35.00,,missing_item,I think I got it for $35.00 US.
+V11P0248,question,0,0,,,,none,"What if I took 15 stacked in a suitcase, each worth $70?"
+V11P0250,purchase,1,0,prepaid SIM,,,missing_price,I bought a prepaid SIM with 1GB of data in Belgium.
+V11P0252,purchase,1,0,coffee-maker,,,missing_price,"I just ordered this coffee-maker for myself, which is the first that I'll ever own."
+V11P0256,clarify,1,0,trip,,,rate,We were a group of three on that trip and paid around 5000 sri lankan rupees per person.
+V11P0270,other,0,0,,,,none,I've got about $400 that I want to convert to Euros.
+V11P0271,clarify,1,0,private space,,,rate,I parked at a private space for £7.50 per day near a further-out underground station.
+V11P0279,quote,0,0,,,,none,So far I've found round-trip flight tickets for $600.
+V11P0288,purchase,1,0,summer & winter outfits,,,estimate,"My 2 summer & winter outfits (14 pieces of quality clothing total) costed me about € 250, and a some hours cycling with the club."
+V11P0293,purchase,1,0,bicycle,,,missing_price,I have a bicycle (bike) bought in January 2000.
+V11P0298,other,0,0,,,,none,"I spent 5 months in the USA, and everything went without a problem."
+V11P0301,other,0,0,,,,none,"For example, I have a pod machine that delivers 16 bars (for a good price)..."
+V11P0302,purchase,1,0,tyre repair kit,,,missing_price,I have a tyre repair kit that I bought ~4 years ago.
+V11P0304,question,0,0,,,,none,Can I make this modification for under $100?
+V11P0309,refund,0,0,,,,none,Do you know if it is possible to cancel visa due to COVID-19 and get a refund (at least partial) for the fees I paid?
+V11P0318,purchase,1,0,beautiful pieces,,,missing_price,I went to the one in Kyoto 3 years ago and bought 3 beautiful pieces at reasonable price
+V11P0321,purchase,1,1,ESTA application,14,,clear,"I filled out an ESTA application online, which cost me 14 dollars"
+V11P0323,denial,0,0,,,,none,Having submitted my details I realised that this was not the official ESTA site so I did not pay the 60 euro fee.
+V11P0337,purchase,1,0,aeropress,,,missing_price,I have had similar problem when I bought my aeropress.
+V11P0341,purchase,1,0,low-cost SIM,3,,mixed,I succeeded in buying a low-cost SIM that was enabled for 1GB of data from tablet and smartphones. It lasted one month and costed 3 pounds.
+V11P0359,quote,0,0,,,,none,Such shifters shouldn't be more than 10-20 EUR used.
+V11P0368,quote,0,0,,,,none,Check out the Bellman 50ss stovetop steamer which is available for $89.
+V11P0369,purchase,1,0,gaggia classic,,,missing_price,I just picked up a gaggia classic
+V11P0370,purchase,1,0,ship it,20,,mixed,it has cost me a not-inexpensive wheel build + $20 more to ship it to Shimano
+V11P0388,question,0,0,,,,none,"Nevertheless, if I had paid the toll within 5 days, would I still be assessed an administrative fee?"
+V11P0392,purchase,1,1,one month unlimited ticket,4900,,clear,I have purchased one month unlimited ticket for 4900 yen.
+V11P0393,purchase,1,0,clamps,,,missing_price,I just bought 2 clamps 28.6 and 31.8 hope one fits.
+V11P0396,quote,0,0,,,,none,"Dollar charges an ""Early Return Fee"" (I was quoted $25) that's completely separate from any special rate recaluclations."
+V11P0400,purchase,1,0,pack of New Orleans' PJ's whole bean coffee,,,missing_price,I bought a pack of New Orleans' PJ's whole bean coffee.
+V11P0403,purchase,1,0,Fulcrum CPX 4.5,,,missing_price,I recently bought some used Fulcrum CPX 4.5 off eBay.
+V11P0412,other,0,0,,,,none,I travelled to USA on Feb 2015 and spent 16 days there.
+V11P0421,purchase,1,0,Fresh Roast SR500 home roaster,,,missing_price,I've just purchased a Fresh Roast SR500 home roaster.
+V11P0423,purchase,1,0,K55,,,missing_price,We threw it out and bought a K55.
+V11P0427,purchase,1,0,damage,,,estimate,The rental company (one of the biggest ) charged for the damage about 650 dollars.
+V11P0442,purchase,1,0,small roaster,,,missing_price,"To that end I've ordered a small roaster, but haven't got it yet."
+V11P0448,purchase,1,0,Kenda Klondike tires,,,missing_price,I've just bought a pair of Kenda Klondike tires (26*2.1).
+V11P0451,purchase,1,0,Kirkland Signature 16-year Highland Single Malt Scotch Whisky,,,estimate,Picked up some Kirkland Signature 16-year Highland Single Malt Scotch Whisky this evening (~$62/750mL in WA state) and it is very nice.
+V11P0458,quote,0,0,,,,none,"The medium sizes of Timbuk2, a brand that I personally prefer, will generally run about $70 used plus shipping."
+V11P0487,quote,0,0,,,,none,"165 cranks are rare: I only found Dura-Ace 7950 that would cost me $275, but it would be a upgrade from the current Ultegra."
+V11P0490,purchase,1,1,cab (Van),120,,clear,I hired a cab (Van) of total 120 euros.
+V11P0492,quote,0,0,,,,none,It used to be $20 though.
+V11P0499,clarify,1,0,,1200,,missing_item,I got it for $1200.
+V11P0500,other,0,0,,,,none,"So, I wonder if 35mm or 40mm would be better spent."
+V11P0504,purchase,1,0,advance,,,mixed,We paid 2 lakhs rupees as advance to participate in the exhibition;
+V11P0506,other,0,0,,,,none,That's over 3 times what I pay in fuel.
+V11P0514,purchase,1,0,Trek 3500,,,missing_price,"I bought Trek 3500, 19.5"" sized frame bicycle two months ago."
+V11P0520,purchase,1,0,return flight,799,,mixed,I made the mistake of booking a return flight (799 UK pounds = 1550 Australian dollars) from Copenhagen to Melbourne with Air China.
+V11P0526,purchase,1,0,call,40,,mixed,"The advertised rates were reasonable, but I was charged $40 for a 3-4 minute call."
+V11P0527,denial,0,0,,,,none,"In 2017 I tested it while I was in Scandinavia, and indeed I got no extra fees."
+V11P0532,purchase,1,1,bike,1100,,clear,"I would think that for the $1100 I paid for this bike, it should be absolutely silent."
+V11P0547,quote,0,0,,,,none,"Came across a used ""KHS Aero Turbo"" for 325 bucks."
+V11P0551,other_payer,0,0,,,,none,"Airport Security didn't just tell them that they couldn't take the stones home, they were also charged a fee of 2000$."
+V11P0555,question,0,0,,,,none,"I was wondering if the CITI busline in Cambridge and the Busway (e.g., B) work with the same daily ticket (£4)."
+V11P0557,quote,0,0,,,,none,"I can hire a car for £40 for the whole weekend, but I've never driven on the left side of the road before (I'm British) and would be a smidge apprehensive."
+V11D0001,denial,0,0,,,,none,I can't pay $2/month.
+V11D0009,question,0,0,,,,none,"Okay, who can beat my $1,000 bill?"
+V11D0027,clarify,1,0,,10,,missing_item,I paid $10 to listen to someone talk about me...
+V11D0035,other,0,0,,,,none,"So they gave me $80 and left, which is like illegal."
+V11D0049,question,0,0,,,,none,"Okay, are you telling me you dropped down $3,500 to preorder?"
+V11D0078,purchase,1,1,shoes,20,,clear,So I got some $20 shoes
+V11D0131,quote,0,0,,,,none,"I mean, our lowest tier -- you can use it for free, and then our lowest-paid tier is $25 a month."
+V11D0156,other_payer,0,0,,,,none,"They have their huge customers that pay them $100,000 a month for a database, which is not what we're doing."
+V11D0157,other,0,0,,,,none,"when I do wings, I do like 20 pounds at a time, for the whole block"
+V11D0411,question,0,0,,,,none,"Would you pay 40 pounds for a blog post, if you had pounds?"
+V11D0417,other_payer,0,0,,,,none,"Someone said that they spent $60 and got a $20,000 application."
+V11D0421,quote,0,0,,,,none,"You never got any spam, but it was also 25 cents to send an email."
+V11D0425,other_payer,0,0,,,,none,"They went to Target and they purchased a $200 phone, or a $100 phone."
+V11D0430,question,0,0,,,,none,Do you wanna spend $200 googling around until you learn and master something?
+V11D0441,quote,0,0,,,,none,"Folks that sign up, and they pay $20 a month, they have a certain level of expectation."
+V11D0467,other_payer,0,0,,,,none,"So grandma paid $600 or $1,200 to get her pictures back of her grandchildren"
+V11D0633,other,0,0,,,,none,"When I first released it, I charged $2 for it."
+V11D0675,clarify,1,0,apartment,,,rate,"And my apartment was like $3,200/month, which is absurd."
+V11D1044,purchase,1,1,tipped,25,,clear,"So I tipped them -- whatever, $25, because I was like ""We didn't do anything, and that sucks."""
+V11D1619,quote,0,0,,,,none,It's $20 for a year.
+V11D1781,quote,0,0,,,,none,They cost like maybe $500 for a ticket.

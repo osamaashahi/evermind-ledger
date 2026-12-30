@@ -1,0 +1,455 @@
+id,label,event,ready,item,paid,bill,reason,text
+V11P0001,quote,0,0,,,,none,"When I try out of Hartford, ct...I get a flight for $150 leaving Hartford with one stop in Newark."
+V11P0002,purchase,1,0,new bike,,,missing_price,I bought a new bike for my 3 year-old.
+V11P0003,other,0,0,,,,none,"If you bought them for £12 a piece, there's a high chance that there may be minor defects."
+V11P0004,other_payer,0,0,,,,none,Our university decided to front the bill of 6000 euro and got that back from his insurance later.
+V11P0006,purchase,1,1,ticket,350,,clear,I bought the $350 ticket
+V11P0007,plan,0,0,,,,none,"My plan is to get the ICOCA & HARUKA card and use it for the two days I will be in Osaka/ Nara, but whilst I am inside Kyoto (apart from airport transfers) I will get the ¥500 all-day buss pass or rent out a bike."
+V11P0008,quote,0,0,,,,none,"The only one I've found that does it pretty consistently is the Breville Smart Grinder, which runs about $200."
+V11P0009,purchase,1,0,turkish coffee mill,,,missing_price,I also bought turkish coffee mill
+V11P0010,quote,0,0,,,,none,"(bent hanger or cage, etc...) Check ebay for good deals, When I searched this you could buy one for $23.50 shipped"
+V11P0012,clarify,1,0,flight,,,rate,"likely we paid among the least of anyone on that flight, approximately $375 (round trip) per person"
+V11P0014,purchase,1,0,ECM Technika,,,missing_price,I just recently purchased an ECM Technika and have noticed recently that my shots have been fairly inconsistent.
+V11P0015,other,0,0,,,,none,"I'm sure there is a higher percentage of $1,000 espresso machines that make really good espresso, compared to the % of $100 espresso machines that make really good espresso."
+V11P0016,purchase,1,0,Fox Float X 2014,,,missing_price,I've just bought a Fox Float X 2014 for my 2015 Giant Trance.
+V11P0019,purchase,1,1,original flight,986,,clear,My original flight was $986
+V11P0020,quote,0,0,,,,none,"I don't know how that is where you live but in my neighborhood you can get a ""brand new"" used one for under 5 bucks."
+V11P0021,purchase,1,0,100psi rated tire,,,missing_price,I bought a 100psi rated tire and it kept blowing off the rim.
+V11P0023,other,0,0,,,,none,"After I charged the batteries with a 24 volt battery charger charging two batteries at a time, I wired all four of them in a series."
+V11P0024,purchase,1,0,blend luwak,,,missing_price,i bought this blend luwak too in indonesia
+V11P0026,other,0,0,,,,none,All told in Canada my average monthly cost is about $450.00.
+V11P0027,plan,0,0,,,,none,I want to get back on a bike - new or used - in the $400 range.
+V11P0029,quote,0,0,,,,none,"Yea, being at LAX, it'd cost me $16 and nearly 2 hours to go (by FlyAway) retrieve my luggage from downtown, so this doesn't really work."
+V11P0030,clarify,1,0,hostel accommodation,,,rate,Backpacking last year I spent about €30-50 a day including my hostel accommodation in France.
+V11P0031,other,0,0,,,,none,I stayed four months but I was flying with only 350 USD.
+V11P0032,other,0,0,,,,none,I got an Oyster card from my family which is topped up with 42 pounds.
+V11P0034,purchase,1,0,bike,,,missing_price,I bought this bike 6 months ago for my 7 year old.
+V11P0036,purchase,1,0,2012 Jamis Durango bike,,,estimate,"I'm quite pleased with my 2012 Jamis Durango bike, I think it would fall into the $1000 range from the UK price I paid for it."
+V11P0038,plan,0,0,,,,none,I'm trying to do this for under $100.
+V11P0042,other_payer,0,0,,,,none,"He booked part of the venue, paid a £500 deposit, booked a flight and reserved a hotel from February 8 to 14."
+V11P0043,question,0,0,,,,none,"And the last one, If I got 20 euro passport instead of 27 euro passport: And want to visit it in Tuesday, I cannot visit the gardens and the fountains, because there is a shows, right ?"
+V11P0044,purchase,1,0,ticket,,,missing_price,"When I bought the ticket, all other flights were within $100 of what I paid for so the price was not a mistake."
+V11P0045,other,0,0,,,,none,"Our current minimum wage is $7.25USD/hour for ""non-tipped"" employees, and $2.13USD/hour for ""tipped"" employees."
+V11P0046,purchase,1,1,new flight to Colombia plus internal flights,500,,clear,I've paid another £500 pounds to get another new flight to Colombia plus internal flights
+V11P0047,quote,0,0,,,,none,"Using my own SIM it will cost me $26 / day for 50 MiB, then $3 for every MiB after that."
+V11P0049,other,0,0,,,,none,"I use a cheap supermarket expresso machine (€50) for example, and it has worked perfectly for 2 years, but you have to grind the coffee correctly with a proper grinder, which is expensive."
+V11P0050,clarify,1,0,,,,missing_item,I bought it for around $7 from USPS
+V11P0051,purchase,1,0,Ultegra 11-28T + Ultegra chain,,,estimate,- Got Ultegra 11-28T + Ultegra chain off of Amazon for $90ish today.
+V11P0052,other_payer,0,0,,,,none,Found out that between the bank and each transaction she makes she was being charged $15 a transaction.
+V11P0053,clarify,1,0,fine,,65,share,They alleged that our tickets were not valid in the city and that we had to pay a 65 euro fine.
+V11P0055,purchase,1,0,return YVR to DUB,,,estimate,I bought a return YVR to DUB for around $860 with a layover in MUC.
+V11P0056,other,0,0,,,,none,"It's non-electrical, the one I have is no more than a half-pound heavy and about 6 inches tall and 3 or 4 inch diameter base."
+V11P0057,question,0,0,,,,none,"I was wondering, would it be possible to just purchase cold brew coffee, and pressurize it in a siphon with N2O gas?"
+V11P0058,purchase,1,0,bike,,,missing_price,"I got my bike on sale ($250 season end discount) and had some additional other funds, so for me money was not an issue."
+V11P0060,quote,0,0,,,,none,You should be able to find something used that's decent for under $200.
+V11P0061,clarify,1,0,,40,,missing_item,Costed me 40 bucks.
+V11P0063,quote,0,0,,,,none,I researched dynamos and I was looking at $250+ for just the power unit itself.
+V11P0064,purchase,1,0,linked flashlight,,,estimate,The linked flashlight is absolute crap: i have bought one for about 2 $ off ebay
+V11P0065,other,0,0,,,,none,"I charged it just a little, from 40.3v to 40.6v from a solar panel."
+V11P0066,refund,0,0,,,,none,"Then to get my refund, can I just go into the same station where I bought them and hand them back and get my £15 back?"
+V11P0068,purchase,1,0,Cannondale Catalyst 4,,,missing_price,I recently bought a Cannondale Catalyst 4 from REI.
+V11P0069,other_payer,0,0,,,,none,She withdrew $100USD and was charged $2.50USD fee from our bank in Australia and $18.36USD by the ATM.
+V11P0070,purchase,1,1,new wheel,30,,clear,I managed to pick up a new wheel on Ebay for £30
+V11P0071,purchase,1,0,bike,1800,,mixed,"Rice like my bike was around €2000 (a little bit less, I think I paid €1800 eventually)"
+V11P0073,quote,0,0,,,,none,EDIT: I was able to understand that the SIM card has a base cost of 5€.
+V11P0075,clarify,1,0,,1,,missing_item,"I ended up asking a shop to sell to me just a tiny bit, and they did, spending just 1 euro."
+V11P0076,plan,0,0,,,,none,"I'll have a chance to visit some coffee farms in the coming months, at which time I'll be able to purchase small amounts of 'green' Arabica beans."
+V11P0080,purchase,1,0,tuition fee,,,missing_price,paid 3 months tuition fee for a six months language course program
+V11P0082,quote,0,0,,,,none,"If this is the Quando rear hub I'm seeing online, the whole hub is available for under $20..."
+V11P0083,purchase,1,0,Cuisinart DBM-8,,,missing_price,I recently purchased of a Cuisinart DBM-8 (a basic automatic grinder) to replace an even more basic blade grinder.
+V11P0084,other,0,0,,,,none,Otherwise we would have spent those 2-3 days going to Igauzu Falls.
+V11P0085,other,0,0,,,,none,"I'm happy with my $350 Rancilio, which I've had for 10 years without a hint of trouble."
+V11P0086,purchase,1,1,lock,200,,clear,Then the lock was reset to my preferred combination. He charged INR Rs.200 for the services.
+V11P0087,plan,0,0,,,,none,I'm gonna try to keep this whole upgrade under $50.
+V11P0089,purchase,1,0,PLAB 1 exam,,,missing_price,I have now registered and paid for the PLAB 1 exam in UK for June 2016
+V11P0090,purchase,1,0,Tourney,,,missing_price,I bought the Tourney on the fly to make a 60-mile group ride.
+V11P0094,quote,0,0,,,,none,You can find some drip tower/dutch coffee makers on ebay in the $90 range.
+V11P0095,question,0,0,,,,none,"Point 2: I have GBP 4400 account balance, and why can't I spent GBP 2000 on a trip?"
+V11P0097,other,0,0,,,,none,Didn't help that the coffee I was using was $35/lb.
+V11P0098,purchase,1,0,game and the console,,,estimate,The total price I paid was around 38k including a game and the console.
+V11P0099,quote,0,0,,,,none,"There are some really small coolers that go for about $20, powered by USB."
+V11P0100,purchase,1,1,app for android phones,1.11,,clear,"We've used an app for android phones made by Liuto. It was great, easy to learn/use and cheap --only $1.11."
+V11P0101,quote,0,0,,,,none,I have seen high grown geshia sell for $60/kg.
+V11P0103,purchase,1,0,stay,,,missing_price,I was shocked to see that the same stay was $800 cheaper than when I booked it!
+V11P0105,purchase,1,0,jump starter,,,missing_price,I have this jump starter for my car - Booster PAC ES2500 900 Peak Amp 12V Jump Starter. I bought it at NAPA but it's also available from Amazon for $110.
+V11P0108,denial,0,0,,,,none,"I've never bought one, but 6 mm sounds like a normal size."
+V11P0110,other,0,0,,,,none,For my fifteen day trip I technically had to give proof for €580.
+V11P0111,quote,0,0,,,,none,They are a Turkish budget airline that flies daily from Bucharest to Istanbul and tickets can often be found for 40-50 Euros if booked in advance.
+V11P0112,purchase,1,0,EK43,,,missing_price,"When I first purchased my EK43, I felt that it did not allow coarse enough grinding to get to French press level grinds."
+V11P0118,quote,0,0,,,,none,I found a very reasonable flight from MEM to HKG that goes through NRT for only $977.
+V11P0121,quote,0,0,,,,none,Indicative price I found was $153.20 return.
+V11P0122,quote,0,0,,,,none,It ended up costing about $2500 per night.
+V11P0124,purchase,1,0,bike,,,estimate,Now I've used over 2000$ and I'm still not happy with my bike.
+V11P0125,other,0,0,,,,none,I mainly use the cards for local calls and I'd say you can call at least 30 local minutes on a card charged with €10.-.
+V11P0126,other,0,0,,,,none,I travelled to Europe back in 1998 and one of the 100 USD bills got ripped.
+V11P0127,plan,0,0,,,,none,"I was planning to get a hotel in Urgench the night before, but the only hotel in Urgench (online, at least) is the Khorezm at $160/night."
+V11P0128,question,0,0,,,,none,Would someone calling me from the US be charged an international call (the +33 prefix being more important than the actual geographical location of the phone)?
+V11P0129,quote,0,0,,,,none,"The Shimano replacement pulleys, manufactured by the original manufacturer of my derailleur, were only $5."
+V11P0131,purchase,1,0,340's,25,,mixed,so I picked up those 340's .. they were available here in Japan for $25
+V11P0132,purchase,1,0,400 mm long post,,,missing_price,I bought a 400 mm long post from ebay a few years ago.
+V11P0137,purchase,1,0,gold package,77,,mixed,"I'm in Menorca just now, paid for the gold package, which got me a seat Ibiza 5 door for £62 for 1 week plus fee, total charge to card £77"
+V11P0141,quote,0,0,,,,none,I have an opportunity to buy a barely-used Allez Elite for a very small amount of money (around $100).
+V11P0142,quote,0,0,,,,none,"Yeah, it costs $100 just to get an appointment with the travel doc - where as it's bulk billed for the GP."
+V11P0143,purchase,1,1,fine for change of dates,100,,clear,"I am fine with paying the fine for change of dates. In US once when I did that, it costed me 100 USD"
+V11P0144,purchase,1,0,set of 5 plugs,6,,mixed,"I just got a new phone, so for $6 I ordered a set of 5 plugs that cover both the charging port and the headphone port."
+V11P0145,purchase,1,0,used road bike,,,missing_price,"I bought a used road bike for a great price, it came with a shimano 105 groupset, but the brake it's a Campagnolo centaur."
+V11P0146,quote,0,0,,,,none,It's just a cheap $25 5-cup Mr.Coffee
+V11P0147,purchase,1,0,Breville Smart Grinder Pro,,,missing_price,I bought a Breville Smart Grinder Pro (highly recommended).
+V11P0148,other,0,0,,,,none,I have already spent 7 months in US with a J1 visa.
+V11P0150,purchase,1,0,spray can color,14,,mixed,"The expensive spray can color (400 ml for 14 euros) that I got from a automobile repair shop, lasted much longer on my frames."
+V11P0151,purchase,1,0,priority service,,,missing_price,I have paid for priority service and its 4th week with no response from home office.
+V11P0152,clarify,1,0,,850,,missing_item,"It cost me 850, i guess its entry level."
+V11P0153,purchase,1,0,fee,,,missing_price,"I filed form N-400, paid my fee, and was able to get an appointment for biometrics and a USCIS exam within that same year."
+V11P0157,quote,0,0,,,,none,Data is charged from about $0.65 per MB.
+V11P0158,other,0,0,,,,none,"I used to have £2000 road bike with custom built wheels that used to do the same thing, it never caused any trouble even after many thousands of miles riding."
+V11P0159,purchase,1,1,bike,270,,clear,my bike that I paid $270 for
+V11P0161,purchase,1,0,earliest available flight,,,missing_price,"I paid a huge price for the earliest available flight, but the airline (United) dropped him at the destination 12 hours late."
+V11P0163,quote,0,0,,,,none,You can get one on Amazon for ~$25...
+V11P0164,quote,0,0,,,,none,"The train costs around 30 euro if booked online, while shared ride is only around 7 euro."
+V11P0167,other_payer,0,0,,,,none,I am now getting on for 70 years old and I remember when my mother in Norfolk UK bought her first ground coffee filter machine.
+V11P0168,purchase,1,1,hotel,30.000,,clear,"Last time I was in a hotel in Indonesia, I paid 30.000,- IDR for a night"
+V11P0169,clarify,1,0,car,,,rate,"Currently, I reserved a car for $165/week"
+V11P0170,other,0,0,,,,none,"It seems like a simple enough device that a product like this would be available to purchase, however I cant find any online."
+V11P0172,other,0,0,,,,none,"My bike is a £70 jobby from Halfords, only really used perhaps once or twice a year for going on a short bike ride with the kids."
+V11P0173,purchase,1,0,Rancilio Silvia machine,,,missing_price,I bought an older Rancilio Silvia machine
+V11P0174,purchase,1,1,Shimano replacement,30,,clear,It works better now than the new $30 Shimano replacement I picked up after thinking reassembly would be futile.
+V11P0175,other,0,0,,,,none,"For a child, 5 to 12 years, half of the adult fare is charged even if a berth is not required."
+V11P0176,question,0,0,,,,none,"Also, can I book the MNL-JFK flights for $600 and not get on the flights to and from Manila?"
+V11P0177,quote,0,0,,,,none,"It costs ¥ 3,369 which comes down to roughly $27."
+V11P0181,quote,0,0,,,,none,"It can cost as much as $3000/lb, so few have probably tried it."
+V11P0183,quote,0,0,,,,none,"I just noticed the price on the Sette stand is $55 as of today, FWIW."
+V11P0184,quote,0,0,,,,none,Just got back from the San Ysidro border area and was dismayed to see that the going rate is now around $25/day for parking.
+V11P0185,purchase,1,0,espresso makers,,,missing_price,"That's why I just ordered two espresso makers, one for work and one for home."
+V11P0187,quote,0,0,,,,none,I believe last I checked Continental/United charged something like $100 each way in oversize baggage fees...
+V11P0188,purchase,1,0,giant escape 2,,,missing_price,I just bought a giant escape 2 and have been using it to go to work.
+V11P0190,purchase,1,0,ground coffee,,,missing_price,"Recently I've had some amazingly bad coffee in local cafes, and this week I had the same experience with some ground coffee I bought."
+V11P0191,purchase,1,0,pair,,,estimate,(The last pair I bought last year was about Can$35.
+V11P0192,other,0,0,,,,none,"When I recently went to Sydney, I was surprised to find that you had to declare items if the total cost was above $900?"
+V11P0195,quote,0,0,,,,none,We were able to find flights as cheap as $130.15 with Aegean Airlines.
+V11P0199,quote,0,0,,,,none,"The best part: if I buy them early enough, I can get a several-hour trip for $10!"
+V11P0202,quote,0,0,,,,none,I googled the cost of ferry and Scandlines says it costs 100€ for the crossing.
+V11P0204,clarify,1,0,,110,,missing_item,At Frankfurt airport I got to know when I was about to exit and had to pay 110eur.
+V11P0206,quote,0,0,,,,none,"I recently offered to update my mother-in-law's TomTom, only to discover it cost £30 to get new maps: I told her to use her phone."
+V11P0207,purchase,1,0,fee,,,missing_price,I Applied for Australian Tourist Visa and paid the fee
+V11P0208,clarify,1,0,,,,missing_item,"Thank you, I already bought it, I was just curious what it is."
+V11P0210,other,0,0,,,,none,"From March 23, 2017 to March 23, 2018, I spent 212 days in the UK."
+V11P0212,other,0,0,,,,none,I spent about 4.5 days in that crate and wouldn't recommend it!
+V11P0216,purchase,1,0,cans,,,missing_price,"Btw, thanks for the idea, I just recently bought these two cans, both are 100% Arabica and both very good, but in different ways.."
+V11P0218,purchase,1,0,"chain, rear cog, and gear changer",,,estimate,"I had the chain, rear cog, and gear changer replaced at a bike shop last year (for around £60 the lot)"
+V11P0220,question,0,0,,,,none,(600 dollars) how do I buy a bike that can be used to ramp (jumps) and so on where and what should I look for and so on.
+V11P0221,question,0,0,,,,none,"I'm used to tipping based on the price of items (15-20%), so if I'm not paying, I'm not sure how to know how much to tip."
+V11P0222,other,0,0,,,,none,When I was at the bike shop I could not find anything sub 300 USD.
+V11P0225,purchase,1,0,Samsung Galaxy S5,,,missing_price,I bought my Samsung Galaxy S5 online for a decent price and it's been 2 years and I still have it.
+V11P0226,quote,0,0,,,,none,I made the dumb decision to buy it online so to get it looked at/tuned it will cost me $50.
+V11P0227,other,0,0,,,,none,"I mean your home blade grinder isn't going to be as consistent as a $400+ commercial grinder, but I own a capresso grinder(~$80), and it most definitely out does my blade grinder in every aspect."
+V11P0231,other,0,0,,,,none,I will probably spent 10 Giga every day or even more.
+V11P0233,purchase,1,0,bean-to-cup coffee machine,,,missing_price,I recently bought a bean-to-cup coffee machine and I drink alot more coffee than I should.
+V11P0235,other,0,0,,,,none,I spent 10 days in Iceland in march.
+V11P0236,clarify,1,0,Rental car,,700,share,Rental car cost us 700 EURs
+V11P0237,clarify,1,0,,,,missing_item,I bought a 2nd hand one without any instructions.
+V11P0238,quote,0,0,,,,none,The cheapest I've found is over 100 USD per day using kayak.
+V11P0241,other_payer,0,0,,,,none,"I met someone who extended for $30 in either Dalat or Danang, I can't remember which place."
+V11P0242,purchase,1,0,bike,,,missing_price,I recently bought a bike with an Alfine 8 transmission.
+V11P0243,purchase,1,0,2000 Gouden Carolus Cuvee van de Keizer Blau,,,missing_price,"In 2010 I bought an old 2000 Gouden Carolus Cuvee van de Keizer Blau (at Het Anker, same price as 2010 edition)."
+V11P0244,quote,0,0,,,,none,"It's going to cost me $1,100."
+V11P0245,quote,0,0,,,,none,I see used bikes that I would have expected to pay about $100 for going for $200+.
+V11P0249,other,0,0,,,,none,I'm comfortable spending 10+ minutes near FTP in my drops.
+V11P0251,purchase,1,0,Delhi-London return flights,,,missing_price,I have bought Delhi-London return flights for 4 on Saudi Airlines.
+V11P0253,quote,0,0,,,,none,Basically you can rent a bike for 15€ for the entire day.
+V11P0255,purchase,1,1,original tickets,1200,,clear,I already paid $1200 for the original tickets
+V11P0257,purchase,1,1,visa extension,25,,clear,Ended up getting a visa extension in Hoi An for $25.
+V11P0259,plan,0,0,,,,none,"And by ""affordable"", I'm hoping for $200/night or less."
+V11P0260,other,0,0,,,,none,I used to work at one of the 3 big Chinese airlines and they had fully refundable fares when you buy the full fare ticket.
+V11P0262,question,0,0,,,,none,"What happens if I have missed free cancelation period and now to cancel reservation I have to be charged 500 Euros from booking.com, however, I do not have that amount available in My Revolut (which I linked to the reservation)."
+V11P0266,purchase,1,0,return tickets,,,missing_price,I have bought return tickets for myself and 3 other family members.
+V11P0268,clarify,1,0,,,,missing_item,I bought one for my grandad when he was 95.
+V11P0269,quote,0,0,,,,none,"One example is the Atago PAL-1, which costs around $300."
+V11P0272,quote,0,0,,,,none,"I just looked at a Mega Bus trip from anonymous, Tennessee, to New York City for 81 dollars."
+V11P0273,other,0,0,,,,none,"On the other hand, I'm new to this, so it could be that I have unrealistic expectations from a $229 grinder."
+V11P0274,plan,0,0,,,,none,I'd like to stay under $50 CAD.
+V11P0275,quote,0,0,,,,none,I am used from my Greece vacations in may to easily find very cheap rooms (around 15-25 euros/night) to let;
+V11P0276,denial,0,0,,,,none,(I have confirmed the DS-160 application but I do not have paid the application fee nor take the appointment in the consulate yet).
+V11P0280,other,0,0,,,,none,The $10 blade grinders from Walmart can't really give an even grind.
+V11P0281,purchase,1,0,pack of coffee,,,missing_price,"We bought a pack of coffee and had it ground on site, like many times before."
+V11P0283,quote,0,0,,,,none,"The travel agent says changing the ticket is going to cost $400 + any difference in the price of the ticket, which seems ridiculously high."
+V11P0284,purchase,1,0,Tiagra 4600 shifter,,,missing_price,I got a Tiagra 4600 shifter half price and its working nicely.
+V11P0285,denial,0,0,,,,none,I never got a chance to buy it but it was pretty surprising to see such a discount on tickets which otherwise cost 129-139 euros.
+V11P0286,other,0,0,,,,none,"On reading up about this, it's fine to be paid US$8,000 for speaking if you're a childrens' book writer from a VWP country;"
+V11P0287,purchase,1,0,new fork,,,estimate,"I decided to go for a new fork, as it was quite inexpensive (sub $30)"
+V11P0289,quote,0,0,,,,none,The ~$300 bike (used) I found at the local bike mart is far better than the old one I had.
+V11P0295,quote,0,0,,,,none,"I was previously looking at renting a bike from Dyad for at least a week, but a month-long membership with Bixi is only 30 CAD."
+V11P0296,denial,0,0,,,,none,I did not have to pay the 600$ penalty and was allowed in country.I guess I can not travel on ESTA anymore.
+V11P0297,other,0,0,,,,none,"Using some sources online mainly Numbeo, I used the estimate of $200 BRL per week with a total of 2400 BRL over 12 weeks."
+V11P0299,plan,0,0,,,,none,"So, I recently decided to purchase my first ever espresso machine (well, kind of)!"
+V11P0300,purchase,1,0,Park Tool TM-1,,,missing_price,I bought the Park Tool TM-1 to correctly gauge the tension.
+V11P0303,purchase,1,1,change my BA ticket,630,,clear,I was left with no choice but pay $630 to change my BA ticket to go to Hyderabad directly
+V11P0305,quote,0,0,,,,none,He asked us to pay a fine of 25E and stamped all three.
+V11P0306,quote,0,0,,,,none,In Paris we used our credit card everywhere and had one Cafe/Bar require we spend at least 10€ so we could use our credit card (we ran out of Euros).
+V11P0307,other,0,0,,,,none,"I spent 5 years in Europe, and traveled quite extensively."
+V11P0308,purchase,1,0,2009 Kona Jake,,,missing_price,I just bought a used 2009 Kona Jake off Craigslist.
+V11P0310,quote,0,0,,,,none,"The first option that ran through my mind was taking a Greyhound bus, and it costs $40."
+V11P0311,purchase,1,0,"29"" Shimano Deore XT wheels",,,missing_price,"I bought a set of 29"" Shimano Deore XT wheels (WH-M785)."
+V11P0312,clarify,1,0,Baxpax mitre,,,rate,I stayed at Baxpax mitre (more of a party hostel) and at east seven (relaxed and quiet) bother were sub £10 per night.
+V11P0313,quote,0,0,,,,none,"I was hoping for the individual part, since the complete lock nut unit costs £40!"
+V11P0314,quote,0,0,,,,none,i could change the flight for 180$ to an earlier date...
+V11P0315,plan,0,0,,,,none,I'm hoping to do it all under $100 with used parts (except the bearings) and doing the work myself.
+V11P0316,other,0,0,,,,none,"Spent 3 nights in Kyoto, wish we did more."
+V11P0317,other,0,0,,,,none,I took a rough figure of 30€ per day for food/travel/sightseeing expenses (excluding accommodation) solely based on the information from the internet.
+V11P0319,clarify,1,0,,,,missing_item,"I also spent over $300 for it, hand made in Japan by expert crafters with some beautiful stainless steel hardware framing it."
+V11P0324,quote,0,0,,,,none,Three hour pass would cost US$30 and a six hour pass is around US$60 and a 12 hour pass would cost $85.
+V11P0326,purchase,1,0,SR Suntour XCR LO,,,missing_price,"It used to be true 5 years ago, but a week ago I bought SR Suntour XCR LO for something like 3-4x times the price of rigid fork."
+V11P0327,purchase,1,1,Taxi,50,,clear,"Because the time was running out, I had to take a Taxi which ended up costing USD 50!!"
+V11P0328,purchase,1,0,tickets,,,missing_price,I have bought two seperate tickets and have a 2 hour stop over.
+V11P0330,clarify,1,0,,,,missing_item,I purchased several pounds.
+V11P0332,quote,0,0,,,,none,It will only cost me $700 and if I go straight to Istanbul and then to Amsterdam it'll be almost $900.
+V11P0333,quote,0,0,,,,none,"May 4th +- 3 days), I get $1485 (I used kayak.com)."
+V11P0334,quote,0,0,,,,none,This is a big deal because my family are flying together and it may cost us over $300 on checked baggage.
+V11P0336,purchase,1,0,2018 Specialized diverge,,,missing_price,I've just bought a 2018 Specialized diverge with 30mm tires.
+V11P0338,quote,0,0,,,,none,For between a £30-50 you can get delicous black coffee everyday at work :D
+V11P0339,other,0,0,,,,none,In actuality I saved $1000 because I was able to score lightly used wheels and frame.
+V11P0340,other,0,0,,,,none,A fellow once told me to leave my spent puck in the portafilter if someone was going to be brewing again shortly.
+V11P0342,other,0,0,,,,none,"I got an exchange rate of 26.20 CZK/EUR there without any additional charges, and was able to exchange small amount of euros such 20-25."
+V11P0344,other_payer,0,0,,,,none,My parents bought one for me at Christmas in the late 70's.
+V11P0345,purchase,1,0,VFS charges,,,estimate,"I have paid 240+ Euros VFS charges for the visa i.e Rs.30,000 and visiting the VFS Global Office 4th time."
+V11P0346,question,0,0,,,,none,Would I save much money by paying the £184.00 for the two days in London?
+V11P0347,other,0,0,,,,none,I pulled up a random invoice I had in my inbox and it was $1.70 above commodities rate.
+V11P0348,clarify,1,0,,,,missing_item,however it charged me on my card on 24th dec 2015.
+V11P0349,other,0,0,,,,none,"A single pound of coffee yields 2 liters of extract with this method, which I dilute to roughly 2.5 gallons of coffee (320 ounces, in other words 20x16oz cups)."
+V11P0351,quote,0,0,,,,none,"Hence, without printed ticket, you'll be charged with the full price in an ICE or driving without ticket which will be a charge around 40€ minimum."
+V11P0352,purchase,1,0,tuition fee,,,missing_price,I paid 3 months tuition fee
+V11P0354,purchase,1,0,new grinder,,,missing_price,"My suspicion is the heating element of the coffee maker is weakening, and it happened to coincide with around the same time I bought the new grinder."
+V11P0355,other,0,0,,,,none,At first I was afraid to purchase a roaster due to so much talk about the amounts of smoke.
+V11P0356,purchase,1,0,syphon,,,missing_price,When we first bought a syphon about five years ago
+V11P0357,purchase,1,0,BMC Granfondo 01,,,missing_price,I bought a used BMC Granfondo 01 which has a carbon frame.
+V11P0358,other,0,0,,,,none,It was a highlight of my life (I eventually spent 2 years sailing).
+V11P0361,quote,0,0,,,,none,Non-flexible tickets might be available on reiseauskunft.bahn.de for 19€ one person or 29€ two persons (per direction) if booked early.
+V11P0362,other_payer,0,0,,,,none,"When I was 3, my mom bought one of those and popped me on it."
+V11P0365,plan,0,0,,,,none,"Looking to rent on a cheap budget, about 8,000 PHP (160 USD) a month."
+V11P0367,question,0,0,,,,none,"Hi I am planning to take my used LED TV 40"" from Riyadh to India so do I need to pay taxes at Indian airport for the old TV also?"
+V11P0371,purchase,1,0,VonChef Milk Frother,,,missing_price,I have just bought a VonChef Milk Frother.
+V11P0372,plan,0,0,,,,none,"I really don't want to spend more than $150, but I'm fine buying used."
+V11P0373,quote,0,0,,,,none,"When I search for the same flight in the UK, I get a price of £530."
+V11P0374,purchase,1,0,"Kenyan SL28, SL34 beans",,,missing_price,"I recently bought some Kenyan SL28, SL34 beans with a supposed blackcurrant note."
+V11P0375,purchase,1,1,Sidi S Pros,300,,clear,"my $300 Sidi S Pros, which I bought a few months ago."
+V11P0376,quote,0,0,,,,none,"From what I've seen on Orange BigTalk's website (sadly available in Hebrew, Russian and Arabic languages only), data connection on pre paid SIM costs are: 1MB = 4 NIS."
+V11P0378,purchase,1,0,espresso machine,,,missing_price,I've recently bought my first espresso machine (a Rancilio Silvia).
+V11P0379,quote,0,0,,,,none,I looked online and found a new one for about 60 dollars plus shipping.
+V11P0380,other,0,0,,,,none,"For the assistance of common men like me, Then, to clarify the actual number, if Arabica then 1 - 1.5 pounds per cycle and if Robusta 2 - 2.75 pounds."
+V11P0381,other,0,0,,,,none,Which we spent all 90 days in America.
+V11P0382,plan,0,0,,,,none,"I'm going to purchase this for $70 CDN, if you guys could help me identify the bike and/or tell me whether this is a good price, it would be of great help"
+V11P0383,quote,0,0,,,,none,I see there are sites online that do the application for you for $30 however they seem a bit risky.
+V11P0384,purchase,1,0,cheap bike,,,missing_price,"In 2011, I bought a cheap bike from Walmart."
+V11P0385,other,0,0,,,,none,"We arrived in Istanbul last month from the UK and I was not asked to prove this $50 requirement, nor was I even aware of it."
+V11P0386,quote,0,0,,,,none,According to the NYS DMV EDL/ENDID Early Renewal Fee Calculator it would cost me $49 to upgrade my current license.
+V11P0389,purchase,1,0,hybrid commuter,,,estimate,my hybrid commuter out of the box was about $850
+V11P0390,quote,0,0,,,,none,A pre-recorded guide can be rented for around 10 euros.
+V11P0391,question,0,0,,,,none,How much worse would the price of the salt be if you bought 10kg bags?
+V11P0394,other,0,0,,,,none,"The Embassy of India in Minsk has asked to see a credit card topped up with $50 for each day spent in India, before they will issue a visa."
+V11P0395,purchase,1,0,cappuccino,,,missing_price,"On my travel in paris, I ordered a cappuccino at a local cafe."
+V11P0397,other,0,0,,,,none,(And if you're accepted you just spent that extra 50 bucks to be safe before actual reservations).
+V11P0398,clarify,1,0,,,,missing_item,On average I paid about 500 euro/month.
+V11P0399,purchase,1,0,van,,,missing_price,We bought a van in Canada to roadtrip the US for 6 months.
+V11P0401,clarify,1,0,,,,missing_item,"Btw, it was about 80€ bought in Europe."
+V11P0402,purchase,1,1,SIM card,5,,clear,I bought SIM card for €5
+V11P0404,other,0,0,,,,none,I spent 10 days in Moscow.
+V11P0405,quote,0,0,,,,none,"I got a deal on Ebay, it still new and i got price 1150 + 150 for shipping."
+V11P0406,quote,0,0,,,,none,"For $1500 I'd be looking at used bikes, though decent, new, and affordable hardtails are out there."
+V11P0408,purchase,1,1,Eurolines,26,,clear,I ended up using Eurolines for 26 EUR
+V11P0409,purchase,1,0,local SIM card,8,,mixed,buying a local SIM card it cost me $US8 for 250 megabytes.
+V11P0411,purchase,1,0,room,,,missing_price,"I assumed it was the total price for 3 nights since ""per night"" was not mentioned and booked the room."
+V11P0413,purchase,1,1,new cables and housing and re-packed the hub bearings,50,,clear,"$50 total, got new cables and housing and re-packed the hub bearings so she runs smooth."
+V11P0415,plan,0,0,,,,none,"Since I'll only be there for two weeks, ideally I'd like to keep the total around $30."
+V11P0417,quote,0,0,,,,none,"When booked early, companies like megabus offer extremely cheap tickets (sometimes as low as 1$)."
+V11P0418,question,0,0,,,,none,"What are ""anx9c1s6 type fares"", as seen on the following screenshot I got from britishairways.com while making a booking?"
+V11P0419,quote,0,0,,,,none,Cuisinart and Bonavita both make pretty nice drip brewers for around 100 dollars.
+V11P0420,clarify,1,0,,,,missing_item,"I didn't specify anything, and they cost me about 20 bucks.."
+V11P0422,other,0,0,,,,none,"When my father went there they said that you have to pay penalty fee of ₹100,000 for it."
+V11P0425,purchase,1,0,laptop,,,missing_price,"So, I bought a laptop from Yodobashi Camera in Tokyo and since its a tax free shop, I got a discount of 8%(GST in Japan)."
+V11P0429,quote,0,0,,,,none,"They said it's impossible to cancel a flight completely, just because airline company doesn't allow to cancel low-price ticket, but I can change a date for flight for 60 Euro, or choice another flight of the same airline company."
+V11P0432,clarify,1,0,,,,missing_item,I must've bought this like 4-5 years ago.
+V11P0433,purchase,1,1,ticket,25,,clear,I have already booked a ticket from München to Köln from LTUR which is prety cheap 25 euro.
+V11P0435,purchase,1,0,Eletta Cappuccino ECAM 44.660.B,,,missing_price,I've just purchased a Eletta Cappuccino ECAM 44.660.B
+V11P0437,quote,0,0,,,,none,"I live in Germany, and this insurance costs under 50€/year for the whole family."
+V11P0438,purchase,1,0,pass,,,estimate,I used to live in Saint Germain En Laye years ago and the pass cost about $90.
+V11P0440,other,0,0,,,,none,I have 14 hours to spent at airport.
+V11P0441,other,0,0,,,,none,"That said, what I personally do is this: How to Make REAL Espresso With a $20 Aeropress!"
+V11P0443,other_payer,0,0,,,,none,My girlfriend went to the Balkans and got the following adapter for 15 TL (about $7).
+V11P0444,purchase,1,0,Capresso Infinity conical burr grinder,,,missing_price,"After years of suffering through with a blade grinder, I have finally bought a Capresso Infinity conical burr grinder."
+V11P0447,purchase,1,0,Lazer O2 helmet,,,missing_price,"I just bought a Lazer O2 helmet and am loving it, but I got it half price from my local bike shop because it's a ""test helmet""."
+V11P0452,quote,0,0,,,,none,one person said I just need to pay for fine and it will be less than 100 euros.
+V11P0453,quote,0,0,,,,none,Seems like the total transportation (flixbus + local single day pass) will cost me something around 90-100 EUR.
+V11P0454,purchase,1,0,8spd chain,,,missing_price,I bought a 8spd chain and am putting it on a 7spd bikes.
+V11P0455,purchase,1,0,parking,,,estimate,"I have already been to Barcelona and I parked my car for 10 hours of parking of Arc De Triomf and it cost me about 40 €, that was pretty expensive."
+V11P0457,other,0,0,,,,none,"I've just been refused exchange of the new $100 bills at Tui, Post office and other places."
+V11P0460,question,0,0,,,,none,"If so, I would like to know if they had to pay the $1200 BZD ($600 USD) repatriation fees while entering."
+V11P0462,purchase,1,0,flight,,,missing_price,I have booked a flight with them using the 48h Fare guarantee.
+V11P0463,quote,0,0,,,,none,I checked the possibility of changing to Qantas and it would cost me 1500 dollars (almost one month of work) Do you think I should change or CI is considered safe today?
+V11P0464,other,0,0,,,,none,Suppose that person A booked today a hotel room for 3 nights in Dubai to travel in the upcoming February with Hotel Z (room price = 50€).
+V11P0466,purchase,1,0,Aeropress,,,missing_price,I bought the Aeropress and tried it a few different ways already.
+V11P0467,purchase,1,1,transfer fee,19.9,,clear,But I entered wrong recipient for the money order (transfer fee of 19.9USD)
+V11P0468,purchase,1,1,fee,35,,clear,I've just flew from Sofia to Tel Aviv yesterday and I had to pay a 35 Euros fee.
+V11P0469,quote,0,0,,,,none,- I think the website has the fees posted online but I think its was around US$30.
+V11P0471,purchase,1,1,exam,830,,clear,I have already booked the exam for £830
+V11P0472,question,0,0,,,,none,So the query is can I carry $8K total in cash.
+V11P0473,purchase,1,0,Schwinn Volare 1300,,,missing_price,"I have a Schwinn Volare 1300, bought from here."
+V11P0474,plan,0,0,,,,none,Looks like I can pickup a pin spanner for less than £10 so I'll probably just buy one.
+V11P0476,purchase,1,0,technical expenses,,,missing_price,I have spent a few grands on certain technical expenses
+V11P0477,purchase,1,0,ground coffee,,,missing_price,If so I have to admit that I bought ground coffee which is already processed.
+V11P0480,quote,0,0,,,,none,It's possible you could find a used tourer for around $200-300.
+V11P0481,other,0,0,,,,none,"Until 23 September 2015, I spent 5 weeks in Romania continuously."
+V11P0483,quote,0,0,,,,none,Coming back we were quoted $65 flat rate by Yellow Cab of Napa once we were sitting in the car.
+V11P0484,denial,0,0,,,,none,"Also from personal experience, I have never paid for Wi-Fi in China, nor do I know of anyone that has paid for it, unless it's 2/3g, which is not really Wi-Fi."
+V11P0485,quote,0,0,,,,none,About a month ago I took my bike to the shop and they said it would be a 200 dollar fix with my tune up.
+V11P0486,quote,0,0,,,,none,My airbnb host offered to give us a ride for $70.
+V11P0488,quote,0,0,,,,none,"At around $20 per 75 grams (local price), it's also one of the world's most expensive coffees."
+V11P0489,clarify,1,0,fee,,,rate,I paid 25% of the fee to the college.
+V11P0493,purchase,1,1,change to another non-immigrant visa,290,,clear,paid the $290 to change to another non-immigrant visa unnecessarily.
+V11P0495,question,0,0,,,,none,What cannondale bikes compare to those I mention or which should I get so that it would cost me around the same after the 20% discount?
+V11P0496,purchase,1,0,new crankset,,,estimate,So I bought and installed a new crankset. The cheaper one - cost around 30 USD
+V11P0497,purchase,1,0,11 speed Shimano chain,,,missing_price,I just bought a new 11 speed Shimano chain online.
+V11P0498,clarify,1,0,replacement Schrader valves,,,rate,"the last car/light truck replacement Schrader valves I bought were somewhere between 0,2 and 0,5 € a piece."
+V11P0501,purchase,1,0,Cube 29er,,,missing_price,I bought the Cube 29er that is in the link of my question.
+V11P0502,purchase,1,0,34.9 clamps,,,missing_price,i bought 2 different 34.9 clamps and it doesnt fit..
+V11P0505,other,0,0,,,,none,"I'm not sure bikes under $500 have such a warranty, or that the warranty will remain valid for a rider over the weight limit."
+V11P0507,question,0,0,,,,none,Do I tip higher in Texas where they are being paid $2.13/hr?
+V11P0508,other_payer,0,0,,,,none,My father bought coconut milk several days ago.
+V11P0509,plan,0,0,,,,none,"Buying a used bike in Germany, I'm seeking something less than 100 Euro, because most probably I won't be able to spend more money to get it back to Egypt."
+V11P0511,purchase,1,1,Allen wrench,2.75,,clear,Thanks to you guys I just needed to buy an Allen wrench for 2.75€.
+V11P0512,quote,0,0,,,,none,The hotel we stayed in charge well over £5 Sterling for a bottle of coke if you were not on the all inclusive deal!
+V11P0513,quote,0,0,,,,none,"From Chios to Cesme, I have found one line for 25€."
+V11P0515,purchase,1,0,macchiato,,,missing_price,i recently ordered a macchiato at starbucks in vietnam
+V11P0516,quote,0,0,,,,none,"Thanks, although it is worth mentioning in your answer that you have to pay for a membership and then are charged the $27USD for every visit."
+V11P0517,purchase,1,0,aeropress,,,missing_price,"When I bought my aeropress, it came with this weird hexagon thingy: What is it for?"
+V11P0521,purchase,1,1,Atlanta to Amsterdam,250,,clear,I flew from Atlanta to Amsterdam for $250 R/T one time.
+V11P0522,quote,0,0,,,,none,"A SIM card only costs £1 - approx €1.2, and can be bought at every airport and international train stations, so it might not be a big issue)."
+V11P0523,purchase,1,0,bag of Seattle Mountain coffee beans,,,missing_price,I bought a bag of Seattle Mountain coffee beans from Costco.
+V11P0524,purchase,1,0,Trek T-900 tandem,,,missing_price,I have a Trek T-900 tandem that I bought used.
+V11P0525,other,0,0,,,,none,"For $10, I'd definitely recommend it over any other tool or solution I've found short of buying a different rim/tire combination."
+V11P0529,quote,0,0,,,,none,The last time I saw a similar one in a shop I think it was about 200 bucks.
+V11P0530,purchase,1,0,accommodation and PCR test,,,estimate,"They denied to pay for my accommodation and PCR test, which cost me more than 100 euros."
+V11P0531,plan,0,0,,,,none,I'm also considering bringing a bike from here (where I can have a new one for 100 euros) but selling or giving it away there at the end...
+V11P0533,purchase,1,0,Lantiseptic,,,estimate,"Not home-made, but pretty darn cheap (less than $5 last time I bought it, and it's lasted over 2 years): Lantiseptic."
+V11P0534,question,0,0,,,,none,both sites seems to agree - are you definite last time you paid $1?
+V11P0536,purchase,1,0,coffee grinder,,,missing_price,I recently bought a coffee grinder
+V11P0537,purchase,1,0,BenQ GL2480 monitor,,,missing_price,"I bought a BenQ GL2480 monitor, which is a 24 LED MONITOR."
+V11P0538,other,0,0,,,,none,I have a friend who is insured for £10k of camera gear with Zurich I think including world wide cover.
+V11P0543,purchase,1,1,parts,15,,clear,I built Roger Munson's stand for $15 in parts
+V11P0544,purchase,1,0,SIM card,,,estimate,"I wound up getting a SIM card from an Optus store in the airport (it was the first store I saw when I cleared customs). It cost me something like AU$50, and it worked beautifully."
+V11P0545,purchase,1,0,roundtrip,160,,mixed,:-) anyways - a one way rental was 90€ and 4 days roundtrip that I went for was 160€.
+V11P0546,refund,0,0,,,,none,"I'm a German citizen living in Switzerland since 6 months, and a few months ago I got tax reimbursements for my shopping."
+V11P0549,plan,0,0,,,,none,"I was thinking to book a flight from Lima to northern Peru (Talara or Piura, around US$50) and take a bus from there to Ecuador."
+V11P0550,other_payer,0,0,,,,none,"His parents paid for his plane ticket and sent $1,000 cash."
+V11P0552,other,0,0,,,,none,70 cc of ambient air is enough to render one pound of coffee stale.
+V11P0554,denial,0,0,,,,none,"We normally have to pay a visa fee of 440INR, but on my form, the person who took my documents circled ""Gratis"" and told me that I don't have to pay anything."
+V11P0556,clarify,1,0,tickets,,,rate,For me I bought the tickets from agency so it's 32 USD for each.
+V11P0558,purchase,1,1,throwaway ticket,30,,clear,On my last trip I booked a $30 throwaway ticket to Croatia
+V11P0559,other,0,0,,,,none,My advice: Buy a used rigid frame commuter bike on criagslist & turn around & sell this one for $80.
+V11P0560,purchase,1,0,visa,,,estimate,I lost the money for that and what I paid for the visa (almost €70).
+V11D0003,clarify,1,0,,,,rate,It costs me $200/month.
+V11D0008,quote,0,0,,,,none,I can pay $1 for cubic ciconia.
+V11D0015,clarify,1,0,,15,,missing_item,So I paid $15 to get the family onboard.
+V11D0016,question,0,0,,,,none,Why did I spend $5 at some random place?
+V11D0018,clarify,1,0,CI,,,rate,So our CI bill is like $3 million a year.
+V11D0021,clarify,1,0,Claude Pro,,,rate,"I pay for Claude Pro, which is $20 a month..."
+V11D0025,purchase,1,1,developers,"3,400",,clear,"Then in October I paid out $3,400 to developers."
+V11D0028,purchase,1,0,profiling the best VMs,,,estimate,"So we spent about $50,000 profiling the best VMs."
+V11D0037,purchase,1,1,changelog.com,"1,000",,clear,"we spent $1,000 on changelog.com."
+V11D0039,clarify,1,0,,,,rate,"Literally since 2017 I've paid $30 a year for it, so..."
+V11D0042,other_payer,0,0,,,,none,"My dad paid me $5/month to -- it was a trick, I think..."
+V11D0045,other,0,0,,,,none,I've got 30 bucks that I want to burn a hole in my pocket.
+V11D0046,purchase,1,0,Plex lifetime,75,,mixed,I bought Plex lifetime for 75 bucks 12 years ago.
+V11D0047,denial,0,0,,,,none,I would much rather buy a GPU than spend 200 bucks a month.
+V11D0048,purchase,1,0,tokens,,,estimate,"I probably spent $50 in tokens, just going around and around."
+V11D0051,clarify,1,0,S3 buckets,,,rate,"I store them all in S3 buckets, and I pay for that $3 a month."
+V11D0052,clarify,1,0,Bluefin's ISOs,,,rate,I think we pay $8 a month for all of Bluefin's ISOs.
+V11D0057,other,0,0,,,,none,"I've got $120 to spend, for the rest of the month."
+V11D0063,denial,0,0,,,,none,"And I'm not sure I would ever actually pay $4,200 for this machine."
+V11D0066,purchase,1,1,domain,"1,000",,clear,"And we bought the domain from somebody else for a grand, for $1,000."
+V11D0069,plan,0,0,,,,none,I just wanna spend maybe $100 or $200
+V11D0077,quote,0,0,,,,none,"So the company -- we sold business data, and licenses started at $12,000."
+V11D0079,clarify,1,0,data,,,rate,I think I have a few terabytes worth of data and I only pay $2 once a month.
+V11D0081,quote,0,0,,,,none,"For us, if you use your database for less than $5 a month, we don't bill you."
+V11D0083,clarify,1,0,,,,rate,It costs them like $30 a user and they pay -- I pay like $10 a month for that.
+V11D0086,plan,0,0,,,,none,"I would love to just spend $15, get it out there, SSH right in, and be rockin'."
+V11D0087,quote,0,0,,,,none,"The bill went from like 15 bucks a month to like maybe 180 at peak, I believe..."
+V11D0090,other,0,0,,,,none,So I moved down to Wellington with $200 in my pocket
+V11D0092,quote,0,0,,,,none,So the Tello thing is I think down to $99 and you've got all this stuff built in.
+V11D0097,clarify,1,0,,,,estimate,"And when I bought it, before things went crazy, it was about $300, used, for this."
+V11D0099,plan,0,0,,,,none,"Maybe I can pay $10/month, or enterprise pay $50 or $100, or whatever the number is."
+V11D0106,plan,0,0,,,,none,But I've got to pay 200 bucks or 500 bucks equivalent to use this API the same amount.
+V11D0107,clarify,1,0,dummy,,,rate,But now the dummy is just something I pay 20 bucks a month for and it reads it for me.
+V11D0110,other,0,0,,,,none,you can't put 10 pounds of stuff in a five-pound bag.
+V11D0112,denial,0,0,,,,none,"And that cost us about $350,000, or would have, if we weren't given the compute for free."
+V11D0113,clarify,1,0,storage and network ingress and compute,,,rate,"And I think it cost us like $250,000 a month for storage and network ingress and compute."
+V11D0114,plan,0,0,,,,none,"Like, I'd pay 100 bucks more for an NVIDIA Shield if I could just control the home screen."
+V11D0132,quote,0,0,,,,none,"I thought that was kind of cool, where you spend 600 bucks and you get one ticket for each event."
+V11D0134,purchase,1,0,Final Fantasy 3,,,estimate,"I bought a complete Final Fantasy 3 in box for probably $70, and I think it's already up to $400..."
+V11D0136,other,0,0,,,,none,"I was like ""You know what - I know what to do here, I've got this."" So I spent two days to save $12."
+V11D0139,other_payer,0,0,,,,none,We have one user whose Google Cloud bill was like about $280 with just running on their GPU instance.
+V11D0142,purchase,1,0,Thunderbolt display,"1,000",,mixed,"I've just upgraded from a 27-inch Thunderbolt display, and when I bought that, it was $1,000, years ago."
+V11D0146,quote,0,0,,,,none,"Once I got a full-time job, I did actually try, but in Australia if you wanted even Flash, it was $3,000."
+V11D0148,denial,0,0,,,,none,"I didn't rent some $20,000 RED camera."
+V11D0158,clarify,1,0,basement of a bike shop,,,rate,"I mean, we rented a basement of a bike shop for $250 a month so we could have a location to ship inventory to."
+V11D0162,purchase,1,0,one-time-use card,,,estimate,We literally stood in line for like 25 minutes to get a one-time-use card that cost us like $4 to do the travel.
+V11D0171,purchase,1,0,S3,,,estimate,I think in January we paid around $600 for S3
+V11D0180,quote,0,0,,,,none,"The number I came up with at the time, that Sentry has picked up with, is $2,000 per year, per developer employed at Sentry."
+V11D0190,purchase,1,0,phones,,,missing_price,"But I've learned over the last two times I've bought phones, I can always get like 800 bucks off a phone if I just wait one year."
+V11D0205,purchase,1,0,training,,,estimate,"it cost us about $100 worth of training, but it's pretty good."
+V11D0216,clarify,1,0,lawyer,,,rate,But there are so many things I've paid a lawyer 400 bucks an hour to do
+V11D0231,plan,0,0,,,,none,"I want this to look really nice and show really nice, but if you find something and it's gonna cost me $10,000 more to do it perfectly, please call me first."
+V11D0239,other,0,0,,,,none,I had a fellowship which paid me $3/day to live in New York City.
+V11D0270,purchase,1,1,two-week trial,15,,clear,"I got the $15, two-week trial on Rocketlawyer.com"
+V11D0278,quote,0,0,,,,none,"it's going to cost me nine bucks a month on an individual plan, 39 bucks a month on a business plan"
+V11D0317,quote,0,0,,,,none,"I think they're like $50 or $60, and they've got like a keyboard on them"
+V11D0343,purchase,1,1,server,5,,clear,this $5 server that I've rented
+V11D0370,quote,0,0,,,,none,"the best quote I got back then from the companies making drones for defense was a $200,000 drone with a 200-flight warranty if I did not fly it in the rain."
+V11D0378,purchase,1,1,domain name,"9,000",,clear,"I also bought this domain name called oxi.com for $9,000 from the proceeds of deleted.com"
+V11D0384,clarify,1,0,server,,,rate,"I do have a server; I have a tiny -- whatever the smallest server allowed by DigitalOcean, and I've got Nginx running there serving my content, and then in front of it I put Cloudflare, and it costs me $5/month"
+V11D0389,other_payer,0,0,,,,none,"But you've spent $1,100 of that."
+V11D0393,other_payer,0,0,,,,none,"$75,000 they spent to be a sponsor."
+V11D0394,quote,0,0,,,,none,"The $37,40 one is currently sold out."
+V11D0395,question,0,0,,,,none,Do you pay 10 bucks a month for sync?
+V11D0396,other,0,0,,,,none,So you've got an annual budget of $285.
+V11D0397,question,0,0,,,,none,"What do you spend on Blu-ray - $30, $20?"
+V11D0401,quote,0,0,,,,none,You can pay anywhere between -- close to $100.
+V11D0402,question,0,0,,,,none,What if you pay 100 bucks a month for your CI?
+V11D0404,other,0,0,,,,none,That's a $125 bottle he just gave you for nothing...
+V11D0405,other_payer,0,0,,,,none,"1,400 people paid $30 for something that didn't exist."
+V11D0406,other_payer,0,0,,,,none,They spent $4 billion in today's dollars developing it.
+V11D0407,question,0,0,,,,none,So you spend $100 and you get $25 back to go eat lunch?
+V11D0408,denial,0,0,,,,none,"You don't have to pay that $100 to do these things, though."
+V11D0409,quote,0,0,,,,none,And you pay them 10 bucks a month per slot that you occupy.
+V11D0410,quote,0,0,,,,none,You pay your 50 bucks and they take you around the block...
+V11D0415,question,0,0,,,,none,"Who can, at an individual level, spend $150/hour for training?"
+V11D0419,question,0,0,,,,none,So you spend 30 bucks and then you've gotta put up with that junk?
+V11D0420,question,0,0,,,,none,"So you've got ChatGPT, you've got Claude - that's 40 bucks, right?"
+V11D0431,quote,0,0,,,,none,You have to pay $150/year if you're a commercial company to use that library.
+V11D0434,other_payer,0,0,,,,none,"They spent $600 million, two-thirds of an Instagram, on a time-tracking app..."
+V11D0600,clarify,1,0,server,,,rate,"I'm paying $5/month for my server, so..."
+V11D0622,question,0,0,,,,none,"Why don't I know why my laptop costs $2,000?"
+V11D0678,quote,0,0,,,,none,"$1,999 is a good price to start with that, in my opinion."
+V11D0681,other,0,0,,,,none,"I made about $3,500 from the beta while I was writing it."
+V11D0757,other,0,0,,,,none,I use a $49 mechanical keyboard from Amazon called Magicforce.
+V11D0811,quote,0,0,,,,none,Our ticket prices are anywhere from like $5 to $10 and we've never gone beyond that.
+V11D0903,question,0,0,,,,none,"Why am I paying $5,000 a month to run this, and it just completed in three, four seconds on my Mac?"
+V11D0984,quote,0,0,,,,none,"But to give you an idea, our ticket prices now range from $99 to $169, depending on the different tiers, and stuff."
+V11D0993,quote,0,0,,,,none,"Well, our cheapest price for storing your test artifacts and maintaining all that so you don't have to do it is $99."
+V11D1045,clarify,1,0,,,,estimate,"I ended up getting one that was under $1,000, and I like it for the most part, but I'm definitely happy with that decision now."
+V11D1130,denial,0,0,,,,none,I didn't have the $7 to buy Feross.com back then
+V11D1135,quote,0,0,,,,none,"To put my kid in the daycare in my building would have cost $2,800."
+V11D1640,question,0,0,,,,none,How about 480i for $2?
+V11D1663,quote,0,0,,,,none,"$100/year, not per month."
+V11D1687,quote,0,0,,,,none,It's about 25 bucks a month.
+V11D1704,quote,0,0,,,,none,"It is available, for 10 bucks."
+V11D1739,quote,0,0,,,,none,You can find that on B&H for $99...
+V11D1740,quote,0,0,,,,none,It's 200 bucks for a travel case...
+V11D1741,quote,0,0,,,,none,"It's less than $20,000 for a truck."
+V11D1742,quote,0,0,,,,none,It's $100 for access to everything.
+V11D1770,quote,0,0,,,,none,But one instance per month cost $1.93.
+V11D1796,quote,0,0,,,,none,"300 magazines currently, for $9,99/month."
+V11D1804,quote,0,0,,,,none,Maybe there's even a $5 cover at the door.
+V11D3000,purchase,1,0,Atari ST computer,,,estimate,"Then I bought an Atari ST computer that had MIDI ports on it, so I could hook it up to my synthesizers and drum machines, and stuff like that... And I remember I worked all summer to save up the $1,200 or whatever it was that the Atari cost..."
+V11D3002,quote,0,0,,,,none,"The cost for a lifetime pass of Plex is like $100... So you've paid once forever, it never expires, so that's cool."
+V11D3007,clarify,1,0,wheel,,,rate,"So we'd sit there, me and some friends, we'd pay them like 10 bucks a wheel or 15 bucks a wheel to sit there and build these things."
+V11D3013,purchase,1,0,screen,,,estimate,"And just to give an example, I bought a 120-inch screen - this is not a TV, this is just a screen to project onto - recently. More than $3,000 for this thing."
+V11D3038,clarify,1,0,Raycast,,,rate,"And so now I've opted into paying 10 bucks a month, at least for now, for Raycast..."
