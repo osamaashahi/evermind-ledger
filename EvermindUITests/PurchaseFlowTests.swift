@@ -443,6 +443,20 @@ final class PurchaseFlowTests: XCTestCase {
         answer("USD 4.00")
     }
 
+    func testYesterdayQuestionIgnoresTodaysPayment() {
+        start(manual: false)
+        post("Coffee 4", expecting: "Choose currency")
+        tap(app.buttons["currencySuggestion"])
+        checkSpentToday("USD 4.00")
+
+        post("how much did i pay yesterday", expecting: "Check spending")
+        XCTAssertTrue(app.staticTexts["chatEmpty"].waitForExistence(timeout: 25))
+        XCTAssertFalse(app.buttons["reviewMessage"].exists)
+        XCTAssertFalse(app.buttons["chatSource-Coffee"].exists)
+        XCTAssertFalse(app.staticTexts["chatTotal-USD"].exists)
+        checkSpentToday("USD 4.00")
+    }
+
     func testPendingPriceInEnglishAnswer() {
         start(manual: false)
         fillStarter("starterMixed", expecting: "Choose currency")

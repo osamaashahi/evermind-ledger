@@ -67,6 +67,37 @@ final class FrozenAnswerTests: XCTestCase {
         XCTAssertEqual(live.missing, ["yogurt"])
     }
 
+    func testYesterdayUsesTheCapturedDayAndKeepsItsOriginalTotalAfterAnEdit() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        let yesterday = "2026-01-31"
+        _ = try await store.send(ChatInput(text: "Tea 7", day: "2026-01-30", format: format))
+        _ = try await store.confirmCurrency(usd)
+        _ = try await store.send(ChatInput(text: "Yogurt 150", day: yesterday, format: format, currency: usd))
+        let before = try await store.send(input("Milk 12", usd))
+        let yogurt = try XCTUnwrap(before.purchases.first { $0.paidDay == yesterday })
+        let question = input("how much did i pay yesterday", usd)
+        let asked = try await store.send(question)
+        XCTAssertEqual(asked.purchases, before.purchases)
+        XCTAssertEqual(asked.currentChatMessages.last?.state, .question)
+        let original = try await answer(question, in: store)
+        XCTAssertEqual(original.query, SpendingQuery(items: .all, from: yesterday, until: day))
+        XCTAssertEqual(original.purchases, [yogurt])
+        XCTAssertEqual(original.totals, [usd: 15_000])
+
+        let edit = PurchaseDraft(id: UUID(), item: yogurt.item, amount: "180", format: format, paidDay: yesterday)
+        let changed = try await store.edit(edit, replacing: yogurt)
+        await store.close()
+        let reopened = try LedgerStore(url: file)
+        let again = input(question.text, usd)
+        let latest = try await reopened.send(again)
+        XCTAssertEqual(latest.purchases, changed.purchases)
+        let updated = try await answer(again, in: reopened)
+        XCTAssertEqual(updated.totals, [usd: 18_000])
+        let earlier = try await answer(question, in: reopened)
+        XCTAssertEqual(earlier, original)
+    }
+
     func testSeparateZeroRevisionAnswersRememberTheirOwnGapsBeforeFirstCurrency() async throws {
         let file = location()
         let store = try LedgerStore(url: file)

@@ -151,6 +151,21 @@ struct SpendingFilter: Equatable {
         last = today
     }
 
+    /// Chat questions supply all dates or a fixed half-open interval. Never
+    /// turn an incomplete interval or an empty named selection into "all".
+    init?(question: SpendingQuery) {
+        guard let scope = try? question.validated() else { return nil }
+        self.init()
+        selection = scope.items
+        if scope.from == nil && scope.until == nil { return }
+        guard let start = scope.from, let until = scope.until,
+              let end = PurchaseDay.offset(until, by: -1) else { return nil }
+        period = .range
+        first = start
+        last = end
+        guard (try? query()) == scope else { return nil }
+    }
+
     var labels: [String] {
         if case .named(let names) = selection { return names }
         return []
@@ -174,13 +189,7 @@ struct SpendingFilter: Equatable {
         if period == .all { return try SpendingQuery(items: selection).validated() }
         let start = period == .day ? day : first
         let end = period == .day ? day : last
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = .gmt
-        guard let date = PurchaseDay.date(end, zone: .gmt),
-              let next = calendar.date(byAdding: .day, value: 1, to: date) else {
-            throw SpendingError.invalidRange
-        }
-        return try SpendingQuery(items: selection, from: start,
-                                 until: PurchaseDay.key(next, zone: .gmt)).validated()
+        guard let until = PurchaseDay.offset(end, by: 1) else { throw SpendingError.invalidRange }
+        return try SpendingQuery(items: selection, from: start, until: until).validated()
     }
 }

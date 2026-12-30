@@ -61,7 +61,8 @@ Offline and model-free are different conditions. Apple Foundation Models can run
 | `Milk 1,500, Tea 150` | With the example number format `1,234.56`, save milk at 1,500 and tea at 150. The two purchases total 1,650. |
 | `Milk 200, Bread ?` | Comma-separated entries. A single question mark in place of a price opens a targeted price card. The milk counts immediately. |
 | `/spent milk, bread` | A nonempty list of named items over all recorded dates. Show unresolved names. Never broaden an empty or failed selection to all spending. |
-| `/today` | All recorded purchases for the current local day, with separate currency subtotals. The Today control does the same thing. |
+| `/today` or `/yesterday` | All recorded purchases for that local calendar day, with separate currency subtotals. Save the exact dates with the answer. The Today control remains live. |
+| “How much did I pay yesterday?” or “How much did I spend on milk and bread yesterday?” | Use the previous calendar day relative to the message. Preserve any requested item names. Both forms also support “today”. |
 | Price, Edit, Undo and Discard controls | Use the selected card or revision ID. A bare number in the main composer cannot target a card. |
 
 **First use.** Accept a new label consisting of a word in Unicode letters and combining marks followed by a space and one price or `?`. Once currency is set, `Atta 1400` changes the Send action to **Save Atta** with the formatted amount and currency. One tap saves it. Show the same action to VoiceOver. For a list, show which items will be saved and which still need a price. This makes the purchase action explicit without a second confirmation. Never require a grocery dictionary.

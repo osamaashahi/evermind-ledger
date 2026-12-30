@@ -144,9 +144,40 @@ final class ConversationParserTests: XCTestCase {
                        .query(SpendingQuery(items: .named(["onions", "carrots"]), from: day, until: "2024-03-01")))
     }
 
+    func testYesterdayQuestionsUseThePreviousCalendarDay() throws {
+        for (day, previous) in [("2024-03-01", "2024-02-29"), ("2026-01-01", "2025-12-31"),
+                                ("2026-03-09", "2026-03-08"), ("2026-11-02", "2026-11-01")] {
+            let yesterday = SpendingQuery(items: .all, from: previous, until: day)
+            for text in ["how much did i pay yesterday", "How much did I spend yesterday?",
+                         "  HOW much  did I PAY YESTERDAY ? ", "/yesterday"] {
+                XCTAssertEqual(ConversationParser.parse(ChatInput(text: text, day: day)), .query(yesterday), text)
+            }
+            // Opening current spending from a saved answer must keep the same day.
+            let filter = try XCTUnwrap(SpendingFilter(question: yesterday))
+            XCTAssertEqual(filter.first, previous)
+            XCTAssertEqual(filter.last, previous)
+            XCTAssertEqual(try filter.query(), yesterday)
+        }
+        for day in ["2026-02-29", "0001-01-01"] {
+            XCTAssertEqual(ConversationParser.parse(ChatInput(text: "How much did I pay yesterday?", day: day)), .review)
+        }
+    }
+
+    func testNamedYesterdayQuestionsPreserveTheWholeSelection() {
+        let items = SpendingQuery(items: .named(["Milk powder", "bread"]), from: "2024-02-28", until: day)
+        for text in ["How much did I pay for Milk powder and bread yesterday?",
+                     "How much did I spend yesterday on Milk powder and bread?",
+                     "How much did I pay yesterday for Milk powder and bread together?",
+                     "How much did I spend on Milk powder and bread together yesterday."] {
+            XCTAssertEqual(ConversationParser.parse(input(text)), .query(items), text)
+        }
+    }
+
     func testMalformedQuestionsNeverBecomeAllOrPostPurchases() {
         for text in ["/spent", "/spent ,", "/spent ,Milk", "/spent Tea,", "/spent Tea,,Bread",
-                     "/spent Milk 200", "/today Tea", "/unknown", "How much did I spend on?",
+                     "/spent Milk 200", "/today Tea", "/yesterday Tea", "/unknown", "How much did I spend on?",
+                     "How much did I pay for yesterday?", "How much did I spend yesterday on?",
+                     "How much did I spend on tea today and milk yesterday?", "How much did I pay yesterday today?",
                      "How much did I spend on milk and?", "Did I pay 220 for milk?"] {
             XCTAssertEqual(ConversationParser.parse(input(text)), .review, text)
         }

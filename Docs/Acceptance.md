@@ -76,6 +76,7 @@ Start each row separately. Use the same confirmed currency throughout a row.
 | Action | What to verify |
 | --- | --- |
 | Tap the question on the welcome screen. | The composer offers **Check spending**. Suggestions disappear while editing. Sending shows an empty answer for the date with no currency prompt or invented purchase. |
+| Record Tea 7 on 30 January, Yogurt 150 on 31 January and Milk 12 on 1 February. On 1 February send `how much did i pay yesterday`. Edit yogurt to 180 and ask again. | The first answer shows 31 January, 150 and yogurt alone. After relaunch it still shows 150. The second answer shows 180. Today stays at 12. |
 | Send `Milk 200, Bread ?`, confirm the currency and ask “How much did I spend today?” | The answer includes Milk at 200. Bread appears as a missing price and contributes nothing. Use the pending count to find Bread. Enter 100. The same answer still shows 200 with a gap for Bread. Ask again and expect 300 with both sources. **View current spending** opens at 300. Choosing Bread shows 100 there and leaves both replies unchanged. |
 | Save a priced item with no pending work before asking any question. | The suggested question about today fills the composer on tap. Editing the draft stays possible. After the first question, the suggestion stops appearing. |
 | At an accessibility text size, tap `Coffee 4` and send it. | The action shows the intended item and price. The currency sheet opens only on Send. Repeat with a long list and scroll the purchase preview. Scrolling or tapping its text must leave the draft intact. |

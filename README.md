@@ -32,7 +32,7 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 - Review explicit payments such as “I paid 8 for coffee”, “I spent 1,500 on groceries”, “The tram ticket cost me 12” or “Bought soap for 4 and toothpaste for 6”. Each line needs its own amount. “Bought milk and bread for 8” needs manual review.
 - Try “Paid 200 for milk and bought bread too.” Edit the price now or leave bread open. The subtotal includes just milk. Finishing the bread card later keeps the original date and currency.
 - Enter one new word and a price or `?`. Separate purchases with commas. Grouping and decimal separators follow the number format at capture. A malformed entry sends the whole list to review. A new multiword name needs explicit confirmation before shorthand reuse.
-- Use `/today`, `/spent milk, bread` or the supported English question forms above. The answer lists exact purchases and separates currencies. Tap a contribution for the source and edit history.
+- Ask “How much did I pay yesterday?” or “How much did I spend on milk and bread yesterday?” Yesterday means the previous local calendar day when you sent the question. Use `/today` or `/yesterday` for a daily total, or `/spent milk, bread` for those items across all dates. Each answer separates currencies and links to the original purchases.
 - A standalone price asks you to select a card. It cannot silently settle the last purchase. Dismiss, retry and manual review are available when appropriate.
 - If details are uncertain, **Enter details** opens the editor with the original message visible. The app keeps a local message history, including dismissals. Closing the editor drops unsaved changes.
 

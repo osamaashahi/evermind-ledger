@@ -208,26 +208,6 @@ private struct SavedPurchases: View {
     }
 }
 
-private extension SpendingFilter {
-    /// Chat questions supply all dates or a fixed half-open interval. Never
-    /// turn an incomplete interval or an empty named selection into "all".
-    init?(question: SpendingQuery) {
-        guard let scope = try? question.validated() else { return nil }
-        self.init()
-        selection = scope.items
-        if scope.from == nil && scope.until == nil { return }
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = .gmt
-        guard let start = scope.from, let until = scope.until,
-              let upper = PurchaseDay.date(until, zone: .gmt),
-              let end = calendar.date(byAdding: .day, value: -1, to: upper) else { return nil }
-        period = .range
-        first = start
-        last = PurchaseDay.key(end, zone: .gmt)
-        guard (try? query()) == scope else { return nil }
-    }
-}
-
 /// Used only for live ledger views. A new request invalidates amounts and sources together.
 struct LiveSpending<Content: View>: View {
     let ledger: LedgerSession

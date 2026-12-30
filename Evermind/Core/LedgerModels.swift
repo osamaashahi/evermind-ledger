@@ -73,6 +73,17 @@ enum PurchaseDay {
         return String(format: "%04d-%02d-%02d", values.year ?? 0, values.month ?? 0, values.day ?? 0)
     }
 
+    /// Shift the captured local date as a calendar value. A day is not
+    /// necessarily 24 hours, and the device may now be in another zone.
+    static func offset(_ key: String, by days: Int) -> String? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        guard let start = date(key, zone: .gmt),
+              let result = calendar.date(byAdding: .day, value: days, to: start),
+              calendar.component(.era, from: result) == 1 else { return nil }
+        return Self.key(result, zone: .gmt)
+    }
+
     static func date(_ key: String, zone: TimeZone = .current) -> Date? {
         let fields = key.split(separator: "-", omittingEmptySubsequences: false)
         guard fields.count == 3, let year = Int(fields[0]), (1...9999).contains(year),

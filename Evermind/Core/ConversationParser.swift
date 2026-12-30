@@ -174,43 +174,74 @@ enum ConversationParser {
         "paid", "pay", "buy", "bought", "purchased", "purchase", "spend", "spent"
     ]
 
-    private static func question(_ text: String, day: String) -> ChatIntent {
-        let words = text.split(whereSeparator: \.isWhitespace)
-        let command = words.first?.lowercased()
-        if command == "/spent" {
-            return named(words.dropFirst().joined(separator: " "))
-        }
-        var sentence = words.joined(separator: " ")
-        if sentence.last == "?" { sentence.removeLast() }
-        let key = sentence.lowercased()
-        if text.lowercased() == "/today" || key == "how much did i spend today" ||
-            key == "how much did i pay today" {
-            var filter = SpendingFilter(today: day)
-            filter.period = .day
-            guard let query = try? filter.query() else { return .review }
-            return .query(query)
-        }
-        for prefix in ["how much did i spend on ", "how much did i pay for "] where key.hasPrefix(prefix) {
-            var names = String(sentence.dropFirst(prefix.count))
-            let today = names.lowercased().hasSuffix(" today")
-            if today { names.removeLast(" today".count) }
-            if names.lowercased().hasSuffix(" together") { names.removeLast(" together".count) }
-            names = names.replacingOccurrences(of: " and ", with: ",", options: .caseInsensitive)
-            return named(names, day: today ? day : nil)
-        }
-        return .review
+    private enum RelativeDay: String {
+        case today, yesterday
     }
 
-    private static func named(_ text: String, day: String? = nil) -> ChatIntent {
+    private static func question(_ text: String, day: String) -> ChatIntent {
+        var sentence = text[...]
+        if sentence.last == "?" || sentence.last == "." { sentence.removeLast() }
+        let words = sentence.split(whereSeparator: \.isWhitespace)
+        if let command = words.first, command.first == "/" {
+            if command.lowercased() == "/spent" {
+                return named(words.dropFirst().joined(separator: " "), day: day)
+            }
+            guard words.count == 1, let period = RelativeDay(rawValue: command.dropFirst().lowercased())
+            else { return .review }
+            return spending(on: period, relativeTo: day)
+        }
+
+        let connector: String
+        switch words.prefix(5).joined(separator: " ").lowercased() {
+        case "how much did i pay": connector = "for"
+        case "how much did i spend": connector = "on"
+        default: return .review
+        }
+
+        // The date can precede the item list or follow it. Never turn a
+        // missing item after "for" or "on" into a query for all purchases.
+        var rest = words.dropFirst(5)
+        var period: RelativeDay?
+        if let first = rest.first, let date = RelativeDay(rawValue: first.lowercased()) {
+            period = date
+            rest.removeFirst()
+        } else if let last = rest.last, let date = RelativeDay(rawValue: last.lowercased()) {
+            period = date
+            rest.removeLast()
+        }
+        if rest.isEmpty {
+            guard let period else { return .review }
+            return spending(on: period, relativeTo: day)
+        }
+        guard rest.first?.lowercased() == connector else { return .review }
+        rest.removeFirst()
+        if rest.last?.lowercased() == "together" { rest.removeLast() }
+        guard !rest.contains(where: { RelativeDay(rawValue: $0.lowercased()) != nil }) else { return .review }
+        let names = rest.joined(separator: " ").replacingOccurrences(of: " and ", with: ",", options: .caseInsensitive)
+        return named(names, period: period, day: day)
+    }
+
+    private static func named(_ text: String, period: RelativeDay? = nil, day: String) -> ChatIntent {
         let names = text.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
         guard names.allSatisfy({ name in
             let words = name.split(whereSeparator: \.isWhitespace)
             return !words.isEmpty && words.allSatisfy(isWord)
                 && words.first?.lowercased() != "and" && words.last?.lowercased() != "and"
         }) else { return .review }
-        var filter = SpendingFilter(today: day ?? "")
-        filter.selection = .named(names)
-        if day != nil { filter.period = .day }
+        return spending(on: period, relativeTo: day, items: .named(names))
+    }
+
+    private static func spending(on period: RelativeDay?, relativeTo day: String,
+                                 items: SpendingQuery.Selection = .all) -> ChatIntent {
+        var filter = SpendingFilter(today: day)
+        filter.selection = items
+        if let period {
+            filter.period = .day
+            if period == .yesterday {
+                guard let previous = PurchaseDay.offset(day, by: -1) else { return .review }
+                filter.day = previous
+            }
+        }
         guard let query = try? filter.query() else { return .review }
         return .query(query)
     }
