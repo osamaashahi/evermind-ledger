@@ -39,10 +39,11 @@ function v9Features(text, tokens, vocab) {
 
 // Float32 tensor order matches V9/network.cpp. Round products before accumulating
 // to match the reference executable's -ffp-contract=off arithmetic.
-function v9Network(vocab, encoded) {
-  const D = 40, G = 24, L = 5
+const v9Shape = {layers: 2, sentence: 24, token: 5}
+function v9Network(vocab, encoded, {layers, sentence: G, token: L} = v9Shape) {
+  const D = 40
   const second = (3 * D + 1) * D
-  const global = 2 * second, local = global + (2 * D + 1) * G, emb = local + (D + 1) * L
+  const global = layers * second, local = global + (2 * D + 1) * G, emb = local + (D + 1) * L
   const bytes = modelBytes(encoded)
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const weights = new Float32Array(emb + Object.keys(vocab).length * D)
@@ -72,7 +73,8 @@ function v9Network(vocab, encoded) {
       for (const id of ids) add(row, scale, emb + id * D)
       return row
     })
-    const hidden = convolve(convolve(x, 0, 1), second, 2)
+    let hidden = x
+    for (let i = 0; i < layers; i++) hidden = convolve(hidden, i * second, 1 << i)
     const pooled = new Float32Array(2 * D)
     pooled.fill(-2, 0, D)
     const output = new Float32Array(G + L * hidden.length)
@@ -93,11 +95,11 @@ function v9Network(vocab, encoded) {
 }
 
 // Average logits across seeds before applying a softmax or decoding a span.
-function v9Ensemble(model) {
-  const networks = model.networks.map(encoded => v9Network(model.vocab, encoded))
+function v9Ensemble(model, shape = v9Shape, encode = v9Features) {
+  const networks = model.networks.map(encoded => v9Network(model.vocab, encoded, shape))
   return (text, tokens) => {
-    const features = v9Features(text, tokens, model.vocab)
-    const logits = Array(24 + 5 * tokens.length).fill(0)
+    const features = encode(text, tokens, model.vocab)
+    const logits = Array(shape.sentence + shape.token * tokens.length).fill(0)
     for (const run of networks) {
       const result = run(features)
       for (let k = 0; k < logits.length; k++) logits[k] += result[k]
@@ -167,7 +169,7 @@ function neuralTester(base, previous, prior, model) {
   const classify = selectionTester(base, previous, prior)
   const network = v9Ensemble(model)
   const verify = specialistLogits({...model.check, labels: ['ready']}, v6Features)
-  return text => {
+  return (text, includeEvidence = false) => {
     const {v8, evidence} = classify(text, true)
     const tokens = v7Tokens(text)
     const {features, vector: z} = network(text, tokens)
@@ -180,21 +182,25 @@ function neuralTester(base, previous, prior, model) {
     const eventScore = (1 - weight) * softmax(z.slice(10, 12))[1] + weight * v8.eventScore
     const event = eventScore >= model.event.cutoff
     const probabilities = softmax(z.slice(14, 21))
-    const spans = event ? v9Fields(tokens, features, z, evidence.chosen, model.fields) :
-      {item: null, paid: null, bill: null}
-    let readyScore = 0
-    if (event && spans.item && spans.paid && !spans.bill && safeAmount(text)) {
+    // V10 consumes V9's selections and eligibility before its event threshold.
+    const chosen = event || includeEvidence ? v9Fields(tokens, features, z, evidence.chosen, model.fields) : null
+    const spans = event ? chosen : {item: null, paid: null, bill: null}
+    let eligibility = 0
+    if (chosen?.item && chosen.paid && !chosen.bill && safeAmount(text)) {
       const [a, b, c, d] = model.ready.weights
-      const certainty = Math.min(spans.item.score, spans.paid.score)
+      const certainty = Math.min(chosen.item.score, chosen.paid.score)
       const logit = verify(text, evidence.single)[0]
       const verified = 1 / (1 + Math.exp(Math.max(-60, Math.min(60, -logit))))
       const score = a * softmax(z.slice(12, 14))[1] + b * probabilities[0] + c * evidence.outcomes[2] + d * verified
-      readyScore = score * (1 - model.ready.confidence * (1 - certainty))
+      eligibility = score * (1 - model.ready.confidence * (1 - certainty))
     }
+    const readyScore = event ? eligibility : 0
     const ready = readyScore >= model.ready.cutoff
     const reason = expenseReason(event, ready, spans, probabilities, prior.reasons.labels)
     const values = expenseValues(text, spans)
     const v9 = {top: label, label, decision, scores, event, eventScore, ready, readyScore, reason, spans, values}
-    return {v8: {...v8, top: v8.label}, v9}
+    const result = {v8: {...v8, top: v8.label}, v9}
+    if (includeEvidence) result.evidence = {tokens, chosen, eligibility}
+    return result
   }
 }
