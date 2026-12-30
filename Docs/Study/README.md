@@ -43,3 +43,5 @@ python3 -B -S Docs/Study/score.py /path/to/private-test-cohort
 ~~~
 
 Scoring requires the withdrawal day to have passed and the deletion day to be in the future. It prints only counts and aggregate metrics, including a second analysis excluding messages that repeat training or development wording after normalization. No responses are saved or uploaded by the scorer. It relies on the custodian for consent, withdrawals, split integrity, two independent reviews and label quality. Keep even aggregate results private until disclosure risk has been checked.
+
+Use the [sample recruitment listing](Recruitment.md) as a draft. The organizer is responsible for private distribution and filling in missing details. This repository does not host a survey.

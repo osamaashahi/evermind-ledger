@@ -106,3 +106,9 @@ The original 144 cases use explicit ledger expectations. With supplied proposals
 | Deferred purchases highlighted by the classifier | 10 / 15 | 12 / 15 |
 
 V2 can block straightforward multi-item shorthand such as “Milk 200, Bread 100”. Keep the working deterministic path intact. The writing pilot includes multiple purchases with individual amounts, one combined total and ambiguous unit rates across disjoint scenario groups. For a subsequent product trial, measure a review hint on already-deferred cases separately from automatic recording. Never infer recovery from the number of hints. Require exact amounts, ownership and ledger effects.
+
+## Verification record
+
+[GitHub Actions run 52709497453](https://github.com/osamaashahi/evermind-ledger/actions/runs/52709497453) passed on revision `62d6c6c` using Xcode 26.6 and an iPhone 17 Pro Simulator. The Linux Swift suite passed 106 tests with five skipped. The iOS suite passed 90 unit tests with five skipped, plus six UI walkthroughs. The unsigned physical-device targets compiled. Live Apple Intelligence and physical iPhone behavior remain untested for V2.
+
+In the source archive, 25 SQL tests, ten research tests and four private-cohort checks passed. Training reproduced both frozen models, both evaluation reports and the offline HTML comparison. The [study](Study/README.md) includes an organizer draft only. No participants have been recruited and no study responses are present.
