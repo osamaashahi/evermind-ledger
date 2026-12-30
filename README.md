@@ -18,8 +18,11 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 
 ### Reading a conversation
 
-- The examples fill an editable draft. The action under the draft shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
+- Tap the pencil to start a **New chat**. Open the top-left menu or swipe from the left edge to find a conversation by title or by any original message. Use the chat’s menu to rename it or restore its automatic name.
+- All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. The app reopens the last selected chat. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
+- The examples fill an editable draft. The action above the field shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
 - Tap a saved reply to see the original entry. **Edit** and **Undo** act on that purchase. A pending price stays with its original message. Tap the pending count to return to it.
+- Save “Yogurt for 150” and edit the price to **180**. The original message stays intact. A thin diagonal line crosses 150 beside the current **180**. Only 180 counts. After another edit, tap the saved reply to see all the earlier amounts.
 - Try asking about today **before** adding the bread price. The answer shows the confirmed amount and explains what is still missing. Enter the price on the original message and check the same answer again. The total and its sources update together.
 
 ### What the composer understands
@@ -93,7 +96,7 @@ The [GitHub workflow](.github/workflows/ledger.yml) keeps the Linux regression j
 
 From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Python with SQLite 3.38 or newer, strict tables and built-in JSON functions. Nine tests exercise the actual DDL embedded in [LedgerSchema.swift](Evermind/Storage/LedgerSchema.swift). Sixteen more cover the earlier flat prototype. Each test uses a disposable local store. No installation or network access is required.
 
-[SwiftPM replays the 16 reference histories](EvermindTests/ReferenceParityTests.swift) against the original SQL, including 31 conversations. The [native scale test](EvermindTests/RecallScaleTests.swift) separately reopens 10,000 payments and checks 429 matching revisions and two currency subtotals. The [conversation tests](EvermindTests/ConversationStoreTests.swift) cover single-conversation recovery, pending prices, original messages and linked replies. Multiple conversations are planned for Step 2. See [coverage and limitations](Docs/Acceptance.md#step-1b-checks).
+[SwiftPM replays the 16 reference histories](EvermindTests/ReferenceParityTests.swift) against the original SQL, including 31 conversations. The [native scale test](EvermindTests/RecallScaleTests.swift) separately reopens 10,000 payments and checks 429 matching revisions and two currency subtotals. The [conversation tests](EvermindTests/ConversationStoreTests.swift) cover single-conversation recovery, pending prices, original messages and linked replies. The [chat history tests](EvermindTests/ChatHistoryTests.swift) cover switching chats, search and price isolation. The [edit history tests](EvermindTests/ExpenseEditHistoryTests.swift) cover corrections before and after saving. See [coverage and limitations](Docs/Acceptance.md#step-1b-checks).
 
 ## Project boundaries
 

@@ -9,6 +9,12 @@
 - For clear shorthand such as `Coffee 4`, the labeled composer button itself is the confirmation. The keyboard’s Done key only ends editing. A question reads confirmed entries and shows gaps. An isolated number requires an explicit target.
 - The first version supports simple completed purchases with a price per item. Multiword item names work. Split payments, shared totals, other payers, quantities, inferred past dates, receipts and open-ended language need manual handling or later product work. Check the date and currency before saving.
 
+## Finding an edited expense
+
+Save “Yogurt for 150”, then edit it to 180. The original message stays visible. The reply crosses out 150 diagonally and shows **180** beside it. Tap the reply for the full history. If you changed 150 during review, the original message explains what you typed and 180 is the only saved version.
+
+Start a **New chat** and ask “How much did I spend today?” The same yogurt contributes 180 once. Use the top-left menu to search for the original message and return to it. When a price is missing, send the number in the chat that contains the open item.
+
 ## How V13 fits into chat
 
 Try “Just spent 4.75 on a latte.” with a decimal point and two-decimal currency. **Suggested by Evermind** should show latte and 4.75. Editing, dismissal and first-currency confirmation work like other drafts. Only the original message goes to the model. It receives no ledger handle, prior conversation, currency preference or network API. **Enter manually** and **Dismiss** remain available during the check.

@@ -11,7 +11,7 @@ Start first-use tests with **no currency selected**. For independent tests of la
 | Step | Exercise | Pass condition |
 | --- | --- | --- |
 | 1A · Storage | Start with a fresh native v1 file. Choose currency after the first manual entry. Add two more purchases, change a price and day, undo one, force-quit and reopen. Lock, unlock and retry. Simulate failure between header and line writes. | Each save has one matching line. No orphan, duplicate or lost purchase. IDs, revisions and sources survive. Verify database, WAL and SHM protection. Keep the prototype suite passing and verify native writes separately. |
-| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using production v2. Repeat with production v3 and a synthetic v4. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
+| 1A · Upgrades | Run the [two upgrade tests](Storage.md#store-identity-and-upgrade-checks) on populated native v1 copies using production v2. Exercise production v3 → v4 and v4 → v5. Repeat with a synthetic v6. Separately try opening a prototype file reporting version 1. | The successful upgrade preserves records and runs once. A forced failure before commit restores v1 on reopen and permits retry. The app refuses the prototype without modifying it. |
 | 1B · Retrieval | Enter onions 340, carrots 280 and flour 280. Use item and day controls. Include a historical fixture with another currency. Test a missing item, then a pending one. | Onions and carrots yield 620, both sources and no flour. Subtotals stay separate. Empty resolution cannot include everything. A live answer changes consistently after an edit. By 1B cover all 16 scenarios through the Swift caller. |
 | 1C · Conversation | Run the interrupted purchase below through the composer. Check the plain-language path and shorthand independently. | The shorthand and targeted controls complete the history without a model. Record whether natural wording was understood automatically. Review the interaction before expanding it. |
 
@@ -28,7 +28,7 @@ Use a fresh manual ledger and the device’s current date. Each example below st
 | On a fresh ledger enter Tea 4 and choose Later. Look up Tea, then Tea and Coffee. | Tea appears once as pending, with no confirmed money. Coffee appears as missing. Confirm the currency and reopen Spending to see Tea counted exactly once. |
 | After recording one purchase, change the default in About this ledger. Add a second purchase and edit the first. | The home screen and Spending show separate amounts by code. The earlier expense retains its original code and precision. Pending work prevents changing the default. |
 
-**Coverage boundary.** [ReferenceParityTests](../EvermindTests/ReferenceParityTests.swift) replay all 16 flat SQL scenarios through SwiftPM, including reply authorization, multiple parts per message and sealed questions. The native app does not open the prototype. [RetrievalTests](../EvermindTests/RetrievalTests.swift), [NativeScenarioTests](../EvermindTests/NativeScenarioTests.swift), [SpendingFilterTests](../EvermindTests/SpendingFilterTests.swift) and [RecallScaleTests](../EvermindTests/RecallScaleTests.swift) exercise the production store directly. The 10,000-payment fixture expects 429 exact contributions after reopening. The [native conversation tests](../EvermindTests/ConversationStoreTests.swift) add multiple parts, a consumed numeric reply, immutable question scope and delayed price evidence in one conversation. Cross-conversation target isolation and the 31-thread fixture remain reference-only until Step 2.
+**Coverage boundary.** [ReferenceParityTests](../EvermindTests/ReferenceParityTests.swift) replay all 16 flat SQL scenarios through SwiftPM, including reply authorization, multiple parts per message and sealed questions. The native app does not open the prototype. [RetrievalTests](../EvermindTests/RetrievalTests.swift), [NativeScenarioTests](../EvermindTests/NativeScenarioTests.swift), [SpendingFilterTests](../EvermindTests/SpendingFilterTests.swift) and [RecallScaleTests](../EvermindTests/RecallScaleTests.swift) exercise the production store directly. The 10,000-payment fixture expects 429 exact contributions after reopening. The [native conversation tests](../EvermindTests/ConversationStoreTests.swift) add multiple parts, a consumed numeric reply, immutable question scope and delayed price evidence in one conversation. [ChatHistoryTests](../EvermindTests/ChatHistoryTests.swift) exercise cross-conversation target isolation on the native store. The 31-thread fixture still runs against the reference SQL.
 
 ## What counts as a pass in each mode
 
@@ -42,6 +42,10 @@ Start each row in a new QA ledger. The first choice uses the device suggestion u
 
 | Action | What to verify |
 | --- | --- |
+| Save “Yogurt for 150”, choose a currency and edit the price to 180. Start a new chat and ask “How much did I spend today?” Search for yogurt, reopen the original chat and relaunch. | The answer counts 180 once. The original message still says 150. A thin diagonal crosses 150 beside the stronger 180. VoiceOver announces the change. At large text sizes both prices remain readable. |
+| Change the saved price again to 190, then rename the item. Tap the saved reply. | The chat shows 180 crossed out and 190 current. Expense history retains 150, 180 and 190. Only 190 counts. |
+| Send `Bread ?` in one chat. Start another and send `150`. | The other chat cannot apply the price to bread. Return to the first chat to resolve its pending item. |
+| Rename a chat. Leave unsent text in it, switch chats and return. Search by an earlier message. Relaunch. | Each chat keeps its own composer during switching. The name, sent messages and selection survive relaunch. The unsent text clears. |
 | On a device with a decimal point, send “Just spent 4.75 on a latte.” with networking disabled. | See **Suggested by Evermind**, latte and 4.75. Edit, cancel and reopen. The same draft remains. No pending receipt or currency sheet until approval. Choose a two-decimal currency to save once. |
 | While the first suggestion is loading, dismiss the message or record a different price manually. Repeat with a restart during loading. | A late answer cannot bring back a draft or overwrite a correction. An interrupted message reopens in manual review. Other chat actions remain available. |
 | Send “Got a bid for painting 500”, “Got 35 for babysitting” and “I picked up 3 oat bars at the gym”. | No suggested purchase. Verify the quoted price, income and quantity never change spending. |
@@ -98,11 +102,11 @@ Run each case without a model or seeded labels. Confirm currency on first use. T
 
 Use an in-house test double for `ExpenseInterpreter` that can return after cancellation. Hold a free-form milk purchase of 200 in progress. Send `Tea 150` and `/today`. Expect 150 confirmed plus visible unfinished work. Release the first result. The live total must reach 350 once with the right sources.
 
-Repeat with a timeout followed by manual Save, Discard or a new attempt in independent runs. Return the old result after each action, including a conversation switch in Step 2. It must leave the current records, cards and totals unchanged. A fresh attempt may succeed once. No failure may send the message off device.
+Repeat with a timeout followed by manual Save, Discard or a new attempt in independent runs. Return the old result after each action, including a conversation switch. It must leave the current records, cards and totals unchanged. A fresh attempt may succeed once. No failure may send the message off device.
 
 ## 1. Finish an interrupted purchase
 
-Start without a currency. For Step 1C, ask both questions in the same conversation. Repeat in a separate conversation for Step 2. A conversation changes the visible messages, never the default ledger scope.
+Start without a currency. Ask both questions in the same conversation. Repeat the second question in a new chat. A conversation changes the visible messages, never the default ledger scope.
 
 | Action | Expected result |
 | --- | --- |

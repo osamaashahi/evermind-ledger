@@ -100,6 +100,14 @@ The [app session](../Evermind/Core/LedgerSession.swift) submits eligible text af
 
 Approving a draft revalidates the displayed proposal in the write transaction. Editing, approving or dismissing clears the suggestion and invalidates any pending job. A late response cannot change the new state. Only explicit approval can create parts or pending receipts for a suggestion. First currency confirmation still controls when these count toward spending.
 
+### Native v5 chats and revisions
+
+The [v5 migration](../Evermind/Storage/LedgerSchema.swift) groups existing messages in the original chat without rewriting their input. The generated `chat_messages.chat_id` reads the optional `ChatInput.threadID` and falls back to the original chat ID. Chat names and the selected chat persist across launches. Unsent composer text stays in memory per chat and clears on lock or relaunch.
+
+The [chat view of a snapshot](../Evermind/Core/Chats.swift) filters messages and open price targets by chat. The store also checks the chat of a standalone price against its target in the write transaction. The ledger, default currency and spending queries remain shared.
+
+The [spending reader](../Evermind/Storage/SpendingReader.swift) groups earlier revisions by purchase ID. The [price comparison](../Evermind/Core/ExpenseEditHistory.swift) finds the last different amount even after a name or date correction. When someone changes a price before the first save, the chat can display an unambiguous typed price from the original text. That hint creates no payment or revision. Only the effective saved version contributes to spending.
+
 ### Preferences and money
 
 - **First price.** The ledger starts without a currency. Store the original text, number format and send ID before asking. Maintain one recoverable currency question per ledger. A suggestion has no authority to post spending. Confirm with one serialized operation that persists the selection and binds outstanding inputs to it. Resume each input by its original ID. A retry or crash must never count it twice.
@@ -114,7 +122,7 @@ The prototype already sets SQLite `user_version = 1` and leaves `application_id 
 Use one transaction per upgrade. The [production v1 → v2 migration](../Evermind/Storage/LedgerSchema.swift) preserves the code and scale referenced by existing payments, creates the default preference and assigns the ledger a stable identity. Validate the new schema, version and foreign keys before commit. A failure must leave the old file usable.
 
 1. **Success.** Reopen a populated v1 file twice. Verify exact source and line IDs, prices, prior repairs, edits, voids, pending drafts and the original currency. Verify an empty store still needs a first choice.
-2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4 migration and a test-only v4 → v5 change to ensure the upgrade runner remains reusable.
+2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4 and v4 → v5 migrations and a test-only v5 → v6 change to ensure the upgrade runner remains reusable.
 
 ### Step 2 · Quantities and clarification
 
