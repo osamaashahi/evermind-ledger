@@ -1,0 +1,113 @@
+{
+  "hybrid11": {
+    "event": {
+      "cutoff": 0.62,
+      "prior": 0.7
+    },
+    "fields": {
+      "amount": 0.45,
+      "item": 0.35,
+      "role": 0.5
+    },
+    "intent": {
+      "cutoff": 0.53,
+      "method": "log",
+      "weights": [
+        0.19999999999999996,
+        0.8
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "aux": 0.0,
+      "checker": 0.1,
+      "cutoff": 0.14,
+      "prior": 0.15
+    }
+  },
+  "joint11": {
+    "event": {
+      "cutoff": 0.56,
+      "prior": 0.0
+    },
+    "fields": {
+      "amount": 0.0,
+      "item": 0.0,
+      "role": 0.25
+    },
+    "intent": {
+      "cutoff": 0.56,
+      "method": "linear",
+      "weights": [
+        1.0,
+        0.0
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "aux": 0.0,
+      "checker": 0.0,
+      "cutoff": 0.09,
+      "prior": 0.0
+    }
+  },
+  "verified11": {
+    "event": {
+      "cutoff": 0.56,
+      "prior": 0.0
+    },
+    "fields": {
+      "amount": 0.0,
+      "item": 0.0,
+      "role": 0.25
+    },
+    "intent": {
+      "cutoff": 0.56,
+      "method": "linear",
+      "weights": [
+        1.0,
+        0.0
+      ]
+    },
+    "labels": [
+      "purchase",
+      "question",
+      "correction",
+      "quote",
+      "plan",
+      "other_payer",
+      "refund",
+      "denial",
+      "clarify",
+      "other"
+    ],
+    "ready": {
+      "aux": 0.0,
+      "checker": 0.1,
+      "cutoff": 0.1,
+      "prior": 0.0
+    }
+  }
+}

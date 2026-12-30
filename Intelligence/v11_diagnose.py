@@ -1,0 +1,118 @@
+"""Post-freeze diagnostics, including sensitivity to a second blind AI reading."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from train import RESULTS, publish, results
+from v7_data import NUM
+from v7_metrics import metric
+from v9_data import read_csv
+from v9_diagnose import intervals
+from v9_guard import safe_amount
+from v10_diagnose import payload
+import v11_data as data
+import v11_evaluate as evaluation
+
+REPORT = RESULTS / "v11_diagnostics.json"
+READING = RESULTS / "v11_second_read.csv"
+
+
+def proposal(row, c, arm):
+    return payload(row, c, arm) if int(c[arm+"_ready"]) else None
+
+
+def category(row, c, arm):
+    proposed = proposal(row, c, arm)
+    if not row.ready:
+        if not proposed:
+            return "correctHold"
+        return "false_"+(getattr(row, "reason", "") or "incomplete" if row.event else row.label)
+    if proposed:
+        return "exact" if proposed == row.fields() else "wrong_"+"_".join(
+            k for k, v in row.fields().items() if proposed[k] != v)
+    if not int(c[arm+"_event"]):
+        return "eventMissed"
+    if arm in ("v9", "v10", *evaluation.NEW) and not safe_amount(row.text):
+        return "unsupportedNumber"
+    return "review"
+
+
+def compare(rows, cases, arm, reference="v9"):
+    counts, gains, losses = Counter(), Counter(), Counter()
+    overcharged = unsupported = 0
+    for r in rows:
+        c = cases[r.id]
+        a, b = category(r, c, reference), category(r, c, arm)
+        counts[b] += 1
+        p = proposal(r, c, arm)
+        if p:
+            overcharged += bool(r.bill and p["paid"] == r.bill)
+            unsupported += not r.paid
+        if a in ("exact", "correctHold") and a != b:
+            losses[b] += 1
+        if b in ("exact", "correctHold") and a != b:
+            gains[a] += 1
+    return dict(total=len(rows), outcomes=counts, groupTotalProposed=overcharged,
+                noPersonalAmountProposed=unsupported, recovered=gains, lost=losses)
+
+
+def second_read(rows, cases):
+    lookup = {r.id: r for r in rows}
+    second = {}
+    for entry in read_csv(READING):
+        key = entry["id"]
+        r = lookup[key]
+        if (key in second or not entry["item"] or entry["item"] not in r.text
+                or NUM.findall(r.text) != [entry["paid"]]):
+            raise ValueError(f"Invalid second reading at {key}")
+        second[key] = dict(item=entry["item"], paid=entry["paid"], bill="")
+    first = {r.id: r.fields() for r in rows if r.ready}
+    both = first.keys() & second.keys()
+    agree = {k for k in lookup if first.get(k) == second.get(k)}
+
+    def score(keys):
+        return {arm: metric((second.get(k), proposal(lookup[k], cases[k], arm)) for k in keys)
+                for arm in evaluation.NATIVE}
+
+    return dict(total=len(rows), primary=len(first), secondary=len(second), both=len(both),
+                exactBoth=len(both & agree), disagreementIds=sorted(lookup.keys()-agree),
+                versusSecondary=score(lookup), unanimousOnly=score(sorted(agree)))
+
+
+def run(directory, check):
+    cases = {r["id"]: r for r in read_csv(directory/"cases.csv")}
+    frozen = json.loads(evaluation.REPORT.read_bytes())
+    sections = evaluation.datasets(None, True)[0]
+    gold = evaluation.seven.annotate(sections)
+    if set(cases) != {r.id for r in evaluation.unique_rows(sections)}:
+        raise ValueError("Unexpected case membership")
+    groups = {}
+    for name, rows in (sections["groups"] | sections["subgroups"] | sections["aggregate"]).items():
+        if name not in ("allLayered11", "allPublic11", "public11", "spoken11", "written11", "allLayered10"):
+            continue
+        examples = [gold[r.id] for r in rows]
+        groups[name] = {}
+        for arm in evaluation.NATIVE:
+            stats = compare(examples, cases, arm)
+            summary = frozen["extraction"][name][arm]["proposal"]
+            if (stats["outcomes"]["exact"] != summary["captured"]
+                    or stats["outcomes"]["correctHold"] != summary["held"]
+                    or metric((r.fields() if r.ready else None, proposal(r, cases[r.id], arm))
+                              for r in examples) != summary):
+                raise ValueError(f"Changed CSV results for {arm} on {name}")
+            groups[name][arm] = stats
+    public = data.load("public")
+    authors = {r["id"]: r["author_group"] for r in read_csv(data.V11/"credits.csv")}
+    diffs = {b+"Minus"+a: intervals(public, cases, authors, a, b)
+             for a, b in (("v9", "hybrid11"), ("control11", "joint11"), ("joint11", "verified11"))}
+    publish(REPORT, results(dict(groups=groups, publicBootstrap=diffs,
+                                 secondReading=second_read(public, cases))), check)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    run(args.directory, args.check)
