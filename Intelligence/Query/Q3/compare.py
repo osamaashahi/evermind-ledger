@@ -1,6 +1,7 @@
 """Verify and summarize paired Q3 replays. Write Markdown to stdout only."""
 
 from collections import Counter, defaultdict
+import csv
 from pathlib import Path
 import sys
 
@@ -121,6 +122,30 @@ def novel_wording(samples):
         print(f"- {route} scored {fraction(sum(exact), len(exact))}")
 
 
+def public_details(samples):
+    """Show answerable and unsupported slices by annotation and prior intent exposure."""
+    with (HERE / "trace.tsv").open(encoding="utf-8") as stream:
+        trace = list(csv.DictReader(stream, delimiter="\t"))
+    by_reason, by_exposure = defaultdict(list), defaultdict(list)
+    for i, source in enumerate(trace):
+        by_reason[source["decision"]].append(i)
+        label = "No prior intent match" if source["intent_v2_id"] == "-" else "Earlier intent " + source["split"]
+        by_exposure[label].append(i)
+    route_names = " | ".join(ROUTES)
+    for title, groups in [("Public questions by annotation", by_reason),
+                          ("Public questions by earlier V2 intent use", by_exposure)]:
+        print(f"\n## {title}\n")
+        print("Each route shows exact turns. The answerable column counts questions that need a financial answer.\n")
+        print(f"| Group | Answerable | {route_names} |")
+        print("| --- |" + " ---: |" * (1 + len(ROUTES)))
+        for label, indexes in sorted(groups.items()):
+            refs = [samples["Public", "current"][i] for i in indexes]
+            count = sum(r["expected"] != "clarify" for r in refs)
+            results = [fraction(sum(int(samples["Public", route][i]["exact"]) for i in indexes), len(indexes))
+                       for route in ROUTES]
+            print(f"| {label} | {count} | " + " | ".join(results) + " |")
+
+
 def main():
     samples, counts, errors = validated()
     print("# Q3 query evaluation\n")
@@ -141,6 +166,7 @@ def main():
             e = errors[name, route]
             print(f"| {name} | {route} | {e['unsupported']} | {e['operation']} "
                   f"| {e['items']} | {e['dates']} | {e['both']} |")
+    public_details(samples)
     novel_wording(samples)
 
 
