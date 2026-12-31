@@ -15,6 +15,8 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q4-repairs":
+            try RecoveryQuery(args.count > 1 ? args[1] : "\(root)/Q4/weights.json").inspectRepairs()
         case "q4-compare", "q4-smoke":
             let q3 = try JointQuery("\(root)/Q3/weights.json")
             let q4 = try RecoveryQuery(args.count > 1 ? args[1] : "\(root)/Q4/weights.json")

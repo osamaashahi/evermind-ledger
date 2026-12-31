@@ -106,3 +106,48 @@ extension RecoveryQuery {
                                                       atomically: true, encoding: .utf8)
     }
 }
+
+/// Post-scoring inspection only. Never feed the reference selection back
+/// into the chat. Cross-check every turn against stored SQLite decisions.
+extension RecoveryQuery {
+    func inspectRepairs() throws {
+        let raw = try String(contentsOfFile: "\(Self.path)/results.tsv.turns", encoding: .utf8)
+        let recorded = raw.split(separator: "\n").filter { $0.hasPrefix("Recovery\trecover\t") }
+        let chats = try Corpus.Recovery.read()
+        let names = Lexicon(Corpus.Recovery.labels)
+        guard recorded.count == 200 && chats.count == 50 else { throw LabError.invalid("Incomplete recovery study") }
+        var report = ["chat\tturn\tclarifiedFirst\tusedPending\toutcome\tcorrectCandidate\tcorrectTopScore\toperation\titems\tdates"]
+        for (d, chat) in chats.enumerated() {
+            var memory = QuestionMemory()
+            var previous: Frame?
+            for (i, current) in chat.enumerated() {
+                let space = RepairSpace(current.input, memory: memory, lexicon: names)
+                let (actual, rank) = turn(current.input, memory: &memory, lexicon: names)
+                let gold = current.answer
+                let items = actual.primary.names == gold.primary.names && actual.other?.names == gold.other?.names
+                let dates = actual.primary.dates == gold.primary.dates && actual.other?.dates == gold.other?.dates
+                let row = ["Recovery", "recover", String(d), String(i), gold.op.rawValue, actual.op.rawValue,
+                           actual == gold ? "1" : "0", items ? "1" : "0", dates ? "1" : "0"]
+                guard recorded[d * 4 + i] == row.joined(separator: "\t") else {
+                    throw LabError.invalid("Repair inspection diverged at \(current.group)")
+                }
+                defer { previous = actual }
+                guard d < 38 && i > 0 && chat[i-1].answer == .clarify else { continue }
+                let present = rank.frames.contains(gold)
+                let outcome: String
+                if actual == gold { outcome = "correct" }
+                else if !present { outcome = "absent" }
+                else if space.blocked { outcome = "unresolved" }
+                else if space.unsafe { outcome = "guard" }
+                else if actual == .clarify { outcome = "declined" }
+                else { outcome = "wrong" }
+                let flags = [present, rank.best == gold, actual.op == gold.op, items, dates]
+                report.append(([current.group, String(i+1), previous == .clarify ? "1" : "0",
+                                space.resumption == nil ? "0" : "1", outcome] + flags.map { $0 ? "1" : "0" })
+                                .joined(separator: "\t"))
+            }
+        }
+        guard report.count == 39 else { throw LabError.invalid("Incomplete repair pairs") }
+        print(report.joined(separator: "\n"))
+    }
+}
