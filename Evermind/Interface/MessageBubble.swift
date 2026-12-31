@@ -1,18 +1,5 @@
 import SwiftUI
 
-extension Color {
-    static let chatCanvas = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.056, green: 0.062, blue: 0.081, alpha: 1)
-            : UIColor(red: 0.959, green: 0.965, blue: 0.979, alpha: 1)
-    })
-    static let chatSurface = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.122, green: 0.132, blue: 0.161, alpha: 1)
-            : .white
-    })
-}
-
 /// Short messages share a baseline with their time. A sentence can wrap
 /// naturally without reserving a column for the stamp on every line.
 struct SentMessage: View {

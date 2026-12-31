@@ -2,6 +2,14 @@
 
 The [current SQL](../Memory/001_expenses.sql) and [16 synthetic tests](../Tests/test_memory.py) exercise a flat prototype. It stores messages, independent proposals and immutable decisions. Only an effective `save` contributes to spending. The [native v1 design](#native-v1-payments-and-lines) starts with payment headers and child lines in a separate database. Step 1A implements the [iPhone schema](../Evermind/Storage/LedgerSchema.swift), [Swift actor](../Evermind/Storage/LedgerStore.swift) and [upgrade tests](../EvermindTests/StorageTests.swift). Step 1B adds [native spending reads](../Evermind/Storage/SpendingReader.swift) and an upgrade to v2. Step 1C adds [conversation storage](../Evermind/Storage/ConversationStore.swift) in v3. The sections before native v1 describe the reference suite and the behavior to carry forward. The native app never opens it.
 
+## Native Daybook quantities
+
+The journal reads active purchases, missing-price cards and waiting drafts from the existing native store. Only active purchases count toward spending. A manual entry with no price saves the input and one open card together in a transaction. Supplying the price keeps the original day and quantity. The display time comes from the original receipt.
+
+A measured line uses the reserved `quantity_decimal` and `unit` columns. Optional quantities travel with draft, evidence and purchase records. Previous records without a quantity remain unmeasured. A correction writes a complete new revision and leaves the earlier revision available to saved answers.
+
+The line amount is the full payment in integer minor units. Per-unit prices are calculated from the amount and quantity for comparison. Volume, weight, counts and packs stay separate. Comparable purchases share an item identity, currency code, scale and unit type. Price quotes can be dismissed without writing a purchase.
+
 ## Prototype today · From capture to decision
 
 1. **Capture.** Commit [receive.sql](../Memory/receive.sql) before interpretation. Bind the send ID, thread, exact body, receipt time in milliseconds, time zone, locale and optional reply target. Retrying the same ID preserves the original clock and settings. Changing the body, thread or target under that ID fails. A deliberate repeat gets a new ID.

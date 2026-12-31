@@ -20,6 +20,7 @@ enum ExpenseSuggestion {
         guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
               !input.text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return nil }
+        if let measured = ConversationParser.measuredEntries(input) { return measured }
 
         var sentence = input.text[...]
         while sentence.last?.isWhitespace == true { sentence.removeLast() }
@@ -89,6 +90,7 @@ enum ExpenseSuggestion {
         if let article = label.first?.lowercased(), ["a", "an", "the", "my"].contains(article) {
             label.removeFirst()
         }
+        let quantity = DaybookLanguage.takeQuantity(from: &label, format: input.format)
         guard let item = span(label, in: input.text), label.allSatisfy(ConversationParser.isLabelWord) else { return nil }
         let amount = span(price, in: input.text)
         if let amount {
@@ -106,7 +108,8 @@ enum ExpenseSuggestion {
             return start..<(start + span.utf8.count)
         }
         return (ChatEntry(item: String(item), amount: amount.map(String.init),
-                          itemRange: offsets(item), amountRange: amount.map(offsets)), form)
+                          itemRange: offsets(item), amountRange: amount.map(offsets),
+                          quantity: quantity), form)
     }
 
     // Keep the captured bytes, including spaces within a label or grouped number.

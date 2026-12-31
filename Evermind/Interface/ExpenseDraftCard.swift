@@ -5,6 +5,7 @@ import SwiftUI
 struct ExpenseDraftCard: View {
     let proposal: ExpenseProposal
     let today: String
+    let snapshot: LedgerSnapshot
     let confirm: () -> Void
     let edit: () -> Void
     let cancel: () -> Void
@@ -49,7 +50,7 @@ struct ExpenseDraftCard: View {
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("modelSuggested")
             } else {
-                Label("Review", systemImage: "doc.text").fontWeight(.medium)
+                Text("Review").font(.journal(.headline))
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             Text(dayLabel(proposal.day, today: today))
@@ -66,7 +67,7 @@ struct ExpenseDraftCard: View {
             if !single {
                 ForEach(proposal.entries.indices, id: \.self) { index in
                     let entry = proposal.entries[index]
-                    row(entry.item) {
+                    row(lineName(entry)) {
                         if let price = proposal.price(for: entry) {
                             Text(verbatim: price).monospacedDigit()
                         } else {
@@ -74,19 +75,45 @@ struct ExpenseDraftCard: View {
                         }
                     }
                     .accessibilityElement(children: .combine)
+                    unitPrice(entry)
                 }
             }
             if let total {
                 if !single { Divider() }
-                let label = single ? proposal.entries[0].item : (missing.isEmpty ? "Total" : "Subtotal")
+                let label = single ? lineName(proposal.entries[0]) : (missing.isEmpty ? "Total" : "Subtotal")
                 row(label) {
                     Text(verbatim: total)
                         .monospacedDigit()
                         .accessibilityIdentifier("draftTotal")
                 }
                 .font(.headline)
+                if single { unitPrice(proposal.entries[0]) }
             }
         }
+    }
+
+    @ViewBuilder private func unitPrice(_ entry: ChatEntry) -> some View {
+        if let quantity = entry.quantity.flatMap(LedgerQuantity.parse), let currency = proposal.currency,
+           let amount = entry.amount, let minor = try? proposal.format.minorUnits(amount, currency: currency),
+           let price = quantity.unitPrice(amountMinor: minor, currency: currency) {
+            Text(verbatim: comparisonLabel(price, item: entry.item))
+                .font(.footnote).foregroundStyle(.secondary)
+                .accessibilityIdentifier("draftRate")
+        }
+    }
+
+    private func comparisonLabel(_ price: LedgerUnitPrice, item: String) -> String {
+        let key = LedgerPriceSeries.Key(name: ItemName.identity(item), currency: price.currency, per: price.per)
+        let series = LedgerPriceSeries.groups(in: snapshot).first { $0.id == key }
+        guard let prior = series?.records.first(where: { $0.purchase.paidDay <= proposal.day }) else {
+            return price.label
+        }
+        return price.label + " · Previously " + prior.price.formatted(prior.price.minorPerUnit)
+    }
+
+    private func lineName(_ entry: ChatEntry) -> String {
+        guard let quantity = entry.quantity else { return entry.item }
+        return entry.item + " · " + localizedQuantity(quantity)
     }
 
     private func row<Price: View>(_ label: String, @ViewBuilder price: () -> Price) -> some View {

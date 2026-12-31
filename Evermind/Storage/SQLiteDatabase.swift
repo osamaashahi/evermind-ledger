@@ -40,6 +40,11 @@ struct SQLRow {
         return result
     }
 
+    func optionalText(_ index: Int32) throws -> String? {
+        if sqlite3_column_type(statement, index) == SQLITE_NULL { return nil }
+        return try text(index)
+    }
+
     func id(_ index: Int32) throws -> UUID {
         guard let id = UUID(uuidString: try text(index)) else { throw LedgerError.damaged }
         return id

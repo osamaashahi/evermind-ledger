@@ -7,7 +7,9 @@ struct ConversationScreen: View {
     @State private var revealPending: UUID?
     @State private var sending = false
     @State private var savedCount = 0
-    @State private var manual = false
+    @State private var page: JournalPage = .day
+    @State private var selectedDay: String?
+    @State private var exampleAfterDismiss: String?
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
     @State private var awaitingAnswer: UUID?
@@ -20,32 +22,49 @@ struct ConversationScreen: View {
 
     var body: some View {
         Group {
-            if let current = ledger.snapshot, !manual {
+            if let current = ledger.snapshot {
                 workspace(current)
-            } else if manual, ledger.snapshot != nil {
-                NavigationStack {
-                    LedgerScreen(ledger: ledger)
-                        .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("Conversation", systemImage: "chevron.backward") { manual = false }
-                                    .accessibilityIdentifier("backToChat")
-                            }
-                        }
+            } else if let reason = ledger.unavailable {
+                ContentUnavailableView {
+                    Label("Daybook unavailable", systemImage: "lock")
+                } description: {
+                    Text(reason)
+                } actions: {
+                    Button("Try again") { Task { await ledger.load() } }
                 }
             } else {
-                LedgerScreen(ledger: ledger)
+                ProgressView("Opening Daybook…")
             }
         }
+        .background(Color.conversation.ignoresSafeArea())
         .sensoryFeedback(.success, trigger: savedCount)
         .onChange(of: ledger.snapshot) { previous, current in
             if let previous, let current {
                 // One confirmation per commit, even for a whole shopping list.
-                if !manual, phase == .active, current.purchases.count > previous.purchases.count {
+                if phase == .active, current.purchases.count > previous.purchases.count {
                     savedCount += 1
+                }
+                if current.currency == nil && current.pending.contains(where: { draft in
+                    !previous.pending.contains(where: { $0.id == draft.id })
+                }) {
+                    // A manual entry owns its own nested currency sheet.
+                    if sheet?.id != "manual", sheet?.id != "book" {
+                        pendingChoice = true
+                        if sheet == nil { showQueuedChoice() }
+                    }
+                }
+                if case .message(let id) = page, let message = current.messages.first(where: { $0.id == id }),
+                   [.posted, .discarded, .linked].contains(message.state) {
+                    selectedDay = message.input.day == today ? nil : message.input.day
+                    page = .day
                 }
                 announceChanges(from: previous, to: current)
             } else if current == nil {
+                page = .day
+                selectedDay = nil
+                notice = nil
+                typing = false
+                exampleAfterDismiss = nil
                 composers = ChatComposers()
                 historyOpen = false
                 revealPending = nil
@@ -63,15 +82,26 @@ struct ConversationScreen: View {
         }
         .sheet(item: $sheet, onDismiss: showQueuedChoice) { destination in
             Group {
-                switch destination {
-                case .currency: CurrencySheet(ledger: ledger)
-                case .about: AboutSheet(ledger: ledger)
-                case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
-                case .edit(let purchase): EditSheet(ledger: ledger, purchase: purchase)
-                case .source(let purchase): SourceSheet(ledger: ledger, purchase: purchase)
-                case .price(let original, let part, let number):
-                    PriceSheet(ledger: ledger, message: original, part: part, number: number)
-                case .review(let message): MessageReviewSheet(ledger: ledger, message: message)
+                if let current = ledger.snapshot {
+                    switch destination {
+                    case .manual:
+                        DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
+                    case .recent: DaybookQuestions(snapshot: current, recent: true, select: fromPanel)
+                    case .ask: DaybookQuestions(snapshot: current, recent: false, select: fromPanel)
+                    case .dates: JournalCalendar(selected: selectedDay ?? today) { fromPanel(.day($0)) }
+                    case .book: PriceBook(ledger: ledger)
+                    case .compare(let purchase, let offer):
+                        ComparePrice(ledger: ledger, purchase: purchase, offer: offer)
+                    case .allSpending: SpendingSheet(ledger: ledger)
+                    case .currency: CurrencySheet(ledger: ledger)
+                    case .about: AboutSheet(ledger: ledger)
+                    case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
+                    case .edit(let purchase): DaybookExpenseSheet(ledger: ledger, purchase: purchase)
+                    case .source(let purchase): SourceSheet(ledger: ledger, purchase: purchase)
+                    case .price(let original, let part, let number):
+                        PriceSheet(ledger: ledger, message: original, part: part, number: number)
+                    case .review(let message): MessageReviewSheet(ledger: ledger, message: message)
+                    }
                 }
             }
             .tint(.accentColor)
@@ -94,7 +124,10 @@ struct ConversationScreen: View {
 
     private func workspace(_ current: LedgerSnapshot) -> some View {
         ZStack(alignment: .leading) {
-            conversation(current)
+            Group {
+                if page == .chat { conversation(current) }
+                else { journal(current) }
+            }
                 .id(current.activeChatID)
                 .allowsHitTesting(!historyOpen)
                 .accessibilityHidden(historyOpen)
@@ -111,7 +144,7 @@ struct ConversationScreen: View {
                 ChatHistoryDrawer(snapshot: current, drafts: composers.texts,
                                   close: dismissHistory, newChat: newChat,
                                   select: { id in
-                                      if id == current.activeChatID { dismissHistory() }
+                                      if id == current.activeChatID { page = .chat; dismissHistory() }
                                       else { switchChat(.selectChat(id)) }
                                   },
                                   rename: { change(.renameChat($0, $1)) },
@@ -153,13 +186,9 @@ struct ConversationScreen: View {
                         if old != nil, new == nil, !typing, sheet == nil { scrollToEnd(proxy) }
                     }
                     .onChange(of: typing) { _, value in if value { scrollToEnd(proxy) } }
-                    .onChange(of: current.pending.map(\.id)) { old, new in
-                        guard current.currency == nil, new.contains(where: { !old.contains($0) }) else { return }
-                        pendingChoice = true
-                        if sheet == nil { showQueuedChoice() }
-                    }
                 ChatComposer(snapshot: current, text: text, input: input, sending: sending,
-                             focus: $typing, submit: { send(input) }, manual: openLedger)
+                             focus: $typing, submit: { send(input) }, manual: { present(.manual) },
+                             ask: { present(.ask) })
             }
             .background(Color.chatCanvas.ignoresSafeArea())
         }
@@ -232,6 +261,7 @@ struct ConversationScreen: View {
         Task {
             do {
                 try await ledger.apply(action)
+                page = .chat
                 dismissHistory()
             } catch {
                 revealPending = nil
@@ -275,7 +305,7 @@ struct ConversationScreen: View {
     }
 
     private var todayFilter: SpendingFilter {
-        var filter = SpendingFilter(today: today)
+        var filter = SpendingFilter(today: page == .day ? (selectedDay ?? today) : today)
         filter.period = .day
         return filter
     }
@@ -301,10 +331,14 @@ struct ConversationScreen: View {
 
     private func openLedger() {
         typing = false
-        manual = true
+        page = .day
     }
 
     private func showQueuedChoice() {
+        if let example = exampleAfterDismiss {
+            exampleAfterDismiss = nil
+            fill(example)
+        }
         guard pendingChoice else { return }
         pendingChoice = false
         guard ledger.snapshot?.currency == nil, ledger.snapshot?.pending.isEmpty == false else { return }
@@ -342,7 +376,7 @@ struct ConversationScreen: View {
         }
         if old.activeChatID == new.activeChatID, let last = new.currentChatMessages.last, last.state == .review, last.suggestionAttempt == nil,
            old.currentChatMessages.last?.id == last.id, old.currentChatMessages.last?.suggestionAttempt != nil,
-           sheet == nil, !manual, !historyOpen {
+           sheet == nil, !historyOpen {
             notes.append(last.proposal != nil ? "Expense ready for review." : "Enter the expense details manually.")
         }
         if !notes.isEmpty {
@@ -353,16 +387,142 @@ struct ConversationScreen: View {
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         typing = false
+        if let offer = DaybookLanguage.offer(input) {
+            showComparison(input, offer: offer)
+            return
+        }
         sending = true
         Task {
             defer { sending = false }
             do {
                 try await ledger.apply(.send(input))
                 composers.finish(input, succeeded: true)
+                if page != .chat, let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
+                    if message.state == .posted {
+                        selectedDay = message.input.day == today ? nil : message.input.day
+                        page = .day
+                    } else {
+                        page = .message(message.id)
+                    }
+                }
             } catch {
                 composers.finish(input, succeeded: false)
                 notice = error.localizedDescription
             }
         }
+    }
+
+    // A backdated entry follows the visible day. Relative questions keep the
+    // real civil date as their reference, even while browsing older entries.
+    private func journalInput(in snapshot: LedgerSnapshot) -> ChatInput {
+        let id = snapshot.activeChatID
+        let input = composers.input(in: id, day: today, currency: snapshot.currency)
+        guard page == .day, let day = selectedDay, day != today else { return input }
+        let recent = snapshot.currentChatMessages.suffix(2)
+        let route = ConversationParser.route(input, known: snapshot.knownNames,
+                                             previous: recent.last?.query, earlier: recent.dropLast().last?.query)
+        if case .query = route { return input }
+        if DaybookLanguage.offer(input) != nil { return input }
+        return composers.input(in: id, day: day, currency: snapshot.currency)
+    }
+
+    private func journal(_ current: LedgerSnapshot) -> some View {
+        let id = current.activeChatID
+        let input = journalInput(in: current)
+        let binding = Binding(get: { composers.texts[id] ?? "" }, set: { composers.update($0, in: id) })
+        return VStack(spacing: 0) {
+            JournalBar(page: page, pending: current.pendingCount, perform: perform)
+            if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
+                singleTurn(turn, in: current).id(turn.id)
+            } else {
+                LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
+                             canSuggest: input.text.isEmpty && !typing, perform: perform)
+                    .id(page)
+            }
+            if let failure = ledger.backgroundFailure {
+                Text(failure).font(.footnote).foregroundStyle(.red)
+            }
+            ChatComposer(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
+                         submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) })
+        }
+        .frame(maxWidth: 660)
+        .frame(maxWidth: .infinity)
+        .background(Color.conversation.ignoresSafeArea())
+    }
+
+    private func singleTurn(_ message: ChatMessage, in current: LedgerSnapshot) -> some View {
+        ScrollView {
+            if let query = message.query {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(verbatim: "“\(message.input.text)”")
+                        .font(.journal(.title2)).fixedSize(horizontal: false, vertical: true)
+                    ChatAnswer(ledger: ledger, messageID: message.id, query: query, answerReady: {})
+                    if message.id == current.currentChatMessages.last?.id, text.isEmpty, query.metric != .clarify {
+                        followUpOptions
+                    } else if message.id != current.currentChatMessages.last?.id {
+                        Text("Saved answer. New questions use your current conversation.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .padding(18)
+                .background(Color.paper, in: RoundedRectangle(cornerRadius: 22))
+                .padding(.horizontal, 17).padding(.top, 8)
+            } else {
+                ChatTurn(ledger: ledger, snapshot: current, message: message,
+                         payments: Dictionary(uniqueKeysWithValues: current.purchases.map { ($0.id, $0) }),
+                         today: today, present: present, change: change,
+                         undo: { typing = false; undoTarget = $0 }, answerReady: {})
+                    .padding(18)
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var followUpOptions: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(["And last week?", "How many times?", "Show those purchases"], id: \.self) { prompt in
+                    Button(prompt) { fill(prompt) }
+                        .font(.footnote.weight(.medium)).padding(.horizontal, 12).frame(minHeight: 42)
+                        .background(Color.accentColor.opacity(0.09), in: Capsule())
+                }
+            }
+        }
+    }
+
+    private func fromPanel(_ action: JournalAction) {
+        sheet = nil
+        if case .example(let value) = action { exampleAfterDismiss = value }
+        else { perform(action) }
+    }
+
+    private func perform(_ action: JournalAction) {
+        switch action {
+        case .example(let text): fill(text)
+        case .page(let next):
+            typing = false
+            page = next
+        case .day(let key):
+            typing = false
+            selectedDay = key == today ? nil : key
+            page = .day
+        case .change(let command): change(command)
+        case .sheet(let destination): present(destination)
+        }
+    }
+
+    private func showComparison(_ input: ChatInput, offer: (item: String, amount: String, quantity: String)) {
+        guard let snapshot = ledger.snapshot, let currency = input.currency,
+              let quantity = LedgerQuantity.parse(offer.quantity),
+              let reference = LedgerPriceSeries.groups(in: snapshot).first(where: {
+                  $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency && $0.id.per == quantity.per
+              }) else {
+            notice = "Record a purchase of \(offer.item) with a matching quantity and currency first."
+            return
+        }
+        let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,
+                                  format: input.format, paidDay: input.day, quantity: offer.quantity)
+        composers.finish(input, succeeded: true)
+        present(.compare(reference.latest.purchase, draft))
     }
 }

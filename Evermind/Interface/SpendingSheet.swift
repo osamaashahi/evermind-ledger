@@ -42,6 +42,8 @@ struct SpendingSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle("Spending")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -169,6 +171,8 @@ private struct ItemPicker: View {
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Find or add an item name")
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle("Items")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

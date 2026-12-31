@@ -11,6 +11,8 @@ struct LedgerSnapshot: Sendable, Equatable {
     var editHistory: [UUID: [Purchase]] = [:]
     var chats: [LedgerChat] = []
     var activeChatID: UUID = LedgerChat.originalID
+    /// Original capture time for each active payment, stable across later edits.
+    var recordedMS: [UUID: Int64] = [:]
 }
 
 struct Purchase: Identifiable, Codable, Equatable, Sendable {
@@ -21,6 +23,7 @@ struct Purchase: Identifiable, Codable, Equatable, Sendable {
     let amountMinor: Int64
     let currency: LedgerCurrency
     let paidDay: String
+    var quantity: String? = nil
 }
 
 /// Each intent keeps its original ID across retries and its own number format.
@@ -33,16 +36,25 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
 
     // First-choice price repairs keep a link to the immutable captured input.
     var priorDraftID: UUID? = nil
+    // A missing measurement stays unknown, including in pre-quantity receipts.
+    var quantity: String? = nil
 
     func correctingPrice(_ price: String) -> PurchaseDraft {
         PurchaseDraft(id: UUID(), item: item, amount: price, format: format,
-                      paidDay: paidDay, priorDraftID: id)
+                      paidDay: paidDay, priorDraftID: id, quantity: quantity)
     }
 
-    func validate() throws {
+    static func validateItem(_ item: String, quantity: String?) throws {
         guard !item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { throw EntryError.invalidItem }
+        if let quantity, LedgerQuantity.parse(quantity)?.label != quantity {
+            throw EntryError.invalidQuantity
+        }
+    }
+
+    func validate() throws {
+        try Self.validateItem(item, quantity: quantity)
         guard PurchaseDay.date(paidDay) != nil else { throw EntryError.invalidDay }
         try format.validate(amount)
     }
@@ -54,12 +66,13 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
 }
 
 enum EntryError: LocalizedError {
-    case invalidItem, invalidDay
+    case invalidItem, invalidDay, invalidQuantity
 
     var errorDescription: String? {
         switch self {
         case .invalidItem: return "Enter an item name on one line."
         case .invalidDay: return "Choose a valid purchase date."
+        case .invalidQuantity: return "Enter a quantity with a unit, such as 2 L or 500 g."
         }
     }
 }

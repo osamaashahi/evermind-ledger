@@ -42,7 +42,7 @@ struct CurrencySheet: View {
                 } else if mode == .firstChoice {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
-                            LabeledContent(draft.item) {
+                            LabeledContent([draft.item, draft.quantity].compactMap { $0 }.joined(separator: " · ")) {
                                 TextField("Amount", text: Binding(
                                     get: { prices[draft.id] ?? draft.amount },
                                     set: { prices[draft.id] = $0 }
@@ -70,6 +70,8 @@ struct CurrencySheet: View {
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Name or currency code")
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle(mode == .changeDefault ? "Change currency" : "Which currency?")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -147,74 +149,6 @@ struct CurrencySheet: View {
     }
 }
 
-struct EditSheet: View {
-    let ledger: LedgerSession
-    let purchase: Purchase
-    @State private var input: EntryFields
-    @State private var failure: String?
-    @Environment(\.dismiss) private var dismiss
-    @FocusState private var focus: EntryField?
-
-    init(ledger: LedgerSession, purchase: Purchase) {
-        self.ledger = ledger
-        self.purchase = purchase
-        _input = State(initialValue: EntryFields(purchase))
-    }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    EntryForm(title: "Expense details", fields: $input, currency: purchase.currency,
-                              focus: $focus, today: PurchaseDay.key(Date()), editing: true)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Original").font(.subheadline).foregroundStyle(.secondary)
-                        Text("\(purchase.item) · \(purchase.price)")
-                        Text(dayLabel(purchase.paidDay, today: PurchaseDay.key(Date())))
-                            .font(.subheadline).foregroundStyle(.secondary)
-                        if let next = try? input.draft.minorUnits(in: purchase.currency) {
-                            let delta = next - purchase.amountMinor
-                            if delta != 0 {
-                                let change = purchase.currency.formatted(abs(delta))
-                                Text("Spending \(delta > 0 ? "increases" : "decreases") by \(purchase.currency.code) \(change).")
-                                    .font(.subheadline.weight(.medium))
-                            }
-                        }
-                    }
-                    if let failure { Text(failure).foregroundStyle(.red) }
-                    Button("Save changes") {
-                        focus = nil
-                        let draft = input.draft
-                        Task {
-                            do {
-                                try await ledger.apply(.edit(draft, purchase))
-                                dismiss()
-                            } catch {
-                                failure = error.localizedDescription
-                            }
-                        }
-                    }
-                    .buttonStyle(LedgerButtonStyle())
-                    .accessibilityIdentifier("applyEdit")
-                }
-                .padding(22)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("Edit expense")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { focus = nil }.accessibilityIdentifier("finishTyping")
-                }
-            }
-            .disabled(ledger.isBusy)
-        }
-        .interactiveDismissDisabled(ledger.isBusy)
-    }
-}
-
 struct AboutSheet: View {
     let ledger: LedgerSession
     @State private var changingCurrency = false
@@ -246,6 +180,8 @@ struct AboutSheet: View {
                     Text("Undo removes an expense from spending and keeps its history.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle("About Evermind")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

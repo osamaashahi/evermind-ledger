@@ -50,7 +50,7 @@ struct SpendingQuery: Codable, Equatable, Sendable {
     }
 
     enum Metric: String, Codable, Sendable {
-        case total, count, latest, first, largest, smallest, list, average, exists, compare, clarify
+        case total, count, latest, first, largest, smallest, list, average, exists, compare, clarify, unitPrice
     }
 
     struct Scope: Equatable, Codable, Sendable {
@@ -85,6 +85,7 @@ struct SpendingQuery: Codable, Equatable, Sendable {
 
     func validated() throws -> SpendingQuery {
         guard metric != .clarify, (metric == .compare) == (against != nil) else { throw SpendingError.emptySelection }
+        if metric == .unitPrice && namedItems?.count != 1 { throw SpendingError.emptySelection }
         let other = try against?.query.validated().scope
         for day in [from, until].compactMap({ $0 }) {
             guard PurchaseDay.date(day, zone: .gmt) != nil else { throw SpendingError.invalidRange }

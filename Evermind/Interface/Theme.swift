@@ -1,27 +1,56 @@
 import SwiftUI
+import UIKit
 
 extension Color {
-    static let conversation = Color(uiColor: .systemBackground)
-    static let paper = Color(uiColor: .secondarySystemBackground)
-    static let ink = Color(red: 0.078, green: 0.094, blue: 0.125)
-    static let actionBlue = Color(red: 0.126, green: 0.318, blue: 0.81)
+    static let conversation = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.071, green: 0.11, blue: 0.188, alpha: 1)
+            : UIColor(red: 0.988, green: 0.984, blue: 0.965, alpha: 1)
+    })
+    static let paper = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.106, green: 0.161, blue: 0.255, alpha: 1)
+            : .white
+    })
+    static let ink = Color(red: 0.071, green: 0.11, blue: 0.188)
+    static let daybookInk = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.975, green: 0.964, blue: 0.926, alpha: 1)
+            : UIColor(red: 0.082, green: 0.137, blue: 0.204, alpha: 1)
+    })
+    static let actionBlue = Color(red: 0.137, green: 0.325, blue: 0.682)
+    static let chatCanvas = Color.conversation
+    static let chatSurface = Color.paper
 }
 
-/// The same three strokes and dot as the home screen icon.
+enum DaybookAppearance: String, CaseIterable, Identifiable {
+    case system = "System"
+    case light = "Warm paper"
+    case dark = "Dark ink"
+
+    var id: String { rawValue }
+    var scheme: ColorScheme? {
+        switch self {
+        case .light: return .light
+        case .dark: return .dark
+        case .system: return nil
+        }
+    }
+}
+
+extension Font {
+    static func journal(_ style: Font.TextStyle) -> Font {
+        .system(style, design: .serif, weight: .semibold)
+    }
+}
+
 struct Wordmark: View {
     var body: some View {
         HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
-                Capsule().frame(width: 22, height: 4)
-                HStack(spacing: 4) {
-                    Capsule().frame(width: 14, height: 4)
-                    Circle().fill(Color(red: 0.37, green: 0.60, blue: 1)).frame(width: 4, height: 4)
-                }
-                Capsule().frame(width: 22, height: 4)
-            }
-            .accessibilityHidden(true)
-            Text("Evermind").font(.title3.weight(.semibold))
+            Image(systemName: "book.fill").accessibilityHidden(true)
+            Text("Evermind")
         }
+        .font(.journal(.title2))
         .foregroundStyle(.white)
     }
 }

@@ -23,16 +23,21 @@ enum ConversationParser {
         let key = ItemName.key(String(text))
         if text.first == "/" { return command(String(text), day: input.day) }
         if (try? input.format.validate(String(text))) != nil { return .number }
+        if let prices = DaybookLanguage.priceQuestion(input) { return .query(prices) }
         let question = SpendingLanguage.isQuestion(String(text), following: previous != nil)
         // Confirmed multiword labels can begin with a weak imperative.
         // Never give a calendar fragment or interrogative write authority.
         if !question || SpendingLanguage.allowsLabel(key),
            let list = shorthand(input), let first = list.entries.first,
-           (!question || known.contains(ItemName.key(first.item))),
-           list.entries.allSatisfy({
-               !$0.item.contains(where: \.isWhitespace) || known.contains(ItemName.key($0.item))
-           }) {
-            return .entries(list.entries)
+           (!question || known.contains(ItemName.key(first.item))) {
+            // A measured purchase always needs an editable preview, even
+            // when every label is known and the currency is already bound.
+            if list.measured { return question ? .review : .interpret }
+            if list.entries.allSatisfy({
+                !$0.item.contains(where: \.isWhitespace) || known.contains(ItemName.key($0.item))
+            }) {
+                return .entries(list.entries)
+            }
         }
 
         if question {
@@ -53,7 +58,7 @@ enum ConversationParser {
     }
 
     static func suggestedEntry(_ input: ChatInput) -> ChatEntry? {
-        guard let list = shorthand(input), list.entries.count == 1,
+        guard let list = shorthand(input), !list.measured, list.entries.count == 1,
               let entry = list.entries.first, entry.item.contains(where: \.isWhitespace)
         else { return nil }
         return entry
@@ -68,17 +73,26 @@ enum ConversationParser {
     private struct ListInput {
         var entries: [ChatEntry] = []
         var currency: LedgerCurrency?
+        var measured: Bool { entries.contains { $0.quantity != nil } }
+    }
+
+    static func measuredEntries(_ input: ChatInput) -> [ChatEntry]? {
+        guard let list = shorthand(input), list.measured,
+              !SpendingLanguage.isQuestion(input.text, following: false) else { return nil }
+        return list.entries
     }
 
     private static func shorthand(_ input: ChatInput) -> ListInput? {
         var list = ListInput()
         let source = input.text
         var start = source.startIndex
-        // Only a comma followed by the beginning of a label splits entries.
-        // Every other comma stays in the amount for the captured number format.
+        // Before a quantity, require a space after the comma. Keep adjacent
+        // digits together for prices like 1,500 and quantities like 1,5 L.
         for comma in source.indices where source[comma] == "," {
-            let tail = source[source.index(after: comma)...].drop(while: \.isWhitespace)
-            guard tail.first?.isLetter == true else { continue }
+            let remainder = source[source.index(after: comma)...]
+            let tail = remainder.drop(while: \.isWhitespace)
+            guard tail.first?.isLetter == true ||
+                    (remainder.first?.isWhitespace == true && tail.first?.isNumber == true) else { continue }
             guard append(source[start..<comma], to: &list, input: input) else { return nil }
             start = tail.startIndex
         }
@@ -87,7 +101,17 @@ enum ConversationParser {
     }
 
     private static func append(_ part: Substring, to list: inout ListInput, input: ChatInput) -> Bool {
-        let text = trimmed(part)
+        var text = trimmed(part)
+        var quantity: String?
+        if text.first?.isNumber == true {
+            guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
+                  !input.text.contains(where: \.isNewline) else { return false }
+            var words = text.split(whereSeparator: \.isWhitespace)[...]
+            guard let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format),
+                  let first = words.first else { return false }
+            quantity = measure
+            text = text[first.startIndex...]
+        }
         guard let boundary = text.firstIndex(where: { $0.isNumber || $0 == "?" }),
               text[..<boundary].last?.isWhitespace == true else { return false }
         let item = trimmed(text[..<boundary])
@@ -100,8 +124,11 @@ enum ConversationParser {
         if let space = price.lastIndex(where: \.isWhitespace) {
             let token = String(price[price.index(after: space)...])
             if token == token.uppercased(), let code = LedgerCurrency.lookup(token) {
-                guard (input.currency ?? code) == code, (list.currency ?? code) == code else { return false }
-                list.currency = code
+                // The suffix names the currency. Retain its captured scale
+                // when the device now reports different decimal metadata.
+                let currency = input.currency ?? code
+                guard currency.code == code.code, (list.currency ?? currency) == currency else { return false }
+                list.currency = currency
                 price = trimmed(price[..<space])
                 guard price != "?" else { return false }
             }
@@ -122,7 +149,8 @@ enum ConversationParser {
             return start..<(start + span.utf8.count)
         }
         list.entries.append(ChatEntry(item: String(item), amount: pending ? nil : String(price),
-                                      itemRange: offsets(item), amountRange: pending ? nil : offsets(price)))
+                                      itemRange: offsets(item), amountRange: pending ? nil : offsets(price),
+                                      quantity: quantity))
         return true
     }
 

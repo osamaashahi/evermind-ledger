@@ -5,20 +5,46 @@ extension LedgerStore {
     /// This transaction ends before parsing or starting an interpreter.
     /// A repeated send can resume the original input but cannot replace it.
     func capture(_ input: ChatInput) throws {
+        try database.transaction { _ = try captureIfNew(input) }
+    }
+
+    /// Called inside the caller's transaction. Returns the existing message
+    /// for an exact retry, or nil after a fresh capture.
+    private func captureIfNew(_ input: ChatInput) throws -> ChatMessage? {
         guard !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               PurchaseDay.date(input.day, zone: .gmt) != nil else { throw LedgerError.conflict }
-        try database.transaction {
-            if let prior = try messages(input.id).first {
-                guard prior.input == input, prior.input.text.utf8.elementsEqual(input.text.utf8)
+        if let prior = try messages(input.id).first {
+            guard prior.input == input, prior.input.text.utf8.elementsEqual(input.text.utf8)
+            else { throw LedgerError.conflict }
+            return prior
+        }
+        guard try selectedChat() == input.chatID, try currency() == input.currency else { throw LedgerError.conflict }
+        try database.insert("""
+            INSERT INTO chat_messages(id,input,received_ms,time_zone,bound_code,state)
+            VALUES (?,?,?,?,?,'received')
+            """, [.id(input.id), try Self.json(input), .now, .text(TimeZone.current.identifier),
+                  input.currency.map { .text($0.code) } ?? .null])
+        return nil
+    }
+
+    /// An explicit manual save with no amount creates just one price card.
+    /// Capture and card commit together, so an interruption cannot leave a
+    /// manual item waiting to be interpreted as a new sentence.
+    func addUnpriced(_ input: ChatInput, item: String, quantity: String?) throws -> LedgerSnapshot {
+        try PurchaseDraft.validateItem(item, quantity: quantity)
+        guard let span = input.text.range(of: item, options: [.literal, .backwards]) else { throw LedgerError.conflict }
+        let start = input.text[..<span.lowerBound].utf8.count
+        let source = ChatEntry(item: item, amount: nil, itemRange: start..<(start + item.utf8.count),
+                               amountRange: nil, quantity: quantity)
+        return try database.transaction {
+            if let prior = try captureIfNew(input) {
+                guard prior.state == .posted, prior.parts.count == 1, prior.parts.first?.evidence == source
                 else { throw LedgerError.conflict }
-                return
+            } else {
+                try addPart(UUID(), position: 0, item: item, draft: nil, evidence: source, to: message(input.id))
+                try update(input.id, .posted)
             }
-            guard try selectedChat() == input.chatID, try currency() == input.currency else { throw LedgerError.conflict }
-            try database.insert("""
-                INSERT INTO chat_messages(id,input,received_ms,time_zone,bound_code,state)
-                VALUES (?,?,?,?,?,'received')
-                """, [.id(input.id), try Self.json(input), .now, .text(TimeZone.current.identifier),
-                      input.currency.map { .text($0.code) } ?? .null])
+            return try readSnapshot()
         }
     }
 
@@ -142,7 +168,7 @@ extension LedgerStore {
             let id = UUID()
             let draft = entry.amount.map {
                 PurchaseDraft(id: UUID(), item: entry.item, amount: $0,
-                              format: message.input.format, paidDay: message.input.day)
+                              format: message.input.format, paidDay: message.input.day, quantity: entry.quantity)
             }
             try addPart(id, position: position, item: entry.item, draft: draft, evidence: entry, to: message)
         }
@@ -211,6 +237,7 @@ extension LedgerStore {
 
     private func addPart(_ id: UUID, position: Int, item: String, draft: PurchaseDraft?,
                          evidence: ChatEntry?, to message: ChatMessage) throws {
+        try PurchaseDraft.validateItem(item, quantity: draft?.quantity ?? evidence?.quantity)
         if let draft { try receive(id: draft.id, kind: "add", target: nil, draft: draft) }
         try database.insert("""
             INSERT INTO chat_parts(id,message_id,position,item,evidence,operation_id) VALUES(?,?,?,?,?,?)
@@ -242,7 +269,7 @@ extension LedgerStore {
                 try update(numberID, .linked)
             }
             let draft = PurchaseDraft(id: reply.id, item: part.item, amount: reply.amount,
-                                      format: reply.format, paidDay: original.input.day)
+                                      format: reply.format, paidDay: original.input.day, quantity: part.quantity)
             try draft.validate()
             try receive(id: draft.id, kind: "add", target: nil, draft: draft)
             try database.execute("""
@@ -302,17 +329,21 @@ extension LedgerStore {
         let key: [SQLValue] = [id.map(SQLValue.id) ?? .null]
         var parts: [UUID: [ChatPart]] = [:]
         _ = try database.rows("""
-            SELECT id,message_id,item,coalesce(evidence,''),coalesce(operation_id,''),
-                   coalesce(reply_text,''),discarded
-            FROM chat_parts WHERE ?1 IS NULL OR message_id=?1 ORDER BY message_id,position
+            SELECT p.id,p.message_id,p.item,p.evidence,coalesce(p.operation_id,''),
+                   coalesce(p.reply_text,''),p.discarded,json_extract(r.draft,'$.quantity')
+            FROM chat_parts p LEFT JOIN receipts r ON r.operation_id=p.operation_id
+            WHERE ?1 IS NULL OR p.message_id=?1 ORDER BY p.message_id,p.position
             """, key) { row in
             let parent = try row.id(1)
-            let evidence = try row.text(3)
+            let evidence = try row.optionalText(3).map { try decoder.decode(ChatEntry.self, from: Data($0.utf8)) }
             let reply = try row.text(5)
+            // A manual correction has no interpreted evidence. It still owns
+            // an immutable add receipt, even after edits or a currency repair.
+            let quantity = try row.optionalText(7) ?? evidence?.quantity
             let part = try ChatPart(id: row.id(0), messageID: parent, item: row.text(2),
-                                    evidence: evidence.isEmpty ? nil : decoder.decode(ChatEntry.self, from: Data(evidence.utf8)),
+                                    evidence: evidence,
                                     operationID: row.text(4).isEmpty ? nil : row.id(4),
-                                    replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1)
+                                    replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1, quantity: quantity)
             parts[parent, default: []].append(part)
         }
         return try database.rows("""

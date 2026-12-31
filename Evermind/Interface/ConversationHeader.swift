@@ -24,8 +24,8 @@ struct ConversationHeader: View {
 
             title.frame(maxWidth: .infinity)
 
-            icon("book.closed", action: openLedger)
-                .accessibilityLabel("Open manual ledger")
+            icon("book.pages", action: openLedger)
+                .accessibilityLabel("Back to Daybook")
                 .accessibilityIdentifier("openLedger")
             icon("square.and.pencil", action: newChat)
                 .accessibilityLabel("New chat")
@@ -71,7 +71,7 @@ struct ConversationHeader: View {
         let name = snapshot.currentChatTitle
         let isEmpty = snapshot.currentChatMessages.isEmpty
         let label = (isEmpty && name == "New chat") ? "Evermind" : name
-        let heading = Text(verbatim: label).font(.headline).lineLimit(1)
+        let heading = Text(verbatim: label).font(.journal(.headline)).lineLimit(1)
         if !snapshot.messages.isEmpty || !snapshot.purchases.isEmpty || !snapshot.pending.isEmpty {
             let amounts = todayAmounts
             Button(action: spending) {

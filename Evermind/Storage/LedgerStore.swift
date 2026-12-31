@@ -142,7 +142,7 @@ actor LedgerStore {
             if try isReplay(id: id, kind: kind, target: original.revision, draft: draft) {
                 return try readSnapshot()
             }
-            let current = try database.rows("SELECT * FROM active_purchases WHERE seq = ?",
+            let current = try database.rows(Self.activePurchases + " WHERE p.seq = ?",
                                             [.integer(original.revision)], read: Self.purchase)
             guard current.first == original else { throw LedgerError.conflict }
             try receive(id: id, kind: kind, target: original.revision, draft: draft)
@@ -170,9 +170,14 @@ actor LedgerStore {
                   .now, .text(draft.paidDay), .text(currency.code), .integer(Int64(currency.scale)),
                   .integer(amount), .id(lineID)])
         let key = ItemName.key(draft.item)
+        // The amount is the paid total. Store the exact decimal and unit in
+        // the columns reserved by v1, never a rounded or extrapolated price.
+        let measurement = draft.quantity.flatMap(LedgerQuantity.parse)
         try database.insert("""
-            INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor) VALUES (?, ?, ?, ?, ?)
-            """, [.integer(sequence), .id(lineID), .text(draft.item), .text(key), .integer(amount)])
+            INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor, quantity_decimal, unit)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, [.integer(sequence), .id(lineID), .text(draft.item), .text(key), .integer(amount),
+                  measurement.map { .text($0.count) } ?? .null, measurement.map { .text($0.unit) } ?? .null])
     }
 
     private func isReplay(id: UUID, kind: String, target: Int64?, draft: PurchaseDraft?) throws -> Bool {
@@ -216,18 +221,42 @@ actor LedgerStore {
         }
     }
 
+    // Keep the original view unchanged so opening an existing ledger requires
+    // no migration. Repairing the first price does not reset the capture time.
+    private static let activePurchases = """
+        SELECT p.*, l.quantity_decimal, l.unit, coalesce(m.received_ms, prior.received_ms, origin.received_ms)
+        FROM active_purchases p JOIN lines l ON l.revision = p.seq
+        JOIN receipts origin ON origin.operation_id = p.payment_id
+        LEFT JOIN receipts prior ON prior.operation_id = json_extract(origin.draft, '$.priorDraftID')
+        LEFT JOIN chat_parts part ON part.operation_id = p.payment_id
+        LEFT JOIN chat_messages m ON m.id = part.message_id
+        """
+
     static func purchase(_ row: SQLRow) throws -> Purchase {
-        try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
-                     amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
-                     paidDay: row.text(7))
+        let quantity: String?
+        switch (try row.optionalText(8), try row.optionalText(9)) {
+        case (nil, nil): quantity = nil
+        case let (number?, unit?):
+            let label = number + " " + unit
+            guard LedgerQuantity.parse(label)?.label == label else { throw LedgerError.damaged }
+            quantity = label
+        default: throw LedgerError.damaged
+        }
+        return try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
+                            amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
+                            paidDay: row.text(7), quantity: quantity)
     }
 
     func readSnapshot() throws -> LedgerSnapshot {
-        let purchases = try database.rows("SELECT * FROM active_purchases ORDER BY paid_day DESC, seq DESC",
-                                          read: Self.purchase)
+        var recordedMS: [UUID: Int64] = [:]
+        let purchases = try database.rows(Self.activePurchases + " ORDER BY p.paid_day DESC, p.seq DESC") { row in
+            let purchase = try Self.purchase(row)
+            recordedMS[purchase.id] = try row.integer(10)
+            return purchase
+        }
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),
                                   messages: messages(), knownNames: knownLabels(), editHistory: editHistory(),
-                                  chats: chats(), activeChatID: selectedChat())
+                                  chats: chats(), activeChatID: selectedChat(), recordedMS: recordedMS)
     }
 }
 

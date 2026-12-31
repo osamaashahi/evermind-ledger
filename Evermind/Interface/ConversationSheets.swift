@@ -24,6 +24,9 @@ struct PriceSheet: View {
             Section("Original message") {
                 Text(verbatim: message.input.text)
                 LabeledContent("Purchase date", value: dayLabel(message.input.day, today: ""))
+                if let quantity = part.quantity {
+                    LabeledContent("Quantity", value: localizedQuantity(quantity))
+                }
             }
             Section {
                 if let number {
@@ -80,7 +83,7 @@ struct MessageReviewSheet: View {
     @FocusState private var focus: Field?
 
     private enum Field: Hashable {
-        case item(UUID), price(UUID)
+        case item(UUID), price(UUID), quantity(UUID)
     }
 
     init(ledger: LedgerSession, message: ChatMessage) {
@@ -88,7 +91,7 @@ struct MessageReviewSheet: View {
         self.message = message
         let entries = message.proposal?.entries.map { suggestion in
             ReviewEntry(source: suggestion, day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
-                        format: suggestion.amount == nil ? AmountFormat() : message.input.format)
+                        quantity: localizedQuantity(suggestion.quantity), format: suggestion.amount == nil ? AmountFormat() : message.input.format)
         }
         _entries = State(initialValue: entries ?? [ReviewEntry(day: message.input.day)])
     }
@@ -118,6 +121,13 @@ struct MessageReviewSheet: View {
                         if let currency = message.currency {
                             Text(currency.code).font(.subheadline.bold()).foregroundStyle(.secondary)
                         }
+                    }
+                    TextField("Quantity (optional), e.g. 2 L", text: $entry.quantity)
+                        .accessibilityLabel("Quantity")
+                        .accessibilityIdentifier("reviewQuantity")
+                        .focused($focus, equals: .quantity(entry.id))
+                    if let currency = message.currency, let label = entry.rate(in: currency) {
+                        Text(verbatim: label).font(.footnote).foregroundStyle(Color.accentColor)
                     }
                     if entry.canWait(on: message.input.day) {
                         Text("Leave this price blank to add it later.")
@@ -179,6 +189,7 @@ struct MessageReviewSheet: View {
         if let proposal = message.proposal, proposal.entries.count == entries.count,
            zip(proposal.entries, entries).allSatisfy({ source, entry in
                source.item == entry.item && (source.amount ?? "") == entry.amount &&
+                   localizedQuantity(source.quantity) == entry.quantity &&
                    (source.amount == nil || entry.format == proposal.format) && entry.day == proposal.day
            }) {
             return .confirmProposal(proposal)
@@ -188,7 +199,8 @@ struct MessageReviewSheet: View {
                 return .unpriced(source)
             }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
-                                      amount: entry.amount, format: entry.format, paidDay: entry.day)
+                                      amount: entry.amount, format: entry.format, paidDay: entry.day,
+                                      quantity: try canonicalQuantity(entry.quantity))
             if let currency = message.currency {
                 _ = try draft.minorUnits(in: currency)
             } else {
@@ -207,6 +219,13 @@ private struct ReviewEntry: Identifiable {
     func canWait(on originalDay: String) -> Bool {
         guard let source else { return false }
         return source.amount == nil && amount.isEmpty && item == source.item && day == originalDay
+            && quantity == localizedQuantity(source.quantity)
+    }
+
+    func rate(in currency: LedgerCurrency) -> String? {
+        guard let parsed = LedgerQuantity.parse(quantity, decimalSeparator: AmountFormat().decimalSeparator),
+              let minor = try? format.minorUnits(amount, currency: currency) else { return nil }
+        return parsed.unitPrice(amountMinor: minor, currency: currency)?.label
     }
 
     var day: String
@@ -217,6 +236,7 @@ private struct ReviewEntry: Identifiable {
             if amount.isEmpty { format = AmountFormat() }
         }
     }
+    var quantity = ""
     var format = AmountFormat()
 }
 
@@ -247,6 +267,8 @@ private struct ConversationForm<Fields: View>: View {
     var body: some View {
         NavigationStack {
             Form { fields() }
+                .scrollContentBackground(.hidden)
+                .background(Color.conversation)
                 .scrollDismissesKeyboard(.interactively)
                 .safeAreaInset(edge: .bottom) {
                     Button(action, action: submit)

@@ -1,16 +1,18 @@
 # Evermind Ledger
 
-A private iPhone expense ledger built with SwiftUI and system SQLite. The goal is to record an everyday expense in a sentence and explain every total.
+A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** puts daily totals and purchases on the first screen. Tap **+** for a new expense or use the composer to log purchases and ask questions. A blank price stays pending until you fill it in. The first priced save asks which currency to use.
 
-**Conversational expense pilot.** Type “Bought milk for 220 and bread for 150” to see a draft for 370. Confirm, edit or dismiss it in the conversation. The first save asks which currency to use. Later drafts use the saved choice. The book button opens the manual ledger. The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.
+**Price book** compares measured purchases of the same item in the same currency. Try “Bought 2L milk for 410 and bread for 150” and then “Is 1.5 L of milk for 300 cheaper?” Review the comparison before recording anything. The [Daybook walkthrough](Docs/Daybook.md) covers the new screens, price history and device checks.
+
+The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.
 
 Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Export, permanent erasure and recovery on another device are still pending.
 
 ## Run on an iPhone or Simulator
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
-2. Choose **Product → Run**. Tap the milk and bread sentence to fill the composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
-3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Undo bread on the saved purchase. The earlier answer stays at **350**. Ask again and expect **200**.
+2. Choose **Product → Run**. Type “Bought milk for 220 and bread for 150” into the Daybook composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
+3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Return to Daybook, open the bread row and choose **Undo expense**. The earlier answer stays at **350**. Ask again and expect **200**.
 4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
 5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Evermind** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
 6. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
@@ -18,9 +20,11 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 
 ### Reading a conversation
 
+Open **Daybook menu → Conversations** to view the last selected chat. The book button returns to Daybook.
+
 - Tap the pencil to start a **New chat**. Open the top-left menu or swipe from the left edge to find a conversation by title or by any original message. Use the chat’s menu to rename it or restore its automatic name.
-- All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. The app reopens the last selected chat. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
-- The examples fill an editable draft. The action above the field shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
+- All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. Daybook uses the last selected conversation for new messages. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
+- The examples fill an editable draft. The action below the field shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
 - Tap a saved reply to see the original entry. **Edit** and **Undo** act on that purchase. A pending price stays with its original message. Tap the pending count to return to it.
 - One tick means the message is saved to this chat. Two ticks mean all its expenses are in the ledger. A clock marks an interrupted send. Everything stays on this device.
 - Save “Yogurt for 150”, ask about today and then edit the price to **180**. The original message stays intact. A thin diagonal line crosses 150 beside the current **180**. Only 180 counts. Tap the purchase for its full edit history. The earlier answer still counts 150.
@@ -47,6 +51,7 @@ Use the separate [osamaashahi/evermind-ledger](https://github.com/osamaashahi/ev
 
 | Document | Use it for |
 | --- | --- |
+| [Daybook for iPhone](Docs/Daybook.md) | Native app setup, first run, comparisons and device checks |
 | [Product and build plan](Docs/Plan.md) | V5.2 decisions, first conversation, design priorities and delivery order · [Review PDF](Docs/Evermind-Ledger-V5.2.pdf) |
 | [Conversational retrieval](Docs/ConversationalRetrieval.md) | Supported questions, follow-ups, limitations and independent evaluation |
 | [Acceptance playbook](Docs/Acceptance.md) | Exact inputs, expected effects, negative cases and release checks |

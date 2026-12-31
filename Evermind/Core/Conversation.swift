@@ -29,6 +29,7 @@ struct ChatEntry: Codable, Equatable, Sendable {
     let amount: String?
     let itemRange: Range<Int>
     let amountRange: Range<Int>?
+    var quantity: String? = nil
 }
 
 /// Manual review can leave an original price open while correcting a sibling.
@@ -51,6 +52,7 @@ struct ChatPart: Equatable, Identifiable, Sendable {
     let operationID: UUID?
     let replyText: String?
     let discarded: Bool
+    var quantity: String? = nil
 
     var needsPrice: Bool { operationID == nil && !discarded }
 }

@@ -31,6 +31,12 @@ struct SourceSheet: View {
                     ForEach(history) { source in
                         Section {
                             LabeledContent("Item", value: source.draft.item)
+                            if let quantity = source.purchase.quantity {
+                                LabeledContent("Quantity", value: localizedQuantity(quantity))
+                            }
+                            if let rate = source.purchase.unitPriceLabel {
+                                LabeledContent("Unit price", value: rate)
+                            }
                             LabeledContent("Paid") {
                                 if source.purchase.amountMinor != purchase.amountMinor {
                                     PreviousPrice(value: source.purchase.price)
@@ -66,6 +72,8 @@ struct SourceSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle(historical ? "At the time" : "Expense history")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -85,7 +93,7 @@ struct SourceSheet: View {
             .sheet(isPresented: $editing, onDismiss: {
                 if ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
             }) {
-                EditSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
+                DaybookExpenseSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
             }
         }
     }

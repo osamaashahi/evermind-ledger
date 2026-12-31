@@ -1,0 +1,28 @@
+# Evermind for iPhone
+
+Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. The clock opens saved questions. The menu opens **Price book**, **Pending**, **All entries**, filters, conversations, appearance and currency settings.
+
+## Run the source project
+
+Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
+
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Export, permanent erasure and recovery on another device are still pending. The English parser and optional expense suggestions run locally. Verify the preview, especially item names and dates, and check the purchases behind an answer.
+
+## Try a first day
+
+Start with a fresh test ledger, English (US) number formatting and a currency with two decimal places.
+
+1. Tap **Ask**, choose “Bought 2L milk for 410 and bread for 150” and send it. Verify the two items and the 560 total before choosing a currency. After saving, Daybook should show 560. The milk row should show 2 L.
+2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
+3. Enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
+4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Open the earlier answer from the clock. It should still show the original purchase.
+5. Tap **+** to open **New expense**. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
+6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Undo the expense and verify a total of 860.
+
+## Checks before a wider trial
+
+- Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
+- Save an unpriced item, then long-press its row and discard it. Confirm that it leaves Pending and spending is unchanged.
+- Verify the System, Warm paper and Dark ink settings. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.
+- Switch conversations, relaunch and verify the original messages, pending items and saved answers. Changing the default currency must leave previous purchases and calculations in their own currency.
+- On a physical iPhone, verify the privacy cover in the app switcher, lock and unlock the device, and check protected file access and recovery. A Simulator alone cannot verify those protections.

@@ -1,4 +1,6 @@
-# Conversational expense acceptance · V5.2
+# Evermind acceptance
+
+First run the [Daybook walkthrough](Daybook.md) in a fresh QA installation. For the earlier conversational scenarios below, open **Daybook menu → Conversations**. Use the book button to return to the journal. For manual entry tap **+**. For live spending tap the daily total or choose **Filter spending** in the menu.
 
 **Status · Confirmation-first QA pilot.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
 

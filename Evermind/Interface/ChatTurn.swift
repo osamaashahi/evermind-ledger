@@ -1,13 +1,21 @@
 import SwiftUI
 
 enum ConversationSheet: Identifiable {
-    case currency, about, spending
+    case currency, about, spending, allSpending, manual, book, dates, ask, recent
+    case compare(Purchase, PurchaseDraft)
     case edit(Purchase), source(Purchase)
     case price(ChatMessage, ChatPart, ChatMessage?)
     case review(ChatMessage)
 
     var id: String {
         switch self {
+        case .manual: return "manual"
+        case .book: return "book"
+        case .allSpending: return "allSpending"
+        case .dates: return "dates"
+        case .ask: return "ask"
+        case .recent: return "recent"
+        case .compare(_, let draft): return "compare-\(draft.id)"
         case .currency: return "currency"
         case .about: return "about"
         case .spending: return "spending"
@@ -110,7 +118,7 @@ struct ChatTurn: View {
                     }
                 }
             } else if let proposal = message.proposal {
-                ExpenseDraftCard(proposal: proposal, today: today,
+                ExpenseDraftCard(proposal: proposal, today: today, snapshot: snapshot,
                                  confirm: { change(.confirmProposal(proposal)) },
                                  edit: { present(.review(message)) },
                                  cancel: { change(.discardChat(message.id)) })
@@ -273,6 +281,10 @@ struct ChatTurn: View {
             .accessibilityLabel(Text(verbatim: prices.spokenSummary))
             .accessibilityHint("Inspect the original message and history")
             .accessibilityIdentifier("saved-\(purchase.item)")
+            if let rate = purchase.unitPriceLabel {
+                Text([purchase.quantity, rate].compactMap { $0 }.joined(separator: " · "))
+                    .font(.footnote).foregroundStyle(.secondary).padding(.bottom, 6)
+            }
             ExpenseChanges(current: purchase, history: versions, identifier: "previous-\(purchase.item)")
                 .padding(.bottom, 4)
             let layout = typeSize.isAccessibilitySize

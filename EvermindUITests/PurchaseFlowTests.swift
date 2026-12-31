@@ -4,7 +4,7 @@ import XCTest
 final class PurchaseFlowTests: XCTestCase {
     private var app: XCUIApplication!
 
-    private func start(manual: Bool = true, largeText: Bool = false) {
+    private func start(chat: Bool = false, largeText: Bool = false) {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchEnvironment["EVERMIND_UI_TEST_ID"] = UUID().uuidString
@@ -12,8 +12,20 @@ final class PurchaseFlowTests: XCTestCase {
         if largeText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         }
+        launch(chat: chat)
+    }
+
+    private func launch(chat: Bool = false) {
         app.launch()
-        if manual { tap(app.buttons["openLedger"]) }
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "Launch did not reach the foreground")
+        if chat { openMenuItem("conversations", label: "Conversations") }
+    }
+
+    private func openMenuItem(_ id: String, label: String) {
+        tap(app.buttons["daybookMenu"])
+        // Some system menu presentations expose the title alone.
+        let match = NSPredicate(format: "identifier == %@ OR label == %@", id, label)
+        tap(app.buttons.matching(match).firstMatch)
     }
 
     private func capture(_ name: String) {
@@ -29,18 +41,25 @@ final class PurchaseFlowTests: XCTestCase {
         element.tap()
     }
 
-    private func enter(_ item: String, _ price: String) {
+    private func enter(_ item: String, _ price: String?, quantity: String? = nil) {
+        tap(app.buttons["newExpense"])
         tap(app.textFields["itemInput"])
         app.textFields["itemInput"].typeText(item)
-        tap(app.textFields["amountInput"])
-        app.textFields["amountInput"].typeText(price)
+        if let price {
+            tap(app.textFields["amountInput"])
+            app.textFields["amountInput"].typeText(price)
+        }
+        if let quantity {
+            tap(app.textFields["quantityInput"])
+            app.textFields["quantityInput"].typeText(quantity)
+        }
         if app.buttons["finishTyping"].exists { app.buttons["finishTyping"].tap() }
         tap(app.buttons["addExpense"])
     }
 
-    private func checkTotal(_ expected: String, id: String = "todayAmount",
+    private func checkTotal(_ expected: String, id: String = "dayTotal",
                             file: StaticString = #filePath, line: UInt = #line) {
-        let total = app.staticTexts[id]
+        let total = id == "dayTotal" ? app.buttons[id] : app.staticTexts[id]
         let matches = NSPredicate(format: "exists == true AND label == %@", expected)
         let check = XCTNSPredicateExpectation(predicate: matches, object: total)
         XCTAssertEqual(XCTWaiter.wait(for: [check], timeout: 30), .completed,
@@ -70,32 +89,34 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["currencySuggestion"].waitForExistence(timeout: 25))
         capture("02 Currency choice")
         app.terminate()
-        app.launch()
-        tap(app.buttons["openLedger"])
+        launch()
         checkTotal("0")
         tap(app.buttons["resumeSave"])
         tap(app.buttons["currencySuggestion"])
-        checkTotal("4.00")
+        checkTotal("USD 4.00")
 
         enter("Tea", "2")
-        checkTotal("6.00")
+        checkTotal("USD 6.00")
         app.terminate()
-        app.launch()
-        tap(app.buttons["openLedger"])
-        checkTotal("6.00")
+        launch()
+        checkTotal("USD 6.00")
         capture("03 Saved expenses")
-        tap(app.buttons.matching(identifier: "editExpense").firstMatch)
+        tap(app.buttons["dayPurchase-Tea"])
         replaceAmount("3")
-        checkTotal("7.00")
-        tap(app.buttons.matching(identifier: "undoExpense").firstMatch)
-        tap(app.buttons["Undo expense"])
-        checkTotal("4.00")
+        checkTotal("USD 7.00")
+        tap(app.buttons["dayPurchase-Tea"])
+        tap(app.buttons["undoExpense"])
+        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Undo expense", "undoExpense")
+        tap(app.buttons.matching(confirm).firstMatch)
+        checkTotal("USD 4.00")
 
         app.terminate()
-        app.launch()
-        tap(app.buttons["openLedger"])
-        checkTotal("4.00")
-        XCTAssertEqual(app.buttons.matching(identifier: "undoExpense").count, 1)
+        launch()
+        checkTotal("USD 4.00")
+        XCTAssertTrue(app.buttons["dayPurchase-Oats"].waitForExistence(timeout: 25))
+        XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
+        let purchases = NSPredicate(format: "identifier BEGINSWITH %@", "dayPurchase-")
+        XCTAssertEqual(app.buttons.matching(purchases).count, 1)
     }
 
     func testFilterSpendingAndEditItsSource() {
@@ -103,15 +124,13 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("0")
         enter("Onions", "340")
         tap(app.buttons["currencySuggestion"])
-        checkTotal("340.00")
+        checkTotal("USD 340.00")
         enter("Carrots", "280")
-        checkTotal("620.00")
+        checkTotal("USD 620.00")
         enter("Flour", "280")
-        checkTotal("900.00")
+        checkTotal("USD 900.00")
 
-        let spending = app.buttons["showSpending"]
-        if !spending.isHittable { app.swipeDown() }
-        tap(spending)
+        openMenuItem("showSpending", label: "Filter spending")
         checkTotal("USD 900.00", id: "spending-USD")
         tap(app.segmentedControls.buttons["Today"])
         tap(app.buttons["chooseItems"])
@@ -191,8 +210,127 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertEqual(total.label, amount, file: file, line: line)
     }
 
+    func testDaybookFirstRunAndPendingManualPrice() {
+        start()
+        checkTotal("0")
+        XCTAssertTrue(app.staticTexts["daybookTitle"].exists)
+        XCTAssertTrue(app.buttons["newExpense"].exists)
+        XCTAssertTrue(app.buttons["askEvermind"].exists)
+        fillStarter("tryTea", expecting: "Choose currency for Tea 180")
+        XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
+        tap(app.buttons["sendMessage"])
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 180.00")
+        XCTAssertTrue(app.buttons["dayPurchase-Tea"].exists)
+
+        enter("Bread", nil, quantity: "1 pack")
+        XCTAssertTrue(app.buttons["price-Bread"].waitForExistence(timeout: 25))
+        checkTotal("USD 180.00")
+        capture("19 Daybook with one missing price")
+        app.terminate()
+        launch()
+        checkTotal("USD 180.00")
+        tap(app.buttons["pendingCount"])
+        priceBread()
+        XCTAssertTrue(app.staticTexts["All caught up."].waitForExistence(timeout: 25))
+        tap(app.buttons["backToDaybook"])
+        checkTotal("USD 280.00")
+        XCTAssertFalse(app.buttons["pendingCount"].exists)
+        tap(app.buttons["dayPurchase-Bread"])
+        checkTotal("USD 100.00 / pack", id: "entryRate")
+        XCTAssertEqual(app.textFields["quantityInput"].value as? String, "1 pack")
+    }
+
+    func testDiscardManualPendingKeepsSpendingAndHistoryClean() {
+        start()
+        enter("Tea", "180")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 180.00")
+        tap(app.buttons["dayPurchase-Tea"])
+        let save = app.buttons["applyEdit"]
+        XCTAssertTrue(save.waitForExistence(timeout: 25))
+        XCTAssertFalse(save.isEnabled)
+        tap(app.buttons["Close"])
+        enter("Rice", nil, quantity: "500 g")
+        let pending = app.buttons["price-Rice"]
+        XCTAssertTrue(pending.waitForExistence(timeout: 25))
+        pending.press(forDuration: 1.2)
+        tap(app.buttons["Discard pending entry"])
+        tap(app.buttons["Discard entry"])
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pending)
+        XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 15), .completed)
+        checkTotal("USD 180.00")
+        app.terminate()
+        launch()
+        checkTotal("USD 180.00")
+        XCTAssertFalse(app.buttons["price-Rice"].exists)
+    }
+
+    func testDaybookReviewAndAskLastPrice() {
+        start()
+        post("Bought 2L milk for 410 and bread for 150", expecting: "Review")
+        checkDraftTotal("560")
+        XCTAssertFalse(app.buttons["currencySuggestion"].exists)
+        tap(app.buttons["confirmDraft"])
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 560.00")
+        XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
+        XCTAssertTrue(app.buttons["dayPurchase-bread"].exists)
+        tap(app.buttons["askEvermind"])
+        fillStarter("askLast", expecting: "Check spending")
+        tap(app.buttons["sendMessage"])
+        checkTotal("USD 205.00 / L", id: "answerUnitPrice")
+        capture("20 Last price per litre")
+        tap(app.buttons["answerCompare"])
+        let quantity = app.textFields["offerQuantity"]
+        XCTAssertTrue(quantity.waitForExistence(timeout: 25))
+        XCTAssertEqual(quantity.value as? String, "2")
+        tap(app.buttons["Close without saving"])
+        tap(app.buttons["backToDaybook"])
+        checkTotal("USD 560.00")
+    }
+
+    func testPriceBookQuoteNeedsConfirmationAndKeepsBothPurchases() {
+        start()
+        enter("Milk", "410", quantity: "2 L")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 410.00")
+
+        post("Is 1.5 L of milk for 300 cheaper?", expecting: "Compare")
+        let cheaper = NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                  "priceVerdict", "USD 5 less per L")
+        let verdict = app.descendants(matching: .any).matching(cheaper).firstMatch
+        XCTAssertTrue(verdict.waitForExistence(timeout: 25))
+        capture("21 Compare a quote without recording it")
+        tap(app.buttons["Close without saving"])
+        checkTotal("USD 410.00")
+
+        openMenuItem("priceBook", label: "Price book")
+        tap(app.buttons["priceBookCompare"])
+        replaceAmount("1.5", in: app.textFields["offerQuantity"])
+        let price = app.textFields["offerAmount"]
+        tap(price)
+        price.typeText("300")
+        if app.buttons["Done"].exists { tap(app.buttons["Done"]) }
+        XCTAssertTrue(verdict.waitForExistence(timeout: 25))
+        tap(app.buttons["savePriceOffer"])
+        tap(app.buttons["Save purchase"])
+        let items = NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+                                "priceBookItem-", "200 / L")
+        tap(app.buttons.matching(items).firstMatch)
+        XCTAssertTrue(app.staticTexts["Price history · USD / L"].waitForExistence(timeout: 25))
+        for amount in ["USD 300.00 for 1.5 L", "USD 410.00 for 2 L"] {
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", amount)).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 25), "Missing price history row for \(amount)")
+        }
+        capture("22 Price history after confirming a purchase")
+        app.terminate()
+        launch()
+        checkTotal("USD 710.00")
+    }
+
     func testConversationDraftSurvivesRelaunchAndWaitsForConfirmation() {
-        start(manual: false)
+        start(chat: true)
         let message = "Bought milk for 220 and bread for 150"
         fillStarter("starterSentence", expecting: "Review")
         XCTAssertFalse(app.buttons["confirmDraft"].exists)
@@ -203,8 +341,7 @@ final class PurchaseFlowTests: XCTestCase {
         capture("14 Two expenses awaiting review")
 
         app.terminate()
-        app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 60), "Relaunch did not reach the foreground")
+        launch(chat: true)
         let pending = app.buttons["chatPendingCount"]
         XCTAssertTrue(pending.waitForExistence(timeout: 60), "Expected a pending draft after loading the ledger")
         XCTAssertTrue(pending.label.contains("1 pending"), pending.label)
@@ -231,7 +368,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testYogurtCorrectionSurvivesChatSwitchAndRelaunch() {
-        start(manual: false)
+        start(chat: true)
         post("Yogurt 150", expecting: "Choose currency")
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 150.00")
@@ -262,7 +399,7 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons.matching(match).firstMatch)
         answer("USD 150.00")
         app.terminate()
-        app.launch()
+        launch(chat: true)
         checkSpentToday("USD 180.00")
         answer("USD 150.00")
         tap(app.buttons["chatSource-Yogurt"])
@@ -284,7 +421,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testFullBreakdownUsesOnlyOriginalRevisions() {
-        start(manual: false)
+        start(chat: true)
         post("Tea 2, Milk 4, Coffee 3, Yogurt 1", expecting: "Choose currency")
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 10.00")
@@ -305,7 +442,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testStandalonePriceOnlyTargetsTheCurrentChat() {
-        start(manual: false)
+        start(chat: true)
         post("Bread ?", expecting: "Add price later")
         XCTAssertTrue(app.buttons["price-Bread"].waitForExistence(timeout: 15))
         tap(app.buttons["newChat"])
@@ -319,7 +456,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testOnDeviceSuggestionWaitsForConfirmationAndFirstCurrency() {
-        start(manual: false)
+        start(chat: true)
         let message = "Just spent 4.75 on a latte."
         post(message, expecting: "Review")
 
@@ -357,7 +494,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testEditOneDraftPriceAndUndoOneExpense() {
-        start(manual: false)
+        start(chat: true)
         post("Bought milk for 220 and bread for 150", expecting: "Review")
         tap(app.buttons["editDraft"])
         let firstAmount = app.textFields.matching(identifier: "reviewAmount").firstMatch
@@ -373,14 +510,14 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["Undo expense"])
         checkSpentToday("USD 200.00")
         app.terminate()
-        app.launch()
+        launch(chat: true)
         checkSpentToday("USD 200.00")
         XCTAssertTrue(app.buttons["saved-milk"].waitForExistence(timeout: 25))
         XCTAssertFalse(app.buttons["saved-bread"].exists)
     }
 
     func testCorrectedDraftStillSuggestsTypedCurrency() {
-        start(manual: false)
+        start(chat: true)
         post("bus pass 4 EUR", expecting: "Review")
         tap(app.buttons["editDraft"])
         replaceAmount("5", in: app.textFields["reviewAmount"])
@@ -393,7 +530,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testDismissDraftAndHoldAnotherPayersMessage() {
-        start(manual: false)
+        start(chat: true)
         post("I paid 8 for coffee", expecting: "Review")
         XCTAssertTrue(app.buttons["confirmDraft"].waitForExistence(timeout: 25))
         tap(app.buttons["dismissMessage"])
@@ -409,19 +546,23 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["chatPendingCount"].exists)
     }
 
-    private func supplyBreadPrice() {
+    private func priceBread() {
         tap(app.buttons["price-Bread"])
         let price = app.textFields["priceInput"]
         tap(price)
         price.typeText("100")
         if app.buttons["finishTyping"].exists { app.buttons["finishTyping"].tap() }
         tap(app.buttons["savePrice"])
+    }
+
+    private func supplyBreadPrice() {
+        priceBread()
         XCTAssertTrue(app.buttons["saved-Bread"].waitForExistence(timeout: 25))
         XCTAssertFalse(app.buttons["chatPendingCount"].exists)
     }
 
     func testWelcomeQuestionAndEmptyAnswer() {
-        start(manual: false)
+        start(chat: true)
         XCTAssertTrue(app.buttons["starterToday"].waitForExistence(timeout: 25))
         capture("10 Conversation welcome")
         fillStarter("starterToday", expecting: "Check spending")
@@ -444,7 +585,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testFollowUpsKeepItemAndPeriodWhenChangingMetric() {
-        start(manual: false)
+        start(chat: true)
         post("Coffee 3, Tea 2", expecting: "Choose currency")
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 5.00")
@@ -461,7 +602,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testCompareItemsShowsBothReadOnlySources() {
-        start(manual: false)
+        start(chat: true)
         post("Coffee 7, Tea 3", expecting: "Choose currency")
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 10.00")
@@ -485,7 +626,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testYesterdayQuestionIgnoresTodaysPayment() {
-        start(manual: false)
+        start(chat: true)
         post("Coffee 4", expecting: "Choose currency")
         tap(app.buttons["currencySuggestion"])
         checkSpentToday("USD 4.00")
@@ -499,7 +640,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testPendingPriceInEnglishAnswer() {
-        start(manual: false)
+        start(chat: true)
         fillStarter("starterMixed", expecting: "Choose currency")
         XCTAssertTrue(app.buttons["sendMessage"].label.contains("Bread"))
         tap(app.buttons["sendMessage"])
@@ -541,7 +682,7 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testLargeTextPurchaseStarter() {
-        start(manual: false, largeText: true)
+        start(chat: true, largeText: true)
         fillStarter("starterPurchase", expecting: "Coffee 4")
         capture("13 Purchase draft at Accessibility Large")
         tap(app.buttons["sendMessage"])
@@ -549,14 +690,14 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     func testInterruptedConversationAndBothAnswers() {
-        start(manual: false)
+        start(chat: true)
         post("Milk 200, Bread ?")
         tap(app.buttons["currencySuggestion"])
         XCTAssertTrue(app.buttons["saved-Milk"].waitForExistence(timeout: 25))
         XCTAssertTrue(app.buttons["price-Bread"].exists)
         capture("06 Milk saved and bread waiting")
         app.terminate()
-        app.launch()
+        launch(chat: true)
         XCTAssertTrue(app.buttons["price-Bread"].waitForExistence(timeout: 25))
         post("Tea 150", expecting: "Save Tea USD 150.00")
         XCTAssertTrue(app.buttons["saved-Tea"].waitForExistence(timeout: 25))

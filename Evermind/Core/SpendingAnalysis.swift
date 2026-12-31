@@ -5,6 +5,12 @@ extension SpendingQuery {
     /// each currency and retain ties, without inventing an exchange rate.
     func contributions(_ matches: [Purchase]) -> [Purchase] {
         switch metric {
+        case .unitPrice:
+            guard let newest = matches.first(where: { $0.unitPrice != nil }),
+                  let rate = newest.unitPrice else { return [] }
+            return Array(matches.lazy.filter {
+                $0.currency == newest.currency && $0.unitPrice?.per == rate.per
+            }.prefix(2))
         case .latest: return Array(matches.prefix(1))
         case .first: return Array(matches.suffix(1))
         case .largest, .smallest:
@@ -38,7 +44,7 @@ extension SpendingReport {
             var result = [LedgerCurrency: Int64]()
             for purchase in purchases { result[purchase.currency] = purchase.amountMinor }
             return result
-        case .count, .exists, .clarify: return [:]
+        case .count, .exists, .clarify, .unitPrice: return [:]
         default: return totals
         }
     }

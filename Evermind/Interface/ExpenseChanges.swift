@@ -46,7 +46,7 @@ struct ExpenseChanges: View {
     var body: some View {
         let edits = ExpenseEdits(current, history: history)
         let date = edits.previousDay.map { dayLabel($0, today: "") }
-        let details = [edits.previousItem, date].compactMap { $0 }
+        let details = [edits.previousItem, edits.previousQuantity, date].compactMap { $0 }
         if !details.isEmpty {
             Text(verbatim: "Previously " + details.joined(separator: " · "))
                 .font(.subheadline)

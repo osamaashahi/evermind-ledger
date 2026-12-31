@@ -8,6 +8,8 @@ struct ChatAnswer: View {
     let query: SpendingQuery
     let answerReady: () -> Void
     @State private var result: Result<SpendingReport?, Error>?
+    @State private var comparing: Purchase?
+    @State private var priceHistory: Purchase?
     @State private var inspecting: Purchase?
     private struct LiveScope: Identifiable {
         let id = UUID()
@@ -57,6 +59,12 @@ struct ChatAnswer: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .sheet(item: $comparing) { reference in
+                ComparePrice(ledger: ledger, purchase: reference)
+            }
+            .sheet(item: $priceHistory) { reference in
+                PriceHistory(ledger: ledger, purchase: reference)
+            }
             .sheet(item: $exploring) { scope in
                 SpendingSheet(ledger: ledger, filter: scope.filter).modifier(PrivacyCover())
             }
@@ -112,6 +120,36 @@ struct ChatAnswer: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
+        if query.metric == .latest || query.metric == .unitPrice, let purchase = report.purchases.first,
+           let rate = purchase.unitPrice, let quantity = purchase.quantity {
+            Text(verbatim: rate.label).font(.title.weight(.semibold)).monospacedDigit()
+                .accessibilityIdentifier("answerUnitPrice")
+            Text(verbatim: purchase.price + " for " + localizedQuantity(quantity))
+                .font(.subheadline).foregroundStyle(.secondary)
+            if query.metric == .unitPrice {
+                if let prior = report.purchases.dropFirst().first, let old = prior.unitPrice,
+                   let difference = rate.difference(from: old) {
+                    let previous = dayLabel(prior.paidDay, today: "")
+                    let change = difference == 0 ? "Same unit price" :
+                        "\(rate.currency.code) \(rate.formatted(difference.magnitude)) \(difference > 0 ? "more" : "less") per \(rate.per)"
+                    Text(verbatim: "\(change) compared with \(previous) (\(old.label)).")
+                        .font(.subheadline)
+                } else {
+                    Text("Only one measured purchase in this unit and currency.").font(.footnote)
+                }
+            }
+            if ledger.snapshot?.purchases.contains(purchase) == true {
+                HStack(spacing: 12) {
+                    Button("Compare a price") { comparing = purchase }
+                        .buttonStyle(.bordered).accessibilityIdentifier("answerCompare")
+                    Button("Price history") { priceHistory = purchase }
+                        .frame(minHeight: 44)
+                }.font(.subheadline.weight(.medium))
+            } else {
+                Text("This expense has since changed. Ask again to check the latest price.")
+                    .foregroundStyle(.secondary).font(.footnote)
+            }
+        }
         if !report.isComplete {
             SpendingGaps(report: report, inChat: true)
                 .font(.footnote)
@@ -142,7 +180,7 @@ struct ChatAnswer: View {
     }
 
     private func contribution(_ purchase: Purchase, showDay: Bool) -> some View {
-        let title = Text(verbatim: purchase.item)
+        let title = Text(verbatim: [purchase.item, purchase.quantity].compactMap { $0 }.joined(separator: " · "))
         let price = Text(verbatim: purchase.price).fontWeight(.medium).monospacedDigit()
         return Button {
             inspecting = purchase
@@ -236,6 +274,9 @@ private struct AnswerSummary: View {
             Text(count == 0 ? "I found no confirmed matches." : "I found \(matches).")
                 .font(.headline)
                 .accessibilityIdentifier("chatExists")
+        } else if metric == .unitPrice {
+            Text(count == 0 ? "No measured purchase found. Include a quantity like 2 L when you log an item."
+                 : "Latest measured price").font(.headline)
         } else if count == 0 {
             Text(report.isComplete ? "No recorded expenses for this period." : "No confirmed expenses yet.")
                 .accessibilityIdentifier("chatEmpty")
