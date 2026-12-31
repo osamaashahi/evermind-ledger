@@ -1,0 +1,36 @@
+s01	Add up what I paid for apples yesterday.	total	apples	yesterday	-	-
+s02	What did breakfast cost at the airport?	clarify	-	-	-	-
+s03	How much did I spend on milk powder this week in total?	total	milk powder	thisWeek	-	-
+s04	Count all the times I paid for parking last month.	count	parking	lastMonth	-	-
+s05	Did I spend anything on bus or train tickets in cash?	clarify	-	-	-	-
+s06	Show my payments for bus and train together this month.	list	bus,train	thisMonth	-	-
+s07	What was the average amount I paid for lunch last week?	average	lunch	lastWeek	-	-
+s08	When did I first buy yogurt this year?	first	yogurt	thisYear	-	-
+s09	How much was my priciest dinner last month?	largest	dinner	lastMonth	-	-
+s10	Which one was cheapest yesterday?	clarify	-	-	-	-
+s11	Can you tell me the total for tea plus coffee for the last 7 days?	total	tea,coffee	last7	-	-
+s12	How much of my rent did Maya cover this year?	clarify	-	-	-	-
+s13	Did I buy any eggs at all this week?	exists	eggs	thisWeek	-	-
+s14	What did I last pay for milk powder?	latest	milk powder	*	-	-
+s15	What was the smallest amount spent on bread this month?	smallest	bread	thisMonth	-	-
+s16	Compare my total spending yesterday with today.	compare	*	yesterday	*	today
+s17	How much in total went on fuel this month?	total	fuel	thisMonth	-	-
+s18	How much do you think I will spend on fuel tomorrow?	clarify	-	-	-	-
+s19	Show just my coffee payments from yesterday.	list	coffee	yesterday	-	-
+s20	How many times have I bought apples so far this month?	count	apples	thisMonth	-	-
+s21	How much was that again for tea?	clarify	-	-	-	-
+s22	When did I most recently pay for parking?	latest	parking	*	-	-
+s23	How much did I spend in total this week across everything?	total	*	thisWeek	-	-
+s24	Was there any spending on lunch yesterday?	exists	lunch	yesterday	-	-
+s25	Compare tea and coffee totals for this month.	compare	tea	thisMonth	coffee	thisMonth
+s26	Which days did I forget to log my lunch?	clarify	-	-	-	-
+s27	List every payment I have made for rent.	list	rent	*	-	-
+s28	What is the average amount of a train payment this year?	average	train	thisYear	-	-
+s29	How much for eggs and bread combined today?	total	eggs,bread	today	-	-
+s30	How much interest did I pay on my credit card?	clarify	-	-	-	-
+s31	Which coffee payment was the biggest this week?	largest	coffee	thisWeek	-	-
+s32	How much did I spend on it last month please?	clarify	-	-	-	-
+s33	Count the payments for dinner and lunch last week.	count	dinner,lunch	lastWeek	-	-
+s34	Did I ever record buying milk powder?	exists	milk powder	*	-	-
+s35	What is my total spending on bus this year so far?	total	bus	thisYear	-	-
+s36	How much was left in my budget after last week?	clarify	-	-	-	-

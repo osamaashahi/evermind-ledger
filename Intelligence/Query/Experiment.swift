@@ -15,6 +15,8 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "standalone-fit": try StandaloneQuery.fit()
+        case "standalone-score": try StandaloneQuery.score()
         case "q5-check":
             try CorrectionQuery(weights).checkCorrections()
         case "q5-export":
