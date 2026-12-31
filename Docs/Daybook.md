@@ -10,7 +10,7 @@ The app bundles its illustrations and typefaces. Journal headings and amounts us
 
 ## Run the source project
 
-The iPhone display name is Sumrise. The Xcode project, scheme, QA bundle identifier and storage keys keep their original names so an update can open existing test journals. The existing app icon is temporary.
+On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream receipt and two green pockets. The Xcode project, scheme, QA bundle identifier and storage keys keep their original names so an update can open existing test journals.
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
