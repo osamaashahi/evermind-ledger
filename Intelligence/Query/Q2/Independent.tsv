@@ -1,0 +1,180 @@
+iq01	Can you pull up my total spend on takeout yesterday?	total	takeout	yesterday	-	-
+iq01	Let's see the individual payments behind that.	list	takeout	yesterday	-	-
+iq01	How about just the biggest one?	largest	takeout	yesterday	-	-
+iq02	Have I paid for dog food yet this month?	exists	dog food	thisMonth	-	-
+iq02	And how many times last month?	count	dog food	lastMonth	-	-
+iq02	How many of those were at the pet shop on Oak Street?	clarify	-	-	-	-
+iq03	What did heating cost me this year so far?	total	heating	thisYear	-	-
+iq03	Put that next to tuition for the same period.	compare	heating	thisYear	tuition	thisYear
+iq03	Now compare the two for just this month.	compare	heating	thisMonth	tuition	thisMonth
+iq04	I'm trying to find my last car wash payment.	latest	car wash	*	-	-
+iq04	What was the first one this year?	first	car wash	thisYear	-	-
+iq04	Did I use my debit card for it?	clarify	-	-	-	-
+iq05	List all my expenses for the last seven days.	list	*	last7	-	-
+iq05	Narrow that to bread rolls and pasta.	list	bread rolls,pasta	last7	-	-
+iq05	What's the total without the pasta?	total	bread rolls	last7	-	-
+iq06	How much do I pay on average for a smoothie transaction?	average	smoothie	*	-	-
+iq06	Same question but for dessert instead.	average	dessert	*	-	-
+iq06	What's the lowest I've ever paid for dessert?	smallest	dessert	*	-	-
+iq07	Show my first taxi fare expense this week.	first	taxi fare	thisWeek	-	-
+iq07	What about the most recent one?	latest	taxi fare	thisWeek	-	-
+iq07	Where did that ride start?	clarify	-	-	-	-
+iq08	Any shampoo purchases in the past 7 days?	exists	shampoo	last7	-	-
+iq08	What about laundry service?	exists	laundry service	last7	-	-
+iq08	How much on those two combined over the same seven days?	total	shampoo,laundry service	last7	-	-
+iq09	How many payments for phone credit have I recorded so far this year?	count	phone credit	thisYear	-	-
+iq09	What did those average out to per payment?	average	phone credit	thisYear	-	-
+iq09	Can you work out my average per month instead?	clarify	-	-	-	-
+iq10	Which did I spend more on last week, taxi fare or train pass?	compare	taxi fare	lastWeek	train pass	lastWeek
+iq10	And for this week?	compare	taxi fare	thisWeek	train pass	thisWeek
+iq10	Just show me the train pass payments for this week.	list	train pass	thisWeek	-	-
+iq11	What's the damage today in total?	total	*	today	-	-
+iq11	And yesterday?	total	*	yesterday	-	-
+iq11	How much was the smallest payment that day?	smallest	*	yesterday	-	-
+iq12	Can I see every payment for magazines this month?	list	magazines	thisMonth	-	-
+iq12	Go back to last month instead.	list	magazines	lastMonth	-	-
+iq12	Just the ones that were gifts.	clarify	-	-	-	-
+iq13	Have I ever bought bread rolls?	exists	bread rolls	*	-	-
+iq13	When was the first time?	first	bread rolls	*	-	-
+iq13	And the last time I bought them?	latest	bread rolls	*	-	-
+iq14	Any spending on tuition this year?	exists	tuition	thisYear	-	-
+iq14	Could you add up the payments?	total	tuition	thisYear	-	-
+iq14	How much of that was reimbursed by work?	clarify	-	-	-	-
+iq15	What was my priciest takeout order this month?	largest	takeout	thisMonth	-	-
+iq15	Find the cheapest one too.	smallest	takeout	thisMonth	-	-
+iq15	Now the cheapest from last month.	smallest	takeout	lastMonth	-	-
+iq16	Compare all my spending today against yesterday.	compare	*	today	*	yesterday
+iq16	Run that for dog food alone.	compare	dog food	today	dog food	yesterday
+iq16	Make it shampoo instead of dog food.	compare	shampoo	today	shampoo	yesterday
+iq17	Count my payments for laundry service this week.	count	laundry service	thisWeek	-	-
+iq17	Include car wash too.	count	laundry service,car wash	thisWeek	-	-
+iq17	Which of those were paid in cash?	clarify	-	-	-	-
+iq18	How much did I pay for pasta and dessert last month altogether?	total	pasta,dessert	lastMonth	-	-
+iq18	Actually, throw in bread rolls as well.	total	pasta,dessert,bread rolls	lastMonth	-	-
+iq18	Split that out into a list of payments please.	list	pasta,dessert,bread rolls	lastMonth	-	-
+iq19	What was the biggest single expense I had yesterday?	largest	*	yesterday	-	-
+iq19	What about over the last seven days?	largest	*	last7	-	-
+iq19	Show me the top three ranked by price.	clarify	-	-	-	-
+iq20	Remind me what my last payment for heating was.	latest	heating	*	-	-
+iq20	Can I get a full history of those payments?	list	heating	*	-	-
+iq20	How many payments is that in all?	count	heating	*	-	-
+iq21	Any money go toward phone credit last week?	exists	phone credit	lastWeek	-	-
+iq21	If so, what's the total?	total	phone credit	lastWeek	-	-
+iq21	How does that stack up against this week?	compare	phone credit	lastWeek	phone credit	thisWeek
+iq22	What did I spend on a train pass this month in total?	total	train pass	thisMonth	-	-
+iq22	And for the whole year to date?	total	train pass	thisYear	-	-
+iq22	How much would that be in a different currency?	clarify	-	-	-	-
+iq23	How often did I pay for takeout in the last 7 days?	count	takeout	last7	-	-
+iq23	Can I get the average per order for that stretch?	average	takeout	last7	-	-
+iq23	Do the same for a smoothie purchase.	average	smoothie	last7	-	-
+iq24	How much was my first expense today?	first	*	today	-	-
+iq24	Show everything I've paid for today, please.	list	*	today	-	-
+iq24	Which of those did I pay for before 10 in the morning?	clarify	-	-	-	-
+iq25	What was my cheapest car wash of all time?	smallest	car wash	*	-	-
+iq25	And my most expensive?	largest	car wash	*	-	-
+iq25	What does a car wash cost me on average across all my entries?	average	car wash	*	-	-
+iq26	List my expenses for dog food and shampoo this year.	list	dog food,shampoo	thisYear	-	-
+iq26	Only the dog food, please.	list	dog food	thisYear	-	-
+iq26	Which of those payments came first?	first	dog food	thisYear	-	-
+iq27	Let's compare this month's takeout spending to last month's.	compare	takeout	thisMonth	takeout	lastMonth
+iq27	Can we compare those months for dessert too, on its own?	compare	dessert	thisMonth	dessert	lastMonth
+iq27	What was the percentage change?	clarify	-	-	-	-
+iq28	Did I buy magazines yesterday?	exists	magazines	yesterday	-	-
+iq28	And today, any luck?	exists	magazines	today	-	-
+iq28	Give me a count for this week so far.	count	magazines	thisWeek	-	-
+iq29	What's my average payment for taxi fare this week?	average	taxi fare	thisWeek	-	-
+iq29	What did the cheapest ride cost in that time?	smallest	taxi fare	thisWeek	-	-
+iq29	How much was it per mile?	clarify	-	-	-	-
+iq30	Show the most recent tuition payment I made this year.	latest	tuition	thisYear	-	-
+iq30	Bring up the earliest one from the same year.	first	tuition	thisYear	-	-
+iq30	Earliest tuition payment I've ever made?	first	tuition	*	-	-
+iq31	Count everything I spent money on today, one per payment.	count	*	today	-	-
+iq31	Now give me the amount I spent in total.	total	*	today	-	-
+iq31	Just for pasta, actually.	total	pasta	today	-	-
+iq32	What's the total for bread rolls so far this week?	total	bread rolls	thisWeek	-	-
+iq32	Was there a payment for those yesterday?	exists	bread rolls	yesterday	-	-
+iq32	How many individual rolls did I get?	clarify	-	-	-	-
+iq33	What were my payments for heating last month? A list would help.	list	heating	lastMonth	-	-
+iq33	Add tuition to the list.	list	heating,tuition	lastMonth	-	-
+iq33	Which payment was the largest of the bunch?	largest	heating,tuition	lastMonth	-	-
+iq34	What was my last recorded expense this week?	latest	*	thisWeek	-	-
+iq34	And the last one last week?	latest	*	lastWeek	-	-
+iq34	Was my sister the one who paid for that?	clarify	-	-	-	-
+iq35	Can you compare my total for laundry service with my total for car wash across all dates?	compare	laundry service	*	car wash	*
+iq35	Same comparison, last month only.	compare	laundry service	lastMonth	car wash	lastMonth
+iq35	Add both totals together for that month.	total	laundry service,car wash	lastMonth	-	-
+iq36	Find the highest payment I've logged for phone credit.	largest	phone credit	*	-	-
+iq36	What about the lowest one this year?	smallest	phone credit	thisYear	-	-
+iq36	What's the average across all phone credit payments this year?	average	phone credit	thisYear	-	-
+iq37	Show me each takeout transaction for this week.	list	takeout	thisWeek	-	-
+iq37	Yesterday only.	list	takeout	yesterday	-	-
+iq37	Can you show just the delivery fees from those?	clarify	-	-	-	-
+iq38	How much have I spent in the past seven days, all told?	total	*	last7	-	-
+iq38	Count those payments for me.	count	*	last7	-	-
+iq38	How many were for shampoo or dog food?	count	shampoo,dog food	last7	-	-
+iq39	Any expenses for a smoothie today?	exists	smoothie	today	-	-
+iq39	Show me the most recent one this month.	latest	smoothie	thisMonth	-	-
+iq39	What flavor was that?	clarify	-	-	-	-
+iq40	When did I last pay for laundry service?	latest	laundry service	*	-	-
+iq40	How many times did I pay for it last month?	count	laundry service	lastMonth	-	-
+iq40	Was there any spending on it the following month, this month?	exists	laundry service	thisMonth	-	-
+iq41	I'd like the average value of all my payments last week.	average	*	lastWeek	-	-
+iq41	Just the payments for a train pass.	average	train pass	lastWeek	-	-
+iq41	And this week for the same thing?	average	train pass	thisWeek	-	-
+iq42	How much have I put into tuition this month?	total	tuition	thisMonth	-	-
+iq42	What's my biggest individual tuition payment so far this year?	largest	tuition	thisYear	-	-
+iq42	Was any of that amount a late fee?	clarify	-	-	-	-
+iq43	Find my earliest payment for pasta in the last 7 days.	first	pasta	last7	-	-
+iq43	And how much was my latest one in those seven days?	latest	pasta	last7	-	-
+iq43	List all of them in that window.	list	pasta	last7	-	-
+iq44	Which cost me more in total today, dessert or bread rolls?	compare	dessert	today	bread rolls	today
+iq44	How did those totals compare yesterday?	compare	dessert	yesterday	bread rolls	yesterday
+iq44	What was my total yesterday for gluten-free items only?	clarify	-	-	-	-
+iq45	How many car wash payments did I make in total last month?	count	car wash	lastMonth	-	-
+iq45	Have I made any this month?	exists	car wash	thisMonth	-	-
+iq45	When was the first this month?	first	car wash	thisMonth	-	-
+iq46	What's the smallest payment on my ledger for this year?	smallest	*	thisYear	-	-
+iq46	Now only look at the smallest for this month.	smallest	*	thisMonth	-	-
+iq46	Which of my payments was highest this month?	largest	*	thisMonth	-	-
+iq47	Did anything go on heating last month?	exists	heating	lastMonth	-	-
+iq47	How much did that come to overall last month?	total	heating	lastMonth	-	-
+iq47	Can you deduct my roommate's share?	clarify	-	-	-	-
+iq48	Show every taxi fare payment I made today.	list	taxi fare	today	-	-
+iq48	Add train pass payments to that list too.	list	taxi fare,train pass	today	-	-
+iq48	What's the combined total for the two today?	total	taxi fare,train pass	today	-	-
+iq49	What did I spend per payment on average for magazines last month?	average	magazines	lastMonth	-	-
+iq49	What was the largest payment then?	largest	magazines	lastMonth	-	-
+iq49	Which title did I buy that time?	clarify	-	-	-	-
+iq50	Compare my total this week to last week for shampoo.	compare	shampoo	thisWeek	shampoo	lastWeek
+iq50	Now use phone credit for that comparison.	compare	phone credit	thisWeek	phone credit	lastWeek
+iq50	Give me the individual phone credit payments for last week only.	list	phone credit	lastWeek	-	-
+iq51	How much did I spend on dog food yesterday in total?	total	dog food	yesterday	-	-
+iq51	Do I have any dog food spending today?	exists	dog food	today	-	-
+iq51	How about this month as a whole so far?	exists	dog food	thisMonth	-	-
+iq52	How much was my earliest takeout payment this year?	first	takeout	thisYear	-	-
+iq52	Find my most expensive takeout payment so far this year too.	largest	takeout	thisYear	-	-
+iq52	Was it over my usual takeout budget?	clarify	-	-	-	-
+iq53	What was the most recent payment I made for a smoothie yesterday?	latest	smoothie	yesterday	-	-
+iq53	Check today instead.	latest	smoothie	today	-	-
+iq53	Count all of today's smoothie payments.	count	smoothie	today	-	-
+iq54	Can you pull up a list of this week's expenses for laundry service?	list	laundry service	thisWeek	-	-
+iq54	What's the smallest transaction on that list?	smallest	laundry service	thisWeek	-	-
+iq54	How many loads of laundry was that for?	clarify	-	-	-	-
+iq55	What have I paid in total for pasta, bread rolls and dessert this week?	total	pasta,bread rolls,dessert	thisWeek	-	-
+iq55	Leave out dessert.	total	pasta,bread rolls	thisWeek	-	-
+iq55	Compare what's left to what I spent on the same two last week.	compare	pasta,bread rolls	thisWeek	pasta,bread rolls	lastWeek
+iq56	When was the first time I bought a train pass?	first	train pass	*	-	-
+iq56	Do I have any train pass purchases this year?	exists	train pass	thisYear	-	-
+iq56	Show me each one this year.	list	train pass	thisYear	-	-
+iq57	How many times have I bought shampoo this month?	count	shampoo	thisMonth	-	-
+iq57	What's the average amount of those payments?	average	shampoo	thisMonth	-	-
+iq57	And the median?	clarify	-	-	-	-
+iq58	Add up taxi fare and phone credit for the last seven days.	total	taxi fare,phone credit	last7	-	-
+iq58	I meant only phone credit.	total	phone credit	last7	-	-
+iq58	Show me the biggest single payment in that period for it.	largest	phone credit	last7	-	-
+iq59	What does dessert cost me per transaction on average this year?	average	dessert	thisYear	-	-
+iq59	What was the least I paid for it this year in one go?	smallest	dessert	thisYear	-	-
+iq59	Do you know which restaurant that was at?	clarify	-	-	-	-
+iq60	Compare everything I spent this month with everything I spent last month.	compare	*	thisMonth	*	lastMonth
+iq60	Limit both months to car wash expenses.	compare	car wash	thisMonth	car wash	lastMonth
+iq60	Did I spend anything on a car wash today?	exists	car wash	today	-	-
