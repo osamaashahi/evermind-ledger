@@ -139,6 +139,30 @@ final class ConversationalRetrievalTests: XCTestCase {
         }
     }
 
+    func testStandaloneQuestionsPreserveNamesAndRequestedOperation() {
+        func check(_ text: String, _ expected: SpendingQuery) {
+            XCTAssertEqual(ConversationParser.route(input(text), known: ["milk powder", "disney plus", "online classes"], previous: nil),
+                           .query(expected), text)
+        }
+        check("Show my payments for bus and train together this month.",
+              .init(items: .named(["bus", "train"]), from: "2026-06-01", until: "2026-06-19", metric: .list))
+        check("How much did I spend on tea plus coffee?", .init(items: .named(["tea", "coffee"])))
+        check("How much did I spend on online classes?", .init(items: .named(["online classes"])))
+        check("How much did I spend on disney plus?", .init(items: .named(["disney plus"])))
+        check("How much did I spend in total this week across everything?",
+              .init(items: .all, from: "2026-06-15", until: "2026-06-19"))
+        check("Compare tea and coffee totals for this month.",
+              .init(items: .named(["tea"]), from: "2026-06-01", until: "2026-06-19", metric: .compare,
+                    against: .init(items: .named(["coffee"]), from: "2026-06-01", until: "2026-06-19")))
+        check("Did I ever record buying milk powder?", .init(items: .named(["milk powder"]), metric: .exists))
+        check("What was my most recent payment for coffee?", .init(items: .named(["coffee"]), metric: .latest))
+        for phrase in ["How much did I spend recently?", "What have I paid for coffee lately?",
+                       "Did I buy a charger online this month?", "Show tea and coffee separately",
+                       "How much for tea plus?", "How much for tea plus plus coffee?"] {
+            check(phrase, .clarification)
+        }
+    }
+
     func testCalendarSpansAndExplicitAllTimeDoNotLeakBetweenOperands() {
         let today = SpendingQuery(items: .named(["tea"]), from: day, until: "2026-06-19")
         let all = SpendingQuery(items: .named(["coffee"]))

@@ -349,6 +349,9 @@ private extension SpendingLanguage {
         if has(["count", "many", "often", "number", "frequently"]) { operations.insert(.count) }
         if has(["average", "avg", "mean"]) && !phrase.contains(" i mean ") { operations.insert(.average) }
         if has(["first", "earliest", "oldest", "initial"]) { operations.insert(.first) }
+        // A vague date does not identify the latest individual purchase.
+        if has(["recent", "recently"]) && !phrase.contains(" most recent ") &&
+            !phrase.contains(" most recently ") { return nil }
         if has(["last", "latest", "recent", "recently", "newest"]) { operations.insert(.latest) }
         if has(["low"]) { operations.insert(.smallest) }
         if has(["high"]) { operations.insert(.largest) }
@@ -365,6 +368,8 @@ private extension SpendingLanguage {
                 || phrase.contains(" do i have ") {
             return Action(value: .exists)
         }
+        if has(["show", "display", "see"]) && has(["payments", "purchases", "entries", "transactions"]) &&
+            !has(["total", "sum", "much", "amount", "combined"]) { return Action(value: .list) }
         if has(["add"]) && has(["up"]) { return Action(value: .total) }
         if has(["total", "sum", "much", "altogether", "combined", "together", "spending", "cost",
                 "come", "came", "went", "amount"]) && !has(["history", "list", "each", "every"]) {
@@ -438,6 +443,8 @@ private extension SpendingLanguage {
         let include = set.contains("include") || (set.contains("add") && !set.contains("up"))
             || set.contains("if") && set.contains("count") && !set.isDisjoint(with: ["also", "too"])
         let explicitLabel = keys.first == "only" && (phrase.contains(" i logged as ") || phrase.contains(" i recorded as "))
+        // Unsupported filters are only safe when part of a confirmed name.
+        guard set.isDisjoint(with: ["lately", "separately", "online", "offline"]) else { return nil }
         if set.contains("if") && !include && !comparing { return nil }
         // Counts are of purchases. A quantity, yield or unit count cannot
         // be inferred from the number of matching payments.
@@ -474,7 +481,9 @@ private extension SpendingLanguage {
             case "go": return phrase.contains(" in one go ")
             case "so", "far": return phrase.contains(" so far ")
             case "want", "need": return index == 0 || phrase.contains(" i ")
-            case "across": return !set.isDisjoint(with: ["all", "those", "these", "two"])
+            case "across": return !set.isDisjoint(with: ["all", "those", "these", "two", "everything"])
+            case "totals": return comparing
+            case "buying": return index > 0 && ["record", "logged", "log"].contains(keys[index - 1])
             case "over": return !set.isDisjoint(with: ["same", "that", "those"])
             case "during": return set.contains("those")
             case "price": return ranking || metric == .average
@@ -498,7 +507,14 @@ private extension SpendingLanguage {
             separated = false
         }
         for (index, key) in keys.enumerated() {
-            if key == "and" || key == "," || key == "or" {
+            // A confirmed compound name such as "Disney Plus" was already
+            // protected by labelAwareKeys. Otherwise require both operands.
+            if key == "plus" {
+                guard !label.isEmpty, index + 1 < keys.count,
+                      !syntax(keys[index + 1], at: index + 1),
+                      !["plus", "and", ",", "or"].contains(keys[index + 1]) else { return nil }
+            }
+            if key == "and" || key == "," || key == "or" || key == "plus" {
                 finish()
                 separated = true
                 continue
