@@ -1,0 +1,29 @@
+{
+  "Novel": {
+    "sha256": "7c32c2b2bc0624dc1088142db002bb589ce3f717b71cdce460e6ae7fa0ae9e7b",
+    "shared_with_earlier_tests": 0,
+    "shared_with_prior_training": 0,
+    "shared_with_prior_tuning": 0
+  },
+  "Public": {
+    "sha256": "bea7293226b91bd1aa09724f8e0146026676d7abdd7d84a9477f4175a4342ffb",
+    "shared_with_earlier_tests": 0,
+    "shared_with_prior_training": 0,
+    "shared_with_prior_tuning": 0
+  },
+  "fresh_training": 240,
+  "fresh_validation": 55,
+  "generated_turns": 1700,
+  "train": {
+    "dialogues": 2617,
+    "distinct": 4260,
+    "sha256": "8e294f8102f51b384c5de59ca1a1827853400547d158e52e76afa3c196a06c12",
+    "turns": 6518
+  },
+  "validation": {
+    "dialogues": 132,
+    "distinct": 329,
+    "sha256": "c44edc038a0f1619fa5fb46664303227a6aace85e74776ac2216776b007b2ce2",
+    "turns": 371
+  }
+}
