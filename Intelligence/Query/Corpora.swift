@@ -15,7 +15,7 @@ struct Turn {
 }
 
 enum Corpus: String {
-    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent
+    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent, Novel, Public
 
     static let benchmarks: [Corpus] = [.Development, .Holdout, .Fresh, .Unfamiliar, .Legacy, .Locked, .Blind]
     static let currency = LedgerCurrency(code: "USD", scale: 2)
@@ -25,6 +25,13 @@ enum Corpus: String {
     var labels: [String] {
         switch self {
         case .Legacy: return ["coffee", "tea", "eggs", "milk"]
+        case .Novel:
+            return ["dog treats", "petrol", "groceries", "electric bill", "matches", "socks", "pizza", "gym pass",
+                    "cleaning", "bus ticket", "ferry", "camera", "eye drops", "flowers", "tea bags"]
+        case .Public:
+            return ["lunches", "movies", "shoes", "rent", "groceries", "eating out", "car repairs", "gas",
+                    "car insurance", "grocery shopping", "dining out", "lunch", "utilities", "gear", "furniture",
+                    "petrol", "food", "going out to eat", "clothes", "bills", "coffee", "tires", "booze", "fast food", "beer"]
         case .Independent:
             return ["taxi fare", "dog food", "bread rolls", "heating", "phone credit", "car wash", "magazines",
                     "shampoo", "pasta", "laundry service", "dessert", "train pass", "takeout", "smoothie", "tuition"]
@@ -43,6 +50,7 @@ enum Corpus: String {
     var path: String {
         switch self {
         case .train, .validation: return "\(output)/\(rawValue).tsv"
+        case .Public, .Novel: return "\(root)/Q3/\(rawValue).tsv"
         case .Independent: return "\(root)/Q2/Independent.tsv"
         case .Legacy, .Blind: return "\(root)/\(rawValue).tsv"
         default: return "EvermindTests/IntentResearch/Assets/Retrieval\(rawValue).tsv"
@@ -63,7 +71,13 @@ enum Corpus: String {
         case "thisYear": bounds = .init(start: "2026-01-01", end: "2026-06-19")
         case "last7": bounds = .init(start: "2026-06-12", end: "2026-06-19")
         case "lastFriday" where self == .Legacy: bounds = .init(start: "2026-01-30", end: "2026-01-31")
-        default: throw LabError.invalid("Unknown fixture period \(period)")
+        default:
+            let components = period.components(separatedBy: "..")
+            guard self == .Public, components.count == 2, components[0] < components[1],
+                  components.allSatisfy({ PurchaseDay.date($0, zone: .gmt) != nil }) else {
+                throw LabError.invalid("Unknown fixture period \(period)")
+            }
+            bounds = .init(start: components[0], end: components[1])
         }
         let names = items == "*" ? [] : items.components(separatedBy: ",")
         guard self == .Legacy || names.allSatisfy(labels.contains) else {

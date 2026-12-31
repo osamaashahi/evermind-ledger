@@ -1,0 +1,180 @@
+n01	how much have i put into groceries so far this month?	total	groceries	thisMonth	-	-
+n01	Show me the entries that got you that figure.	list	groceries	thisMonth	-	-
+n01	Of those which was the cheapest?	smallest	groceries	thisMonth	-	-
+n02	I could swear I already paid the electric bill this month. Did I?	exists	electric bill	thisMonth	-	-
+n02	Can you pull up the most recent electric bill payment instead, any date?	latest	electric bill	*	-	-
+n02	Did that leave my checking account or my credit card?	clarify	-	-	-	-
+n03	Fetch my bus ticket payments for the week before this one	list	bus ticket	lastWeek	-	-
+n03	And if you include ferry as well, what's the total for that week?	total	bus ticket,ferry	lastWeek	-	-
+n03	how does that compare to those same two this week?	compare	bus ticket,ferry	lastWeek	bus ticket,ferry	thisWeek
+n04	Petrol yesterday, what did I pay in all?	total	petrol	yesterday	-	-
+n04	was there more than one? How many charges?	count	petrol	yesterday	-	-
+n04	Repeat that count for today	count	petrol	today	-	-
+n05	Did I get any flowers today	exists	flowers	today	-	-
+n05	what about yesterday, any then?	exists	flowers	yesterday	-	-
+n05	How many stems altogether yesterday?	clarify	-	-	-	-
+n06	What did a pizza payment average out to this year?	average	pizza	thisYear	-	-
+n06	Just in May 2026 please	average	pizza	lastMonth	-	-
+n06	Actually let me see May's biggest pizza purchase	largest	pizza	lastMonth	-	-
+n07	cost of gym pass last month in total?	total	gym pass	lastMonth	-	-
+n07	compare last month's total with this month's for gym pass	compare	gym pass	lastMonth	gym pass	thisMonth
+n07	What percentage did it go up by?	clarify	-	-	-	-
+n08	Can I see everything I've logged for the past 7 days including today	list	*	last7	-	-
+n08	filter to socks and eye drops	list	socks,eye drops	last7	-	-
+n08	Keep the eye drops but take socks off the list	list	eye drops	last7	-	-
+n09	When did I first ever buy dog treats?	first	dog treats	*	-	-
+n09	And the latest time?	latest	dog treats	*	-	-
+n09	How long was the gap between the two?	clarify	-	-	-	-
+n10	how many purchases have i recorded today	count	*	today	-	-
+n10	What's the mean amount per purchase today?	average	*	today	-	-
+n10	and what was the single highest?	largest	*	today	-	-
+n11	I need the amount I've spent on cleaning in 2026 so far	total	cleaning	thisYear	-	-
+n11	Which was the first of those payments?	first	cleaning	thisYear	-	-
+n11	can you break the rest down by month?	clarify	-	-	-	-
+n12	Tea bags vs dog treats, which cost me more this month in total?	compare	tea bags	thisMonth	dog treats	thisMonth
+n12	do that comparison for last month too	compare	tea bags	lastMonth	dog treats	lastMonth
+n12	give me just the dog treats total for last month now	total	dog treats	lastMonth	-	-
+n13	Find my least expensive transaction last week	smallest	*	lastWeek	-	-
+n13	Only look at groceries for that	smallest	groceries	lastWeek	-	-
+n13	and my most expensive groceries transaction that week?	largest	groceries	lastWeek	-	-
+n14	I’m trying to remember, have I bought matches at all this year?	exists	matches	thisYear	-	-
+n14	List all the times I've bought matches this year	list	matches	thisYear	-	-
+n14	Were any at a gas station?	clarify	-	-	-	-
+n15	how much went on camera and flowers together yesterday	total	camera,flowers	yesterday	-	-
+n15	Forget the flowers, I just need camera	total	camera	yesterday	-	-
+n15	What were the individual amounts for that?	list	camera	yesterday	-	-
+n16	would you check the last ferry payment I made this week	latest	ferry	thisWeek	-	-
+n16	now show all ferry payments this week	list	ferry	thisWeek	-	-
+n16	Which of those were for the return journey?	clarify	-	-	-	-
+n17	What's the largest amount I've ever spent in one go on socks	largest	socks	*	-	-
+n17	Run it for tea bags instead	largest	tea bags	*	-	-
+n17	actually what’s the average across all my tea bags purchases?	average	tea bags	*	-	-
+n18	How often did I buy petrol last month?	count	petrol	lastMonth	-	-
+n18	Mind adding up the amounts for me?	total	petrol	lastMonth	-	-
+n18	What did a litre work out to then?	clarify	-	-	-	-
+n19	How much did I spend today compared with yesterday?	compare	*	today	*	yesterday
+n19	Same two days in that order but for groceries alone	compare	groceries	today	groceries	yesterday
+n19	Which groceries entry was the earliest yesterday?	first	groceries	yesterday	-	-
+n20	Have I paid for any eye drops in the last seven days?	exists	eye drops	last7	-	-
+n20	in that window, how many separate payments for eye drops?	count	eye drops	last7	-	-
+n20	And the total, please	total	eye drops	last7	-	-
+n21	Can I get a list of my pizza and groceries expenses this week?	list	pizza,groceries	thisWeek	-	-
+n21	add the tea bags entries as well	list	pizza,groceries,tea bags	thisWeek	-	-
+n21	Just leave the ones paid in cash in that list	clarify	-	-	-	-
+n22	Find my first gym pass purchase this month	first	gym pass	thisMonth	-	-
+n22	I meant my first one this year	first	gym pass	thisYear	-	-
+n22	Did I pay for a gym pass at all last week?	exists	gym pass	lastWeek	-	-
+n23	How many times have I spent money on flowers since the start of June?	count	flowers	thisMonth	-	-
+n23	and how much per transaction on average?	average	flowers	thisMonth	-	-
+n23	Could you include cleaning in that average too?	average	flowers,cleaning	thisMonth	-	-
+n24	Total of all my payments for yesterday please	total	*	yesterday	-	-
+n24	Can you tell me what the very last one was?	latest	*	yesterday	-	-
+n24	What time exactly did it go through?	clarify	-	-	-	-
+n25	Check whether I paid for a bus ticket on June 17 2026	exists	bus ticket	yesterday	-	-
+n25	Show all bus ticket payments for that date	list	bus ticket	yesterday	-	-
+n25	List them for the whole of this week so far instead	list	bus ticket	thisWeek	-	-
+n26	what did i spend on dog treats yday? I mean yesterday	total	dog treats	yesterday	-	-
+n26	and for this week so far?	total	dog treats	thisWeek	-	-
+n26	Did my brother cover any of the dog treats this week?	clarify	-	-	-	-
+n27	How much have I spent on the electric bill and cleaning combined this year?	total	electric bill,cleaning	thisYear	-	-
+n27	Now compare electric bill with cleaning for the year so far	compare	electric bill	thisYear	cleaning	thisYear
+n27	please run the comparison again for May	compare	electric bill	lastMonth	cleaning	lastMonth
+n28	Smallest single pizza payment during the last 7 days?	smallest	pizza	last7	-	-
+n28	Get me the largest pizza payment over those seven days too	largest	pizza	last7	-	-
+n28	Was that for delivery or pickup?	clarify	-	-	-	-
+n29	All purchases of matches or tea bags last month, can I see those?	list	matches,tea bags	lastMonth	-	-
+n29	how many of those were for matches?	count	matches	lastMonth	-	-
+n29	How many were for tea bags in that same month?	count	tea bags	lastMonth	-	-
+n30	What do my expenses come to for June 12 through June 18 inclusive?	total	*	last7	-	-
+n30	What's the average per payment for those dates?	average	*	last7	-	-
+n30	First payment in there?	first	*	last7	-	-
+n31	do I have a camera purchase recorded anywhere?	exists	camera	*	-	-
+n31	What's my most recent camera entry?	latest	camera	*	-	-
+n31	Does it say if I can still get a refund on it?	clarify	-	-	-	-
+n32	how much did i pay for ferry last week vs this week so far	compare	ferry	lastWeek	ferry	thisWeek
+n32	Try that with bus ticket instead of ferry	compare	bus ticket	lastWeek	bus ticket	thisWeek
+n32	Now give me my bus ticket total just for this week	total	bus ticket	thisWeek	-	-
+n33	Show the most recent purchase of anything in my ledger	latest	*	*	-	-
+n33	Which one is the oldest I have on file?	first	*	*	-	-
+n33	Count how many days I've been tracking expenses since that first one	clarify	-	-	-	-
+n34	Have I spent anything on groceries or tea bags today?	exists	groceries,tea bags	today	-	-
+n34	ok, total for the two combined today?	total	groceries,tea bags	today	-	-
+n34	Add pizza to the calculation	total	groceries,tea bags,pizza	today	-	-
+n35	What was the average petrol payment last week?	average	petrol	lastWeek	-	-
+n35	please do the same for June so far	average	petrol	thisMonth	-	-
+n35	Can you show the underlying purchases for June?	list	petrol	thisMonth	-	-
+n36	I need the total for flowers since Jan 1 this year	total	flowers	thisYear	-	-
+n36	How many different payments was that?	count	flowers	thisYear	-	-
+n36	Of those, how many were birthday gifts?	clarify	-	-	-	-
+n37	What's the highest I've paid on a single electric bill entry?	largest	electric bill	*	-	-
+n37	lowest one on record too please	smallest	electric bill	*	-	-
+n37	What if we only look at the lowest for this year?	smallest	electric bill	thisYear	-	-
+n38	How many cleaning expenses did I record last week	count	cleaning	lastWeek	-	-
+n38	How much was each cleaning expense on average that week?	average	cleaning	lastWeek	-	-
+n38	what about the average per day for cleaning that week?	clarify	-	-	-	-
+n39	Get me the first payment for eye drops this week.	first	eye drops	thisWeek	-	-
+n39	And the last one this week?	latest	eye drops	thisWeek	-	-
+n39	Okay what's the latest eye drops payment in my full history?	latest	eye drops	*	-	-
+n40	Pizza total this month so far vs all of last month?	compare	pizza	thisMonth	pizza	lastMonth
+n40	Reverse the order for me	compare	pizza	lastMonth	pizza	thisMonth
+n40	Now compare the same periods in that order for dog treats	compare	dog treats	lastMonth	dog treats	thisMonth
+n41	please pull up everything i spent today	list	*	today	-	-
+n41	just the socks entries please	list	socks	today	-	-
+n41	Only show the ones that cost over 15	clarify	-	-	-	-
+n42	What's my total for groceries, petrol and cleaning this week?	total	groceries,petrol,cleaning	thisWeek	-	-
+n42	Drop petrol from that	total	groceries,cleaning	thisWeek	-	-
+n42	how many purchases do the two remaining items account for?	count	groceries,cleaning	thisWeek	-	-
+n43	Can I get the average amount I paid per purchase of tea bags last month?	average	tea bags	lastMonth	-	-
+n43	now can you pull the most recent tea bags purchase that month	latest	tea bags	lastMonth	-	-
+n43	Can you tell what brand I bought that time?	clarify	-	-	-	-
+n44	Find all my ferry charges from Monday this week through today	list	ferry	thisWeek	-	-
+n44	What did they add up to?	total	ferry	thisWeek	-	-
+n44	And my bus ticket spend over that stretch?	total	bus ticket	thisWeek	-	-
+n45	I'd like to know if there were any payments made yesterday	exists	*	yesterday	-	-
+n45	Could you count them?	count	*	yesterday	-	-
+n45	the week so far, how many payments in total?	count	*	thisWeek	-	-
+n46	give me the running total for gym pass this year	total	gym pass	thisYear	-	-
+n46	Have I logged any payments for gym pass today?	exists	gym pass	today	-	-
+n46	what's still due on my membership?	clarify	-	-	-	-
+n47	What was the last thing I paid for last week?	latest	*	lastWeek	-	-
+n47	earliest one then? I'm still talking about last week	first	*	lastWeek	-	-
+n47	And if you look at the whole ledger, what's the earliest one ever?	first	*	*	-	-
+n48	Any petrol purchases this month yet?	exists	petrol	thisMonth	-	-
+n48	Show the full set of those petrol purchases	list	petrol	thisMonth	-	-
+n48	How many times did I fill up at the same place?	clarify	-	-	-	-
+n49	Could you tell me what I've paid for groceries since the year began, in total?	total	groceries	thisYear	-	-
+n49	just this month, not the whole year	total	groceries	thisMonth	-	-
+n49	Show me the priciest groceries payment from that month	largest	groceries	thisMonth	-	-
+n50	How many times did I get socks in the last 7 days, today included?	count	socks	last7	-	-
+n50	Also count flowers purchases along with socks	count	socks,flowers	last7	-	-
+n50	What's the total cost of those together?	total	socks,flowers	last7	-	-
+n51	What did my dog treats cost overall this month?	total	dog treats	thisMonth	-	-
+n51	show me the first time I bought dog treats this month	first	dog treats	thisMonth	-	-
+n51	Which day of the week do I usually buy them?	clarify	-	-	-	-
+n52	Compare what I've spent on camera with what I've spent on gym pass this year	compare	camera	thisYear	gym pass	thisYear
+n52	just do the comparison with last month's numbers	compare	camera	lastMonth	gym pass	lastMonth
+n52	OK, and what’s the combined figure for both last month?	total	camera,gym pass	lastMonth	-	-
+n53	Remind me, what was the most I spent on cleaning at once yesterday?	largest	cleaning	yesterday	-	-
+n53	What did I pay for cleaning altogether yesterday?	total	cleaning	yesterday	-	-
+n53	Can you tell how much of that was a tip?	clarify	-	-	-	-
+n54	What did one purchase of matches cost me on average this year?	average	matches	thisYear	-	-
+n54	And how many times did I pay for matches over that period?	count	matches	thisYear	-	-
+n54	Make the count for last month only	count	matches	lastMonth	-	-
+n55	Anything recorded for tea bags and eye drops this week?	exists	tea bags,eye drops	thisWeek	-	-
+n55	list the payments for either of them, for this week	list	tea bags,eye drops	thisWeek	-	-
+n55	Take out the tea bags and show me just the eye drops payments	list	eye drops	thisWeek	-	-
+n56	Can I see the amounts I paid for groceries last month, one by one?	list	groceries	lastMonth	-	-
+n56	What was the typical amount, as in the mean per transaction?	average	groceries	lastMonth	-	-
+n56	how many transactions were above that mean?	clarify	-	-	-	-
+n57	compare yesterday's total spend to today's	compare	*	yesterday	*	today
+n57	I only want that comparison for flowers, please	compare	flowers	yesterday	flowers	today
+n57	Instead of flowers, compare both days for cleaning	compare	cleaning	yesterday	cleaning	today
+n58	Find the smallest bus ticket purchase in the past week including today	smallest	bus ticket	last7	-	-
+n58	I meant in the previous calendar week	smallest	bus ticket	lastWeek	-	-
+n58	give me the list of bus ticket payments for that calendar week	list	bus ticket	lastWeek	-	-
+n59	What have I spent on pizza so far today?	total	pizza	today	-	-
+n59	And all the pizza payments from yesterday please	list	pizza	yesterday	-	-
+n59	Any of those paid by my partner?	clarify	-	-	-	-
+n60	what's the total of my expenses from June 8 to June 14, both days included	total	*	lastWeek	-	-
+n60	And if you narrow that down to groceries and petrol?	total	groceries,petrol	lastWeek	-	-
+n60	Could I see those purchases in order, newest first?	list	groceries,petrol	lastWeek	-	-

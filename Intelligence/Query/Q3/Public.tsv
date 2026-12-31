@@ -1,0 +1,150 @@
+clinc_train_3800	how much did i spend at restaurants last week	clarify	-	-	-	-
+clinc_train_3801	how much have i spent lately on eating out	clarify	-	-	-	-
+clinc_train_3802	what did i spend at the grocery store yesterday	clarify	-	-	-	-
+clinc_train_3803	how much money did i spend at starbucks in the last week	clarify	-	-	-	-
+clinc_train_3804	what was the total i spent at home depot last month	clarify	-	-	-	-
+clinc_train_3805	where did all my money go this month	clarify	-	-	-	-
+clinc_train_3806	what have my expenditures been at macys	clarify	-	-	-	-
+clinc_train_3807	how much did i spend this week	total	*	thisWeek	-	-
+clinc_train_3808	how much did i spend on christmas gifts in december	clarify	-	-	-	-
+clinc_train_3809	how much money did i spend yesterday	total	*	yesterday	-	-
+clinc_train_3810	what did i spend at bath and body works last month	clarify	-	-	-	-
+clinc_train_3811	how much did i spend on lunches last week	total	lunches	lastWeek	-	-
+clinc_train_3812	what amount did i spend last week	total	*	lastWeek	-	-
+clinc_train_3813	what did i spend my money on last week	list	*	lastWeek	-	-
+clinc_train_3814	how much did i spend on movies last week	total	movies	lastWeek	-	-
+clinc_train_3815	have i been spending a lot on groceries lately	clarify	-	-	-	-
+clinc_train_3816	have i been spending a lot on shoes lately	clarify	-	-	-	-
+clinc_train_3817	have i been spending a lot on food lately	clarify	-	-	-	-
+clinc_train_3818	have i been spending a lot on alcohol lately	clarify	-	-	-	-
+clinc_train_3819	have i been spending a lot on take out lately	clarify	-	-	-	-
+clinc_train_3820	how much have i spent on shoes lately	clarify	-	-	-	-
+clinc_train_3821	did i spend a lot on shoes recently	clarify	-	-	-	-
+clinc_train_3822	how much have i spent on shoes	total	shoes	*	-	-
+clinc_train_3823	have i have been spending a lot of money on shoes	clarify	-	-	-	-
+clinc_train_3824	what is the total i spent on shoes recently	clarify	-	-	-	-
+clinc_train_3825	what have i spent over the last few days	clarify	-	-	-	-
+clinc_train_3826	how much have i spent recently	clarify	-	-	-	-
+clinc_train_3827	how much money have i dropped recently	clarify	-	-	-	-
+clinc_train_3828	how much money have i spent this month	total	*	thisMonth	-	-
+clinc_train_3829	what's the amount of money i spent yesterday	total	*	yesterday	-	-
+clinc_train_3830	could you tell me how much i've spent over the past two weeks	total	*	2026-06-01..2026-06-15	-	-
+clinc_train_3831	how much money have i spent this week	total	*	thisWeek	-	-
+clinc_train_3832	could you tell me how much money i spent last week	total	*	lastWeek	-	-
+clinc_train_3833	please tell me how much i have spent recently	clarify	-	-	-	-
+clinc_train_3834	how much did i spend last week	total	*	lastWeek	-	-
+clinc_train_3835	can you tell me my spending history from last week	list	*	lastWeek	-	-
+clinc_train_3836	i want to know how much i spent last week	total	*	lastWeek	-	-
+clinc_train_3837	i want to know my recent spending	clarify	-	-	-	-
+clinc_train_3838	how much have i paid for rent in the last 6 months	total	rent	2025-12-01..2026-06-01	-	-
+clinc_train_3839	how much money have i spent on groceries recently	clarify	-	-	-	-
+clinc_train_3840	how much did i spend on groceries today	total	groceries	today	-	-
+clinc_train_3841	how much have i spent eating out this week	total	eating out	thisWeek	-	-
+clinc_train_3842	what chunk of my income have i spent on rent this year	clarify	-	-	-	-
+clinc_train_3843	what's it been costing me to buy three packs a day	clarify	-	-	-	-
+clinc_train_3844	what have car repairs ran me this month	total	car repairs	thisMonth	-	-
+clinc_train_3845	what has gas cost me this week	total	gas	thisWeek	-	-
+clinc_train_3846	what did car insurance run me this year	total	car insurance	thisYear	-	-
+clinc_train_3847	what's the total amount i've spent eating out in the last two weeks	total	eating out	2026-06-01..2026-06-15	-	-
+clinc_train_3848	how much have i spent on alcohol recently	clarify	-	-	-	-
+clinc_train_3849	how much have i spent on books recently	clarify	-	-	-	-
+clinc_train_3850	how much have i spent on food recently	clarify	-	-	-	-
+clinc_train_3851	how much have i spent on bills recently	clarify	-	-	-	-
+clinc_train_3852	how much have i spent on clothes recently	clarify	-	-	-	-
+clinc_train_3853	i need to know my total spending on amazon for november and december 2018	clarify	-	-	-	-
+clinc_train_3854	please list my total spending on grocery shopping for the last two months	total	grocery shopping	2026-04-01..2026-06-01	-	-
+clinc_train_3855	how much have i spent on starbucks since the beginning of 2019	clarify	-	-	-	-
+clinc_train_3856	what is my total spent on dining out for the month of january	total	dining out	2026-01-01..2026-02-01	-	-
+clinc_train_3857	what is the total amount that i have spent on the cash app for this month so far	clarify	-	-	-	-
+clinc_train_3858	have i spent a lot on food recently	clarify	-	-	-	-
+clinc_train_3859	i need to know what i have spent on food recently	clarify	-	-	-	-
+clinc_train_3860	can you tell me what i have spent on food recently	clarify	-	-	-	-
+clinc_train_3861	what have i spent on food recently	clarify	-	-	-	-
+clinc_train_3862	what is the amount i have spent on food recently	clarify	-	-	-	-
+clinc_train_3863	how much have i lately spent on eating out	clarify	-	-	-	-
+clinc_train_3864	what have i spent lately in child care	clarify	-	-	-	-
+clinc_train_3865	how much have i spent lately on food	clarify	-	-	-	-
+clinc_train_3866	how much money have i recently spent on entertainment	clarify	-	-	-	-
+clinc_train_3867	how much have i paid in medical expenses recently	clarify	-	-	-	-
+clinc_train_3868	how much did i spend on gas last week	total	gas	lastWeek	-	-
+clinc_train_3869	can you tell me what i spend on gas for the past two weeks	total	gas	2026-06-01..2026-06-15	-	-
+clinc_train_3870	yesterday what did i spend on lunch	total	lunch	yesterday	-	-
+clinc_train_3871	i need to know what i spend on utilities for the last year	total	utilities	2025-01-01..2026-01-01	-	-
+clinc_train_3872	what did i spend on groceries this month	total	groceries	thisMonth	-	-
+clinc_train_3873	have i been giving lot of money to food to food lately	clarify	-	-	-	-
+clinc_train_3874	how much money did i use to spend on catering five hours ago	clarify	-	-	-	-
+clinc_train_3875	how much did i spend on gear two weeks ago	total	gear	2026-06-04..2026-06-05	-	-
+clinc_train_3876	have i been spending a lot on roast beef lately	clarify	-	-	-	-
+clinc_train_3877	have i been spending a ton of money on movies lately	clarify	-	-	-	-
+clinc_train_3878	how much money did i spend on tent equipment four hours ago	clarify	-	-	-	-
+clinc_train_3879	how much did i spend on furniture last week	total	furniture	lastWeek	-	-
+clinc_train_3880	how much did i spend on petrol 2 days ago	total	petrol	2026-06-16..2026-06-17	-	-
+clinc_train_3881	how much money did i spend on food last month	total	food	lastMonth	-	-
+clinc_train_3882	would please let me know how much i spent on food in january	total	food	2026-01-01..2026-02-01	-	-
+clinc_train_3883	could you check my account and let me know how much i spent on food in january	clarify	-	-	-	-
+clinc_train_3884	please check and tell me the amount i spent on food last month	total	food	lastMonth	-	-
+clinc_train_3885	let me know the amount i spent on food last month	total	food	lastMonth	-	-
+clinc_train_3886	i have been spending a lot on food out lately	clarify	-	-	-	-
+clinc_train_3887	i have spent a lot on groceries lately	clarify	-	-	-	-
+clinc_train_3888	i spent a lot on vacations recently	clarify	-	-	-	-
+clinc_train_3889	i have been spending a lot on utility bills lately	clarify	-	-	-	-
+clinc_train_3890	i have been spending a lot on insurance lately	clarify	-	-	-	-
+clinc_train_3891	did i go out to eat more than usual	clarify	-	-	-	-
+clinc_train_3892	have i been spending more money at restaurants	clarify	-	-	-	-
+clinc_train_3893	how much did i spend on food	total	food	*	-	-
+clinc_train_3894	how much do i spend going out to eat	total	going out to eat	*	-	-
+clinc_train_3895	what's my going out to eat tab this month vs last month	compare	going out to eat	thisMonth	going out to eat	lastMonth
+clinc_train_3896	how much did i spend shopping for clothes today	total	clothes	today	-	-
+clinc_train_3897	how much did i spend the past 3 days	total	*	2026-06-16..2026-06-19	-	-
+clinc_train_3898	how much did i spend on gas the past month	total	gas	lastMonth	-	-
+clinc_train_3899	how much have i spent on food in the past week	total	food	lastWeek	-	-
+clinc_val_760	could you tell me what kind of money i've recently spent	clarify	-	-	-	-
+clinc_val_761	how much have i spent lately	clarify	-	-	-	-
+clinc_val_762	how much have i recently spent	clarify	-	-	-	-
+clinc_val_763	how much money have i recently spent on stuff	clarify	-	-	-	-
+clinc_val_764	how much did i spend on shcool due last year	clarify	-	-	-	-
+clinc_val_765	how much did i spend on bills last month	total	bills	lastMonth	-	-
+clinc_val_766	did i buy too many donuts recently, like last week	clarify	-	-	-	-
+clinc_val_767	did i spend too much dough on donuts last week	clarify	-	-	-	-
+clinc_val_768	have i been spending excessively on donuts recently	clarify	-	-	-	-
+clinc_val_769	was i spending too much money on doughnuts last week	clarify	-	-	-	-
+clinc_val_770	have i spent too much of my paycheck on donuts lately	clarify	-	-	-	-
+clinc_val_771	how much money did i spent on grocery recently	clarify	-	-	-	-
+clinc_val_772	how much did i spend on grocery shopping recently	clarify	-	-	-	-
+clinc_val_773	can you tell me how much i spent on grocery shopping recently	clarify	-	-	-	-
+clinc_val_774	tell me how much i have spent on grocery shopping just now	clarify	-	-	-	-
+clinc_val_775	would you mind telling me how much i have spent recently on grocery shopping	clarify	-	-	-	-
+clinc_val_776	how much have i spent on shoes recently	clarify	-	-	-	-
+clinc_val_777	how much have i spent on groceries recently	clarify	-	-	-	-
+clinc_val_778	how much have i spent on eating out recently	clarify	-	-	-	-
+clinc_val_779	how much have i spent on make up recently	clarify	-	-	-	-
+clinc_test_1140	what's the total i've spent on shoes this month	total	shoes	thisMonth	-	-
+clinc_test_1141	how many dollars have i spent on coffee this month	total	coffee	thisMonth	-	-
+clinc_test_1142	what have i spent on food this month	total	food	thisMonth	-	-
+clinc_test_1143	how much have i spent on tires this month	total	tires	thisMonth	-	-
+clinc_test_1144	how much have i been spending on booze this month	total	booze	thisMonth	-	-
+clinc_test_1145	what have i spent on fast food recently	clarify	-	-	-	-
+clinc_test_1146	how much total have i spent on fast food lately	clarify	-	-	-	-
+clinc_test_1147	how much fast food have i bought recently	clarify	-	-	-	-
+clinc_test_1148	check how much i spent this week	total	*	thisWeek	-	-
+clinc_test_1149	how much money have i spent on fast food lately	clarify	-	-	-	-
+clinc_test_1150	how much money have a spent in the last week	total	*	lastWeek	-	-
+clinc_test_1151	how much money did i spend this weekend	clarify	-	-	-	-
+clinc_test_1152	tell me how much money i've spent on fast food in the past week	total	fast food	lastWeek	-	-
+clinc_test_1153	what is the total amount i spent last week	total	*	lastWeek	-	-
+clinc_test_1154	what've i spent on gas this month	total	gas	thisMonth	-	-
+clinc_test_1155	have i gone over my entertainment budget	clarify	-	-	-	-
+clinc_test_1156	would you say i've spent too much money on chips as of late	clarify	-	-	-	-
+clinc_test_1157	looking at this week only, have i overspent on hoagies	clarify	-	-	-	-
+clinc_test_1158	do i overspend when it comes to fast food	clarify	-	-	-	-
+clinc_test_1159	looking at the past month, what did i spend total	total	*	lastMonth	-	-
+clinc_test_1160	have i gone over my chocolate budget lately	clarify	-	-	-	-
+clinc_test_1161	how much have i spent this week	total	*	thisWeek	-	-
+clinc_test_1162	about how much did i spend recently	clarify	-	-	-	-
+clinc_test_1163	tell me how much i have been buying as of late	clarify	-	-	-	-
+clinc_test_1164	what did i spend on beer last month	total	beer	lastMonth	-	-
+clinc_test_1165	did i stick to my dinner budget	clarify	-	-	-	-
+clinc_test_1166	how much have i spent on video games recently	clarify	-	-	-	-
+clinc_test_1167	do i spend too much on beer	clarify	-	-	-	-
+clinc_test_1168	what are my finances like lately	clarify	-	-	-	-
+clinc_test_1169	how much money have i spent recently	clarify	-	-	-	-
