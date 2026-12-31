@@ -15,6 +15,16 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q2-fit", "q2-validate":
+            let model = try QueryModel.load("\(root)/weights.json")
+            let destination = args.count > 1 ? args[1] : "\(CrossFit.path)/weights.json"
+            if args.first == "q2-fit" { try Verifier.fit(model).save(destination) }
+            try Verifier.load(destination).validate(model)
+        case "q2-compare":
+            let path = args.count > 1 ? args[1] : "\(root)/Q2/weights.json"
+            try await Replay.run(QueryModel.load("\(root)/weights.json"),
+                                 sets: Corpus.benchmarks + [.Independent],
+                                 destination: "\(CrossFit.path)/results.tsv", verifier: Verifier.load(path))
         case "q2-folds":
             try CrossFit.refit()
         case "fit":
@@ -29,7 +39,7 @@ enum Experiment {
             let name = smoke ? "smoke" : "results"
             try await Replay.run(QueryModel.load(weights), sets: smoke ? [.validation] : Corpus.benchmarks,
                                  destination: "\(output)/\(name).tsv")
-        default: throw LabError.invalid("Expected fit, validate, smoke or compare")
+        default: throw LabError.invalid("Unknown query experiment command")
         }
     }
 
@@ -37,7 +47,7 @@ enum Experiment {
         let corpus = Corpus.validation
         let development = try corpus.read()
         let lexicon = Lexicon(corpus.labels)
-        for variant in Variant.allCases {
+        for variant in Variant.original {
             var n = 0, exact = 0, wrong = 0, missed = 0
             for group in development {
                 var history = History()

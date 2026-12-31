@@ -14,12 +14,12 @@ private extension LedgerStore {
 }
 
 enum Replay {
-    static func run(_ model: QueryModel, sets: [Corpus], destination: String) async throws {
+    static func run(_ model: QueryModel, sets: [Corpus], destination: String, verifier: Verifier? = nil) async throws {
         var rows = ["corpus\tvariant\t" + Metrics.header]
         var diagnostics = ["corpus\tvariant\tdialogue\tposition\texpected\tpredicted\texact\titems\tdates"]
         for set in sets {
-            let results = try await measure(set, using: model, diagnostics: &diagnostics)
-            for variant in Variant.allCases {
+            let results = try await measure(set, using: model, verifier: verifier, diagnostics: &diagnostics)
+            for variant in verifier == nil ? Variant.original : Variant.allCases {
                 guard let score = results[variant] else { throw LabError.invalid("Missing variant") }
                 let row = "\(set.rawValue)\t\(variant.rawValue)\t" + score.row
                 print(row)
@@ -31,7 +31,7 @@ enum Replay {
         try (rows.joined(separator: "\n") + "\n").write(toFile: destination, atomically: true, encoding: .utf8)
     }
 
-    private static func measure(_ set: Corpus, using model: QueryModel,
+    private static func measure(_ set: Corpus, using model: QueryModel, verifier: Verifier?,
                                 diagnostics: inout [String]) async throws -> [Variant: Metrics] {
         let groups = try set.read()
         let fm = FileManager.default
@@ -44,11 +44,11 @@ enum Replay {
         var results = [Variant: Metrics]()
         for (index, turns) in groups.enumerated() {
             var baseline = [Frame?]()
-            for variant in Variant.allCases {
+            for variant in verifier == nil ? Variant.original : Variant.allCases {
                 let copy = folder.appendingPathComponent("\(index)-\(variant.rawValue).sqlite")
                 try fm.copyItem(at: original, to: copy)
                 let answers = try await predict(turns.map(\.input), at: copy, using: model,
-                                                variant: variant, lexicon: lexicon, purchases: purchases)
+                                                variant: variant, verifier: verifier, lexicon: lexicon, purchases: purchases)
                 if variant == .current { baseline = answers }
                 guard baseline.count == turns.count, answers.count == turns.count else {
                     throw LabError.invalid("Incomplete dialogue")
@@ -71,7 +71,8 @@ enum Replay {
     }
 
     private static func predict(_ turns: [ChatInput], at file: URL, using model: QueryModel,
-                                variant: Variant, lexicon: Lexicon, purchases: [Purchase]) async throws -> [Frame?] {
+                                variant: Variant, verifier: Verifier?, lexicon: Lexicon,
+                                purchases: [Purchase]) async throws -> [Frame?] {
         let store = try LedgerStore(url: file)
         let chat = try await store.newChat().activeChatID
         var history = History()
@@ -84,7 +85,7 @@ enum Replay {
             if variant == .current {
                 state = try await store.send(input, suggest: true)
             } else {
-                let frame = model.predict(input, history: history, lexicon: lexicon, variant: variant)
+                let frame = model.predict(input, history: history, lexicon: lexicon, variant: variant, verifier: verifier)
                 state = try await store.answerInLab(input, plan: frame ?? .clarify)
             }
             guard let message = state.currentChatMessages.last, message.id == input.id,

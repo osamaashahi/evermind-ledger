@@ -2,7 +2,8 @@ import Foundation
 @testable import QueryLedger
 
 enum Variant: String, CaseIterable {
-    case current, learned, hybrid
+    case current, learned, hybrid, verified
+    static let original: [Variant] = [.current, .learned, .hybrid]
 }
 
 func parse(_ input: ChatInput, history: History, known: Set<String>) -> Frame? {
@@ -13,7 +14,12 @@ func parse(_ input: ChatInput, history: History, known: Set<String>) -> Frame? {
 
 extension QueryModel {
     /// This is a question-only experiment. There is no entry or write action.
-    func predict(_ input: ChatInput, history: History, lexicon: Lexicon, variant: Variant) -> Frame? {
+    func predict(_ input: ChatInput, history: History, lexicon: Lexicon, variant: Variant,
+                 verifier: Verifier? = nil) -> Frame? {
+        if variant == .verified {
+            guard let verifier else { preconditionFailure("Q2 weights required") }
+            return verifier.decide(VerificationCase(input, history: history, lexicon: lexicon, model: self))
+        }
         let reference = variant == .learned ? nil : parse(input, history: history, known: lexicon.known)
         if variant == .current || (variant == .hybrid && input.text.hasPrefix("/")) { return reference }
         let e = Evidence(input: input, lexicon: lexicon, history: history, reference: reference)
@@ -22,7 +28,7 @@ extension QueryModel {
         return combine(ranking, evidence: e)
     }
 
-    private func combine(_ ranking: Ranking, evidence e: Evidence) -> Frame {
+    func combine(_ ranking: Ranking, evidence e: Evidence) -> Frame {
         let predicted = ranking.best
         if e.unsafe { return .clarify }
         if let native = e.reference, native != .clarify {
