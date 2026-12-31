@@ -7,8 +7,12 @@ struct RecoveryQuery {
 
     static func fit(to file: String) throws {
         let dialogues = try Corpus.train.read(from: "\(path)/train.tsv")
-        let model = QueryModel.fit(dialogues, lexicon: CrossFit.vocabulary, epochs: 16, joint: true, repair: true)
-        try model.save(file)
+        let seeds: [UInt64] = [9301, 7289, 5617]
+        let fits = seeds.map { seed in
+            QueryModel.fit(dialogues, lexicon: CrossFit.vocabulary, epochs: 16,
+                           joint: true, repair: true, seed: seed)
+        }
+        try QueryModel.average(fits).save(file)
     }
 
     init(_ file: String) throws {

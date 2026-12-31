@@ -80,7 +80,8 @@ struct QueryModel: Codable {
         try encoder.encode(self).write(to: URL(fileURLWithPath: path), options: .atomic)
     }
 
-    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int, joint: Bool = false, repair: Bool = false) -> Self {
+    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int, joint: Bool = false,
+                    repair: Bool = false, seed: UInt64 = 9301) -> Self {
         var featureMap = [String: Int](), roles = [String: Int]()
         var samples = [Example]()
         var missed = 0
@@ -129,7 +130,7 @@ struct QueryModel: Codable {
         var accum = [Double](repeating: 0.5, count: w.count)
         var average = [Double](repeating: 0, count: w.count)
         var count = 0
-        var shuffle = Shuffle()
+        var shuffle = Shuffle(state: seed)
         var order = Array(samples.indices)
         for epoch in 0..<epochs {
             shuffle.mix(&order)
@@ -181,6 +182,20 @@ struct QueryModel: Codable {
         let final = average.map { ($0 * Self.scale / Double(count)).rounded() / Self.scale }
         print("fit=\(samples.count) unreachable=\(missed) features=\(featureMap.count) factors=\(width)")
         return Self(format: repair ? 4 : (joint ? 3 : Self.version), features: featureMap, factors: roles, weights: final)
+    }
+
+    /// The training order affects near-ties. Align by the deterministic
+    /// feature index and average the matrices so inference still scores once.
+    static func average(_ models: [Self]) throws -> Self {
+        guard let first = models.first, models.allSatisfy({
+            $0.format == 4 && $0.features == first.features && $0.factors == first.factors
+                && $0.weights.count == first.weights.count
+        }) else { throw LabError.invalid("Incompatible Q4 fits") }
+        let combined = first.weights.indices.map { i in
+            let sum = models.reduce(0.0) { $0 + $1.weights[i] }
+            return (Self.scale * sum / Double(models.count)).rounded() / Self.scale
+        }
+        return Self(format: 4, features: first.features, factors: first.factors, weights: combined)
     }
 
     private static func factorLogits(_ x: [Int], _ weights: [Double], _ width: Int) -> [Double] {

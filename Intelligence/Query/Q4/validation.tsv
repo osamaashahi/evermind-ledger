@@ -1,0 +1,3 @@
+variant	turns	exact	wrongAnswers	abstentions	nonAnswers	clarifications	missedAnswers	answerables	correctlyAnswered	expectedClarifications	correctClarifications	operationExact	answerableOperationExact	itemsExact	periodExact	initialTurns	initialExact	followups	followupExact	dialogues	perfectDialogues	wins	losses
+forget	413	398	2	101	0	101	13	325	310	88	88	399	311	311	312	143	143	270	255	143	134	0	0
+recover	413	409	2	90	0	90	2	325	321	88	88	410	322	322	323	143	143	270	266	143	139	11	0

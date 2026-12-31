@@ -14,6 +14,8 @@ extension RepairSpace {
                  "disputed", "fraud", "fraudulent", "unauthorized", "overdraft", "stolen", "statement",
                  "refund", "refunded", "reversal", "wire", "chargeback", "pin", "routing",
                  "login", "interest", "declined", "decline", "suspicious", "duplicate") { return true }
+        if s.contains("which day", "what day", "which date") &&
+            s.any("total", "most", "least", "average", "sum") { return true }
         if s.any("lowest", "smallest", "cheapest") && s.any("highest", "largest", "biggest") { return true }
         if s.any("tomorrow", "forecast", "predict", "midnight", "tonight", "tonite") ||
             s.contains("next week", "next year", "next month", "time of day", "just now") { return true }
@@ -83,7 +85,7 @@ extension RepairSpace {
               base.constraints.isEmpty, let op = s.metric, op != .compare,
               !e.unseenReference || !s.e.mentions.isEmpty,
               !s.any("more", "less", "much", "where", "per", "how") || op == .count,
-              op != .total && op != .average,
+              op != .average, op != .total || s.any("total", "sum") || s.contains("add them up", "add up"),
               !e.mentions.isEmpty || e.history.last != nil else { return nil }
         let names = e.mentions.isEmpty ? e.history.last?.primary.names ?? [] : e.mentions
         let period = e.dates.first ?? e.history.last?.primary.dates ?? .all
