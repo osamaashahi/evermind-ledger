@@ -15,6 +15,8 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q2-folds":
+            try CrossFit.refit()
         case "fit":
             let training = try Corpus.train.read()
             let model = QueryModel.fit(training, lexicon: Lexicon(Corpus.train.labels), epochs: 18)

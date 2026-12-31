@@ -1,0 +1,89 @@
+{
+  "folds": {
+    "0": {
+      "fit": {
+        "dialogues": 657,
+        "distinct": 964,
+        "sha256": "34118f620d0bf3dda243f152029c67f114479ea84a8db6928085bb5d50e913c4",
+        "turns": 1208
+      },
+      "predict": {
+        "dialogues": 263,
+        "distinct": 469,
+        "sha256": "e67b4fb9e406e34de6b1219797a3cb034806921fb0e6ac1013ac03582b1bd8f2",
+        "turns": 615
+      }
+    },
+    "1": {
+      "fit": {
+        "dialogues": 697,
+        "distinct": 1018,
+        "sha256": "06bd6f5e1941f79f10dc4e085e10526396d8928324ec222bf16a740662845321",
+        "turns": 1311
+      },
+      "predict": {
+        "dialogues": 253,
+        "distinct": 455,
+        "sha256": "f4e73e41e0fb564d80a789ede75922a99998d9abc67fd970eff82320401dd69a",
+        "turns": 586
+      }
+    },
+    "2": {
+      "fit": {
+        "dialogues": 731,
+        "distinct": 1042,
+        "sha256": "f6953a1346e31da5386be75b9994d8cbedcfc5eb47e4893198d55427ad94f62b",
+        "turns": 1384
+      },
+      "predict": {
+        "dialogues": 215,
+        "distinct": 393,
+        "sha256": "ba1954a6e7254e092fef19d1c7ee06646ec2aac29d13dd0e42d4decc4d4faa80",
+        "turns": 490
+      }
+    },
+    "3": {
+      "fit": {
+        "dialogues": 682,
+        "distinct": 1023,
+        "sha256": "ad078beefa97df47b0c59fdd64085718a47a31479da0e9cb5a7547fc6a83ecac",
+        "turns": 1299
+      },
+      "predict": {
+        "dialogues": 255,
+        "distinct": 451,
+        "sha256": "24c5ee9ddcfe018cbe1bb2f3bf52b9f98e5c0f6f1ca0749f3bb9b55f1647ae80",
+        "turns": 577
+      }
+    },
+    "4": {
+      "fit": {
+        "dialogues": 705,
+        "distinct": 1039,
+        "sha256": "b2542d3b65edc1ac07c67cf6804f5592e9a5ece567bcee595cce62e185b8a556",
+        "turns": 1335
+      },
+      "predict": {
+        "dialogues": 239,
+        "distinct": 429,
+        "sha256": "bcc0a6c67aecd3a8e003cc39ec7feadede9b65bc2af6e974eb78a2ab242470bd",
+        "turns": 548
+      }
+    }
+  },
+  "independent": "040759bd6d05910f7a6c5d006e40a0456b164650b2e66a6244df84d6d202b07e",
+  "independent_shared_with_older_tests": 2,
+  "independent_shared_with_q1_training": 0,
+  "supplemental": {
+    "dialogues": 449,
+    "distinct": 808,
+    "sha256": "b305eb3a54b5792870a21a0cc0dde00c66f641ca19069b8d3300c914df5cbf03",
+    "turns": 972
+  },
+  "validation": {
+    "dialogues": 121,
+    "distinct": 274,
+    "sha256": "97a19eb1f51e09c69f6e260953c7b1197956b9d81178ac65f4c089520890442c",
+    "turns": 316
+  }
+}

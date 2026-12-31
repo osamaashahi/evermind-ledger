@@ -15,7 +15,7 @@ struct Turn {
 }
 
 enum Corpus: String {
-    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy
+    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent
 
     static let benchmarks: [Corpus] = [.Development, .Holdout, .Fresh, .Unfamiliar, .Legacy, .Locked, .Blind]
     static let currency = LedgerCurrency(code: "USD", scale: 2)
@@ -25,6 +25,9 @@ enum Corpus: String {
     var labels: [String] {
         switch self {
         case .Legacy: return ["coffee", "tea", "eggs", "milk"]
+        case .Independent:
+            return ["taxi fare", "dog food", "bread rolls", "heating", "phone credit", "car wash", "magazines",
+                    "shampoo", "pasta", "laundry service", "dessert", "train pass", "takeout", "smoothie", "tuition"]
         case .Blind:
             return ["espresso", "sandwich", "vegetables", "noodles", "cat food", "school supplies",
                     "mobile data", "haircut", "gas", "electricity", "mortgage", "bike", "rideshare", "medicine", "juice"]
@@ -40,6 +43,7 @@ enum Corpus: String {
     var path: String {
         switch self {
         case .train, .validation: return "\(output)/\(rawValue).tsv"
+        case .Independent: return "\(root)/Q2/Independent.tsv"
         case .Legacy, .Blind: return "\(root)/\(rawValue).tsv"
         default: return "EvermindTests/IntentResearch/Assets/Retrieval\(rawValue).tsv"
         }
@@ -68,10 +72,10 @@ enum Corpus: String {
         return Selection(names, bounds)
     }
 
-    func read() throws -> [[Turn]] {
+    func read(from file: String? = nil) throws -> [[Turn]] {
         var result = [[Turn]]()
         var seen = Set<String>()
-        let data = try String(contentsOfFile: path, encoding: .utf8)
+        let data = try String(contentsOfFile: file ?? path, encoding: .utf8)
         for (index, line) in data.split(whereSeparator: \.isNewline).enumerated() {
             let fields = line.components(separatedBy: "\t")
             let invalid = LabError.invalid("\(rawValue) row \(index + 1)")
