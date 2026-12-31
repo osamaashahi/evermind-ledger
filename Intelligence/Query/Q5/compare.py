@@ -182,6 +182,46 @@ def scope_audit(errors):
                   f"{e['dates']} | {e['both']} | {e['missingItem']} | {e['missingDate']} |")
 
 
+def challenge_breakdown(samples):
+    print("\n## Predefined challenge groups\n")
+    print("Opening repairs measure the first two turns of the 25 designated repair chats. "
+          "The ten missing-item chats include follow-ups and other questions. "
+          "The last fifteen mix comparison, scope changes and ambiguity.\n")
+    print("| Route | Both opening turns exact | Missing-item chats, exact turns | Mixed chats, exact turns |")
+    print("| --- | ---: | ---: | ---: |")
+    for route in ROUTES:
+        rows = samples["Challenge", route]
+        assert len(rows) == 200
+        assert all(int(r["dialogue"]) == i // 4 and int(r["position"]) == i % 4 for i, r in enumerate(rows))
+        assert all(rows[i]["expected"] == "clarify" and rows[i+1]["expected"] != "clarify"
+                   for i in range(0, 100, 4))
+        pairs = sum(rows[i]["exact"] == rows[i+1]["exact"] == "1" for i in range(0, 100, 4))
+        missing = sum(int(r["exact"]) for r in rows[100:140])
+        mixed = sum(int(r["exact"]) for r in rows[140:])
+        print(f"| {route} | {pairs}/25 | {missing}/40 | {mixed}/60 |")
+
+
+def gates(counts, errors):
+    print("\n## Eligibility for the pilot\n")
+    print("Each dataset must independently meet the 98% floor on all three metrics. "
+          "Any unsupported answer or detected loss of a filter blocks release. "
+          "Independent human expense conversations and device validation are still required.\n")
+    print("| Route | Exact ≥98% | Precision ≥98% | Recall ≥98% | All three | All three and no detected safety errors |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for route in ROUTES:
+        passes = Counter()
+        for name in DATASETS:
+            c, e = counts[name, route], errors[name, route]
+            good = c["correctlyAnswered"]
+            criteria = [(c["exact"], c["turns"]), (good, good + c["wrongAnswers"]), (good, c["answerables"])]
+            passed = [d > 0 and 100 * n >= 98 * d for n, d in criteria]
+            for k, yes in enumerate(passed):
+                passes[k] += yes
+            passes[3] += all(passed)
+            passes[4] += all(passed) and not (e["unsupported"] or e["missingItem"] or e["missingDate"])
+        print(f"| {route} | " + " | ".join(f"{passes[k]}/{len(DATASETS)}" for k in range(5)) + " |")
+
+
 def human_diagnostic():
     print("\n## Separate human banking dialogue diagnostic\n")
     print("The 50 [MultiDoGO](../Q4/Human.md) dialogues contain only unsupported requests. "

@@ -11,3 +11,30 @@ Q5 is a local research pipeline. It asks whether an independently trained correc
 * Run the selected candidate and the earlier routes through SQLite, checking for changes to payments and for answer consistency. Audit repairs and dropped constraints. Promotion requires at least 98% exact accuracy, answer precision and answer recall on each relevant set, no unsafe widening and independent real conversational validation. No automated deployment or user data collection.
 
 Synthetic benchmarks establish reproducibility and expose failure modes. They cannot establish the error rate on real users' conversations.
+
+## Run locally
+
+Use Swift 6, SQLite and zlib headers plus Python 3.12. Training uses the standard library on CPU. The small Q5 weights depend on the frozen Q4 model and the Swift proposal code.
+
+| Command | Purpose |
+| --- | --- |
+| `bash Scripts/query-improvement.sh fit` | Rebuild training inputs, run tests, train and rank development candidates under `.build/query/q5`. No benchmark inference. |
+| `bash Scripts/query-improvement.sh fit --workers 2 --rounds 6 --patience 3 --budget 768 --seed 9001` | Run a separate experiment with different resources and sampling. |
+| `bash Scripts/query-improvement.sh validate` | Verify committed model hashes, regenerated data, the leaderboard and the winner's development scores. |
+| `bash Scripts/query-improvement.sh compare` | Validate the frozen selection and replay it against all previous routes. |
+| `bash Scripts/query-improvement.sh check` | Retrain, verify the fit and replay, then compare the artifacts byte for byte. |
+
+`fit` leaves the repository's selected weights unchanged. To promote a new research run for evaluation, review the refusal, wrong-answer and scope-loss counts. Freeze `weights.json`, `training.json` and `ranking.md` together with the code and data before comparison. Use another unseen challenge for subsequent model selection. The published challenge becomes a regression fixture once its scores are inspected.
+
+### Inside the loop
+
+1. [Data preparation](data.py) holds out complete dialogues. The seed includes 366 Q4 repair conversations and 250 older controls. The 320 [new development turns](Development.md) split evenly into feedback and selection. The Q4 validation set adds 413 regression turns. All benchmark text goes through Unicode normalization for exclusion. This prevents identical turns from entering the new training pool. Paraphrases, common writing patterns and shared templates can remain.
+2. [Swift](../CorrectionLab.swift) produces the same legal choices used at inference. A reference frame supplies only the training label and training history. Missing targets count as search failures. Candidate features describe agreement with the advisor, parser, scope, operation, edit proposal and previous state. No item identities, receipt amounts, chat IDs, family labels or expected frames enter the learned features. Q5 stores at most two blocked edits to an unanswered request, separately from answered history.
+3. [Four candidates](learning.md) train independently in parallel from cached features. They share no learned parameters with one another. The three single scorers and one specialist model all use Q4 as a fixed advisor. Each new rollout uses its own history. The controls use unmodified Q4 and the first permitted Q5 option respectively.
+4. [Ranking](pipeline.py) gives selection and regression equal weight. The loss on each split is `(all errors + wrong answers + dropped-scope turns + answers to unsupported requests) / turns`. A missing answer costs one unit. A wrong answer costs at least two. Rank breaks ties by fewer wrong answers, then more exact turns, then earlier fit. Controls remain visible even if they win. The best trained fit is retained for research.
+5. The best fit's **feedback** failures set the next round's budget by family. Each family receives one dialogue, then a share proportional to one plus its error cost. Largest remainders distribute leftover slots. [Generation](generation_notes.md) uses separate seeded streams for the eight families. The selection labels never pick messages for synthesis. Candidate selection can still influence the loop indirectly through which fit supplies feedback.
+6. By default there are four rounds including the initial seed fit, four workers and 512 new conversations per additional round. Stop after two consecutive rounds without improvement, at the budget, or after reaching the 98% development floor without a dropped filter or an answer to an unsupported query. This is a bounded search. A plateau may indicate that the correct scope was never proposed, which more training alone cannot fix.
+
+### Development history
+
+The [initial run](first-ranking.md) at commit 4285914 ranked the unmodified Q4 control first. Feedback and Q4 development errors exposed qualifiers misread as new items, cancellation carrying a stale restriction and edits that changed both comparison sides. We revised proposal generation and ran the same selection protocol again before benchmarking. The selection set was reused for ranking, so only the new challenge measures generalization to previously unscored conversations.

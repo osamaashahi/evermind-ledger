@@ -70,8 +70,10 @@ struct CorrectionChoices {
                     e.tokens.dropFirst($0 + 1).first == "first" || e.tokens.dropFirst($0 + 1).first == "as"
                 }) == true { pair(b, a) } else { pair(a, b) }
             } else if let a = old, let b = prior?.other {
-                let left = s.any("left", "former", "first") || (named == a.names && named != b.names)
-                let right = s.any("right", "latter", "second") || (named == b.names && named != a.names)
+                let kept = s.contains("leave @item alone", "keep @item unchanged", "keep @item the same")
+                let targetNames = kept ? Array(named.dropFirst()) : named
+                let left = s.any("left", "former", "first") || (targetNames == a.names && targetNames != b.names)
+                let right = s.any("right", "latter", "second") || (targetNames == b.names && targetNames != a.names)
                 let replacement = named.filter { !a.names.contains($0) && !b.names.contains($0) }
                 let changeA = left || (!replacement.isEmpty && !Set(a.names).isDisjoint(with: named))
                 let changeB = right || (!replacement.isEmpty && !Set(b.names).isDisjoint(with: named))
@@ -96,7 +98,8 @@ struct CorrectionChoices {
 
         let removing = s.any("remove", "drop", "exclude", "excluding", "minus", "without", "except", "omit", "subtract") ||
             s.contains("take out", "leave off", "leave out")
-        let substituting = s.any("replace", "swap", "switch", "change", "instead", "not") && named.count > 1
+        let substituting = (s.any("replace", "swap", "switch", "change", "instead", "not") ||
+                            s.contains("in place of")) && named.count > 1
         let narrowing = !named.isEmpty && !removing && !substituting &&
             s.any("only", "alone", "just", "solely") && prior?.other == nil
         let allowEdit = removing || substituting
@@ -109,6 +112,11 @@ struct CorrectionChoices {
             if s.any("replace", "change", "switch", "swap", "not") { return e.dates[1] }
             return nil
         }()
+        let fixedPair = suggested.first(where: { $0.op == .compare })
+        let bothDates = prior?.other != nil && hinted == nil && e.dates.count == 1 && s.any("both")
+        let explicitSide = prior?.other != nil && fixedPair != nil &&
+            (s.contains("leave @item alone", "keep @item unchanged", "keep @item the same") ||
+             (substituting && s.any("swap", "replace", "switch") && named.count == 2 && !s.any("reverse", "flip")))
         let canExecute = !named.isEmpty || prior != nil || hinted != nil || q4 != .clarify
         func allowed(_ f: Frame) -> Bool {
             if f == .clarify { return true }
@@ -124,7 +132,13 @@ struct CorrectionChoices {
             let requiredDates = replacement.map { [$0] } ?? e.dates
             if !requiredDates.allSatisfy({ f.primary.dates == $0 || f.other?.dates == $0 }) { return false }
             if e.dates.isEmpty && previousDate != .all && f.primary.dates == .all && f.other == nil { return false }
-            if explicitlyOrdered && f.op == .compare && f != suggested.first(where: { $0.op == .compare }) { return false }
+            if (explicitlyOrdered || explicitSide || bothDates) && f != fixedPair { return false }
+            if s.contains("in place of @item"), let removed = named.last, items.contains(removed) { return false }
+            if let hinted, !s.any("compare", "versus", "vs", "difference", "against"), f.op != hinted,
+               (s.contains("how many", "have i paid", "the most", "the least") && e.dates.count < 2 && named.count <= 1 ||
+                scope.open != nil && s.withdrawal && s.any("total", "count", "average", "list")) {
+                return false
+            }
             if let open = space.resumption {
                 if !all && named.isEmpty && !open.names.isEmpty && Set(open.names) != items { return false }
                 if e.dates.isEmpty && !open.dates.allSatisfy({ f.primary.dates == $0 || f.other?.dates == $0 }) { return false }
@@ -134,7 +148,13 @@ struct CorrectionChoices {
         let sorted = rank.frames.indices.sorted {
             rank.scores[$0] == rank.scores[$1] ? $0 < $1 : rank.scores[$0] > rank.scores[$1]
         }
+        // A precise, supported request to list a previous selection is
+        // stronger evidence than a low-confidence refusal by the advisor.
+        let explicitList = hinted == .list && prior != nil && scope.open == nil && named.isEmpty &&
+            e.dates.isEmpty && e.constraints.isEmpty && s.any("list", "show", "receipts", "see") &&
+            s.any("it", "that", "those", "them", "these")
         var candidates = [q4] + suggested + [.clarify]
+        if explicitList, let old { candidates = [Frame(.list, old), .clarify] }
         if let native = e.reference, !e.unseenReference { candidates.append(native) }
         candidates += sorted.prefix(3).map { rank.frames[$0] }
         var seen = Set<Frame>()
@@ -161,6 +181,7 @@ struct CorrectionChoices {
             if f == q4 { roles.append("q4") }
             if f == rank.best { roles.append("raw") }
             if f == suggested.first { roles.append("editPlan") }
+            if f == candidates.first { roles.append("default") }
             if f == e.reference { roles.append("parser") }
             if f.op == hinted { roles.append("cue") }
             if f.op == inherited { roles.append("repeat") }
@@ -214,8 +235,20 @@ struct CorrectionQuery {
         return choices.frames[best]
     }
 
+    static func prepare(_ input: ChatInput, memory: inout QuestionMemory, lexicon: Lexicon) -> RepairSpace {
+        let words = Lexicon.tokens(input.text)
+        // An explicit new question resets context even if it contains
+        // words which would also withdraw an earlier restriction.
+        let fresh = ["new question", "separate question", "separate request", "start fresh", "start over",
+                     "new topic", "moving on", "different question"].contains {
+            words.starts(with: $0.split(separator: " ").map(String.init))
+        }
+        if fresh { memory = QuestionMemory() }
+        return RepairSpace(input, memory: memory, lexicon: lexicon)
+    }
+
     func turn(_ input: ChatInput, memory: inout QuestionMemory, lexicon: Lexicon) -> Frame {
-        let space = RepairSpace(input, memory: memory, lexicon: lexicon)
+        let space = Self.prepare(input, memory: &memory, lexicon: lexicon)
         let choices = CorrectionChoices(space: space, base: base)
         let frame = choose(choices)
         memory.recordCorrection(frame, from: space, unresolved: choices.scope.unresolved)

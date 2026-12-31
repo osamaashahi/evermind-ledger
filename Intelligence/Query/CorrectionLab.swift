@@ -16,7 +16,7 @@ extension CorrectionQuery {
         for chat in try Corpus.train.read(from: source) {
             var memory = QuestionMemory()
             for turn in chat {
-                let space = RepairSpace(turn.input, memory: memory, lexicon: CrossFit.vocabulary)
+                let space = Self.prepare(turn.input, memory: &memory, lexicon: CrossFit.vocabulary)
                 let choices = CorrectionChoices(space: space, base: base)
                 let gold = choices.frames.firstIndex(of: turn.answer) ?? -1
                 data.append(try encoder.encode(Example(features: choices.features, gold: gold)))
