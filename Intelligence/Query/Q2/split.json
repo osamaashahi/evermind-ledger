@@ -75,10 +75,10 @@
   "independent_shared_with_older_tests": 2,
   "independent_shared_with_q1_training": 0,
   "supplemental": {
-    "dialogues": 449,
-    "distinct": 808,
-    "sha256": "b305eb3a54b5792870a21a0cc0dde00c66f641ca19069b8d3300c914df5cbf03",
-    "turns": 972
+    "dialogues": 744,
+    "distinct": 1397,
+    "sha256": "16ec4a07abbd25ee2721a87ac24695f25efcf0cf40c083c8011ac9276f90bdad",
+    "turns": 1762
   },
   "validation": {
     "dialogues": 121,

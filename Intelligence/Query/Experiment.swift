@@ -20,6 +20,7 @@ enum Experiment {
             let destination = args.count > 1 ? args[1] : "\(CrossFit.path)/weights.json"
             if args.first == "q2-fit" { try Verifier.fit(model).save(destination) }
             try Verifier.load(destination).validate(model)
+            try Verifier.load(destination).check(model)
         case "q2-compare":
             let path = args.count > 1 ? args[1] : "\(root)/Q2/weights.json"
             try await Replay.run(QueryModel.load("\(root)/weights.json"),

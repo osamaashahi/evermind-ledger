@@ -31,8 +31,14 @@ struct Verifier: Codable {
         }
         let required = example.hints.contains("constraint") ? 0.5 : 0.0
         guard support.logit(example.hints) >= required else { return .clarify }
-        if let native = e.reference, native != .clarify, e.unseenReference,
-           e.history.last == nil && e.mentions.isEmpty { return native }
+        if let native = e.reference, native != .clarify, e.unseenReference {
+            // A scope with an explicitly named but missing item must retain it,
+            // so that the ledger can disclose the gap in its evidence.
+            let names = Set(native.primary.names + (native.other?.names ?? []))
+            let mixed = example.coordinatedItems && !names.isDisjoint(with: e.mentions)
+                && !names.isSubset(of: e.mentions)
+            if mixed || (e.history.last == nil && e.mentions.isEmpty) { return native }
+        }
         var best = Frame.clarify
         var threshold = -1.5
         for option in example.candidates {

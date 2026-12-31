@@ -67,6 +67,7 @@ def partition():
     reserved = held | texts(q1) | texts(validation)
     authored = groups((HERE / "Teach.tsv").read_text())
     generated = groups(subprocess.check_output([sys.executable, "-BS", str(HERE / "boundaries.py")], text=True))
+    references = groups(subprocess.check_output([sys.executable, "-BS", str(HERE / "references.py")], text=True))
     extra = []
     for source in (authored, generated):
         families = defaultdict(list)
@@ -78,6 +79,9 @@ def partition():
         cutoff = len(eligible) // 5
         val.extend(g for family in eligible[:cutoff] for g in family)
         extra.extend(family for family in eligible[cutoff:])
+    # These targeted contrasts were added after inspecting validation.
+    # Validation stays fixed. Neither branch can overlap any reserved text.
+    extra.extend([g] for g in references if not utterances(g) & reserved)
     validation_text = texts(val)
     supplement = [g for family in extra if not texts(family) & validation_text for g in family]
     assert not (texts(base) | texts(supplement)) & (held | validation_text)

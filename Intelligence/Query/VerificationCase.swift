@@ -8,6 +8,7 @@ struct VerificationCase {
     let rank: Ranking
     let hybrid: Frame
     let isCommand: Bool
+    let coordinatedItems: Bool
     let hints: [String]
     let candidates: [Frame]
     let roles: [Frame: Program]
@@ -18,11 +19,30 @@ struct VerificationCase {
         let ranking = model.rank(e)
         roles = Dictionary(uniqueKeysWithValues: e.programs().map { ($0.frame, $0) })
         isCommand = input.text.hasPrefix("/")
+        // Missing terms must be retained inside a user-stated enumeration.
+        // A trailing courtesy is not an item, nor is a comparison connective.
+        let courtesy = ["thanks", "thank", "please"]
+        let comma = input.text.split(separator: ",").dropFirst().contains { part in
+            Lexicon.tokens(String(part)).first.map { !courtesy.contains($0) } ?? false
+        }
+        coordinatedItems = comma || !Set(e.tokens).isDisjoint(with: ["and", "or", "plus"])
         let fallback = isCommand ? (native ?? .clarify) : model.combine(ranking, evidence: e)
         evidence = e
         rank = ranking
         hybrid = fallback
-        hints = Self.supportFeatures(e, ranking: ranking)
+        var signals = Self.supportFeatures(e, ranking: ranking)
+        // Tokenization strips possessives. Keep the ownership signal when
+        // attached to an unrecognized word, excluding contractions and dates.
+        let rawWords = input.text.lowercased().replacingOccurrences(of: "’", with: "'")
+            .split { !$0.isLetter && $0 != "'" }
+        if rawWords.contains(where: { token in
+            guard token.hasSuffix("'s") else { return false }
+            let stem = String(token.dropLast(2))
+            return !["it", "what", "when", "who", "that", "how", "here", "there", "let", "where",
+                     "which", "why"].contains(stem) && !QuestionDates.canStart(stem)
+                && !lexicon.known.contains(stem) && e.tokens.contains(stem)
+        }) { signals.append("ownership") }
+        hints = signals
         var frames = [Frame]()
         for f in [fallback, native ?? .clarify, ranking.best] where f != .clarify && !frames.contains(f) {
             frames.append(f)
@@ -138,6 +158,13 @@ struct VerificationCase {
             result.insert("edit")
         }
         if words.contains("all") || words.contains("everything") { result.insert("widen") }
+        if !words.isDisjoint(with: ["full", "entire", "whole"]) && !words.isDisjoint(with: ["ledger", "history"]) {
+            result.insert(frame.primary.dates == .all ? "fullPeriod" : "retainedPeriod")
+        }
+        if let last = old, !last.primary.names.isEmpty, frame.primary.names == last.primary.names,
+           !words.isDisjoint(with: ["both", "same", "those", "two", "three", "four", "five"]) {
+            result.insert("groupKept")
+        }
         if let role = roles[frame] {
             result.insert("itemRole." + role.itemRole)
             result.insert("timeRole." + role.dateRole)
