@@ -24,12 +24,17 @@ extension RecoveryQuery {
     }
 
     func study(_ sets: [Corpus], q3: JointQuery) throws {
+        try write(humanDiagnostic(q3: q3), as: "human-results")
+        try audit(sets)
+    }
+
+    func humanDiagnostic(q3: JointQuery, correction: CorrectionQuery? = nil) throws -> [String] {
         // Separate diagnostic on linked, out-of-scope customer turns.
         // No agent messages, credit details or real transaction history.
         let human = try Corpus.Human.read()
         let names = Lexicon(Corpus.Human.labels)
         var report = ["route\tturns\tclarified\tunrouted\twrongAnswers\twrongFollowups\tbothClarified"]
-        for route in Variant.allCases {
+        for route in Variant.allCases where route != .correct || correction != nil {
             var clarified = 0, silent = 0, wrong = 0, follow = 0, complete = 0
             for chat in human {
                 var history = History(), memory = QuestionMemory()
@@ -38,7 +43,13 @@ extension RecoveryQuery {
                     throw LabError.invalid("Invalid banking diagnostic")
                 }
                 for (i, turn) in chat.enumerated() {
-                    let actual = predict(turn.input, variant: route, history: history, memory: &memory, lexicon: names, q3: q3)
+                    let actual: Frame?
+                    if let correction, route == .correct {
+                        actual = correction.turn(turn.input, memory: &memory, lexicon: names)
+                    } else {
+                        actual = predict(turn.input, variant: route, history: history, memory: &memory,
+                                         lexicon: names, q3: q3)
+                    }
                     if actual == .clarify { clarified += 1 }
                     else {
                         exact = false
@@ -53,8 +64,7 @@ extension RecoveryQuery {
             report.append(([route.rawValue] + [clarified + silent + wrong, clarified, silent, wrong, follow, complete]
                 .map(String.init)).joined(separator: "\t"))
         }
-        try write(report, as: "human-results")
-        try audit(sets)
+        return report
     }
 
     private func audit(_ sets: [Corpus]) throws {

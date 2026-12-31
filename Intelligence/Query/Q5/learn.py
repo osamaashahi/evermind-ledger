@@ -7,7 +7,8 @@ from random import Random
 
 
 # Prior and step sizes are in each loss's own score units.
-DEFAULTS = {"perceptron": (0.30, 1.0), "softmax": (1.50, 0.15), "margin": (0.65, 0.10)}
+DEFAULTS = {"perceptron": (0.30, 1.0), "softmax": (1.50, 0.15),
+            "margin": (0.65, 0.10), "experts": (0.65, 0.10)}
 
 
 def configs(round_index: int, previous: dict | None, seed: int) -> list[dict]:
@@ -16,9 +17,9 @@ def configs(round_index: int, previous: dict | None, seed: int) -> list[dict]:
     trust = incumbent.get("trust", 1.0)
     winner = incumbent.get("name")
     result = []
-    others = iter((-1, 1, 0))
+    others = iter((-1, 1, 0, 0))
     for name, (prior, step) in DEFAULTS.items():
-        # Rotate the perturbations so each challenger tests both directions.
+        # Reverse two perturbations each round and keep the third challenger at the incumbent scale.
         direction = 0 if name == winner else next(others)
         if round_index % 2 == 0:
             direction *= -1
@@ -31,8 +32,17 @@ def configs(round_index: int, previous: dict | None, seed: int) -> list[dict]:
     return result
 
 
-def _examples(paths, stats):
-    vocab, examples = {}, []
+def _gate(features):
+    """Route the entire turn, including the default, before removing common terms."""
+    if any("role.pending" in v for v in features):
+        return "pending/"
+    if any("role.paired" in v for v in features):
+        return "paired/"
+    return "plain/"
+
+
+def _examples(paths, stats, experts):
+    groups = {}
     for path in paths:
         with Path(path).open(encoding="utf-8") as stream:
             for line, row in enumerate(stream, 1):
@@ -49,16 +59,18 @@ def _examples(paths, stats):
                 elif len(features) == 1:
                     stats["forced"] += 1
                 else:
-                    # Shared terms cancel in all three objectives. Keep the
-                    # original order everywhere, including sparse updates.
+                    prefix = _gate(features) if experts else ""
+                    vocab, examples = groups.setdefault(prefix, ({}, []))
+                    # Shared terms cancel in every ranking objective.
                     common = set(features[0]).intersection(*features[1:])
                     choices = [[vocab.setdefault(k, len(vocab)) for k in v if k not in common]
                                for v in features]
                     examples.append((gold, choices))
-    if not examples:
+    if not groups:
         raise ValueError("No rankable training turns")
-    stats.update(trained=len(examples), features=len(vocab))
-    return vocab, examples
+    stats.update(trained=sum(len(x) for _, x in groups.values()),
+                 features=sum(len(v) for v, _ in groups.values()))
+    return groups
 
 
 def _contrast(gold, rival):
@@ -72,13 +84,9 @@ def _contrast(gold, rival):
     return diff
 
 
-def fit(paths, config, destination):
-    """Fit one candidate from scratch, independently of any evaluation data."""
+def _fit_ranker(vocab, examples, config, stats):
+    """Give each ranker its own shuffle, weight vector and averaging clock."""
     name, prior, step = config["name"], config["prior"], config["step"]
-    if name not in DEFAULTS or config["epochs"] < 1 or step <= 0 or prior < 0:
-        raise ValueError("Invalid training configuration")
-    stats = dict(turns=0, missing=0, forced=0, updates=0)
-    vocab, examples = _examples(paths, stats)
     rng = Random(config["seed"])
     weights = [0.0] * len(vocab)
     squares = [0.0] * len(vocab)
@@ -127,8 +135,24 @@ def fit(paths, config, destination):
             stats["updates"] += 1
     if name != "softmax":
         weights = [v / duration for v in averaged]
-    sparse = {k: round(weights[i], 10) for k, i in vocab.items() if abs(weights[i]) > 5e-11}
+    return {k: round(weights[i], 10) for k, i in vocab.items() if abs(weights[i]) > 5e-11}
+
+
+def fit(paths, config, destination):
+    """Fit one candidate from scratch, independently of any evaluation data."""
+    name, prior, step = config["name"], config["prior"], config["step"]
+    if name not in DEFAULTS or config["epochs"] < 1 or step <= 0 or prior < 0:
+        raise ValueError("Invalid training configuration")
+    stats = dict(turns=0, missing=0, forced=0, updates=0)
+    experts = name == "experts"
+    groups = _examples(paths, stats, experts)
+    sparse = {}
+    for prefix, (vocab, examples) in groups.items():
+        weights = _fit_ranker(vocab, examples, config, stats)
+        sparse.update((prefix + key, value) for key, value in weights.items())
     model = dict(format=5, prior=prior, weights=sparse)
+    if experts:
+        model["experts"] = True
     Path(destination).write_text(json.dumps(model, sort_keys=True, separators=(",", ":"),
                                             allow_nan=False) + "\n", encoding="utf-8")
     return dict(stats, nonzero=len(sparse))
