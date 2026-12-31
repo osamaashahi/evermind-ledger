@@ -6,6 +6,11 @@ import Foundation
 struct QuestionMemory {
     private(set) var answered = History()
     private(set) var pending: Unresolved?
+
+    mutating func recordCorrection(_ frame: Frame, from space: RepairSpace, unresolved: Unresolved?) {
+        record(frame, from: space, remember: false)
+        if frame == .clarify && !space.command { pending = unresolved }
+    }
     private var chatID: UUID?
 
     func context(for input: ChatInput) -> (History, Unresolved?) {
@@ -37,7 +42,19 @@ struct Unresolved {
     let metric: Operation?
     let requirements: Set<Need>
 
+    // Q5 can retain a blocked scope across at most two explicit edits.
+    // Q4 always builds a new pending request from a single turn.
+    let edits: Int
+    init(names: [String], dates: [Window], metric: Operation?, needs: Set<Need>, edits: Int) {
+        self.names = names
+        self.dates = dates
+        self.metric = metric
+        requirements = needs
+        self.edits = edits
+    }
+
     init?(_ signal: QuerySignal) {
+        edits = 0
         let e = signal.e
         guard e.mentions.count <= 12, e.dates.count <= 2,
               !e.mentions.isEmpty || !e.dates.isEmpty || signal.metric != nil else { return nil }

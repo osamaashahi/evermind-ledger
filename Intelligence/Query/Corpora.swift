@@ -15,7 +15,7 @@ struct Turn {
 }
 
 enum Corpus: String {
-    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent, Novel, Public, Recovery, Human
+    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent, Novel, Public, Recovery, Human, Challenge
 
     static let benchmarks: [Corpus] = [.Development, .Holdout, .Fresh, .Unfamiliar, .Legacy, .Locked, .Blind]
     static let currency = LedgerCurrency(code: "USD", scale: 2)
@@ -25,6 +25,9 @@ enum Corpus: String {
     var labels: [String] {
         switch self {
         case .Legacy: return ["coffee", "tea", "eggs", "milk"]
+        case .Challenge:
+            return ["soap", "pet treats", "oat milk", "milk", "rent", "bike hire", "noodles", "book",
+                    "charger", "train pass", "mangoes", "fuel", "lunch", "parking", "taxi"]
         case .Recovery:
             return ["postage", "shampoo", "batteries", "train fare", "cab", "supper", "laundry",
                     "rice", "apples", "lemonade", "phone credit", "pet food", "bread", "socks", "sandwich"]
@@ -54,6 +57,7 @@ enum Corpus: String {
         switch self {
         case .train, .validation: return "\(output)/\(rawValue).tsv"
         case .Recovery: return "\(root)/Q4/Recovery.tsv"
+        case .Challenge: return "\(root)/Q5/Challenge.tsv"
         case .Human: return "\(output)/q4/human.tsv"
         case .Public, .Novel: return "\(root)/Q3/\(rawValue).tsv"
         case .Independent: return "\(root)/Q2/Independent.tsv"
@@ -85,7 +89,8 @@ enum Corpus: String {
             bounds = .init(start: components[0], end: components[1])
         }
         let names = items == "*" ? [] : items.components(separatedBy: ",")
-        guard self == .Legacy || names.allSatisfy(labels.contains) else {
+        let missing = self == .Challenge ? ["shampoo", "stamps", "dessert"] : []
+        guard self == .Legacy || names.allSatisfy((labels + missing).contains) else {
             throw LabError.invalid("Invalid \(rawValue) items")
         }
         return Selection(names, bounds)

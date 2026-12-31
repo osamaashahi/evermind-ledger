@@ -24,12 +24,17 @@ extension RecoveryQuery {
     }
 
     func study(_ sets: [Corpus], q3: JointQuery) throws {
+        try write(humanDiagnostic(q3: q3), as: "human-results")
+        try audit(sets)
+    }
+
+    func humanDiagnostic(q3: JointQuery, correction: CorrectionQuery? = nil) throws -> [String] {
         // Separate diagnostic on linked, out-of-scope customer turns.
         // No agent messages, credit details or real transaction history.
         let human = try Corpus.Human.read()
         let names = Lexicon(Corpus.Human.labels)
         var report = ["route\tturns\tclarified\tunrouted\twrongAnswers\twrongFollowups\tbothClarified"]
-        for route in Variant.allCases {
+        for route in Variant.allCases where route != .correct || correction != nil {
             var clarified = 0, silent = 0, wrong = 0, follow = 0, complete = 0
             for chat in human {
                 var history = History(), memory = QuestionMemory()
@@ -38,7 +43,13 @@ extension RecoveryQuery {
                     throw LabError.invalid("Invalid banking diagnostic")
                 }
                 for (i, turn) in chat.enumerated() {
-                    let actual = predict(turn.input, variant: route, history: history, memory: &memory, lexicon: names, q3: q3)
+                    let actual: Frame?
+                    if let correction, route == .correct {
+                        actual = correction.turn(turn.input, memory: &memory, lexicon: names)
+                    } else {
+                        actual = predict(turn.input, variant: route, history: history, memory: &memory,
+                                         lexicon: names, q3: q3)
+                    }
                     if actual == .clarify { clarified += 1 }
                     else {
                         exact = false
@@ -53,8 +64,7 @@ extension RecoveryQuery {
             report.append(([route.rawValue] + [clarified + silent + wrong, clarified, silent, wrong, follow, complete]
                 .map(String.init)).joined(separator: "\t"))
         }
-        try write(report, as: "human-results")
-        try audit(sets)
+        return report
     }
 
     private func audit(_ sets: [Corpus]) throws {
@@ -104,5 +114,50 @@ extension RecoveryQuery {
     private func write(_ rows: [String], as name: String) throws {
         try (rows.joined(separator: "\n") + "\n").write(toFile: "\(Self.path)/\(name).tsv",
                                                       atomically: true, encoding: .utf8)
+    }
+}
+
+/// Post-scoring inspection only. Never feed the reference selection back
+/// into the chat. Cross-check every turn against stored SQLite decisions.
+extension RecoveryQuery {
+    func inspectRepairs() throws {
+        let raw = try String(contentsOfFile: "\(Self.path)/results.tsv.turns", encoding: .utf8)
+        let recorded = raw.split(separator: "\n").filter { $0.hasPrefix("Recovery\trecover\t") }
+        let chats = try Corpus.Recovery.read()
+        let names = Lexicon(Corpus.Recovery.labels)
+        guard recorded.count == 200 && chats.count == 50 else { throw LabError.invalid("Incomplete recovery study") }
+        var report = ["chat\tturn\tclarifiedFirst\tusedPending\toutcome\tcorrectCandidate\tcorrectTopScore\toperation\titems\tdates"]
+        for (d, chat) in chats.enumerated() {
+            var memory = QuestionMemory()
+            var previous: Frame?
+            for (i, current) in chat.enumerated() {
+                let space = RepairSpace(current.input, memory: memory, lexicon: names)
+                let (actual, rank) = turn(current.input, memory: &memory, lexicon: names)
+                let gold = current.answer
+                let items = actual.primary.names == gold.primary.names && actual.other?.names == gold.other?.names
+                let dates = actual.primary.dates == gold.primary.dates && actual.other?.dates == gold.other?.dates
+                let row = ["Recovery", "recover", String(d), String(i), gold.op.rawValue, actual.op.rawValue,
+                           actual == gold ? "1" : "0", items ? "1" : "0", dates ? "1" : "0"]
+                guard recorded[d * 4 + i] == row.joined(separator: "\t") else {
+                    throw LabError.invalid("Repair inspection diverged at \(current.group)")
+                }
+                defer { previous = actual }
+                guard d < 38 && i > 0 && chat[i-1].answer == .clarify else { continue }
+                let present = rank.frames.contains(gold)
+                let outcome: String
+                if actual == gold { outcome = "correct" }
+                else if !present { outcome = "absent" }
+                else if space.blocked { outcome = "unresolved" }
+                else if space.unsafe { outcome = "guard" }
+                else if actual == .clarify { outcome = "declined" }
+                else { outcome = "wrong" }
+                let flags = [present, rank.best == gold, actual.op == gold.op, items, dates]
+                report.append(([current.group, String(i+1), previous == .clarify ? "1" : "0",
+                                space.resumption == nil ? "0" : "1", outcome] + flags.map { $0 ? "1" : "0" })
+                                .joined(separator: "\t"))
+            }
+        }
+        guard report.count == 39 else { throw LabError.invalid("Incomplete repair pairs") }
+        print(report.joined(separator: "\n"))
     }
 }

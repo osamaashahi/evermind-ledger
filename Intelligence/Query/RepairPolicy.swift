@@ -4,10 +4,13 @@ import Foundation
 extension RepairSpace {
     /// Check the new utterance too. Withdrawing the old condition does
     /// not grant permission to ignore a different one in the same turn.
-    var unsafe: Bool {
+    var unsafe: Bool { prohibited(correction: false) }
+    var unsafeAfterCorrection: Bool { prohibited(correction: true) }
+
+    private func prohibited(correction: Bool) -> Bool {
         let e = base.evidence
         let s = signals
-        guard !abandoned, !blocked, !s.vague, !s.e.tokens.isEmpty, input.text.utf8.count <= 600,
+        guard !abandoned, correction || (!blocked && !s.vague), !s.e.tokens.isEmpty, input.text.utf8.count <= 600,
               Lexicon.tokens(input.text).count <= 64, e.mentions.count <= 12, e.dates.count <= 2,
               !e.dates.contains(where: { ($0.start ?? "") > input.day }) else { return true }
         if s.any("balance", "balances", "transfer", "transfers", "deposit", "withdraw", "dispute",
@@ -26,6 +29,7 @@ extension RepairSpace {
            let code = e.tokens.dropFirst(i + 1).first?.uppercased(),
            input.text.split(whereSeparator: { !$0.isLetter }).contains(Substring(code)),
            Locale.commonISOCurrencyCodes.contains(code) { return true }
+        if correction { return false }
         if resumption == nil {
             if base.unsupported { return true }
             if e.history.last == nil && e.mentions.isEmpty && s.any("it", "them", "those", "these", "both") &&

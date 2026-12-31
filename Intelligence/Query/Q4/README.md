@@ -1,5 +1,50 @@
 # Q4 conversational recovery
 
+## Results
+
+**Keep the current app parser.** Q4 recovered more conversations and reduced wrong answers, but it still answered 62 questions incorrectly and deferred 105 answerable requests. Only Blind met the 98% floor for exact turns, answer precision and answer recall together. These results evaluate research models. The shipping app and V13 expense confirmation path are unchanged.
+
+The [full comparison](metrics.md) covers 1,658 turns in 693 chats across 11 datasets. The separate 100-message banking diagnostic is excluded. We froze the new synthetic chats in 3e06a8d, banking pairs in 7a0125e and Q4 in ab1fc06. We verified the previous results before comparing routes. The [raw counts](results.tsv) include every approach on each set.
+
+| Route | Exact turns | Answer precision | Answer recall | Wrong answers | Answerable turns deferred |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| App | 74.67% | 88.69% | 73.55% | 128 | 281 |
+| Q1 alone | 80.94% | 83.69% | 85.71% | 228 | 88 |
+| Q1 hybrid | 81.79% | 86.28% | 85.71% | 186 | 116 |
+| Q2 | 84.02% | 88.25% | 86.96% | 158 | 107 |
+| Q3 | 87.33% | 92.78% | 86.67% | 92 | 118 |
+| Q3 standalone | 87.82% | 92.90% | 87.25% | 91 | 111 |
+| Q3 standalone with checks | 87.64% | 93.77% | 86.08% | 78 | 127 |
+| Q4 without pending memory | 87.39% | 94.97% | 85.71% | 62 | 147 |
+| Q4 | 89.93% | 95.14% | 88.86% | 62 | 105 |
+
+Exact turns include correct clarifications. Q4 correctly answered 1,213 of 1,365 supported turns and clarified 278 of 293 unsupported ones. On the ten earlier datasets, Q4 improved from Q3's 92.87% to 93.28% exact turns and from 94.96% to 96.50% precision. Recall slipped from 92.93% to 92.85%. The increase in overall recall across eleven sets comes from the new repair chats. The mixture of fixtures does not estimate real usage.
+
+### Did pending memory help?
+
+On the [new synthetic conversations](Recovery.md), Q4 got 131/200 turns and 21/50 entire chats right. Q3 managed 94/200 and 4/50. Q4 without pending memory scored 97/200 and 8/50. Restoring the pending state gained 35 turns and lost one. The paired change was +17.0 percentage points, with a 95% bootstrap interval of +9.0 to +25.5 points over whole chats. Q4 got 128/197 turns right when scoring only new wording.
+
+Among 38 required clarification-and-repair pairs, Q4 clarified first on 35, answered 15 repairs correctly and got both turns right on 14. Q3 and Q4 without pending memory each got both turns right on zero. Q4 answered 5/16 time repairs, 7/12 filter withdrawals, 2/6 operation changes and 1/4 comparison completions correctly. Of the remaining 23 repairs, four led to a wrong answer and 19 to another clarification.
+
+The [candidate audit](coverage.tsv) found 44 of 149 supported recovery turns lacked the right selection in the search. Of these, 38 followed an earlier error. An earlier failure can change the candidate set. Even perfect ranking under these fixed histories would allow only 105/149 (70.47%) recall on this set. On the ten earlier sets Q4 lacked the correct selection on 11 supported turns, down from 26 for Q3.
+
+### What went wrong
+
+The [post-scoring inspection](repairs.tsv) checks each decision against the saved SQLite flags and classifies the 38 repairs. An absent target takes precedence. Among the 23 errors, four lacked the right candidate, eleven left an apparent condition unresolved, two were blocked by another guard, three were declined by the scorer and three selected another available interpretation. One of the four missing-candidate cases also returned a wrong answer. These are decision paths, not independent causes.
+
+- In r01, “By lately I mean this month” repeated the old vague word while supplying a precise period. The model asked again.
+- In r18, the scorer identified the requested list but the filter check rejected the withdrawal of a cash-only restriction.
+- In r36, the scorer got the query right, then the ordering rule reversed “against today, with yesterday first.”
+- In legacy16, “How much was dinner last Friday?” selected all items on Friday when dinner was missing from the vocabulary. The fixture contained no payments that day, so the scope error was visible even though there was no amount to return. A busier ledger could yield an unrelated total. Q4 also deferred a request for a missing item called “repair” and a mixed tea-and-toast request. Legacy fell from 19/19 to 16/19.
+
+### Human evidence
+
+On CLINC150 Q4 scored 141/150 exact turns, with 52/57 correct financial answers and 89/93 correct clarifications. On the [separate banking diagnostic](human-results.tsv) it clarified 99/100 turns, gave one inappropriate answer and correctly declined both turns in 49/50 pairs. These sources do not measure success on human-written, answerable expense follow-ups. The remaining evidence gap is material.
+
+### Recommendation
+
+Keep bounded pending memory in the research branch. First make missing items an invariant across all paths. A user-named item must remain in the selection or trigger a clarification. Test it against ledgers with unrelated payments on the same day. Next separate the previous condition from the replacement in a repair, and preserve user-specified comparison order. Train on corrections and explicit withdrawals using separate development material. Evaluate a fresh, consented set of human-written expense dialogues on fictional receipts with author-confirmed scopes and mixed entry/question routing. Keep these eleven sets as regressions.
+
 ## Protocol before training
 
 Keep this experiment outside the app. Measure whether a query can be repaired without treating an unanswered request as a confirmed result or allowing an old answer to leak into a different chat. Store a bounded description of one pending question. A missing date can be supplied by the next turn. An unsupported filter needs to be removed explicitly. Clear pending context on abandonment, a new topic, another failed repair, or a chat switch. No raw message, payment amount or user identity belongs in pending state.
@@ -37,6 +82,10 @@ The [split manifest](split.json) records 9,819 training turns in 3,756 dialogues
 Run from the repository root with Swift 6, SQLite, zlib and Python 3.12. The scripts use the local toolchain and checked-in assets.
 
     bash Scripts/query-recovery.sh check
+
+The separate repair inspection uses the recorded per-turn output from that run. Reproduce it from the same directory.
+
+    bash Scripts/query-model.sh q4-repairs | cmp - Intelligence/Query/Q4/repairs.tsv
 
 The check verifies data manifests and the licensed extract, retrains the model, checks weights and validation, replays the eleven datasets and verifies the resulting reports. It checks the 50 previous SQLite rows byte for byte and the two standalone Q3 controls on their common columns. The final two columns in the raw results count wins and losses relative to the app. The Q3 exploratory study used Q2 as its reference for those columns. The bank diagnostic stays outside these totals.
 

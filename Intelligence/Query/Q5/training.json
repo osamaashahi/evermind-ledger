@@ -1,0 +1,1450 @@
+{
+  "advisor": "0fb8fd19d3015fb784689650d6deecd1c0da852c116663739d6a0b0db91adb53",
+  "data": {
+    "evaluation_sha256": {
+      "Blind.tsv": "a7848b093ab8002800d87bed510d5d01d7e2b12e4cfa953fb75b049aaf0d60df",
+      "Challenge.tsv": "3352f5c1bec6e58100e06ebbf5eacfd35ab86f60f8456446b8b1e17f24da9d4d",
+      "Independent.tsv": "040759bd6d05910f7a6c5d006e40a0456b164650b2e66a6244df84d6d202b07e",
+      "Legacy.tsv": "851b29b36f024413683599c1d89affe8278b956b54036db88cba418afdd07fed",
+      "Novel.tsv": "7c32c2b2bc0624dc1088142db002bb589ce3f717b71cdce460e6ae7fa0ae9e7b",
+      "Public.tsv": "bea7293226b91bd1aa09724f8e0146026676d7abdd7d84a9477f4175a4342ffb",
+      "Recovery.tsv": "1cf5ee96fdd95c97fdbd4990b2a83ce33a1fd43acf7f74e0a5e3942c19bf2f0e",
+      "RetrievalDevelopment.tsv": "19c78abf8979fe170d436320e41ae7838a572b9e31e29293d41ff8939f4052af",
+      "RetrievalFresh.tsv": "ff0c2057b1bfc00b5cdce1a5894a2bf9fc69073044a4dc2706fc07ee56634505",
+      "RetrievalHoldout.tsv": "12020f224e165bd6862f32708772959993bc8cebf90e55b3083c65fa3ec168c8",
+      "RetrievalLocked.tsv": "964e673f7db31e4b3115c980da93a7932f0c3bcc5c9a072677d3c8b5eebf8c1c",
+      "RetrievalUnfamiliar.tsv": "c5768c217734fa1be9e29a8ecc70a6ea53ef926ed9ae6c67a7b25c2f068de724",
+      "human.tsv": "323e2ae45b337d1a82576e2541b733c882472f5871e62101bca33b0a755c6875"
+    },
+    "feedback": {
+      "dialogues": 40,
+      "distinct": 160,
+      "sha256": "c1d44e29ec6e9c00e4aa4df1bb197c60d893a0635421a08e33184f7bf4578233",
+      "turns": 160
+    },
+    "overlaps": {
+      "Challenge": {
+        "prior_evaluation": 0,
+        "q4_train": 0,
+        "q4_tune": 0
+      },
+      "Development": {
+        "prior_evaluation": 0,
+        "q4_train": 0,
+        "q4_tune": 0
+      }
+    },
+    "q4_train_sha256": "352c83676ed57377d5a76a5d17a89f0559d37eece06be53d638c4a82a5bb20b9",
+    "regression": {
+      "dialogues": 143,
+      "distinct": 371,
+      "sha256": "9ab0cd4b6e5beae37980e880d77363eb1e0c2581876b2c9f01d9c59a04861c16",
+      "turns": 413
+    },
+    "rounds": [
+      {
+        "counts": {
+          "compare": 15,
+          "followup": 116,
+          "items": 102,
+          "operation": 88,
+          "period": 88,
+          "reset": 15,
+          "unsupported": 15,
+          "withdraw": 73
+        },
+        "dialogues": 512,
+        "distinct": 1081,
+        "index": 1,
+        "rejected_duplicates": 0,
+        "rejected_reserved": 89,
+        "reserved_overlap": 0,
+        "seed": 6187,
+        "sha256": "e5dc11c2ee6dd5500fb203b3c630ece14b7d8fb1ac5928d89a3b2b00e2beed94",
+        "source": "r0-perceptron",
+        "turns": 1988
+      },
+      {
+        "counts": {
+          "compare": 15,
+          "followup": 116,
+          "items": 102,
+          "operation": 88,
+          "period": 88,
+          "reset": 15,
+          "unsupported": 15,
+          "withdraw": 73
+        },
+        "dialogues": 512,
+        "distinct": 1073,
+        "index": 2,
+        "rejected_duplicates": 0,
+        "rejected_reserved": 61,
+        "reserved_overlap": 0,
+        "seed": 6187,
+        "sha256": "1ab94512213da7fb378b073506e8c70dff9fce02f2d8d1d39326d7f10aa35e54",
+        "source": "r0-perceptron",
+        "turns": 1996
+      }
+    ],
+    "seed": {
+      "control_seed": 5729,
+      "controls": 250,
+      "dialogues": 616,
+      "distinct": 1972,
+      "rejected": 0,
+      "repairs": 366,
+      "reserved_overlap": 0,
+      "sha256": "c751c8fadb5edc10ea4d8e2aaa6cb76817ddde9b0af499706b9db294f085428d",
+      "turns": 2211
+    },
+    "selection": {
+      "dialogues": 40,
+      "distinct": 160,
+      "sha256": "2d4989bb3230556860baae006506d4f49cdb46a3dc0602902f9c142cbd00cab8",
+      "turns": 160
+    }
+  },
+  "ranked": [
+    {
+      "config": {
+        "epochs": 6,
+        "name": "perceptron",
+        "prior": 0.3,
+        "seed": 6187,
+        "step": 1.0,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 421,
+        "missing": 111,
+        "nonzero": 100,
+        "trained": 1679,
+        "turns": 2211,
+        "updates": 7
+      },
+      "name": "r0-perceptron",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.89375,
+          "dropped": 2,
+          "exact": 143,
+          "missed": 9,
+          "precision": 0.9245283018867925,
+          "recall": 0.8521739130434782,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 8
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "2f12894270580d214e1830531cc2a96c721f0f25d03e158d95a510d58e89e367"
+    },
+    {
+      "config": {
+        "decay": 0.05,
+        "epochs": 6,
+        "name": "softmax",
+        "prior": 1.5,
+        "seed": 6187,
+        "step": 0.15,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 421,
+        "missing": 111,
+        "nonzero": 219,
+        "trained": 1679,
+        "turns": 2211,
+        "updates": 10074
+      },
+      "name": "r0-softmax",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.89375,
+          "dropped": 2,
+          "exact": 143,
+          "missed": 9,
+          "precision": 0.9245283018867925,
+          "recall": 0.8521739130434782,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 8
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "91da67cb6ab03dc04cc088e63fcfd4c3a6ce09987061bd3246af2e9f98d79a40"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "margin",
+        "prior": 0.65,
+        "seed": 6187,
+        "step": 0.1,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 421,
+        "missing": 111,
+        "nonzero": 145,
+        "trained": 1679,
+        "turns": 2211,
+        "updates": 47
+      },
+      "name": "r0-margin",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.89375,
+          "dropped": 2,
+          "exact": 143,
+          "missed": 9,
+          "precision": 0.9245283018867925,
+          "recall": 0.8521739130434782,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 8
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "6a7c61da63eec80be2a4137dbd069b942f6b96a658e908de96fa162208c53a98"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "experts",
+        "prior": 0.65,
+        "seed": 6187,
+        "step": 0.1,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 503,
+        "forced": 421,
+        "missing": 111,
+        "nonzero": 349,
+        "trained": 1679,
+        "turns": 2211,
+        "updates": 81
+      },
+      "name": "r0-experts",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.89375,
+          "dropped": 2,
+          "exact": 143,
+          "missed": 9,
+          "precision": 0.9245283018867925,
+          "recall": 0.8521739130434782,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 8
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "f6ff89f1230c3571733aa6685751efc851abd7be9b251b54338261d7fe601484"
+    },
+    {
+      "config": {
+        "decay": 0.05,
+        "epochs": 6,
+        "name": "softmax",
+        "prior": 0.6,
+        "seed": 6188,
+        "step": 0.15,
+        "trust": 0.4
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 12,
+          "items": 1,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 751,
+        "missing": 175,
+        "nonzero": 219,
+        "trained": 3273,
+        "turns": 4199,
+        "updates": 19638
+      },
+      "name": "r1-softmax",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.9375,
+          "dropped": 1,
+          "exact": 150,
+          "missed": 7,
+          "precision": 0.9722222222222222,
+          "recall": 0.9130434782608695,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 3
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "e2e9f07801979e95a2ac2c749927d32f4b83f664667080b7b9802170efd97334"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "margin",
+        "prior": 1.04,
+        "seed": 6188,
+        "step": 0.1,
+        "trust": 1.6
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 751,
+        "missing": 175,
+        "nonzero": 202,
+        "trained": 3273,
+        "turns": 4199,
+        "updates": 518
+      },
+      "name": "r1-margin",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.9125,
+          "dropped": 2,
+          "exact": 146,
+          "missed": 9,
+          "precision": 0.9528301886792453,
+          "recall": 0.8782608695652174,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 5
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "dd743025b947dc02c1371813651dca4ffee3f804e928c66abba3fb4f0b0aa1cb"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "perceptron",
+        "prior": 0.3,
+        "seed": 6189,
+        "step": 1.0,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 15,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 12,
+          "items": 1,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 1073,
+        "missing": 236,
+        "nonzero": 175,
+        "trained": 4886,
+        "turns": 6195,
+        "updates": 124
+      },
+      "name": "r2-perceptron",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.95625,
+          "dropped": 0,
+          "exact": 153,
+          "missed": 5,
+          "precision": 0.9818181818181818,
+          "recall": 0.9391304347826087,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "regression": {
+          "accuracy": 0.9854721549636803,
+          "dropped": 0,
+          "exact": 407,
+          "missed": 3,
+          "precision": 0.9906832298136646,
+          "recall": 0.9815384615384616,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 3
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "0a5eaff901ec6079f8744626da648ef6ed4d1c21c06c7384708a07c7a9a9e355"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "perceptron",
+        "prior": 0.3,
+        "seed": 6188,
+        "step": 1.0,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 12,
+          "items": 1,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 751,
+        "missing": 175,
+        "nonzero": 174,
+        "trained": 3273,
+        "turns": 4199,
+        "updates": 73
+      },
+      "name": "r1-perceptron",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.91875,
+          "dropped": 2,
+          "exact": 147,
+          "missed": 9,
+          "precision": 0.9622641509433962,
+          "recall": 0.8869565217391304,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 4
+        },
+        "regression": {
+          "accuracy": 0.9709443099273608,
+          "dropped": 0,
+          "exact": 401,
+          "missed": 7,
+          "precision": 0.9842767295597484,
+          "recall": 0.963076923076923,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 5
+        },
+        "selection": {
+          "accuracy": 0.64375,
+          "dropped": 6,
+          "exact": 103,
+          "missed": 40,
+          "precision": 0.7792207792207793,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 4,
+          "wrong": 17
+        }
+      },
+      "sha256": "14c8faca3ba9da40b69ec3fae0dfb784a106153396647767c6ebed07a137b606"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "margin",
+        "prior": 0.374228,
+        "seed": 6189,
+        "step": 0.1,
+        "trust": 0.575736
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 15,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 10,
+          "missed": 1,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 12,
+          "items": 1,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 1073,
+        "missing": 236,
+        "nonzero": 206,
+        "trained": 4886,
+        "turns": 6195,
+        "updates": 765
+      },
+      "name": "r2-margin",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.95,
+          "dropped": 0,
+          "exact": 152,
+          "missed": 6,
+          "precision": 0.981651376146789,
+          "recall": 0.9304347826086956,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "regression": {
+          "accuracy": 0.9830508474576272,
+          "dropped": 0,
+          "exact": 406,
+          "missed": 3,
+          "precision": 0.9875776397515528,
+          "recall": 0.9784615384615385,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 4
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "12acb2c853b703fa569c7ccd66164b06fb6ab8b5fc436870305b0a7a24c01a04"
+    },
+    {
+      "feedback": {
+        "compare": {
+          "correct": 13,
+          "dates": 2,
+          "items": 3,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 8,
+          "dates": 2,
+          "dropped": 2,
+          "missed": 5,
+          "refused": 5
+        },
+        "period": {
+          "correct": 11,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "operation": 1,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 10,
+          "operation": 1,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 14,
+          "unsupported": 1
+        },
+        "withdraw": {
+          "correct": 6,
+          "dates": 1,
+          "dropped": 2,
+          "items": 2,
+          "missed": 3,
+          "operation": 1,
+          "refused": 7
+        }
+      },
+      "name": "control",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.7875,
+          "dropped": 5,
+          "exact": 126,
+          "missed": 15,
+          "precision": 0.8118811881188119,
+          "recall": 0.7130434782608696,
+          "turns": 160,
+          "unsupported": 1,
+          "wrong": 19
+        },
+        "regression": {
+          "accuracy": 0.9903147699757869,
+          "dropped": 0,
+          "exact": 409,
+          "missed": 2,
+          "precision": 0.9938080495356038,
+          "recall": 0.9876923076923076,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.65,
+          "dropped": 6,
+          "exact": 104,
+          "missed": 34,
+          "precision": 0.7380952380952381,
+          "recall": 0.5486725663716814,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 22
+        }
+      }
+    },
+    {
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 13,
+          "missed": 4,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 17,
+          "items": 3
+        },
+        "operation": {
+          "correct": 5,
+          "dates": 4,
+          "dropped": 4,
+          "missed": 6,
+          "refused": 5
+        },
+        "period": {
+          "correct": 12,
+          "dates": 1,
+          "dropped": 1,
+          "missed": 2,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 7,
+          "dates": 1,
+          "dropped": 2,
+          "items": 2,
+          "missed": 3,
+          "refused": 7
+        }
+      },
+      "name": "guard",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.83125,
+          "dropped": 7,
+          "exact": 133,
+          "missed": 15,
+          "precision": 0.88,
+          "recall": 0.7652173913043478,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 12
+        },
+        "regression": {
+          "accuracy": 0.9854721549636803,
+          "dropped": 3,
+          "exact": 407,
+          "missed": 1,
+          "precision": 0.9845679012345679,
+          "recall": 0.9815384615384616,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 5
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      }
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "experts",
+        "prior": 0.65,
+        "seed": 6189,
+        "step": 0.1,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 13,
+          "dropped": 1,
+          "items": 1,
+          "missed": 1,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 528,
+        "forced": 1073,
+        "missing": 236,
+        "nonzero": 418,
+        "trained": 4886,
+        "turns": 6195,
+        "updates": 565
+      },
+      "name": "r2-experts",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.9375,
+          "dropped": 1,
+          "exact": 150,
+          "missed": 6,
+          "precision": 0.963302752293578,
+          "recall": 0.9130434782608695,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 4
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 8,
+          "exact": 102,
+          "missed": 39,
+          "precision": 0.759493670886076,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 19
+        }
+      },
+      "sha256": "2b4e00beeaed2b6f4e222c3604160ac5be87f2df7db58c2b5c5c0f61a59d0465"
+    },
+    {
+      "config": {
+        "decay": 0.05,
+        "epochs": 6,
+        "name": "softmax",
+        "prior": 2.136396,
+        "seed": 6189,
+        "step": 0.15,
+        "trust": 1.424264
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 11,
+          "missed": 5,
+          "operation": 2,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 15,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 12,
+          "items": 1,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 219,
+        "forced": 1073,
+        "missing": 236,
+        "nonzero": 219,
+        "trained": 4886,
+        "turns": 6195,
+        "updates": 29316
+      },
+      "name": "r2-softmax",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.95,
+          "dropped": 0,
+          "exact": 152,
+          "missed": 5,
+          "precision": 0.9727272727272728,
+          "recall": 0.9304347826086956,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 3
+        },
+        "regression": {
+          "accuracy": 0.9806295399515739,
+          "dropped": 3,
+          "exact": 405,
+          "missed": 3,
+          "precision": 0.984472049689441,
+          "recall": 0.9753846153846154,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 5
+        },
+        "selection": {
+          "accuracy": 0.6375,
+          "dropped": 6,
+          "exact": 102,
+          "missed": 40,
+          "precision": 0.7692307692307693,
+          "recall": 0.5309734513274337,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 18
+        }
+      },
+      "sha256": "385e3ecfdbb252e891aac88bdb415fe27c17769410a4210f351bd9ebc69f08a7"
+    },
+    {
+      "config": {
+        "epochs": 6,
+        "name": "experts",
+        "prior": 0.65,
+        "seed": 6188,
+        "step": 0.1,
+        "trust": 1.0
+      },
+      "feedback": {
+        "compare": {
+          "correct": 18,
+          "refused": 2
+        },
+        "followup": {
+          "correct": 12,
+          "missed": 5,
+          "operation": 1,
+          "refused": 2
+        },
+        "items": {
+          "correct": 20
+        },
+        "operation": {
+          "correct": 15,
+          "refused": 5
+        },
+        "period": {
+          "correct": 10,
+          "dates": 1,
+          "dropped": 2,
+          "items": 1,
+          "missed": 3,
+          "refused": 5
+        },
+        "reset": {
+          "correct": 11,
+          "refused": 9
+        },
+        "unsupported": {
+          "correct": 5,
+          "refused": 15
+        },
+        "withdraw": {
+          "correct": 11,
+          "items": 2,
+          "refused": 7
+        }
+      },
+      "fit": {
+        "features": 528,
+        "forced": 751,
+        "missing": 175,
+        "nonzero": 433,
+        "trained": 3273,
+        "turns": 4199,
+        "updates": 455
+      },
+      "name": "r1-experts",
+      "scores": {
+        "feedback": {
+          "accuracy": 0.91875,
+          "dropped": 2,
+          "exact": 147,
+          "missed": 8,
+          "precision": 0.9532710280373832,
+          "recall": 0.8869565217391304,
+          "turns": 160,
+          "unsupported": 0,
+          "wrong": 5
+        },
+        "regression": {
+          "accuracy": 0.9878934624697336,
+          "dropped": 0,
+          "exact": 408,
+          "missed": 3,
+          "precision": 0.9937888198757764,
+          "recall": 0.9846153846153847,
+          "turns": 413,
+          "unsupported": 0,
+          "wrong": 2
+        },
+        "selection": {
+          "accuracy": 0.63125,
+          "dropped": 8,
+          "exact": 101,
+          "missed": 40,
+          "precision": 0.7564102564102564,
+          "recall": 0.5221238938053098,
+          "turns": 160,
+          "unsupported": 5,
+          "wrong": 19
+        }
+      },
+      "sha256": "d933e7e09c44be133df5ca888d4d55bbb55141bfe2beb6420c4e5157966fde4a"
+    }
+  ],
+  "selected": "r0-perceptron",
+  "settings": {
+    "budget": 512,
+    "patience": 2,
+    "rounds": 4,
+    "seed": 6187
+  },
+  "stop": "plateau"
+}
