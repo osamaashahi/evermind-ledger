@@ -40,6 +40,11 @@ extension JointSpace {
             return true
         }
         if e.dates.contains(where: { ($0.start ?? "") > input.day }) { return true }
+        return requestsConversion
+    }
+
+    var requestsConversion: Bool {
+        let e = evidence
         if let i = e.tokens.lastIndex(of: "in"), i + 1 < e.tokens.count,
            !Self.denominations.isDisjoint(with: e.tokens.dropFirst(i + 1)) { return true }
         return false

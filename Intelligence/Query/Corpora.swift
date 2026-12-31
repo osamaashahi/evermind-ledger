@@ -15,7 +15,7 @@ struct Turn {
 }
 
 enum Corpus: String {
-    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent, Novel, Public
+    case train, validation, Development, Holdout, Fresh, Unfamiliar, Locked, Blind, Legacy, Independent, Novel, Public, Recovery, Human
 
     static let benchmarks: [Corpus] = [.Development, .Holdout, .Fresh, .Unfamiliar, .Legacy, .Locked, .Blind]
     static let currency = LedgerCurrency(code: "USD", scale: 2)
@@ -25,6 +25,9 @@ enum Corpus: String {
     var labels: [String] {
         switch self {
         case .Legacy: return ["coffee", "tea", "eggs", "milk"]
+        case .Recovery:
+            return ["postage", "shampoo", "batteries", "train fare", "cab", "supper", "laundry",
+                    "rice", "apples", "lemonade", "phone credit", "pet food", "bread", "socks", "sandwich"]
         case .Novel:
             return ["dog treats", "petrol", "groceries", "electric bill", "matches", "socks", "pizza", "gym pass",
                     "cleaning", "bus ticket", "ferry", "camera", "eye drops", "flowers", "tea bags"]
@@ -50,6 +53,8 @@ enum Corpus: String {
     var path: String {
         switch self {
         case .train, .validation: return "\(output)/\(rawValue).tsv"
+        case .Recovery: return "\(root)/Q4/Recovery.tsv"
+        case .Human: return "\(output)/q4/human.tsv"
         case .Public, .Novel: return "\(root)/Q3/\(rawValue).tsv"
         case .Independent: return "\(root)/Q2/Independent.tsv"
         case .Legacy, .Blind: return "\(root)/\(rawValue).tsv"

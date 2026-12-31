@@ -2,7 +2,7 @@ import Foundation
 @testable import QueryLedger
 
 enum Variant: String, CaseIterable {
-    case current, learned, hybrid, verified, joint
+    case current, learned, hybrid, verified, joint, raw, guardedRaw, forget, recover
     static let original: [Variant] = [.current, .learned, .hybrid]
 }
 

@@ -15,6 +15,15 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q4-compare", "q4-smoke":
+            let q3 = try JointQuery("\(root)/Q3/weights.json")
+            let q4 = try RecoveryQuery(args.count > 1 ? args[1] : "\(root)/Q4/weights.json")
+            let smoke = args.first == "q4-smoke"
+            let sets = smoke ? [Corpus.validation] : Corpus.benchmarks + [.Independent, .Novel, .Public, .Recovery]
+            let name = smoke ? "smoke" : "results"
+            try await Replay.run(q3.prior, sets: sets, destination: "\(RecoveryQuery.path)/\(name).tsv",
+                                 verifier: q3.verifier, joint: q3, recovery: q4)
+            if !smoke { try q4.study(sets, q3: q3) }
         case "q4-fit", "q4-validate":
             let path = args.count > 1 ? args[1] : "\(RecoveryQuery.path)/weights.json"
             if args.first == "q4-fit" { try RecoveryQuery.fit(to: path) }

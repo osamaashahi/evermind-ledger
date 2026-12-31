@@ -15,13 +15,32 @@ private extension LedgerStore {
 
 enum Replay {
     static func run(_ model: QueryModel, sets: [Corpus], destination: String,
-                    verifier: Verifier? = nil, joint: JointQuery? = nil) async throws {
-        let variants = Variant.original + (verifier == nil ? [] : [.verified]) + (joint == nil ? [] : [.joint])
+                    verifier: Verifier? = nil, joint: JointQuery? = nil, recovery: RecoveryQuery? = nil) async throws {
+        let variants = recovery != nil ? Variant.allCases : Variant.original + (verifier == nil ? [] : [.verified]) + (joint == nil ? [] : [.joint])
         var rows = ["corpus\tvariant\t" + Metrics.header]
         var diagnostics = ["corpus\tvariant\tdialogue\tposition\texpected\tpredicted\texact\titems\tdates"]
-        for set in sets {
-            let results = try await measure(set, using: model, verifier: verifier, joint: joint,
-                                            variants: variants, diagnostics: &diagnostics)
+        // Each corpus uses an independent directory, seed and dialogue
+        // snapshots. Preserve input order in both published files.
+        typealias Batch = (Int, [Variant: Metrics], [String])
+        let batches = try await withThrowingTaskGroup(of: Batch.self) { group in
+            var completed = [Batch]()
+            for (index, set) in sets.enumerated() {
+                group.addTask {
+                    var detail = [String]()
+                    let scores = try await measure(set, using: model, verifier: verifier, joint: joint,
+                                                   recovery: recovery, variants: variants, diagnostics: &detail)
+                    return (index, scores, detail)
+                }
+                if recovery == nil || index >= 2 {
+                    if let batch = try await group.next() { completed.append(batch) }
+                }
+            }
+            for try await batch in group { completed.append(batch) }
+            return completed.sorted { $0.0 < $1.0 }
+        }
+        for (index, results, detail) in batches {
+            let set = sets[index]
+            diagnostics.append(contentsOf: detail)
             for variant in variants {
                 guard let score = results[variant] else { throw LabError.invalid("Missing variant") }
                 let row = "\(set.rawValue)\t\(variant.rawValue)\t" + score.row
@@ -35,7 +54,7 @@ enum Replay {
     }
 
     private static func measure(_ set: Corpus, using model: QueryModel, verifier: Verifier?,
-                                joint: JointQuery?, variants: [Variant], diagnostics: inout [String]) async throws -> [Variant: Metrics] {
+                                joint: JointQuery?, recovery: RecoveryQuery?, variants: [Variant], diagnostics: inout [String]) async throws -> [Variant: Metrics] {
         let groups = try set.read()
         let fm = FileManager.default
         let folder = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -51,7 +70,7 @@ enum Replay {
                 let copy = folder.appendingPathComponent("\(index)-\(variant.rawValue).sqlite")
                 try fm.copyItem(at: original, to: copy)
                 let answers = try await predict(turns.map(\.input), at: copy, using: model,
-                                                variant: variant, verifier: verifier, joint: joint,
+                                                variant: variant, verifier: verifier, joint: joint, recovery: recovery,
                                                 lexicon: lexicon, purchases: purchases)
                 if variant == .current { baseline = answers }
                 guard baseline.count == turns.count, answers.count == turns.count else {
@@ -75,11 +94,11 @@ enum Replay {
     }
 
     private static func predict(_ turns: [ChatInput], at file: URL, using model: QueryModel,
-                                variant: Variant, verifier: Verifier?, joint: JointQuery?, lexicon: Lexicon,
+                                variant: Variant, verifier: Verifier?, joint: JointQuery?, recovery: RecoveryQuery?, lexicon: Lexicon,
                                 purchases: [Purchase]) async throws -> [Frame?] {
         let store = try LedgerStore(url: file)
         let chat = try await store.newChat().activeChatID
-        var history = History()
+        var history = History(), memory = QuestionMemory()
         var answers = [Frame?]()
         var saved = [(UUID, SpendingReport?)]()
         for turn in turns {
@@ -89,8 +108,14 @@ enum Replay {
             if variant == .current {
                 state = try await store.send(input, suggest: true)
             } else {
-                let frame = model.predict(input, history: history, lexicon: lexicon, variant: variant,
+                let frame: Frame?
+                if let recovery, let joint {
+                    frame = recovery.predict(input, variant: variant, history: history, memory: &memory,
+                                             lexicon: lexicon, q3: joint)
+                } else {
+                    frame = model.predict(input, history: history, lexicon: lexicon, variant: variant,
                                           verifier: verifier, joint: joint)
+                }
                 state = try await store.answerInLab(input, plan: frame ?? .clarify)
             }
             guard let message = state.currentChatMessages.last, message.id == input.id,
@@ -106,7 +131,7 @@ enum Replay {
             }
             let actual = message.query.map(Frame.init)
             answers.append(actual)
-            history.append(actual, mentions: variant == .joint ? JointLanguage.mentions(input, history, lexicon) : [])
+            history.append(actual, mentions: variant.tracksOrder ? JointLanguage.mentions(input, history, lexicon) : [])
         }
         await store.close()
         let reopened = try LedgerStore(url: file)

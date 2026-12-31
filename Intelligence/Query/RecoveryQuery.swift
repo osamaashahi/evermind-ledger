@@ -20,9 +20,7 @@ struct RecoveryQuery {
         let s = space.signals
         let e = base.evidence
         if space.command { return e.reference ?? .clarify }
-        guard !space.abandoned && !space.blocked && !s.vague && !s.e.tokens.isEmpty &&
-              space.input.text.utf8.count <= 600 && Lexicon.tokens(space.input.text).count <= 64 else { return .clarify }
-        if space.resumption == nil && base.unsupported { return .clarify }
+        guard !space.unsafe else { return .clarify }
         if let native = e.reference, native != .clarify, e.unseenReference && !base.global && !base.unsupported {
             let all = Set(native.primary.names + (native.other?.names ?? []))
             if s.any("and", "or", "plus") && !all.isDisjoint(with: e.mentions) && !all.isSubset(of: e.mentions) {
@@ -31,7 +29,7 @@ struct RecoveryQuery {
             if e.mentions.isEmpty && e.history.last == nil && s.any("on", "for") && ranking.best != .clarify &&
                 !s.any("all", "everything") { return native }
         }
-        return ranking.best
+        return space.preferred(ranking) ?? ranking.best
     }
 
     func turn(_ input: ChatInput, memory: inout QuestionMemory, lexicon: Lexicon,
@@ -44,6 +42,7 @@ struct RecoveryQuery {
     }
 
     func validate() throws {
+        try check()
         let dev = try Corpus.train.read(from: "\(Self.path)/tune.tsv")
         let lexicon = CrossFit.vocabulary
         var full = Metrics(), control = Metrics()

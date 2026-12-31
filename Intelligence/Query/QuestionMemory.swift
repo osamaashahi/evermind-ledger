@@ -20,7 +20,8 @@ struct QuestionMemory {
         let keep = remember && frame == .clarify && !space.command &&
             (pending == nil || newTopic) && !space.abandoned
         pending = keep ? Unresolved(space.signals) : nil
-        let order = space.resumption?.names ?? space.signals.e.mentions
+        let mentioned = space.signals.e.mentions
+        let order = mentioned.isEmpty ? space.resumption?.names ?? [] : mentioned
         answered.append(frame, mentions: order)
     }
 }
@@ -125,9 +126,10 @@ struct QuerySignal {
         if any("sum", "total", "combined", "altogether") || contains("how much", "add up", "add them up", "amount to") {
             return .total
         }
-        if any("list", "show", "fetch", "find", "receipts", "view", "pull", "display", "individual", "each", "history", "breakdown", "itemize") {
+        if any("list", "show", "fetch", "find", "receipts", "view", "pull", "display", "individual", "each", "history", "breakdown", "itemize") || contains("walk me through", "one by one") {
             return .list
         }
+        if reset && contains("did i", "was there", "were there") { return .exists }
         if ["any", "did", "were", "was", "have", "are", "is", "has"].contains(e.tokens.first ?? "") {
             return .exists
         }
