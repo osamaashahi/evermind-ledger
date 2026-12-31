@@ -313,7 +313,7 @@ struct ComparePrice: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("Done") { editing = nil }
+                Button("Done") { editing = nil }.accessibilityIdentifier("finishTyping")
             }
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(645), .large])
@@ -358,7 +358,7 @@ struct ComparePrice: View {
     private func numberField(_ name: String, text: Binding<String>, field: EntryField) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             LedgerFieldLabel(title: name)
-            TextField("0", text: text, prompt: Text("0").foregroundColor(.journalMuted))
+            TextField(name, text: text, prompt: Text("0").foregroundColor(.journalMuted))
                 .keyboardType(.decimalPad)
                 .focused($editing, equals: field)
                 .monospacedDigit()
@@ -366,7 +366,10 @@ struct ComparePrice: View {
                 .accessibilityIdentifier(field == .amount ? "offerAmount" : "offerQuantity")
                 .ledgerInput(focused: editing == field)
                 .contentShape(Rectangle())
-                .simultaneousGesture(TapGesture().onEnded { editing = field })
+                .simultaneousGesture(TapGesture().onEnded {
+                    if editing != field { editing = field }
+                })
+                .id(field)
         }
     }
 

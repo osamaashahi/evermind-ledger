@@ -72,7 +72,16 @@ final class PurchaseFlowTests: XCTestCase {
         let count = (amount.value as? String)?.count ?? 0
         XCTAssertGreaterThan(count, 0)
         amount.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: count) + price)
+        checkField(amount, value: price)
         if app.buttons["finishTyping"].exists { app.buttons["finishTyping"].tap() }
+    }
+
+    private func checkField(_ field: XCUIElement, value: String,
+                            file: StaticString = #filePath, line: UInt = #line) {
+        let expected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [expected], timeout: 10), .completed,
+                       "Expected \(field.identifier) to contain \(value), found \(String(describing: field.value))",
+                       file: file, line: line)
     }
 
     private func replaceAmount(_ price: String) {
@@ -339,7 +348,9 @@ final class PurchaseFlowTests: XCTestCase {
         let price = app.textFields["offerAmount"]
         tap(price)
         price.typeText("300")
-        if app.buttons["Done"].exists { tap(app.buttons["Done"]) }
+        checkField(price, value: "300")
+        checkField(app.textFields["offerQuantity"], value: "1.5")
+        if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
         XCTAssertTrue(verdict.waitForExistence(timeout: 25))
         tap(app.buttons["savePriceOffer"])
         tap(app.buttons["Save purchase"])
