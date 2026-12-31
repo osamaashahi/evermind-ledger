@@ -32,7 +32,10 @@ fi
 "$runner" q3-compare "$weights"
 python3 -BS "$lab/compare.py" | tee "$out/metrics.md"
 if [[ $mode == check ]]; then
-    for name in results.tsv metrics.md previous-coverage.tsv coverage.tsv; do
+    # Exploratory decision-only controls run after the locked comparisons.
+    "$runner" q3-study "$weights"
+    head -n 9 "$out/previous-coverage.tsv" | cmp - Intelligence/Query/Q2/coverage.tsv
+    for name in results.tsv metrics.md previous-coverage.tsv coverage.tsv ablations.tsv; do
         cmp "$out/$name" "$lab/$name"
     done
     echo "Q3, all paired results and both coverage analyses reproduced."

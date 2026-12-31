@@ -15,6 +15,8 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q3-study":
+            try JointQuery(args.count > 1 ? args[1] : "\(root)/Q3/weights.json").study()
         case "q3-compare":
             let path = args.count > 1 ? args[1] : "\(root)/Q3/weights.json"
             let model = try QueryModel.load("\(root)/weights.json")
