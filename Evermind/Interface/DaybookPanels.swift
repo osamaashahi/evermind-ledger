@@ -26,14 +26,14 @@ struct JournalBar: View {
     var body: some View {
         HStack(spacing: 0) {
             if page == .day {
-                (Text("Daybook") + Text(".").foregroundColor(.journalAccent))
+                (Text(EvermindApp.displayName) + Text(".").foregroundColor(.journalAccent))
                     .font(.journalItalic(.largeTitle)).tracking(-1.2)
                     .lineLimit(1).minimumScaleFactor(0.65)
-                    .accessibilityLabel("Daybook").accessibilityAddTraits(.isHeader)
+                    .accessibilityLabel(EvermindApp.displayName).accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("daybookTitle")
             } else {
                 Button { perform(.page(.day)) } label: {
-                    Label("Daybook", systemImage: "chevron.left").frame(minHeight: 44)
+                    Label(EvermindApp.displayName, systemImage: "chevron.left").frame(minHeight: 44)
                 }
                 .foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("backToDaybook")
@@ -58,7 +58,7 @@ struct JournalBar: View {
             } label: {
                 Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(Rectangle())
             }
-            .accessibilityLabel("Daybook menu").accessibilityIdentifier("daybookMenu")
+            .accessibilityLabel("\(EvermindApp.displayName) menu").accessibilityIdentifier("daybookMenu")
         }
         .font(.body.weight(.medium))
         .foregroundStyle(Color.daybookInk)
@@ -75,7 +75,7 @@ struct DaybookQuestions: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
-                DaybookSheetTitle(title: recent ? "Recent questions" : "Ask Evermind")
+                DaybookSheetTitle(title: recent ? "Recent questions" : "Ask \(EvermindApp.displayName)")
                 JournalLandscape()
                     .padding(.vertical, 6)
                 if recent {

@@ -3,6 +3,8 @@ import UIKit
 
 @main
 struct EvermindApp: App {
+    nonisolated static let displayName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Sumrise"
+
     @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     private static let model = V13Runtime()
     @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30))

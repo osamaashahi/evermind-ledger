@@ -213,9 +213,9 @@ final class PurchaseFlowTests: XCTestCase {
     func testDaybookFirstRunAndPendingManualPrice() {
         start()
         checkTotal("0")
-        XCTAssertTrue(app.staticTexts["daybookTitle"].exists)
+        XCTAssertEqual(app.staticTexts["daybookTitle"].label, "Sumrise")
         XCTAssertTrue(app.buttons["newExpense"].exists)
-        XCTAssertTrue(app.buttons["askEvermind"].exists)
+        XCTAssertEqual(app.buttons["askEvermind"].label, "Ask Sumrise")
         fillStarter("tryTea", expecting: "Choose currency for Tea 180")
         XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
         tap(app.buttons["sendMessage"])

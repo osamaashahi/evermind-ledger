@@ -203,7 +203,7 @@ struct AboutSheet: View {
                 }
                 .ledgerRows()
             }
-            .ledgerList("About Evermind")
+            .ledgerList("About \(EvermindApp.displayName)")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }

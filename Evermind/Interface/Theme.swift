@@ -112,29 +112,13 @@ struct JournalLeader: View {
     }
 }
 
-/// A fixed aspect ratio keeps the sun and moon circular at every text size.
+/// The asset catalog switches between matching Paper and Ink renders.
+/// Each includes the fade behind the total and the mist at the waterline.
 struct JournalLandscape: View {
-    @Environment(\.colorScheme) private var scheme
-
     var body: some View {
-        Color.conversation
-            .overlay {
-                Image(scheme == .dark ? "Moonlight" : "Alpine")
-                    .resizable()
-                    .scaledToFit()
-                    .hueRotation(.degrees(scheme == .dark ? 0 : -40))
-                    .saturation(scheme == .dark ? 1 : 0.7)
-                    .blendMode(scheme == .dark ? .lighten : .multiply)
-            }
-            .clipped()
-            .compositingGroup()
-            .mask(LinearGradient(stops: [
-                .init(color: .clear, location: 0),
-                .init(color: .black, location: 0.15),
-                .init(color: .black, location: 0.80),
-                .init(color: .clear, location: 1)
-            ], startPoint: .top, endPoint: .bottom))
-            .aspectRatio(1430.0 / 585.0, contentMode: .fit)
+        Image("Rakaposhi")
+            .resizable()
+            .scaledToFit()
             .accessibilityHidden(true)
             .allowsHitTesting(false)
     }
@@ -143,7 +127,7 @@ struct JournalLandscape: View {
 struct Wordmark: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
-            Text("Evermind").foregroundStyle(Color.daybookInk)
+            Text(EvermindApp.displayName).foregroundStyle(Color.daybookInk)
             Text(".").foregroundStyle(Color.journalAccent).accessibilityHidden(true)
         }
         .font(.journalItalic(.largeTitle))

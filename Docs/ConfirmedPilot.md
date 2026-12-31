@@ -17,7 +17,7 @@ Start a **New chat** and ask “How much did I spend today?” The same yogurt c
 
 ## How V13 fits into chat
 
-Try “Just spent 4.75 on a latte.” with a decimal point and two-decimal currency. **Suggested by Evermind** should show latte and 4.75. Editing, dismissal and first-currency confirmation work like other drafts. Only the original message goes to the model. It receives no ledger handle, prior conversation, currency preference or network API. **Enter manually** and **Dismiss** remain available during the check.
+Try “Just spent 4.75 on a latte.” with a decimal point and two-decimal currency. **Suggested by Sumrise** should show latte and 4.75. Editing, dismissal and first-currency confirmation work like other drafts. Only the original message goes to the model. It receives no ledger handle, prior conversation, currency preference or network API. **Enter manually** and **Dismiss** remain available during the check.
 
 1. Keep the existing Swift parser first. Shorthand, known questions, standalone prices and existing drafts never need V13. Multiple prices, unsupported clauses, ambiguous units and malformed amounts stay out of single-price inference. For “Paid 200 for milk and bought bread too.” the Swift draft keeps both items, including the missing price.
 2. The [runtime](../Evermind/Core/V13Runtime.swift) loads the model on first use in a serial actor. Bundled JavaScript runs in the system JavaScriptCore context. User messages are function arguments. The script and compressed weights ship with the app. No browser, installed Node runtime, downloaded code, hosted service or third-party package is required on iPhone.

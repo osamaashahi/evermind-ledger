@@ -50,7 +50,7 @@ struct ChatComposer: View {
                             .foregroundStyle(Color.daybookInk).padding(.horizontal, 13)
                             .frame(minHeight: 36).background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
                             .frame(minHeight: 44).contentShape(Rectangle())
-                    }.accessibilityLabel("Ask Evermind").accessibilityIdentifier("askEvermind")
+                    }.accessibilityLabel("Ask \(EvermindApp.displayName)").accessibilityIdentifier("askEvermind")
                 }
             }
             .padding(.leading, 3).padding(.trailing, 7).padding(.vertical, 3)

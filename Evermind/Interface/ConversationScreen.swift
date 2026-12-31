@@ -26,14 +26,14 @@ struct ConversationScreen: View {
                 workspace(current)
             } else if let reason = ledger.unavailable {
                 ContentUnavailableView {
-                    Label("Daybook unavailable", systemImage: "lock")
+                    Label("\(EvermindApp.displayName) unavailable", systemImage: "lock")
                 } description: {
                     Text(reason)
                 } actions: {
                     Button("Try again") { Task { await ledger.load() } }
                 }
             } else {
-                ProgressView("Opening Daybook…")
+                ProgressView("Opening \(EvermindApp.displayName)…")
             }
         }
         .background(Color.conversation.ignoresSafeArea())

@@ -1,6 +1,6 @@
-# Evermind acceptance
+# Sumrise acceptance
 
-First run the [Daybook walkthrough](Daybook.md) in a fresh QA installation. For the earlier conversational scenarios below, open **Daybook menu → Conversations**. Use the book button to return to the journal. For manual entry tap **+**. For live spending tap the daily total or choose **Filter spending** in the menu.
+First run the [Daybook walkthrough](Daybook.md) in a fresh QA installation. For the earlier conversational scenarios below, open **Sumrise menu → Conversations**. Use the book button to return to the journal. For manual entry tap **+**. For live spending tap the daily total or choose **Filter spending** in the menu.
 
 **Status · Confirmation-first QA pilot.** These are expected outcomes. The [Swift storage tests](../EvermindTests/StorageTests.swift) exercise the native store, while [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) drives the iPhone UI. The SQL tests cover the prototype and native schema independently. A passing SQL result does not establish phone behavior. Record device runs separately below.
 
@@ -59,7 +59,7 @@ Start each row in a new QA ledger. The first choice uses the device suggestion u
 | Change the saved price again to 190, then rename the item. Tap the saved reply. | The chat shows 180 crossed out and 190 current. Expense history retains 150, 180 and 190. Only 190 counts. |
 | Send `Bread ?` in one chat. Start another and send `150`. | The other chat cannot apply the price to bread. Return to the first chat to resolve its pending item. |
 | Rename a chat. Leave unsent text in it, switch chats and return. Search by an earlier message. Relaunch. | Each chat keeps its own composer during switching. The name, sent messages and selection survive relaunch. The unsent text clears. |
-| On a device with a decimal point, send “Just spent 4.75 on a latte.” with networking disabled. | See **Suggested by Evermind**, latte and 4.75. Edit, cancel and reopen. The same draft remains. No pending receipt or currency sheet until approval. Choose a two-decimal currency to save once. |
+| On a device with a decimal point, send “Just spent 4.75 on a latte.” with networking disabled. | See **Suggested by Sumrise**, latte and 4.75. Edit, cancel and reopen. The same draft remains. No pending receipt or currency sheet until approval. Choose a two-decimal currency to save once. |
 | While the first suggestion is loading, dismiss the message or record a different price manually. Repeat with a restart during loading. | A late answer cannot bring back a draft or overwrite a correction. An interrupted message reopens in manual review. Other chat actions remain available. |
 | Send “Got a bid for painting 500”, “Got 35 for babysitting” and “I picked up 3 oat bars at the gym”. | No suggested purchase. Verify the quoted price, income and quantity never change spending. |
 | Tap the sentence example and review “Bought milk for 220 and bread for 150”. Force-quit, reopen and choose a currency. | Two items and a total of 370 appear before and after relaunch. No spending or currency sheet before approval. One currency selection saves both once. Each source shows the exact sentence. |

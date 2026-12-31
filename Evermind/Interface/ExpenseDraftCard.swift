@@ -46,7 +46,7 @@ struct ExpenseDraftCard: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
         return layout {
             if proposal.modelSuggested {
-                Text("Suggested by Evermind")
+                Text("Suggested by \(EvermindApp.displayName)")
                     .fontWeight(.medium)
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("modelSuggested")

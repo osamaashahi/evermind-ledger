@@ -127,10 +127,6 @@ struct LedgerScreen: View {
         .background {
             JournalLandscape()
                 .frame(maxWidth: .infinity, maxHeight: 180, alignment: .trailing)
-                .mask(LinearGradient(stops: [
-                    .init(color: .clear, location: 0.23),
-                    .init(color: .black, location: 0.58)
-                ], startPoint: .leading, endPoint: .trailing))
                 .opacity(compact || typeSize.isAccessibilitySize ? 0.22 : 1)
                 .padding(.horizontal, -22)
         }

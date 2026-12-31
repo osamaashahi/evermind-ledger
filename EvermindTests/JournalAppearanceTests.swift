@@ -14,12 +14,15 @@ final class JournalAppearanceTests: XCTestCase {
     }
 
     @MainActor
-    func testAlpineArtworkUsesTheSameFraming() throws {
-        let day = try XCTUnwrap(UIImage(named: "Alpine"))
-        let night = try XCTUnwrap(UIImage(named: "Moonlight"))
-        XCTAssertGreaterThan(day.size.height, 0)
-        XCTAssertGreaterThan(night.size.height, 0)
-        XCTAssertEqual(day.size.width / day.size.height, night.size.width / night.size.height, accuracy: 0.005)
+    func testRakaposhiHasDistinctPaperAndInkWithMatchingFraming() throws {
+        let paper = try XCTUnwrap(UIImage(named: "Rakaposhi", in: .main,
+                                         compatibleWith: UITraitCollection(userInterfaceStyle: .light)))
+        let ink = try XCTUnwrap(UIImage(named: "Rakaposhi", in: .main,
+                                       compatibleWith: UITraitCollection(userInterfaceStyle: .dark)))
+        XCTAssertEqual(paper.size, ink.size)
+        XCTAssertGreaterThan(paper.size.height, 0)
+        XCTAssertEqual(paper.size.width / paper.size.height, 476.0 / 195.0, accuracy: 0.005)
+        XCTAssertNotEqual(try XCTUnwrap(paper.pngData()), try XCTUnwrap(ink.pngData()))
     }
 }
 #endif

@@ -1,14 +1,16 @@
-# Evermind for iPhone
+# Sumrise for iPhone
 
 Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. The clock opens saved questions. The menu opens **Price book**, **Pending**, **All entries**, filters, conversations, appearance and currency settings.
 
 ## Ink and Paper
 
-Daybook starts in **Dark ink** unless you have already chosen an appearance. Switch between **Dark ink**, **Warm paper** and **System** under **Daybook menu → Appearance**. System follows the iPhone setting. The lake and mountains stay in place as the scene changes from sunlight to moonlight.
+Daybook starts in **Dark ink** unless you have already chosen an appearance. Switch between **Dark ink**, **Warm paper** and **System** under **Sumrise menu → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
 ## Run the source project
+
+The iPhone display name is Sumrise. The Xcode project, scheme, QA bundle identifier and storage keys keep their original names so an update can open existing test journals. The existing app icon is temporary.
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
@@ -30,5 +32,5 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 - Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
 - Save an unpriced item, then long-press its row and discard it. Confirm that it leaves Pending and spending is unchanged.
 - Verify System, Warm paper and Dark ink. In each theme, check the sun or moon stays round and clear of the date and amount. Check the same scene on Ask and Recent questions. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.
-- Switch conversations, relaunch and verify the original messages, pending items and saved answers. Changing the default currency must leave previous purchases and calculations in their own currency.
+- Install over an earlier QA build with the same team and identifier. Confirm that the existing spending history, appearance and currency selection are intact. Switch conversations, relaunch and verify the original messages, pending items and saved answers. Changing the default currency must leave previous purchases and calculations in their own currency.
 - On a physical iPhone, verify the privacy cover in the app switcher, lock and unlock the device, and check protected file access and recovery. A Simulator alone cannot verify those protections.

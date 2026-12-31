@@ -1,8 +1,8 @@
-# Evermind Ledger
+# Sumrise
 
 A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** puts daily totals and purchases on the first screen. Tap **+** for a new expense or use the composer to log purchases and ask questions. A blank price stays pending until you fill it in. The first priced save asks which currency to use.
 
-The **Daybook menu → Appearance** picker switches between Dark ink, Warm paper and System. Both landscapes and all fonts are bundled for offline use.
+The **Sumrise menu → Appearance** picker switches between Dark ink, Warm paper and System. Both Rakaposhi scenes and all fonts are bundled for offline use.
 
 **Price book** compares measured purchases of the same item in the same currency. Try “Bought 2L milk for 410 and bread for 150” and then “Is 1.5 L of milk for 300 cheaper?” Review the comparison before recording anything. The [Daybook walkthrough](Docs/Daybook.md) covers the new screens, price history and device checks.
 
@@ -16,13 +16,13 @@ Use synthetic expenses only. The QA store is excluded from device backups. Undo 
 2. Choose **Product → Run**. Type “Bought milk for 220 and bread for 150” into the Daybook composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
 3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Return to Daybook, open the bread row and choose **Undo expense**. The earlier answer stays at **350**. Ask again and expect **200**.
 4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
-5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Evermind** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
+5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Sumrise** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
 6. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
 7. Choose **Product → Test** to run the iOS unit tests and isolated Simulator walkthroughs. The [live interpretation checks](Docs/InterpretationProbe.md) are separate research experiments.
 
 ### Reading a conversation
 
-Open **Daybook menu → Conversations** to view the last selected chat. The book button returns to Daybook.
+Open **Sumrise menu → Conversations** to view the last selected chat. The book button returns to Daybook.
 
 - Tap the pencil to start a **New chat**. Open the top-left menu or swipe from the left edge to find a conversation by title or by any original message. Use the chat’s menu to rename it or restore its automatic name.
 - All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. Daybook uses the last selected conversation for new messages. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
@@ -121,6 +121,6 @@ From this directory, run `python3 -B -m unittest discover -s Tests -v`. Use Pyth
 
 - Use English for the interface and conversation in the first release. Preserve item names as entered. Device number formats and confirmed preferences work independently of language. No regional defaults are hard-coded.
 - Confirm a suggested currency after the first priced purchase and use it for that entry and subsequent purchases. From Step 2, ask for preferred units separately when weight or volume first appears. Preserve explicit units.
-- Use SwiftUI, a small Swift core and Apple's system SQLite. Evermind owns the memory, verification, calculations and retrieval code. The pilot uses a Swift parser and a bundled V13 runtime with the system JavaScriptCore framework and zlib. Apple's Foundation Models adapter runs only in opt-in evaluations. No external packages, remote inference or app-managed model downloads.
+- Use SwiftUI, a small Swift core and Apple's system SQLite. Sumrise owns the memory, verification, calculations and retrieval code. The pilot uses a Swift parser and a bundled V13 runtime with the system JavaScriptCore framework and zlib. Apple's Foundation Models adapter runs only in opt-in evaluations. No external packages, remote inference or app-managed model downloads.
 - Start with a single personal ledger. Keep testing isolated from the previous Evermind app. Use synthetic data until protection, erasure and recovery have been verified.
 - Treat receipts as another source for a payment. A scan must never double the amount already recorded. Defer general personal memory, bills, inventory and alerts.
