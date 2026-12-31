@@ -1,0 +1,200 @@
+c01	How much did I pay for that yesterday?	clarify	-	-	-	-
+c01	I mean the taxi, what was yesterday's total?	total	taxi	yesterday	-	-
+c01	And how many rides did I log under taxi yesterday?	count	taxi	yesterday	-	-
+c01	What about the total for taxi and parking together yesterday?	total	taxi,parking	yesterday	-	-
+c02	How much have I spent on soap at the pharmacy this month?	clarify	-	-	-	-
+c02	Any store is fine, how much on soap this month?	total	soap	thisMonth	-	-
+c02	Can I see those payments?	list	soap	thisMonth	-	-
+c02	Which was the biggest one?	largest	soap	thisMonth	-	-
+c03	Was the rent paid by bank transfer last month?	clarify	-	-	-	-
+c03	Forget the transfer bit, did I pay rent at all last month?	exists	rent	lastMonth	-	-
+c03	How much in total then?	total	rent	lastMonth	-	-
+c03	Can we compare last month's rent total to this month's?	compare	rent	lastMonth	rent	thisMonth
+c04	Can you pull up the ones from last week?	clarify	-	-	-	-
+c04	The ones for noodles, could you list them for last week?	list	noodles	lastWeek	-	-
+c04	And all those added together would be how much?	total	noodles	lastWeek	-	-
+c04	Sorry, what did noodles add up to THIS week?	total	noodles	thisWeek	-	-
+c05	How much did Sam spend on fuel this year?	clarify	-	-	-	-
+c05	Just my ledger, what's my total for fuel this year?	total	fuel	thisYear	-	-
+c05	How much was the most expensive fill listed under fuel this year?	largest	fuel	thisYear	-	-
+c05	When was my first fuel purchase this year?	first	fuel	thisYear	-	-
+c06	What did lunch cost around my birthday?	clarify	-	-	-	-
+c06	Let's use yesterday instead, how much was lunch in total?	total	lunch	yesterday	-	-
+c06	Was there anything for lunch today too?	exists	lunch	today	-	-
+c06	What was the average lunch payment today?	average	lunch	today	-	-
+c07	Which of those two cost me more?	clarify	-	-	-	-
+c07	Can you compare my bike hire spending with taxi spending this week?	compare	bike hire	thisWeek	taxi	thisWeek
+c07	How about just the sum for bike hire this week?	total	bike hire	thisWeek	-	-
+c07	Can you show me each of those?	list	bike hire	thisWeek	-	-
+c08	How many mangoes did I get by weight yesterday?	clarify	-	-	-	-
+c08	How many separate purchases of mangoes did I make yesterday?	count	mangoes	yesterday	-	-
+c08	Which of those payments came out cheapest?	smallest	mangoes	yesterday	-	-
+c08	And the largest?	largest	mangoes	yesterday	-	-
+c09	Did I buy a charger online this month?	clarify	-	-	-	-
+c09	Did I buy a charger anywhere this month?	exists	charger	thisMonth	-	-
+c09	What's my latest charger purchase ever?	latest	charger	*	-	-
+c09	How much have I spent on chargers in total since I started tracking?	total	charger	*	-	-
+c10	How much did that set me back in the last seven days?	clarify	-	-	-	-
+c10	The train pass, what did I spend on it over the last seven days?	total	train pass	last7	-	-
+c10	Can I get a list for that period for the train pass?	list	train pass	last7	-	-
+c10	And for parking over those same seven days?	list	parking	last7	-	-
+c11	Which lunch payments included a tip this week?	clarify	-	-	-	-
+c11	Could you list all my lunch payments this week regardless of tips?	list	lunch	thisWeek	-	-
+c11	How much was the last one?	latest	lunch	thisWeek	-	-
+c11	Could I get the first one instead?	first	lunch	thisWeek	-	-
+c12	How much was milk per litre today?	clarify	-	-	-	-
+c12	What's the total I paid for milk today, all sizes together?	total	milk	today	-	-
+c12	What about oat milk today?	total	oat milk	today	-	-
+c12	Can I get both added together for today?	total	milk,oat milk	today	-	-
+c13	How much did I put on my credit card yesterday?	clarify	-	-	-	-
+c13	How much did I spend yesterday across all payment methods?	total	*	yesterday	-	-
+c13	What was my biggest payment yesterday?	largest	*	yesterday	-	-
+c13	And over the last 7 days?	largest	*	last7	-	-
+c14	How much have I spent on that since January 1?	clarify	-	-	-	-
+c14	I meant pet treats, how much did I spend on them this year?	total	pet treats	thisYear	-	-
+c14	What did a purchase of pet treats cost me on average this year?	average	pet treats	thisYear	-	-
+c14	Can I see the same average for last month?	average	pet treats	lastMonth	-	-
+c15	Did I buy the book before lunch yesterday?	clarify	-	-	-	-
+c15	Any time yesterday, did I buy a book?	exists	book	yesterday	-	-
+c15	Could you show me all my book purchases this month?	list	book	thisMonth	-	-
+c15	And how many is that?	count	book	thisMonth	-	-
+c16	Which of my parking payments did work reimburse?	clarify	-	-	-	-
+c16	Never mind reimbursements, can you list every parking payment ever?	list	parking	*	-	-
+c16	If I add up the full list, how much is it?	total	parking	*	-	-
+c16	What did I spend on parking just this week?	total	parking	thisWeek	-	-
+c17	How much more have I spent this week than during my trip?	clarify	-	-	-	-
+c17	Can you compare my total spend this week with last week?	compare	*	thisWeek	*	lastWeek
+c17	What's this week's total just for fuel?	total	fuel	thisWeek	-	-
+c17	How many separate payments make up that figure?	count	fuel	thisWeek	-	-
+c18	How much did I spend on noodles with Alex last week?	clarify	-	-	-	-
+c18	What's last week's total for noodles no matter who was there?	total	noodles	lastWeek	-	-
+c18	What was my average payment for noodles that week?	average	noodles	lastWeek	-	-
+c18	Did I log noodles at all this week?	exists	noodles	thisWeek	-	-
+c19	What did I pay for it today on average?	clarify	-	-	-	-
+c19	For bike hire, what's the average payment today?	average	bike hire	today	-	-
+c19	How about yesterday's average?	average	bike hire	yesterday	-	-
+c19	And my cheapest bike hire payment yesterday?	smallest	bike hire	yesterday	-	-
+c20	Can you show me the last three taxi payments?	clarify	-	-	-	-
+c20	Just the most recent taxi payment of all, please?	latest	taxi	*	-	-
+c20	What was the very first one on record?	first	taxi	*	-	-
+c20	Could I see all my taxi payments from last month?	list	taxi	lastMonth	-	-
+c21	What's my usual spend on milk when it's on sale?	clarify	-	-	-	-
+c21	All purchases, what's the average payment for milk across my whole history?	average	milk	*	-	-
+c21	Can I get that average for oat milk instead?	average	oat milk	*	-	-
+c21	What's my all time total for oat milk?	total	oat milk	*	-	-
+c22	What did I pay for fuel near the airport today?	clarify	-	-	-	-
+c22	Anywhere today, how much did fuel come to?	total	fuel	today	-	-
+c22	Did I also pay for parking today?	exists	parking	today	-	-
+c22	Could I see the newest parking payment today?	latest	parking	today	-	-
+c23	Can you tell me what I spent on a train pass for my sister this month?	clarify	-	-	-	-
+c23	Any train pass, how much did I spend on that this month?	total	train pass	thisMonth	-	-
+c23	How many times did I buy a train pass this month?	count	train pass	thisMonth	-	-
+c23	What if we look at last month instead?	count	train pass	lastMonth	-	-
+c24	Did I pay for either of them this week?	clarify	-	-	-	-
+c24	Did I make any payments for soap or pet treats this week?	exists	soap,pet treats	thisWeek	-	-
+c24	What did those two add up to this week?	total	soap,pet treats	thisWeek	-	-
+c24	How much of that was for soap alone?	total	soap	thisWeek	-	-
+c25	How much did I spend on lunch when I was away?	clarify	-	-	-	-
+c25	Can we do all of last month for lunch, what was the total?	total	lunch	lastMonth	-	-
+c25	How does my lunch total last month compare with this month?	compare	lunch	lastMonth	lunch	thisMonth
+c25	Different question, what did I spend today in total?	total	*	today	-	-
+c26	Did I buy shampoo today?	exists	shampoo	today	-	-
+c26	Can I see my taxi payments this week?	list	taxi	thisWeek	-	-
+c26	Which one was the cheapest?	smallest	taxi	thisWeek	-	-
+c26	What did all of those taxi rides cost in total?	total	taxi	thisWeek	-	-
+c27	What did I spend on stamps yesterday?	total	stamps	yesterday	-	-
+c27	And for the whole of last week?	total	stamps	lastWeek	-	-
+c27	Actually can we look at parking instead, how much last week?	total	parking	lastWeek	-	-
+c27	How many separate payments was that?	count	parking	lastWeek	-	-
+c28	Can you show me all the dessert purchases this month?	list	dessert	thisMonth	-	-
+c28	How much did I pay for lunch yesterday?	total	lunch	yesterday	-	-
+c28	Sorry, I meant today, what's the lunch total?	total	lunch	today	-	-
+c28	Anything for noodles today?	exists	noodles	today	-	-
+c29	How many times have I bought shampoo this year?	count	shampoo	thisYear	-	-
+c29	How much did I spend on it this year?	total	shampoo	thisYear	-	-
+c29	How much did soap cost me this year in total?	total	soap	thisYear	-	-
+c29	What was my biggest soap payment this year?	largest	soap	thisYear	-	-
+c30	What was my last purchase of stamps ever?	latest	stamps	*	-	-
+c30	And my most recent book purchase ever?	latest	book	*	-	-
+c30	Have I bought a book this month?	exists	book	thisMonth	-	-
+c30	Could I get a list for books this month?	list	book	thisMonth	-	-
+c31	How much did dessert come to last week?	total	dessert	lastWeek	-	-
+c31	No, how much for dessert this week?	total	dessert	thisWeek	-	-
+c31	Switching gears, what's my rent total for last month?	total	rent	lastMonth	-	-
+c31	How much has the rent come to this month then?	total	rent	thisMonth	-	-
+c32	What's the most I've ever paid in a single purchase for shampoo?	largest	shampoo	*	-	-
+c32	How much did I pay for oat milk in the last 7 days?	total	oat milk	last7	-	-
+c32	Could we do milk instead for those seven days?	total	milk	last7	-	-
+c32	What was the average payment for milk over that period?	average	milk	last7	-	-
+c33	Any payments for stamps in the last seven days?	exists	stamps	last7	-	-
+c33	What was my total for fuel today?	total	fuel	today	-	-
+c33	And for yesterday, what was the total?	total	fuel	yesterday	-	-
+c33	How does yesterday's fuel spend compare to today's?	compare	fuel	yesterday	fuel	today
+c34	How many times did I pay for dessert yesterday?	count	dessert	yesterday	-	-
+c34	What about pet treats yesterday, how many purchases?	count	pet treats	yesterday	-	-
+c34	Could you show me those purchases?	list	pet treats	yesterday	-	-
+c34	How much were they together?	total	pet treats	yesterday	-	-
+c35	What's my total for shampoo so far this month?	total	shampoo	thisMonth	-	-
+c35	Can you check if I bought a charger last week?	exists	charger	lastWeek	-	-
+c35	What about this week instead?	exists	charger	thisWeek	-	-
+c35	What's my latest charger payment this week?	latest	charger	thisWeek	-	-
+c36	How much did I spend on taxis and parking combined this week?	total	taxi,parking	thisWeek	-	-
+c36	Can you compare taxi against parking for this week?	compare	taxi	thisWeek	parking	thisWeek
+c36	What did bike hire cost in total over the last seven days?	total	bike hire	last7	-	-
+c36	How much was that in total last week instead?	total	bike hire	lastWeek	-	-
+c37	What were my first payments for milk and for oat milk separately this month?	clarify	-	-	-	-
+c37	Could I see the first oat milk purchase this month?	first	oat milk	thisMonth	-	-
+c37	Could I get the newest one as well?	latest	oat milk	thisMonth	-	-
+c37	How much did I pay for all my oat milk this month?	total	oat milk	thisMonth	-	-
+c38	Any spending at all on my ledger yesterday?	exists	*	yesterday	-	-
+c38	How many purchases exactly?	count	*	yesterday	-	-
+c38	Can you list them for me?	list	*	yesterday	-	-
+c38	Which of those were cash only?	clarify	-	-	-	-
+c39	Could I see every train pass I bought this year?	list	train pass	thisYear	-	-
+c39	How much did they cost me as a group?	total	train pass	thisYear	-	-
+c39	New topic, did I pay for fuel last month?	exists	fuel	lastMonth	-	-
+c39	How much did I spend on fuel that month?	total	fuel	lastMonth	-	-
+c40	What was the smallest lunch payment this week?	smallest	lunch	thisWeek	-	-
+c40	And what was the biggest?	largest	lunch	thisWeek	-	-
+c40	What did I pay on average for lunch this week?	average	lunch	thisWeek	-	-
+c40	Could you give me that average just for weekdays?	clarify	-	-	-	-
+c41	How much have I spent in total since I started recording things?	total	*	*	-	-
+c41	What about this year alone?	total	*	thisYear	-	-
+c41	Sorry, can we narrow that down to this month?	total	*	thisMonth	-	-
+c41	Can you compare all my spending this month to last month?	compare	*	thisMonth	*	lastMonth
+c42	Which cost more this month, noodles or lunch?	compare	noodles	thisMonth	lunch	thisMonth
+c42	How many times did I buy that thing I mentioned in another chat?	clarify	-	-	-	-
+c42	Could you count my noodles purchases this month?	count	noodles	thisMonth	-	-
+c42	Did I buy noodles yesterday?	exists	noodles	yesterday	-	-
+c43	How many parking payments did I make last week?	count	parking	lastWeek	-	-
+c43	How many did I make this week so far?	count	parking	thisWeek	-	-
+c43	What's the most recent one this week?	latest	parking	thisWeek	-	-
+c43	Could you tell me who paid for that?	clarify	-	-	-	-
+c44	How much did I spend on pet treats yesterday?	total	pet treats	yesterday	-	-
+c44	What would that come to before tax?	clarify	-	-	-	-
+c44	What's the full amount I spent on pet treats yesterday, including everything?	total	pet treats	yesterday	-	-
+c44	And how much for mangoes yesterday?	total	mangoes	yesterday	-	-
+c45	How does my rent last month compare to my rent this month?	compare	rent	lastMonth	rent	thisMonth
+c45	Can you list all rent payments this year?	list	rent	thisYear	-	-
+c45	How much was my earliest one this year?	first	rent	thisYear	-	-
+c45	What did I spend across everything yesterday?	total	*	yesterday	-	-
+c46	What was my total for books over the past seven days?	total	book	last7	-	-
+c46	Wait, what did I pay for books last week instead?	total	book	lastWeek	-	-
+c46	How much did I spend at the bookstore last week?	clarify	-	-	-	-
+c46	Which was my priciest book payment last week regardless of shop?	largest	book	lastWeek	-	-
+c47	Can you show today's payments for soap and milk?	list	soap,milk	today	-	-
+c47	What's the combined total for those two?	total	soap,milk	today	-	-
+c47	If you leave out the soap, what's the total for milk today?	total	milk	today	-	-
+c47	Did I get any oat milk today?	exists	oat milk	today	-	-
+c48	How many times did I buy a charger last month?	count	charger	lastMonth	-	-
+c48	What was my average payment for a charger last month?	average	charger	lastMonth	-	-
+c48	How much for a charger on average this year?	average	charger	thisYear	-	-
+c48	Could you show just the ones with a warranty?	clarify	-	-	-	-
+c49	What did I spend on mangoes this week in total?	total	mangoes	thisWeek	-	-
+c49	Can you compare that to my spend on mangoes last week?	compare	mangoes	thisWeek	mangoes	lastWeek
+c49	Forget mangoes, what was my biggest purchase of any kind today?	largest	*	today	-	-
+c49	And the smallest one today?	smallest	*	today	-	-
+c50	What was my last taxi payment yesterday?	latest	taxi	yesterday	-	-
+c50	Did the driver get a tip?	clarify	-	-	-	-
+c50	What did I pay for all my taxi rides yesterday in total?	total	taxi	yesterday	-	-
+c50	Can you compare yesterday's taxi total to today's taxi total?	compare	taxi	yesterday	taxi	today
