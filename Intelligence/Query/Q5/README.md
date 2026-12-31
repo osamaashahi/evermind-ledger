@@ -2,6 +2,42 @@
 
 Q5 is a local research pipeline. It asks whether an independently trained correction model can improve the frozen Q4 question decoder. A correction changes a question's operation, items or periods. It never edits a payment. The pilot continues to use its existing parser and confirmation flow.
 
+## Results
+
+**Keep the pilot unchanged and retain Q4 as the research baseline.** Q5 scored lower on all three primary metrics. It gave 31 more wrong answers than Q4. None of the twelve datasets met the 98% floor on all three measures for Q5.
+
+| Route | Exact turns | Answer precision | Answer recall | Wrong answers | Missed answers | Perfect chats |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| App | 73.36% | 87.63% | 71.72% | 155 | 329 | 459/743 |
+| Q4 | 88.86% | 94.06% | 87.85% | 85 | 122 | 617/743 |
+| Q5 | 87.03% | 91.88% | 85.70% | 116 | 125 | 593/743 |
+
+The [report](metrics.md) and [counts](results.tsv) cover ten approaches on 1,858 turns in 743 chats, including 1,531 answerable requests. Relative to Q4, Q5 gained 16 exact turns and lost 50. The paired difference was −1.83 percentage points with a 95% bootstrap interval of −2.89 to −0.81 points, resampling entire chats within each dataset. This interval describes this benchmark mixture. Most conversations are synthetic.
+
+The new [challenge](Challenge.md) was held out until the model was frozen in 6b4cf35. Q5 got 153/200 turns and 21/50 complete conversations right. Q4 got 160 and 25 respectively. The challenge difference alone is inconclusive at −3.5 points with an interval of −8.5 to +1.0. The [human banking diagnostic](human-results.tsv) contains unsupported queries only. Both Q4 and Q5 incorrectly answered one of 100 turns. On the 150 older human-written single questions both reached 141 exact turns.
+
+### What the automated search learned
+
+The revised [leaderboard](ranking.md) compares twelve fits with two controls. The search stopped after two rounds without improvement. The first four fits tied on the selection criterion, as did two later fits. The tie break selected the first perceptron, trained on the 2,211-turn seed. Of these, 1,679 turns had a rankable correct choice, 421 had only one legal choice, and 111 lacked the required choice. The optimizer made seven updates. The selected weights contain 100 nonzero features.
+
+The loop generated 1,024 more distinct conversations with 3,984 turns. The best feedback count rose from 143/160 to 153/160. No later fit beat the seed on the selection criterion. The selected fit gave 20 wrong answers across selection and regression versus 24 for Q4, while exact turns fell from 513 to 510. That small advantage on the weighted cost failed to generalize. The [manifest](training.json) records every run, including per-family errors and allocations. The first development attempt and the revised run together evaluated 28 fits. A separate single-worker run with another Python hash seed reproduced the selected weights, ranking and manifest byte for byte.
+
+### Where the failures come from
+
+The [candidate audit](coverage.md) compares the frozen scorer to the same Q5 machinery without fitted weights. The weights gained six turns and lost one. The net gain of five is small relative to the errors introduced by changes around the scorer.
+
+* **187 of 241 errors** had no correct option after candidate generation and filtering. In 104 cases this was the first error in the conversation. In 83 an error had already occurred. Better ranking alone cannot select a missing frame on those turns.
+* **32 errors** had the correct answer available. Q5 declined 15 and picked a wrong answer in 17.
+* **22 errors** answered a question requiring clarification. A filter can also disappear in a supported question. Q5 lost a named-item restriction on 12 turns and a date restriction on eight. These counts can overlap. Q4 lost 17 and eight respectively.
+* **Item mistakes increased.** When operation and dates were correct, wrong item selections rose from 28 to 59. In c13 Q5 treated a payment method as an item after the restriction was withdrawn. In c34 it interpreted “they” as a new label. In c38 “on my ledger” introduced an item called “ledger” and affected the next two answers.
+* **There were real fixes.** Q5 kept dinner as an absent named item in Legacy 16 and honored “yesterday first” in Recovery 36. Yet both Q4 and Q5 answered a count for missing shampoo with an all-items count in c29. A correct SQL calculation can still answer the wrong question.
+
+The SQLite replay used separate database copies, checked totals and receipt membership for the selected query, verified persistence after reopening, and checked that no payment changed. Only the app route uses the production chat router. Research routes propose read-only plans to the same store. These are cloud tests of retrieval and ledger execution. V13 purchase extraction, app UI and iPhone performance are separate checks.
+
+### Next experiment
+
+Keep this loop and change what it optimizes. Start from the stronger Q4 baseline. Train item-span and item-role detection with explicit alternatives for a known item, an absent item, a reference, a payment condition and a genuinely unrestricted request. Require evidence before widening a selection. Preserve clarification when a proposed item cannot be bound safely. Audit the first error in each conversation separately from later failures. Use the current challenge for regression and reserve fresh, independently written conversations for evaluation. Require a candidate to preserve recall and reduce unsafe answers relative to the incumbent before considering rollout.
+
 ## Protocol fixed before scoring
 
 * Keep Q4 weights fixed. Fit competing rerankers on training conversations only. Generate new synthetic English examples from a seeded grammar with a fixed budget. Use multiple workers and update the next round's search around the best development settings.
