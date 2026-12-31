@@ -253,6 +253,8 @@ def main():
           "Follow-ups exclude each opening. Pooled results exclude the separate human banking diagnostic.")
     results("Pooled results", GROUPS, counts)
     results("New synthetic conversations", ["Challenge"], counts)
+    gates(counts, errors)
+    challenge_breakdown(samples)
     paired(samples)
     repairs(samples)
     results("Earlier public human-written questions", ["Public"], counts)

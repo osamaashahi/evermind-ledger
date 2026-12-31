@@ -29,8 +29,10 @@ python3 -BS "$lab/verify.py"
 if [[ $mode == validate ]]; then exit 0; fi
 "$runner" q5-compare "$lab/weights.json"
 python3 -BS "$lab/compare.py" | tee "$out/metrics.md"
+"$runner" q5-audit "$lab/weights.json"
+python3 -BS "$lab/audit.py" | tee "$out/coverage.md"
 if [[ $mode == check ]]; then
-    for name in results.tsv metrics.md human-results.tsv; do
+    for name in results.tsv metrics.md human-results.tsv coverage.tsv coverage.md; do
         cmp "$out/$name" "$lab/$name"
     done
     echo "Q5 training, ranking, datasets and all ten replay routes reproduced."

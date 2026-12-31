@@ -23,10 +23,14 @@ enum Experiment {
         case "q5-score":
             guard args.count >= 3 else { throw LabError.invalid("Expected weights and development files") }
             try CorrectionQuery(weights).score(Array(args.dropFirst(2)), control: weights == "control")
-        case "q5-compare":
+        case "q5-audit", "q5-compare":
             let q3 = try JointQuery("\(root)/Q3/weights.json")
             let q5 = try CorrectionQuery(weights)
             let sets = Corpus.benchmarks + [.Independent, .Novel, .Public, .Recovery, .Challenge]
+            if args.first == "q5-audit" {
+                try q5.audit(sets)
+                return
+            }
             try await Replay.run(q3.prior, sets: sets, destination: "\(output)/q5/results.tsv",
                                  verifier: q3.verifier, joint: q3, recovery: q5.base, correction: q5)
             try q5.study(sets)
