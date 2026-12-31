@@ -34,7 +34,9 @@ struct ConversationHeader: View {
         .buttonStyle(.plain)
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
+        .foregroundStyle(Color.daybookInk)
         .background(Color.chatCanvas)
+        .overlay(alignment: .bottom) { Rectangle().fill(Color.journalRule).frame(height: 1) }
     }
 
     private func icon(_ name: String, action: @escaping () -> Void) -> some View {
@@ -57,8 +59,9 @@ struct ConversationHeader: View {
             .lineLimit(1)
             .minimumScaleFactor(0.8)
             .padding(.horizontal, 5).padding(.vertical, 6)
-            .foregroundStyle(Color.accentColor)
-            .background(Color.accentColor.opacity(0.1), in: Capsule())
+            .foregroundStyle(Color.journalPending)
+            .background(Color.journalPendingFill, in: RoundedRectangle(cornerRadius: 6))
+            .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.journalPendingBorder) }
             .frame(width: 44, height: 44)
             .contentShape(Rectangle())
         }
@@ -71,7 +74,7 @@ struct ConversationHeader: View {
         let name = snapshot.currentChatTitle
         let isEmpty = snapshot.currentChatMessages.isEmpty
         let label = (isEmpty && name == "New chat") ? "Evermind" : name
-        let heading = Text(verbatim: label).font(.journal(.headline)).lineLimit(1)
+        let heading = Text(verbatim: label).font(.journal(.title3)).lineLimit(1)
         if !snapshot.messages.isEmpty || !snapshot.purchases.isEmpty || !snapshot.pending.isEmpty {
             let amounts = todayAmounts
             Button(action: spending) {
@@ -84,11 +87,11 @@ struct ConversationHeader: View {
                             Text("Spent today").fixedSize()
                             Text("Today").lineLimit(1)
                         }
-                        .font(.caption).monospacedDigit()
+                        .font(.journalMeta(.caption)).monospacedDigit()
                         Image(systemName: "chevron.down")
                             .font(.system(size: 9, weight: .semibold))
                     }
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.accentColor)
                 }
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(Rectangle())

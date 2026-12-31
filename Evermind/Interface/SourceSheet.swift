@@ -15,10 +15,11 @@ struct SourceSheet: View {
             List {
                 if ledger.snapshot == nil {
                     Text("Unlock your iPhone to see this entry.")
+                        .ledgerRows()
                 } else if let failure {
-                    Text(failure)
+                    Text(failure).ledgerRows()
                 } else if history.isEmpty {
-                    ProgressView("Checking entry…")
+                    ProgressView("Checking entry…").ledgerRows()
                 } else {
                     if let first = history.first, let message = first.originalText {
                         Section {
@@ -27,6 +28,7 @@ struct SourceSheet: View {
                                 evidence("Price reply", reply, identifier: "sourceReply")
                             }
                         }
+                        .ledgerRows()
                     }
                     ForEach(history) { source in
                         Section {
@@ -36,12 +38,15 @@ struct SourceSheet: View {
                             }
                             if let rate = source.purchase.unitPriceLabel {
                                 LabeledContent("Unit price", value: rate)
+                                    .monospacedDigit()
                             }
                             LabeledContent("Paid") {
                                 if source.purchase.amountMinor != purchase.amountMinor {
                                     PreviousPrice(value: source.purchase.price)
                                 } else {
                                     Text(verbatim: source.purchase.price)
+                                        .font(.journal(.title3))
+                                        .foregroundStyle(Color.daybookInk)
                                 }
                             }
                             .monospacedDigit()
@@ -49,6 +54,7 @@ struct SourceSheet: View {
                             .accessibilityLabel("Paid \(source.purchase.price)")
                             LabeledContent("Purchase date", value: dayLabel(source.draft.paidDay, today: ""))
                             LabeledContent("Amount entered", value: source.draft.amount)
+                                .monospacedDigit()
                                 .accessibilityIdentifier("entered-\(source.id)")
                             if let earlier = source.priorDraft {
                                 LabeledContent("Before price correction") {
@@ -56,26 +62,29 @@ struct SourceSheet: View {
                                 }
                             }
                             LabeledContent("Recorded", value: recordedTime(source))
+                                .font(.footnote)
                         } header: {
                             if source.purchase == purchase {
                                 Text(historical ? "Included in this answer" : "Included in spending")
+                                    .ledgerSectionLabel(.accentColor)
                             } else if source.id == history.last?.id {
-                                Text("Original entry")
+                                Text("Original entry").ledgerSectionLabel()
                             } else {
-                                Text("Earlier entry")
+                                Text("Earlier entry").ledgerSectionLabel()
                             }
                         }
+                        .ledgerRows()
                     }
                     if !historical {
                         Button("Edit expense") { editing = true }
+                            .buttonStyle(LedgerButtonStyle())
                             .accessibilityIdentifier("editSource")
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
                     }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Color.conversation)
-            .navigationTitle(historical ? "At the time" : "Expense history")
-            .navigationBarTitleDisplayMode(.inline)
+            .ledgerList(historical ? "At the time" : "Expense history")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }.accessibilityIdentifier("closeSource")
@@ -96,12 +105,14 @@ struct SourceSheet: View {
                 DaybookExpenseSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
             }
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
     }
 
     private func evidence(_ title: String, _ text: String, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.subheadline).foregroundStyle(.secondary)
-            Text(verbatim: text).accessibilityIdentifier(identifier)
+            Text(title).ledgerSectionLabel()
+            Text(verbatim: text).font(.journalItalic(.title3)).accessibilityIdentifier(identifier)
         }
         .padding(.vertical, 4)
     }

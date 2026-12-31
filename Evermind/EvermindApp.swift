@@ -3,7 +3,7 @@ import UIKit
 
 @main
 struct EvermindApp: App {
-    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.system
+    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     private static let model = V13Runtime()
     @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30))
 
@@ -38,7 +38,7 @@ struct PrivacyCover: ViewModifier {
             .overlay {
                 if phase != .active {
                     ZStack {
-                        Color.ink.ignoresSafeArea()
+                        Color.conversation.ignoresSafeArea()
                         Wordmark()
                     }
                     .accessibilityHidden(true)

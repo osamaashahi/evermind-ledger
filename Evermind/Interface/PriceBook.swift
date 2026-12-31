@@ -5,6 +5,7 @@ import SwiftUI
 struct PriceBook: View {
     let ledger: LedgerSession
     @State private var search = ""
+    @FocusState private var searching: Bool
     @State private var destination: Destination?
     @State private var index: [LedgerPriceSeries] = []
 
@@ -23,7 +24,7 @@ struct PriceBook: View {
     var body: some View {
         PriceBookPanel(title: "Price book") {
             FieldsScene()
-            finder.padding(.top, -21)
+            finder.padding(.top, -23)
             if ledger.snapshot != nil {
                 let term = ItemName.key(search)
                 results(term.isEmpty ? index : index.filter { $0.matches(term) })
@@ -37,7 +38,7 @@ struct PriceBook: View {
             .padding(.top, 12)
             Text("Only purchases with quantities appear here. Tap an item to see the prices you paid.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.journalBody)
                 .padding(.top, 12)
         }
         .onChange(of: ledger.version, initial: true) { _, _ in
@@ -54,8 +55,9 @@ struct PriceBook: View {
 
     private var finder: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
-            TextField("Find an item", text: $search)
+            Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted).accessibilityHidden(true)
+            TextField("Find an item", text: $search, prompt: Text("Find an item").foregroundColor(.journalMuted))
+                .focused($searching)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -64,15 +66,15 @@ struct PriceBook: View {
                 Button { search = "" } label: {
                     Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44)
                 }
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.journalBody)
                 .accessibilityLabel("Clear search")
             }
         }
         .padding(.leading, 14)
         .padding(.trailing, search.isEmpty ? 14 : 0)
         .frame(minHeight: 48)
-        .background(Color.paper, in: RoundedRectangle(cornerRadius: 16))
-        .shadow(color: .black.opacity(0.06), radius: 9, y: 5)
+        .ledgerInput(focused: searching, inset: 0)
+        .shadow(color: .black.opacity(0.09), radius: 12, y: 8)
     }
 
     @ViewBuilder
@@ -83,13 +85,14 @@ struct PriceBook: View {
             Text("Last paid").font(.journal(.title2)).accessibilityAddTraits(.isHeader)
             Spacer()
             Text(common.map { "\($0.code) per unit" } ?? "Price per unit")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(Color.journalBody)
+                .multilineTextAlignment(.trailing)
         }
         .padding(.top, 24).padding(.bottom, 12)
         if let first = groups.first {
             VStack(spacing: 0) {
                 priceRow(first, showCurrency: common == nil)
-                Divider()
+                Divider().overlay(Color.journalRule)
                 Button {
                     destination = .compare(first.latest.purchase)
                 } label: {
@@ -98,7 +101,7 @@ struct PriceBook: View {
                         Spacer()
                         Image(systemName: "arrow.right")
                     }
-                    .font(.subheadline.weight(.medium))
+                    .font(.footnote.weight(.medium))
                     .frame(minHeight: 46)
                     .contentShape(Rectangle())
                 }
@@ -106,23 +109,19 @@ struct PriceBook: View {
                 .accessibilityHint("Compare a price for \(first.latest.purchase.item)")
                 .accessibilityIdentifier("priceBookCompare")
             }
-            .padding(.horizontal, 15)
-            .background(Color.paper, in: RoundedRectangle(cornerRadius: 17))
-            .overlay {
-                RoundedRectangle(cornerRadius: 17).stroke(Color.secondary.opacity(0.25))
-                    .allowsHitTesting(false)
-            }
+            .padding(.horizontal, 16)
+            .ledgerPanel()
             LazyVStack(spacing: 0) {
                 ForEach(groups.dropFirst()) { group in
                     priceRow(group, showCurrency: common == nil)
-                    if group.id != groups.last?.id { Divider() }
+                    if group.id != groups.last?.id { Divider().overlay(Color.journalRule) }
                 }
             }
         } else {
             Text(ItemName.key(search).isEmpty
                  ? "Add a quantity like 1 L or 500 g to start comparing prices."
                  : "No measured purchases match that name.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.journalBody)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 18)
         }
@@ -130,14 +129,14 @@ struct PriceBook: View {
 
     private func priceRow(_ group: LedgerPriceSeries, showCurrency: Bool) -> some View {
         let current = group.latest
-        let name = VStack(alignment: .leading, spacing: 4) {
-            Text(current.purchase.item).font(.body.weight(.medium))
+        let name = VStack(alignment: .leading, spacing: 3) {
+            Text(current.purchase.item).font(.journal(.body))
             Text("\(priceDay(current.purchase)) · \(localizedQuantity(current.purchase.quantity))")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(Color.journalBody)
         }
         let price = VStack(alignment: .trailing, spacing: 4) {
             Text(current.price.bookLabel(showCurrency: showCurrency)).font(.subheadline.weight(.semibold))
-            Text(change(group)).font(.caption).foregroundStyle(.secondary)
+            Text(change(group)).font(.caption).foregroundStyle(Color.journalBody)
         }
         .monospacedDigit()
         return Button {
@@ -199,26 +198,26 @@ struct PriceHistory: View {
                 PriceReference(purchase: latest.purchase, price: latest.price, latest: true)
                     .padding(18)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.paper, in: RoundedRectangle(cornerRadius: 18))
+                    .ledgerPanel()
                 Button("Compare a new price") { comparing = latest.purchase }
                     .buttonStyle(LedgerButtonStyle())
                     .padding(.top, 16)
                 Text("Price history · \(series.id.currency.code) / \(series.id.per)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.journalMeta(.footnote))
+                    .foregroundStyle(Color.journalBody)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 26)
                 LazyVStack(spacing: 0) {
                     ForEach(series.records) { record in
                         historyRow(record)
-                        Divider()
+                        Divider().overlay(Color.journalRule)
                     }
                 }
                 Text("Only purchases of this item with comparable quantities and the same currency appear here.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Color.journalBody)
                     .padding(.top, 14)
             } else {
-                Text("There are no matching purchases in your journal.").foregroundStyle(.secondary)
+                Text("There are no matching purchases in your journal.").foregroundStyle(Color.journalBody)
             }
         }
         .sheet(item: $comparing) { ComparePrice(ledger: ledger, purchase: $0) }
@@ -231,14 +230,14 @@ struct PriceHistory: View {
         } label: {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(priceDay(row.purchase, year: true)).fontWeight(.medium)
+                    Text(priceDay(row.purchase, year: true)).font(.journal(.body))
                     Text("\(row.purchase.price) for \(localizedQuantity(row.purchase.quantity))")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(Color.journalBody)
                 }
                 Spacer()
                 Text(row.price.formatted(row.price.minorPerUnit, compact: true))
                     .fontWeight(.semibold).monospacedDigit()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.journalBody)
             }
             .multilineTextAlignment(.leading)
             .padding(.vertical, 14)
@@ -291,11 +290,12 @@ struct ComparePrice: View {
                 verdict(reference: reference, canSave: snapshot.currency == purchase.currency && current != nil)
             } else {
                 Text("A purchase with a price and quantity is needed to compare.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.journalBody)
             }
             Button("Close without saving") { dismiss() }
                 .foregroundStyle(Color.accentColor)
-                .font(.subheadline.weight(.medium))
+                .font(.footnote.weight(.medium))
+                .underline()
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .padding(.top, 8)
         }
@@ -340,19 +340,16 @@ struct ComparePrice: View {
             numberField("Price (\(purchase.currency.code))", text: $amount, field: .amount)
             numberField("Quantity", text: $count, field: .quantity)
             VStack(alignment: .leading, spacing: 6) {
-                Text("Unit").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                LedgerFieldLabel(title: "Unit")
                 Picker("Unit", selection: $unit) {
                     ForEach(choices, id: \.self) { Text($0).tag($0) }
                 }
                 .pickerStyle(.menu)
                 .labelsHidden()
                 .accessibilityIdentifier("offerUnit")
-                .frame(minWidth: 82, minHeight: 48)
-                .background(Color.paper, in: RoundedRectangle(cornerRadius: 13))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 13).stroke(Color.secondary.opacity(0.27))
-                        .allowsHitTesting(false)
-                }
+                .tint(Color.daybookInk)
+                .frame(minWidth: 82)
+                .ledgerInput(inset: 0)
             }
         }
         .padding(.top, 20)
@@ -360,20 +357,12 @@ struct ComparePrice: View {
 
     private func numberField(_ name: String, text: Binding<String>, field: EntryField) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(name).font(.caption.weight(.medium)).foregroundStyle(.secondary)
-            TextField("0", text: text)
+            LedgerFieldLabel(title: name)
+            TextField("0", text: text, prompt: Text("0").foregroundColor(.journalMuted))
                 .keyboardType(.decimalPad)
                 .focused($editing, equals: field)
                 .monospacedDigit()
-                .padding(.horizontal, 11)
-                .frame(minHeight: 48)
-                .background(Color.paper, in: RoundedRectangle(cornerRadius: 13))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 13)
-                        .stroke(editing == field ? Color.accentColor : Color.secondary.opacity(0.27),
-                                lineWidth: editing == field ? 2 : 1)
-                        .allowsHitTesting(false)
-                }
+                .ledgerInput(focused: editing == field)
                 .accessibilityLabel(name)
                 .accessibilityIdentifier(field == .amount ? "offerAmount" : "offerQuantity")
         }
@@ -408,7 +397,7 @@ struct ComparePrice: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(17)
-        .background(Color.accentColor.opacity(0.09), in: RoundedRectangle(cornerRadius: 17))
+        .ledgerPanel()
         .padding(.vertical, 16)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("priceVerdict")
@@ -430,7 +419,7 @@ struct ComparePrice: View {
             .accessibilityIdentifier("savePriceOffer")
         } else {
             Text("Only a current purchase in your default currency can be used to record a new price.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.journalBody)
         }
     }
 
@@ -472,7 +461,7 @@ private struct PriceBookPanel<Content: View>: View {
         .frame(maxWidth: .infinity)
         .foregroundStyle(Color.daybookInk)
         .presentationBackground(Color.conversation)
-        .presentationCornerRadius(30)
+        .presentationCornerRadius(25)
         .modifier(PrivacyCover())
     }
 }
@@ -481,15 +470,29 @@ private struct FieldsScene: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Image("Fields").resizable().scaledToFit()
-            .opacity(colorScheme == .dark ? 0.75 : 1)
-            .mask(LinearGradient(stops: [.init(color: .clear, location: 0),
-                                         .init(color: .black, location: 0.25),
-                                         .init(color: .black, location: 0.83),
-                                         .init(color: .clear, location: 1)],
-                                 startPoint: .top, endPoint: .bottom))
-            .padding(.horizontal, -20)
-            .accessibilityHidden(true)
+        let fields = Image("Fields").resizable().scaledToFit()
+        Group {
+            if colorScheme == .dark {
+                fields.saturation(0).colorInvert().contrast(1.12)
+                    .colorMultiply(Color.journalAction)
+                    .opacity(0.87)
+                    .blendMode(.screen)
+            } else {
+                fields.hueRotation(.degrees(-40)).saturation(0.64)
+                    .blendMode(.multiply)
+            }
+        }
+        // Isolate the blend against the sheet itself, including in a nested sheet.
+        .background(Color.conversation)
+        .compositingGroup()
+        .mask(LinearGradient(stops: [
+            .init(color: .clear, location: 0),
+            .init(color: .black, location: 0.12),
+            .init(color: .black, location: 0.90),
+            .init(color: .clear, location: 1)
+        ], startPoint: .top, endPoint: .bottom))
+        .padding(.horizontal, -20)
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
@@ -501,11 +504,11 @@ private struct PriceReference: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("\(latest ? "Last paid" : "You paid") · \(priceDay(purchase))")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.journalBody)
             Text(price.bookLabel(showCurrency: true))
-                .font(.title.weight(.semibold)).monospacedDigit()
+                .font(.title2.weight(.semibold)).monospacedDigit()
             Text("\(purchase.price) for \(localizedQuantity(purchase.quantity))")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.journalBody)
         }
     }
 }
@@ -538,7 +541,7 @@ private struct PriceTrace: View {
                               y: 5 + (size.height - 10) * (1 - CGFloat(fraction)))
                 if index == 0 { line.move(to: end) } else { line.addLine(to: end) }
             }
-            let ink = GraphicsContext.Shading.color(Color.accentColor)
+            let ink = GraphicsContext.Shading.color(Color.journalAccent)
             context.stroke(line, with: ink, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
             context.fill(Path(ellipseIn: CGRect(x: end.x - 2.5, y: end.y - 2.5, width: 5, height: 5)), with: ink)
         }

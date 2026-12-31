@@ -19,33 +19,37 @@ struct SpendingSheet: View {
                 LiveSpending(ledger: ledger, filter: filter) { report in
                     Section {
                         VStack(alignment: .leading, spacing: 10) {
-                            HStack {
-                                Text("Current").font(.subheadline.bold())
+                            HStack(alignment: .firstTextBaseline) {
+                                Text("Current").ledgerSectionLabel()
                                 Spacer()
-                                Text(filter.periodLabel).font(.subheadline).multilineTextAlignment(.trailing)
+                                Text(filter.periodLabel).font(.footnote).multilineTextAlignment(.trailing)
                             }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.journalBody)
                             SpendingBalance(report: report, identifier: "spending")
                         }
                         .padding(.vertical, 8)
                         SpendingGaps(report: report, inChat: false)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.journalPending)
+                            .listRowBackground(Color.journalPendingFill)
                     }
+                    .ledgerRows()
                     if !report.purchases.isEmpty {
-                        Section("Included expenses · \(report.purchases.count)") {
+                        Section {
                             ForEach(report.purchases) { purchase in
                                 SpendingSourceLink(purchase: purchase, identifier: "source",
                                                    history: ledger.snapshot?.editHistory[purchase.id] ?? []) {
                                     inspecting = purchase
                                 }
                             }
+                        } header: {
+                            Text("Included expenses · \(report.purchases.count)").ledgerSectionLabel()
                         }
+                        .ledgerRows()
                     }
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Color.conversation)
-            .navigationTitle("Spending")
-            .navigationBarTitleDisplayMode(.inline)
+            .ledgerList("Spending")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
@@ -60,6 +64,8 @@ struct SpendingSheet: View {
                 SourceSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
             }
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
     }
 
     @ViewBuilder private var controls: some View {
@@ -83,17 +89,18 @@ struct SpendingSheet: View {
                 choosingItems = true
             } label: {
                 HStack(spacing: 12) {
-                    Image(systemName: "line.3.horizontal.decrease")
+                    Image(systemName: "line.3.horizontal.decrease").foregroundStyle(Color.accentColor)
                     Text(filter.selection == .all ? "All items" : filter.labels.joined(separator: ", "))
-                        .foregroundStyle(.primary).multilineTextAlignment(.leading)
+                        .foregroundStyle(Color.daybookInk).multilineTextAlignment(.leading)
                     Spacer()
-                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(Color.journalBody)
                 }
                 .frame(minHeight: 34)
                 .contentShape(Rectangle())
             }
             .accessibilityIdentifier("chooseItems")
         }
+        .ledgerRows()
     }
 
     private func date(_ key: Binding<String>) -> Binding<Date> {
@@ -143,6 +150,7 @@ private struct ItemPicker: View {
                     choice("All items", selected: draft.selection == .all)
                 }
                 .accessibilityIdentifier("allItems")
+                .ledgerRows()
                 Section {
                     if !term.isEmpty && !choices.contains(where: { ItemName.identity($0) == ItemName.identity(term) }) {
                         Button {
@@ -164,17 +172,16 @@ private struct ItemPicker: View {
                         .accessibilityIdentifier("select-\(name)")
                     }
                 } header: {
-                    Text("Choose one or more")
+                    Text("Choose one or more").ledgerSectionLabel()
                 } footer: {
                     Text("Search to include a name that isn’t listed. Only matching expenses will count.")
+                        .foregroundStyle(Color.journalBody)
                 }
+                .ledgerRows()
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Find or add an item name")
-            .scrollContentBackground(.hidden)
-            .background(Color.conversation)
-            .navigationTitle("Items")
-            .navigationBarTitleDisplayMode(.inline)
+            .ledgerList("Items")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -187,14 +194,16 @@ private struct ItemPicker: View {
                 }
             }
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
     }
 
     private func choice(_ name: String, selected: Bool) -> some View {
         HStack {
-            Text(name).foregroundStyle(.primary)
+            Text(name).foregroundStyle(Color.daybookInk)
             Spacer()
             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                .font(.title3).foregroundStyle(selected ? Color.accentColor : .secondary)
+                .font(.title3).foregroundStyle(selected ? Color.accentColor : Color.journalMuted)
         }
         .frame(minHeight: 34)
         .contentShape(Rectangle())

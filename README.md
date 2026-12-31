@@ -2,6 +2,8 @@
 
 A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** puts daily totals and purchases on the first screen. Tap **+** for a new expense or use the composer to log purchases and ask questions. A blank price stays pending until you fill it in. The first priced save asks which currency to use.
 
+The **Daybook menu → Appearance** picker switches between Dark ink, Warm paper and System. Both landscapes and all fonts are bundled for offline use.
+
 **Price book** compares measured purchases of the same item in the same currency. Try “Bought 2L milk for 410 and bread for 150” and then “Is 1.5 L of milk for 300 cheaper?” Review the comparison before recording anything. The [Daybook walkthrough](Docs/Daybook.md) covers the new screens, price history and device checks.
 
 The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.

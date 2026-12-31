@@ -7,6 +7,8 @@ struct ChatAnswer: View {
     let messageID: UUID
     let query: SpendingQuery
     let answerReady: () -> Void
+    // In a transcript, the sent message already displays the question.
+    var question: String? = nil
     @State private var result: Result<SpendingReport?, Error>?
     @State private var comparing: Purchase?
     @State private var priceHistory: Purchase?
@@ -21,37 +23,47 @@ struct ChatAnswer: View {
 
     var body: some View {
         if query.metric == .clarify, ledger.snapshot != nil {
-            VStack(alignment: .leading, spacing: 5) {
-                Text("Which expenses should I check?").font(.headline)
+            VStack(alignment: .leading, spacing: 8) {
+                questionTitle
+                Text("Which expenses should I check?").font(.journal(.title3))
                 Text("Try naming the item and time period, like “How much did I spend on coffee last week?”")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.journalBody)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            .answerPaper()
             .accessibilityIdentifier("clarifySpending")
             .onAppear(perform: answerReady)
         } else if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 16) {
                 if let result {
-                    Group {
-                        switch result {
-                        case .success(.some(let report)):
-                            original(report, filter: filter)
-                        case .success(.none):
-                            Text("This older chat saved your question, but didn’t keep the original answer.")
-                                .font(.subheadline).foregroundStyle(.secondary)
-                        case .failure(let error):
-                            Text(error.localizedDescription).font(.subheadline)
-                            if error as? SpendingError != .overflow {
-                                Button { self.result = nil } label: {
-                                    Text("Try again").frame(minHeight: 44).contentShape(Rectangle())
+                    VStack(alignment: .leading, spacing: 10) {
+                        Group {
+                            switch result {
+                            case .success(.some(let report)):
+                                original(report, filter: filter)
+                            case .success(.none):
+                                questionTitle
+                                Text("This older chat saved your question, but didn’t keep the original answer.")
+                                    .font(.subheadline).foregroundStyle(Color.journalBody)
+                            case .failure(let error):
+                                questionTitle
+                                Text(error.localizedDescription).font(.subheadline)
+                                if error as? SpendingError != .overflow {
+                                    Button { self.result = nil } label: {
+                                        Text("Try again").frame(minHeight: 44).contentShape(Rectangle())
+                                    }
                                 }
                             }
                         }
+                        .onAppear(perform: answerReady)
+                        currentLink(filter)
                     }
-                    .onAppear(perform: answerReady)
-                    Divider()
-                    currentLink(filter)
+                    .answerPaper()
+                    if case .success(.some(let report)) = result, query.metric != .compare,
+                       !report.purchases.isEmpty {
+                        sources(report, filter: filter)
+                    }
                 } else {
                     ProgressView("Opening answer…")
                         .controlSize(.small)
@@ -60,10 +72,10 @@ struct ChatAnswer: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .sheet(item: $comparing) { reference in
-                ComparePrice(ledger: ledger, purchase: reference)
+                ComparePrice(ledger: ledger, purchase: reference).presentationBackground(Color.conversation)
             }
             .sheet(item: $priceHistory) { reference in
-                PriceHistory(ledger: ledger, purchase: reference)
+                PriceHistory(ledger: ledger, purchase: reference).presentationBackground(Color.conversation)
             }
             .sheet(item: $exploring) { scope in
                 SpendingSheet(ledger: ledger, filter: scope.filter).modifier(PrivacyCover())
@@ -73,7 +85,19 @@ struct ChatAnswer: View {
                     .modifier(PrivacyCover())
             }
         } else if ledger.snapshot != nil {
-            Text("I couldn’t verify the items or dates in this question.")
+            VStack(alignment: .leading, spacing: 8) {
+                questionTitle
+                Text("I couldn’t verify the items or dates in this question.")
+            }.answerPaper()
+        }
+    }
+
+    @ViewBuilder private var questionTitle: some View {
+        if let question {
+            Text(verbatim: "“\(question)”")
+                .font(.journal(.title2)).foregroundStyle(Color.daybookInk)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 
@@ -90,42 +114,40 @@ struct ChatAnswer: View {
 
     private func original(_ report: SpendingReport, filter: SpendingFilter) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 5) {
-                Image(systemName: "clock").accessibilityHidden(true)
-                Text("When you asked")
-            }
-            .foregroundStyle(.secondary)
-            .font(.caption.weight(.medium))
-            .accessibilityAddTraits(.isHeader)
+            let scope = query.metric == .compare ? "" : " · " + filter.comparisonLabel
+            Text(verbatim: "When you asked" + scope)
+                .font(.journalMeta(.caption)).tracking(0.7).textCase(.uppercase)
+                .foregroundStyle(Color.accentColor)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            questionTitle
             if query.metric == .compare {
                 if let other = report.comparison, let second = SpendingFilter(question: other.query) {
                     ComparisonSide(ledger: ledger, report: report, filter: filter, identifier: "comparisonFirst")
-                    Divider()
+                    Rectangle().fill(Color.journalRule).frame(height: 1)
                     ComparisonSide(ledger: ledger, report: other, filter: second, identifier: "comparisonSecond")
                     Difference(report: report, other: other, first: filter, second: second)
                 } else {
                     Text("I couldn’t verify both sides of this comparison.")
                 }
             } else {
-                breakdown(report, filter: filter)
+                breakdown(report)
             }
         }
     }
 
     @ViewBuilder
-    private func breakdown(_ report: SpendingReport, filter: SpendingFilter) -> some View {
-        let count = report.purchases.count
-        AnswerSummary(report: report, identifier: query.metric == .average ? "chatAverage" : "chatTotal")
-        Text(verbatim: filter.comparisonLabel)
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+    private func breakdown(_ report: SpendingReport) -> some View {
         if query.metric == .latest || query.metric == .unitPrice, let purchase = report.purchases.first,
            let rate = purchase.unitPrice, let quantity = purchase.quantity {
-            Text(verbatim: rate.label).font(.title.weight(.semibold)).monospacedDigit()
+            let value = Text(verbatim: rate.formatted(rate.minorPerUnit, compact: true)).font(.journal(.largeTitle))
+            let unit = Text(verbatim: "\(rate.currency.code) / \(rate.per)").font(.journalMeta(.subheadline))
+                .foregroundStyle(Color.journalBody)
+            Text("\(value) \(unit)").monospacedDigit()
+                .accessibilityLabel(Text(verbatim: rate.label))
                 .accessibilityIdentifier("answerUnitPrice")
-            Text(verbatim: purchase.price + " for " + localizedQuantity(quantity))
-                .font(.subheadline).foregroundStyle(.secondary)
+            Text(verbatim: purchase.price + " for " + localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
+                .font(.subheadline).foregroundStyle(Color.journalBody)
             if query.metric == .unitPrice {
                 if let prior = report.purchases.dropFirst().first, let old = prior.unitPrice,
                    let difference = rate.difference(from: old) {
@@ -133,82 +155,119 @@ struct ChatAnswer: View {
                     let change = difference == 0 ? "Same unit price" :
                         "\(rate.currency.code) \(rate.formatted(difference.magnitude)) \(difference > 0 ? "more" : "less") per \(rate.per)"
                     Text(verbatim: "\(change) compared with \(previous) (\(old.label)).")
-                        .font(.subheadline)
+                        .font(.subheadline).foregroundStyle(Color.journalBody)
                 } else {
-                    Text("Only one measured purchase in this unit and currency.").font(.footnote)
+                    Text("Only one measured purchase in this unit and currency.")
+                        .font(.footnote).foregroundStyle(Color.journalMuted)
                 }
             }
             if ledger.snapshot?.purchases.contains(purchase) == true {
-                HStack(spacing: 12) {
-                    Button("Compare a price") { comparing = purchase }
-                        .buttonStyle(.bordered).accessibilityIdentifier("answerCompare")
-                    Button("Price history") { priceHistory = purchase }
-                        .frame(minHeight: 44)
-                }.font(.subheadline.weight(.medium))
+                comparisonActions(purchase)
             } else {
                 Text("This expense has since changed. Ask again to check the latest price.")
-                    .foregroundStyle(.secondary).font(.footnote)
+                    .foregroundStyle(Color.journalBody).font(.footnote)
             }
+        } else {
+            AnswerSummary(report: report, identifier: query.metric == .average ? "chatAverage" : "chatTotal")
         }
         if !report.isComplete {
             SpendingGaps(report: report, inChat: true)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-        if count > 0 {
-            Divider()
-            VStack(spacing: 0) {
-                ForEach(report.purchases.prefix(3)) { purchase in
-                    contribution(purchase, showDay: filter.period == .all || filter.first != filter.last)
-                }
-                if count > 3 {
-                    Button { showAll = true } label: {
-                        Text("Show all \(count) expenses")
-                            .font(.subheadline.weight(.medium))
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityIdentifier("expandAnswer")
-                    .sheet(isPresented: $showAll) {
-                        SavedPurchases(ledger: ledger, report: report, scope: filter.comparisonLabel)
-                            .modifier(PrivacyCover())
-                    }
-                }
-            }
-            .padding(.vertical, -5)
+                .labelStyle(.titleOnly)
+                .font(.footnote).foregroundStyle(Color.journalPending)
         }
     }
 
+    private func comparisonActions(_ purchase: Purchase) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Rectangle().fill(Color.journalRule).frame(height: 1)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) { priceButtons(purchase) }.fixedSize()
+                VStack(alignment: .leading, spacing: 2) { priceButtons(purchase) }
+            }
+            .buttonStyle(.plain)
+            .font(.footnote.weight(.medium))
+        }
+    }
+
+    @ViewBuilder private func priceButtons(_ purchase: Purchase) -> some View {
+        Button { comparing = purchase } label: {
+            Text("Compare a price")
+                .foregroundStyle(Color.daybookInk)
+                .padding(.horizontal, 12).frame(minHeight: 36)
+                .background(Color.journalPale, in: RoundedRectangle(cornerRadius: 8))
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("answerCompare")
+        Button { priceHistory = purchase } label: {
+            HStack(spacing: 5) {
+                Text("Price history")
+                Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
+            }
+            .foregroundStyle(Color.accentColor)
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+    }
+
+    private func sources(_ report: SpendingReport, filter: SpendingFilter) -> some View {
+        let count = report.purchases.count
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return VStack(alignment: .leading, spacing: 0) {
+            if query.metric == .latest || query.metric == .unitPrice, report.purchases.first?.unitPrice != nil {
+                AnswerSummary(report: report, identifier: "chatTotal")
+                    .padding(.vertical, 10)
+                Rectangle().fill(Color.journalRuleSoft).frame(height: 1)
+            }
+            ForEach(report.purchases.prefix(3)) { purchase in
+                if purchase.id != report.purchases.first?.id {
+                    Rectangle().fill(Color.journalRuleSoft).frame(height: 1)
+                }
+                contribution(purchase, showDay: filter.period == .all || filter.first != filter.last)
+            }
+            if count > 3 {
+                Button { showAll = true } label: {
+                    Text("Show all \(count) expenses")
+                        .font(.subheadline.weight(.medium))
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("expandAnswer")
+                .sheet(isPresented: $showAll) {
+                    SavedPurchases(ledger: ledger, report: report, scope: filter.comparisonLabel)
+                        .modifier(PrivacyCover())
+                }
+            }
+        }
+        .padding(.horizontal, 15)
+        .background(Color.paper, in: shape)
+        .overlay { shape.strokeBorder(Color.journalRule).allowsHitTesting(false) }
+    }
+
     private func contribution(_ purchase: Purchase, showDay: Bool) -> some View {
-        let title = Text(verbatim: [purchase.item, purchase.quantity].compactMap { $0 }.joined(separator: " · "))
-        let price = Text(verbatim: purchase.price).fontWeight(.medium).monospacedDigit()
+        let title = Text(verbatim: purchase.item).font(.callout)
+        let metadata = [localizedQuantity(purchase.quantity), showDay ? dayLabel(purchase.paidDay, today: "") : ""]
+            .filter { !$0.isEmpty }.joined(separator: " · ")
+        let price = Text(verbatim: purchase.price).font(.journal(.title3)).monospacedDigit()
         return Button {
             inspecting = purchase
         } label: {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(alignment: .firstTextBaseline) {
-                            title.fixedSize()
-                            Spacer(minLength: 8)
-                            price.fixedSize()
-                        }
-                        VStack(alignment: .leading, spacing: 4) { title; price }
-                            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 3) {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 9) {
+                        title.fixedSize()
+                        JournalLeader()
+                        price.fixedSize()
                     }
-                    if showDay {
-                        Text(dayLabel(purchase.paidDay, today: ""))
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
+                    VStack(alignment: .leading, spacing: 4) { title; price }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Image(systemName: "chevron.right")
-                    .font(.caption2.bold()).foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
+                if !metadata.isEmpty {
+                    Text(verbatim: metadata).font(.caption).foregroundStyle(Color.journalMuted)
+                }
             }
-            .font(.subheadline)
+            .foregroundStyle(Color.daybookInk)
             .multilineTextAlignment(.leading)
-            .padding(.vertical, 4)
-            .frame(minHeight: 44)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -228,12 +287,12 @@ struct ChatAnswer: View {
                 .accessibilityHint("Choose which expenses to see in the current ledger")
             } else {
                 Button { exploring = LiveScope(filter: filter) } label: {
-                    currentLabel("arrow.up.right")
+                    currentLabel("arrow.right")
                 }
                 .accessibilityHint("Open the latest amounts and filters for this question")
             }
         }
-        .padding(.vertical, -9)
+        .padding(.bottom, -6)
         .accessibilityIdentifier("chatFilters")
     }
 
@@ -242,9 +301,22 @@ struct ChatAnswer: View {
             Text("View current spending").multilineTextAlignment(.leading)
             Image(systemName: symbol).font(.caption.weight(.semibold))
         }
-        .font(.subheadline.weight(.medium))
+        .font(.footnote.weight(.medium))
+        .foregroundStyle(Color.journalBody)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
+    }
+}
+
+private extension View {
+    func answerPaper() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return self
+            .foregroundStyle(Color.daybookInk)
+            .padding(.horizontal, 17).padding(.vertical, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.paper, in: shape)
+            .overlay { shape.strokeBorder(Color.journalAccent.opacity(0.5)).allowsHitTesting(false) }
     }
 }
 
@@ -267,22 +339,25 @@ private struct AnswerSummary: View {
         let metric = report.query.metric
         if metric == .count || metric == .list {
             Text(count == 1 ? "1 recorded expense" : "\(count) recorded expenses")
-                .font(.title3.weight(.semibold))
+                .font(.journal(.title)).foregroundStyle(Color.daybookInk)
                 .accessibilityIdentifier(metric == .count ? "chatCount" : "chatListCount")
         } else if metric == .exists {
             let matches = count == 1 ? "one recorded purchase" : "\(count) recorded purchases"
             Text(count == 0 ? "I found no confirmed matches." : "I found \(matches).")
-                .font(.headline)
+                .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                 .accessibilityIdentifier("chatExists")
         } else if metric == .unitPrice {
             Text(count == 0 ? "No measured purchase found. Include a quantity like 2 L when you log an item."
-                 : "Latest measured price").font(.headline)
+                 : "Latest measured price")
+                .font(count == 0 ? .subheadline : .journalMeta(.caption))
+                .foregroundStyle(count == 0 ? Color.journalBody : Color.accentColor)
         } else if count == 0 {
             Text(report.isComplete ? "No recorded expenses for this period." : "No confirmed expenses yet.")
                 .accessibilityIdentifier("chatEmpty")
         } else if metric == .first || metric == .latest {
             Text(metric == .first ? "First recorded purchase" : "Most recent purchase")
-                .font(.headline)
+                .font(.journalMeta(.caption)).tracking(0.6).textCase(.uppercase)
+                .foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("chatChronology")
         } else {
             if metric == .average {
@@ -310,18 +385,18 @@ private struct ComparisonSide: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: filter.comparisonLabel)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.journalBody)
                             .fixedSize(horizontal: false, vertical: true)
                         if report.purchases.isEmpty {
-                            Text("No confirmed expenses").font(.headline)
+                            Text("No confirmed expenses").font(.journal(.headline))
                         } else {
-                            SpendingAmounts(report: report, identifier: identifier, font: .title3.weight(.semibold))
+                            SpendingAmounts(report: report, identifier: identifier, font: .journal(.title))
                         }
                     }
                     Spacer(minLength: 0)
                     if !report.purchases.isEmpty {
                         Image(systemName: "chevron.right")
-                            .font(.caption.bold()).foregroundStyle(.secondary)
+                            .font(.caption.bold()).foregroundStyle(Color.journalBody)
                             .accessibilityHidden(true)
                     }
                 }
@@ -338,7 +413,8 @@ private struct ComparisonSide: View {
                     .modifier(PrivacyCover())
             }
             SpendingGaps(report: report, inChat: true)
-                .font(.footnote).foregroundStyle(.secondary)
+                .labelStyle(.titleOnly)
+                .font(.footnote).foregroundStyle(Color.journalPending)
         }
     }
 }
@@ -360,10 +436,10 @@ private struct Difference: View {
         let changes = report.differences
         if !report.isComplete || !other.isComplete {
             Text("The records were incomplete, so I couldn’t compare the totals.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.journalBody)
         } else if changes.isEmpty {
             Text("I need a recorded amount in the same currency on each side to compare.")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.journalBody)
         } else {
             ForEach(changes.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
                 if let value = changes[currency] {
@@ -395,9 +471,12 @@ private struct SavedPurchases: View {
             List {
                 Section {
                     AnswerSummary(report: report, identifier: "originalTotal")
-                    Text(verbatim: scope).foregroundStyle(.secondary)
+                    Text(verbatim: scope).font(.subheadline).foregroundStyle(Color.journalBody)
                     SpendingGaps(report: report, inChat: true)
+                        .labelStyle(.titleOnly).font(.footnote).foregroundStyle(Color.journalPending)
                 }
+                .listRowBackground(Color.paper)
+                .listRowSeparatorTint(Color.journalRuleSoft)
                 Section("Included expenses · \(report.purchases.count)") {
                     ForEach(report.purchases) { purchase in
                         SpendingSourceLink(purchase: purchase, identifier: "originalSource") {
@@ -405,7 +484,11 @@ private struct SavedPurchases: View {
                         }
                     }
                 }
+                .listRowBackground(Color.paper)
+                .listRowSeparatorTint(Color.journalRuleSoft)
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.conversation)
             .navigationTitle("When you asked")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -416,6 +499,7 @@ private struct SavedPurchases: View {
                     .modifier(PrivacyCover())
             }
         }
+        .presentationBackground(Color.conversation)
     }
 }
 
@@ -477,11 +561,11 @@ struct SpendingBalance: View {
     var body: some View {
         if report.purchases.isEmpty {
             Text(report.isComplete ? "No recorded purchases" : "No confirmed matches")
-                .font(.title3.bold())
+                .font(.journal(.title2)).foregroundStyle(Color.daybookInk)
         } else {
             SpendingAmounts(report: report, identifier: identifier)
             Text(report.isComplete ? "Confirmed spending" : "Confirmed spending so far")
-                .font(.subheadline).foregroundStyle(.secondary)
+                .font(.subheadline).foregroundStyle(Color.journalBody)
         }
     }
 }
@@ -489,15 +573,19 @@ struct SpendingBalance: View {
 private struct SpendingAmounts: View {
     let report: SpendingReport
     let identifier: String
-    var font: Font = .title.weight(.semibold)
+    var font: Font = .journal(.largeTitle)
 
     var body: some View {
         let amounts = report.amounts
         ForEach(amounts.keys.sorted(by: { $0.code < $1.code }), id: \.code) { currency in
             if let value = amounts[currency] {
-                Text("\(currency.code) \(currency.formatted(value))")
-                    .font(font)
+                let number = Text(verbatim: currency.journalAmount(value)).font(font)
+                let suffix = Text(verbatim: currency.code).font(.journalMeta(.subheadline))
+                    .foregroundStyle(Color.journalBody)
+                Text("\(number) \(suffix)")
+                    .foregroundStyle(Color.daybookInk)
                     .monospacedDigit().minimumScaleFactor(0.6)
+                    .accessibilityLabel(Text(verbatim: "\(currency.code) \(currency.formatted(value))"))
                     .accessibilityIdentifier("\(identifier)-\(currency.code)")
             }
         }
@@ -540,20 +628,17 @@ struct SpendingSourceLink: View {
 
     var body: some View {
         Button(action: inspect) {
-            HStack(spacing: 10) {
-                ViewThatFits(in: .horizontal) {
-                    HStack {
-                        details.fixedSize()
-                        Spacer()
-                        price.fixedSize()
-                    }
-                    VStack(alignment: .leading, spacing: 3) { details; price }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 9) {
+                    details.fixedSize()
+                    JournalLeader()
+                    price.fixedSize()
                 }
-                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 3) { details; price }
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .multilineTextAlignment(.leading)
-            .foregroundStyle(.primary)
+            .foregroundStyle(Color.daybookInk)
             .padding(.vertical, 4)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -565,8 +650,11 @@ struct SpendingSourceLink: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(verbatim: purchase.item).font(.body.weight(.medium))
-            Text(dayLabel(purchase.paidDay, today: "")).font(.subheadline).foregroundStyle(.secondary)
+            Text(verbatim: purchase.item).font(.callout).foregroundStyle(Color.daybookInk)
+            let quantity = localizedQuantity(purchase.quantity)
+            let day = dayLabel(purchase.paidDay, today: "")
+            Text(verbatim: quantity.isEmpty ? day : quantity + " · " + day)
+                .font(.caption).foregroundStyle(Color.journalBody)
         }
     }
 

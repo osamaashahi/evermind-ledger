@@ -15,8 +15,7 @@ struct SentMessage: View {
     }
 
     var body: some View {
-        let shape = UnevenRoundedRectangle(topLeadingRadius: 21, bottomLeadingRadius: 21,
-                                           bottomTrailingRadius: 6, topTrailingRadius: 21, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .lastTextBaseline, spacing: 10) {
                 copy
@@ -28,13 +27,10 @@ struct SentMessage: View {
                 stamp
             }
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 15)
-        .padding(.vertical, 11)
-        .background {
-            shape.fill(LinearGradient(colors: [Color(red: 0.19, green: 0.385, blue: 0.875), .actionBlue],
-                                      startPoint: .topLeading, endPoint: .bottomTrailing))
-        }
+        .foregroundStyle(Color.daybookInk)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color.journalPale, in: shape)
     }
 
     private var copy: some View {
@@ -54,8 +50,8 @@ struct SentMessage: View {
                 MessageTicks(double: posted)
             }
         }
-        .font(.caption2.weight(.medium))
-        .foregroundStyle(Color.white.opacity(0.92))
+        .font(.journalMeta(.caption2))
+        .foregroundStyle(Color.journalBody)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: [time, status].compactMap { $0 }.joined(separator: ", ")))
         .accessibilityIdentifier("messageStatus-\(message.id)")
@@ -92,14 +88,11 @@ private struct MessageTicks: View {
 
 extension View {
     func replyBubble() -> some View {
-        let shape = UnevenRoundedRectangle(topLeadingRadius: 21, bottomLeadingRadius: 6,
-                                           bottomTrailingRadius: 21, topTrailingRadius: 21, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         return self
             .padding(.horizontal, 15)
-            .padding(.vertical, 12)
-            .background {
-                shape.fill(Color.chatSurface)
-                    .shadow(color: .black.opacity(0.045), radius: 3, y: 1)
-            }
+            .padding(.vertical, 14)
+            .background(Color.chatSurface, in: shape)
+            .overlay { shape.strokeBorder(Color.journalRule).allowsHitTesting(false) }
     }
 }

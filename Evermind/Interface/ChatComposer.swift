@@ -17,21 +17,23 @@ struct ChatComposer: View {
         let ready = !sending && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let date = input.day == PurchaseDay.key(.now) ? "" : dayLabel(input.day, today: "") + " · "
         let label = sending ? "Sending…" : (ready ? date + action : "Send message")
-        let shape = RoundedRectangle(cornerRadius: 27, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
 
         VStack(spacing: 7) {
             HStack(alignment: .bottom, spacing: 3) {
                 Button(action: manual) {
                     Image(systemName: "plus")
                         .font(.system(size: 18, weight: .medium))
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.daybookInk)
                         .frame(width: 36, height: 36)
-                        .background(Color.accentColor.opacity(0.10), in: Circle())
+                        .background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .accessibilityLabel("New expense").accessibilityIdentifier("newExpense")
-                TextField("Log a purchase or ask…", text: $text, axis: .vertical)
+                TextField("Log a purchase or ask…", text: $text,
+                          prompt: Text("Log a purchase or ask…").foregroundColor(.journalMuted), axis: .vertical)
                     .font(.callout)
+                    .foregroundStyle(Color.daybookInk)
                     .lineLimit(1...(typeSize.isAccessibilitySize || heightClass == .compact ? 2 : 4))
                     .focused(focus).autocorrectionDisabled().textInputAutocapitalization(.sentences)
                     .submitLabel(.done).onSubmit { focus.wrappedValue = false }
@@ -45,17 +47,17 @@ struct ChatComposer: View {
                 } else {
                     Button(action: ask) {
                         Text("Ask").font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.white).padding(.horizontal, 14)
-                            .frame(minHeight: 36).background(Color.actionBlue, in: Capsule())
+                            .foregroundStyle(Color.daybookInk).padding(.horizontal, 13)
+                            .frame(minHeight: 36).background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
                             .frame(minHeight: 44).contentShape(Rectangle())
                     }.accessibilityLabel("Ask Evermind").accessibilityIdentifier("askEvermind")
                 }
             }
             .padding(.leading, 3).padding(.trailing, 7).padding(.vertical, 3)
             .background {
-                shape.fill(Color.chatSurface).shadow(color: .black.opacity(0.065), radius: 8, y: 3)
+                shape.fill(Color.chatSurface).shadow(color: .black.opacity(0.12), radius: 12, y: 5)
             }
-            .overlay { shape.strokeBorder(Color.primary.opacity(0.09)).allowsHitTesting(false) }
+            .overlay { shape.strokeBorder(focus.wrappedValue ? Color.accentColor : Color.journalRule).allowsHitTesting(false) }
 
             if ready || sending {
                 let limit: CGFloat = heightClass == .compact ? 60 : 112
@@ -73,7 +75,7 @@ struct ChatComposer: View {
                     .accessibilityHidden(true)
                     Button(action: submit) {
                         Group {
-                            if sending { ProgressView().tint(.white) }
+                            if sending { ProgressView().tint(Color.journalOnAction) }
                             else { Image(systemName: "arrow.right").font(.headline) }
                         }
                         .frame(width: 44, height: 44).contentShape(Rectangle())
@@ -81,12 +83,13 @@ struct ChatComposer: View {
                     .accessibilityLabel(label).accessibilityIdentifier("sendMessage")
                 }
                 .padding(.leading, 16).padding(.trailing, 3).padding(.vertical, 2)
-                .foregroundStyle(.white)
-                .background(Color.actionBlue, in: RoundedRectangle(cornerRadius: 17))
+                .foregroundStyle(Color.journalOnAction)
+                .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 10))
                 .disabled(!ready)
             }
         }
         .buttonStyle(.plain)
+        .foregroundStyle(Color.daybookInk)
         .disabled(sending)
         .padding(.horizontal, 14)
         .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)

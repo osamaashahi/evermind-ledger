@@ -18,7 +18,7 @@ struct ChatHistoryDrawer: View {
         GeometryReader { area in
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("Chats").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text("Chats").font(.journal(.title)).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button(action: close) {
                         Image(systemName: "xmark").font(.body.weight(.medium))
@@ -38,16 +38,16 @@ struct ChatHistoryDrawer: View {
                     }
                     .accessibilityIdentifier("historyNewChat")
                 }
-                Divider()
+                Rectangle().fill(Color.journalRule).frame(height: 1)
                 chatList
                 if !searching {
-                    Divider()
+                    Rectangle().fill(Color.journalRule).frame(height: 1)
                     Button(action: about) {
                         HStack(spacing: 10) {
                             Image(systemName: "gearshape")
                             Text("Ledger settings")
                             Spacer()
-                            Image(systemName: "chevron.right").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right").font(.caption.weight(.medium)).foregroundStyle(Color.journalMuted)
                         }
                         .padding(.horizontal, 10)
                         .frame(minHeight: 48).contentShape(Rectangle())
@@ -57,7 +57,8 @@ struct ChatHistoryDrawer: View {
             }
             .padding(.horizontal, 12).padding(.top, 4)
             .frame(width: min(380, area.size.width * 0.88), height: area.size.height, alignment: .top)
-            .background(Color.chatSurface.ignoresSafeArea())
+            .foregroundStyle(Color.daybookInk)
+            .background(Color.chatCanvas.ignoresSafeArea())
             .buttonStyle(.plain)
             .accessibilityAction(.escape, close)
             .simultaneousGesture(DragGesture(minimumDistance: 32).onEnded { drag in
@@ -78,7 +79,7 @@ struct ChatHistoryDrawer: View {
 
     private var searchBar: some View {
         HStack(spacing: 9) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted)
             TextField("Search chats", text: $search)
                 .focused($searching)
                 .submitLabel(.search)
@@ -86,7 +87,7 @@ struct ChatHistoryDrawer: View {
                 .accessibilityIdentifier("chatSearch")
             if !search.isEmpty {
                 Button { search = "" } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(Color.journalMuted)
                         .frame(width: 38, height: 44)
                 }
                 .accessibilityLabel("Clear search")
@@ -94,7 +95,8 @@ struct ChatHistoryDrawer: View {
         }
         .padding(.leading, 13).padding(.trailing, 4)
         .frame(minHeight: 44)
-        .background(Color.chatCanvas, in: RoundedRectangle(cornerRadius: 14))
+        .background(Color.chatSurface, in: RoundedRectangle(cornerRadius: 9))
+        .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color.journalLeader).allowsHitTesting(false) }
     }
 
     private var chatList: some View {
@@ -102,11 +104,11 @@ struct ChatHistoryDrawer: View {
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 4) {
                 Text(search.isEmpty ? "Recent" : "Results")
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .font(.journalMeta(.caption)).tracking(0.8).textCase(.uppercase)
+                    .foregroundStyle(Color.accentColor)
                     .padding(.horizontal, 10).padding(.vertical, 6)
                 if chats.isEmpty {
-                    Text("No matching chats").foregroundStyle(.secondary)
+                    Text("No matching chats").foregroundStyle(Color.journalMuted)
                         .frame(maxWidth: .infinity).padding(.top, 32)
                 }
                 ForEach(chats) { chat in
@@ -125,19 +127,19 @@ struct ChatHistoryDrawer: View {
             Button { select(chat.id) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: chat.title)
-                        .font(.body.weight(active ? .semibold : .regular))
+                        .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                         .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                     if let unsent, search.isEmpty {
                         Text("Draft · \(unsent)").lineLimit(1)
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.journalBody)
                     } else if let preview = chat.preview {
                         Text(verbatim: preview).lineLimit(1)
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.journalBody)
                     }
                     if chat.pending > 0 {
-                        Text("\(chat.pending) pending").font(.caption.weight(.medium)).foregroundStyle(Color.accentColor)
+                        Text("\(chat.pending) pending").font(.caption.weight(.medium)).foregroundStyle(Color.journalPending)
                     } else if let day = chat.day, chat.preview == nil && unsent == nil {
-                        Text(dayLabel(day, today: PurchaseDay.key(Date()))).font(.caption).foregroundStyle(.secondary)
+                        Text(dayLabel(day, today: PurchaseDay.key(Date()))).font(.caption).foregroundStyle(Color.journalMuted)
                     }
                 }
                 .multilineTextAlignment(.leading)
@@ -158,11 +160,16 @@ struct ChatHistoryDrawer: View {
                     Button("Use automatic name", systemImage: "arrow.uturn.backward") { rename(chat.id, "") }
                 }
             } label: {
-                Image(systemName: "ellipsis").foregroundStyle(.secondary).frame(width: 44, height: 44)
+                Image(systemName: "ellipsis").foregroundStyle(Color.journalMuted).frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Options for \(chat.title)")
         }
-        .background(active ? Color.accentColor.opacity(0.09) : Color.clear, in: RoundedRectangle(cornerRadius: 14))
+        .background(active ? Color.chatSurface : Color.clear, in: RoundedRectangle(cornerRadius: 9))
+        .overlay {
+            RoundedRectangle(cornerRadius: 9)
+                .strokeBorder(active ? Color.journalAccent.opacity(0.5) : Color.clear)
+                .allowsHitTesting(false)
+        }
     }
 }

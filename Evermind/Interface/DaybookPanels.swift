@@ -5,12 +5,10 @@ struct DaybookSheetTitle: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         HStack(spacing: 12) {
-            Text(title).font(.journal(.title2)).accessibilityAddTraits(.isHeader)
+            Text(title).font(.journal(.title)).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             Button { dismiss() } label: {
                 Image(systemName: "xmark").font(.body.weight(.medium))
-                    .frame(width: 34, height: 34)
-                    .background(Color.paper, in: Circle())
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityLabel("Close")
@@ -23,18 +21,21 @@ struct JournalBar: View {
     let page: JournalPage
     let pending: Int
     let perform: (JournalAction) -> Void
-    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.system
+    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
 
     var body: some View {
         HStack(spacing: 0) {
             if page == .day {
-                Text("Daybook").font(.journal(.largeTitle)).tracking(-1.2)
-                    .lineLimit(1).minimumScaleFactor(0.65).accessibilityAddTraits(.isHeader)
+                (Text("Daybook") + Text(".").foregroundColor(.journalAccent))
+                    .font(.journalItalic(.largeTitle)).tracking(-1.2)
+                    .lineLimit(1).minimumScaleFactor(0.65)
+                    .accessibilityLabel("Daybook").accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("daybookTitle")
             } else {
                 Button { perform(.page(.day)) } label: {
                     Label("Daybook", systemImage: "chevron.left").frame(minHeight: 44)
                 }
+                .foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("backToDaybook")
             }
             Spacer(minLength: 0)
@@ -75,14 +76,13 @@ struct DaybookQuestions: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 DaybookSheetTitle(title: recent ? "Recent questions" : "Ask Evermind")
-                Image("Moonlight").resizable().aspectRatio(contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .accessibilityHidden(true).padding(.vertical, 10)
+                JournalLandscape()
+                    .padding(.vertical, 6)
                 if recent {
                     let history = snapshot.messages.reversed().filter { $0.query != nil }
                     if history.isEmpty {
                         Text("Your questions and their original answers will appear here.")
-                            .font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 12)
+                            .font(.subheadline).foregroundStyle(Color.journalMuted).padding(.vertical, 12)
                         starters
                     } else {
                         ForEach(history) { message in
@@ -92,7 +92,7 @@ struct DaybookQuestions: View {
                                 VStack(alignment: .leading, spacing: 5) {
                                     Text(verbatim: message.input.text)
                                     Text(dayLabel(message.input.day, today: PurchaseDay.key(.now)))
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(Color.journalMuted)
                                 }
                                 .multilineTextAlignment(.leading)
                                 .padding(.vertical, 12)
@@ -100,19 +100,20 @@ struct DaybookQuestions: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("pastQuestion")
-                            Divider()
+                            Color.journalRule.frame(height: 1)
                         }
                     }
                 } else { starters }
             }
             .padding(21)
+            .foregroundStyle(Color.daybookInk)
         }
         .presentationBackground(Color.conversation)
         .presentationDetents([.large])
     }
 
     @ViewBuilder private var starters: some View {
-        Text("Choose a question to try").font(.footnote).foregroundStyle(.secondary).padding(.vertical, 10)
+        heading("Choose a question to try")
         let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
         example("How much did I pay for \(last?.item ?? "milk") last time?", id: "askLast")
         example("How much on milk and bread?", id: "askPair")
@@ -120,10 +121,15 @@ struct DaybookQuestions: View {
         example("What did I spend yesterday?", id: "askYesterday")
         example("Is milk getting more expensive?", id: "askTrend")
         example("How often did I buy coffee?", id: "askFrequency")
-        Text("Or log a purchase").font(.footnote).foregroundStyle(.secondary).padding(.vertical, 10)
+        heading("Or log a purchase")
         example("Tea 180", id: "exampleTea")
         example("Bought 2L milk for 410 and bread for 150", id: "exampleMilk")
         example("Rice 490, eggs ?", id: "examplePending")
+    }
+
+    private func heading(_ text: String) -> some View {
+        Text(text).font(.journalMeta(.caption)).tracking(0.8).textCase(.uppercase)
+            .foregroundStyle(Color.journalBody).padding(.vertical, 10)
     }
 
     private func example(_ text: String, id: String) -> some View {
@@ -138,7 +144,7 @@ struct DaybookQuestions: View {
                 .frame(minHeight: 48).contentShape(Rectangle())
             }
             .font(.subheadline.weight(.medium)).buttonStyle(.plain).accessibilityIdentifier(id)
-            Divider()
+            Color.journalRule.frame(height: 1)
         }
     }
 }

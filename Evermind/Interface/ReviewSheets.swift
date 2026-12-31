@@ -38,7 +38,9 @@ struct CurrencySheet: View {
                         LabeledContent("Current default", value: current.code)
                     } footer: {
                         Text("Choose a currency for new expenses. Existing prices and currencies stay the same.")
+                            .foregroundStyle(Color.journalBody)
                     }
+                    .ledgerRows()
                 } else if mode == .firstChoice {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
@@ -48,31 +50,41 @@ struct CurrencySheet: View {
                                     set: { prices[draft.id] = $0 }
                                 ))
                                 .keyboardType(.decimalPad)
+                                .monospacedDigit()
                                 .multilineTextAlignment(.trailing)
+                                .foregroundStyle(Color.daybookInk)
                                 .accessibilityLabel("Amount for \(draft.item)")
                             }
                         }
                     } header: {
-                        Text("Waiting to save · All chats")
+                        Text("Waiting to save · All chats").ledgerSectionLabel()
                     } footer: {
                         Text("Tap a price to correct it. Your choice saves these expenses across all chats and sets the currency for future entries.")
+                            .foregroundStyle(Color.journalBody)
                     }
+                    .ledgerRows()
                     if search.isEmpty, let suggested {
-                        Section("Suggested") { row(suggested, suggested: true) }
+                        Section {
+                            row(suggested, suggested: true)
+                        } header: {
+                            Text("Suggested").ledgerSectionLabel()
+                        }
+                        .ledgerRows()
                     }
                 }
-                Section("Choose a currency") {
+                Section {
                     ForEach(matches, id: \.code) { currency in
                         row(currency, suggested: false)
                     }
-                    if matches.isEmpty { Text("No matching currencies").foregroundStyle(.secondary) }
+                    if matches.isEmpty { Text("No matching currencies").foregroundStyle(Color.journalBody) }
+                } header: {
+                    Text("Choose a currency").ledgerSectionLabel()
                 }
+                .ledgerRows()
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Name or currency code")
-            .scrollContentBackground(.hidden)
-            .background(Color.conversation)
-            .navigationTitle(mode == .changeDefault ? "Change currency" : "Which currency?")
+            .ledgerList(mode == .changeDefault ? "Change currency" : "Which currency?")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(mode == .changeDefault ? "Cancel" : "Later") { dismiss() }
@@ -100,6 +112,8 @@ struct CurrencySheet: View {
             } message: { Text(failure ?? "") }
             .disabled(ledger.isBusy)
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
         .interactiveDismissDisabled(ledger.isBusy)
     }
 
@@ -133,12 +147,15 @@ struct CurrencySheet: View {
         } label: {
             HStack(spacing: 12) {
                 Text(currency.code)
-                    .font(.subheadline.bold())
+                    .font(.journalMeta(.subheadline))
+                    .foregroundStyle(suggested ? Color.journalOnAction : Color.daybookInk)
                     .frame(minWidth: 52, minHeight: 34)
-                    .background(Color.actionBlue.opacity(0.12), in: RoundedRectangle(cornerRadius: 9))
-                Text(currency.name).foregroundStyle(Color.primary)
+                    .background(suggested ? Color.journalAction : Color.journalPale, in: RoundedRectangle(cornerRadius: 6))
+                Text(currency.name).foregroundStyle(Color.daybookInk)
+                    .multilineTextAlignment(.leading)
                 Spacer()
                 Image(systemName: isCurrent ? "checkmark" : "arrow.right").font(.footnote.bold())
+                    .foregroundStyle(Color.accentColor)
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -157,7 +174,7 @@ struct AboutSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Your ledger") {
+                Section {
                     if let snapshot = ledger.snapshot, let currency = snapshot.currency {
                         LabeledContent("Default currency", value: currency.code)
                             .accessibilityIdentifier("defaultCurrency")
@@ -168,26 +185,31 @@ struct AboutSheet: View {
                         if !snapshot.pending.isEmpty {
                             Text("Save or discard pending expenses before changing the currency.")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.journalPending)
                         }
                     } else {
                         LabeledContent("Currency", value: "Choose after first entry")
                     }
                     LabeledContent("Storage", value: "This iPhone")
+                } header: {
+                    Text("Your ledger").ledgerSectionLabel()
                 }
-                Section("Test build") {
+                .ledgerRows()
+                Section {
                     Text("Use sample expenses while we verify recovery. This ledger is excluded from device backups.")
                     Text("Undo removes an expense from spending and keeps its history.")
+                } header: {
+                    Text("Test build").ledgerSectionLabel()
                 }
+                .ledgerRows()
             }
-            .scrollContentBackground(.hidden)
-            .background(Color.conversation)
-            .navigationTitle("About Evermind")
-            .navigationBarTitleDisplayMode(.inline)
+            .ledgerList("About Evermind")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
         .presentationDetents([.medium, .large])
         .sheet(isPresented: $changingCurrency) {
             CurrencySheet(ledger: ledger, mode: .changeDefault)

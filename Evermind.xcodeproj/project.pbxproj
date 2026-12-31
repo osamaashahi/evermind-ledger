@@ -32,7 +32,7 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E10000000000000000000004 /* Evermind */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFolders = (V13Assets,);
+			explicitFolders = (V13Assets, JournalFonts,);
 			path = Evermind;
 			sourceTree = "<group>";
 		};
@@ -335,6 +335,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Evermind-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Evermind;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -363,6 +364,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Evermind-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Evermind;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

@@ -14,7 +14,7 @@ let package = Package(
             name: "Evermind",
             dependencies: [systemSQLite, "EvermindInflate"],
             path: "Evermind",
-            exclude: ["EvermindApp.swift", "Interface", "Assets.xcassets"],
+            exclude: ["EvermindApp.swift", "Interface", "Assets.xcassets", "JournalFonts"],
             sources: ["Core", "Storage"],
             resources: [.copy("V13Assets")]
         ),

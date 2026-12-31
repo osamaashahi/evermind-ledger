@@ -21,41 +21,50 @@ struct PriceSheet: View {
         ConversationForm(ledger: ledger, title: "Enter price", action: message.currency == nil
                          ? "Continue to currency" : "Save price", identifier: "savePrice",
                          finishTyping: { typing = false }, prepare: reply) {
-            Section("Original message") {
+            Section {
                 Text(verbatim: message.input.text)
+                    .font(.journalItalic(.title3))
                 LabeledContent("Purchase date", value: dayLabel(message.input.day, today: ""))
                 if let quantity = part.quantity {
                     LabeledContent("Quantity", value: localizedQuantity(quantity))
                 }
+            } header: {
+                Text("Original message").ledgerSectionLabel()
             }
+            .ledgerRows()
             Section {
                 if let number {
                     LabeledContent("Your reply", value: number.input.text)
                         .monospacedDigit().accessibilityIdentifier("priceInput")
                 } else {
-                    TextField("Amount", text: $amount)
+                    TextField("Amount", text: $amount, prompt: Text("Amount").foregroundColor(.journalMuted))
                         .keyboardType(.decimalPad)
                         .focused($typing)
                         .accessibilityLabel("Price for \(part.item)")
                         .accessibilityIdentifier("priceInput")
                         .onChange(of: amount) { _, _ in operation = UUID() }
+                        .monospacedDigit()
+                        .ledgerInput(focused: typing)
                 }
                 if let currency = message.currency {
                     LabeledContent("Currency", value: currency.code)
                     if let minor = try? replyFormat.minorUnits(replyAmount, currency: currency) {
                         LabeledContent("To record", value: "\(currency.code) \(currency.formatted(minor))")
-                            .monospacedDigit()
+                            .font(.journal(.title3)).monospacedDigit()
                     }
                 }
             } header: {
-                Text("How much was \(part.item)?").textCase(nil).font(.headline)
+                Text("How much was \(part.item)?").textCase(nil).font(.journal(.title2))
+                    .foregroundStyle(Color.daybookInk)
             } footer: {
                 if message.currency == nil {
                     Text("Choose your currency next. Nothing counts until you confirm it.")
+                        .foregroundStyle(Color.journalBody)
                 } else if let currency = message.currency, currency != ledger.snapshot?.currency {
-                    Text("This purchase keeps its original currency.")
+                    Text("This purchase keeps its original currency.").foregroundStyle(Color.journalBody)
                 }
             }
+            .ledgerRows()
         }
     }
 
@@ -81,6 +90,7 @@ struct MessageReviewSheet: View {
     let message: ChatMessage
     @State private var entries: [ReviewEntry]
     @FocusState private var focus: Field?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private enum Field: Hashable {
         case item(UUID), price(UUID), quantity(UUID)
@@ -101,37 +111,23 @@ struct MessageReviewSheet: View {
                          identifier: "saveReview", finishTyping: { focus = nil }, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
+                    .font(.journalItalic(.title3))
             } header: {
-                Text("Original message")
+                Text("Original message").ledgerSectionLabel()
             } footer: {
                 Text("Include each purchase once. Enter the total paid for each item.")
+                    .foregroundStyle(Color.journalBody)
             }
+            .ledgerRows()
             ForEach($entries) { $entry in
                 Section {
-                    TextField("Item", text: $entry.item)
-                        .accessibilityIdentifier("reviewItem")
-                        .focused($focus, equals: .item(entry.id))
-                        .submitLabel(.next)
-                        .onSubmit { focus = .price(entry.id) }
-                    HStack {
-                        TextField("Amount", text: $entry.amount)
-                            .keyboardType(.decimalPad)
-                            .accessibilityIdentifier("reviewAmount")
-                            .focused($focus, equals: .price(entry.id))
-                        if let currency = message.currency {
-                            Text(currency.code).font(.subheadline.bold()).foregroundStyle(.secondary)
-                        }
-                    }
-                    TextField("Quantity (optional), e.g. 2 L", text: $entry.quantity)
-                        .accessibilityLabel("Quantity")
-                        .accessibilityIdentifier("reviewQuantity")
-                        .focused($focus, equals: .quantity(entry.id))
+                    reviewFields($entry)
                     if let currency = message.currency, let label = entry.rate(in: currency) {
                         Text(verbatim: label).font(.footnote).foregroundStyle(Color.accentColor)
                     }
                     if entry.canWait(on: message.input.day) {
                         Text("Leave this price blank to add it later.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.journalPending)
                     }
                     if entry.format != AmountFormat(), let currency = message.currency,
                        let minor = try? entry.format.minorUnits(entry.amount, currency: currency) {
@@ -152,12 +148,14 @@ struct MessageReviewSheet: View {
                         .accessibilityLabel("Remove \(entry.item.isEmpty ? "item" : entry.item)")
                     }
                 }
+                .ledgerRows()
             }
             if entries.count > 1,
                let total = try? AmountFormat.total(priced.map { ($0.amount, $0.format) }, currency: message.currency) {
                 LabeledContent(priced.count == entries.count ? "Total" : "Subtotal", value: total)
-                    .font(.headline).monospacedDigit()
+                    .font(.journal(.title2)).monospacedDigit()
                     .accessibilityIdentifier("reviewTotal")
+                    .ledgerRows()
             }
             Button {
                 let entry = ReviewEntry(day: message.input.day)
@@ -167,12 +165,55 @@ struct MessageReviewSheet: View {
                 Label("Add another item", systemImage: "plus.circle")
             }
             .accessibilityIdentifier("addReviewItem")
+            .ledgerRows()
         }
         .onAppear {
             if let missing = entries.first(where: { !$0.item.isEmpty && $0.amount.isEmpty }) {
                 focus = .price(missing.id)
             }
         }
+    }
+
+    private func reviewFields(_ entry: Binding<ReviewEntry>) -> some View {
+        let id = entry.wrappedValue.id
+        let amountLabel = message.currency.map { "Amount (\($0.code))" } ?? "Amount"
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
+        return VStack(alignment: .leading, spacing: 12) {
+            layout {
+                VStack(alignment: .leading, spacing: 6) {
+                    LedgerFieldLabel(title: "Item")
+                    TextField("Item", text: entry.item)
+                        .accessibilityIdentifier("reviewItem")
+                        .focused($focus, equals: .item(id))
+                        .submitLabel(.next)
+                        .onSubmit { focus = .price(id) }
+                        .ledgerInput(focused: focus == .item(id))
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    LedgerFieldLabel(title: amountLabel)
+                    TextField("Amount", text: entry.amount)
+                        .keyboardType(.decimalPad)
+                        .accessibilityLabel(amountLabel)
+                        .accessibilityIdentifier("reviewAmount")
+                        .focused($focus, equals: .price(id))
+                        .monospacedDigit()
+                        .ledgerInput(focused: focus == .price(id))
+                }
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                LedgerFieldLabel(title: "Quantity", optional: true)
+                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 2 L or 500 g").foregroundColor(.journalMuted))
+                    .accessibilityLabel("Quantity")
+                    .accessibilityIdentifier("reviewQuantity")
+                    .focused($focus, equals: .quantity(id))
+                    .ledgerInput(focused: focus == .quantity(id))
+            }
+        }
+        .textFieldStyle(.plain)
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .contain)
     }
 
     private var priced: [ReviewEntry] {
@@ -267,18 +308,16 @@ private struct ConversationForm<Fields: View>: View {
     var body: some View {
         NavigationStack {
             Form { fields() }
-                .scrollContentBackground(.hidden)
-                .background(Color.conversation)
+                .ledgerList(title)
                 .scrollDismissesKeyboard(.interactively)
                 .safeAreaInset(edge: .bottom) {
                     Button(action, action: submit)
                         .buttonStyle(LedgerButtonStyle())
                         .accessibilityIdentifier(identifier)
                         .padding(.horizontal, 20).padding(.vertical, 12)
-                        .background(.regularMaterial)
+                        .background(Color.conversation)
+                        .overlay(alignment: .top) { Divider().overlay(Color.journalRule) }
                 }
-                .navigationTitle(title)
-                .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                     ToolbarItemGroup(placement: .keyboard) {
@@ -293,6 +332,8 @@ private struct ConversationForm<Fields: View>: View {
                     Button("OK", role: .cancel) {}
                 } message: { Text(failure ?? "") }
         }
+        .presentationCornerRadius(25)
+        .presentationBackground(Color.conversation)
         .interactiveDismissDisabled(saving)
         .modifier(PrivacyCover())
     }

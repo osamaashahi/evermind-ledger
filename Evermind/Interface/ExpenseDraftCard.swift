@@ -19,7 +19,7 @@ struct ExpenseDraftCard: View {
             metadata
             if !missing.isEmpty {
                 Text(missing.count == 1 ? "What did you pay for \(missing[0].item)?" : "What did you pay for each item?")
-                    .font(.headline)
+                    .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                     .accessibilityAddTraits(.isHeader)
             }
             if proposal.pricedCount > 0 || proposal.entries.count > 1 {
@@ -27,15 +27,16 @@ struct ExpenseDraftCard: View {
             }
             if proposal.pricedCount > 0 && !missing.isEmpty {
                 Text("Only priced items count. You can add the rest later.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Color.journalPending)
             }
             if case .failure(let error) = total {
-                Text(error.localizedDescription).font(.subheadline).foregroundStyle(.red)
+                Text(error.localizedDescription).font(.subheadline).foregroundStyle(Color.accentColor)
                 otherActions
             } else {
                 controls
             }
         }
+        .foregroundStyle(Color.daybookInk)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -50,13 +51,14 @@ struct ExpenseDraftCard: View {
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("modelSuggested")
             } else {
-                Text("Review").font(.journal(.headline))
+                Text("Review").font(.journal(.title2)).foregroundStyle(Color.daybookInk)
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             Text(dayLabel(proposal.day, today: today))
+                .font(.journalMeta(.caption)).tracking(0.7).textCase(.uppercase)
+                .foregroundStyle(Color.accentColor)
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
     }
 
     // A single priced item doubles as the total. Show every original price
@@ -69,9 +71,9 @@ struct ExpenseDraftCard: View {
                     let entry = proposal.entries[index]
                     row(lineName(entry)) {
                         if let price = proposal.price(for: entry) {
-                            Text(verbatim: price).monospacedDigit()
+                            Text(verbatim: price).font(.journal(.title3)).monospacedDigit()
                         } else {
-                            Text("Price needed").font(.subheadline).foregroundStyle(.secondary)
+                            Text("Price needed").font(.subheadline).foregroundStyle(Color.journalPending)
                         }
                     }
                     .accessibilityElement(children: .combine)
@@ -79,14 +81,14 @@ struct ExpenseDraftCard: View {
                 }
             }
             if let total {
-                if !single { Divider() }
+                if !single { Rectangle().fill(Color.journalRule).frame(height: 1) }
                 let label = single ? lineName(proposal.entries[0]) : (missing.isEmpty ? "Total" : "Subtotal")
                 row(label) {
                     Text(verbatim: total)
-                        .monospacedDigit()
+                        .font(.journal(.title2)).monospacedDigit()
                         .accessibilityIdentifier("draftTotal")
                 }
-                .font(.headline)
+                .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                 if single { unitPrice(proposal.entries[0]) }
             }
         }
@@ -97,7 +99,7 @@ struct ExpenseDraftCard: View {
            let amount = entry.amount, let minor = try? proposal.format.minorUnits(amount, currency: currency),
            let price = quantity.unitPrice(amountMinor: minor, currency: currency) {
             Text(verbatim: comparisonLabel(price, item: entry.item))
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("draftRate")
         }
     }
@@ -120,7 +122,7 @@ struct ExpenseDraftCard: View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: label).fixedSize()
-                Spacer(minLength: 8)
+                JournalLeader()
                 price().fixedSize()
             }
             VStack(alignment: .leading, spacing: 4) {
@@ -132,16 +134,9 @@ struct ExpenseDraftCard: View {
     }
 
     private var controls: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 16) {
-                primaryAction
-                otherActions
-            }
-            .fixedSize()
-            VStack(alignment: .leading, spacing: 4) {
-                primaryAction
-                otherActions
-            }
+        VStack(spacing: 2) {
+            primaryAction
+            otherActions
         }
         .font(.subheadline.weight(.semibold))
         .buttonStyle(.plain)
@@ -154,9 +149,9 @@ struct ExpenseDraftCard: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
-                .frame(minHeight: 44)
-                .foregroundStyle(Color.white)
-                .background(Color.actionBlue, in: Capsule())
+                .frame(maxWidth: .infinity, minHeight: 46)
+                .foregroundStyle(Color.journalOnAction)
+                .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 10))
         }
         .accessibilityIdentifier(unpriced ? "editDraft" : "confirmDraft")
     }
@@ -177,7 +172,7 @@ struct ExpenseDraftCard: View {
             Button(role: .destructive, action: cancel) {
                 Text("Dismiss")
                     .frame(minHeight: 44)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.journalMuted)
                     .contentShape(Rectangle())
             }
             .accessibilityIdentifier("dismissMessage")

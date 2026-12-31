@@ -54,14 +54,13 @@ struct ChatTurn: View {
             Group {
                 if let query = message.query {
                     ChatAnswer(ledger: ledger, messageID: message.id, query: query, answerReady: answerReady)
-                        .replyBubble()
                 } else if message.state == .discarded || message.state == .linked {
                     response.padding(.leading, 6)
                 } else {
                     response.replyBubble()
                 }
             }
-            .padding(.trailing, typeSize.isAccessibilitySize ? 8 : 30)
+            .padding(.trailing, typeSize.isAccessibilitySize || message.query != nil ? 0 : 18)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -70,9 +69,9 @@ struct ChatTurn: View {
         switch message.state {
         case .received:
             VStack(alignment: .leading) {
-                Text("This message didn’t finish saving.").font(.headline)
+                Text("This message didn’t finish saving.").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                 Text("Try again, or dismiss it if you’ve already added the expense.")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Color.journalBody)
                 actions {
                     Button("Retry") { change(.send(message.input)) }
                     dismissButton
@@ -82,9 +81,9 @@ struct ChatTurn: View {
             if let hint = ConversationParser.suggestedCurrency(message.input),
                let currency = message.currency, currency != hint {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Check the currency").font(.headline)
+                    Text("Check the currency").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                     Text("This message says \(hint.code). Your first choice was \(currency.code). Nothing was added. Check your default before entering it again.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.journalBody)
                     actions {
                         Button("View currency") { present(.about) }
                         dismissButton
@@ -93,9 +92,9 @@ struct ChatTurn: View {
             } else if let hint = ConversationParser.suggestedCurrency(message.input),
                let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Which currency did you use?").font(.headline)
+                    Text("Which currency did you use?").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                     Text("This message says \(hint.code). Finish choosing the currency for your waiting \(pending.code) expenses first.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.journalBody)
                     actions {
                         Button("Choose currency") { present(.currency) }
                         dismissButton
@@ -106,11 +105,11 @@ struct ChatTurn: View {
                     HStack(spacing: 10) {
                         ProgressView().controlSize(.small).accessibilityHidden(true)
                         Text("Checking expense…")
-                            .font(.headline)
+                            .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                             .accessibilityIdentifier("checkingExpense")
                     }
                     Text("You’ll review it before anything is saved.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.journalBody)
                     actions {
                         Button("Enter manually") { present(.review(message)) }
                             .fontWeight(.semibold).accessibilityIdentifier("manualWhileChecking")
@@ -128,10 +127,10 @@ struct ChatTurn: View {
             }
         case .number:
             VStack(alignment: .leading, spacing: 6) {
-                Text("Which expense is this for?").font(.headline)
+                Text("Which expense is this for?").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
                 if snapshot.chatWaitingForPrice.isEmpty {
                     Text("No prices are missing in this chat. Send the item with the amount, like Coffee 4.")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.journalBody)
                 } else {
                     ForEach(snapshot.chatWaitingForPrice) { part in
                         if let original = snapshot.currentChatMessages.first(where: { $0.id == part.messageID }) {
@@ -140,7 +139,7 @@ struct ChatTurn: View {
                             } label: {
                                 VStack(alignment: .leading) {
                                     Text("\(part.item) · \(dayLabel(original.input.day, today: today))")
-                                    Text(verbatim: original.input.text).font(.caption).foregroundStyle(.secondary)
+                                    Text(verbatim: original.input.text).font(.caption).foregroundStyle(Color.journalBody)
                                 }
                                 .multilineTextAlignment(.leading).frame(minHeight: 44)
                             }
@@ -151,15 +150,17 @@ struct ChatTurn: View {
                 dismissButton.buttonStyle(ReplyActionStyle())
             }
         case .discarded:
-            Label("Dismissed", systemImage: "minus.circle").font(.footnote).foregroundStyle(.secondary)
+            Label("Dismissed", systemImage: "minus.circle").font(.footnote).foregroundStyle(Color.journalBody)
         case .linked:
-            Label("Price linked", systemImage: "link").font(.footnote).foregroundStyle(.secondary)
+            Label("Price linked", systemImage: "link").font(.footnote).foregroundStyle(Color.journalBody)
         case .posted:
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(message.parts) { part in
-                    if part.id != message.parts.first?.id { Divider().padding(.vertical, 3) }
+                    if part.id != message.parts.first?.id {
+                        Rectangle().fill(Color.journalRuleSoft).frame(height: 1).padding(.vertical, 3)
+                    }
                     if part.discarded {
-                        Text("\(part.item) · Discarded").foregroundStyle(.secondary)
+                        Text("\(part.item) · Discarded").foregroundStyle(Color.journalBody)
                     } else if part.needsPrice {
                         priceCard(part)
                     } else if let id = part.operationID, let purchase = payments[id] {
@@ -169,11 +170,11 @@ struct ChatTurn: View {
                     } else if let id = part.operationID, let versions = snapshot.editHistory[id],
                               let last = versions.last {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Undone · \(last.item) · \(last.price)").foregroundStyle(.secondary)
+                            Text("Undone · \(last.item) · \(last.price)").foregroundStyle(Color.journalBody)
                             ExpenseChanges(current: last, history: versions, identifier: "undonePrevious-\(last.item)")
                         }
                     } else {
-                        Text("\(part.item) · Undone").foregroundStyle(.secondary)
+                        Text("\(part.item) · Undone").foregroundStyle(Color.journalBody)
                     }
                 }
             }
@@ -184,8 +185,8 @@ struct ChatTurn: View {
 
     private var manualReview: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Was this a purchase?").font(.headline)
-            Text(reason).font(.subheadline).foregroundStyle(.secondary)
+            Text("Was this a purchase?").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
+            Text(reason).font(.subheadline).foregroundStyle(Color.journalBody)
             actions {
                 Button("Enter details") { present(.review(message)) }
                     .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
@@ -217,7 +218,7 @@ struct ChatTurn: View {
     private struct ReplyActionStyle: ButtonStyle {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .foregroundStyle(configuration.role == .destructive ? Color.secondary : Color.accentColor)
+                .foregroundStyle(configuration.role == .destructive ? Color.journalMuted : Color.accentColor)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
                 .opacity(configuration.isPressed ? 0.55 : 1)
@@ -226,20 +227,17 @@ struct ChatTurn: View {
 
     private func priceCard(_ part: ChatPart) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "clock")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-                Text("What did you pay for \(part.item)?")
-                    .font(.headline).accessibilityIdentifier("needsPrice-\(part.item)")
-            }
+            Text("What did you pay for \(part.item)?")
+                .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
+                .accessibilityIdentifier("needsPrice-\(part.item)")
             actions {
                 Button { present(.price(message, part, nil)) } label: {
                     Text("Enter price")
                         .fontWeight(.semibold)
                         .padding(.horizontal, 16).padding(.vertical, 9)
-                        .foregroundStyle(Color.white)
-                        .background(Color.actionBlue, in: Capsule())
+                        .frame(minHeight: 44)
+                        .foregroundStyle(Color.journalOnAction)
+                        .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 9))
                 }
                 .accessibilityLabel("Enter price for \(part.item)")
                 .accessibilityIdentifier("price-\(part.item)")
@@ -264,7 +262,7 @@ struct ChatTurn: View {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(verbatim: purchase.item).fontWeight(.medium).fixedSize()
-                        Spacer(minLength: 0)
+                        JournalLeader()
                         prices.fixedSize()
                     }
                     VStack(alignment: .leading, spacing: 5) {
@@ -282,8 +280,8 @@ struct ChatTurn: View {
             .accessibilityHint("Inspect the original message and history")
             .accessibilityIdentifier("saved-\(purchase.item)")
             if let rate = purchase.unitPriceLabel {
-                Text([purchase.quantity, rate].compactMap { $0 }.joined(separator: " · "))
-                    .font(.footnote).foregroundStyle(.secondary).padding(.bottom, 6)
+                Text(verbatim: localizedQuantity(purchase.quantity) + " · " + rate)
+                    .font(.footnote).foregroundStyle(Color.accentColor).padding(.bottom, 6)
             }
             ExpenseChanges(current: purchase, history: versions, identifier: "previous-\(purchase.item)")
                 .padding(.bottom, 4)
@@ -300,8 +298,8 @@ struct ChatTurn: View {
                         Text("· \(dayLabel(purchase.paidDay, today: today))")
                     }
                 }
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(.secondary)
+                .font(.journalMeta(.caption))
+                .foregroundStyle(Color.journalMuted)
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
                 HStack(spacing: 0) {
                     Button { present(.edit(purchase)) } label: {
@@ -317,8 +315,8 @@ struct ChatTurn: View {
                     .accessibilityLabel("Undo \(purchase.item), \(purchase.price)")
                     .accessibilityIdentifier("undo-\(purchase.item)")
                 }
-                .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(.secondary)
+                .font(.body.weight(.medium))
+                .foregroundStyle(Color.journalBody)
                 .buttonStyle(.plain)
                 .padding(.trailing, -9)
             }
@@ -328,8 +326,8 @@ struct ChatTurn: View {
 
     private func awaitingConfirmation(_ draft: PurchaseDraft) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("\(draft.item) · \(draft.amount)").font(.headline)
-            Text("Choose a currency to finish saving this purchase.").foregroundStyle(.secondary)
+            Text("\(draft.item) · \(draft.amount)").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
+            Text("Choose a currency to finish saving this purchase.").foregroundStyle(Color.journalBody)
             actions {
                 Button("Choose currency") { present(.currency) }
                 Button("Discard", role: .destructive) { change(.discard(draft.id)) }

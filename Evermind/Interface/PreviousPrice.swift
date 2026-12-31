@@ -11,11 +11,11 @@ struct PreviousPrice: View {
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.65)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.journalBody)
             .padding(.horizontal, 3)
             .overlay {
                 PriceStrike()
-                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: weight, lineCap: .round))
+                    .stroke(Color.journalAccent, style: StrokeStyle(lineWidth: weight, lineCap: .round))
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }

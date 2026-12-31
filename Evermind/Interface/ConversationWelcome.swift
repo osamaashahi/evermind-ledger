@@ -4,19 +4,17 @@ import SwiftUI
 struct ConversationWelcome: View {
     static let todayQuestion = "How much did I spend today?"
 
-    @Environment(\.colorScheme) private var scheme
     let showExamples: Bool
     let fill: (String) -> Void
 
     var body: some View {
         VStack(spacing: 24) {
             VStack(spacing: 16) {
-                Image(scheme == .dark ? "Moonlight" : "Alpine")
-                    .resizable().scaledToFit().frame(maxWidth: 380)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                JournalLandscape()
+                    .frame(maxWidth: 380)
                     .accessibilityHidden(true)
                 Text("What did you spend?")
-                    .font(.journal(.title))
+                    .font(.journal(.title)).foregroundStyle(Color.daybookInk)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
@@ -48,14 +46,14 @@ struct ConversationWelcome: View {
             Text(verbatim: value)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .font(.subheadline)
+                .font(.journalItalic(.body)).foregroundStyle(Color.journalBody)
                 .padding(.horizontal, 15)
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
-                .background(Color.chatSurface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(Color.chatSurface, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .overlay {
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .strokeBorder(Color.primary.opacity(0.08))
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .strokeBorder(Color.journalRule)
                         .allowsHitTesting(false)
                 }
                 .contentShape(Rectangle())

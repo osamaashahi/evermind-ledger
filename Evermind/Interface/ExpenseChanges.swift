@@ -34,7 +34,8 @@ struct ExpensePrices: View {
     }
 
     private var price: some View {
-        Text(verbatim: current.price).fontWeight(.semibold)
+        Text(verbatim: current.price).font(.journal(.headline))
+            .foregroundStyle(Color.daybookInk)
     }
 }
 
@@ -49,8 +50,8 @@ struct ExpenseChanges: View {
         let details = [edits.previousItem, edits.previousQuantity, date].compactMap { $0 }
         if !details.isEmpty {
             Text(verbatim: "Previously " + details.joined(separator: " · "))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .font(.footnote)
+                .foregroundStyle(Color.journalBody)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier(identifier)
         }

@@ -59,13 +59,81 @@ struct LedgerButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
-            .foregroundStyle(.white)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Color.actionBlue, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .opacity(!enabled ? 0.38 : configuration.isPressed ? 0.8 : 1)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color.journalOnAction)
+            .multilineTextAlignment(.center)
+            .padding(.vertical, 11).padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 10))
+            .opacity(!enabled ? 0.55 : configuration.isPressed ? 0.8 : 1)
             .contentShape(Rectangle())
+    }
+}
+
+// Shared by the entry, review and price sheets. Keep the focus outline
+// outside the field so the insertion point and text never shift.
+extension View {
+    func ledgerPanel(border: Color = .journalRule) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 9)
+        return background(Color.paper, in: shape)
+            .overlay { shape.strokeBorder(border).allowsHitTesting(false) }
+    }
+
+    func ledgerInput(focused: Bool = false, inset: CGFloat = 11) -> some View {
+        foregroundStyle(Color.daybookInk)
+            .padding(.horizontal, inset)
+            .frame(minHeight: 46)
+            .ledgerPanel(border: .journalLeader)
+            .overlay {
+                if focused {
+                    RoundedRectangle(cornerRadius: 12)
+                        .inset(by: -3)
+                        .stroke(Color.accentColor, lineWidth: 2)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+
+    func ledgerSectionLabel(_ color: Color = .journalBody) -> some View {
+        font(.journalMeta(.caption))
+            .tracking(0.7).textCase(.uppercase)
+            .foregroundStyle(color)
+    }
+
+    func ledgerRows() -> some View {
+        listRowBackground(Color.paper)
+            .listRowSeparatorTint(Color.journalRule)
+    }
+
+    func ledgerList(_ title: String) -> some View {
+        scrollContentBackground(.hidden)
+            .background(Color.conversation)
+            .foregroundStyle(Color.daybookInk, Color.journalBody)
+            .tint(Color.accentColor)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Color.conversation, for: .navigationBar)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(title).font(.journal(.title2))
+                        .foregroundStyle(Color.daybookInk)
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                        .accessibilityAddTraits(.isHeader)
+                }
+            }
+    }
+}
+
+struct LedgerFieldLabel: View {
+    let title: String
+    var optional = false
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 7) {
+            Text(title).font(.caption.weight(.semibold))
+            if optional { Text("Optional").font(.caption2).foregroundStyle(Color.journalMuted) }
+        }
+        .foregroundStyle(Color.journalBody)
     }
 }
 
@@ -110,7 +178,7 @@ struct DaybookExpenseSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 DaybookSheetTitle(title: purchase == nil ? "New expense" : "Expense details")
                 date
                 inputs
@@ -124,7 +192,7 @@ struct DaybookExpenseSheet: View {
                               (purchase != nil && pending) || unchanged)
                 if let purchase { details(purchase) }
             }
-            .padding(.horizontal, 22).padding(.top, 16).padding(.bottom, 25)
+            .padding(.horizontal, 21).padding(.top, 13).padding(.bottom, 25)
             .frame(maxWidth: 620)
             .frame(maxWidth: .infinity)
         }
@@ -138,7 +206,7 @@ struct DaybookExpenseSheet: View {
         .foregroundStyle(Color.daybookInk)
         .disabled(ledger.isBusy || saving)
         .interactiveDismissDisabled(saving)
-        .presentationCornerRadius(30)
+        .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents(purchase == nil && !size.isAccessibilitySize ? [.height(424), .large] : [.large])
         .task { if purchase == nil { focus = .item } }
@@ -183,9 +251,9 @@ struct DaybookExpenseSheet: View {
                 datePicker.toggle()
             } label: {
                 Text(prefix + stamp + hint)
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Color.journalBody)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                    .frame(minHeight: 38)
+                    .frame(minHeight: 44)
             }
             .accessibilityHint("Change the purchase date")
             if datePicker {
@@ -216,53 +284,56 @@ struct DaybookExpenseSheet: View {
 
     private func field(_ label: String, placeholder: String, text: Binding<String>, id: String,
                        key: EntryField) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline, spacing: 7) {
-                Text(label).font(.caption.weight(.semibold))
-                if key == .quantity { Text("Optional").font(.caption2) }
-            }.foregroundStyle(.secondary)
-            TextField(placeholder, text: text)
+        VStack(alignment: .leading, spacing: 6) {
+            LedgerFieldLabel(title: label, optional: key == .quantity)
+            TextField(placeholder, text: text, prompt: Text(placeholder).foregroundColor(.journalMuted))
                 .focused($focus, equals: key)
                 .keyboardType(key == .amount ? .decimalPad : .default)
                 .submitLabel(key == .item ? .next : .done)
                 .onSubmit { focus = key == .item ? .amount : nil }
                 .accessibilityLabel(label)
                 .accessibilityIdentifier(id)
-                .padding(.horizontal, 12).frame(minHeight: 48)
-                .background(Color.paper, in: RoundedRectangle(cornerRadius: 12))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(focus == key ? Color.accentColor : Color.secondary.opacity(0.3), lineWidth: focus == key ? 2 : 1)
-                        .allowsHitTesting(false)
-                }
+                .ledgerInput(focused: focus == key)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func original(_ old: Purchase) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Original").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            Text("Original").ledgerSectionLabel()
             Text([old.item, old.quantity, old.price].compactMap { $0 }.joined(separator: " · "))
+                .font(.journal(.title3)).monospacedDigit()
             if let draft = try? input.draft(), let minor = try? draft.minorUnits(in: old.currency), minor != old.amountMinor {
                 let delta = minor - old.amountMinor
                 Text("Spending \(delta > 0 ? "increases" : "decreases") by \(old.currency.code) \(old.currency.formatted(abs(delta))).")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.subheadline).foregroundStyle(Color.journalBody)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .ledgerPanel()
     }
 
     @ViewBuilder private func details(_ old: Purchase) -> some View {
         if old.unitPrice != nil {
-            HStack(spacing: 20) {
-                Button("Compare a price") { focus = nil; route = .compare }.accessibilityIdentifier("entryCompare")
-                Button("Price history") { focus = nil; route = .history }.accessibilityIdentifier("entryHistory")
+            let layout = size.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 20))
+            layout {
+                Button("Compare a price") { focus = nil; route = .compare }
+                    .frame(minHeight: 44).accessibilityIdentifier("entryCompare")
+                Button("Price history") { focus = nil; route = .history }
+                    .frame(minHeight: 44).accessibilityIdentifier("entryHistory")
             }
+            .font(.subheadline.weight(.medium))
             .disabled(!unchanged)
         }
         Button("View original entry and edits") { focus = nil; route = .source }
+            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
             .accessibilityIdentifier("entrySource")
-        Divider()
+        Divider().overlay(Color.journalRule)
         Button("Undo expense", role: .destructive) { focus = nil; undo = true }
+            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
             .accessibilityIdentifier("undoExpense")
     }
 

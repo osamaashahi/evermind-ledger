@@ -105,6 +105,7 @@ struct ConversationScreen: View {
                 }
             }
             .tint(.accentColor)
+            .presentationBackground(Color.conversation)
             .modifier(PrivacyCover())
         }
         .alert("Couldn’t finish", isPresented: Binding(
@@ -137,7 +138,7 @@ struct ConversationScreen: View {
                     showHistory()
                 })
             if historyOpen {
-                Color.black.opacity(0.28).ignoresSafeArea()
+                Color.black.opacity(0.38).ignoresSafeArea()
                     .onTapGesture { dismissHistory() }
                     .accessibilityHidden(true)
                     .transition(.opacity)
@@ -207,13 +208,15 @@ struct ConversationScreen: View {
                     ForEach(Array(messages.enumerated()), id: \.element.id) { index, message in
                         VStack(alignment: .leading, spacing: 14) {
                             if index == 0 || messages[index - 1].input.day != message.input.day {
-                                Text(dayLabel(message.input.day, today: today))
-                                    .font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                    .padding(.horizontal, 11)
-                                    .padding(.vertical, 5)
-                                    .background(Color.primary.opacity(0.045), in: Capsule())
-                                    .frame(maxWidth: .infinity)
-                                    .accessibilityAddTraits(.isHeader)
+                                HStack(spacing: 12) {
+                                    Rectangle().fill(Color.journalRule).frame(height: 1)
+                                    Text(dayLabel(message.input.day, today: today))
+                                        .font(.journalMeta(.caption)).tracking(0.8).textCase(.uppercase)
+                                        .foregroundStyle(Color.journalMuted)
+                                        .layoutPriority(1)
+                                        .accessibilityAddTraits(.isHeader)
+                                    Rectangle().fill(Color.journalRule).frame(height: 1)
+                                }
                             }
                             ChatTurn(ledger: ledger, snapshot: current, message: message,
                                      payments: payments, today: today, present: present, change: change,
@@ -223,7 +226,7 @@ struct ConversationScreen: View {
                     }
                     followUp(current, payments: payments)
                     if let failure = ledger.backgroundFailure {
-                        Text(failure).foregroundStyle(.red)
+                        Text(failure).foregroundStyle(Color.accentColor)
                     }
                     Color.clear.frame(height: 1).id("end")
                 }
@@ -276,12 +279,13 @@ struct ConversationScreen: View {
            last.parts.contains(where: { $0.operationID.flatMap { payments[$0] } != nil }),
            !current.currentChatMessages.contains(where: { $0.unfinished || $0.query != nil || $0.parts.contains(where: \.needsPrice) }) {
             Button { fill(ConversationWelcome.todayQuestion) } label: {
-                Label(ConversationWelcome.todayQuestion, systemImage: "arrow.up.left")
-                    .font(.subheadline.weight(.medium))
-                    .multilineTextAlignment(.leading)
-                    .padding(.horizontal, 14).padding(.vertical, 10)
-                    .frame(minHeight: 44)
-                    .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 20))
+                HStack(spacing: 7) {
+                    Text(ConversationWelcome.todayQuestion)
+                        .font(.journalItalic(.body)).foregroundStyle(Color.journalBody)
+                        .multilineTextAlignment(.leading)
+                    Image(systemName: "arrow.up.right").font(.footnote).accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityHint("Copy to the message field")
             .accessibilityIdentifier("followUpToday")
@@ -440,7 +444,7 @@ struct ConversationScreen: View {
                     .id(page)
             }
             if let failure = ledger.backgroundFailure {
-                Text(failure).font(.footnote).foregroundStyle(.red)
+                Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
             }
             ChatComposer(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
                          submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) })
@@ -454,19 +458,16 @@ struct ConversationScreen: View {
         ScrollView {
             if let query = message.query {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(verbatim: "“\(message.input.text)”")
-                        .font(.journal(.title2)).fixedSize(horizontal: false, vertical: true)
-                    ChatAnswer(ledger: ledger, messageID: message.id, query: query, answerReady: {})
+                    ChatAnswer(ledger: ledger, messageID: message.id, query: query, answerReady: {},
+                               question: message.input.text)
                     if message.id == current.currentChatMessages.last?.id, text.isEmpty, query.metric != .clarify {
                         followUpOptions
                     } else if message.id != current.currentChatMessages.last?.id {
                         Text("Saved answer. New questions use your current conversation.")
-                            .font(.footnote).foregroundStyle(.secondary)
+                            .font(.footnote).foregroundStyle(Color.journalMuted)
                     }
                 }
-                .padding(18)
-                .background(Color.paper, in: RoundedRectangle(cornerRadius: 22))
-                .padding(.horizontal, 17).padding(.top, 8)
+                .padding(.horizontal, 17).padding(.vertical, 8)
             } else {
                 ChatTurn(ledger: ledger, snapshot: current, message: message,
                          payments: Dictionary(uniqueKeysWithValues: current.purchases.map { ($0.id, $0) }),
@@ -482,9 +483,14 @@ struct ConversationScreen: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(["And last week?", "How many times?", "Show those purchases"], id: \.self) { prompt in
-                    Button(prompt) { fill(prompt) }
-                        .font(.footnote.weight(.medium)).padding(.horizontal, 12).frame(minHeight: 42)
-                        .background(Color.accentColor.opacity(0.09), in: Capsule())
+                    Button { fill(prompt) } label: {
+                        Text(verbatim: prompt)
+                            .font(.footnote.weight(.medium)).foregroundStyle(Color.daybookInk)
+                            .padding(.horizontal, 12).frame(minHeight: 36)
+                            .background(Color.paper, in: RoundedRectangle(cornerRadius: 7))
+                            .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(Color.journalRule) }
+                            .frame(minHeight: 44).contentShape(Rectangle())
+                    }
                 }
             }
         }
