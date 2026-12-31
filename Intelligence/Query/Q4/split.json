@@ -1,0 +1,39 @@
+{
+  "Human": {
+    "prior_evaluation": 0,
+    "prior_training": 0,
+    "prior_validation": 0,
+    "sha256": "f392a8b761055962ac2a92d87c9170fe518c15be206fa887b14cd154d8a172c1"
+  },
+  "Recovery": {
+    "prior_evaluation": 3,
+    "prior_training": 0,
+    "prior_validation": 0,
+    "sha256": "1cf5ee96fdd95c97fdbd4990b2a83ce33a1fd43acf7f74e0a5e3942c19bf2f0e"
+  },
+  "authored": {
+    "dialogues": 31,
+    "turns": 114
+  },
+  "earlier": {
+    "dialogues": 3390,
+    "turns": 8531
+  },
+  "generated": {
+    "dialogues": 335,
+    "turns": 1174
+  },
+  "new_validation": 42,
+  "train": {
+    "dialogues": 3756,
+    "distinct": 6480,
+    "sha256": "352c83676ed57377d5a76a5d17a89f0559d37eece06be53d638c4a82a5bb20b9",
+    "turns": 9819
+  },
+  "validation": {
+    "dialogues": 143,
+    "distinct": 371,
+    "sha256": "9ab0cd4b6e5beae37980e880d77363eb1e0c2581876b2c9f01d9c59a04861c16",
+    "turns": 413
+  }
+}
