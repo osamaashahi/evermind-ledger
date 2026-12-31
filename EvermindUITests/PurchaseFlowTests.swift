@@ -195,11 +195,20 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["typeExpense"])
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         let save = app.buttons["saveTyped"]
-        tap(field)
+        // Type opens the editor with focus. Swiping the journal while the
+        // keyboard appears can interrupt input on a slower Simulator.
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 3) { field.tap() }
         field.typeText(text)
+        let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 8), .completed,
+                       "Expected \(text), received \(String(describing: field.value))")
         XCTAssertTrue(save.waitForExistence(timeout: 20))
         if let action {
-            XCTAssertTrue(save.label.contains(action), "Unexpected action \(save.label)")
+            let matches = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", action),
+                                                     object: save)
+            XCTAssertEqual(XCTWaiter.wait(for: [matches], timeout: 8), .completed,
+                           "Expected \(action) for \(text), found \(save.label)")
         }
         tap(save)
     }

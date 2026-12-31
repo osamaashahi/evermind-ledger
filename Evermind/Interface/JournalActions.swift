@@ -18,10 +18,16 @@ struct JournalActions: View {
                 HStack(spacing: 12) {
                     TextField("Tea 180, bread 80", text: $text, axis: .vertical)
                         .lineLimit(1...4).focused(focus)
-                        .font(.body).autocorrectionDisabled()
+                        .font(.body).autocorrectionDisabled().textInputAutocapitalization(.never)
                         .accessibilityLabel("Expense").accessibilityIdentifier("expenseInput")
                         .ledgerInput(focused: focus.wrappedValue)
-                        .onAppear { focus.wrappedValue = true }
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(TapGesture().onEnded { focus.wrappedValue = true })
+                        .task {
+                            await Task.yield()
+                            guard !Task.isCancelled else { return }
+                            focus.wrappedValue = true
+                        }
                     Button("Cancel") { text = ""; editing = false; focus.wrappedValue = false }
                         .frame(minHeight: 44).foregroundStyle(Color.journalBody)
                 }
