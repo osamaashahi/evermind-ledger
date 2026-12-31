@@ -80,7 +80,7 @@ struct QueryModel: Codable {
         try encoder.encode(self).write(to: URL(fileURLWithPath: path), options: .atomic)
     }
 
-    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int, joint: Bool = false) -> Self {
+    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int, joint: Bool = false, repair: Bool = false) -> Self {
         var featureMap = [String: Int](), roles = [String: Int]()
         var samples = [Example]()
         var missed = 0
@@ -92,14 +92,18 @@ struct QueryModel: Codable {
         }
 
         for dialogue in dialogues {
-            var history = History()
+            var history = History(), memory = QuestionMemory()
             for turn in dialogue {
                 // Supervision includes the previous gold frame only in the
                 // fit split. Replay always advances using the model's output.
-                let space = joint ? JointSpace(turn.input, history: history, lexicon: lexicon) : nil
+                let recovery = repair ? RepairSpace(turn.input, memory: memory, lexicon: lexicon) : nil
+                let space = recovery?.base ?? (joint ? JointSpace(turn.input, history: history, lexicon: lexicon) : nil)
                 let e = space?.evidence ?? Evidence(input: turn.input, lexicon: lexicon, history: history, reference: nil)
-                defer { history.append(turn.answer, mentions: space?.evidence.mentions ?? []) }
-                let options = space?.programs ?? e.programs()
+                defer {
+                    if let recovery { memory.record(turn.answer, from: recovery) }
+                    else { history.append(turn.answer, mentions: space?.evidence.mentions ?? []) }
+                }
+                let options = recovery?.programs ?? space?.programs ?? e.programs()
                 guard let gold = options.firstIndex(where: { $0.frame == turn.answer }) else {
                     if ProcessInfo.processInfo.environment["QUERY_DETAILS"] == "1" {
                         print("unreachable \(turn.input.text) [\(turn.answer)]")
@@ -107,12 +111,12 @@ struct QueryModel: Codable {
                     missed += 1
                     continue
                 }
-                let x = (space?.attributes ?? e.attributes()).map { index($0, in: &featureMap) }
+                let x = (recovery?.attributes ?? space?.attributes ?? e.attributes()).map { index($0, in: &featureMap) }
                 let choices = options.map { p in
-                    (space?.factors(for: p) ?? p.factors).map { index($0, in: &roles) }
+                    (recovery?.factors(for: p) ?? space?.factors(for: p) ?? p.factors).map { index($0, in: &roles) }
                 }
                 // Reduce the relative influence of repeated synthetic stems.
-                let generated = turn.group.hasPrefix("aug") ||
+                let generated = turn.group.hasPrefix("aug") || (repair && turn.group.hasPrefix("q4g")) ||
                     (joint && ["bx", "ref", "x3"].contains(where: turn.group.hasPrefix))
                 let importance = generated ? 1.0 : 2.4
                 samples.append(Example(x: x, choices: choices, correct: gold, importance: importance,
@@ -176,7 +180,7 @@ struct QueryModel: Codable {
         }
         let final = average.map { ($0 * Self.scale / Double(count)).rounded() / Self.scale }
         print("fit=\(samples.count) unreachable=\(missed) features=\(featureMap.count) factors=\(width)")
-        return Self(format: joint ? 3 : Self.version, features: featureMap, factors: roles, weights: final)
+        return Self(format: repair ? 4 : (joint ? 3 : Self.version), features: featureMap, factors: roles, weights: final)
     }
 
     private static func factorLogits(_ x: [Int], _ weights: [Double], _ width: Int) -> [Double] {
@@ -191,6 +195,11 @@ struct QueryModel: Codable {
     func rank(_ e: Evidence) -> Ranking {
         precondition(format == Self.version)
         return rank(e.programs(), e.attributes(), factorsFor: { $0.factors })
+    }
+
+    func rank(_ space: RepairSpace) -> Ranking {
+        precondition(format == 4)
+        return rank(space.programs, space.attributes, factorsFor: space.factors)
     }
 
     func rank(_ space: JointSpace) -> Ranking {
