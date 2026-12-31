@@ -1,0 +1,304 @@
+import SwiftUI
+
+struct JournalScreen: View {
+    let ledger: LedgerSession
+    @State private var composers = ChatComposers()
+    @State private var editing = false
+    @State private var priceInput: ChatInput?
+    @State private var sending = false
+    @State private var savedCount = 0
+    @State private var page: JournalPage = .day
+    @State private var selectedDay: String?
+    @State private var sheet: ConversationSheet?
+    @State private var pendingChoice = false
+    @State private var notice: String?
+    @State private var today = PurchaseDay.key(Date())
+    @FocusState private var typing: Bool
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        Group {
+            if let current = ledger.snapshot {
+                journal(current)
+            } else if let reason = ledger.unavailable {
+                ContentUnavailableView {
+                    Label("\(EvermindApp.displayName) unavailable", systemImage: "lock")
+                } description: {
+                    Text(reason)
+                } actions: {
+                    Button("Try again") { Task { await ledger.load() } }
+                }
+            } else {
+                ProgressView("Opening \(EvermindApp.displayName)…")
+            }
+        }
+        .background(Color.conversation.ignoresSafeArea())
+        .sensoryFeedback(.success, trigger: savedCount)
+        .onChange(of: ledger.snapshot) { previous, current in
+            if let previous, let current {
+                // One confirmation per commit, even for a whole shopping list.
+                if phase == .active, current.purchases.count > previous.purchases.count {
+                    savedCount += 1
+                }
+                if current.currency == nil && current.pending.contains(where: { draft in
+                    !previous.pending.contains(where: { $0.id == draft.id })
+                }) {
+                    // A manual entry owns its own nested currency sheet.
+                    if sheet?.id != "manual", sheet?.id != "book" {
+                        pendingChoice = true
+                        if sheet == nil { showQueuedChoice() }
+                    }
+                }
+                if case .message(let id) = page, let message = current.messages.first(where: { $0.id == id }),
+                   [.posted, .discarded, .linked, .question].contains(message.state) {
+                    selectedDay = message.input.day == today ? nil : message.input.day
+                    page = .day
+                }
+                announceChanges(from: previous, to: current)
+            }
+        }
+        .onChange(of: phase) { _, value in
+            if value == .active { today = PurchaseDay.key(Date()) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            today = PurchaseDay.key(Date())
+        }
+        .sheet(item: $sheet, onDismiss: showQueuedChoice) { destination in
+            Group {
+                if let current = ledger.snapshot {
+                    switch destination {
+                    case .manual:
+                        DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
+                    case .ask: DaybookQuestions(snapshot: current, ledger: ledger)
+                    case .result(let text, let query):
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 18) {
+                                DaybookSheetTitle(title: "Spending")
+                                SpendingResult(ledger: ledger, query: query, question: text)
+                            }.padding(20)
+                        }
+                    case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
+                    case .book: PriceBook(ledger: ledger)
+                    case .compare(let purchase, let offer):
+                        ComparePrice(ledger: ledger, purchase: purchase, offer: offer)
+                    case .allSpending: SpendingSheet(ledger: ledger)
+                    case .currency: CurrencySheet(ledger: ledger)
+                    case .about: AboutSheet(ledger: ledger)
+                    case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
+                    case .edit(let purchase): DaybookExpenseSheet(ledger: ledger, purchase: purchase)
+                    case .price(let original, let part, let number):
+                        PriceSheet(ledger: ledger, message: original, part: part, number: number)
+                    case .review(let message): MessageReviewSheet(ledger: ledger, message: message)
+                    }
+                }
+            }
+            .tint(.accentColor)
+            .presentationBackground(Color.conversation)
+            .modifier(PrivacyCover())
+        }
+        .alert("Couldn’t finish", isPresented: Binding(
+            get: { notice != nil }, set: { if !$0 { notice = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(notice ?? "") }
+        .confirmationDialog("Which item needs this price?", isPresented: Binding(
+            get: { priceInput != nil }, set: { if !$0 { priceInput = nil } }
+        ), titleVisibility: .visible, presenting: priceInput) { input in
+            if let snapshot = ledger.snapshot {
+                ForEach(snapshot.waitingForPrice) { part in
+                    if let entry = snapshot.messages.first(where: { $0.id == part.messageID }) {
+                        Button("\(part.item) · \(dayLabel(entry.input.day, today: today))") {
+                            composers.finish(input, succeeded: true)
+                            editing = false
+                            present(.price(entry, part, input))
+                        }
+                    }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    private var todayFilter: SpendingFilter {
+        SpendingFilter(journalDay: page == .day ? (selectedDay ?? today) : today, today: today)
+    }
+
+    private func fill(_ example: String) {
+        guard !sending, let id = ledger.snapshot?.activeChatID else { return }
+        editing = true
+        composers.update(example, in: id)
+        typing = true
+    }
+
+    private func showQueuedChoice() {
+        guard pendingChoice else { return }
+        pendingChoice = false
+        guard ledger.snapshot?.currency == nil, ledger.snapshot?.pending.isEmpty == false else { return }
+        present(.currency)
+    }
+
+    private func present(_ destination: ConversationSheet) {
+        typing = false
+        sheet = destination
+    }
+
+    private func change(_ action: LedgerSession.Change) {
+        guard !ledger.isBusy else { return }
+        Task {
+            do { try await ledger.apply(action) }
+            catch { notice = error.localizedDescription }
+        }
+    }
+
+    // A message can complete after Send, in a sheet or in the background.
+    // Announce new committed IDs only. Opening the ledger never replays history.
+    private func announceChanges(from old: LedgerSnapshot, to new: LedgerSnapshot) {
+        guard UIAccessibility.isVoiceOverRunning, phase == .active else { return }
+        let known = Set(old.purchases.map(\.id))
+        let waiting = Set(old.waitingForPrice.map(\.id))
+        var notes: [String] = []
+        if old.currency == nil, let currency = new.currency {
+            notes.append("Currency set to \(currency.code).")
+        }
+        for purchase in new.purchases where !known.contains(purchase.id) {
+            notes.append("Saved \(purchase.item) for \(purchase.price).")
+        }
+        for part in new.waitingForPrice where !waiting.contains(part.id) {
+            notes.append("\(part.item) still needs a price.")
+        }
+        if old.activeChatID == new.activeChatID, let last = new.currentChatMessages.last, last.state == .review, last.suggestionAttempt == nil,
+           old.currentChatMessages.last?.id == last.id, old.currentChatMessages.last?.suggestionAttempt != nil,
+           sheet == nil {
+            notes.append(last.proposal != nil ? "Check the suggested expense." : "Enter the expense details manually.")
+        }
+        if !notes.isEmpty {
+            UIAccessibility.post(notification: .announcement, argument: notes.joined(separator: " "))
+        }
+    }
+
+    private func send(_ input: ChatInput) {
+        guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        typing = false
+        if let offer = DaybookLanguage.offer(input) {
+            showComparison(input, offer: offer)
+            return
+        }
+        guard let snapshot = ledger.snapshot else { return }
+        let command: LedgerSession.Change
+        switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
+        case .query(let query):
+            composers.finish(input, succeeded: true)
+            editing = false
+            present(.result(input.text, query))
+            return
+        case .number:
+            if snapshot.waitingForPrice.isEmpty { notice = "Include the item name, for example Tea 180." }
+            else { priceInput = input }
+            return
+        case .entries(let entries):
+            if let hint = ConversationParser.suggestedCurrency(input),
+               let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
+                notice = "Choose the currency for your pending expenses first."
+                return
+            }
+            command = .saveJournal(input, entries)
+        case .interpret, .review:
+            command = .journalDetails(input)
+        }
+        sending = true
+        Task {
+            defer { sending = false }
+            do {
+                try await ledger.apply(command)
+                editing = false
+                composers.finish(input, succeeded: true)
+                if let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
+                    if message.state == .posted {
+                        selectedDay = message.input.day == today ? nil : message.input.day
+                        page = .day
+                    } else {
+                        page = .message(message.id)
+                    }
+                }
+            } catch {
+                composers.finish(input, succeeded: false)
+                notice = error.localizedDescription
+            }
+        }
+    }
+
+    // A backdated entry follows the visible day. Relative questions keep the
+    // real civil date as their reference, even while browsing older entries.
+    private func journalInput(in snapshot: LedgerSnapshot) -> ChatInput {
+        let id = snapshot.activeChatID
+        let input = composers.input(in: id, day: today, currency: snapshot.currency)
+        guard page == .day, let day = selectedDay, day != today else { return input }
+        let route = ConversationParser.journalRoute(input, known: snapshot.knownNames)
+        if case .query = route { return input }
+        if DaybookLanguage.offer(input) != nil { return input }
+        return composers.input(in: id, day: day, currency: snapshot.currency)
+    }
+
+    private func journal(_ current: LedgerSnapshot) -> some View {
+        let id = current.activeChatID
+        let input = journalInput(in: current)
+        let binding = Binding(get: { composers.texts[id] ?? "" }, set: { composers.update($0, in: id) })
+        return VStack(spacing: 0) {
+            JournalBar(page: page, pending: current.pendingCount, perform: perform)
+            if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
+                ScrollView {
+                    PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
+                                   present: present, change: change).padding(22)
+                }.id(turn.id)
+            } else {
+                LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
+                             canSuggest: !editing, perform: perform)
+                    .id(page)
+            }
+            if let failure = ledger.backgroundFailure {
+                Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
+            }
+            if case .message = page {
+                EmptyView()
+            } else {
+                JournalActions(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
+                               submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) },
+                               editing: $editing)
+            }
+        }
+        .frame(maxWidth: 660)
+        .frame(maxWidth: .infinity)
+        .background(Color.conversation.ignoresSafeArea())
+    }
+
+    private func perform(_ action: JournalAction) {
+        switch action {
+        case .example(let text): fill(text)
+        case .page(let next):
+            typing = false
+            page = next
+        case .day(let key):
+            typing = false
+            selectedDay = key == today ? nil : key
+            page = .day
+        case .change(let command): change(command)
+        case .sheet(let destination): present(destination)
+        }
+    }
+
+    private func showComparison(_ input: ChatInput, offer: (item: String, amount: String, quantity: String)) {
+        guard let snapshot = ledger.snapshot, let currency = input.currency,
+              let quantity = LedgerQuantity.parse(offer.quantity),
+              let reference = LedgerPriceSeries.groups(in: snapshot).first(where: {
+                  $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency && $0.id.per == quantity.per
+              }) else {
+            notice = "Record a purchase of \(offer.item) with a matching quantity and currency first."
+            return
+        }
+        let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,
+                                  format: input.format, paidDay: input.day, quantity: offer.quantity)
+        composers.finish(input, succeeded: true)
+        editing = false
+        present(.compare(reference.latest.purchase, draft))
+    }
+}

@@ -19,6 +19,66 @@ final class JournalArchiveTests: XCTestCase {
         ChatInput(text: text, day: day, format: format, currency: currency, chatID: chat)
     }
 
+    func testDaybookSavesExactlyWhatWasShownAndNeverDuplicates() async throws {
+        let url = location()
+        let store = try LedgerStore(url: url)
+        let first = input("Bought 2L milk for 410 and bread for 150")
+        guard case .entries(let parsed) = ConversationParser.journalRoute(first, known: []) else {
+            return XCTFail("Expected a direct save")
+        }
+        XCTAssertEqual(parsed.map(\.item), ["milk", "bread"])
+        do {
+            _ = try await store.saveJournalEntries(first, entries: [parsed[0]])
+            XCTFail("An incomplete preview must not commit")
+        } catch LedgerError.conflict {}
+        let empty = try await store.snapshot()
+        XCTAssertTrue(empty.messages.isEmpty)
+        let pending = try await store.saveJournalEntries(first, entries: parsed)
+        XCTAssertEqual(pending.pending.count, 2)
+        let saved = try await store.confirmCurrency(usd)
+        XCTAssertEqual(saved.purchases.map(\.amountMinor).sorted(), [15000, 41000])
+        let replay = try await store.saveJournalEntries(first, entries: parsed)
+        XCTAssertEqual(saved, replay)
+        for value in ["Bus pass 4, Tea ?", "I paid 8 for coffee", "2L water 25", "Tea leaves 5"] {
+            let entry = input(value, currency: usd)
+            guard case .entries(let list) = ConversationParser.journalRoute(entry, known: []) else {
+                return XCTFail(value)
+            }
+            _ = try await store.saveJournalEntries(entry, entries: list)
+        }
+        await store.close()
+        let reopened = try LedgerStore(url: url)
+        let restored = try await reopened.snapshot()
+        XCTAssertEqual(restored.purchases.count, 6)
+        XCTAssertEqual(restored.waitingForPrice.map(\.item), ["Tea"])
+        XCTAssertFalse(restored.messages.contains(where: \.unfinished))
+        let copy = try LedgerStore(url: location())
+        let archive = try await reopened.archive()
+        let recovered = try await copy.restoreArchive(archive)
+        XCTAssertEqual(restored, recovered)
+    }
+
+    func testAskIsReadOnlyAndIndependentOfPreviousQuestions() async throws {
+        let store = try LedgerStore(url: location())
+        _ = try await store.send(input("Coffee 7, Tea 3"))
+        _ = try await store.confirmCurrency(usd)
+        let before = try await store.send(input("How much did I spend on tea?", currency: usd))
+        let standalone = ConversationParser.lookup(input("How much did I spend today?", currency: usd), known: [])
+        let result = try await store.spending(standalone)
+        XCTAssertEqual(result.purchases.map(\.amountMinor).sorted(), [300, 700])
+        for phrase in ["Tea 50", "I paid 3 for milk", "And yesterday?", "What about it?"] {
+            XCTAssertEqual(ConversationParser.lookup(input(phrase, currency: usd), known: []), .clarification, phrase)
+        }
+        let after = try await store.snapshot()
+        XCTAssertEqual(after, before)
+        for value in ["Sam paid 14 for tea", "Bought milk and bread for 9", "Just spent 4.75 on a latte.",
+                      "Coffee 4 EUR", "I owe 12", "Coffee 1.234", "Coffee 3, tea 2.001"] {
+            if case .entries = ConversationParser.journalRoute(input(value, currency: usd), known: []) {
+                XCTFail("Unexpected direct save for \(value)")
+            }
+        }
+    }
+
     func testHistoryAcrossCurrenciesChatsAndReopen() async throws {
         let original = try LedgerStore(url: location())
         _ = try await original.send(input("Tea 5, bread ?"))

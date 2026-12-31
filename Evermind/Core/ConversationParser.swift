@@ -57,6 +57,29 @@ enum ConversationParser {
         return .review
     }
 
+    /// Ask never submits a purchase, even when the text looks like shorthand.
+    static func lookup(_ input: ChatInput, known: Set<String>) -> SpendingQuery {
+        guard case .query(let query) = route(input, known: known, previous: nil) else { return .clarification }
+        return query
+    }
+
+    /// The journal has a single, explicit Save action for an exact parse.
+    /// No predictions, previous questions or pending cards can supply values.
+    static func journalRoute(_ input: ChatInput, known: Set<String>) -> ChatIntent {
+        let intent = route(input, known: known, previous: nil)
+        switch intent {
+        case .entries, .number, .query: return intent
+        case .interpret:
+            if let entries = ExpenseSuggestion.entries(for: input) { return .entries(entries) }
+        case .review:
+            if !SpendingLanguage.isQuestion(input.text, following: false),
+               let list = shorthand(input), !list.measured {
+                return .entries(list.entries)
+            }
+        }
+        return intent
+    }
+
     static func suggestedEntry(_ input: ChatInput) -> ChatEntry? {
         guard let list = shorthand(input), !list.measured, list.entries.count == 1,
               let entry = list.entries.first, entry.item.contains(where: \.isWhitespace)

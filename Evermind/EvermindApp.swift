@@ -11,7 +11,7 @@ struct EvermindApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ConversationScreen(ledger: ledger)
+            JournalScreen(ledger: ledger)
                 // Drop all per-journal sheets, caches and unsent text on lock, restore or erasure.
                 .id(ledger.generation)
                 .preferredColorScheme(appearance.scheme)

@@ -362,9 +362,11 @@ struct ComparePrice: View {
                 .keyboardType(.decimalPad)
                 .focused($editing, equals: field)
                 .monospacedDigit()
-                .ledgerInput(focused: editing == field)
                 .accessibilityLabel(name)
                 .accessibilityIdentifier(field == .amount ? "offerAmount" : "offerQuantity")
+                .ledgerInput(focused: editing == field)
+                .contentShape(Rectangle())
+                .simultaneousGesture(TapGesture().onEnded { editing = field })
         }
     }
 

@@ -1,15 +1,11 @@
 import SwiftUI
 
-/// Each question has a permanent answer. The live ledger opens separately,
-/// with the original scope as its starting point.
-struct ChatAnswer: View {
+/// One read-only calculation. Dismissing the result leaves no question history.
+struct SpendingResult: View {
     let ledger: LedgerSession
-    let messageID: UUID
     let query: SpendingQuery
-    let answerReady: () -> Void
-    // In a transcript, the sent message already displays the question.
-    var question: String? = nil
-    @State private var result: Result<SpendingReport?, Error>?
+    let question: String
+    @State private var result: Result<SpendingReport, Error>?
     @State private var comparing: Purchase?
     @State private var priceHistory: Purchase?
     @State private var inspecting: Purchase?
@@ -33,19 +29,15 @@ struct ChatAnswer: View {
             }
             .answerPaper()
             .accessibilityIdentifier("clarifySpending")
-            .onAppear(perform: answerReady)
+
         } else if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
             VStack(alignment: .leading, spacing: 16) {
                 if let result {
                     VStack(alignment: .leading, spacing: 10) {
                         Group {
                             switch result {
-                            case .success(.some(let report)):
+                            case .success(let report):
                                 original(report, filter: filter)
-                            case .success(.none):
-                                questionTitle
-                                Text("This older chat saved your question, but didn’t keep the original answer.")
-                                    .font(.subheadline).foregroundStyle(Color.journalBody)
                             case .failure(let error):
                                 questionTitle
                                 Text(error.localizedDescription).font(.subheadline)
@@ -56,18 +48,18 @@ struct ChatAnswer: View {
                                 }
                             }
                         }
-                        .onAppear(perform: answerReady)
+
                         currentLink(filter)
                     }
                     .answerPaper()
-                    if case .success(.some(let report)) = result, query.metric != .compare,
+                    if case .success(let report) = result, query.metric != .compare,
                        !report.purchases.isEmpty {
                         sources(report, filter: filter)
                     }
                 } else {
                     ProgressView("Opening answer…")
                         .controlSize(.small)
-                        .task(id: messageID) { await load() }
+                        .task { await load() }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,8 +85,8 @@ struct ChatAnswer: View {
     }
 
     @ViewBuilder private var questionTitle: some View {
-        if let question {
-            Text(verbatim: "“\(question)”")
+        Group {
+            Text(verbatim: question)
                 .font(.journal(.title2)).foregroundStyle(Color.daybookInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -103,7 +95,7 @@ struct ChatAnswer: View {
 
     private func load() async {
         do {
-            let report = try await ledger.answer(for: messageID)
+            let report = try await ledger.spending(query)
             guard !Task.isCancelled else { return }
             result = .success(report)
         } catch {
@@ -115,7 +107,7 @@ struct ChatAnswer: View {
     private func original(_ report: SpendingReport, filter: SpendingFilter) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             let scope = query.metric == .compare ? "" : " · " + filter.comparisonLabel
-            Text(verbatim: "When you asked" + scope)
+            Text(verbatim: "Spending" + scope)
                 .font(.journalMeta(.caption)).tracking(0.7).textCase(.uppercase)
                 .foregroundStyle(Color.accentColor)
                 .fixedSize(horizontal: false, vertical: true)
@@ -171,7 +163,7 @@ struct ChatAnswer: View {
             AnswerSummary(report: report, identifier: query.metric == .average ? "chatAverage" : "chatTotal")
         }
         if !report.isComplete {
-            SpendingGaps(report: report, inChat: true)
+            SpendingGaps(report: report)
                 .labelStyle(.titleOnly)
                 .font(.footnote).foregroundStyle(Color.journalPending)
         }
@@ -298,7 +290,7 @@ struct ChatAnswer: View {
 
     private func currentLabel(_ symbol: String) -> some View {
         HStack(spacing: 6) {
-            Text("View current spending").multilineTextAlignment(.leading)
+            Text("Filter spending").multilineTextAlignment(.leading)
             Image(systemName: symbol).font(.caption.weight(.semibold))
         }
         .font(.footnote.weight(.medium))
@@ -406,13 +398,13 @@ private struct ComparisonSide: View {
             }
             .buttonStyle(.plain)
             .disabled(report.purchases.isEmpty)
-            .accessibilityHint(report.purchases.isEmpty ? "" : "Inspect the purchases in this saved total")
+            .accessibilityHint(report.purchases.isEmpty ? "" : "Inspect the purchases in this total")
             .accessibilityIdentifier(identifier)
             .sheet(isPresented: $showingSources) {
                 SavedPurchases(ledger: ledger, report: report, scope: filter.comparisonLabel)
                     .modifier(PrivacyCover())
             }
-            SpendingGaps(report: report, inChat: true)
+            SpendingGaps(report: report)
                 .labelStyle(.titleOnly)
                 .font(.footnote).foregroundStyle(Color.journalPending)
         }
@@ -472,7 +464,7 @@ private struct SavedPurchases: View {
                 Section {
                     AnswerSummary(report: report, identifier: "originalTotal")
                     Text(verbatim: scope).font(.subheadline).foregroundStyle(Color.journalBody)
-                    SpendingGaps(report: report, inChat: true)
+                    SpendingGaps(report: report)
                         .labelStyle(.titleOnly).font(.footnote).foregroundStyle(Color.journalPending)
                 }
                 .listRowBackground(Color.paper)
@@ -489,7 +481,7 @@ private struct SavedPurchases: View {
             }
             .scrollContentBackground(.hidden)
             .background(Color.conversation)
-            .navigationTitle("When you asked")
+            .navigationTitle("Spending")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
@@ -594,28 +586,27 @@ private struct SpendingAmounts: View {
 
 struct SpendingGaps: View {
     let report: SpendingReport
-    let inChat: Bool
 
     var body: some View {
         if !report.missing.isEmpty {
             Label("No matching purchase for \(report.missing.joined(separator: ", ")).",
                   systemImage: "magnifyingglass")
-                .accessibilityIdentifier(inChat ? "chatMissing" : "missingItems")
+                .accessibilityIdentifier("missingItems")
         }
         ForEach(report.pending) { draft in
-            Label(inChat ? "\(draft.item) was pending." : "\(draft.item) is pending. Finish saving it in your ledger.",
+            Label("\(draft.item) is pending. Finish saving it in your ledger.",
                   systemImage: "clock")
-                .accessibilityIdentifier(inChat ? "chatPending" : "pendingExpense")
+                .accessibilityIdentifier("pendingExpense")
         }
         ForEach(report.priceCards.indices, id: \.self) { index in
-            Label(inChat ? "\(report.priceCards[index]) had no price yet." : "\(report.priceCards[index]) still needs a price.",
+            Label("\(report.priceCards[index]) still needs a price.",
                   systemImage: "clock")
-                .accessibilityIdentifier(inChat ? "chatPending" : "pendingExpense")
+                .accessibilityIdentifier("pendingExpense")
         }
         if report.unfinishedCount > 0 {
-            Label(inChat ? "Some entries were unfinished." : "Some entries are unfinished. These totals may change.",
+            Label("Some entries are unfinished. These totals may change.",
                   systemImage: "clock")
-                .accessibilityIdentifier(inChat ? "chatUnfinished" : "unfinishedExpenses")
+                .accessibilityIdentifier("unfinishedExpenses")
         }
     }
 }

@@ -1,6 +1,6 @@
 # Sumrise verification report
 
-**Use fictional expenses for now.** The portable tests exercise Swift business logic, real SQLite databases and the local suggestion model. An iPhone build and physical device checks remain open. A passing regression suite can still reproduce a known wrong interpretation.
+**Use fictional expenses for now.** The portable tests exercise Swift business logic, real SQLite databases and the local suggestion model. Check the GitHub Actions run for the exact revision being tested. Physical device checks remain open. A passing regression suite can still reproduce a known wrong interpretation.
 
 ## Feature coverage
 
@@ -9,12 +9,12 @@
 | Daybook and dates | Fixed a past day opening under Today. A past date now opens a fixed range. Tested leap day, calendar boundaries and separated currency totals. | Start on yesterday, open its total, switch to Today and verify the date after midnight. |
 | Manual and typed purchases | Exercised first-currency recovery, draft review, open prices, item corrections, decimal precision, edits and Undo. | Test the keyboard, sheet dismissal, focus order and retry after interruption. |
 | Price book | The latest purchase now follows the original capture time even when an older price arrives later. Tested conversions, compatible units, trends and comparison amounts. | Verify the comparison does not add spending until confirmed. |
-| Chats and saved answers | Checked chat selection, rename, standalone price isolation, history, cross-chat totals and saved sources through edits. | Verify Pending opens a manual draft from another day, recent questions, VoiceOver and large text. |
+| Standalone questions and older records | Checked independent question scopes, read-only lookup, direct entry retries, older records and saved sources through edits. | Verify Pending opens a manual draft from another day, Ask, VoiceOver and large text. |
 | Backup and restore | Checked a second SQLite store, current and historical purchases, currency repair, pending items, stale requests, invalid files, rollback and refusing populated destinations. | Test Files, key selection, cancellation, low disk space, backgrounding and import on another phone. |
 | CSV | Verified exact decimal amounts, Unicode, embedded quotes, commas and formula-like labels. Only posted purchases are exported. | Inspect a saved file in Numbers. Keep exported files private. |
 | Erasure | Checked one line of a shared message, remaining sibling entries, unrelated answers, a second purchase of the same name, a repaired price and a whole-journal reset. Checked synthetic text removal from the database and sidecars. | Check the confirmation dialogs, cancel path, restart and a fresh backup after erasure. Older external files stay with the owner. |
 | V13 suggestions | Verified the packaged weights and JavaScriptCore bridge. The 144-message simulation produced zero false posts. The separate 972 non-purchase cases produced no model drafts. | Measure start time, peak memory, timeouts and lock recovery on supported hardware. |
-| Questions | The app answered 86 of 120 held-out turns exactly, with 14 wrong and 20 missed. Q5 remains experimental. | Inspect the displayed item, period and source rows. Use manual filters for ambiguous questions. |
+| Questions | The parser got 650 of 743 opening requests exactly right. It answered 26 incorrectly and missed 58. Research question models remain offline. | Inspect the displayed item, period and source rows. Use manual filters for ambiguous questions. |
 
 ## Reproduce the checks
 

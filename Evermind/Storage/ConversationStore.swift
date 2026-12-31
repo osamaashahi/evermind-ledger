@@ -48,11 +48,35 @@ extension LedgerStore {
         }
     }
 
+    /// The entries on the Save button must be exactly the entries we commit.
+    /// Capture and posting are atomic, including a mixed paid/pending list.
+    func saveJournalEntries(_ input: ChatInput, entries: [ChatEntry]) throws -> LedgerSnapshot {
+        try database.transaction {
+            if let prior = try captureIfNew(input) {
+                guard prior.state == .posted, prior.parts.map(\.evidence) == entries.map(Optional.some)
+                else { throw LedgerError.conflict }
+                return try readSnapshot()
+            }
+            guard ConversationParser.journalRoute(input, known: try knownLabels()) == .entries(entries),
+                  !entries.isEmpty else { throw LedgerError.conflict }
+            if let hint = ConversationParser.suggestedCurrency(input),
+               let expected = try input.currency ?? messages().currencyHint(for: pending()), hint != expected {
+                throw LedgerError.conflict
+            }
+            _ = try AmountFormat.total(entries.compactMap(\.amount).map { ($0, input.format) },
+                                       currency: input.currency)
+            try post(entries, to: message(input.id))
+            guard try message(input.id).state == .posted else { throw LedgerError.conflict }
+            for entry in entries where entry.amount != nil { try rememberConfirmedName(entry.item) }
+            return try readSnapshot()
+        }
+    }
+
     func send(_ input: ChatInput, evaluateInterpreter: Bool = false,
-              suggest: Bool = false) throws -> LedgerSnapshot {
+              suggest: Bool = false, standalone: Bool = false) throws -> LedgerSnapshot {
         try capture(input)
         return try database.transaction {
-            try process(message(input.id), evaluateInterpreter: evaluateInterpreter, suggest: suggest)
+            try process(message(input.id), evaluateInterpreter: evaluateInterpreter, suggest: suggest, standalone: standalone)
             return try readSnapshot()
         }
     }
@@ -87,9 +111,9 @@ extension LedgerStore {
         return try (decode(rows.first), decode(rows.dropFirst().first))
     }
 
-    private func process(_ message: ChatMessage, evaluateInterpreter: Bool, suggest: Bool) throws {
+    private func process(_ message: ChatMessage, evaluateInterpreter: Bool, suggest: Bool, standalone: Bool) throws {
         guard message.state == .received else { return }
-        let (previous, earlier) = try priorQuestions(before: message)
+        let (previous, earlier) = try standalone ? (nil, nil) : priorQuestions(before: message)
         switch ConversationParser.route(message.input, known: try knownLabels(),
                                         previous: previous, earlier: earlier) {
         case .entries(let entries):

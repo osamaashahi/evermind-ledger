@@ -163,6 +163,9 @@ final class LedgerEvaluationTests: XCTestCase {
             let input = ChatInput(text: row.text, day: day, format: format, currency: currency)
             let message = ChatMessage(input: input, currency: currency, state: .review, attempt: nil, query: nil)
             XCTAssertNil(message.proposal, row.id)
+            if case .entries = ConversationParser.journalRoute(input, known: []) {
+                XCTFail("Offered to save a nonpurchase: \(row.text)")
+            }
             if case .entries = ConversationParser.parse(input) {
                 XCTFail("Unexpected shorthand for \(row.id)")
             }

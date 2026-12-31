@@ -28,7 +28,7 @@ struct SpendingSheet: View {
                             SpendingBalance(report: report, identifier: "spending")
                         }
                         .padding(.vertical, 8)
-                        SpendingGaps(report: report, inChat: false)
+                        SpendingGaps(report: report)
                             .font(.subheadline)
                             .foregroundStyle(Color.journalPending)
                             .listRowBackground(Color.journalPendingFill)

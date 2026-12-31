@@ -6,7 +6,7 @@
 
 | Area | Active path | Safety boundary |
 | --- | --- | --- |
-| Direct entry | `ConversationParser`, `ExpenseSuggestion`, `DaybookLanguage` | The send button describes the proposed action. Unpriced entries stay pending. |
+| Direct entry | `ConversationParser`, `ExpenseSuggestion`, `DaybookLanguage` | The Type action shows the parsed lines before saving. Unpriced entries stay pending. |
 | Harder purchase sentences | `V13Runtime` loads the packaged JavaScript and weights. `V13Suggestion` verifies the original text and price. | The result is an editable draft. A timeout or invalid prediction leaves manual review available. Only explicit confirmation can save a suggestion. |
 | Spending questions | `SpendingLanguage` and `QuestionDates` resolve scope. `SpendingReader` computes answers from confirmed revisions. | Keep named items, dates and currencies separate. Ask for clarification when scope is unclear. Never let a model write SQL or invent an amount. |
 
@@ -51,10 +51,15 @@ Earlier modules still supply data splits, licenses, candidate generation, frozen
 4. For V13, collect synthetic examples of missed or incorrect drafts, have reviewers label them independently and measure false proposals before fitting again. Keep confirmation mandatory. Do not train on real journals, exported backups or crash logs.
 5. Before rollout, check cold startup, memory pressure, timeout, lock and late completion on actual iPhones. Require a joint improvement in correctness and coverage before changing the app model.
 
-This checkpoint verified the frozen models and exercised inference. It did not train new weights or enable any research route in the app.
+The original checkpoint verified the frozen models. The standalone experiments below trained separate weights. No research route is enabled in the app.
 
 ## Update for standalone questions
 
 The [opening-question experiment](../Intelligence/Query/Standalone/README.md) trains on 3,756 opening requests from the Q4 training partition. It uses no chat history at inference. The app parser was also improved for multiple items, vague dates and ambiguous filters. On 743 regression openers it got 650 exactly right, with 26 wrong answers and 58 misses. The refitted standalone model got 685 right, with 22 wrong answers and 36 misses. Q4 with empty history got 690 right, with 23 wrong answers and 30 misses. The candidate remains offline because some sets regressed, especially the 50 Challenge openings.
 
 Run `bash Scripts/query-standalone.sh check` to rebuild the candidate and compare weights and scores. Use `fit` to try changes in `.build/query/standalone`. The app parser contributes features, so reproduce historical Q4 and Q5 results at commit `46caa6f` and the first standalone fit at `986d825`. Preserve these controls. Next, measure fresh independent questions with no prior context. Include missing items, combinations of items, paid versus quoted prices, uncertainty about dates and unsupported requests. Check the displayed filters and receipts on a busy ledger before proposing a rollout.
+
+
+## Journal interface
+
+Ask now uses an independent read-only call to the Swift parser and spending reader. It supplies no conversation context and saves no new question. Type shows prices, names and quantities before committing a deterministic parse. The model still only proposes drafts. Use the standalone check for the current question goal. Keep the multi-turn tests as historical controls and for compatibility with older storage. The previous 144-message replay tests the historical confirmation path. See the direct-save tests in JournalArchiveTests and the separate journal check on 972 labeled non-purchases for the current entry path.

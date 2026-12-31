@@ -39,10 +39,6 @@ struct JournalBar: View {
                 .accessibilityIdentifier("backToDaybook")
             }
             Spacer(minLength: 0)
-            Button { perform(.sheet(.recent)) } label: {
-                Image(systemName: "clock.arrow.circlepath").frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("Recent questions").accessibilityIdentifier("recentQuestions")
             Menu {
                 Button("All entries") { perform(.page(.all)) }.accessibilityIdentifier("menuEntries")
                 Button("Price book") { perform(.sheet(.book)) }.accessibilityIdentifier("priceBook")
@@ -50,7 +46,6 @@ struct JournalBar: View {
                 Button("Browse by date") { perform(.sheet(.dates)) }
                 Button("Filter spending") { perform(.sheet(.allSpending)) }.accessibilityIdentifier("showSpending")
                 Divider()
-                Button("Conversations") { perform(.page(.chat)) }.accessibilityIdentifier("conversations")
                 Picker("Appearance", selection: $appearance) {
                     ForEach(DaybookAppearance.allCases) { mode in Text(mode.rawValue).tag(mode) }
                 }.pickerStyle(.menu)
@@ -69,83 +64,63 @@ struct JournalBar: View {
 
 struct DaybookQuestions: View {
     let snapshot: LedgerSnapshot
-    let recent: Bool
-    let select: (JournalAction) -> Void
+    let ledger: LedgerSession
+    @State private var text = ""
+    @State private var answer: SpendingQuery?
+    @FocusState private var focused: Bool
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                DaybookSheetTitle(title: recent ? "Recent questions" : "Ask \(EvermindApp.displayName)")
-                JournalLandscape()
-                    .padding(.vertical, 6)
-                if recent {
-                    let history = snapshot.messages.reversed().filter { $0.query != nil }
-                    if history.isEmpty {
-                        Text("Your questions and their original answers will appear here.")
-                            .font(.subheadline).foregroundStyle(Color.journalMuted).padding(.vertical, 12)
-                        starters
-                    } else {
-                        ForEach(history) { message in
-                            Button {
-                                select(.page(.message(message.id)))
-                            } label: {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text(verbatim: message.input.text)
-                                    Text(dayLabel(message.input.day, today: PurchaseDay.key(.now)))
-                                        .font(.caption).foregroundStyle(Color.journalMuted)
-                                }
-                                .multilineTextAlignment(.leading)
-                                .padding(.vertical, 12)
-                                .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("pastQuestion")
-                            Color.journalRule.frame(height: 1)
-                        }
+            VStack(alignment: .leading, spacing: 14) {
+                DaybookSheetTitle(title: "Ask \(EvermindApp.displayName)")
+                if let answer {
+                    SpendingResult(ledger: ledger, query: answer, question: text)
+                    Button("New question") {
+                        self.answer = nil
+                        text = ""
+                        focused = true
+                    }.buttonStyle(LedgerButtonStyle()).accessibilityIdentifier("newQuestion")
+                } else {
+                    TextField("What did I spend on coffee?", text: $text)
+                        .focused($focused).submitLabel(.search).onSubmit { lookup(text) }
+                        .autocorrectionDisabled().accessibilityIdentifier("questionInput")
+                        .ledgerInput(focused: focused).contentShape(Rectangle())
+                        .simultaneousGesture(TapGesture().onEnded { focused = true })
+                    if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Button("Check spending") { lookup(text) }
+                            .buttonStyle(LedgerButtonStyle()).accessibilityIdentifier("lookup")
                     }
-                } else { starters }
+                    Text("Examples").font(.journalMeta(.caption)).textCase(.uppercase)
+                        .foregroundStyle(Color.journalMuted).padding(.top, 10)
+                    let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
+                    example("How much did I pay for \(last?.item ?? "milk") last time?", id: "askLast")
+                    example("How much did I spend today?", id: "askToday")
+                    example("What did I spend yesterday?", id: "askYesterday")
+                    example("How much did I spend this month?", id: "askMonth")
+                }
             }
-            .padding(21)
-            .foregroundStyle(Color.daybookInk)
+            .padding(21).foregroundStyle(Color.daybookInk)
         }
-        .presentationBackground(Color.conversation)
+        .scrollDismissesKeyboard(.interactively)
         .presentationDetents([.large])
     }
 
-    @ViewBuilder private var starters: some View {
-        heading("Choose a question to try")
-        let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
-        example("How much did I pay for \(last?.item ?? "milk") last time?", id: "askLast")
-        example("How much on milk and bread?", id: "askPair")
-        example(ConversationWelcome.todayQuestion, id: "askToday")
-        example("What did I spend yesterday?", id: "askYesterday")
-        example("Is milk getting more expensive?", id: "askTrend")
-        example("How often did I buy coffee?", id: "askFrequency")
-        heading("Or log a purchase")
-        example("Tea 180", id: "exampleTea")
-        example("Bought 2L milk for 410 and bread for 150", id: "exampleMilk")
-        example("Rice 490, eggs ?", id: "examplePending")
+    private func lookup(_ value: String) {
+        guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        focused = false
+        text = value
+        let input = ChatInput(text: value, currency: snapshot.currency)
+        answer = ConversationParser.lookup(input, known: snapshot.knownNames)
     }
 
-    private func heading(_ text: String) -> some View {
-        Text(text).font(.journalMeta(.caption)).tracking(0.8).textCase(.uppercase)
-            .foregroundStyle(Color.journalBody).padding(.vertical, 10)
-    }
-
-    private func example(_ text: String, id: String) -> some View {
-        Group {
-            Button { select(.example(text)) } label: {
-                HStack(spacing: 10) {
-                    Text(verbatim: text).multilineTextAlignment(.leading)
-                    Spacer()
-                    Image(systemName: "arrow.turn.down.left").font(.caption).foregroundStyle(Color.accentColor)
-                }
-                .padding(.vertical, 8)
-                .frame(minHeight: 48).contentShape(Rectangle())
-            }
-            .font(.subheadline.weight(.medium)).buttonStyle(.plain).accessibilityIdentifier(id)
-            Color.journalRule.frame(height: 1)
+    private func example(_ title: String, id: String) -> some View {
+        Button { lookup(title) } label: {
+            Text(verbatim: title).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain).accessibilityIdentifier(id)
+        Color.journalRule.frame(height: 1)
     }
 }
 

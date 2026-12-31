@@ -1,51 +1,22 @@
 # Sumrise
 
-A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** puts daily totals and purchases on the first screen. Tap **+** for a new expense or use the composer to log purchases and ask questions. A blank price stays pending until you fill it in. The first priced save asks which currency to use.
+A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to browse all entries, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
 
-The **Sumrise menu → Appearance** picker switches between Dark ink, Warm paper and System. Both Rakaposhi scenes and all fonts are bundled for offline use.
+- **New expense** opens the item, amount and optional quantity form. Leave the price blank to finish later.
+- **Type** accepts individual purchases, lists and explicit payment sentences. Check the item names, prices, quantities and date on the Save action. The first priced entry asks for a currency. A model suggestion always needs explicit confirmation.
+- **Ask** runs a standalone, read-only lookup. Tap an example or type a complete question. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain in local storage and backups.
 
-**Price book** compares measured purchases of the same item in the same currency. Try “Bought 2L milk for 410 and bread for 150” and then “Is 1.5 L of milk for 300 cheaper?” Review the comparison before recording anything. The [Daybook walkthrough](Docs/Daybook.md) covers the new screens, price history and device checks.
-
-The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.
-
-Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
-
-See the [feature verification report](Docs/Verification.md) for coverage, known errors and remaining device tests.
+Use fictional expenses for this QA build. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
 
 ## Run on an iPhone or Simulator
 
-1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. For a physical device, select your development team under Signing & Capabilities.
-2. Choose **Product → Run**. Type “Bought milk for 220 and bread for 150” into the Daybook composer. Tap **Review expenses**. Verify both items, the total of **370** and zero spending. Quit and reopen to check recovery.
-3. Tap **Edit**, change milk to 200, and continue to currency. Choose your currency. Ask “How much did I spend today?” Expect **350**. Return to Daybook, open the bread row and choose **Undo expense**. The earlier answer stays at **350**. Ask again and expect **200**.
-4. Try “I paid 8 for coffee” and tap **Dismiss**. Spending stays at **200**. “Sam paid 60 for dinner” should offer manual entry with no suggested personal payment.
-5. With a decimal point and a currency that allows cents, send “Just spent 4.75 on a latte.” Look for **Suggested by Sumrise** and check that spending stays unchanged until you confirm. Try editing and dismissing too. On a first run you can enter details manually while V13 loads.
-6. Try the [interrupted purchase walkthrough](Docs/Acceptance.md#1-finish-an-interrupted-purchase) in a separate test ledger. It covers a missing price, another expense and spending questions.
-7. Choose **Product → Test** to run the iOS unit tests and isolated Simulator walkthroughs. The [live interpretation checks](Docs/InterpretationProbe.md) are separate research experiments.
+1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. Select your development team under Signing & Capabilities for a physical device.
+2. Choose **Product → Run**. Tap **Type** and enter “Bought milk for 220 and bread for 150”. Check the amounts before tapping the currency action. Confirm the currency. Expect **370**.
+3. Tap milk, change the amount to 200 and save. Tap **Ask** and choose today’s spending. Expect **350**. Close the result, open bread and choose **Undo expense**. Ask for today's spending again. Expect **200**.
+4. Type “Tea 150, Coffee ?”. Only tea counts until you fill in the pending price. Try “Just spent 4.75 on a latte.” with a decimal point and a currency that allows cents. A V13 suggestion remains editable. “Sam paid 60 for dinner” must stay out of spending.
+5. Run **Product → Test** and the [Daybook walkthrough](Docs/Daybook.md). A Simulator cannot verify locked-file protection. Complete the physical device checks before using real data.
 
-### Reading a conversation
-
-Open **Sumrise menu → Conversations** to view the last selected chat. The book button returns to Daybook.
-
-- Tap the pencil to start a **New chat**. Open the top-left menu or swipe from the left edge to find a conversation by title or by any original message. Use the chat’s menu to rename it or restore its automatic name.
-- All chats share a ledger and default currency. A standalone price can only go to an open item in the current chat. Daybook uses the last selected conversation for new messages. Unsent text stays in memory while you switch chats and clears on lock or relaunch.
-- The examples fill an editable draft. The action below the field shows what sending will do. For a long purchase list, scroll through the preview and use the separate arrow to send.
-- Tap a saved reply to see the original entry. **Edit** and **Undo** act on that purchase. A pending price stays with its original message. Tap the pending count to return to it.
-- One tick means the message is saved to this chat. Two ticks mean all its expenses are in the ledger. A clock marks an interrupted send. Everything stays on this device.
-- Save “Yogurt for 150”, ask about today and then edit the price to **180**. The original message stays intact. A thin diagonal line crosses 150 beside the current **180**. Only 180 counts. Tap the purchase for its full edit history. The earlier answer still counts 150.
-- **When you asked** shows the original totals, purchases and missing prices. Tap a row to see its evidence at that time. **View current spending** opens a separate, editable filter for the same date range. Ask again to keep a new answer in chat.
-- Earlier app versions saved only the question. For those messages the app explains why the old result is unavailable and offers current spending.
-
-### What the composer understands
-
-- Review explicit payments such as “I paid 8 for coffee”, “I spent 1,500 on groceries”, “The tram ticket cost me 12” or “Bought soap for 4 and toothpaste for 6”. Each line needs its own amount. “Bought milk and bread for 8” needs manual review.
-- Try “Paid 200 for milk and bought bread too.” Edit the price now or leave bread open. The subtotal includes just milk. Finishing the bread card later keeps the original date and currency.
-- Enter one new word and a price or `?`. Separate purchases with commas. Grouping and decimal separators follow the number format at capture. A malformed entry sends the whole list to review. A new multiword name needs explicit confirmation before shorthand reuse.
-- Ask “How much did I pay yesterday?” or “How much did I spend on milk and bread yesterday?” Yesterday means the previous local calendar day when you sent the question. Use `/today` or `/yesterday` for a daily total, or `/spent milk, bread` for those items across all dates. Each answer separates currencies and links to the original purchases.
-- Follow up in the same chat with “And last week?”, “How many times?”, “What was the average?” or “Show those purchases”. Try “Compare coffee and tea this month”. Check the item names and dates above **Send**. Both sides of a comparison keep their original receipts after edits.
-- A standalone price asks you to select a card. It cannot silently settle the last purchase. Dismiss, retry and manual review are available when appropriate.
-- If details are uncertain, **Enter details** opens the editor with the original message visible. The app keeps a local message history, including dismissals. Closing the editor drops unsaved changes.
-
-The app uses the QA identifier `com.osamaashahi.evermindledger.qa`. A Simulator run cannot establish on-device file protection. Follow the [device checks](Docs/Acceptance.md) on a physical iPhone before trusting this build with real data.
+The QA identifier remains `com.osamaashahi.evermindledger.qa`. The storage layer preserves older records and the research tools retain multi-turn controls. Earlier conversation walkthroughs are historical references. The Daybook walkthrough describes the current interface.
 
 ## Repository
 
@@ -67,7 +38,7 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 [Model handoff](Docs/ModelHandoff.md) covers the on-device V13 draft pipeline, Q4 baseline, Q5 experiment, evaluation limits and how to resume training.
 
-## Evaluate conversation accuracy
+## Evaluate historical conversation accuracy
 
 Run `swift test --filter RetrievalDialogueTests` to replay 749 synthetic turns including 455 follow-ups through SQLite. The [retrieval report](Docs/ConversationalRetrieval.md) separates 621/629 exact regression results from 86/120 exact results on the final independent set. The pilot can misunderstand scope. Verify the dates, items and source rows.
 

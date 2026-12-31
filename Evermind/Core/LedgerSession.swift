@@ -77,6 +77,8 @@ final class LedgerSession {
         case selectChat(UUID)
         case renameChat(UUID, String)
         case send(ChatInput)
+        case journalDetails(ChatInput)
+        case saveJournal(ChatInput, [ChatEntry])
         case price(PriceReply)
         case confirmProposal(ExpenseProposal)
         case review(UUID, [ReviewedExpense])
@@ -104,6 +106,10 @@ final class LedgerSession {
         case .newChat(let drafts): next = try await store.newChat(keepingDrafts: drafts)
         case .selectChat(let id): next = try await store.selectChat(id)
         case .renameChat(let id, let title): next = try await store.renameChat(id, title: title)
+        case .saveJournal(let input, let entries):
+            next = try await store.saveJournalEntries(input, entries: entries)
+        case .journalDetails(let input):
+            next = try await store.send(input, suggest: suggestionModel != nil, standalone: true)
         case .send(let input):
             do {
                 next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil,

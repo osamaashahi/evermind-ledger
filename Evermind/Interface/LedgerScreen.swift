@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum JournalPage: Hashable {
-    case day, all, pending, message(UUID), chat
+    case day, all, pending, message(UUID)
 }
 
 enum JournalAction {
@@ -33,7 +33,6 @@ struct LedgerScreen: View {
                     sectionHeading(day)
                     if day.entries.isEmpty { emptyDay }
                     else { rows(day, totals: day.totals) }
-                    if canSuggest && !day.entries.isEmpty && selected == today { suggestion }
                     if day.pending == 0 && snapshot.pendingCount > 0 {
                         Button("Unfinished entries · \(snapshot.pendingCount)") { perform(.page(.pending)) }
                             .font(.subheadline).frame(minHeight: 44)
@@ -344,7 +343,7 @@ struct LedgerScreen: View {
         switch entry {
         case .currency: return snapshot.currency == nil ? "Currency" : "Retry"
         case .missing: return "Add price"
-        case .review: return "Review"
+        case .review: return "Details needed"
         case .purchase: return ""
         }
     }
@@ -373,7 +372,7 @@ struct LedgerScreen: View {
         VStack(spacing: 10) {
             if snapshot.purchases.isEmpty && snapshot.pendingCount == 0 && selected == today {
                 Text("Your first entry").font(.journal(.title2))
-                Text("Type what you bought and how much you paid, or tap + to enter the details.")
+                Text("Choose New expense or type a purchase like “Tea 180”.")
                     .font(.subheadline).foregroundStyle(Color.journalBody).multilineTextAlignment(.center)
                 if canSuggest {
                     Button("Try “Tea 180”") { perform(.example("Tea 180")) }
@@ -386,21 +385,7 @@ struct LedgerScreen: View {
         .frame(maxWidth: .infinity).padding(.vertical, 24)
     }
 
-    private var suggestion: some View {
-        let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
-        let question = last.map { "How much did I pay for \($0.item) last time?" } ?? ConversationWelcome.todayQuestion
-        return Button { perform(.example(question)) } label: {
-            HStack(spacing: 7) {
-                Text(verbatim: question)
-                Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(Color.accentColor)
-                    .accessibilityHidden(true)
-            }
-            .font(.journalItalic(.subheadline))
-            .foregroundStyle(Color.journalBody)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .multilineTextAlignment(.center)
-        }.padding(.top, 12)
-    }
+
 }
 
 extension LedgerCurrency {

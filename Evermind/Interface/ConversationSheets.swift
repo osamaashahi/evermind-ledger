@@ -4,13 +4,13 @@ struct PriceSheet: View {
     let ledger: LedgerSession
     let message: ChatMessage
     let part: ChatPart
-    let number: ChatMessage?
+    let number: ChatInput?
     @State private var amount = ""
     @State private var format = AmountFormat()
     @State private var operation = UUID()
     @FocusState private var typing: Bool
 
-    init(ledger: LedgerSession, message: ChatMessage, part: ChatPart, number: ChatMessage? = nil) {
+    init(ledger: LedgerSession, message: ChatMessage, part: ChatPart, number: ChatInput? = nil) {
         self.ledger = ledger
         self.message = message
         self.part = part
@@ -29,12 +29,12 @@ struct PriceSheet: View {
                     LabeledContent("Quantity", value: localizedQuantity(quantity))
                 }
             } header: {
-                Text("Original message").ledgerSectionLabel()
+                Text("Original entry").ledgerSectionLabel()
             }
             .ledgerRows()
             Section {
                 if let number {
-                    LabeledContent("Your reply", value: number.input.text)
+                    LabeledContent("Amount", value: number.text)
                         .monospacedDigit().accessibilityIdentifier("priceInput")
                 } else {
                     TextField("Amount", text: $amount, prompt: Text("Amount").foregroundColor(.journalMuted))
@@ -70,8 +70,8 @@ struct PriceSheet: View {
 
     // An explicitly selected number must stay attached to its original text
     // and captured number format, even if the device settings have changed.
-    private var replyAmount: String { number?.input.text ?? amount }
-    private var replyFormat: AmountFormat { number?.input.format ?? format }
+    private var replyAmount: String { number?.text ?? amount }
+    private var replyFormat: AmountFormat { number?.format ?? format }
 
     private func reply() throws -> LedgerSession.Change {
         guard part.messageID == message.id, part.needsPrice else { throw LedgerError.conflict }
@@ -81,7 +81,7 @@ struct PriceSheet: View {
             try replyFormat.validate(replyAmount)
         }
         return .price(PriceReply(id: operation, part: part, amount: replyAmount,
-                                 format: replyFormat, numberMessage: number?.id))
+                                 format: replyFormat))
     }
 }
 
@@ -107,13 +107,13 @@ struct MessageReviewSheet: View {
     }
 
     var body: some View {
-        ConversationForm(ledger: ledger, title: "Review expenses", action: buttonTitle,
+        ConversationForm(ledger: ledger, title: "Expense details", action: buttonTitle,
                          identifier: "saveReview", finishTyping: { focus = nil }, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
             } header: {
-                Text("Original message").ledgerSectionLabel()
+                Text("Original entry").ledgerSectionLabel()
             } footer: {
                 Text("Include each purchase once. Enter the total paid for each item.")
                     .foregroundStyle(Color.journalBody)

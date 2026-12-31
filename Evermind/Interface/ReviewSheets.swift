@@ -57,9 +57,9 @@ struct CurrencySheet: View {
                             }
                         }
                     } header: {
-                        Text("Waiting to save · All chats").ledgerSectionLabel()
+                        Text("Waiting to save").ledgerSectionLabel()
                     } footer: {
-                        Text("Tap a price to correct it. Your choice saves these expenses across all chats and sets the currency for future entries.")
+                        Text("Tap a price to correct it. Your choice saves these expenses and sets the currency for future entries.")
                             .foregroundStyle(Color.journalBody)
                     }
                     .ledgerRows()
@@ -100,7 +100,7 @@ struct CurrencySheet: View {
                     .accessibilityIdentifier("cancelCurrencyChange")
             } message: { currency in
                 if mode == .firstChoice, let hint {
-                    Text("Your message says \(hint.code). Save the waiting amounts in \(currency.code) instead, without converting them?")
+                    Text("Your entry says \(hint.code). Save the waiting amounts in \(currency.code) instead, without converting them?")
                 } else {
                     Text("New expenses will use \(currency.name) (\(currency.code)). Existing prices and currencies stay the same.")
                 }

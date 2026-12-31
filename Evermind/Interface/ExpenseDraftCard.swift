@@ -51,7 +51,7 @@ struct ExpenseDraftCard: View {
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("modelSuggested")
             } else {
-                Text("Review").font(.journal(.title2)).foregroundStyle(Color.daybookInk)
+                Text("Check expense").font(.journal(.title2)).foregroundStyle(Color.daybookInk)
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             Text(dayLabel(proposal.day, today: today))

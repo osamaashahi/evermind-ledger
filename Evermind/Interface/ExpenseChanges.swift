@@ -38,22 +38,3 @@ struct ExpensePrices: View {
             .foregroundStyle(Color.daybookInk)
     }
 }
-
-struct ExpenseChanges: View {
-    let current: Purchase
-    let history: [Purchase]
-    let identifier: String
-
-    var body: some View {
-        let edits = ExpenseEdits(current, history: history)
-        let date = edits.previousDay.map { dayLabel($0, today: "") }
-        let details = [edits.previousItem, edits.previousQuantity, date].compactMap { $0 }
-        if !details.isEmpty {
-            Text(verbatim: "Previously " + details.joined(separator: " · "))
-                .font(.footnote)
-                .foregroundStyle(Color.journalBody)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier(identifier)
-        }
-    }
-}

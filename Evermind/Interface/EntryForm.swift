@@ -230,7 +230,7 @@ struct DaybookExpenseSheet: View {
                 }
             }
         } message: { item in
-            Text("Erase \(item.item) · \(item.price), all its edits, its original message text and saved questions about this item or its totals. Other items on the same message stay in your journal. Unsent drafts will clear. Exported files are unaffected.")
+            Text("Erase \(item.item) · \(item.price), all its edits, its original text and any linked records. Other items on the same entry stay in your journal. Unsent drafts will clear. Exported files are unaffected.")
         }
         .sheet(item: $route, onDismiss: {
             if let purchase, ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }

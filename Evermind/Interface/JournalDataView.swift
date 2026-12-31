@@ -43,7 +43,7 @@ struct JournalDataView: View {
                 .accessibilityIdentifier("exportCSV")
                 .disabled(ledger.snapshot?.purchases.isEmpty != false)
             } footer: {
-                Text("Unencrypted. Includes current expenses only, without pending entries, chats or history. A CSV cannot restore a journal.")
+                Text("Unencrypted. Includes current expenses only, without pending entries or history. A CSV cannot restore a journal.")
             }
             .ledgerRows()
             Section {
@@ -105,7 +105,7 @@ struct JournalDataView: View {
             }
             .disabled(confirmation != "ERASE")
         } message: {
-            Text("This deletes all expenses, edits, chats, pending items, drafts and saved answers. You can only recover data from a separate backup. Type ERASE to confirm.")
+            Text("This deletes all expenses, edits, pending items, drafts and older records. You can only recover data from a separate backup. Type ERASE to confirm.")
         }
         .alert("Journal data", isPresented: Binding(
             get: { notice != nil }, set: { if !$0 { notice = nil } }
@@ -136,7 +136,7 @@ struct JournalDataView: View {
         } header: {
             Text("Backup").ledgerSectionLabel()
         } footer: {
-            Text("Includes expenses, currency, pending entries, conversations and edit history. Unsent text and appearance settings stay out of the backup.")
+            Text("Includes expenses, currency, pending entries, original entries and edit history. Unsent text and appearance settings stay out of the backup.")
         }
         .ledgerRows()
     }

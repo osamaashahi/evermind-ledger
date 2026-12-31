@@ -23,7 +23,7 @@ struct SourceSheet: View {
                 } else {
                     if let first = history.first, let message = first.originalText {
                         Section {
-                            evidence("Original message", message, identifier: "sourceMessage")
+                            evidence("Original entry", message, identifier: "sourceMessage")
                             if let reply = first.replyText {
                                 evidence("Price reply", reply, identifier: "sourceReply")
                             }
