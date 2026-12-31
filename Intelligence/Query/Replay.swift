@@ -106,7 +106,7 @@ enum Replay {
             }
             let actual = message.query.map(Frame.init)
             answers.append(actual)
-            history.append(actual)
+            history.append(actual, mentions: variant == .joint ? JointLanguage.mentions(input, history, lexicon) : [])
         }
         await store.close()
         let reopened = try LedgerStore(url: file)

@@ -20,8 +20,10 @@ weights="$lab/weights.json"
 if [[ $mode == fit || $mode == check ]]; then
     weights="$out/weights.json"
     "$runner" q3-fit "$weights" | tee "$out/training.log"
+    tail -n 4 "$out/training.log" > "$out/validation.tsv"
     if [[ $mode == fit ]]; then exit 0; fi
     cmp "$weights" "$lab/weights.json"
+    cmp "$out/validation.tsv" "$lab/validation.tsv"
 fi
 if [[ $mode == validate ]]; then
     "$runner" q3-validate "$weights"

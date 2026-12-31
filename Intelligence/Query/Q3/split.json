@@ -13,12 +13,12 @@
   },
   "fresh_training": 240,
   "fresh_validation": 55,
-  "generated_turns": 1700,
+  "generated_turns": 3713,
   "train": {
-    "dialogues": 2617,
-    "distinct": 4260,
-    "sha256": "8e294f8102f51b384c5de59ca1a1827853400547d158e52e76afa3c196a06c12",
-    "turns": 6518
+    "dialogues": 3390,
+    "distinct": 5411,
+    "sha256": "376ebcf9de2dbaed67b1766a4c74661a0ebe200770779577dd75c513c605b412",
+    "turns": 8531
   },
   "validation": {
     "dialogues": 132,

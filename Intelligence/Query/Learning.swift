@@ -96,9 +96,9 @@ struct QueryModel: Codable {
             for turn in dialogue {
                 // Supervision includes the previous gold frame only in the
                 // fit split. Replay always advances using the model's output.
-                defer { history.append(turn.answer) }
                 let space = joint ? JointSpace(turn.input, history: history, lexicon: lexicon) : nil
                 let e = space?.evidence ?? Evidence(input: turn.input, lexicon: lexicon, history: history, reference: nil)
+                defer { history.append(turn.answer, mentions: space?.evidence.mentions ?? []) }
                 let options = space?.programs ?? e.programs()
                 guard let gold = options.firstIndex(where: { $0.frame == turn.answer }) else {
                     if ProcessInfo.processInfo.environment["QUERY_DETAILS"] == "1" {

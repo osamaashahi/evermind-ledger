@@ -70,7 +70,16 @@ struct History {
     private(set) var last: Frame?
     private(set) var earlier: Frame?
 
-    mutating func append(_ frame: Frame?) {
+    // For Q3, remember the order of selected ledger identities separately
+    // from Selection, whose sorted representation is deliberately set-like.
+    private(set) var order = [String]()
+
+    mutating func append(_ frame: Frame?, mentions: [String] = []) {
+        let selected = frame?.primary.names ?? []
+        var seen = Set<String>()
+        let announced = mentions.filter { selected.contains($0) && seen.insert($0).inserted }
+        if announced.count == selected.count { order = announced }
+        else if Set(order) != Set(selected) { order = [] }
         earlier = last
         last = frame?.op == .clarify ? nil : frame
         if last == nil { earlier = nil }

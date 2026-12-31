@@ -2,6 +2,10 @@ import Foundation
 @testable import QueryLedger
 
 enum JointLanguage {
+    static func mentions(_ input: ChatInput, _ history: History, _ lexicon: Lexicon) -> [String] {
+        Evidence(input: normalized(input), lexicon: lexicon, history: history, reference: nil).mentions
+    }
+
     /// Normalize English calendar idioms first. QuestionDates still performs
     /// all boundary calculations against the captured day.
     static func normalized(_ input: ChatInput) -> ChatInput {

@@ -1,0 +1,4 @@
+policy	turns	exact	wrongAnswers	abstentions	nonAnswers	clarifications	missedAnswers	answerables	correctlyAnswered	expectedClarifications	correctClarifications	operationExact	answerableOperationExact	itemsExact	periodExact	initialTurns	initialExact	followups	followupExact	dialogues	perfectDialogues	wins	losses
+Q2	371	342	11	92	0	92	18	296	268	75	74	349	275	274	269	132	127	239	215	132	123	0	0
+raw	371	340	15	89	0	89	16	296	267	75	73	348	275	274	274	132	124	239	216	132	115	24	26
+Q3	371	368	3	75	0	75	0	296	293	75	75	368	293	294	294	132	131	239	237	132	129	26	0

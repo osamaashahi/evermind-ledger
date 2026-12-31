@@ -27,7 +27,7 @@ extension Verifier {
                         answer = decide(example)
                         candidates = example.candidates
                     }
-                    history.append(answer)
+                    history.append(answer, mentions: joint == nil ? [] : JointLanguage.mentions(turn.input, history, lexicon))
                     let expected = turn.answer
                     let names = answer.primary.names == expected.primary.names && answer.other?.names == expected.other?.names
                     let dates = answer.primary.dates == expected.primary.dates && answer.other?.dates == expected.other?.dates

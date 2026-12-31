@@ -74,6 +74,64 @@ def generate():
                       "Split that by shop for me.", "Give me a breakdown by payment method.",
                       "How much was that as a percentage of my income?", "And how much of that was reimbursed?"]), NO)]
 
+    # Mix shorter requests, date paraphrases and whole selection changes.
+    for index in range(80):
+        a, b, c, d = rng.sample(ITEMS, 4)
+        p, t = rng.sample(list(DATES), 2)
+        when, other = pick(DATES[p]), pick(DATES[t])
+        comparison = q("compare", a, p, b, p)
+        group = a + "," + b
+        yield [(f"Sum up my {a} expenses {when}.", q("total", a, p)),
+               (f"And my {b} payments?", q("total", b, p)),
+               (pick(["Put those two side by side.", "Show how the two compare.",
+                      "Could you compare both of those?", "I'd like a comparison of them."]), comparison),
+               (f"Move {b} to {other}.", q("compare", a, p, b, t)),
+               (f"Change the period for {a} to {other} too.", q("compare", a, t, b, t)),
+               (pick([f"{b} only.", f"Just the amount for {b}."]), q("total", b, t))]
+        yield [(pick([f"Total spent on {a}, {b} and {c} {when}?",
+                      f"Can you add up my payments for {a}, {b} and {c} {when}?"]), q("total", group+","+c, p)),
+               (pick([f"Subtract {c} please.", f"Leave just {a} and {b}.", f"Remove {c} from that."]), q("total", group, p)),
+               (pick([f"Compare those with {c}.", f"How did {a} and {b} together compare to {c}?",
+                      f"Compare both {a} and {b} combined against {c}."]), q("compare", group, p, c, p)),
+               (f"Replace {c} with {d}.", q("compare", group, p, d, p))]
+        op, adjective = pick([("largest", "largest"), ("largest", "highest"), ("largest", "biggest"),
+                              ("smallest", "smallest"), ("smallest", "lowest"), ("first", "earliest"),
+                              ("latest", "latest"), ("latest", "most recent")])
+        yield [(pick([f"Show me the {adjective} {a} payment {when}.",
+                      f"Find my {adjective} single expense {when} for {a}."]), q(op, a, p)),
+               (pick(["I want the figure across all dates.", "Same thing over my whole history."]), q(op, a, "*"))]
+        yield [(pick([f"Any purchases for {a} or {b} {when}?", f"Was there a payment for {a} or {b} {when}?"]),
+                q("exists", group, p)), ("What was the sum of those?", q("total", group, p)),
+               (f"Isolate the {a} amount.", q("total", a, p))]
+        yield [(pick([f"Have my {a} expenses increased {when}?", f"Was my {a} spending excessive {when}?",
+                      f"Am I paying too much for {a}?", f"Did I spend more on {a} {when}?",
+                      f"Has the cost of {a} gone up?", f"Is {a} higher than usual {when}?"]), NO)]
+        yield [(pick([f"How much went toward {b} recently?", f"Total spent on {a} these days?",
+                      f"Show me my last few {b} payments.", "How much have I spent lately?",
+                      f"What did I spend on {a} a while ago?"]), NO)]
+        yield [(pick([f"My {c} spending looks high {when}.", f"I paid for {a} {when}.",
+                      f"I've been spending a lot on {b}.", f"I need to control spending on {a}."]), NO)]
+        yield [(pick([f"How much did I spend {when}?", f"How much did I pay in total {when}?",
+                      f"How much have I spent in all {when}?", f"What were my total expenses {when}?",
+                      f"What's my spending been like {when}?", f"Amount spent {when}?"]), q("total", "*", p)),
+               (pick(["Show every transaction.", "My purchase history for that period?"]), q("list", "*", p)),
+               (pick(["And how much was that all together?", "What do those come to?", "Total of that group?"]),
+                q("total", "*", p))]
+
+
+    for index in range(50):
+        a, b = rng.sample(ITEMS, 2)
+        p, t = rng.sample(list(DATES), 2)
+        when, other = pick(DATES[p]), pick(DATES[t])
+        yield [(f"What did I spend on {a} and {b} {when}?", q("total", a+","+b, p)),
+               (pick(["Compare the two for me.", "Now can you compare them?", "How do those two stack up?"]),
+                q("compare", a, p, b, p)),
+               (f"Put {a} in {other} instead.", q("compare", a, t, b, p))]
+        yield [(f"Total payments on {a} {when}?", q("total", a, p)),
+               (f"Compare {a} to all my expenses in that period.", q("compare", a, p, "*", p))]
+        yield [(f"Total my spending {when} for {a}.", q("total", a, p)),
+               (f"Compare everything I spent with the part on {a}.", q("compare", "*", p, a, p))]
+
 
 if __name__ == "__main__":
     for number, dialogue in enumerate(generate()):

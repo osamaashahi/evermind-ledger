@@ -8,14 +8,16 @@ struct JointSpace {
     let programs: [Program]
     let attributes: [String]
     let constraints: Set<String>
-    let command: Bool
+    let input: ChatInput
+    let lexicon: Lexicon
 
     init(_ input: ChatInput, history: History, lexicon: Lexicon) {
         let native = parse(input, history: history, known: lexicon.known)
         let normalized = JointLanguage.normalized(input)
         let e = Evidence(joint: Evidence(input: normalized, lexicon: lexicon, history: history, reference: native))
         evidence = e
-        command = input.text.hasPrefix("/")
+        self.input = input
+        self.lexicon = lexicon
         programs = Self.expand(e)
         constraints = e.constraints
         var x = Set(e.attributes())
@@ -30,7 +32,16 @@ struct JointSpace {
         if !words.isDisjoint(with: ["former", "latter", "left", "right", "second", "side"]) {
             x.insert("ordinal")
         }
+        let phrase = " " + e.tokens.joined(separator: " ") + " "
+        for cue in ["how many", "more than", "less than", "next to", "how much", "too much",
+                    "how often", "was there", "the most", "the least", "add up", "in total"] {
+            if phrase.contains(" " + cue + " ") { x.insert("cue." + cue) }
+        }
         if let p = history.last {
+            if let b = p.other, !e.mentions.isEmpty {
+                if Set(e.mentions) == Set(p.primary.names) { x.insert("namedLeft") }
+                if Set(e.mentions) == Set(b.names) { x.insert("namedRight") }
+            }
             if let other = p.other {
                 x.insert(other.names == p.primary.names ? "dateContrast" : "itemContrast")
             }
@@ -103,18 +114,57 @@ struct JointSpace {
         if let native = e.reference {
             add(native, "parsed", "parsed", native.other == nil ? "-" : "parsed")
         }
-        if dates.count == 2 && dates[0] == dates[1] {
-            // A repeated bound can describe one purchase window.
-            let scope = mentioned.isEmpty ? last?.primary.names ?? [] : e.mentions
-            singles(scope, dates[0], mentioned.isEmpty ? "inherit" : "stated", "stated")
+        // Explicit global vs filtered comparisons have no second name.
+        let global = !words.isDisjoint(with: ["everything", "all", "overall", "entire"])
+        let contrast = !words.isDisjoint(with: ["compare", "comparison", "against", "versus", "vs", "than", "with"])
+        if global && contrast && !mentioned.isEmpty {
+            let base = dates.first ?? last?.primary.dates ?? .all
+            let filtered = Selection(e.mentions, base)
+            let whole = Selection([], dates.last ?? base)
+            add(Frame(.compare, filtered, whole), "allRight", "pair", "items")
+            add(Frame(.compare, whole, filtered), "allLeft", "pair", "items")
         }
         guard let last else { return choices }
         let a = last.primary
         let time = dates.first ?? a.dates
         let temporal = dates.isEmpty ? "inherit" : "stated"
         let old = Set(a.names)
+        if e.history.order.count == 2 && mentioned.isEmpty && last.other == nil && dates.count <= 1 {
+            let first = Selection([e.history.order[0]], time)
+            let second = Selection([e.history.order[1]], time)
+            add(Frame(.compare, first, second), "split", temporal, "split")
+        }
 
+        if dates.count == 2 && !words.isDisjoint(with: ["instead", "change", "swap", "forget", "replace"]) {
+            for new in dates where new != a.dates {
+                singles(mentioned.isEmpty ? a.names : e.mentions, new, mentioned.isEmpty ? "inherit" : "stated", "replace")
+                if let b = last.other, b.dates == a.dates {
+                    add(Frame(.compare, Selection(a.names, new), Selection(b.names, new)), "pair", "replace", "revise")
+                }
+            }
+        }
+        if mentioned.count > 1 && !words.isDisjoint(with: ["instead", "replace", "change", "only", "just", "leave", "keep"]) {
+            let operands = old.union(last.other?.names ?? [])
+            let new = Array(mentioned.subtracting(operands))
+            if !new.isEmpty {
+                singles(new, time, "substitute", temporal)
+                if let b = last.other {
+                    add(Frame(.compare, Selection(new, a.dates), b), "replaceLeft", "pair", "revise")
+                    add(Frame(.compare, a, Selection(new, b.dates)), "replaceRight", "pair", "revise")
+                    if a.names == b.names {
+                        add(Frame(.compare, Selection(new, a.dates), Selection(new, b.dates)), "stated", "pair", "revise")
+                    }
+                }
+            }
+        }
         if let b = last.other {
+            if !mentioned.isEmpty && a.names == b.names {
+                let combined = Array(old.union(mentioned))
+                add(Frame(.compare, Selection(combined, a.dates), Selection(combined, b.dates)), "union", "pair", "revise")
+            }
+            if !dates.isEmpty && mentioned.isEmpty && dates.first == b.dates {
+                add(Frame(.compare, b, a), "pair", "pair", "reverse")
+            }
             if dates.isEmpty && mentioned.isEmpty {
                 add(last, "pair", "pair", "repeat")
                 // Preserve operand identity even when both items and dates

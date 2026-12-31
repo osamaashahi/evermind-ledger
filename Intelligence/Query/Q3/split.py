@@ -39,9 +39,9 @@ def split():
     new = [HERE / "Novel.tsv", HERE / "Public.tsv"]
     reserved = messages([row for path in old for row in load(path)])
     manifest = {}
-    for path, expected in zip(new, (180, 150), strict=True):
+    for path, expected, size in zip(new, (60, 150), (3, 1), strict=True):
         dialogues = load(path)
-        assert sum(map(len, dialogues)) == expected
+        assert len(dialogues) == expected and all(len(g) == size for g in dialogues)
         queries = messages(dialogues)
         manifest[path.stem] = dict(sha256=sha256(path.read_bytes()).hexdigest(),
                                    shared_with_prior_training=len(queries & messages(base)),
