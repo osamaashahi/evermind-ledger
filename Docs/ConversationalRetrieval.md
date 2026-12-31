@@ -66,6 +66,10 @@ The other four files influenced implementation. Their final 621/629 exact turns 
 
 The eight remaining misses requested clarification. They cover descriptions such as “bus trips” and “parking fees”, possible merchant references, and dependent follow-ups. The original 144-message expense fixture was preserved. Of its 19 questions, 16 now return exact answers and three ask for clarification. Purchases still require the same confirmation steps.
 
+## Q2 verification
+
+The [Q2 report](../Intelligence/Query/Q2/README.md#results) compares the app, both Q1 variants and a verifier trained on held-out predictions. On the seven original datasets Q2 tied the Q1 hybrid at 925/948. On a new independent set it scored 159/180, versus 153 for the hybrid, 161 for Q1 alone and 113 for the app. In six supported requests on the new set, the verifier lacked a correct choice. The verifier stays in research while the shipped parser continues to handle spending questions.
+
 ## Specialized query model
 
 The [Q1 experiment](../Intelligence/Query/README.md#results) trained a structured model on 2,816 separate synthetic turns. Its output specifies one supported calculation or asks for clarification. The same ledger code selects receipts and calculates amounts.

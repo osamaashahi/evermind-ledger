@@ -21,6 +21,9 @@ enum Experiment {
             if args.first == "q2-fit" { try Verifier.fit(model).save(destination) }
             try Verifier.load(destination).validate(model)
             try Verifier.load(destination).check(model)
+        case "q2-audit":
+            let path = args.count > 1 ? args[1] : "\(root)/Q2/weights.json"
+            try Verifier.load(path).audit(QueryModel.load("\(root)/weights.json"))
         case "q2-compare":
             let path = args.count > 1 ? args[1] : "\(root)/Q2/weights.json"
             try await Replay.run(QueryModel.load("\(root)/weights.json"),

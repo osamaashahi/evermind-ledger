@@ -28,9 +28,11 @@ if [[ $mode == validate ]]; then
     exit 0
 fi
 "$runner" q2-compare "$weights"
+"$runner" q2-audit "$weights"
 python3 -BS "$lab/compare.py" | tee "$out/metrics.md"
 if [[ $mode == check ]]; then
     cmp "$out/results.tsv" "$lab/results.tsv"
+    cmp "$out/coverage.tsv" "$lab/coverage.tsv"
     cmp "$out/metrics.md" "$lab/metrics.md"
     echo "Q2 weights and replay reproduced."
 fi

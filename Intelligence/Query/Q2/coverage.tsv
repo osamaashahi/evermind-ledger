@@ -1,0 +1,9 @@
+set	answerable	correct	absent	declined	misranked	unsupportedAnswered
+Development	223	216	0	4	3	1
+Holdout	144	144	0	0	0	0
+Fresh	108	108	0	0	0	0
+Unfamiliar	90	87	1	1	1	1
+Legacy	16	16	0	0	0	0
+Locked	107	98	2	3	4	0
+Blind	159	158	0	0	1	1
+Independent	156	140	6	4	6	5
