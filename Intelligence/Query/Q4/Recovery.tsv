@@ -1,0 +1,200 @@
+r01	How much have I put toward postage lately?	clarify	-	-	-	-
+r01	By lately I mean this month.	total	postage	thisMonth	-	-
+r01	Can I see the payments that made up that number?	list	postage	thisMonth	-	-
+r01	And the biggest one of the bunch?	largest	postage	thisMonth	-	-
+r02	I need a list of my more recent cab payments.	clarify	-	-	-	-
+r02	Make the window last week, Monday to Sunday.	list	cab	lastWeek	-	-
+r02	What did those rides add up to?	total	cab	lastWeek	-	-
+r02	Compare that with my train fare over the same days.	compare	cab	lastWeek	train fare	lastWeek
+r03	What have I spent on pet food over the past few days?	clarify	-	-	-	-
+r03	Let's call it seven days including today.	total	pet food	last7	-	-
+r03	Actually give me yesterday's figure on its own.	total	pet food	yesterday	-	-
+r03	Any purchases of pet food today?	exists	pet food	today	-	-
+r04	How many times have I paid for laundry in the last little while?	clarify	-	-	-	-
+r04	For the dates, just use this year so far.	count	laundry	thisYear	-	-
+r04	Can you give me the first of those payments?	first	laundry	thisYear	-	-
+r04	What's the most recent one in that same year?	latest	laundry	thisYear	-	-
+r05	What's my average payment for phone credit these days?	clarify	-	-	-	-
+r05	Use the current month for that average.	average	phone credit	thisMonth	-	-
+r05	Now the total for that same set.	total	phone credit	thisMonth	-	-
+r05	How does that total compare with last month's?	compare	phone credit	thisMonth	phone credit	lastMonth
+r06	Did I pay anything for socks a while back?	clarify	-	-	-	-
+r06	I was thinking of the previous calendar month.	exists	socks	lastMonth	-	-
+r06	Can you pull up each of those purchases for me?	list	socks	lastMonth	-	-
+r06	Put a single total on that list.	total	socks	lastMonth	-	-
+r07	What was my smallest supper payment around my birthday?	clarify	-	-	-	-
+r07	Forget the birthday dates and use last week instead.	smallest	supper	lastWeek	-	-
+r07	And my largest supper bill that week?	largest	supper	lastWeek	-	-
+r07	How much did I pay for supper altogether that week?	total	supper	lastWeek	-	-
+r08	I want to see my spending on bread and rice combined since I moved.	clarify	-	-	-	-
+r08	Use the start of this year as the moving date.	total	bread,rice	thisYear	-	-
+r08	Can you take rice out of that figure?	total	bread	thisYear	-	-
+r08	What's the first recorded payment for bread in that stretch?	first	bread	thisYear	-	-
+r09	What's the highest amount I've paid at once for shampoo in recent months?	clarify	-	-	-	-
+r09	Restrict it to last month please.	largest	shampoo	lastMonth	-	-
+r09	What was the average payment then?	average	shampoo	lastMonth	-	-
+r09	Actually I meant the average for this month.	average	shampoo	thisMonth	-	-
+r10	Did I buy batteries during my holiday?	clarify	-	-	-	-
+r10	The holiday was all of last week, can you check that period?	exists	batteries	lastWeek	-	-
+r10	What dates and amounts are on those entries?	list	batteries	lastWeek	-	-
+r10	Can I get the count of those entries as well?	count	batteries	lastWeek	-	-
+r11	How much went on a sandwich yesterday?	total	sandwich	yesterday	-	-
+r11	And what are my total payments for lemonade lately?	clarify	-	-	-	-
+r11	Let's use this week so far for lately.	total	lemonade	thisWeek	-	-
+r11	What if you include sandwich in that total too?	total	lemonade,sandwich	thisWeek	-	-
+r12	Show my most recent purchase of apples this year.	latest	apples	thisYear	-	-
+r12	Could I get all my payments for rice since payday?	clarify	-	-	-	-
+r12	Payday was yesterday, but I only need yesterday itself.	list	rice	yesterday	-	-
+r12	What's the sum for those payments?	total	rice	yesterday	-	-
+r13	Did I spend anything at all today?	exists	*	today	-	-
+r13	How many times have I paid for train fare since my new job started?	clarify	-	-	-	-
+r13	That job started on the first day of this month.	count	train fare	thisMonth	-	-
+r13	How much per payment on average for those fares?	average	train fare	thisMonth	-	-
+r14	I need the total for shampoo last month.	total	shampoo	lastMonth	-	-
+r14	Can you show me the first postage payment since my break?	clarify	-	-	-	-
+r14	Instead of working from my break, use this week.	first	postage	thisWeek	-	-
+r14	Which was the last one in that window?	latest	postage	thisWeek	-	-
+r15	How many laundry charges were there last week?	count	laundry	lastWeek	-	-
+r15	What's the average I paid per cab trip over the last few days, treating each payment as a trip?	clarify	-	-	-	-
+r15	The seven days ending today is what I had in mind.	average	cab	last7	-	-
+r15	Keep those days but give me the total for cab payments.	total	cab	last7	-	-
+r16	List everything I bought last month.	list	*	lastMonth	-	-
+r16	What was the total for apples on the day I arrived?	clarify	-	-	-	-
+r16	I got here today.	total	apples	today	-	-
+r16	Sorry, change apples to bread, same day.	total	bread	today	-	-
+r17	How much did I spend on rice at the corner shop last week?	clarify	-	-	-	-
+r17	Drop the shop restriction, all stores are fine.	total	rice	lastWeek	-	-
+r17	How many payments went into that?	count	rice	lastWeek	-	-
+r17	Can I see the actual entries behind that count?	list	rice	lastWeek	-	-
+r18	Show me the cab payments I made in cash this month.	clarify	-	-	-	-
+r18	Include all payment methods instead of just cash.	list	cab	thisMonth	-	-
+r18	Which individual payment was the cheapest?	smallest	cab	thisMonth	-	-
+r18	Give me the largest one for the same item and month as well.	largest	cab	thisMonth	-	-
+r19	How many times did I buy a sandwich before noon yesterday?	clarify	-	-	-	-
+r19	Okay, do the whole day without a time cutoff.	count	sandwich	yesterday	-	-
+r19	And how much did I spend on those altogether?	total	sandwich	yesterday	-	-
+r19	Repeat the calculation for today instead.	total	sandwich	today	-	-
+r20	What was the average payment for pet food made on my credit card this year?	clarify	-	-	-	-
+r20	Ignore which card I used and include every way I paid.	average	pet food	thisYear	-	-
+r20	Count the transactions behind that average for me.	count	pet food	thisYear	-	-
+r20	How about the transaction count on just that item this month?	count	pet food	thisMonth	-	-
+r21	Did I pay for postage at the station today?	clarify	-	-	-	-
+r21	I don't need the location, check regardless of where I was.	exists	postage	today	-	-
+r21	How much was the total in that case?	total	postage	today	-	-
+r21	Include yesterday as a separate comparison against today's total, today first.	compare	postage	today	postage	yesterday
+r22	How much did I pay for bread last month using my savings account?	clarify	-	-	-	-
+r22	No account filter then, give me the full figure.	total	bread	lastMonth	-	-
+r22	Would you add apples to that sum?	total	bread,apples	lastMonth	-	-
+r22	Now compare bread with apples for that month.	compare	bread	lastMonth	apples	lastMonth
+r23	Show me my payments for supper over 25 this week.	clarify	-	-	-	-
+r23	Let's drop the minimum amount and see all of them.	list	supper	thisWeek	-	-
+r23	What do those come to in total?	total	supper	thisWeek	-	-
+r23	And the same total for the week before this one?	total	supper	lastWeek	-	-
+r24	What was my first laundry payment after 6 pm last week?	clarify	-	-	-	-
+r24	Leave the hour out of it, any time of day counts.	first	laundry	lastWeek	-	-
+r24	And the final payment for that week?	latest	laundry	lastWeek	-	-
+r24	How much did all that week's laundry payments add up to?	total	laundry	lastWeek	-	-
+r25	What did I spend on socks yesterday?	total	socks	yesterday	-	-
+r25	How much did I pay for shampoo at the pharmacy this month?	clarify	-	-	-	-
+r25	Actually the seller doesn't matter, total across all sellers.	total	shampoo	thisMonth	-	-
+r25	Let's see that total with socks included now.	total	shampoo,socks	thisMonth	-	-
+r26	How many times did I buy batteries this year?	count	batteries	thisYear	-	-
+r26	What's the most I paid in any one payment for phone credit last month online?	clarify	-	-	-	-
+r26	No need to narrow it to online, include every channel.	largest	phone credit	lastMonth	-	-
+r26	What's the smallest one for that month?	smallest	phone credit	lastMonth	-	-
+r27	What's the total for train fare this month?	total	train fare	thisMonth	-	-
+r27	List what I spent on lemonade by debit card in the last seven days.	clarify	-	-	-	-
+r27	Skip the debit card part, pull the list for any payment method.	list	lemonade	last7	-	-
+r27	What's the average amount of those payments?	average	lemonade	last7	-	-
+r28	Show the latest payment for rice this week.	latest	rice	thisWeek	-	-
+r28	Were any of my purchases of bread yesterday under 10?	clarify	-	-	-	-
+r28	Forget about price, just check if there were any.	exists	bread	yesterday	-	-
+r28	Can you show each of those bread payments?	list	bread	yesterday	-	-
+r29	What was the median payment for batteries this year?	clarify	-	-	-	-
+r29	Can you use the mean instead of the median?	average	batteries	thisYear	-	-
+r29	What's the highest single payment in that set?	largest	batteries	thisYear	-	-
+r29	Actually switch that from batteries to phone credit.	largest	phone credit	thisYear	-	-
+r30	How many kilos of rice did I buy last month?	clarify	-	-	-	-
+r30	Forget the weight, how many purchases were there?	count	rice	lastMonth	-	-
+r30	What was the size of the average payment for those?	average	rice	lastMonth	-	-
+r30	And the total amount for all of them?	total	rice	lastMonth	-	-
+r31	How much did I spend on laundry per day last week?	clarify	-	-	-	-
+r31	A total for the entire period will do, no daily split.	total	laundry	lastWeek	-	-
+r31	List the individual charges behind that weekly figure.	list	laundry	lastWeek	-	-
+r31	How many charges were on that list?	count	laundry	lastWeek	-	-
+r32	What fraction of my spending went on train fare yesterday?	clarify	-	-	-	-
+r32	I just want the amount I paid for that item, no fraction needed.	total	train fare	yesterday	-	-
+r32	Can you show yesterday's train fare and cab totals side by side?	compare	train fare	yesterday	cab	yesterday
+r32	Turn the comparison around, cab first.	compare	cab	yesterday	train fare	yesterday
+r33	What was my largest payment yesterday?	largest	*	yesterday	-	-
+r33	Can you split my spending on shampoo by store for this year?	clarify	-	-	-	-
+r33	One overall total, no store breakdown please.	total	shampoo	thisYear	-	-
+r33	How many separate payments does that cover?	count	shampoo	thisYear	-	-
+r34	Show me everything I paid for today.	list	*	today	-	-
+r34	What was the price per pair of socks last week?	clarify	-	-	-	-
+r34	Scratch the price per pair, use the average per payment.	average	socks	lastWeek	-	-
+r34	And how many of those payments were there?	count	socks	lastWeek	-	-
+r35	Have my cab expenses gone up this week?	clarify	-	-	-	-
+r35	Compare this week against last week, that's the baseline I meant.	compare	cab	thisWeek	cab	lastWeek
+r35	Can I see the same comparison for train fare?	compare	train fare	thisWeek	train fare	lastWeek
+r35	Give me just this week's total for train fare now.	total	train fare	thisWeek	-	-
+r36	How does my total for supper yesterday compare?	clarify	-	-	-	-
+r36	I meant against today, with yesterday first.	compare	supper	yesterday	supper	today
+r36	Instead of supper, work that out for a sandwich.	compare	sandwich	yesterday	sandwich	today
+r36	Did I pay for a sandwich at all last week?	exists	sandwich	lastWeek	-	-
+r37	Have I spent less than usual on apples this month?	clarify	-	-	-	-
+r37	Use last month's total for comparison, this month first.	compare	apples	thisMonth	apples	lastMonth
+r37	Put the previous month first in that comparison.	compare	apples	lastMonth	apples	thisMonth
+r37	How about that same comparison but for apples and bread together?	compare	apples,bread	lastMonth	apples,bread	thisMonth
+r38	Compare what I paid for pet food this month with another item.	clarify	-	-	-	-
+r38	The other item I wanted was shampoo.	compare	pet food	thisMonth	shampoo	thisMonth
+r38	Now do both for last month instead.	compare	pet food	lastMonth	shampoo	lastMonth
+r38	Can you add both items together for a single total for last month?	total	pet food,shampoo	lastMonth	-	-
+r39	What have I spent on postage since I finished moving?	clarify	-	-	-	-
+r39	Never mind that. How much did I pay for a cab yesterday?	total	cab	yesterday	-	-
+r39	How many times did I pay for it that day?	count	cab	yesterday	-	-
+r39	On second thought what was my cab total across all dates?	total	cab	*	-	-
+r40	Can you show me what my flatmate paid for supper this year?	clarify	-	-	-	-
+r40	Separate question, did I buy any socks today?	exists	socks	today	-	-
+r40	Show me those entries individually.	list	socks	today	-	-
+r40	Actually I meant yesterday's entries for the same thing.	list	socks	yesterday	-	-
+r41	How many purchases of pet food did I make last week?	count	pet food	lastWeek	-	-
+r41	Which brands of pet food did I buy?	clarify	-	-	-	-
+r41	Ignore that. What's the sum for everything I paid for today?	total	*	today	-	-
+r41	Now limit that to bread and a sandwich.	total	bread,sandwich	today	-	-
+r42	List my expenses for phone credit this month.	list	phone credit	thisMonth	-	-
+r42	Did I exceed my planned limit for phone credit?	clarify	-	-	-	-
+r42	Let's start over. What was my lowest payment across all items last month?	smallest	*	lastMonth	-	-
+r42	And my largest single one over that period?	largest	*	lastMonth	-	-
+r43	Can I get last week's total for train fare and supper together?	total	train fare,supper	lastWeek	-	-
+r43	Oops, keep train fare but change supper to cab.	total	train fare,cab	lastWeek	-	-
+r43	Same items, this week rather than last.	total	train fare,cab	thisWeek	-	-
+r43	Which payment for those two items came first this week?	first	train fare,cab	thisWeek	-	-
+r44	What did I pay in all for lemonade yesterday?	total	lemonade	yesterday	-	-
+r44	Do the same for a sandwich.	total	sandwich	yesterday	-	-
+r44	Can I see those last two totals as a comparison, lemonade first?	compare	lemonade	yesterday	sandwich	yesterday
+r44	Put the sandwich on the left instead.	compare	sandwich	yesterday	lemonade	yesterday
+r45	Compare bread spending this month with rice spending this month.	compare	bread	thisMonth	rice	thisMonth
+r45	Leave the bread side alone and move rice to last month.	compare	bread	thisMonth	rice	lastMonth
+r45	Now put bread in last month too.	compare	bread	lastMonth	rice	lastMonth
+r45	Give me the overall total for bread and rice put together last month.	total	bread,rice	lastMonth	-	-
+r46	What's the count of shampoo purchases over the past seven days?	count	shampoo	last7	-	-
+r46	Actually I want the payments themselves, same dates.	list	shampoo	last7	-	-
+r46	Add socks to that list, please.	list	shampoo,socks	last7	-	-
+r46	Of the payments on the new list, which is the most recent?	latest	shampoo,socks	last7	-	-
+r47	What did those cost again?	clarify	-	-	-	-
+r47	How about the second one then?	clarify	-	-	-	-
+r47	Let me start again. How much did I spend on laundry yesterday?	total	laundry	yesterday	-	-
+r47	And a list of those laundry payments for yesterday?	list	laundry	yesterday	-	-
+r48	How much did I spend on a sandwich this month at the mall?	clarify	-	-	-	-
+r48	What if we use last month instead and keep the same location?	clarify	-	-	-	-
+r48	Let's forget that and total up all my payments for rice this year.	total	rice	thisYear	-	-
+r48	Does that amount go over my rice budget?	clarify	-	-	-	-
+r49	What was my average payment for batteries this week?	average	batteries	thisWeek	-	-
+r49	What percentage of my salary would that be?	clarify	-	-	-	-
+r49	And the percentage after tax?	clarify	-	-	-	-
+r49	Fresh question. Which was my biggest pet food payment this year?	largest	pet food	thisYear	-	-
+r50	Can you tell me my total for cab and train fare in the last seven days?	total	cab,train fare	last7	-	-
+r50	Just the train fare portion of that, thanks.	total	train fare	last7	-	-
+r50	How much of that was reimbursed by work?	clarify	-	-	-	-
+r50	What about if I include my mileage allowance?	clarify	-	-	-	-
