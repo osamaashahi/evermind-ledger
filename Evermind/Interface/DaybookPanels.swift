@@ -113,7 +113,7 @@ struct DaybookQuestions: View {
         answer = ConversationParser.lookup(input, known: snapshot.knownNames)
     }
 
-    private func example(_ title: String, id: String) -> some View {
+    @ViewBuilder private func example(_ title: String, id: String) -> some View {
         Button { lookup(title) } label: {
             Text(verbatim: title).multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
