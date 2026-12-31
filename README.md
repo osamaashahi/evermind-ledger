@@ -58,6 +58,8 @@ Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C
 
 Run `swift test --filter RetrievalDialogueTests` to replay 749 synthetic turns including 455 follow-ups through SQLite. The [retrieval report](Docs/ConversationalRetrieval.md) separates 621/629 exact regression results from 86/120 exact results on the final independent set. The pilot can misunderstand scope. Verify the dates, items and source rows.
 
+The [Q3 joint query experiment](Intelligence/Query/Q3/README.md#results) compares five approaches on 1,458 turns. Q3 cut wrong answers from 114 to 60 relative to Q2. It scored 92.87% exact turns overall and 75.56% on 60 new three-turn conversations. The app still uses its existing question parser. Run `bash Scripts/query-joint.sh check` to reproduce training and the [ten-dataset comparison](Intelligence/Query/Q3/metrics.md).
+
 The [Q2 verifier experiment](Intelligence/Query/Q2/README.md#results) compares four approaches on 1,128 turns. Q2 reduced incorrect answers from 33 to 27 compared with the Q1 hybrid. It reached 96.1% exact turns overall and 88.3% on the new independent set. Q2 remains outside the app. Run `bash Scripts/query-verifier.sh check` to reproduce training and evaluation.
 
 The [Q1 query experiment](Intelligence/Query/README.md#results) compares the current parser, a trained query model and a hybrid on 948 turns. Q1 correctly interpreted 176 of 180 new blind turns, up from 152. Both experimental routes introduced new mistakes on older questions. The app still uses the original parser. Run `bash Scripts/check-query-model.sh` to retrain and replay the comparison.

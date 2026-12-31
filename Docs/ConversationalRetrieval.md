@@ -66,6 +66,12 @@ The other four files influenced implementation. Their final 621/629 exact turns 
 
 The eight remaining misses requested clarification. They cover descriptions such as “bus trips” and “parking fees”, possible merchant references, and dependent follow-ups. The original 144-message expense fixture was preserved. Of its 19 questions, 16 now return exact answers and three ask for clarification. Purchases still require the same confirmation steps.
 
+## Q3 joint query scoring
+
+The [Q3 report](../Intelligence/Query/Q3/README.md#results) covers all eight earlier sets, 60 fresh three-turn synthetic chats and 150 public crowd-written questions. Q3 scored 1,354/1,458 exact turns (92.87%), with 94.96% answer precision and 92.93% answer recall. It reduced wrong answers from Q2’s 114 to 60, largely by recognizing requests that need clarification. It gave four fewer correct financial answers. On the new conversations it got 86/120 follow-ups and 33/60 whole chats right.
+
+The app continues using its current parser. The trained scorer and its combination with Q2 remain research experiments. The public data contain no linked follow-ups. Their Evermind labels received AI review. The [annotation and attribution notes](../Intelligence/Query/Q3/APublic.md) describe earlier use in the expense-intent work. Treat these ten sets as regressions for future iterations.
+
 ## Q2 verification
 
 The [Q2 report](../Intelligence/Query/Q2/README.md#results) compares the app, both Q1 variants and a verifier trained on held-out predictions. On the seven original datasets Q2 tied the Q1 hybrid at 925/948. On a new independent set it scored 159/180, versus 153 for the hybrid, 161 for Q1 alone and 113 for the app. In six supported requests on the new set, the verifier lacked a correct choice. The verifier stays in research while the shipped parser continues to handle spending questions.
@@ -93,5 +99,6 @@ Run from the repository root with Swift 6, system SQLite and zlib headers, and P
     python3 -BS Scripts/evaluate-retrieval-intent.py
     python3 -BS Scripts/evaluate-retrieval-intent.py --locked
     bash Scripts/check-conversation.sh --full
+    bash Scripts/query-joint.sh check
 
 Use EVERMIND_RETRIEVAL_DETAILS=1 for per-turn mismatches on regression sets. Preserve the final set for comparison. A green test indicates that safety checks and regression floors passed. It does not certify production accuracy. The SwiftUI walkthroughs in [PurchaseFlowTests](../EvermindUITests/PurchaseFlowTests.swift) require Xcode and an iPhone Simulator.
