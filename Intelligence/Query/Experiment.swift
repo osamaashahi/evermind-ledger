@@ -15,6 +15,20 @@ enum Experiment {
         let args = Array(CommandLine.arguments.dropFirst())
         let weights = args.count > 1 ? args[1] : "\(root)/weights.json"
         switch args.first {
+        case "q3-compare":
+            let path = args.count > 1 ? args[1] : "\(root)/Q3/weights.json"
+            let model = try QueryModel.load("\(root)/weights.json")
+            let verifier = try Verifier.load("\(root)/Q2/weights.json")
+            let joint = try JointQuery(path)
+            let sets = Corpus.benchmarks + [.Independent, .Novel, .Public]
+            try await Replay.run(model, sets: sets, destination: "\(JointQuery.path)/results.tsv",
+                                 verifier: verifier, joint: joint)
+            try verifier.audit(model, sets: sets, path: JointQuery.path, file: "previous-coverage")
+            try verifier.audit(model, sets: sets, path: JointQuery.path, joint: joint)
+        case "q3-fit", "q3-validate":
+            let path = args.count > 1 ? args[1] : "\(JointQuery.path)/weights.json"
+            if args.first == "q3-fit" { try JointQuery.fit(to: path) }
+            try JointQuery(path).validate()
         case "q2-fit", "q2-validate":
             let model = try QueryModel.load("\(root)/weights.json")
             let destination = args.count > 1 ? args[1] : "\(CrossFit.path)/weights.json"

@@ -4,7 +4,7 @@ import Foundation
 /// Score whole programs with a conditional log-linear model. A term can
 /// support multiple programs through a shared operation or edit. Normalize
 /// once over the legal programs, including clarification.
-private extension Program {
+extension Program {
     var factors: [String] {
         let op = frame.op.rawValue
         var result = ["metric." + op]
@@ -41,6 +41,8 @@ private struct Example {
     let choices: [[Int]]
     let correct: Int
     let importance: Double
+    /// Index of the clarification choice for the auxiliary verification loss.
+    let refusal: Int?
 }
 
 /// Fixed PRNG and stable string ordering keep the offline fit reproducible.
@@ -62,13 +64,13 @@ struct QueryModel: Codable {
     private let weights: [Double]
     private static let scale = 100_000.0
 
-    static func load(_ path: String) throws -> Self {
+    static func load(_ path: String, expected: Int = version) throws -> Self {
         let m = try JSONDecoder().decode(Self.self, from: Data(contentsOf: URL(fileURLWithPath: path)))
-        guard m.format == Self.version, !m.features.isEmpty, !m.factors.isEmpty,
+        guard m.format == expected, !m.features.isEmpty, !m.factors.isEmpty,
               Set(m.features.values) == Set(0..<m.features.count),
               Set(m.factors.values) == Set(0..<m.factors.count),
               m.weights.count == m.features.count * m.factors.count, m.weights.allSatisfy(\.isFinite)
-        else { throw LabError.invalid("Unsupported or corrupt Q1 weights") }
+        else { throw LabError.invalid("Unsupported or corrupt query weights") }
         return m
     }
 
@@ -78,7 +80,7 @@ struct QueryModel: Codable {
         try encoder.encode(self).write(to: URL(fileURLWithPath: path), options: .atomic)
     }
 
-    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int) -> Self {
+    static func fit(_ dialogues: [[Turn]], lexicon: Lexicon, epochs: Int, joint: Bool = false) -> Self {
         var featureMap = [String: Int](), roles = [String: Int]()
         var samples = [Example]()
         var missed = 0
@@ -95,8 +97,9 @@ struct QueryModel: Codable {
                 // Supervision includes the previous gold frame only in the
                 // fit split. Replay always advances using the model's output.
                 defer { history.append(turn.answer) }
-                let e = Evidence(input: turn.input, lexicon: lexicon, history: history, reference: nil)
-                let options = e.programs()
+                let space = joint ? JointSpace(turn.input, history: history, lexicon: lexicon) : nil
+                let e = space?.evidence ?? Evidence(input: turn.input, lexicon: lexicon, history: history, reference: nil)
+                let options = space?.programs ?? e.programs()
                 guard let gold = options.firstIndex(where: { $0.frame == turn.answer }) else {
                     if ProcessInfo.processInfo.environment["QUERY_DETAILS"] == "1" {
                         print("unreachable \(turn.input.text) [\(turn.answer)]")
@@ -104,11 +107,16 @@ struct QueryModel: Codable {
                     missed += 1
                     continue
                 }
-                let x = e.attributes().map { index($0, in: &featureMap) }
-                let choices = options.map { p in p.factors.map { index($0, in: &roles) } }
+                let x = (space?.attributes ?? e.attributes()).map { index($0, in: &featureMap) }
+                let choices = options.map { p in
+                    (space?.factors(for: p) ?? p.factors).map { index($0, in: &roles) }
+                }
                 // Reduce the relative influence of repeated synthetic stems.
-                let importance = turn.group.hasPrefix("aug") ? 1.0 : 2.4
-                samples.append(Example(x: x, choices: choices, correct: gold, importance: importance))
+                let generated = turn.group.hasPrefix("aug") ||
+                    (joint && ["bx", "ref", "x3"].contains(where: turn.group.hasPrefix))
+                let importance = generated ? 1.0 : 2.4
+                samples.append(Example(x: x, choices: choices, correct: gold, importance: importance,
+                                       refusal: joint ? options.firstIndex { $0.frame == .clarify } : nil))
             }
         }
         precondition(!samples.isEmpty)
@@ -131,8 +139,20 @@ struct QueryModel: Codable {
                 let total = expScores.reduce(0, +)
                 loss += log(total) + peak - s[sample.correct]
                 var gradient = [Double](repeating: 0, count: width)
+                // Joint Q3 maximizes the likelihood of the complete program
+                // and of the correct action (answer vs clarify). For supported
+                // turns the latter marginalizes over all executable frames.
+                let action = sample.refusal.map { k in
+                    if k == sample.correct { return expScores[k] }
+                    return s.indices.reduce(0.0) { $0 + ($1 == k ? 0 : expScores[$1]) }
+                }
                 for j in s.indices {
-                    let residual = (j == sample.correct ? 1.0 : 0.0) - expScores[j] / total
+                    let p = expScores[j] / total
+                    var residual = (j == sample.correct ? 1.0 : 0.0) - p
+                    if let k = sample.refusal, let action, action > 0 {
+                        let same = (j == k) == (sample.correct == k)
+                        residual += 0.65 * ((same ? expScores[j] / action : 0) - p)
+                    }
                     for r in sample.choices[j] { gradient[r] += residual }
                 }
                 // AdaGrad on the joint log likelihood with explicit L2 decay.
@@ -156,7 +176,7 @@ struct QueryModel: Codable {
         }
         let final = average.map { ($0 * Self.scale / Double(count)).rounded() / Self.scale }
         print("fit=\(samples.count) unreachable=\(missed) features=\(featureMap.count) factors=\(width)")
-        return Self(format: Self.version, features: featureMap, factors: roles, weights: final)
+        return Self(format: joint ? 3 : Self.version, features: featureMap, factors: roles, weights: final)
     }
 
     private static func factorLogits(_ x: [Int], _ weights: [Double], _ width: Int) -> [Double] {
@@ -169,11 +189,21 @@ struct QueryModel: Codable {
     }
 
     func rank(_ e: Evidence) -> Ranking {
-        let options = e.programs()
-        let x = e.attributes().compactMap { features[$0] }
+        precondition(format == Self.version)
+        return rank(e.programs(), e.attributes(), factorsFor: { $0.factors })
+    }
+
+    func rank(_ space: JointSpace) -> Ranking {
+        precondition(format == 3)
+        return rank(space.programs, space.attributes, factorsFor: space.factors)
+    }
+
+    private func rank(_ options: [Program], _ attributes: [String],
+                      factorsFor: (Program) -> [String]) -> Ranking {
+        let x = attributes.compactMap { features[$0] }
         let logits = Self.factorLogits(x, weights, factors.count)
         let scores = options.map { choice in
-            choice.factors.reduce(0.0) { value, key in
+            factorsFor(choice).reduce(0.0) { value, key in
                 guard let i = factors[key] else { return value }
                 return value + logits[i]
             }

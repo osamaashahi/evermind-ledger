@@ -2,7 +2,7 @@ import Foundation
 @testable import QueryLedger
 
 enum Variant: String, CaseIterable {
-    case current, learned, hybrid, verified
+    case current, learned, hybrid, verified, joint
     static let original: [Variant] = [.current, .learned, .hybrid]
 }
 
@@ -15,7 +15,11 @@ func parse(_ input: ChatInput, history: History, known: Set<String>) -> Frame? {
 extension QueryModel {
     /// This is a question-only experiment. There is no entry or write action.
     func predict(_ input: ChatInput, history: History, lexicon: Lexicon, variant: Variant,
-                 verifier: Verifier? = nil) -> Frame? {
+                 verifier: Verifier? = nil, joint: JointQuery? = nil) -> Frame? {
+        if variant == .joint {
+            guard let joint else { preconditionFailure("Q3 weights required") }
+            return joint.predict(input, history: history, lexicon: lexicon)
+        }
         if variant == .verified {
             guard let verifier else { preconditionFailure("Q2 weights required") }
             return verifier.decide(VerificationCase(input, history: history, lexicon: lexicon, model: self))

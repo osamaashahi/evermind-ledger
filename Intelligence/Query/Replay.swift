@@ -14,12 +14,15 @@ private extension LedgerStore {
 }
 
 enum Replay {
-    static func run(_ model: QueryModel, sets: [Corpus], destination: String, verifier: Verifier? = nil) async throws {
+    static func run(_ model: QueryModel, sets: [Corpus], destination: String,
+                    verifier: Verifier? = nil, joint: JointQuery? = nil) async throws {
+        let variants = Variant.original + (verifier == nil ? [] : [.verified]) + (joint == nil ? [] : [.joint])
         var rows = ["corpus\tvariant\t" + Metrics.header]
         var diagnostics = ["corpus\tvariant\tdialogue\tposition\texpected\tpredicted\texact\titems\tdates"]
         for set in sets {
-            let results = try await measure(set, using: model, verifier: verifier, diagnostics: &diagnostics)
-            for variant in verifier == nil ? Variant.original : Variant.allCases {
+            let results = try await measure(set, using: model, verifier: verifier, joint: joint,
+                                            variants: variants, diagnostics: &diagnostics)
+            for variant in variants {
                 guard let score = results[variant] else { throw LabError.invalid("Missing variant") }
                 let row = "\(set.rawValue)\t\(variant.rawValue)\t" + score.row
                 print(row)
@@ -32,7 +35,7 @@ enum Replay {
     }
 
     private static func measure(_ set: Corpus, using model: QueryModel, verifier: Verifier?,
-                                diagnostics: inout [String]) async throws -> [Variant: Metrics] {
+                                joint: JointQuery?, variants: [Variant], diagnostics: inout [String]) async throws -> [Variant: Metrics] {
         let groups = try set.read()
         let fm = FileManager.default
         let folder = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -44,11 +47,12 @@ enum Replay {
         var results = [Variant: Metrics]()
         for (index, turns) in groups.enumerated() {
             var baseline = [Frame?]()
-            for variant in verifier == nil ? Variant.original : Variant.allCases {
+            for variant in variants {
                 let copy = folder.appendingPathComponent("\(index)-\(variant.rawValue).sqlite")
                 try fm.copyItem(at: original, to: copy)
                 let answers = try await predict(turns.map(\.input), at: copy, using: model,
-                                                variant: variant, verifier: verifier, lexicon: lexicon, purchases: purchases)
+                                                variant: variant, verifier: verifier, joint: joint,
+                                                lexicon: lexicon, purchases: purchases)
                 if variant == .current { baseline = answers }
                 guard baseline.count == turns.count, answers.count == turns.count else {
                     throw LabError.invalid("Incomplete dialogue")
@@ -71,7 +75,7 @@ enum Replay {
     }
 
     private static func predict(_ turns: [ChatInput], at file: URL, using model: QueryModel,
-                                variant: Variant, verifier: Verifier?, lexicon: Lexicon,
+                                variant: Variant, verifier: Verifier?, joint: JointQuery?, lexicon: Lexicon,
                                 purchases: [Purchase]) async throws -> [Frame?] {
         let store = try LedgerStore(url: file)
         let chat = try await store.newChat().activeChatID
@@ -85,7 +89,8 @@ enum Replay {
             if variant == .current {
                 state = try await store.send(input, suggest: true)
             } else {
-                let frame = model.predict(input, history: history, lexicon: lexicon, variant: variant, verifier: verifier)
+                let frame = model.predict(input, history: history, lexicon: lexicon, variant: variant,
+                                          verifier: verifier, joint: joint)
                 state = try await store.answerInLab(input, plan: frame ?? .clarify)
             }
             guard let message = state.currentChatMessages.last, message.id == input.id,
