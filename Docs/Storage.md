@@ -124,7 +124,7 @@ A saved answer contains the ledger checkpoint, ordered revision IDs, integer tot
 
 [Conversational retrieval](ConversationalRetrieval.md) uses the existing v6 fields. A query with no serialized operation remains a total. A comparison stores both scopes and two saved answers at one checkpoint. A clarification stores a non-executable marker and no monetary result. A new question may reuse the preceding scope in this chat, and an explicit plural reference can combine two compatible single-item scopes. Capture order limits those reads even when a message is retried. Reopening an old question never runs the language parser again.
 
-The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Future erasure must account for saved answers and their evidence.
+The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Explicit erasure removes dependent answers and preserves unrelated operands.
 
 ### Preferences and money
 
@@ -175,6 +175,6 @@ One Swift actor should own the system SQLite connection and private prepared sta
 
 Use synthetic data until device protection and recovery are verified. Protect the directory and existing files before opening. Create sidecars before writing user data. Verify complete file protection and backup exclusion on the database, WAL and SHM after creation, reopening and recreation. Lock the device during a save, unlock and retry with the same ID. Expect exactly one purchase. A locked store must never appear empty.
 
-Ordinary undo preserves history. Permanent erasure needs a separate design covering shared messages, dependent evidence, derived indexes, sidecars and backup retention. The current triggers prohibit deletion.
+Ordinary undo preserves history. The [journal data controls](JournalData.md) use separate, explicit erasure transactions. Only the local guards needed for the operation are suspended. Their definitions are restored and the schema is checked before commit. Erasing an active expense also removes linked receipts and dependent answers. Whole-journal erasure rotates the ledger identity. See [archive tests](../EvermindTests/JournalArchiveTests.swift).
 
 Run `python3 -B -m unittest discover -s Tests -v` from the repository root for nine native schema tests and 16 prototype cases. Run `swift test` for the native store, retrieval and session tests plus all 16 reference histories through a Swift caller. See [Step 1B checks](Acceptance.md#step-1b-checks) for the distinction between native and reference coverage. Physical file protection still needs device testing. The native suite separately covers stale replies after relaunch.

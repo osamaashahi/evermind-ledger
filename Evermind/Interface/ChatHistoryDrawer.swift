@@ -58,7 +58,7 @@ struct ChatHistoryDrawer: View {
             .padding(.horizontal, 12).padding(.top, 4)
             .frame(width: min(380, area.size.width * 0.88), height: area.size.height, alignment: .top)
             .foregroundStyle(Color.daybookInk)
-            .background(Color.chatCanvas.ignoresSafeArea())
+            .background(Color.conversation.ignoresSafeArea())
             .buttonStyle(.plain)
             .accessibilityAction(.escape, close)
             .simultaneousGesture(DragGesture(minimumDistance: 32).onEnded { drag in
@@ -95,7 +95,7 @@ struct ChatHistoryDrawer: View {
         }
         .padding(.leading, 13).padding(.trailing, 4)
         .frame(minHeight: 44)
-        .background(Color.chatSurface, in: RoundedRectangle(cornerRadius: 9))
+        .background(Color.paper, in: RoundedRectangle(cornerRadius: 9))
         .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(Color.journalLeader).allowsHitTesting(false) }
     }
 
@@ -165,7 +165,7 @@ struct ChatHistoryDrawer: View {
             }
             .accessibilityLabel("Options for \(chat.title)")
         }
-        .background(active ? Color.chatSurface : Color.clear, in: RoundedRectangle(cornerRadius: 9))
+        .background(active ? Color.paper : Color.clear, in: RoundedRectangle(cornerRadius: 9))
         .overlay {
             RoundedRectangle(cornerRadius: 9)
                 .strokeBorder(active ? Color.journalAccent.opacity(0.5) : Color.clear)

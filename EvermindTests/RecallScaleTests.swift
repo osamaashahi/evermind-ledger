@@ -92,7 +92,15 @@ final class RecallScaleTests: XCTestCase {
             let draft = try XCTUnwrap(trail.first?.draft)
             XCTAssertEqual(try draft.minorUnits(in: purchase.currency), purchase.amountMinor)
         }
+        // Reuse the same fixture to cover the bulk source checks on restore.
+        let backup = try await store.archive()
         await store.close()
+        let other = try LedgerStore(url: folder.appendingPathComponent("restored.sqlite"))
+        let restored = try await other.restoreArchive(backup)
+        XCTAssertEqual(restored.purchases.count, 10_000)
+        let replay = try await other.spending(query)
+        XCTAssertEqual(replay, report)
+        await other.close()
     }
 }
 #endif

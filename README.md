@@ -8,7 +8,9 @@ The **Sumrise menu → Appearance** picker switches between Dark ink, Warm paper
 
 The pilot runs locally in English. The built-in Swift parser handles shorthand, questions and simple sentences. Evermind V13 can suggest an editable draft for other single-price purchases. No account, network connection or Apple Intelligence is required.
 
-Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Export, permanent erasure and recovery on another device are still pending.
+Use synthetic expenses only. The QA store is excluded from device backups. Undo preserves history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
+
+See the [feature verification report](Docs/Verification.md) for coverage, known errors and remaining device tests.
 
 ## Run on an iPhone or Simulator
 
@@ -60,6 +62,10 @@ Use the separate [osamaashahi/evermind-ledger](https://github.com/osamaashahi/ev
 | [Storage contract](Docs/Storage.md) | SQL calls, transaction boundaries, evidence, corrections and integration risks |
 
 Step 1A verifies manual storage on iPhone. Step 1B verifies exact reads. Step 1C brings those pieces together in the first conversational workflow. Shorthand like “Atta 1400, Matcha 650” should work without a model or a preloaded grocery list. Free-form interpretation has its own evaluation.
+
+## Model training and next steps
+
+[Model handoff](Docs/ModelHandoff.md) covers the on-device V13 draft pipeline, Q4 baseline, Q5 experiment, evaluation limits and how to resume training.
 
 ## Evaluate conversation accuracy
 

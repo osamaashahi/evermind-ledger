@@ -146,6 +146,7 @@ struct DaybookExpenseSheet: View {
     @State private var datePicker = false
     @State private var route: Route?
     @State private var undo = false
+    @State private var erasing = false
     @FocusState private var focus: EntryField?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var size
@@ -216,6 +217,21 @@ struct DaybookExpenseSheet: View {
         .confirmationDialog("Undo this expense?", isPresented: $undo, titleVisibility: .visible) {
             Button("Undo expense", role: .destructive) { commit(removing: true) }
         } message: { Text("This removes the expense from spending and keeps its history.") }
+        .alert("Permanently erase this expense?", isPresented: $erasing, presenting: purchase) { item in
+            Button("Cancel", role: .cancel) {}
+            Button("Erase permanently", role: .destructive) {
+                saving = true
+                let session = ledger.generation
+                Task {
+                    defer { saving = false }
+                    guard session == ledger.generation else { return }
+                    do { try await ledger.replaceJournal(.erasePurchase(item)) }
+                    catch { failure = error.localizedDescription }
+                }
+            }
+        } message: { item in
+            Text("Erase \(item.item) · \(item.price), all its edits, its original message text and saved questions about this item or its totals. Other items on the same message stay in your journal. Unsent drafts will clear. Exported files are unaffected.")
+        }
         .sheet(item: $route, onDismiss: {
             if let purchase, ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
             if savingCurrency { dismiss() }
@@ -335,6 +351,9 @@ struct DaybookExpenseSheet: View {
         Button("Undo expense", role: .destructive) { focus = nil; undo = true }
             .font(.subheadline.weight(.medium)).frame(minHeight: 44)
             .accessibilityIdentifier("undoExpense")
+        Button("Erase permanently…", role: .destructive) { focus = nil; erasing = true }
+            .font(.footnote).frame(minHeight: 44)
+            .accessibilityIdentifier("eraseExpense")
     }
 
     private func commit() { commit(removing: false) }

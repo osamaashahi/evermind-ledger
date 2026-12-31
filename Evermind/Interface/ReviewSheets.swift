@@ -191,6 +191,8 @@ struct AboutSheet: View {
                         LabeledContent("Currency", value: "Choose after first entry")
                     }
                     LabeledContent("Storage", value: "This iPhone")
+                    NavigationLink("Journal data") { JournalDataView(ledger: ledger) }
+                        .accessibilityIdentifier("journalData")
                 } header: {
                     Text("Your ledger").ledgerSectionLabel()
                 }

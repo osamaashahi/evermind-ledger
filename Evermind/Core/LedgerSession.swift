@@ -14,7 +14,7 @@ final class LedgerSession {
     private(set) var unavailable: String?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
-    private var generation = 0
+    private(set) var generation = 0
     @ObservationIgnored private let evaluationInterpreter: (any ExpenseInterpreter)?
     @ObservationIgnored private let suggestionModel: (any SuggestionModel)?
     @ObservationIgnored private let timeout: Duration
@@ -55,13 +55,17 @@ final class LedgerSession {
         }
     }
 
-    func lock() {
+    private func invalidateJournal() {
         generation += 1
+        isBusy = false
         for tasks in attempts.values { tasks.forEach { $0.cancel() } }
         attempts.removeAll()
         backgroundFailure = nil
+    }
+
+    func lock() {
+        invalidateJournal()
         snapshot = nil
-        isBusy = false
         unavailable = "Unlock your iPhone to open your ledger."
         let old = store
         store = nil
@@ -191,6 +195,37 @@ final class LedgerSession {
             guard !Task.isCancelled else { return }
             backgroundFailure = error.localizedDescription
         }
+    }
+
+    #if canImport(CryptoKit)
+    func backup() async throws -> JournalBackup {
+        try await read { try await $0.backup() }
+    }
+    #endif
+
+    // The caller must explicitly request erase. A failed restore can never
+    // fall back to replacing existing data.
+    enum JournalChange {
+        case restore(Data)
+        case erase
+        case erasePurchase(Purchase)
+    }
+
+    func replaceJournal(_ change: JournalChange) async throws {
+        guard let store, !isBusy else { throw LedgerError.unavailable }
+        let token = generation
+        isBusy = true
+        defer { if generation == token { isBusy = false } }
+        let result: (snapshot: LedgerSnapshot, cleaned: Bool)
+        switch change {
+        case .restore(let data): result = (try await store.restoreArchive(data), true)
+        case .erasePurchase(let purchase): result = try await store.erasePurchase(purchase)
+        case .erase: result = try await store.eraseJournal()
+        }
+        guard generation == token else { throw LedgerError.unavailable }
+        invalidateJournal()
+        snapshot = result.snapshot
+        if !result.cleaned { backgroundFailure = JournalFileError.checkpoint.localizedDescription }
     }
 
     func spending(_ query: SpendingQuery) async throws -> SpendingReport {

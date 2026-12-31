@@ -19,13 +19,24 @@ enum LedgerError: LocalizedError {
     }
 }
 
-enum SQLValue {
+enum SQLValue: Codable, Sendable {
     case text(String), integer(Int64), null
 }
 
 // Statements and their columns live only inside a synchronous operation on the store actor.
 struct SQLRow {
     fileprivate let statement: OpaquePointer
+
+    func archiveValues() throws -> [SQLValue] {
+        try (0..<sqlite3_column_count(statement)).map { index in
+            switch sqlite3_column_type(statement, index) {
+            case SQLITE_INTEGER: return .integer(try integer(index))
+            case SQLITE_TEXT: return .text(try text(index))
+            case SQLITE_NULL: return .null
+            default: throw LedgerError.damaged
+            }
+        }
+    }
 
     func integer(_ index: Int32) throws -> Int64 {
         guard sqlite3_column_type(statement, index) == SQLITE_INTEGER else { throw LedgerError.damaged }

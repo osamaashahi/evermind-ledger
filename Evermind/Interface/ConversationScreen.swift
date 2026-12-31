@@ -59,19 +59,6 @@ struct ConversationScreen: View {
                     page = .day
                 }
                 announceChanges(from: previous, to: current)
-            } else if current == nil {
-                page = .day
-                selectedDay = nil
-                notice = nil
-                typing = false
-                exampleAfterDismiss = nil
-                composers = ChatComposers()
-                historyOpen = false
-                revealPending = nil
-                awaitingAnswer = nil
-                sheet = nil
-                undoTarget = nil
-                pendingChoice = false
             }
         }
         .onChange(of: phase) { _, value in
@@ -191,7 +178,7 @@ struct ConversationScreen: View {
                              focus: $typing, submit: { send(input) }, manual: { present(.manual) },
                              ask: { present(.ask) })
             }
-            .background(Color.chatCanvas.ignoresSafeArea())
+            .background(Color.conversation.ignoresSafeArea())
         }
     }
 
@@ -309,13 +296,11 @@ struct ConversationScreen: View {
     }
 
     private var todayFilter: SpendingFilter {
-        var filter = SpendingFilter(today: page == .day ? (selectedDay ?? today) : today)
-        filter.period = .day
-        return filter
+        SpendingFilter(journalDay: page == .day ? (selectedDay ?? today) : today, today: today)
     }
 
     private func fill(_ example: String) {
-        guard text.isEmpty, !sending, let id = ledger.snapshot?.activeChatID else { return }
+        guard text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !sending, let id = ledger.snapshot?.activeChatID else { return }
         composers.update(example, in: id)
         typing = true
     }
@@ -330,7 +315,7 @@ struct ConversationScreen: View {
             }
         } else if let remote = snapshot.messages.first(where: { $0.pendingCount(in: drafts) > 0 }) {
             switchChat(.selectChat(remote.input.chatID), pending: remote.id)
-        } else { openLedger() }
+        } else { page = .pending }
     }
 
     private func openLedger() {

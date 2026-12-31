@@ -92,7 +92,7 @@ extension View {
         return self
             .padding(.horizontal, 15)
             .padding(.vertical, 14)
-            .background(Color.chatSurface, in: shape)
+            .background(Color.paper, in: shape)
             .overlay { shape.strokeBorder(Color.journalRule).allowsHitTesting(false) }
     }
 }

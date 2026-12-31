@@ -35,7 +35,7 @@ struct ConversationHeader: View {
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
         .foregroundStyle(Color.daybookInk)
-        .background(Color.chatCanvas)
+        .background(Color.conversation)
         .overlay(alignment: .bottom) { Rectangle().fill(Color.journalRule).frame(height: 1) }
     }
 

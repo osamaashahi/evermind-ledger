@@ -81,6 +81,35 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["applyEdit"])
     }
 
+    func testJournalDataAndErasureGuards() {
+        start()
+        enter("Tea", "5")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 5.00")
+        tap(app.buttons["dayPurchase-Tea"])
+        tap(app.buttons["eraseExpense"])
+        tap(app.alerts.buttons["Cancel"])
+        tap(app.buttons["Close"])
+        checkTotal("USD 5.00")
+        openMenuItem("settings", label: "Currency and settings")
+        tap(app.buttons["journalData"])
+        XCTAssertTrue(app.buttons["exportCSV"].waitForExistence(timeout: 15))
+        tap(app.buttons["createBackup"])
+        XCTAssertTrue(app.staticTexts["backupKey"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["Save encrypted backup"].isEnabled)
+        app.terminate()
+        launch()
+        checkTotal("USD 5.00")
+        tap(app.buttons["dayPurchase-Tea"])
+        tap(app.buttons["eraseExpense"])
+        tap(app.alerts.buttons["Erase permanently"])
+        checkTotal("USD 0.00")
+        app.terminate()
+        launch()
+        checkTotal("USD 0.00")
+        XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
+    }
+
     func testCurrencyRecoveryEditAndUndo() {
         start()
         checkTotal("0")

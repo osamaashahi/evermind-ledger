@@ -64,6 +64,9 @@ struct SpendingSheet: View {
                 SourceSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            if filter.period == .day { filter.day = PurchaseDay.key(.now) }
+        }
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
     }
@@ -186,7 +189,7 @@ private struct ItemPicker: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Apply") {
-                        filter = draft
+                        filter.selection = draft.selection
                         dismiss()
                     }
                     .disabled(draft.selection == .named([]) || !term.isEmpty)

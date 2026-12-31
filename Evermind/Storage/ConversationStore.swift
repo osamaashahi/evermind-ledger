@@ -62,10 +62,14 @@ extension LedgerStore {
     /// replacement. Display it for an explicit retry rather than silently posting.
     func recoverConversation() throws -> LedgerSnapshot {
         try database.transaction {
-            try database.execute("UPDATE chat_messages SET state='review', attempt=NULL WHERE state='processing'", [])
-            try database.execute("UPDATE chat_messages SET suggestion_attempt=NULL WHERE suggestion_attempt IS NOT NULL", [])
+            try recoverAttempts()
             return try readSnapshot()
         }
+    }
+
+    func recoverAttempts() throws {
+        try database.execute("UPDATE chat_messages SET state='review', attempt=NULL WHERE state='processing'", [])
+        try database.execute("UPDATE chat_messages SET suggestion_attempt=NULL WHERE suggestion_attempt IS NOT NULL", [])
     }
 
     /// The two immediate predecessors in capture order, even on a delayed retry.

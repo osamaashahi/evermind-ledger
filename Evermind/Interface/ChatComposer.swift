@@ -55,7 +55,7 @@ struct ChatComposer: View {
             }
             .padding(.leading, 3).padding(.trailing, 7).padding(.vertical, 3)
             .background {
-                shape.fill(Color.chatSurface).shadow(color: .black.opacity(0.12), radius: 12, y: 5)
+                shape.fill(Color.paper).shadow(color: .black.opacity(0.12), radius: 12, y: 5)
             }
             .overlay { shape.strokeBorder(focus.wrappedValue ? Color.accentColor : Color.journalRule).allowsHitTesting(false) }
 
@@ -93,7 +93,7 @@ struct ChatComposer: View {
         .disabled(sending)
         .padding(.horizontal, 14)
         .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)
-        .background(Color.chatCanvas)
+        .background(Color.conversation)
     }
 
     /// A follow-up may omit both the item and the dates. Show the actual

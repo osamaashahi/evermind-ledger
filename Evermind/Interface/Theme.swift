@@ -18,7 +18,6 @@ extension Color {
 
     static let conversation = journalColor(paper: 0xEDE4D3, ink: 0x181E1B)
     static let paper = journalColor(paper: 0xF4ECDC, ink: 0x202823)
-    static let journalRaised = journalColor(paper: 0xF7F1E3, ink: 0x242E28)
     static let journalPale = journalColor(paper: 0xE4D9C3, ink: 0x2A342E)
     static let daybookInk = journalColor(paper: 0x1F2A22, ink: 0xEDE4D3)
     static let journalBody = journalColor(paper: 0x343F37, ink: 0xC8C3B8)
@@ -34,8 +33,6 @@ extension Color {
     static let journalPendingBorder = journalColor(paper: 0x8A6D2A, ink: 0xC9A452).opacity(0.46)
     static let journalAction = Color.daybookInk
     static let journalOnAction = journalColor(paper: 0xF4ECDC, ink: 0x181E1B)
-    static let chatCanvas = Color.conversation
-    static let chatSurface = Color.paper
 }
 
 enum DaybookAppearance: String, CaseIterable, Identifiable {

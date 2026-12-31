@@ -14,7 +14,7 @@ On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream r
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
-**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Export, permanent erasure and recovery on another device are still pending. The English parser and optional expense suggestions run locally. Verify the preview, especially item names and dates, and check the purchases behind an answer.
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Verify the preview, especially item names and dates, and check the purchases behind an answer.
 
 ## Try a first day
 

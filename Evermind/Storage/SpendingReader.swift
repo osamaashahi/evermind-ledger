@@ -64,7 +64,7 @@ extension LedgerStore {
     /// into each reply. Open prices and coverage cannot be recovered later
     /// from a revision number alone.
     private struct SavedAnswer: Codable {
-        let checkpoint: SpendingCheckpoint
+        var checkpoint: SpendingCheckpoint
         let revisions: [Int64]
         let totals: [LedgerCurrency: Int64]
         let pendingIDs: [UUID]
@@ -88,6 +88,67 @@ extension LedgerStore {
         case comparison(SavedAnswer, SavedAnswer)
         case clarification
         case overflow
+    }
+
+    /// A saved answer must never silently change its total. Drop answers that
+    /// used the erased data. An unrelated answer can point to the preceding
+    /// surviving checkpoint without changing any of its operands.
+    func removeRelatedAnswers(revisions: Set<Int64>, operations: Set<UUID>, names: Set<String>) throws {
+        let decoder = JSONDecoder()
+        let questions = try database.rows("""
+            SELECT id,query,answer FROM chat_messages WHERE state='question'
+            """) { try ($0.id(0), $0.text(1), $0.optionalText(2)) }
+
+        func mentions(_ label: String) -> Bool {
+            let key = ItemName.key(label)
+            return names.contains(key) || names.contains { name in
+                guard key.hasSuffix(" " + name) else { return false }
+                return LedgerQuantity.parse(String(key.dropLast(name.count + 1))) != nil
+            }
+        }
+        func affected(_ value: SavedAnswer) -> Bool {
+            !revisions.isDisjoint(with: value.revisions) || !operations.isDisjoint(with: value.pendingIDs)
+                || value.priceCards.contains(where: mentions) || value.missing.contains(where: mentions)
+        }
+        func adjusted(_ saved: SavedAnswer) throws -> SavedAnswer {
+            var updated = saved
+            let old = saved.checkpoint
+            guard revisions.contains(old.revision) else { return saved }
+            let previous = try database.rows("""
+                SELECT seq, operation_id FROM revisions WHERE seq < ? ORDER BY seq DESC LIMIT 1
+                """, [.integer(old.revision)]) { try ($0.integer(0), $0.id(1)) }.first
+            updated.checkpoint = SpendingCheckpoint(storeToken: old.storeToken,
+                                                  revision: previous?.0 ?? 0, operationID: previous?.1)
+            return updated
+        }
+
+        for (id, question, body) in questions {
+            let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
+            let labels = (query.namedItems ?? []) + (query.against?.query.namedItems ?? [])
+            var remove = labels.contains { names.contains(ItemName.key($0)) }
+            var replacement: Answer?
+            if let body, !remove {
+                switch try decoder.decode(Answer.self, from: Data(body.utf8)) {
+                case .saved(let value):
+                    remove = affected(value)
+                    if !remove, revisions.contains(value.checkpoint.revision) {
+                        replacement = .saved(try adjusted(value))
+                    }
+                case .comparison(let left, let right):
+                    remove = affected(left) || affected(right)
+                    if !remove, revisions.contains(left.checkpoint.revision) {
+                        replacement = .comparison(try adjusted(left), try adjusted(right))
+                    }
+                case .overflow, .clarification: break
+                }
+            }
+            if remove {
+                try database.execute("DELETE FROM chat_messages WHERE id=?", [.id(id)])
+            } else if let replacement {
+                try database.execute("UPDATE chat_messages SET answer=? WHERE id=?", [try Self.json(replacement), .id(id)])
+                _ = try readAnswer(for: id)
+            }
+        }
     }
 
     func saveAnswer(to id: UUID, query: SpendingQuery) throws {
@@ -115,32 +176,34 @@ extension LedgerStore {
     /// Older builds stored only the question. Never present a new calculation
     /// as the answer that was shown in that chat.
     func answer(for messageID: UUID) throws -> SpendingReport? {
-        try database.transaction(write: false) {
-            let rows = try database.rows("""
-                SELECT query, coalesce(answer,'') FROM chat_messages WHERE id=? AND state='question'
-                """, [.id(messageID)]) { try ($0.text(0), $0.text(1)) }
-            guard let (question, body) = rows.first else { throw LedgerError.conflict }
-            guard !body.isEmpty else { return nil }
-            let decoder = JSONDecoder()
-            let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
-            let answer = try decoder.decode(Answer.self, from: Data(body.utf8))
-            switch answer {
-            case .overflow: throw SpendingError.overflow
-            case .clarification:
-                guard query == .clarification else { throw LedgerError.damaged }
-                return nil
-            case .saved(let saved):
-                guard query.against == nil, query.metric != .compare, query.metric != .clarify else {
-                    throw LedgerError.damaged
-                }
-                return try restore(saved, for: query)
-            case .comparison(let first, let second):
-                guard query.metric == .compare, let other = query.against, first.checkpoint == second.checkpoint
-                else { throw LedgerError.damaged }
-                var result = try restore(first, for: query)
-                result.reference = .report(try restore(second, for: other.query))
-                return result
+        try database.transaction(write: false) { try readAnswer(for: messageID) }
+    }
+
+    func readAnswer(for messageID: UUID) throws -> SpendingReport? {
+        let rows = try database.rows("""
+            SELECT query, coalesce(answer,'') FROM chat_messages WHERE id=? AND state='question'
+            """, [.id(messageID)]) { try ($0.text(0), $0.text(1)) }
+        guard let (question, body) = rows.first else { throw LedgerError.conflict }
+        guard !body.isEmpty else { return nil }
+        let decoder = JSONDecoder()
+        let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
+        let answer = try decoder.decode(Answer.self, from: Data(body.utf8))
+        switch answer {
+        case .overflow: throw SpendingError.overflow
+        case .clarification:
+            guard query == .clarification else { throw LedgerError.damaged }
+            return nil
+        case .saved(let saved):
+            guard query.against == nil, query.metric != .compare, query.metric != .clarify else {
+                throw LedgerError.damaged
             }
+            return try restore(saved, for: query)
+        case .comparison(let first, let second):
+            guard query.metric == .compare, let other = query.against, first.checkpoint == second.checkpoint
+            else { throw LedgerError.damaged }
+            var result = try restore(first, for: query)
+            result.reference = .report(try restore(second, for: other.query))
+            return result
         }
     }
 
@@ -170,17 +233,24 @@ extension LedgerStore {
 
     // A successor outside the selected dates or with a different label still
     // supersedes the old purchase. Only a typed .all binds NULL for names.
+    // Match the price book even when a missing price was supplied later
+    // or the original price was corrected during currency selection.
     private static let matchedPurchases = """
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
                r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit
         FROM revisions r JOIN lines l ON l.revision = r.seq
         JOIN receipts origin ON origin.operation_id = r.payment_id
+        JOIN revisions initial ON initial.operation_id = r.payment_id
+        LEFT JOIN receipts prior ON prior.operation_id = json_extract(origin.draft, '$.priorDraftID')
+        LEFT JOIN chat_parts part ON part.operation_id = r.payment_id
+        LEFT JOIN chat_messages m ON m.id = part.message_id
         WHERE r.seq <= ?1
           AND NOT EXISTS (SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?1)
           AND (?2 IS NULL OR r.paid_day >= ?2)
           AND (?3 IS NULL OR r.paid_day < ?3)
           AND (?4 IS NULL OR l.item_key IN (SELECT value FROM json_each(?4)))
-        ORDER BY r.paid_day DESC, origin.rowid DESC
+        ORDER BY r.paid_day DESC, coalesce(m.received_ms, prior.received_ms, origin.received_ms) DESC,
+                 initial.seq DESC
         """
 
     private func checkedCheckpoint(_ cutoff: SpendingCheckpoint?) throws -> SpendingCheckpoint {
@@ -258,51 +328,68 @@ extension LedgerStore {
     /// Start at the exact cited revision. Later changes must never replace
     /// its evidence, even if the same payment is renamed, moved or voided.
     func source(for purchase: Purchase) throws -> [PurchaseSource] {
-        try database.transaction(write: false) {
-            let history = try database.rows("""
-                WITH RECURSIVE chain(seq, replaces) AS (
-                    SELECT seq, replaces FROM revisions WHERE seq = ?1 AND payment_id = ?2
-                    UNION ALL
-                    SELECT p.seq, p.replaces FROM revisions p JOIN chain c ON p.seq = c.replaces
-                )
-                SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor, r.code, r.scale,
-                       r.paid_day, l.quantity_decimal, l.unit, m.operation_id, m.draft, m.received_ms, m.time_zone,
-                       coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,'')
-                FROM chain c
-                JOIN revisions r ON r.seq = c.seq
-                JOIN lines l ON l.revision = r.seq
-                JOIN receipts m ON m.operation_id = r.operation_id
-                LEFT JOIN chat_parts part ON part.operation_id = r.payment_id
-                LEFT JOIN chat_messages msg ON msg.id = part.message_id
-                LEFT JOIN discarded d ON d.operation_id = json_extract(m.draft, '$.priorDraftID')
-                LEFT JOIN receipts prior ON prior.operation_id = d.operation_id
-                ORDER BY r.seq DESC
-                """, [.integer(purchase.revision), .id(purchase.id)]) { row in
-                let revision = try Self.purchase(row)
-                let draft = try Self.decodeSource(row.text(11), id: row.id(10))
-                guard revision.id == purchase.id, revision.lineID == purchase.lineID,
-                      revision.item == draft.item, revision.paidDay == draft.paidDay, revision.quantity == draft.quantity,
-                      try draft.minorUnits(in: revision.currency) == revision.amountMinor
-                else { throw SpendingError.unavailableSource }
-                let prior = try draft.priorDraftID.map { id in
-                    let earlier = try Self.decodeSource(row.text(14), id: id)
-                    guard draft.id == revision.id, earlier.priorDraftID == nil,
-                          draft.item == earlier.item, draft.paidDay == earlier.paidDay, draft.quantity == earlier.quantity,
-                          draft.format == earlier.format, draft.amount != earlier.amount
-                    else { throw SpendingError.unavailableSource }
-                    return earlier
-                }
-                let original = try row.text(15)
-                let reply = try row.text(16)
-                return try PurchaseSource(purchase: revision, draft: draft, priorDraft: prior,
-                                          receivedMS: row.integer(12), timeZone: row.text(13),
-                                          originalText: original.isEmpty ? nil : original,
-                                          replyText: reply.isEmpty ? nil : reply)
-            }
-            guard history.first?.purchase == purchase, history.last?.draft.id == purchase.id
-            else { throw SpendingError.unavailableSource }
-            return history
+        try database.transaction(write: false) { try readSource(for: purchase) }
+    }
+
+    private static let sourceRows = """
+        SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor, r.code, r.scale,
+               r.paid_day, l.quantity_decimal, l.unit, m.operation_id, m.draft, m.received_ms, m.time_zone,
+               coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,'')
+        FROM revisions r
+        JOIN lines l ON l.revision = r.seq
+        JOIN receipts m ON m.operation_id = r.operation_id
+        LEFT JOIN chat_parts part ON part.operation_id = r.payment_id
+        LEFT JOIN chat_messages msg ON msg.id = part.message_id
+        LEFT JOIN discarded d ON d.operation_id = json_extract(m.draft, '$.priorDraftID')
+        LEFT JOIN receipts prior ON prior.operation_id = d.operation_id
+        """
+
+    func readSource(for purchase: Purchase) throws -> [PurchaseSource] {
+        let history = try database.rows("""
+            WITH RECURSIVE chain(seq, replaces) AS (
+                SELECT seq, replaces FROM revisions WHERE seq = ?1 AND payment_id = ?2
+                UNION ALL
+                SELECT p.seq, p.replaces FROM revisions p JOIN chain c ON p.seq = c.replaces
+            )
+            \(Self.sourceRows)
+            WHERE r.seq IN (SELECT seq FROM chain)
+            ORDER BY r.seq DESC
+            """, [.integer(purchase.revision), .id(purchase.id)], read: Self.sourceRow)
+        guard history.first?.purchase == purchase, history.last?.draft.id == purchase.id,
+              history.allSatisfy({ $0.purchase.id == purchase.id && $0.purchase.lineID == purchase.lineID })
+        else { throw SpendingError.unavailableSource }
+        return history
+    }
+
+    /// Schema triggers check revision links on insert. Verify every line,
+    /// including old edits and voided payments, without a recursive lookup
+    /// per active payment or a second in-memory copy of the full history.
+    func verifyArchiveSources() throws {
+        _ = try database.rows(Self.sourceRows) { row -> Void in
+            _ = try Self.sourceRow(row)
         }
+    }
+
+    private static func sourceRow(_ row: SQLRow) throws -> PurchaseSource {
+        let revision = try Self.purchase(row)
+        let draft = try Self.decodeSource(row.text(11), id: row.id(10))
+        guard revision.item == draft.item, revision.paidDay == draft.paidDay, revision.quantity == draft.quantity,
+              try draft.minorUnits(in: revision.currency) == revision.amountMinor
+        else { throw SpendingError.unavailableSource }
+        let prior = try draft.priorDraftID.map { id in
+            let earlier = try Self.decodeSource(row.text(14), id: id)
+            guard draft.id == revision.id, earlier.priorDraftID == nil,
+                  draft.item == earlier.item, draft.paidDay == earlier.paidDay, draft.quantity == earlier.quantity,
+                  draft.format == earlier.format, draft.amount != earlier.amount
+            else { throw SpendingError.unavailableSource }
+            return earlier
+        }
+        let original = try row.text(15)
+        let reply = try row.text(16)
+        return try PurchaseSource(purchase: revision, draft: draft, priorDraft: prior,
+                                  receivedMS: row.integer(12), timeZone: row.text(13),
+                                  originalText: original.isEmpty ? nil : original,
+                                  replyText: reply.isEmpty ? nil : reply)
     }
 
     private static func decodeSource(_ json: String, id: UUID) throws -> PurchaseDraft {

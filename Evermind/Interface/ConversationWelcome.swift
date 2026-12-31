@@ -50,7 +50,7 @@ struct ConversationWelcome: View {
                 .padding(.horizontal, 15)
                 .padding(.vertical, 10)
                 .frame(minHeight: 44)
-                .background(Color.chatSurface, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .background(Color.paper, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 9, style: .continuous)
                         .strokeBorder(Color.journalRule)

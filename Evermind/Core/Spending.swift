@@ -185,6 +185,15 @@ struct SpendingFilter: Equatable {
         last = today
     }
 
+    /// "Today" stays a live shortcut. Earlier journal days use a fixed
+    /// one-day range so opening an old total never labels it as today's.
+    init(journalDay selected: String, today: String) {
+        self.init(today: today)
+        first = selected
+        last = selected
+        period = selected == today ? .day : .range
+    }
+
     /// Chat questions supply all dates or a fixed half-open interval. Never
     /// turn an incomplete interval or an empty named selection into "all".
     init?(question: SpendingQuery) {

@@ -1,5 +1,7 @@
 # Evermind Intelligence
 
+Start with the [Sumrise model handoff](../Docs/ModelHandoff.md) for the deployed V13 suggestion model, Q4 and Q5 research and the remaining work.
+
 [V13 joint purchase and hold model](../Docs/IntentV13.md) · [Refit, compare and review independently](V13/README.md) · [All comparisons](Results/v13_evaluation.json) · [Override and safety analysis](Results/v13_diagnostics.json) · [Pilot decision](../Docs/ConfirmedPilot.md)
 
 [V12 candidate generation and verification](../Docs/IntentV12.md) · [Reproduce V12 and the offline tools](V12/README.md) · [All comparisons](Results/v12_evaluation.json) · [Errors and blinded reviews](Results/v12_diagnostics.json)
@@ -24,7 +26,9 @@
 
 [Compare V2 and the V3 candidates](../Docs/IntentV3.md) or [reproduce V3 offline](V3/README.md). V3 lives in this research directory and the optional offline report.
 
-A CPU-only research experiment. Only the XCTest bundle receives model files. The app, expense interpreter and SQLite write path never load the classifier. The [label rules and selection protocol](../Docs/IntentResearch.md) define what the scores mean. See [corpus provenance](Data/README.md) before adding data.
+## Historical V1 classifier
+
+A CPU-only research experiment. Only the XCTest bundle receives these V1 model files. The app, expense interpreter and SQLite write path never load the classifier. The [label rules and selection protocol](../Docs/IntentResearch.md) define what the scores mean. See [corpus provenance](Data/README.md) before adding data.
 
 From the repo root, use Python 3.11 or newer. No pip packages, model downloads, external inference or access to a personal ledger are needed.
 

@@ -1,0 +1,201 @@
+#if canImport(SQLite3)
+import Foundation
+
+enum JournalFileError: LocalizedError {
+    case notEmpty, invalid, tooLarge, checkpoint
+
+    var errorDescription: String? {
+        switch self {
+        case .notEmpty: return "Restore requires an empty journal. Your current journal is unchanged."
+        case .invalid: return "Check the backup file and recovery key. Use the key created with this file."
+        case .tooLarge: return "This version supports backups up to 32 MB."
+        case .checkpoint: return "Journal entries were removed, but storage cleanup is incomplete. Close and reopen Sumrise before continuing."
+        }
+    }
+}
+
+/// No database files or SQL cross the import boundary. Table names, column
+/// order, triggers and constraints always come from the local application.
+struct JournalArchive: Codable, Sendable {
+    static let maximumSize = 32 * 1024 * 1024
+    static let schema: Int64 = 6
+    static let tables = ["ledger_identity", "currency", "default_currency", "chats",
+                         "chat_selection", "receipts", "discarded", "chat_messages",
+                         "chat_parts", "revisions", "lines", "confirmed_labels"]
+
+    let version: Int64
+    let rows: [String: [[SQLValue]]]
+}
+
+extension LedgerStore {
+    /// pragma_table_info omits the generated chat ID. Preserve insertion
+    /// order for replies, pending drafts and payments recorded the same day.
+    private func columns(_ table: String) throws -> [String] {
+        try database.strings("SELECT name FROM pragma_table_info('\(table)') ORDER BY cid")
+    }
+
+    func archive() throws -> Data {
+        try database.transaction(write: false) {
+            let version = try LedgerSchema.validate(database, latest: JournalArchive.schema)
+            var rows = [String: [[SQLValue]]]()
+            for table in JournalArchive.tables {
+                let names = try columns(table).joined(separator: ",")
+                rows[table] = try database.rows("SELECT \(names) FROM \(table) ORDER BY rowid") {
+                    try $0.archiveValues()
+                }
+            }
+            let result = try JSONEncoder().encode(JournalArchive(version: version, rows: rows))
+            guard result.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
+            return result
+        }
+    }
+
+    // Check persisted history too. A journal containing only dismissed or
+    // undone entries can look empty while still holding valuable evidence.
+    private func requireEmptyJournal() throws {
+        guard try database.integer("""
+            SELECT (SELECT count(*) FROM receipts) + (SELECT count(*) FROM chat_messages)
+                + (SELECT count(*) FROM currency) + (SELECT count(*) FROM confirmed_labels)
+                + (SELECT count(*) FROM chats WHERE title IS NOT NULL OR id != '\(LedgerChat.originalID.uuidString)')
+            """) == 0 else { throw JournalFileError.notEmpty }
+    }
+
+    /// Only the explicitly named local guards are suspended and only inside
+    /// the write transaction. A throw also rolls back the DDL.
+    private func suspending(_ guards: [String], perform: () throws -> Void) throws {
+        var definitions = [String]()
+        for name in guards {
+            guard let sql = try database.strings("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='\(name)'").first
+            else { throw LedgerError.damaged }
+            definitions.append(sql)
+            try database.script("DROP TRIGGER \(name)")
+        }
+        try perform()
+        for sql in definitions { try database.script(sql) }
+    }
+
+    func restoreArchive(_ data: Data) throws -> LedgerSnapshot {
+        guard data.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
+        guard let file = try? JSONDecoder().decode(JournalArchive.self, from: data),
+              file.version == JournalArchive.schema, Set(file.rows.keys) == Set(JournalArchive.tables)
+        else { throw JournalFileError.invalid }
+        return try database.transaction {
+            try requireEmptyJournal()
+            try database.script("PRAGMA defer_foreign_keys = ON")
+            // Historical purchases can have a different currency than today's
+            // default. Questions and their original answers are restored together.
+            try suspending(["keep_identity", "capture_first", "validate_currency"]) {
+                try database.script("DELETE FROM ledger_identity; DELETE FROM chat_selection; DELETE FROM chats;")
+                for table in JournalArchive.tables {
+                    let names = try columns(table)
+                    let placeholders = names.map { _ in "?" }.joined(separator: ",")
+                    let insert = "INSERT INTO \(table)(\(names.joined(separator: ","))) VALUES(\(placeholders))"
+                    for values in file.rows[table] ?? [] {
+                        guard values.count == names.count else { throw JournalFileError.invalid }
+                        try database.execute(insert, values)
+                    }
+                }
+            }
+            try recoverAttempts()
+            _ = try LedgerSchema.validate(database, latest: JournalArchive.schema)
+            let result = try readSnapshot()
+            guard Set(result.purchases.map(\.id)).count == result.purchases.count,
+                  Set(result.messages.map(\.id)).count == result.messages.count,
+                  Set(result.chats.map(\.id)).count == result.chats.count,
+                  result.chats.contains(where: { $0.id == LedgerChat.originalID }),
+                  try database.integer("""
+                    SELECT count(*) FROM chat_parts p JOIN chat_messages m ON m.id=p.message_id
+                    JOIN chat_messages n ON n.id=p.number_message WHERE m.chat_id != n.chat_id
+                    """) == 0 else { throw JournalFileError.invalid }
+            try verifyArchiveSources()
+            for message in result.messages where message.state == .question {
+                do { _ = try readAnswer(for: message.id) }
+                catch SpendingError.overflow { continue } // valid saved overflow response
+            }
+            return result
+        }
+    }
+
+    /// Clear all journal tables as one unit. Rotate the identity so an old
+    /// checkpoint cannot address newly created purchases after a reset.
+    func eraseJournal() throws -> (snapshot: LedgerSnapshot, cleaned: Bool) {
+        let empty = try database.transaction {
+            try database.script("PRAGMA defer_foreign_keys = ON")
+            try suspending(["keep_receipt", "keep_revision", "keep_line", "keep_discard",
+                            "keep_identity", "keep_scale", "keep_default", "keep_message", "keep_part"]) {
+                for name in JournalArchive.tables.reversed() { try database.script("DELETE FROM \(name)") }
+                try database.script("""
+                    INSERT INTO ledger_identity VALUES(1, lower(hex(randomblob(16))));
+                    INSERT INTO chats(id) VALUES('\(LedgerChat.originalID.uuidString)');
+                    INSERT INTO chat_selection VALUES(1,'\(LedgerChat.originalID.uuidString)');
+                    """)
+            }
+            _ = try LedgerSchema.validate(database, latest: JournalArchive.schema)
+            return try readSnapshot()
+        }
+        // secure_delete is enabled at open. Clear WAL history too. Surface a
+        // busy reader without leaving the old snapshot on screen after commit.
+        return (empty, truncateHistory())
+    }
+
+    /// Permanently remove one active purchase, including its superseded
+    /// revisions and pre-currency repair. A sibling can retain its own price
+    /// and quantity, but the original free text cannot safely be split.
+    func erasePurchase(_ purchase: Purchase) throws -> (snapshot: LedgerSnapshot, cleaned: Bool) {
+        let snapshot = try database.transaction {
+            guard try readSnapshot().purchases.contains(purchase) else { throw LedgerError.conflict }
+            let history = try readSource(for: purchase)
+            let revisions = Set(history.map(\.purchase.revision))
+            let operations = Set(history.flatMap { [$0.draft.id, $0.priorDraft?.id].compactMap { $0 } })
+            let names = Set(history.map { ItemName.key($0.purchase.item) })
+            let parent = try database.rows("""
+                SELECT message_id,number_message FROM chat_parts WHERE operation_id=?
+                """, [.id(purchase.id)]) { try ($0.id(0), $0.optionalText(1)) }.first
+            try database.script("PRAGMA defer_foreign_keys = ON")
+            try suspending(["keep_receipt", "keep_revision", "keep_line", "keep_discard", "keep_message",
+                            "keep_part", "protect_message", "seal_answer"]) {
+                if let (messageID, reply) = parent {
+                    try database.execute("DELETE FROM chat_parts WHERE operation_id=?", [.id(purchase.id)])
+                    if let reply { try database.execute("DELETE FROM chat_messages WHERE id=?", [.text(reply)]) }
+                    guard let message = try messages(messageID).first else { throw LedgerError.damaged }
+                    if message.parts.isEmpty {
+                        try database.execute("DELETE FROM chat_messages WHERE id=?", [.id(messageID)])
+                    } else {
+                        try database.execute("""
+                            UPDATE chat_messages SET input=json_set(input,'$.text','Original message removed')
+                            WHERE id=?
+                            """, [.id(messageID)])
+                    }
+                }
+                try database.execute("""
+                    DELETE FROM lines WHERE revision IN (SELECT seq FROM revisions WHERE payment_id=?)
+                    """, [.id(purchase.id)])
+                try database.execute("DELETE FROM revisions WHERE payment_id=?", [.id(purchase.id)])
+                for operation in operations {
+                    try database.execute("DELETE FROM discarded WHERE operation_id=?", [.id(operation)])
+                    try database.execute("DELETE FROM receipts WHERE operation_id=?", [.id(operation)])
+                }
+                // A second purchase of the same item owns its own history.
+                // Remove references by name only if no other record uses it.
+                let retained = Set(try database.strings("SELECT DISTINCT item_key FROM lines"))
+                    .union(try database.strings("SELECT DISTINCT item FROM chat_parts").map(ItemName.key))
+                let forgotten = names.subtracting(retained)
+                for name in forgotten {
+                    try database.execute("DELETE FROM confirmed_labels WHERE item_key=?", [.text(name)])
+                }
+                try removeRelatedAnswers(revisions: revisions, operations: operations, names: forgotten)
+            }
+            // The session cancels outstanding predictions on a journal reset.
+            try recoverAttempts()
+            _ = try LedgerSchema.validate(database, latest: JournalArchive.schema)
+            return try readSnapshot()
+        }
+        return (snapshot, truncateHistory())
+    }
+
+    private func truncateHistory() -> Bool {
+        let result = try? database.rows("PRAGMA wal_checkpoint(TRUNCATE)") { try $0.integer(0) }
+        return result == [0]
+    }
+}
+#endif
