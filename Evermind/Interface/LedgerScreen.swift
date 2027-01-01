@@ -8,6 +8,7 @@ enum JournalPage: Hashable {
 enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
     case delete(Daybook.Entry)
+    case cyclePeriod, inspect(String, DaybookPeriod)
 }
 
 /// Keep the last visible entry on each screen while visiting another one.
@@ -26,6 +27,8 @@ struct JournalNavigation {
 
 struct LedgerScreen: View {
     let ledger: LedgerSession
+    let period: DaybookPeriod
+    let index: Daybook
     @State private var editingPrice: UUID?
     let snapshot: LedgerSnapshot
     let entryCurrency: LedgerCurrency?
@@ -46,14 +49,12 @@ struct LedgerScreen: View {
         nonmutating set { searchFocus.wrappedValue = newValue }
     }
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
-    @State private var book: Daybook?
     @State private var searchResults: Daybook.Search?
     @State private var revealedEntry: String?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
-        let index = book ?? Daybook(snapshot)
-        let matches = page == .all && book == nil ? index.matching(navigation.scope) : searchResults
+        let matches = page == .all ? (searchResults ?? index.matching(navigation.scope)) : nil
         VStack(spacing: 0) {
             if page == .all {
                 VStack(spacing: 6) {
@@ -70,9 +71,7 @@ struct LedgerScreen: View {
         }
         .foregroundStyle(Color.daybookInk)
         .onChange(of: snapshot, initial: true) { _, new in
-            let latest = Daybook(new)
-            book = latest
-            searchResults = page == .all ? latest.matching(navigation.scope) : nil
+            searchResults = page == .all ? Daybook(new).matching(navigation.scope) : nil
         }
     }
 
@@ -125,6 +124,14 @@ struct LedgerScreen: View {
                 }
                 if let id = savedPosition.target(in: days) { proxy.scrollTo(id, anchor: .top) }
             }
+            .onChange(of: period) { _, _ in
+                guard page == .day else { return }
+                navigation.positions[.day] = Daybook.Position("summary")
+                revealedEntry = nil
+                withAnimation(reduceMotion ? nil : .smooth(duration: 0.3)) {
+                    proxy.scrollTo("summary", anchor: .top)
+                }
+            }
             .onChange(of: selected) {
                 revealedEntry = nil
                 if page == .day {
@@ -175,32 +182,96 @@ struct LedgerScreen: View {
     }
 
     @ViewBuilder private func dayContent(_ index: Daybook) -> some View {
-        let day = index.day(selected)
+        let window = period.window(in: index, selected: selected)
+        let day = window.summary
         VStack(spacing: 0) {
-            summary(day)
+            summary(day, title: period == .daily ? stamp(selected, full: true) : period.title(for: window))
                 .contentShape(Rectangle())
                 .modifier(DaySwipe { delta in
                     guard !focus.wrappedValue,
-                          let next = PurchaseDay.offset(selected, by: delta < 0 ? 1 : -1),
-                          next <= today else { return }
-                    perform(.day(next))
+                          let next = period.move(selected, by: delta < 0 ? 1 : -1, today: today) else { return }
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
+                        perform(.day(next))
+                    }
                 })
-            WeekdayStrip(selected: selected, today: today, activeDays: index.activeDays,
-                         label: { stamp($0, full: true) }) { day in
-                guard !focus.wrappedValue, !searching else { return }
-                perform(.day(day))
+            Group {
+                if period == .daily {
+                    WeekdayStrip(selected: selected, today: today, activeDays: index.activeDays,
+                                 label: { stamp($0, full: true) }) { day in
+                        guard !focus.wrappedValue, !searching else { return }
+                        perform(.day(day))
+                    }
+                } else {
+                    PeriodCalendar(period: period, window: window, today: today, selected: selected, inspect: inspect)
+                }
             }
+            .id(period)
+            .transition(reduceMotion ? .identity : .opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
         }
         .buttonStyle(.plain)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.36), value: period)
+        .sensoryFeedback(.selection, trigger: period)
         .modifier(listRow("summary"))
         sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
-        if day.entries.isEmpty { emptyDay.buttonStyle(.borderless).modifier(listRow("empty")) }
-        else { rows(day, totals: day.totals) }
+        if period == .daily {
+            if day.entries.isEmpty { emptyDay.buttonStyle(.borderless).modifier(listRow("empty")) }
+            else { rows(day, totals: day.totals) }
+        } else if window.sections.isEmpty {
+            Text("No expenses in this period.").foregroundStyle(Color.journalMuted)
+                .padding(.vertical, 24).modifier(listRow("empty"))
+        } else {
+            ForEach(window.sections) { group in
+                periodRow(group)
+                    .modifier(listRow("subtotal-" + group.id))
+            }
+        }
         if day.pending == 0 && snapshot.pendingCount > 0 {
             Button("Pending · \(snapshot.pendingCount)") { perform(.page(.pending)) }
                 .font(.subheadline).frame(minHeight: 44)
                 .buttonStyle(.borderless).modifier(listRow("pending"))
         }
+    }
+
+    private func inspect(_ key: String) {
+        if period == .yearly {
+            // Keep the original day if we drill into its own month.
+            let anchor = [selected, today].first { $0.prefix(7) == key.prefix(7) } ?? key
+            perform(.inspect(anchor, .monthly))
+        } else {
+            perform(.inspect(key, .daily))
+        }
+    }
+
+    private func periodRow(_ group: Daybook.Day) -> some View {
+        let totals = group.totals
+        let title = period == .yearly
+            ? PurchaseDay.date(group.id)?.formatted(.dateTime.month(.wide)) ?? group.id
+            : stamp(group.id)
+        return Button { inspect(group.id) } label: {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.journal(.headline))
+                    if group.pending > 0 {
+                        Text("\(group.pending) pending").font(.caption).foregroundStyle(Color.journalPending)
+                    }
+                }
+                JournalLeader()
+                VStack(alignment: .trailing) {
+                    if let totals {
+                        if totals.isEmpty { Text("—") }
+                        ForEach(totals.keys.sorted { $0.code < $1.code }, id: \.code) { currency in
+                            Text(currency.code + " " + currency.journalAmount(totals[currency, default: 0]))
+                                .font(.journal(.headline)).monospacedDigit()
+                        }
+                    } else { Text("Unavailable") }
+                }
+                Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Color.journalMuted)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .frame(minHeight: 50).ledgerPanel().contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).padding(.bottom, 5)
+        .accessibilityIdentifier("subtotal-\(group.id)")
     }
 
     @ViewBuilder private func timeline(_ index: Daybook, matches: Daybook.Search?) -> some View {
@@ -227,7 +298,7 @@ struct LedgerScreen: View {
         }
     }
 
-    private func summary(_ day: Daybook.Day) -> some View {
+    private func summary(_ day: Daybook.Day, title: String) -> some View {
         let totals = day.totals
         let codes = totals?.keys.sorted { $0.code < $1.code } ?? []
         let compact = codes.count > 1 ||
@@ -235,7 +306,7 @@ struct LedgerScreen: View {
         return VStack(alignment: .leading, spacing: 0) {
             Button { perform(.sheet(.dates)) } label: {
                 HStack(spacing: 5) {
-                    Text(stamp(selected, full: true))
+                    Text(title).contentTransition(reduceMotion ? .identity : .opacity)
                     Image(systemName: "chevron.down").font(.caption2)
                 }
                 .font(.journalMeta(.caption))
@@ -245,7 +316,7 @@ struct LedgerScreen: View {
                 .shadow(color: .conversation, radius: 2)
             }
             .accessibilityIdentifier("chooseDate")
-            Button { perform(.sheet(.spending)) } label: {
+            Button { perform(.cyclePeriod) } label: {
                 VStack(alignment: .leading, spacing: 4) {
                     if let totals {
                         if totals.isEmpty {
@@ -263,12 +334,27 @@ struct LedgerScreen: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("dayTotal")
             .accessibilityLabel(Text(verbatim: spokenTotal(totals)))
-            .accessibilityHint("See the expenses included in this total")
-            HStack(spacing: 9) {
+            .accessibilityValue(period.rawValue)
+            .accessibilityHint("Switch to \(period.next.rawValue.lowercased()) view")
+            let metaLayout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+                : AnyLayout(HStackLayout(spacing: 7))
+            metaLayout {
+                Button { perform(.cyclePeriod) } label: {
+                    HStack(spacing: 3) {
+                        Text(period.rawValue).contentTransition(reduceMotion ? .identity : .opacity)
+                        Image(systemName: "arrow.triangle.2.circlepath").font(.caption2)
+                    }
+                    .font(.footnote.weight(.medium)).foregroundStyle(Color.accentColor)
+                    .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("currentPeriod")
+                .accessibilityHint("Change the period")
+                if !typeSize.isAccessibilitySize { Text("·").foregroundStyle(Color.journalBody) }
                 Text(day.entries.count == 1 ? "1 entry" : "\(day.entries.count) entries")
                     .foregroundStyle(Color.journalBody)
                 if day.pending > 0 {
-                    Text("·").foregroundStyle(Color.journalBody)
+                    if !typeSize.isAccessibilitySize { Text("·").foregroundStyle(Color.journalBody) }
                     Button { perform(.page(.pending)) } label: {
                         HStack(spacing: 3) {
                             Text("\(day.pending) pending")
@@ -282,6 +368,7 @@ struct LedgerScreen: View {
             }
             .font(.footnote)
             .frame(minHeight: 40)
+            .shadow(color: .conversation, radius: 2)
         }
         .padding(.vertical, 5)
         .frame(minHeight: 157, alignment: .leading)
@@ -333,7 +420,9 @@ struct LedgerScreen: View {
 
     private func sectionHeading(_ day: Daybook.Day) -> some View {
         HStack {
-            Text(day.id == today ? "Today" : stamp(day.id)).font(.journal(.title2))
+            let heading = period == .daily ? (day.id == today ? "Today" : stamp(day.id))
+                : (period == .yearly ? "By month" : "By day")
+            Text(heading).font(.journal(.title2)).contentTransition(reduceMotion ? .identity : .opacity)
             Spacer()
             Button {
                 if day.id == today { perform(.page(.all)) }
@@ -361,10 +450,10 @@ struct LedgerScreen: View {
                     .font(.subheadline.weight(.medium)).frame(minHeight: 44)
                     .foregroundStyle(Color.accentColor)
             } else if page == .all {
-                Button("Breakdown") { perform(.sheet(.allSpending)) }
+                Button("Choose items") { perform(.sheet(.items)) }
                     .font(.subheadline.weight(.medium)).frame(minHeight: 44)
                     .foregroundStyle(Color.accentColor)
-                    .accessibilityIdentifier("showSpending")
+                    .accessibilityIdentifier("chooseItems")
             }
         }
     }
@@ -429,7 +518,7 @@ struct LedgerScreen: View {
     }
 
     private func dateHeading(_ group: Daybook.Day) -> some View {
-        Button { perform(.day(group.id)) } label: {
+        Button { perform(.inspect(group.id, .daily)) } label: {
             HStack {
                 Text(group.id == today ? "Today" : stamp(group.id))
                     .font(.journalMeta(.caption)).textCase(.uppercase).tracking(0.7)
@@ -491,7 +580,7 @@ struct LedgerScreen: View {
     }
 
     private func nextPending(after id: UUID) -> UUID? {
-        let ids = (book ?? Daybook(snapshot)).unfinished.flatMap(\.entries).compactMap { entry -> UUID? in
+        let ids = self.index.unfinished.flatMap(\.entries).compactMap { entry -> UUID? in
             guard case .missing(let message, let part) = entry, message.currency != nil else { return nil }
             return part.id
         }

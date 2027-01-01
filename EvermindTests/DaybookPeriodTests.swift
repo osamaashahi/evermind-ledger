@@ -1,0 +1,53 @@
+import XCTest
+@testable import Evermind
+
+final class DaybookPeriodTests: XCTestCase {
+    private let empty = Daybook(LedgerSnapshot(currency: nil, purchases: [], pending: []))
+
+    func testPeriodCycleAndNavigation() {
+        var period = DaybookPeriod.daily
+        for expected in [DaybookPeriod.weekly, .monthly, .yearly, .daily] {
+            period = period.next
+            XCTAssertEqual(period, expected)
+        }
+        XCTAssertEqual(DaybookPeriod.monthly.move("2024-03-31", by: -1, today: "2024-03-31"), "2024-02-29")
+        XCTAssertEqual(DaybookPeriod.yearly.move("2024-02-29", by: -1, today: "2024-02-29"), "2023-02-28")
+        XCTAssertEqual(DaybookPeriod.weekly.move("2025-12-28", by: 1, today: "2026-01-02"), "2026-01-02")
+        XCTAssertNil(DaybookPeriod.daily.move("2026-01-02", by: 1, today: "2026-01-02"))
+    }
+
+    func testCalendarWeekAcrossNewYearUsesLocalFirstWeekday() {
+        let monday = DaybookPeriod.weekly.window(in: empty, selected: "2026-01-01", firstWeekday: 2)
+        XCTAssertEqual(monday.first, "2025-12-29")
+        XCTAssertEqual(monday.last, "2026-01-04")
+        XCTAssertEqual(monday.keys.count, 7)
+        let sunday = DaybookPeriod.weekly.window(in: empty, selected: "2026-01-01", firstWeekday: 1)
+        XCTAssertEqual(sunday.first, "2025-12-28")
+        XCTAssertEqual(sunday.last, "2026-01-03")
+    }
+
+    func testLeapMonthAndAnnualBreakdownSeparateCurrenciesAndPendingPrices() throws {
+        let usd = try XCTUnwrap(LedgerCurrency.lookup("USD"))
+        let jpy = try XCTUnwrap(LedgerCurrency.lookup("JPY"))
+        func payment(_ date: String, _ currency: LedgerCurrency) -> Purchase {
+            Purchase(id: UUID(), lineID: UUID(), revision: 1, item: "Tea",
+                     amountMinor: 125, currency: currency, paidDay: date)
+        }
+        let draft = PurchaseDraft(id: UUID(), item: "Eggs", amount: "400", format: AmountFormat(), paidDay: "2024-02-21")
+        let rows = [payment("2023-12-31", usd), payment("2024-01-01", usd), payment("2024-02-29", usd),
+                    payment("2024-02-29", jpy), payment("2024-12-31", jpy), payment("2025-01-01", jpy)]
+        let book = Daybook(LedgerSnapshot(currency: usd, purchases: rows, pending: [draft]))
+        let month = DaybookPeriod.monthly.window(in: book, selected: "2024-02-29", firstWeekday: 2)
+        XCTAssertEqual(month.keys.count, 29)
+        XCTAssertEqual(month.leading, 3)
+        XCTAssertEqual(month.summary.totals, [usd: 125, jpy: 125])
+        XCTAssertEqual(month.summary.pending, 1)
+        XCTAssertEqual(month.sections.map(\.id), ["2024-02-29", "2024-02-21"])
+        let year = DaybookPeriod.yearly.window(in: book, selected: "2024-02-29")
+        XCTAssertEqual(year.keys.count, 12)
+        XCTAssertEqual(year.summary.totals, [usd: 250, jpy: 250])
+        XCTAssertEqual(year.sections.map(\.id), ["2024-12-01", "2024-02-01", "2024-01-01"])
+        XCTAssertEqual(year.sections[1].totals, month.summary.totals)
+        XCTAssertEqual(year.sections[1].pending, 1)
+    }
+}

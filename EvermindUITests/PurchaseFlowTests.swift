@@ -150,12 +150,11 @@ final class PurchaseFlowTests: XCTestCase {
     }
     #endif
 
-    func testMonthlyTrendsFromSpending() {
+    func testMonthlyTrendsFromDaybook() {
         start()
         enter("Electricity", "1000", quantity: "25 kWh")
         checkTotal("USD 1,000.00")
-        openMenuItem("showSpending", label: "Spending")
-        tap(app.buttons["trends"])
+        openMenuItem("trends", label: "Trends")
         let utilities = app.buttons["trendCategory-utilities"]
         XCTAssertTrue(utilities.waitForExistence(timeout: 25))
         capture("Monthly spending")
@@ -167,19 +166,61 @@ final class PurchaseFlowTests: XCTestCase {
         capture("Electricity receipts")
     }
 
-    func testBreakdownOpensMatchingExpenses() {
+    func testDaybookPeriodCycleAndDrillDown() {
+        start()
+        post("Tea 25, Milk", expecting: "Save")
+        checkTotal("USD 25.00")
+        let total = app.buttons["dayTotal"]
+        checkField(total, value: "Daily")
+        for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
+            tap(total)
+            checkField(total, value: period)
+            checkTotal("USD 25.00")
+            XCTAssertTrue(app.buttons["pendingCount"].exists)
+            capture("Daybook \(period)")
+        }
+        tap(total)
+        checkField(total, value: "Weekly")
+        tap(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'subtotal-'")).firstMatch)
+        checkField(total, value: "Daily")
+        XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 15))
+    }
+
+    func testLiveArtworkAndDaybookSettings() {
+        start()
+        openMenuItem("settings", label: "Settings")
+        let theme = app.segmentedControls.firstMatch
+        for mode in ["Ink", "Paper"] {
+            tap(theme.buttons[mode])
+            let image = app.descendants(matching: .any).matching(identifier: "preview-\(mode)").firstMatch
+            XCTAssertTrue(image.waitForExistence(timeout: 12), "Preview should update while Settings is open")
+            capture("Settings \(mode)")
+        }
+        tap(theme.buttons["System"])
+        tap(app.buttons["daybookPeriod"])
+        tap(app.buttons["Monthly"])
+        tap(app.buttons["Done"])
+        checkField(app.buttons["dayTotal"], value: "Monthly")
+        app.terminate()
+        launch()
+        checkField(app.buttons["dayTotal"], value: "Monthly")
+        tap(app.buttons["dayTotal"])
+        tap(app.buttons["dayTotal"])
+        checkField(app.buttons["dayTotal"], value: "Daily")
+    }
+
+    func testCategoryOpensMatchingExpenses() {
         start()
         post("Milk 20, Bread 10, Taxi 50", expecting: "Save")
         checkTotal("USD 80.00")
-        openMenuItem("showSpending", label: "Spending")
-        checkTotal("USD 80.00", id: "spending-USD")
-        tap(app.buttons["breakdown-groceries"])
+        tap(app.buttons["allEntries"])
+        checkTotal("USD 80.00", id: "searchTotal-USD")
+        tap(app.buttons["chooseCategory"])
+        tap(app.buttons["Groceries"])
         checkTotal("USD 30.00", id: "searchTotal-USD")
         XCTAssertTrue(app.buttons["dayPurchase-Milk"].exists)
         XCTAssertFalse(app.buttons["dayPurchase-Taxi"].exists)
-        tap(app.buttons["showSpending"])
-        checkTotal("USD 30.00", id: "spending-USD")
-        capture("Groceries in both views")
+        capture("Groceries in All expenses")
     }
 
     func testJournalDataAndErasureGuards() {
@@ -255,30 +296,30 @@ final class PurchaseFlowTests: XCTestCase {
         enter("Flour", "280")
         checkTotal("USD 900.00")
 
-        openMenuItem("showSpending", label: "Spending")
-        checkTotal("USD 900.00", id: "spending-USD")
+        tap(app.buttons["allEntries"])
+        checkTotal("USD 900.00", id: "searchTotal-USD")
         tap(app.buttons["choosePeriod"])
         tap(app.buttons["Today"])
         tap(app.buttons["chooseItems"])
         tap(app.buttons["select-Onions"])
         tap(app.buttons["select-Carrots"])
         tap(app.buttons["applyItems"])
-        checkTotal("USD 620.00", id: "spending-USD")
-        XCTAssertTrue(app.buttons["source-Onions"].exists)
-        XCTAssertTrue(app.buttons["source-Carrots"].exists)
-        XCTAssertFalse(app.buttons["source-Flour"].exists)
+        checkTotal("USD 620.00", id: "searchTotal-USD")
+        XCTAssertTrue(app.buttons["dayPurchase-Onions"].exists)
+        XCTAssertTrue(app.buttons["dayPurchase-Carrots"].exists)
+        XCTAssertFalse(app.buttons["dayPurchase-Flour"].exists)
         capture("04 Onions and carrots")
 
-        tap(app.buttons["source-Carrots"])
-        tap(app.buttons["editSource"])
+        tap(app.buttons["dayPurchase-Carrots"])
         replaceAmount("250")
-        checkTotal("USD 590.00", id: "spending-USD")
-        tap(app.buttons["source-Carrots"])
-        XCTAssertTrue(paid("USD 250.00").waitForExistence(timeout: 25))
+        checkTotal("USD 590.00", id: "searchTotal-USD")
+        tap(app.buttons["dayPurchase-Carrots"])
+        tap(app.buttons["entryHistory"])
+        app.swipeUp()
         XCTAssertTrue(paid("USD 280.00").waitForExistence(timeout: 25))
         capture("05 Expense history")
-        tap(app.buttons["closeSource"])
-        checkTotal("USD 590.00", id: "spending-USD")
+        tap(app.buttons["Close"])
+        checkTotal("USD 590.00", id: "searchTotal-USD")
     }
 
     private func fillStarter(_ id: String, expecting action: String) {
@@ -454,11 +495,11 @@ final class PurchaseFlowTests: XCTestCase {
         ask("How much did I spend on groceries today?")
         answer("USD 10.00")
         tap(app.buttons["Close"])
-        openMenuItem("showSpending", label: "Spending")
+        tap(app.buttons["allEntries"])
         tap(app.buttons["chooseCategory"])
         tap(app.buttons["Utilities"])
-        checkTotal("USD 20,820.00", id: "spending-USD")
-        XCTAssertFalse(app.buttons["source-Milk"].exists)
+        checkTotal("USD 20,820.00", id: "searchTotal-USD")
+        XCTAssertFalse(app.buttons["dayPurchase-Milk"].exists)
         capture("Utilities filter")
     }
 
@@ -1115,8 +1156,8 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.textFields["itemInput"].waitForExistence(timeout: 20))
         tap(app.buttons["Close"])
         app.open(URL(string: "sumrise://today")!)
-        XCTAssertTrue(app.buttons["chooseItems"].waitForExistence(timeout: 20))
-        tap(app.buttons["Done"])
+        XCTAssertTrue(app.buttons["dayTotal"].waitForExistence(timeout: 20))
+        checkField(app.buttons["dayTotal"], value: "Daily")
         app.open(URL(string: "sumrise://ask")!)
         post("Tea 150", expecting: "Ask about spending", focused: true)
         XCTAssertTrue(app.buttons["editQuestion"].waitForExistence(timeout: 20))

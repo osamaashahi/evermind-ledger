@@ -40,7 +40,7 @@ struct EvermindApp: App {
             .modifier(PrivacyCover())
             .onChange(of: phase, initial: true) { _, phase in
                 if phase == .background {
-                    // Keep drafts and in-progress exports in memory behind the
+                    // Keep unfinished drafts in memory behind the
                     // shield. Actual loss of file protection still purges them.
                     shortcut = nil
                     lock.endSession()

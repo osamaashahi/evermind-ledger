@@ -1,12 +1,16 @@
 # Sumrise for iPhone
 
-Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. Use **All expenses** to search by item, shop or variety and filter by date or category. Tap **Breakdown** to inspect those same payments. **Spending** opens the last seven days from Daybook. Tap a bar, category or **View expenses** to inspect the purchases. Each currency has its own total. Ask in Spending is a read-only lookup across the journal. Include dates and items in the question.
+Daybook starts in Daily. Tap the total to cycle **Daily → Weekly → Monthly → Yearly → Daily**. The illustrated header and compact total both work. Changing **Settings → Daybook view** sets the same saved preference. The calendar stays anchored to the selected date. Tap the date above the total to jump, or swipe the landscape to move one period. A new expense always uses the displayed expense date, and any existing draft keeps its own date.
 
-The pending count on Daybook is for the selected day. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
+Weeks start on the regional first weekday. Weekly and Monthly show active days and their subtotals. Yearly groups them by month. Tap a month to open Monthly or a day to open Daily. Pending items count as entries only. Totals stay separate by currency and the calendar never ranks amounts across currencies. Test the cycle with Reduce Motion enabled as well.
+
+Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
+
+The pending count on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
 ## Ink## Ink and Paper
 
-Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
+Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
@@ -46,7 +50,7 @@ When you add a familiar purchase without a quantity, saving proceeds without int
 
 ## Trends
 
-Open **Spending → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
+Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
 
 For this month, compare the same number of days in each month. The main total still covers every payment to date. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
 
@@ -62,7 +66,7 @@ With no quantity, open **Entry history** on the expense to see receipt totals fr
 
 Sumrise assigns a category from the item name on this iPhone. The same rules work for older journals and new purchases. Unknown names and conflicting matches go to **Other**. Tap a saved expense, choose the category beside the purchase date and save to correct that purchase. **Automatic** returns to the suggested category. The original text, amount and other purchases with the same name stay intact.
 
-Use **Spending → Category** with any date range, or ask “How much did I spend on groceries today?” Choosing an individual item replaces the category filter. If a purchase is literally named “Car”, ask about “car category” for the wider group. Questions can compare two categories. When a list mixes category and item names, request one at a time.
+Use **All expenses → All categories** with any date range, or ask “How much did I spend on groceries today?” Choosing an individual item replaces the category filter. If a purchase is literally named “Car”, ask about “car category” for the wider group. Questions can compare two categories. When a list mixes category and item names, request one at a time.
 
 Water tankers and water bills belong to **Utilities**. Bottled water belongs to **Groceries**, and water equipment such as a pump or filter belongs to **Household**.
 
@@ -74,7 +78,7 @@ Open **Entry history** on an edited expense. Each change lists only the fields t
 
 Check the app switcher with locking on and off, including when a chooser or an alert is showing. No financial details should be visible. Repeat the checks with VoiceOver. Try updating yesterday’s purchase to today before noon. Change time zones and check that saved calendar dates stay the same.
 
-The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `screens` for the simplified screens and `qa` for the full core checks, unsigned iOS build, iOS unit tests and five simulator scenarios covering entry, spacing, lock, widget URLs, categories and electricity. Select `flows` for seven further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. Select `journal` for device and unit checks plus six simulator scenarios for intent, the weekday dial, deletion, compact layout and keyboard behavior. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
+The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `periods` for the calendar, appearance, Trends and category filters, `screens` for the simplified screens and `qa` for the full core checks, unsigned iOS build, iOS unit tests and five simulator scenarios covering entry, spacing, lock, widget URLs, categories and electricity. Select `flows` for seven further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. Select `journal` for device and unit checks plus six simulator scenarios for intent, the weekday dial, deletion, compact layout and keyboard behavior. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
 
 - With a currency set, enter “6 oranges for 170”. Expect one expense for 170 with quantity 6 pcs. A whole number like 6 in a Quantity field also means pieces. Use a unit for measurements like 1.5 kg.
 - Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, confirm **Save as pending** in the details sheet or tap **+** and leave the amount blank.

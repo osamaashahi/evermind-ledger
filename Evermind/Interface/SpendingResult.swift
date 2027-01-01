@@ -5,17 +5,12 @@ struct SpendingResult: View {
     let ledger: LedgerSession
     let query: SpendingQuery
     let question: String
+    let showExpenses: (Daybook.Scope) -> Void
     let editQuestion: () -> Void
     @State private var result: Result<SpendingReport, Error>?
     @State private var comparing: Purchase?
     @State private var priceHistory: Purchase?
     @State private var inspecting: Purchase?
-    private struct LiveScope: Identifiable {
-        let id = UUID()
-        let filter: SpendingFilter
-    }
-
-    @State private var exploring: LiveScope?
     @State private var showAll = false
 
     var body: some View {
@@ -71,9 +66,6 @@ struct SpendingResult: View {
             }
             .sheet(item: $priceHistory) { reference in
                 PriceHistory(ledger: ledger, purchase: reference).presentationBackground(Color.conversation)
-            }
-            .sheet(item: $exploring) { scope in
-                SpendingSheet(ledger: ledger, filter: scope.filter).modifier(PrivacyCover())
             }
             .sheet(item: $inspecting) { purchase in
                 SourceSheet(ledger: ledger, purchase: purchase)
@@ -295,14 +287,14 @@ struct SpendingResult: View {
         Group {
             if let other = query.against, let second = SpendingFilter(question: other.query) {
                 Menu {
-                    Button(filter.comparisonLabel) { exploring = LiveScope(filter: filter) }
-                    Button(second.comparisonLabel) { exploring = LiveScope(filter: second) }
+                    Button(filter.comparisonLabel) { showExpenses(Daybook.Scope(filter: filter)) }
+                    Button(second.comparisonLabel) { showExpenses(Daybook.Scope(filter: second)) }
                 } label: {
                     currentLabel("chevron.down")
                 }
                 .accessibilityHint("Choose which expenses to see in the current ledger")
             } else {
-                Button { exploring = LiveScope(filter: filter) } label: {
+                Button { showExpenses(Daybook.Scope(filter: filter)) } label: {
                     currentLabel("arrow.right")
                 }
                 .accessibilityHint("Open the latest amounts and filters for this question")
@@ -314,7 +306,7 @@ struct SpendingResult: View {
 
     private func currentLabel(_ symbol: String) -> some View {
         HStack(spacing: 6) {
-            Text("Filter spending").multilineTextAlignment(.leading)
+            Text("View expenses").multilineTextAlignment(.leading)
             Image(systemName: symbol).font(.caption.weight(.semibold))
         }
         .font(.footnote.weight(.medium))
@@ -517,73 +509,6 @@ private struct SavedPurchases: View {
             }
         }
         .presentationBackground(Color.conversation)
-    }
-}
-
-/// Used only for live ledger views. A new request invalidates amounts and sources together.
-struct LiveSpending<Content: View>: View {
-    let ledger: LedgerSession
-    let filter: SpendingFilter
-    let content: (SpendingReport) -> Content
-    @State private var loaded: (key: Request, result: Result<SpendingReport, Error>)?
-
-    init(ledger: LedgerSession, filter: SpendingFilter,
-         @ViewBuilder content: @escaping (SpendingReport) -> Content) {
-        self.ledger = ledger
-        self.filter = filter
-        self.content = content
-    }
-
-    private struct Request: Equatable {
-        let filter: SpendingFilter
-        let version: Int
-    }
-
-    var body: some View {
-        let request = Request(filter: filter, version: ledger.version)
-        if ledger.snapshot != nil {
-            if let answer = loaded, answer.key == request {
-                switch answer.result {
-                case .success(let report):
-                    content(report)
-                case .failure(let error):
-                    VStack(alignment: .leading) {
-                        Text(error.localizedDescription)
-                        Button("Try again") { loaded = nil }.frame(minHeight: 44)
-                    }
-                    .padding()
-                }
-            } else {
-                ProgressView("Checking expenses…")
-                    .padding()
-                    .task(id: request) {
-                        let result: Result<SpendingReport, Error>
-                        do {
-                            result = .success(try await ledger.spending(request.filter.query()))
-                        } catch {
-                            result = .failure(error)
-                        }
-                        guard !Task.isCancelled, ledger.version == request.version else { return }
-                        loaded = (request, result)
-                    }
-            }
-        }
-    }
-}
-
-struct SpendingBalance: View {
-    let report: SpendingReport
-    let identifier: String
-
-    var body: some View {
-        if report.purchases.isEmpty {
-            Text(report.isComplete ? "No recorded purchases" : "No confirmed matches")
-                .font(.journal(.title2)).foregroundStyle(Color.daybookInk)
-        } else {
-            SpendingAmounts(report: report, identifier: identifier)
-            Text(report.isComplete ? "Confirmed spending" : "Confirmed spending so far")
-                .font(.subheadline).foregroundStyle(Color.journalBody)
-        }
     }
 }
 

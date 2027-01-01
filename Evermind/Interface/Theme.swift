@@ -112,10 +112,13 @@ struct JournalLeader: View {
 /// The asset catalog switches between matching Paper and Ink renders.
 /// Each includes the fade behind the total and the mist at the waterline.
 struct JournalLandscape: View {
+    @Environment(\.colorScheme) private var scheme
+
     var body: some View {
         Image("Rakaposhi")
             .resizable()
             .scaledToFit()
+            .id(scheme)
             .accessibilityHidden(true)
             .allowsHitTesting(false)
     }

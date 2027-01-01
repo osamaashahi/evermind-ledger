@@ -171,7 +171,20 @@ struct CurrencySheet: View {
     }
 }
 
+private struct AppearancePreview: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ZStack { JournalLandscape() }
+            .accessibilityElement(children: .ignore)
+            .accessibilityHidden(false)
+            .accessibilityLabel(scheme == .dark ? "Moonlit Rakaposhi" : "Sunlit Rakaposhi")
+            .accessibilityIdentifier(scheme == .dark ? "preview-Ink" : "preview-Paper")
+    }
+}
+
 struct AboutSheet: View {
+    @AppStorage("daybookPeriod") private var period = DaybookPeriod.daily
     @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     @Environment(JournalLock.self) private var lock
     let ledger: LedgerSession
@@ -191,7 +204,8 @@ struct AboutSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("appearance")
-                    JournalLandscape()
+                    AppearancePreview()
+                        .id(appearance)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.conversation)
                 } header: {
@@ -199,6 +213,13 @@ struct AboutSheet: View {
                 }
                 .ledgerRows()
                 Section {
+                    Picker("Daybook view", selection: $period) {
+                        ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
+                            Text(view.rawValue).tag(view)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("daybookPeriod")
                     if let snapshot = ledger.snapshot, let currency = snapshot.currency {
                         LabeledContent("Default currency", value: currency.code)
                             .accessibilityIdentifier("defaultCurrency")
@@ -265,6 +286,7 @@ struct AboutSheet: View {
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents([.large])
+        .preferredColorScheme(appearance.scheme)
         .onDisappear { lock.clearSetupMessage() }
         .sheet(isPresented: $choosingPending) {
             CurrencySheet(ledger: ledger).modifier(PrivacyCover())

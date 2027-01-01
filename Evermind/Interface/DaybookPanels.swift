@@ -35,7 +35,7 @@ struct JournalBar: View {
     var body: some View {
         HStack(spacing: 0) {
             if let compactTotal {
-                Button { perform(.sheet(.spending)) } label: {
+                Button { perform(.cyclePeriod) } label: {
                     Text(verbatim: compactTotal)
                         .font(.journal(.headline)).monospacedDigit()
                         .lineLimit(2).minimumScaleFactor(0.8)
@@ -43,7 +43,7 @@ struct JournalBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("compactDayTotal")
-                .accessibilityHint("See the expenses included in this total")
+                .accessibilityHint("Switch Daybook period")
             } else if page == .day {
                 (Text(EvermindApp.displayName) + Text(".").foregroundColor(.journalAccent))
                     .font(.journalItalic(.largeTitle)).tracking(-1.2)
@@ -65,7 +65,7 @@ struct JournalBar: View {
                 if page != .all {
                     Button("All expenses") { perform(.page(.all)) }.accessibilityIdentifier("menuEntries")
                 }
-                Button("Spending") { perform(.sheet(.allSpending)) }.accessibilityIdentifier("showSpending")
+                Button("Trends") { perform(.sheet(.trends)) }.accessibilityIdentifier("trends")
                 if pending > 0 && page != .pending {
                     Button("Pending (\(pending))") { perform(.page(.pending)) }
                 }

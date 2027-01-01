@@ -9,6 +9,7 @@ struct JournalActions: View {
     let focus: FocusState<Bool>.Binding
     let today: String
     let destinationDay: String
+    let showDate: Bool
     let moveDraft: () -> Void
     let submit: () -> Void
     let manual: () -> Void
@@ -42,7 +43,7 @@ struct JournalActions: View {
     }
 
     private var showsExpenseDate: Bool {
-        guard input.day != PurchaseDay.key(.now) || input.day != destinationDay else { return false }
+        guard showDate || input.day != PurchaseDay.key(.now) || input.day != destinationDay else { return false }
         if DaybookLanguage.offer(input) != nil { return false }
         switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
         case .query, .number: return false

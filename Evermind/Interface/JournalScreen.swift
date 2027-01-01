@@ -22,6 +22,8 @@ struct JournalScreen: View {
 private struct JournalContent: View {
     let ledger: LedgerSession
     @Binding var composers: ChatComposers
+    @AppStorage("daybookPeriod") private var period = DaybookPeriod.daily
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var page: JournalPage
     @Binding var selectedDay: String?
     @Binding var navigation: JournalNavigation
@@ -45,6 +47,7 @@ private struct JournalContent: View {
     @State private var pendingChoice = false
     @State private var notice: String?
     @State private var today = PurchaseDay.key(Date())
+    @State private var daybook: Daybook?
     @FocusState private var typing: Bool
     @FocusState private var searching: Bool
     @Environment(\.scenePhase) private var phase
@@ -70,6 +73,7 @@ private struct JournalContent: View {
         .sensoryFeedback(.success, trigger: savedCount)
         .onChange(of: ledger.version, initial: true) { _, _ in
             suggestions = ledger.snapshot.map(JournalSuggestions.init)
+            daybook = ledger.snapshot.map(Daybook.init)
         }
         .onChange(of: ledger.generation) { _, _ in reconcileDeletion() }
         .sheet(isPresented: $recovery) { JournalRecoveryHelp().modifier(PrivacyCover()) }
@@ -203,21 +207,30 @@ private struct JournalContent: View {
             case .result(let text, let query):
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        DaybookSheetTitle(title: "Spending", editQuestion:
+                        DaybookSheetTitle(title: "Answer", editQuestion:
                             query.metric == .clarify || SpendingFilter(question: query) == nil ? nil : { edit(text) })
-                        SpendingResult(ledger: ledger, query: query, question: text) { edit(text) }
+                        SpendingResult(ledger: ledger, query: query, question: text, showExpenses: showExpenses) { edit(text) }
                     }.padding(20)
                 }
             case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
             case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
             case .compare(let purchase, let offer, let readOnly):
                 ComparePrice(ledger: ledger, purchase: purchase, offer: offer, readOnly: readOnly)
-            case .allSpending:
-                let scope = page == .all ? navigation.scope : Daybook.Scope.week(ending: today)
-                SpendingSheet(ledger: ledger, filter: scope.filter, search: scope.text, showExpenses: showExpenses)
+            case .trends:
+                if let snapshot = ledger.snapshot,
+                   let currency = snapshot.currency ?? snapshot.purchases.first?.currency ?? ledger.entryCurrency() {
+                    TrendsView(snapshot: snapshot, currency: currency)
+                } else {
+                    VStack {
+                        DaybookSheetTitle(title: "Trends")
+                        Text("Choose a currency and save an expense to see monthly trends.")
+                        Spacer()
+                    }.padding(20)
+                }
+            case .items:
+                ItemPicker(filter: $navigation.scope.filter, snapshot: ledger.snapshot)
             case .currency: CurrencySheet(ledger: ledger)
             case .about: AboutSheet(ledger: ledger)
-            case .spending: SpendingSheet(ledger: ledger, filter: todayFilter, showExpenses: showExpenses)
             case .edit(let purchase): DaybookExpenseSheet(ledger: ledger, purchase: purchase)
             case .price(let original, let part, let number):
                 PendingPriceFlow(ledger: ledger, message: original, part: part, number: number,
@@ -261,8 +274,8 @@ private struct JournalContent: View {
             selectDay(now)
             present(.manual)
         case .today:
+            period = .daily
             selectDay(now)
-            present(.spending)
         case .ask:
             if case .message = page { back() }
             guard (composers.texts[current.activeChatID] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -288,10 +301,6 @@ private struct JournalContent: View {
             if let index = matches.firstIndex(of: part) { pieces.append("#\(index + 1)") }
         }
         return pieces.filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-
-    private var todayFilter: SpendingFilter {
-        SpendingFilter(journalDay: page == .day ? (selectedDay ?? today) : today, today: today)
     }
 
     private func edit(_ question: String) {
@@ -548,16 +557,20 @@ private struct JournalContent: View {
         return { selectDay(day) }
     }
 
-    private func compactTotal(_ snapshot: LedgerSnapshot) -> String? {
-        guard page == .day, navigation.pastSummary(on: destinationDay),
-              let totals = try? snapshot.totals(on: destinationDay), !totals.isEmpty else { return nil }
-        let date = dayLabel(destinationDay, today: today)
-        guard totals.count == 1, let (code, amount) = totals.first else { return date + " · Multiple currencies" }
+    private func compactTotal(_ index: Daybook) -> String? {
+        guard page == .day, navigation.pastSummary(on: destinationDay) else { return nil }
+        let window = period.window(in: index, selected: destinationDay)
+        guard let totals = window.summary.totals, !totals.isEmpty else { return nil }
+        let date = period == .daily ? dayLabel(destinationDay, today: today) : period.rawValue
+        guard totals.count == 1, let code = totals.keys.first, let amount = totals[code] else {
+            return date + " · Multiple currencies"
+        }
         return date + " · " + code.code + " " + code.journalAmount(amount)
     }
 
     private func journal(_ current: LedgerSnapshot) -> some View {
         let id = current.activeChatID
+        let index = daybook ?? Daybook(current)
         let input = composers.journalInput(in: current, selected: destinationDay, today: today)
         let matches = typing && !asking
             ? suggestions?.composerMatches(input.text, format: input.format) ?? [] : []
@@ -567,7 +580,7 @@ private struct JournalContent: View {
             composers.update($0, in: id, day: destinationDay)
         })
         return VStack(spacing: 0) {
-            JournalBar(page: page, pending: current.pendingCount, compactTotal: compactTotal(current),
+            JournalBar(page: page, pending: current.pendingCount, compactTotal: compactTotal(index),
                        backTitle: backTitle, back: back, perform: perform)
                 .overlay {
                     if typing || searching {
@@ -582,7 +595,7 @@ private struct JournalContent: View {
                                    present: present, change: change, discard: { erase(.eraseReview(turn)) }).padding(22)
                 }.id(turn.id)
             } else {
-                LedgerScreen(ledger: ledger, snapshot: current, entryCurrency: ledger.entryCurrency(), page: page, today: today, selected: selectedDay ?? today,
+                LedgerScreen(ledger: ledger, period: period, index: index, snapshot: current, entryCurrency: ledger.entryCurrency(), page: page, today: today, selected: selectedDay ?? today,
                              canSuggest: !typing && !asking && input.text.isEmpty, focus: $typing, searchFocus: $searching,
                              highlighted: receipt?.highlighted ?? [], navigation: $navigation, perform: perform)
                     .id(page)
@@ -606,7 +619,7 @@ private struct JournalContent: View {
                 }
                 if page == .day || !input.text.isEmpty || asking {
                     JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
-                                   today: today, destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
+                                   today: today, destinationDay: destinationDay, showDate: period != .daily, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
                                    submit: { send(input) }, manual: { present(.manual) }, asking: asking,
                                    ask: {
                                        inputError = nil
@@ -639,6 +652,13 @@ private struct JournalContent: View {
 
     private func perform(_ action: JournalAction) {
         switch action {
+        case .cyclePeriod:
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.36)) { period = period.next }
+        case .inspect(let key, let view):
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
+                period = view
+                selectDay(key)
+            }
         case .example(let text): fill(text)
         case .page(.message(let id)):
             if let message = ledger.snapshot?.messages.first(where: { $0.id == id }) {
