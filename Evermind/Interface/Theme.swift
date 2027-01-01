@@ -40,7 +40,7 @@ enum DaybookAppearance: String, CaseIterable, Identifiable {
     case light = "Warm paper"
     case dark = "Dark ink"
 
-    static let defaultMode = DaybookAppearance.dark
+    static let defaultMode = DaybookAppearance.system
     var id: String { rawValue }
     var scheme: ColorScheme? {
         switch self {

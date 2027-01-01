@@ -417,7 +417,7 @@ private struct JournalContent: View {
                         .padding(.horizontal, 14).onTapGesture { typing = false }
                         .accessibilityIdentifier("composerError")
                 }
-                JournalActions(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
+                JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
                                destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
                                submit: { send(input) }, manual: { present(.manual) }, asking: asking,
                                ask: {

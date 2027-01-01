@@ -144,7 +144,7 @@ struct EntryHistory: View {
 
     private func recordedTime(_ entry: PurchaseSource) -> String {
         let date = Date(timeIntervalSince1970: Double(entry.receivedMS) / 1000)
-        var style = Date.FormatStyle(date: .abbreviated, time: .shortened, locale: Locale(identifier: "en"))
+        var style = Date.FormatStyle(date: .abbreviated, time: .shortened)
         style.timeZone = TimeZone(identifier: entry.timeZone) ?? .gmt
         return "\(date.formatted(style)) · \(style.timeZone.identifier)"
     }

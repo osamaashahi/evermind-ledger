@@ -109,6 +109,7 @@ struct PendingDetails: View {
                 }
             } else if let proposal = message.proposal {
                 ExpenseDraftCard(proposal: proposal, today: today, snapshot: snapshot,
+                                 entryCurrency: ledger.entryCurrency(for: message.input),
                                  confirm: { change(.confirmProposal(proposal)) },
                                  edit: { present(.review(message)) },
                                  cancel: discard)

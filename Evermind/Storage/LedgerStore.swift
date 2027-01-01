@@ -55,9 +55,10 @@ actor LedgerStore {
     /// One confirmation covers the queue. Any invalid price rolls back both
     /// the choice and every payment, preserving the original pending drafts.
     func confirmCurrency(_ choice: LedgerCurrency, prices: [UUID: String] = [:],
-                         overriding hint: LedgerCurrency? = nil) throws -> LedgerSnapshot {
+                         overriding hint: LedgerCurrency? = nil, only expected: Set<UUID>? = nil) throws -> LedgerSnapshot {
         try database.transaction {
             let drafts = try pending()
+            if let expected, Set(drafts.map(\.id)) != expected { throw LedgerError.conflict }
             if let selected = try currency() {
                 guard selected == choice else { throw LedgerError.conflict }
             } else {

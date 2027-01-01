@@ -304,7 +304,7 @@ struct LedgerScreen: View {
                     let active = selected == key
                     Button { perform(.day(key)) } label: {
                         VStack(spacing: 1) {
-                            Text(date.formatted(.dateTime.weekday(.abbreviated).locale(Locale(identifier: "en"))))
+                            Text(date.formatted(.dateTime.weekday(.abbreviated)))
                                 .font(.journalMeta(.caption2)).textCase(.uppercase).tracking(0.5)
                                 .foregroundStyle(active ? Color.journalOnAction : Color.journalMuted)
                             Text(date.formatted(.dateTime.day())).font(.journal(.callout)).monospacedDigit()
@@ -335,7 +335,6 @@ struct LedgerScreen: View {
     private func stamp(_ key: String, full: Bool = false) -> String {
         guard let date = PurchaseDay.date(key) else { return key }
         let style = Date.FormatStyle().weekday(full ? .wide : .abbreviated).month(.abbreviated).day()
-            .locale(Locale(identifier: "en_US"))
         return key.prefix(4) == today.prefix(4) ? date.formatted(style) : date.formatted(style.year())
     }
 

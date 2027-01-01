@@ -4,9 +4,17 @@ Daybook opens on today’s spending. The date strip marks days with entries. Tap
 
 ## Ink and Paper
 
-Daybook starts in **Dark ink** unless you have already chosen an appearance. Switch between **Dark ink**, **Warm paper** and **System** under **Sumrise menu → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
+Daybook starts in **System** unless you have already chosen an appearance. Switch between **Dark ink**, **Warm paper** and **System** under **Sumrise menu → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
+
+## Regional defaults
+
+The first priced save uses the iPhone region’s currency when available. A typed currency code, a previous unfinished currency choice or an incompatible amount still opens the currency picker. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.
+
+Date and time labels follow device preferences. “This week” and “last week” follow the calendar’s first weekday. The strip always shows seven consecutive days. Try Sunday and Monday as week starts and compare results with “last 7 days”.
+
+Quantity examples follow the measurement setting. Try **1 lb** and **16 oz** for the same item at the same total. They should show the same price per pound. Metric quantities stay metric. A bare count still means pieces.
 
 ## Run the source project
 
@@ -32,7 +40,7 @@ Before installing over an earlier build, export an encrypted backup if you might
 
 Start with a fresh test ledger, English (US) number formatting and a currency with two decimal places.
 
-1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Tap the up arrow and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
+1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Tap the up arrow. On an iPhone set to the US region, the first save should use USD automatically. After saving, Daybook should show 560. The milk row should show 2 L.
 2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and tap **Save purchase** once. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
@@ -43,7 +51,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 
 Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. The journal has no history of new questions. Older conversations remain in the data for compatibility.
 
-Use the Daybook input bar for purchases. A fully parsed list saves in one action after currency setup. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
+Use the Daybook input bar for purchases. A fully parsed list saves in one action with the journal currency or the regional default. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
 
 ## Checks before a wider trial
 

@@ -6,6 +6,7 @@ struct ExpenseDraftCard: View {
     let proposal: ExpenseProposal
     let today: String
     let snapshot: LedgerSnapshot
+    let entryCurrency: LedgerCurrency?
     let confirm: () -> Void
     let edit: () -> Void
     let cancel: () -> Void
@@ -183,7 +184,10 @@ struct ExpenseDraftCard: View {
 
     private var actionTitle: String {
         if proposal.pricedCount == 0 { return proposal.entries.count == 1 ? "Enter price" : "Enter prices" }
-        if proposal.currency == nil { return "Choose currency" }
+        if proposal.currency == nil {
+            guard let entryCurrency else { return "Choose currency" }
+            return "Save expense in \(entryCurrency.code)"
+        }
         return proposal.pricedCount == 1 ? "Save expense" : "Save \(proposal.pricedCount) expenses"
     }
 }

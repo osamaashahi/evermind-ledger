@@ -51,7 +51,7 @@ extension Purchase {
 func dayLabel(_ key: String, today: String) -> String {
     if key == today { return "Today" }
     guard let date = PurchaseDay.date(key) else { return key }
-    return date.formatted(.dateTime.locale(Locale(identifier: "en")).day().month(.abbreviated).year())
+    return date.formatted(.dateTime.day().month(.abbreviated).year())
 }
 
 struct LedgerButtonStyle: ButtonStyle {
@@ -161,7 +161,7 @@ struct DaybookExpenseSheet: View {
         _input = State(initialValue: EntryFields(purchase: purchase, day: day))
     }
 
-    private var currency: LedgerCurrency? { purchase?.currency ?? ledger.snapshot?.currency }
+    private var currency: LedgerCurrency? { purchase?.currency ?? ledger.entryCurrency() }
     private var pending: Bool { input.amount.trimmingCharacters(in: .whitespaces).isEmpty }
     private var unchanged: Bool {
         guard let purchase, let draft = try? input.draft() else { return false }
@@ -234,7 +234,7 @@ struct DaybookExpenseSheet: View {
     private var date: some View {
         let day = PurchaseDay.date(input.day) ?? .now
         let today = PurchaseDay.key(.now)
-        let style = Date.FormatStyle().weekday(.abbreviated).month(.abbreviated).day().locale(Locale(identifier: "en_US"))
+        let style = Date.FormatStyle().weekday(.abbreviated).month(.abbreviated).day()
         let stamp = day.formatted(input.day.prefix(4) == today.prefix(4) ? style : style.year())
         let prefix = input.day == today ? "Today · " : ""
         let hint = purchase == nil ? ". Leave a price blank to finish later." : ""
@@ -268,7 +268,7 @@ struct DaybookExpenseSheet: View {
             field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Pending" : "Price",
                   text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
         }
-        field("Quantity", placeholder: "e.g. 6, 2 L or 500 g", text: $input.quantity, id: "quantityInput", key: .quantity)
+        field("Quantity", placeholder: "e.g. 6, \(LedgerQuantity.examples())", text: $input.quantity, id: "quantityInput", key: .quantity)
         if let currency, let draft = try? input.draft(), let unit = draft.unitPrice(in: currency) {
             Text(unit.label).font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("entryRate")
@@ -287,6 +287,10 @@ struct DaybookExpenseSheet: View {
                 .accessibilityLabel(label)
                 .accessibilityIdentifier(id)
                 .ledgerInput(focused: focus == key)
+                .contentShape(Rectangle())
+                .simultaneousGesture(TapGesture().onEnded {
+                    if focus != key { focus = key }
+                })
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

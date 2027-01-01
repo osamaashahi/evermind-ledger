@@ -7,7 +7,8 @@ struct EvermindApp: App {
 
     @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     private static let model = V13Runtime()
-    @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30))
+    @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30),
+                                              regionalCurrency: { LedgerCurrency.suggested })
 
     var body: some Scene {
         WindowGroup {

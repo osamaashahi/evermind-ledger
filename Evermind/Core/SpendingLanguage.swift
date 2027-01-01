@@ -50,7 +50,7 @@ enum SpendingLanguage {
     }
 
     static func resolve(_ text: String, day: String, previous: SpendingQuery?,
-                        earlier: SpendingQuery?, known: Set<String>) -> SpendingQuery? {
+                        earlier: SpendingQuery?, known: Set<String>, firstWeekday: Int = 2) -> SpendingQuery? {
         guard text.utf8.count <= 600 else { return nil }
         let words = tokens(text)
         guard !words.isEmpty, words.count <= 60 else { return nil }
@@ -70,7 +70,7 @@ enum SpendingLanguage {
             context = SpendingQuery(items: .named(a + b), from: last.from, until: last.until, metric: last.metric)
         }
         if let split = comparisonBoundary(keys) {
-            return comparison(Array(words[..<split]), Array(words[(split + 1)...]), day: day, previous: context, known: known)
+            return comparison(Array(words[..<split]), Array(words[(split + 1)...]), day: day, previous: context, known: known, firstWeekday: firstWeekday)
         }
         if let previous, let other = previous.against {
             let pair = keys.contains("both") || keys.contains("two")
@@ -80,7 +80,7 @@ enum SpendingLanguage {
                 context = SpendingQuery(items: .named(a + b), from: previous.from, until: previous.until)
             } else if keys.contains("comparison") || pair ||
                         ["and", "same", "just", "only"].contains(keys.first ?? "") {
-                if let refined = refineComparison(words, day: day, known: known, previous: previous, other: other) {
+                if let refined = refineComparison(words, day: day, known: known, previous: previous, other: other, firstWeekday: firstWeekday) {
                     return refined
                 }
                 // A fully specified new question is independent of the comparison.
@@ -88,7 +88,7 @@ enum SpendingLanguage {
             }
         }
         guard !keys.contains("compare"), !keys.contains("than"), !keys.contains("comparison"),
-              let part = Clause(words, day: day, previous: context, known: known),
+              let part = Clause(words, day: day, previous: context, known: known, firstWeekday: firstWeekday),
               let query = part.question(previous: context) else { return nil }
         return try? query.validated()
     }
@@ -96,10 +96,10 @@ enum SpendingLanguage {
     /// Keep what was contrasted fixed. A period comparison can be narrowed
     /// to an item, and an item comparison moved to another period.
     private static func refineComparison(_ words: [String], day: String, known: Set<String>,
-                                         previous: SpendingQuery, other: SpendingQuery.Scope) -> SpendingQuery? {
+                                         previous: SpendingQuery, other: SpendingQuery.Scope, firstWeekday: Int) -> SpendingQuery? {
         let keys = words.map { $0.lowercased() }
         let repeating = keys.contains("two") && (keys.contains("compare") || keys.contains("more"))
-        guard let part = Clause(words, day: day, previous: previous, known: known, comparing: repeating),
+        guard let part = Clause(words, day: day, previous: previous, known: known, firstWeekday: firstWeekday, comparing: repeating),
               part.metric == nil || repeating else { return nil }
         if previous.items == other.items, let items = part.items, part.period == nil, !part.allTime {
             return try? SpendingQuery(items: items, from: previous.from, until: previous.until, metric: .compare,
@@ -146,10 +146,10 @@ enum SpendingLanguage {
     /// Each side may share an explicit period or item with its sibling.
     /// "That" is different: preserve the entire referenced scope on that side.
     private static func comparison(_ left: [String], _ right: [String], day: String,
-                                   previous: SpendingQuery?, known: Set<String>) -> SpendingQuery? {
+                                   previous: SpendingQuery?, known: Set<String>, firstWeekday: Int) -> SpendingQuery? {
         guard !right.isEmpty,
-              let a = Clause(left.isEmpty ? ["that"] : left, day: day, previous: previous, known: known, comparing: true),
-              let b = Clause(right, day: day, previous: previous, known: known, comparing: true),
+              let a = Clause(left.isEmpty ? ["that"] : left, day: day, previous: previous, known: known, firstWeekday: firstWeekday, comparing: true),
+              let b = Clause(right, day: day, previous: previous, known: known, firstWeekday: firstWeekday, comparing: true),
               a.hasScope || a.reference, b.hasScope || b.reference,
               (!a.reference && !b.reference) || previous != nil else { return nil }
         func side(_ part: Clause, sharing other: Clause) -> SpendingQuery.Scope {
@@ -180,9 +180,9 @@ enum SpendingLanguage {
         let contextual: Bool
         var hasScope: Bool { items != nil || period != nil || allTime }
 
-        init?(_ words: [String], day: String, previous: SpendingQuery?, known: Set<String>, comparing: Bool = false) {
+        init?(_ words: [String], day: String, previous: SpendingQuery?, known: Set<String>, firstWeekday: Int, comparing: Bool = false) {
             var body = words
-            guard let date = extractPeriod(&body, day: day, previous: previous) else { return nil }
+            guard let date = extractPeriod(&body, day: day, previous: previous, firstWeekday: firstWeekday) else { return nil }
             period = date.range
             allTime = date.allTime
             keys = labelAwareKeys(body, known: known)
@@ -241,7 +241,7 @@ private extension SpendingLanguage {
 
     /// Longest complete calendar expression wins. A second range in one
     /// clause is ambiguous. Leave all unconsumed words for validation.
-    static func extractPeriod(_ words: inout [String], day: String, previous: SpendingQuery?) -> DateConstraint? {
+    static func extractPeriod(_ words: inout [String], day: String, previous: SpendingQuery?, firstWeekday: Int) -> DateConstraint? {
         var result = DateConstraint()
         var index = 0
         while index < words.count {
@@ -259,7 +259,7 @@ private extension SpendingLanguage {
             if head == "those", rest.count >= 3, rest[2] == "days" {
                 guard let start = previous?.from, let end = previous?.until,
                       let last = PurchaseDay.offset(end, by: -1),
-                      QuestionDates.parse("last " + rest[1] + " days", day: last)?.from == start
+                      QuestionDates.parse("last " + rest[1] + " days", day: last, firstWeekday: firstWeekday)?.from == start
                 else { return nil }
                 // Keep the pronoun. The earlier bounds are already absolute.
                 words.removeSubrange((index + 1)...(index + 2))
@@ -273,7 +273,7 @@ private extension SpendingLanguage {
                 count = head == "all" ? 2 : 1
             } else if unit && rest.starts(with: [head, "before", "that"]) {
                 guard let start = previous?.from, let anchor = PurchaseDay.offset(start, by: -1) else { return nil }
-                range = QuestionDates.parse("this " + head, day: anchor)
+                range = QuestionDates.parse("this " + head, day: anchor, firstWeekday: firstWeekday)
                 if head == "day" { range = .init(from: anchor, until: start) }
                 guard range?.until == start else { return nil }
                 count = 3
@@ -283,13 +283,13 @@ private extension SpendingLanguage {
                 words.remove(at: index)
                 continue
             } else if unit && index >= 2 && words[(index - 2)..<index].map({ $0.lowercased() }) == ["of", "the"] {
-                range = QuestionDates.parse("this " + head, day: day)
+                range = QuestionDates.parse("this " + head, day: day, firstWeekday: firstWeekday)
                 guard range != nil else { return nil }
                 count = 1
             } else if QuestionDates.canStart(head) {
                 for length in (1...rest.count).reversed() {
                     let phrase = rest.prefix(length).joined(separator: " ").replacingOccurrences(of: " ,", with: ",")
-                    if let parsed = QuestionDates.parse(phrase, day: day) {
+                    if let parsed = QuestionDates.parse(phrase, day: day, firstWeekday: firstWeekday) {
                         // A bare year must be a date, not a proposed amount.
                         if length == 1, head.first?.isNumber == true, head.count == 4,
                            index > 0, ["pay", "paid", "spend", "spent", "cost"].contains(words[index - 1].lowercased()) {

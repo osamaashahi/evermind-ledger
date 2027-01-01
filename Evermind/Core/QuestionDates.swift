@@ -45,7 +45,7 @@ enum QuestionDates {
 
     /// Input must be the entire date expression. Unrecognized or incomplete
     /// ranges never degrade to a single endpoint or a wider default.
-    static func parse(_ phrase: String, day: String) -> Range? {
+    static func parse(_ phrase: String, day: String, firstWeekday: Int = 2) -> Range? {
         guard phrase.utf8.count <= 160 else { return nil }
         var words = phrase.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
         if let head = words.first, ["on", "in", "over", "during", "for", "throughout"].contains(head) {
@@ -53,7 +53,7 @@ enum QuestionDates {
         }
         if words.first == "the" { words.removeFirst() }
         guard let first = words.first, canStart(first),
-              let reader = Reader(day: day) else { return nil }
+              let reader = Reader(day: day, firstWeekday: firstWeekday) else { return nil }
         return reader.resolve(words)
     }
 
@@ -83,9 +83,11 @@ enum QuestionDates {
         let tomorrow: Date
         let year: Int
 
-        init?(day: String) {
+        init?(day: String, firstWeekday: Int) {
+            guard (1...7).contains(firstWeekday) else { return nil }
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = .gmt
+            calendar.firstWeekday = firstWeekday
             guard let today = PurchaseDay.date(day, zone: .gmt),
                   let tomorrow = calendar.date(byAdding: .day, value: 1, to: today),
                   calendar.component(.year, from: tomorrow) <= 9999 else { return nil }
@@ -180,11 +182,17 @@ enum QuestionDates {
 
             // Monday is zero. A bare weekday includes today. "Last Friday"
             // always means a Friday strictly before the captured day.
-            let index = (calendar.component(.weekday, from: today) + 5) % 7
+            let weekday = calendar.component(.weekday, from: today)
+            let index = (weekday + 5) % 7
+            let weekOffset = (weekday - calendar.firstWeekday + 7) % 7
             let prior = ["last", "previous", "prior", "past"].contains(first)
             let current = first == "this" || first == "current"
             if let target = weekdays[last], words.count == 1 || (words.count == 2 && (prior || current)) {
                 var distance = target - index
+                if current {
+                    let relative = (target + 2 - calendar.firstWeekday + 7) % 7
+                    distance = relative - weekOffset
+                }
                 if !current && (distance > 0 || (prior && distance == 0)) { distance -= 7 }
                 return single(move(.day, distance))
             }
@@ -212,8 +220,8 @@ enum QuestionDates {
                     let end = excludeToday ? today : tomorrow
                     return span(move(.day, -count, from: end), end)
                 case "week", "weeks":
-                    let start = move(.day, -index)
-                    return current ? span(start, tomorrow) : span(move(.day, -index - 7 * count), start)
+                    let start = move(.day, -weekOffset)
+                    return current ? span(start, tomorrow) : span(move(.day, -weekOffset - 7 * count), start)
                 case "month", "months":
                     guard let start = move(.day, 1 - calendar.component(.day, from: today)) else { return nil }
                     return current ? span(start, tomorrow) : span(move(.month, -count, from: start), start)

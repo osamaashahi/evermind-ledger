@@ -46,9 +46,10 @@ private struct PriceSheet: View {
     @FocusState private var typing: Bool
 
     let advance: (() -> Void)?
+    private var currency: LedgerCurrency? { message.currency ?? ledger.entryCurrency(for: message.input) }
 
     var body: some View {
-        ConversationForm(ledger: ledger, title: "Enter price", action: message.currency == nil
+        ConversationForm(ledger: ledger, title: "Enter price", action: currency == nil
                          ? "Continue to currency" : "Save price", identifier: "savePrice",
                          finishTyping: { typing = false }, advance: saveAndAdvance, prepare: reply) {
             Section {
@@ -76,7 +77,7 @@ private struct PriceSheet: View {
                         .monospacedDigit()
                         .ledgerInput(focused: typing)
                 }
-                if let currency = message.currency {
+                if let currency {
                     LabeledContent("Currency", value: currency.code)
                     if let minor = try? replyFormat.minorUnits(replyAmount, currency: currency) {
                         LabeledContent("To record", value: "\(currency.code) \(currency.formatted(minor))")
@@ -87,7 +88,7 @@ private struct PriceSheet: View {
                 Text("How much was \(part.item)?").textCase(nil).font(.journal(.title2))
                     .foregroundStyle(Color.daybookInk)
             } footer: {
-                if message.currency == nil {
+                if currency == nil {
                     Text("Choose your currency next. Nothing counts until you confirm it.")
                         .foregroundStyle(Color.journalBody)
                 } else if let currency = message.currency, currency != ledger.snapshot?.currency {
@@ -139,6 +140,8 @@ struct MessageReviewSheet: View {
     @FocusState private var focus: Field?
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var currency: LedgerCurrency? { message.currency ?? ledger.entryCurrency(for: message.input) }
+
     private enum Field: Hashable {
         case item(UUID), price(UUID), quantity(UUID)
     }
@@ -173,7 +176,7 @@ struct MessageReviewSheet: View {
             ForEach($entries) { $entry in
                 Section {
                     reviewFields($entry)
-                    if let currency = message.currency, let label = entry.rate(in: currency) {
+                    if let currency, let label = entry.rate(in: currency) {
                         Text(verbatim: label).font(.footnote).foregroundStyle(Color.accentColor)
                     }
                     if entry.canWait(on: message.input.day) {
@@ -189,7 +192,6 @@ struct MessageReviewSheet: View {
                         get: { PurchaseDay.date(entry.day) ?? .now },
                         set: { $entry.day.wrappedValue = PurchaseDay.key($0) }
                     ), in: ...max(Date.now, PurchaseDay.date(message.input.day) ?? .now), displayedComponents: .date)
-                    .environment(\.locale, Locale(identifier: "en"))
                     if entries.count > 1 {
                         Button("Remove item", role: .destructive) {
                             focus = nil
@@ -247,7 +249,7 @@ struct MessageReviewSheet: View {
 
     private func reviewFields(_ entry: Binding<ReviewEntry>) -> some View {
         let id = entry.wrappedValue.id
-        let amountLabel = message.currency.map { "Amount (\($0.code))" } ?? "Amount"
+        let amountLabel = currency.map { "Amount (\($0.code))" } ?? "Amount"
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
@@ -275,7 +277,7 @@ struct MessageReviewSheet: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 LedgerFieldLabel(title: "Quantity", optional: true)
-                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 6, 2 L or 500 g").foregroundColor(.journalMuted))
+                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 6, \(LedgerQuantity.examples())").foregroundColor(.journalMuted))
                     .accessibilityLabel("Quantity")
                     .accessibilityIdentifier("reviewQuantity")
                     .focused($focus, equals: .quantity(id))
@@ -293,7 +295,7 @@ struct MessageReviewSheet: View {
 
     private var buttonTitle: String {
         if priced.isEmpty { return "Add price later" }
-        if message.currency == nil { return "Continue to currency" }
+        if currency == nil { return "Continue to currency" }
         return priced.count == 1 ? "Save expense" : "Save \(priced.count) expenses"
     }
 

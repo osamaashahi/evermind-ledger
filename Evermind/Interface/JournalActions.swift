@@ -5,6 +5,7 @@ struct JournalActions: View {
     @Binding var text: String
     let input: ChatInput
     let sending: Bool
+    let entryCurrency: LedgerCurrency?
     let focus: FocusState<Bool>.Binding
     let destinationDay: String
     let moveDraft: () -> Void
@@ -166,7 +167,7 @@ struct JournalActions: View {
             for entry in entries {
                 let name = (entry.quantity.map { localizedQuantity($0) + " " } ?? "") + entry.item
                 if let amount = entry.amount {
-                    if let currency = input.currency, let value = try? input.format.minorUnits(amount, currency: currency) {
+                    if let currency = entryCurrency, let value = try? input.format.minorUnits(amount, currency: currency) {
                         saving.append("\(name) \(currency.code) \(currency.formatted(value))")
                     } else {
                         saving.append("\(name) \(amount)")
@@ -175,7 +176,7 @@ struct JournalActions: View {
             }
             var actions: [String] = []
             if !saving.isEmpty {
-                let verb = input.currency == nil ? "Choose currency for" : "Save"
+                let verb = entryCurrency == nil ? "Choose currency for" : "Save"
                 actions.append("\(verb) \(saving.joined(separator: ", "))")
             }
             if !waiting.isEmpty { actions.append("Add price later for \(waiting.joined(separator: ", "))") }

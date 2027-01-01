@@ -14,6 +14,18 @@ final class DaybookLanguageTests: XCTestCase {
         ChatMessage(input: input, currency: input.currency, state: .review, attempt: nil, query: nil).proposal
     }
 
+    func testRegionalExamplesAndExplicitWeightPrices() throws {
+        XCTAssertEqual(LedgerQuantity.examples(locale: Locale(identifier: "en_US")), "2 lb or 8 oz")
+        XCTAssertEqual(LedgerQuantity.examples(locale: Locale(identifier: "en_PK")), "2 L or 500 g")
+        let pound = try XCTUnwrap(LedgerQuantity.parse("1 pound")?.unitPrice(amountMinor: 700, currency: pkr))
+        let ounces = try XCTUnwrap(LedgerQuantity.parse("8 ounces")?.unitPrice(amountMinor: 350, currency: pkr))
+        XCTAssertEqual(pound.difference(from: ounces), 0)
+        XCTAssertEqual(ounces.per, "lb")
+        XCTAssertEqual(ounces.quantity.compatibleUnits, ["lb", "oz"])
+        let grams = try XCTUnwrap(LedgerQuantity.parse("500 g")?.unitPrice(amountMinor: 350, currency: pkr))
+        XCTAssertNil(grams.difference(from: pound))
+    }
+
     func testReviewHintsPreserveOnlyUnambiguousFields() {
         typealias Fields = ConversationParser.ReviewFields
         XCTAssertEqual(ConversationParser.reviewFields(input("Paid 170")),

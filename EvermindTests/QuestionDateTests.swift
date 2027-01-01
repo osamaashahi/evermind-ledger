@@ -29,6 +29,20 @@ final class QuestionDateTests: XCTestCase {
         check(["day before yesterday"], "2025-12-30", "2025-12-31", on: "2026-01-01")
     }
 
+    func testRegionalWeekBoundariesForLiveQuestions() {
+        let input = ChatInput(text: "How much did I spend this week?", day: day)
+        for (first, start) in [(1, "2026-07-12"), (2, "2026-07-13"), (7, "2026-07-11")] {
+            let query = ConversationParser.lookup(input, known: [], firstWeekday: first)
+            XCTAssertEqual(query.from, start)
+            XCTAssertEqual(query.until, "2026-07-16")
+            XCTAssertEqual(ConversationParser.journalRoute(input, known: [], firstWeekday: first), .query(query))
+            XCTAssertEqual(QuestionDates.parse("last week", day: day, firstWeekday: first)?.until, start)
+            XCTAssertEqual(QuestionDates.parse("last 7 days", day: day, firstWeekday: first)?.from, "2026-07-09")
+        }
+        XCTAssertEqual(QuestionDates.parse("this Sunday", day: day, firstWeekday: 1)?.from, "2026-07-12")
+        XCTAssertNil(QuestionDates.parse("this Sunday", day: day, firstWeekday: 2))
+    }
+
     func testWeeksStartOnMondayAndWeekendsAreSaturdaySunday() {
         check(["week to date", "so far this week", "this week so far", "this week"], "2026-07-13", "2026-07-16")
         check(["last week", "previous week", "during the prior week"], "2026-07-06", "2026-07-13")

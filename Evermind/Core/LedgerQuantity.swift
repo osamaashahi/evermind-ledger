@@ -13,6 +13,8 @@ struct LedgerQuantity: Equatable, Sendable {
         "l": "L", "liter": "L", "liters": "L", "litre": "L", "litres": "L",
         "ml": "mL", "milliliter": "mL", "milliliters": "mL", "millilitre": "mL", "millilitres": "mL",
         "kg": "kg", "kilogram": "kg", "kilograms": "kg",
+        "lb": "lb", "lbs": "lb", "pound": "lb", "pounds": "lb",
+        "oz": "oz", "ounce": "oz", "ounces": "oz",
         "g": "g", "gram": "g", "grams": "g",
         "pc": "pcs", "pcs": "pcs", "piece": "pcs", "pieces": "pcs", "unit": "pcs", "units": "pcs",
         "dozen": "dozen", "dozens": "dozen", "doz": "dozen",
@@ -62,10 +64,16 @@ struct LedgerQuantity: Equatable, Sendable {
         return LedgerQuantity(count: number.stringValue, unit: unit, value: number.decimalValue)
     }
 
+    // Region chooses examples only. An entered unit is always authoritative.
+    static func examples(locale: Locale = .autoupdatingCurrent) -> String {
+        locale.measurementSystem == .metric ? "2 L or 500 g" : "2 lb or 8 oz"
+    }
+
     var compatibleUnits: [String] {
         switch unit {
         case "L", "mL": return ["L", "mL"]
         case "kg", "g": return ["kg", "g"]
+        case "lb", "oz": return ["lb", "oz"]
         case "pcs", "dozen": return ["pcs", "dozen"]
         default: return ["pack"]
         }
@@ -75,6 +83,7 @@ struct LedgerQuantity: Equatable, Sendable {
         switch unit {
         case "L", "mL": return "L"
         case "kg", "g": return "kg"
+        case "lb", "oz": return "lb"
         case "pcs", "dozen": return "pc"
         default: return "pack"
         }
@@ -83,6 +92,7 @@ struct LedgerQuantity: Equatable, Sendable {
     fileprivate var normalized: Decimal {
         switch unit {
         case "mL", "g": return value / 1000
+        case "oz": return value / 16
         case "dozen": return value * 12
         default: return value
         }

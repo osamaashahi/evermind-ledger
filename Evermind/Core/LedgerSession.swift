@@ -12,6 +12,7 @@ final class LedgerSession {
     private(set) var version = 0
     private(set) var isBusy = false
     private(set) var unavailable: String?
+    @ObservationIgnored private let regionalCurrency: @Sendable () -> LedgerCurrency?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
     private(set) var generation = 0
@@ -28,10 +29,12 @@ final class LedgerSession {
     init(evaluationInterpreter: (any ExpenseInterpreter)? = nil,
          suggestionModel: (any SuggestionModel)? = nil,
          timeout: Duration = .seconds(15),
+         regionalCurrency: @escaping @Sendable () -> LedgerCurrency? = { nil },
          openStore: @escaping @Sendable () throws -> LedgerStore = { try LedgerStore.open() }) {
         self.evaluationInterpreter = evaluationInterpreter
         self.suggestionModel = evaluationInterpreter == nil ? suggestionModel : nil
         self.timeout = timeout
+        self.regionalCurrency = regionalCurrency
         self.openStore = openStore
     }
 
@@ -96,12 +99,36 @@ final class LedgerSession {
         case edit(PurchaseDraft, Purchase)
     }
 
+    // A typed ISO code or an unfinished currency selection retains its own
+    // confirmation flow. Never apply a regional default to existing receipts.
+    func entryCurrency(for input: ChatInput? = nil) -> LedgerCurrency? {
+        guard let snapshot else { return nil }
+        if let currency = input?.currency ?? snapshot.currency { return currency }
+        guard snapshot.pending.isEmpty, input?.currencyHint == nil else { return nil }
+        return regionalCurrency()
+    }
+
+    private func submittedIDs(_ change: Change, in current: LedgerSnapshot) -> Set<UUID> {
+        let messageID: UUID
+        switch change {
+        case .add(let draft): return [draft.id]
+        case .price(let reply): return [reply.id]
+        case .saveJournal(let input, _): messageID = input.id
+        case .review(let id, _): messageID = id
+        case .confirmProposal(let proposal): messageID = proposal.id
+        default: return []
+        }
+        let parts = current.messages.first { $0.id == messageID }?.parts ?? []
+        return Set(parts.compactMap(\.operationID))
+    }
+
     func apply(_ change: Change) async throws {
         guard let store, !isBusy else { throw LedgerError.unavailable }
         let token = generation
         isBusy = true
         defer { if generation == token { isBusy = false } }
-        let next: LedgerSnapshot
+        let firstCurrency = snapshot?.currency == nil ? entryCurrency() : nil
+        var next: LedgerSnapshot
         switch change {
         case .newChat(let drafts): next = try await store.newChat(keepingDrafts: drafts)
         case .selectChat(let id): next = try await store.selectChat(id)
@@ -143,6 +170,22 @@ final class LedgerSession {
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
         }
         guard generation == token else { throw LedgerError.unavailable }
+        // Only the purchase the user just saved can establish the default.
+        // Interruptions and unsupported precision leave a recoverable draft.
+        if let firstCurrency, next.currency == nil, !next.pending.isEmpty,
+           next.messages.currencyHint(for: next.pending) == nil {
+            let ids = Set(next.pending.map(\.id))
+            if ids == submittedIDs(change, in: next) {
+                do {
+                    next = try await store.confirmCurrency(firstCurrency, only: ids)
+                } catch {
+                    // The initial capture is already durable. Surface it in
+                    // the currency picker rather than inviting another save.
+                    next = try await store.snapshot()
+                }
+                guard generation == token else { throw LedgerError.unavailable }
+            }
+        }
         snapshot = next
         backgroundFailure = nil
         reconcileAttempts(next)

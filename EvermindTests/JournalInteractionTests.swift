@@ -43,6 +43,67 @@ final class JournalInteractionTests: XCTestCase {
         return try await store.saveJournalEntries(input, entries: entries)
     }
 
+    @MainActor
+    func testRegionalDefaultOnlyAppliesToNewlySavedExpenses() async throws {
+        let store = try makeStore()
+        let usd = currency
+        let session = LedgerSession(regionalCurrency: { usd }) { store }
+        await session.load()
+        XCTAssertEqual(session.entryCurrency(), usd)
+        XCTAssertNil(session.snapshot?.currency)
+        let input = ChatInput(text: "2 lb apples 5, Milk", day: today)
+        guard case .entries(let entries) = ConversationParser.journalRoute(input, known: []) else {
+            return XCTFail(input.text)
+        }
+        try await session.apply(.saveJournal(input, entries))
+        let first = try XCTUnwrap(session.snapshot)
+        XCTAssertEqual(first.currency, usd)
+        XCTAssertEqual(first.purchases.first?.amountMinor, 500)
+        XCTAssertEqual(first.purchases.first?.quantity, "2 lb")
+        XCTAssertEqual(first.waitingForPrice.count, 1)
+        let eur = try XCTUnwrap(LedgerCurrency.lookup("EUR"))
+        try await session.apply(.setDefault(eur))
+        XCTAssertEqual(session.entryCurrency(), eur)
+        XCTAssertEqual(session.snapshot?.purchases.first?.currency, usd)
+    }
+
+    @MainActor
+    func testExplicitCurrencyAndUnfinishedReceiptsAreNeverAutoConfirmed() async throws {
+        let store = try makeStore()
+        let usd = currency
+        let session = LedgerSession(regionalCurrency: { usd }) { store }
+        await session.load()
+        let input = ChatInput(text: "Tea 5 EUR", day: today)
+        XCTAssertNil(session.entryCurrency(for: input))
+        guard case .entries(let entries) = ConversationParser.journalRoute(input, known: []) else {
+            return XCTFail(input.text)
+        }
+        try await session.apply(.saveJournal(input, entries))
+        XCTAssertNil(session.snapshot?.currency)
+        XCTAssertNil(session.entryCurrency())
+        let draft = PurchaseDraft(id: UUID(), item: "Bread", amount: "3", format: AmountFormat(), paidDay: today)
+        try await session.apply(.add(draft))
+        XCTAssertEqual(session.snapshot?.pending.count, 2)
+        XCTAssertEqual(session.snapshot?.purchases.count, 0)
+        do {
+            _ = try await store.confirmCurrency(usd, only: [draft.id])
+            XCTFail("A stale save must never confirm another draft")
+        } catch LedgerError.conflict {}
+    }
+
+    @MainActor
+    func testRegionalCurrencyDoesNotRoundAnIncompatiblePrice() async throws {
+        let store = try makeStore()
+        let yen = try XCTUnwrap(LedgerCurrency.lookup("JPY"))
+        let session = LedgerSession(regionalCurrency: { yen }) { store }
+        await session.load()
+        let draft = PurchaseDraft(id: UUID(), item: "Tea", amount: "4.50", format: AmountFormat(locale: Locale(identifier: "en_US")), paidDay: today)
+        try await session.apply(.add(draft))
+        XCTAssertNil(session.snapshot?.currency)
+        XCTAssertEqual(session.snapshot?.pending.first?.amount, "4.50")
+        XCTAssertEqual(session.snapshot?.purchases.count, 0)
+    }
+
     func testCountedPurchaseUsesTotalAndPreservesOtherItems() async throws {
         let store = try makeStore()
         _ = try await send("6 oranges for 170", to: store)

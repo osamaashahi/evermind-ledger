@@ -6,8 +6,8 @@ enum ConversationParser {
     /// Explicit questions that can't be resolved are still read-only turns.
     /// Keep this distinction out of the low-level validation API.
     static func route(_ input: ChatInput, known: Set<String>, previous: SpendingQuery?,
-                      earlier: SpendingQuery? = nil) -> ChatIntent {
-        let result = parse(input, known: known, previous: previous, earlier: earlier)
+                      earlier: SpendingQuery? = nil, firstWeekday: Int = 2) -> ChatIntent {
+        let result = parse(input, known: known, previous: previous, earlier: earlier, firstWeekday: firstWeekday)
         if case .review = result, SpendingLanguage.isQuestion(input.text, following: previous != nil) {
             return .query(.clarification)
         }
@@ -15,7 +15,7 @@ enum ConversationParser {
     }
 
     static func parse(_ input: ChatInput, known: Set<String> = [], previous: SpendingQuery? = nil,
-                      earlier: SpendingQuery? = nil) -> ChatIntent {
+                      earlier: SpendingQuery? = nil, firstWeekday: Int = 2) -> ChatIntent {
         let text = trimmed(input.text[...])
         guard !text.isEmpty, !text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return .review }
@@ -42,7 +42,7 @@ enum ConversationParser {
 
         if question {
             guard let query = SpendingLanguage.resolve(String(text), day: input.day, previous: previous,
-                                                       earlier: earlier, known: known)
+                                                       earlier: earlier, known: known, firstWeekday: firstWeekday)
             else { return .review }
             return .query(query)
         }
@@ -58,15 +58,15 @@ enum ConversationParser {
     }
 
     /// Ask never submits a purchase, even when the text looks like shorthand.
-    static func lookup(_ input: ChatInput, known: Set<String>) -> SpendingQuery {
-        guard case .query(let query) = route(input, known: known, previous: nil) else { return .clarification }
+    static func lookup(_ input: ChatInput, known: Set<String>, firstWeekday: Int = Calendar.autoupdatingCurrent.firstWeekday) -> SpendingQuery {
+        guard case .query(let query) = route(input, known: known, previous: nil, firstWeekday: firstWeekday) else { return .clarification }
         return query
     }
 
     /// The journal has a single, explicit Save action for an exact parse.
     /// No predictions, previous questions or pending cards can supply values.
-    static func journalRoute(_ input: ChatInput, known: Set<String>) -> ChatIntent {
-        let intent = route(input, known: known, previous: nil)
+    static func journalRoute(_ input: ChatInput, known: Set<String>, firstWeekday: Int = Calendar.autoupdatingCurrent.firstWeekday) -> ChatIntent {
+        let intent = route(input, known: known, previous: nil, firstWeekday: firstWeekday)
         switch intent {
         case .entries, .number, .query: return intent
         case .interpret:

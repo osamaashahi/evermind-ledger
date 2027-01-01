@@ -119,7 +119,7 @@ struct PriceBook: View {
             }
         } else {
             Text(ItemName.key(search).isEmpty
-                 ? "Add a quantity like 1 L or 500 g to start comparing prices."
+                 ? "Add a quantity like \(LedgerQuantity.examples()) to start comparing prices."
                  : "No measured purchases match that name.")
                 .foregroundStyle(Color.journalBody)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -529,7 +529,7 @@ private extension LedgerUnitPrice {
 
 private func priceDay(_ purchase: Purchase, year: Bool = false) -> String {
     guard let date = PurchaseDay.date(purchase.paidDay) else { return purchase.paidDay }
-    let style = Date.FormatStyle.dateTime.locale(Locale(identifier: "en_US")).month(.abbreviated).day()
+    let style = Date.FormatStyle.dateTime.month(.abbreviated).day()
     return date.formatted(year || purchase.paidDay.prefix(4) != PurchaseDay.key(.now).prefix(4) ? style.year() : style)
 }
 
