@@ -19,7 +19,6 @@ struct PendingPriceFlow: View {
         let current = selection ?? Target(message: message, part: part)
         PriceSheet(ledger: ledger, message: current.message, part: current.part, number: number,
                    advance: advance(after: current))
-            .id(current.part.id)
     }
 
     private func advance(after current: Target) -> (() -> Void)? {
@@ -51,7 +50,7 @@ private struct PriceSheet: View {
     var body: some View {
         ConversationForm(ledger: ledger, title: "Enter price", action: message.currency == nil
                          ? "Continue to currency" : "Save price", identifier: "savePrice",
-                         finishTyping: { typing = false }, advance: advance, prepare: reply) {
+                         finishTyping: { typing = false }, advance: saveAndAdvance, prepare: reply) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
@@ -97,7 +96,23 @@ private struct PriceSheet: View {
             }
             .ledgerRows()
         }
-        .task { if number == nil { typing = true } }
+        .task(id: part.id) {
+            guard number == nil else { return }
+            // Reuse the same field and let the form re-enable after a save.
+            await Task.yield()
+            if !Task.isCancelled { typing = true }
+        }
+    }
+
+    private var saveAndAdvance: (() -> Void)? {
+        guard let advance else { return nil }
+        return {
+            // Invoked only after the previous price has been committed.
+            amount = ""
+            format = AmountFormat()
+            operation = UUID()
+            advance()
+        }
     }
 
     // An explicitly selected number must stay attached to its original text
@@ -382,7 +397,7 @@ private struct ConversationForm<Fields: View>: View {
 
     private func submit(then next: (() -> Void)? = nil) {
         guard !saving, !ledger.isBusy else { return }
-        finishTyping()
+        if next == nil { finishTyping() }
         saving = true
         Task {
             defer { saving = false }

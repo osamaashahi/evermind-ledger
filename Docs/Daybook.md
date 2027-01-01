@@ -25,7 +25,7 @@ Before installing over an earlier build, export an encrypted backup if you might
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
 - In **All expenses**, search for an item. Only matching paid amounts contribute to each currency total. Open and close a result, clear the search and check the previous list position.
-- Swipe left on a saved row to reveal **Delete**, or long-press and choose **Delete expense**. Swiping alone leaves the total unchanged. Cancel the confirmation, then try again and confirm. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
+- In Daybook, All expenses, search results or Pending, swipe a row partway left and tap **Delete**. A full swipe goes straight to confirmation. Cancel and check that the row and total are unchanged. Then try again and confirm. Long-pressing a row also offers deletion. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
 
 ## Try a first day
 

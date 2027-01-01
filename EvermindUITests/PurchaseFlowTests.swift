@@ -40,6 +40,23 @@ final class PurchaseFlowTests: XCTestCase {
         element.tap()
     }
 
+    private func dragLeft(on row: XCUIElement, full: Bool) {
+        // Stop before lifting so velocity cannot turn a short reveal into a full swipe.
+        let start = row.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5))
+        let end = row.coordinate(withNormalizedOffset: CGVector(dx: full ? 0.05 : 0.62, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+    }
+
+    private func tapRevealedDelete(on row: XCUIElement, identifier: String) {
+        dragLeft(on: row, full: false)
+        // Native swipe actions can expose only their title in the accessibility tree.
+        let action = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == 'Delete'", identifier)).firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.alerts.firstMatch.exists, "A short drag must only reveal the action")
+        XCTAssertTrue(action.isHittable)
+        action.tap()
+    }
+
     private func enter(_ item: String, _ price: String?, quantity: String? = nil) {
         tap(app.buttons["newExpense"])
         tap(app.textFields["itemInput"])
@@ -288,11 +305,11 @@ final class PurchaseFlowTests: XCTestCase {
         tap(field)
         field.typeText("Coffee 7")
         app.buttons["daybookMenu"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        tea.swipeLeft()
-        let delete = app.buttons["swipeDeleteExpense"]
-        XCTAssertTrue(delete.waitForExistence(timeout: 8))
+        tapRevealedDelete(on: tea, identifier: "swipeDeleteExpense")
+        tap(app.alerts.buttons["Cancel"])
         checkTotal("USD 25.00")
-        tap(delete)
+        checkField(field, value: "Coffee 7")
+        dragLeft(on: tea, full: true)
         tap(app.alerts.buttons["Delete"])
         checkTotal("USD 0.00")
         XCTAssertFalse(app.buttons["undoLastChange"].exists)
@@ -404,7 +421,13 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(pending.waitForExistence(timeout: 25))
         pending.press(forDuration: 1.2)
         tap(app.buttons["Delete pending entry"])
-        tap(app.buttons["Delete"])
+        tap(app.alerts.buttons["Cancel"])
+        dragLeft(on: pending, full: true)
+        tap(app.alerts.buttons["Cancel"])
+        XCTAssertTrue(pending.exists)
+        checkTotal("USD 180.00")
+        tapRevealedDelete(on: pending, identifier: "swipeDeletePending")
+        tap(app.alerts.buttons["Delete"])
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pending)
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 15), .completed)
         checkTotal("USD 180.00")

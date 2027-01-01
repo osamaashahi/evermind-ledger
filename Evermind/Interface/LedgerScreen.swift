@@ -45,7 +45,6 @@ struct LedgerScreen: View {
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var book: Daybook?
     @State private var searchResults: Daybook.Search?
-    @State private var revealed: String?
     @State private var deletingPending: Daybook.Entry?
 
     // Rebuild the day index after a committed change, never on each keystroke.
@@ -61,27 +60,7 @@ struct LedgerScreen: View {
                 .padding(.horizontal, 22).padding(.bottom, 6)
                 .overlay { if focus.wrappedValue { dismissKeyboard } }
             }
-            GeometryReader { space in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        if page == .day {
-                            dayContent(index)
-                        } else {
-                            timeline(index, matches: matches)
-                        }
-                    }
-                    .scrollTargetLayout()
-                    .padding(.horizontal, 22).padding(.bottom, 16)
-                    .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
-                    // Intercept the first tap, including on empty days, but keep
-                    // the gesture inside the scroll view for keyboard dragging.
-                    .overlay {
-                        if focus.wrappedValue || searching { dismissKeyboard }
-                    }
-                }
-                .scrollPosition(id: scrollPosition(filtered: matches != nil), anchor: .top)
-                .scrollDismissesKeyboard(.interactively)
-            }
+            journalList(index, matches: matches)
         }
         .foregroundStyle(Color.daybookInk)
         .alert("Delete pending entry?", isPresented: Binding(
@@ -97,11 +76,60 @@ struct LedgerScreen: View {
             let latest = Daybook(new)
             book = latest
             searchResults = page == .all ? latest.search(navigation.search) : nil
-            revealed = nil
         }
-        .onChange(of: selected) { revealed = nil }
-        .onChange(of: focus.wrappedValue) { revealed = nil }
-        .onChange(of: searching) { revealed = nil }
+    }
+
+    private func journalList(_ index: Daybook, matches: Daybook.Search?) -> some View {
+        let filtered = matches != nil
+        let savedPosition = scrollPosition(filtered: filtered).wrappedValue
+        let keyboardUp = focus.wrappedValue || searching
+        return ScrollViewReader { proxy in
+            List {
+                if page == .day {
+                    dayContent(index)
+                } else {
+                    timeline(index, matches: matches)
+                }
+            }
+            .listStyle(.plain)
+            .listRowSpacing(0)
+            .environment(\.defaultMinListRowHeight, 0)
+            .scrollContentBackground(.hidden)
+            .contentMargins(.top, 0, for: .scrollContent)
+            .contentMargins(.bottom, 16, for: .scrollContent)
+            .coordinateSpace(name: "journalList")
+            .scrollDismissesKeyboard(.interactively)
+            // Rows ignore the first tap while typing. Keep the list itself
+            // interactive for keyboard dragging and taps below the last row.
+            .simultaneousGesture(TapGesture().onEnded {
+                if keyboardUp {
+                    focus.wrappedValue = false
+                    searching = false
+                }
+            }, including: keyboardUp ? .all : .subviews)
+            .onChange(of: filtered, initial: true) {
+                if let savedPosition { proxy.scrollTo(savedPosition, anchor: .top) }
+            }
+            .onChange(of: selected) {
+                if page == .day {
+                    scrollPosition(filtered: false).wrappedValue = "summary"
+                    proxy.scrollTo("summary", anchor: .top)
+                }
+            }
+            .onChange(of: navigation.search) { _, term in
+                guard page == .all else { return }
+                searchResults = index.search(term)
+                if searchResults != nil {
+                    navigation.matchPosition = "matches"
+                    if filtered { proxy.scrollTo("matches", anchor: .top) }
+                }
+            }
+        }
+    }
+
+    private func listRow(_ id: String, filtered: Bool = false) -> JournalListRow {
+        JournalListRow(id: id, keyboardUp: focus.wrappedValue || searching,
+                       position: scrollPosition(filtered: filtered))
     }
 
     private var dismissKeyboard: some View {
@@ -136,36 +164,37 @@ struct LedgerScreen: View {
             strip(index)
         }
         .contentShape(Rectangle())
-        .modifier(JournalSwipe { delta in
+        .modifier(DaySwipe { delta in
             guard !focus.wrappedValue,
                   let next = PurchaseDay.offset(selected, by: delta < 0 ? 1 : -1),
                   next <= today else { return }
             perform(.day(next))
         })
-        .id("summary")
-        sectionHeading(day).id("dayHeading")
-        if day.entries.isEmpty { emptyDay.id("empty") }
+        .buttonStyle(.plain)
+        .modifier(listRow("summary"))
+        sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
+        if day.entries.isEmpty { emptyDay.buttonStyle(.borderless).modifier(listRow("empty")) }
         else { rows(day, totals: day.totals) }
         if day.pending == 0 && snapshot.pendingCount > 0 {
             Button("Pending · \(snapshot.pendingCount)") { perform(.page(.pending)) }
                 .font(.subheadline).frame(minHeight: 44)
-                .id("pending")
+                .buttonStyle(.borderless).modifier(listRow("pending"))
         }
     }
 
     @ViewBuilder private func timeline(_ index: Daybook, matches: Daybook.Search?) -> some View {
         let groups = page == .pending ? index.unfinished : matches?.days ?? index.days
-        if page == .pending { timelineHeading.id("pendingHeading") }
+        if page == .pending { timelineHeading.modifier(listRow("pendingHeading")) }
         if let matches {
-            searchSummary(matches).id("matches")
+            searchSummary(matches).modifier(listRow("matches", filtered: true))
         } else if groups.isEmpty {
             Text(page == .pending ? "All caught up." : "Your expenses will appear here.")
                 .foregroundStyle(Color.journalBody).padding(.vertical, 24)
-                .id("empty")
+                .modifier(listRow("empty"))
         }
         ForEach(groups) { group in
-            dateHeading(group).id(group.id)
-            rows(group, totals: group.totals)
+            dateHeading(group).modifier(listRow(group.id, filtered: matches != nil))
+            rows(group, totals: group.totals, filtered: matches != nil)
         }
     }
 
@@ -364,13 +393,6 @@ struct LedgerScreen: View {
         }
         .padding(.leading, 12)
         .ledgerInput(focused: searching, inset: 0)
-        .onChange(of: navigation.search) { _, term in
-            searchResults = book?.search(term)
-            if searchResults != nil, navigation.matchPosition != "matches" {
-                navigation.matchPosition = "matches"
-            }
-            revealed = nil
-        }
     }
 
     private func searchSummary(_ matches: Daybook.Search) -> some View {
@@ -420,7 +442,7 @@ struct LedgerScreen: View {
         }.buttonStyle(.plain)
     }
 
-    private func rows(_ day: Daybook.Day, totals: [LedgerCurrency: Int64]?) -> some View {
+    private func rows(_ day: Daybook.Day, totals: [LedgerCurrency: Int64]?, filtered: Bool = false) -> some View {
         // Keep each entry a distinct scroll target, even on days with many expenses.
         ForEach(day.entries) { entry in
             let first = day.entries.first?.id == entry.id
@@ -442,16 +464,22 @@ struct LedgerScreen: View {
                         .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
                         .clipped().allowsHitTesting(false)
                 }
-                .id(entry.id)
+                .modifier(listRow(entry.id, filtered: filtered))
+                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                    if !focus.wrappedValue && !searching {
+                        // A destructive role would animate removal before confirmation.
+                        Button { requestDeletion(entry) } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                        .tint(.red)
+                        .accessibilityIdentifier(entry.isPending ? "swipeDeletePending" : "swipeDeleteExpense")
+                    }
+                }
         }
     }
 
     private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
-        let showing = revealed == entry.id
-        return Button {
-            if revealed != nil { revealed = nil }
-            else { open(entry) }
-        } label: {
+        Button { open(entry) } label: {
             rowContent(entry, multipleCurrencies: multipleCurrencies)
                 .padding(.horizontal, 14).padding(.vertical, 7)
                 .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
@@ -460,32 +488,6 @@ struct LedgerScreen: View {
         .buttonStyle(.plain).multilineTextAlignment(.leading)
         .accessibilityIdentifier(identifier(entry))
         .contextMenu { rowActions(entry) }
-        .accessibilityActions { rowActions(entry) }
-        .offset(x: showing ? -92 : 0)
-        .overlay(alignment: .trailing) {
-            if showing { swipeDelete(entry) }
-        }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: showing)
-        .modifier(JournalSwipe { delta in
-            guard !focus.wrappedValue, !searching else { return }
-            revealed = delta < 0 ? entry.id : nil
-        })
-    }
-
-    private func swipeDelete(_ entry: Daybook.Entry) -> some View {
-        Button(role: .destructive) { requestDeletion(entry) } label: {
-            ViewThatFits(in: .horizontal) {
-                Text("Delete").font(.subheadline.weight(.semibold)).fixedSize()
-                Image(systemName: "trash")
-            }
-            .foregroundStyle(Color.journalOnAction)
-            .frame(width: 92).frame(maxHeight: .infinity)
-            .background(Color.journalAccent).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(entry.isPending ? "Delete pending entry" : "Delete expense")
-        .accessibilityIdentifier(entry.isPending ? "swipeDeletePending" : "swipeDeleteExpense")
-        .transition(.move(edge: .trailing))
     }
 
     private func isHighlighted(_ entry: Daybook.Entry) -> Bool {
@@ -574,7 +576,6 @@ struct LedgerScreen: View {
     }
 
     private func requestDeletion(_ entry: Daybook.Entry) {
-        revealed = nil
         if let purchase = entry.purchase { perform(.remove(purchase)) }
         else { deletingPending = entry }
     }
@@ -610,9 +611,33 @@ struct LedgerScreen: View {
 
 }
 
-/// Only decisive horizontal motion changes a date or reveals an action.
-/// A swipe never commits a deletion, regardless of distance or speed.
-private struct JournalSwipe: ViewModifier {
+/// List does not publish scrollPosition like ScrollView. Track just the
+/// row crossing the top edge so returning from search restores the journal.
+private struct JournalListRow: ViewModifier {
+    let id: String
+    let keyboardUp: Bool
+    @Binding var position: String?
+
+    func body(content: Content) -> some View {
+        content
+            .allowsHitTesting(!keyboardUp)
+            .padding(.horizontal, 22)
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .onGeometryChange(for: Bool.self) { geometry in
+                let frame = geometry.frame(in: .named("journalList"))
+                return frame.minY <= 0.5 && frame.maxY > 0.5
+            } action: { atTop in
+                if atTop && position != id { position = id }
+            }
+            .id(id)
+    }
+}
+
+/// Only the landscape and date strip handle horizontal day navigation.
+/// Expense rows use the system list swipe behavior.
+private struct DaySwipe: ViewModifier {
     let action: (CGFloat) -> Void
 
     func body(content: Content) -> some View {
@@ -634,8 +659,7 @@ private struct JournalSwipe: ViewModifier {
 private struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
     let action: (CGFloat) -> Void
 
-    // Reject vertical pans before recognition so the scroll view always
-    // receives them, even on rows with a context menu.
+    // Reject vertical pans before recognition so the list can still scroll.
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
             guard let pan = recognizer as? UIPanGestureRecognizer else { return false }
