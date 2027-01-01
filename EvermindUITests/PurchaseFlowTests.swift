@@ -57,6 +57,21 @@ final class PurchaseFlowTests: XCTestCase {
         action.tap()
     }
 
+    private func confirmDeletion(pending: Bool = false, file: StaticString = #filePath, line: UInt = #line) {
+        // UIKit may expose multiple Delete controls during the swipe animation.
+        // Only the modal confirmation can commit the deletion.
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 8), file: file, line: line)
+        let identifier = pending ? "confirmDeletePending" : "confirmDeleteExpense"
+        let button = alert.buttons.matching(identifier: identifier).firstMatch
+        if button.exists {
+            tap(button, file: file, line: line)
+        } else {
+            // Some system alerts expose only the button title.
+            tap(alert.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch, file: file, line: line)
+        }
+    }
+
     private func enter(_ item: String, _ price: String?, quantity: String? = nil) {
         tap(app.buttons["newExpense"])
         tap(app.textFields["itemInput"])
@@ -127,7 +142,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 5.00")
         tap(app.buttons["dayPurchase-Tea"])
         tap(app.buttons["deleteExpense"])
-        tap(app.alerts.buttons["Delete"])
+        confirmDeletion()
         checkTotal("USD 0.00")
         app.terminate()
         launch()
@@ -160,7 +175,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 7.00")
         tap(app.buttons["dayPurchase-Tea"])
         tap(app.buttons["deleteExpense"])
-        tap(app.alerts.buttons["Delete"])
+        confirmDeletion()
         checkTotal("USD 4.00")
 
         app.terminate()
@@ -316,7 +331,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 25.00")
         checkField(field, value: "Coffee 7")
         dragLeft(on: tea, full: true)
-        tap(app.alerts.buttons["Delete"])
+        confirmDeletion()
         checkTotal("USD 0.00")
         XCTAssertFalse(app.buttons["undoLastChange"].exists)
         checkField(field, value: "Coffee 7")
@@ -426,14 +441,14 @@ final class PurchaseFlowTests: XCTestCase {
         let pending = app.buttons["price-Rice"]
         XCTAssertTrue(pending.waitForExistence(timeout: 25))
         pending.press(forDuration: 1.2)
-        tap(app.buttons["Delete pending entry"])
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'deletePending' OR label == 'Delete pending entry'")).firstMatch)
         tap(app.alerts.buttons["Cancel"])
         dragLeft(on: pending, full: true)
         tap(app.alerts.buttons["Cancel"])
         XCTAssertTrue(pending.exists)
         checkTotal("USD 180.00")
         tapRevealedDelete(on: pending, identifier: "swipeDeletePending")
-        tap(app.alerts.buttons["Delete"])
+        confirmDeletion(pending: true)
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pending)
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 15), .completed)
         checkTotal("USD 180.00")
@@ -535,7 +550,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 11.00")
         tap(app.buttons["dayPurchase-bread"])
         tap(app.buttons["deleteExpense"])
-        tap(app.alerts.buttons["Delete"])
+        confirmDeletion()
         checkTotal("USD 8.00")
         XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
         XCTAssertFalse(app.buttons["dayPurchase-bread"].exists)
