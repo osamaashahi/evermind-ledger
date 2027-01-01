@@ -45,6 +45,16 @@ final class ExpenseCategoryTests: XCTestCase {
         check(.entertainment, ["Apple Music"])
     }
 
+    func testWaterPurchasesDependOnWhatWasBought() {
+        check(.utilities, ["water tanker", "Water tankers", "WATER-TANKER delivery", "home water tanker",
+                           "tanker water", "water bowser", "water truck", "water supply tanker",
+                           "pani ka tanker", "paani tanker", "پانی کا ٹینکر", "water tanker bill"])
+        check(.household, ["water tank", "water filter", "water pump", "water heater", "water dispenser"])
+        check(.groceries, ["water", "bottled water", "mineral water", "drinking water", "water bottles"])
+        check(.utilities, ["water bill", "water supply", "water supply bill"])
+        check(.other, ["tanker", "waterproof tanker", "water tanker + tea bags"])
+    }
+
     func testCaseSpacingAccentsAndPunctuation() {
         check(.groceries, ["  MILK\tpowder   ", "ＭＩＬＫ", "Eggs (12)", "Salt & pepper"])
         check(.dining, ["CAFÉ", "McDonald’s", "MCDONALD'S"])

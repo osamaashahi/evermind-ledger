@@ -34,6 +34,34 @@ final class CategorySpendingTests: XCTestCase {
     }
 
     #if canImport(SQLite3)
+    func testWaterTankerReopensAsUtilitiesAndCountsOnlyOnce() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("water.sqlite")
+        let store = try LedgerStore(url: url)
+        _ = try await store.submit(PurchaseDraft(id: UUID(), item: "Water bill", amount: "100", format: format, paidDay: day))
+        let snapshot = try await store.confirmCurrency(usd)
+        let input = ChatInput(text: "water tanker 3500, bottled water 50, water filter 200", day: day, format: format, currency: usd)
+        guard case .entries(let entries) = ConversationParser.journalRoute(input, known: snapshot.knownNames) else {
+            return XCTFail("The composer should recognize all three water purchases.")
+        }
+        _ = try await store.saveJournalEntries(input, entries: entries)
+        await store.close()
+
+        let reopened = try LedgerStore(url: url)
+        let saved = try await reopened.snapshot()
+        let tanker = try XCTUnwrap(saved.purchases.first { $0.item.lowercased() == "water tanker" })
+        XCTAssertNil(tanker.categoryOverride)
+        XCTAssertEqual(tanker.category, .utilities)
+        for (category, value) in [(ExpenseCategory.household, 20_000), (.groceries, 5_000), (.utilities, 360_000)] {
+            let question = ChatInput(text: "How much did I spend on \(category.rawValue) today?", day: day, format: format, currency: usd)
+            let query = JournalIntent.lookup(question, known: saved.knownNames)
+            let report = try await reopened.spending(query)
+            XCTAssertEqual(report.totals, [usd: Int64(value)], category.title)
+        }
+        await reopened.close()
+    }
+
     func testCategoriesFollowTheExpenseAcrossEditsBackupsAndDeletion() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }

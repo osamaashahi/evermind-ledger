@@ -60,6 +60,8 @@ enum ExpenseCategory: String, Codable, CaseIterable, Identifiable, Hashable, Sen
                 "soap", "shampoo", "toothpaste", "tissues", "toilet paper", "dish soap", "mop", "broom",
                 "furniture", "sofa", "mattress", "bedding", "coffee table", "coffee maker", "tea kettle",
                 "plumber", "electrician", "plumbing", "home repair", "home insurance", "house help", "maid",
+                "water tank", "water tanks",
+                "water filter", "water filters", "water pump", "water heater", "water dispenser",
                 "کرایہ", "کِرایہ", "صابن"
             ],
             .car: [
@@ -71,6 +73,9 @@ enum ExpenseCategory: String, Codable, CaseIterable, Identifiable, Hashable, Sen
             ],
             .utilities: [
                 "utilities", "utility bill", "utility bills", "electricity", "electric bill", "electric bills",
+                "water tanker", "water tankers", "tanker water", "water supply tanker", "water supply tankers",
+                "water truck", "water trucks", "water bowser", "water bowsers",
+                "pani tanker", "paani tanker", "pani ka tanker", "paani ka tanker", "پانی کا ٹینکر", "پانی ٹینکر",
                 "power bill", "power bills", "water bill", "water bills", "water supply", "gas bill", "gas bills",
                 "natural gas", "gas cylinder", "sui gas", "heating bill", "sewer", "internet", "wifi", "wi fi",
                 "broadband", "phone bill", "phone bills", "mobile bill", "mobile bills", "mobile data", "mobile load",
