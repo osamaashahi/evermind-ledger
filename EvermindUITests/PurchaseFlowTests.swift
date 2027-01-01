@@ -209,6 +209,9 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 8), .completed,
                        "Expected \(text), received \(String(describing: field.value))")
         XCTAssertTrue(save.waitForExistence(timeout: 20))
+        XCTAssertLessThan(abs(save.frame.midY - field.frame.midY), field.frame.height / 2 + 1,
+                          "Send should sit inside the composer")
+        XCTAssertFalse(app.buttons["Clear input"].exists)
         if let action {
             let matches = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", action),
                                                      object: save)

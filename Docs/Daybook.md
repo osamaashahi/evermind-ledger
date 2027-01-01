@@ -14,13 +14,13 @@ On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream r
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
-**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Verify the preview, especially item names and dates, and check the purchases behind an answer.
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
 
 ## Try a first day
 
 Start with a fresh test ledger, English (US) number formatting and a currency with two decimal places.
 
-1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Check both amounts on the action and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
+1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Tap the up arrow and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
 2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
