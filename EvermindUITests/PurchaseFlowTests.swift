@@ -270,8 +270,14 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 20), .completed,
                        "Expected \(text), received \(String(describing: field.value))")
         XCTAssertTrue(save.waitForExistence(timeout: 20))
-        XCTAssertLessThan(abs(save.frame.midY - field.frame.midY), field.frame.height / 2 + 1,
-                          "Send should sit inside the composer")
+        // iOS can expose just one line of a wrapped text field. The two
+        // buttons always flank that field and align at the bottom of the bar.
+        let leading = app.buttons.matching(NSPredicate(format: "identifier == 'newExpense' OR identifier == 'exitAsk'")).firstMatch
+        XCTAssertTrue(leading.waitForExistence(timeout: 8))
+        let left = leading.frame, right = save.frame, input = field.frame
+        XCTAssertEqual(left.maxY, right.maxY, accuracy: 2, "Send should sit inside the composer")
+        XCTAssertLessThan(left.midX, input.midX)
+        XCTAssertLessThan(input.midX, right.midX)
         XCTAssertFalse(app.buttons["Clear input"].exists)
         if let action {
             let matches = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", action),
