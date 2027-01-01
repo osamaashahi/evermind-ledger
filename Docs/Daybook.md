@@ -8,6 +8,12 @@ Daybook starts in **System** unless you have already chosen an appearance. Switc
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
+## Face ID
+
+**Settings → Privacy → Require Face ID** starts off. Enabling it requires a successful Face ID match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device and does not protect exported files.
+
+On a Face ID iPhone, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. Save edits before switching apps because locking closes the open journal and its unsaved forms.
+
 ## Regional defaults
 
 The first priced save uses the iPhone region’s currency when available. A typed currency code, a previous unfinished currency choice or an incompatible amount still opens the currency picker. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.

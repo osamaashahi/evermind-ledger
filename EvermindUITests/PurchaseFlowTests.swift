@@ -113,6 +113,35 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["applyEdit"])
     }
 
+    #if targetEnvironment(simulator)
+    // A fresh CI simulator has no enrolled face. Verify failed setup, then
+    // supply only the locked preference at launch, with real iOS authentication.
+    func testFaceIDSettingsAndLockedLaunch() {
+        start()
+        openMenuItem("settings", label: "Settings")
+        let toggle = app.switches.matching(identifier: "requireFaceID").firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 20))
+        XCTAssertEqual(toggle.value as? String, "0")
+        tap(toggle)
+        let error = app.descendants(matching: .any).matching(identifier: "faceIDError").firstMatch
+        XCTAssertTrue(error.waitForExistence(timeout: 15))
+        XCTAssertEqual(toggle.value as? String, "0")
+        capture("Face ID unavailable")
+        tap(app.buttons["Done"])
+        checkTotal("0")
+
+        app.terminate()
+        app.launchArguments += ["-requireFaceID", "YES"]
+        launch()
+        let unlock = app.buttons["unlockJournal"]
+        XCTAssertTrue(unlock.waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["dayTotal"].exists)
+        XCTAssertFalse(app.buttons["daybookMenu"].exists)
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch.exists)
+        capture("Locked journal")
+    }
+    #endif
+
     func testJournalDataAndErasureGuards() {
         start()
         enter("Tea", "5")

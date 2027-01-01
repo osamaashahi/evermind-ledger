@@ -167,6 +167,7 @@ struct CurrencySheet: View {
 }
 
 struct AboutSheet: View {
+    @Environment(JournalLock.self) private var lock
     let ledger: LedgerSession
     @State private var changingCurrency = false
     @Environment(\.dismiss) private var dismiss
@@ -195,6 +196,24 @@ struct AboutSheet: View {
                         .accessibilityIdentifier("journalData")
                 } header: {
                     Text("Your ledger").ledgerSectionLabel()
+                }
+                .ledgerRows()
+                Section {
+                    Toggle("Require Face ID", isOn: Binding(
+                        get: { lock.enabled }, set: { lock.setEnabled($0) }
+                    ))
+                    .disabled(lock.authenticating)
+                    .accessibilityIdentifier("requireFaceID")
+                } header: {
+                    Text("Privacy").ledgerSectionLabel()
+                } footer: {
+                    if let message = lock.message {
+                        Text(message).foregroundStyle(Color.journalBody)
+                            .accessibilityIdentifier("faceIDError")
+                    } else {
+                        Text("Lock Sumrise when you leave the app. You can also unlock with your iPhone passcode.")
+                            .foregroundStyle(Color.journalBody)
+                    }
                 }
                 .ledgerRows()
                 Section {

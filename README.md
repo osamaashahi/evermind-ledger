@@ -2,6 +2,7 @@
 
 A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to search all expenses, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
 
+- **Settings → Privacy → Require Face ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id).
 - **+** opens the item, amount and optional quantity form. Leave the price blank to finish later.
 - The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Tap the up arrow to record a clear entry. Use Undo in the temporary confirmation to reverse that save. The first priced save defaults to the iPhone’s regional currency. An explicit code or unresolved amount still opens currency selection. A model suggestion always needs explicit confirmation.
 - Tap **Ask** to use the Daybook input bar for a read-only lookup. Hold **Ask** for examples. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain in local storage and backups.
