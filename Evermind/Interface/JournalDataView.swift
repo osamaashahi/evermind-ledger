@@ -38,6 +38,12 @@ struct JournalDataView: View {
     @State private var confirmation = ""
     @State private var notice: String?
 
+    private var suggestedFilename: String {
+        if csv { return "Sumrise-expenses-\(PurchaseDay.key(.now)).csv" }
+        let reference = backup.map { "-" + JournalBackupStatus.reference(for: $0.fileID) } ?? ""
+        return "Sumrise-\(PurchaseDay.key(.now))\(reference).sumrise"
+    }
+
     var body: some View {
         BackupCheckList(ledger: ledger, busy: $busy, activeBackup: backup, onVerified: { verifiedID in
             status = JournalBackupStatus.current()
@@ -74,7 +80,7 @@ struct JournalDataView: View {
         .navigationBarBackButtonHidden(busy)
         .fileExporter(isPresented: $exporting, document: document,
                       contentType: csv ? .commaSeparatedText : JournalBackupFile.type,
-                      defaultFilename: csv ? "Sumrise-expenses-\(PurchaseDay.key(.now)).csv" : "Sumrise-\(PurchaseDay.key(.now)).sumrise") { result in
+                      defaultFilename: suggestedFilename) { result in
             document = nil
             switch result {
             case .success:
@@ -125,10 +131,12 @@ struct JournalDataView: View {
         Section {
             if let status {
                 LabeledContent("Last export", value: status.exportedAt.formatted(date: .abbreviated, time: .shortened))
+                LabeledContent("Last file ID", value: status.reference)
                 LabeledContent("Verified", value: status.verifiedAt?.formatted(date: .abbreviated, time: .shortened) ?? "Not yet")
             }
             if let backup {
-                Text("Save this key in a password manager before leaving. Copy keeps it on this iPhone for one minute. Sumrise cannot recover a lost key.")
+                LabeledContent("New file ID", value: JournalBackupStatus.reference(for: backup.fileID))
+                Text("Save this recovery key with the file ID in your password manager. Every new export has its own key. Copy keeps it on this iPhone for one minute.")
                 HStack {
                     Text(verbatim: backup.key)
                         .font(.system(.body, design: .monospaced))
@@ -355,17 +363,19 @@ private struct BackupCheckList: View {
                     .accessibilityIdentifier("selectedBackup")
             }
             if let file = selectedFile {
+                LabeledContent("File ID", value: file.reference)
+                    .accessibilityIdentifier("selectedFileID")
+                if let status = JournalBackupStatus.current() {
+                    Text(status.matches(fileID: file.fileID)
+                         ? "Matches the last export from this iPhone."
+                         : "This file differs from the last export on this iPhone. Use the key saved with this file.")
+                        .font(.footnote).foregroundStyle(Color.journalBody)
+                }
                 if let activeBackup, file.matches(activeBackup) {
                     Button("Verify with the key shown above") { verify(file, secret: activeBackup.key) }
                         .accessibilityIdentifier("verifyBackup")
                 } else {
-                    SecureField("Paste recovery key", text: $key)
-                        .focused($keyFocused)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled().privacySensitive()
-                        .accessibilityIdentifier("backupRecoveryKey")
-                    Button("Verify backup") { verify(file, secret: key) }
-                        .accessibilityIdentifier("verifyBackup")
-                        .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    keyEntry(file)
                 }
             }
             if let merged {
@@ -383,6 +393,42 @@ private struct BackupCheckList: View {
             Text(ledger == nil ? "Verify backup" : "Verify and import").ledgerSectionLabel()
         }
         .ledgerRows()
+    }
+
+    @ViewBuilder
+    private func keyEntry(_ file: JournalBackupFile) -> some View {
+        let input = RecoveryKeyInput(key)
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text("Recovery key").font(.subheadline.weight(.medium))
+                Spacer()
+                if !key.isEmpty {
+                    Button("Clear") { key = ""; keyFocused = true }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Clear recovery key")
+                }
+            }
+            SecureField("Paste the key for this file", text: $key)
+                .focused($keyFocused)
+                .textInputAutocapitalization(.never).autocorrectionDisabled().privacySensitive()
+                .keyboardType(.asciiCapable).submitLabel(.done)
+                .frame(minHeight: 44)
+                .onChange(of: key) { problem = nil }
+                .onSubmit { keyFocused = false }
+                .accessibilityIdentifier("backupRecoveryKey")
+            if input.bytes == nil {
+                Text(input.count == 0
+                     ? "Use the 44-character key copied when you exported this backup."
+                     : "\(input.count) characters entered. Check that you copied the full key, including the final = sign.")
+                    .font(.footnote).foregroundStyle(Color.journalBody)
+            } else {
+                Text("Key format recognized. Verify to check the match.")
+                    .font(.footnote).foregroundStyle(Color.journalBody)
+            }
+        }
+        Button("Verify backup") { verify(file, secret: key) }
+            .accessibilityIdentifier("verifyBackup")
+            .disabled(input.bytes == nil)
     }
 
     private func resetVerification() {
@@ -404,7 +450,9 @@ private struct BackupCheckList: View {
             let archive = try await Task.detached(priority: .userInitiated) {
                 try JournalBackup.open(file: file.bytes, key: secret)
             }.value
-            let summary = try await LedgerStore.verifyArchive(archive)
+            let summary: BackupSummary
+            do { summary = try await LedgerStore.verifyArchive(archive) }
+            catch { throw JournalFileError.archiveContents }
             guard verification == verificationSession, ledger?.generation == session else { return }
             JournalBackupStatus.recordVerification(fileID: file.fileID)
             onVerified(file.fileID)

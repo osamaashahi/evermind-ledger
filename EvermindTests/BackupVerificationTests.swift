@@ -56,13 +56,46 @@ final class BackupVerificationTests: XCTestCase {
         XCTAssertEqual(cleared, .empty)
     }
 
+    func testRecoveryKeyAcceptsPastedRepresentationsOfTheSameBytes() {
+        let sample = Data([0xfb, 0xff] + Array(repeating: UInt8(0x33), count: 30))
+        let base64 = sample.base64EncodedString()
+        XCTAssertTrue(base64.hasPrefix("+/"))
+        let urlSafe = base64.replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+        let wrapped = "\u{FEFF}\u{200E}\(base64.prefix(16))\t\n\u{00A0}\u{200B}" +
+            "\(base64.dropFirst(16))\u{200F}\u{202F} "
+        for input in [base64, String(base64.dropLast()), urlSafe, String(urlSafe.dropLast()), wrapped] {
+            XCTAssertEqual(RecoveryKeyInput(input).bytes, sample)
+        }
+    }
+
+    func testRecoveryKeyRejectsMalformedInputEvenIfTheDecoderWouldIgnoreIt() {
+        let padded = Data(repeating: 0, count: 32).base64EncodedString()
+        // The low two bits of the final symbol are unused. Only zero is canonical.
+        let noncanonical = String(padded.dropLast(2)) + "B"
+        for input in [
+            "", " \n", String(padded.dropLast(2)), padded + "=", padded + "==",
+            Data(repeating: 0, count: 31).base64EncodedString(),
+            Data(repeating: 0, count: 33).base64EncodedString(),
+            noncanonical, noncanonical + "=", "!\(padded.dropFirst())",
+            "\(padded.prefix(12))=\(padded.dropFirst(13))",
+            "Recovery key " + padded, "\(padded.prefix(8)) key \(padded.dropFirst(8))"
+        ] {
+            XCTAssertNil(RecoveryKeyInput(input).bytes)
+        }
+    }
+
     func testVerificationOnlyAppliesToTheExportedFile() throws {
         let suite = "BackupVerificationTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let first = Data([1])
-        let other = Data([2])
+        let first = Data([0x0a, 0x03, 0xf4, 0xcd]) + Data(repeating: 0, count: 28)
+        var other = first
+        other[31] = 1
         let status = JournalBackupStatus.recordExport(fileID: first, defaults: defaults)
+        XCTAssertEqual(status.reference, "0A03F4CD")
+        XCTAssertTrue(status.matches(fileID: first))
+        XCTAssertFalse(status.matches(fileID: other), "The displayed prefix alone must never prove a match.")
         XCTAssertNil(status.verifiedAt)
         XCTAssertFalse(JournalBackupStatus.recordVerification(fileID: other, defaults: defaults))
         XCTAssertEqual(JournalBackupStatus.current(defaults: defaults), status)

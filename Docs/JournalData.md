@@ -24,13 +24,21 @@ In **Settings → Journal data**, choose your saved file and verify it with its 
 
 ## Transfer to another iPhone
 
-1. Create an encrypted backup. Tap **Copy** next to the recovery key and paste it into a password manager. This copy stays on this iPhone for up to one minute. You can switch to your password manager and come back. Save the key before leaving Journal data or locking the phone. Each backup uses a fresh key. Sumrise has no key recovery service.
+1. Create an encrypted backup. Tap **Copy** next to the recovery key and paste it into a password manager. This copy stays on this iPhone for up to one minute. You can switch to your password manager and come back. Save the key before leaving Journal data or locking the phone. Each new backup uses a fresh key. Save the eight-character file ID beside the key. This ID helps tell same-day exports apart and cannot unlock the file. Sumrise has no key recovery service.
 2. Confirm that the key is saved. Tap **Save encrypted backup** and pick a Files destination you control. Retain the original journal until the copy is verified. Canceling the picker leaves the previous export status unchanged.
 3. Under **Verify and import**, tap **Choose backup…**. Check the selected filename. Enter the matching recovery key and tap **Verify backup**. If the exact same export is still open, tap **Verify with the key shown above**. Checking leaves your current journal unchanged. Compare the counts with your journal. **Last export** shows when Files accepted the latest encrypted export on this device. **Verified** updates only when you check that same file. A prior check cannot confirm the file is still present. Verifying the matching backup or tapping **Clear key and finish** clears the displayed key and any remaining Sumrise copy from the clipboard. Later clipboard contents stay untouched.
 4. On an empty installation, choose the backup, enter its matching key and tap **Verify backup**. Review the counts and tap **Restore journal**. Existing unsent text clears. Interrupted predictions return to review.
 5. Compare currencies, totals, pending prices, edits, original sources and earlier answers with the original phone. Finish a pending item and relaunch. Keep the old backup until the results match.
 
 Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. Sumrise reads schema 6, 7, 8 and 9 backups and writes schema 9, with a limit of 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. Verification checks dates, names, search keys, pending amounts, the original currency binding and currency continuity across edits. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
+
+## When verification stops
+
+Keep the original file and recovery key. Each new export has a different key, even when older files have identical dates in their names. The last-export match is based on the complete encrypted file. The short file ID is only a label.
+
+- **Key format** checks for the full 44-character key. Copy it directly from your saved record. The importer tolerates a missing final padding sign, line wrapping and invisible text direction markers.
+- **This key couldn’t open this file** means authentication failed. Confirm the exact export and saved key. If available, try another intact copy of that file. A different export needs its own key.
+- **The key worked** means the file opened but the journal did not pass validation. Keep the file. Report the app version and the message, without sharing your key or backup.
 
 ## When the journal cannot open
 

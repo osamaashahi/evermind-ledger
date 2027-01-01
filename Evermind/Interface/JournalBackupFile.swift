@@ -11,6 +11,8 @@ struct JournalBackupFile: Sendable {
     let bytes: Data
     let fileID: Data
 
+    var reference: String { JournalBackupStatus.reference(for: fileID) }
+
     func matches(_ export: JournalBackup) -> Bool { export.fileID == fileID }
 
     init(reading url: URL) throws {
@@ -22,7 +24,7 @@ struct JournalBackupFile: Sendable {
             result = Result { try Self.readBytes(file) }
         }
         if let coordinationError { throw coordinationError }
-        guard let result else { throw JournalFileError.invalid }
+        guard let result else { throw JournalFileError.fileFormat }
         name = url.lastPathComponent
         bytes = try result.get()
         fileID = JournalBackup.identifier(for: bytes)
@@ -36,7 +38,7 @@ struct JournalBackupFile: Sendable {
               let chunk = try input.read(upToCount: 65536), !chunk.isEmpty {
             data.append(chunk)
         }
-        guard !data.isEmpty else { throw JournalFileError.invalid }
+        guard !data.isEmpty else { throw JournalFileError.fileFormat }
         guard data.count <= JournalBackup.maximumFileSize else { throw JournalFileError.tooLarge }
         return data
     }
@@ -53,7 +55,7 @@ extension JournalBackupFile {
         let calendar = Calendar(identifier: .gregorian)
         for (offset, usage) in [-4: 67, -3: 78, -2: 65, -1: 45, 0: 100].sorted(by: { $0.key < $1.key }) {
             guard let date = calendar.date(byAdding: .month, value: offset, to: now) else {
-                throw JournalFileError.invalid
+                throw JournalFileError.fileFormat
             }
             let day = PurchaseDay.key(date)
             let entry = PurchaseDraft(id: UUID(), item: "Electricity", amount: String(usage * 10),

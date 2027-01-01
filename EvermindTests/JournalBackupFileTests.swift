@@ -14,6 +14,25 @@ final class JournalBackupFileTests: XCTestCase {
         XCTAssertTrue(types.contains { $0["UTTypeIdentifier"] as? String == type.identifier })
     }
 
+    func testBackupImportDistinguishesFileFormatKeyAndAuthentication() async throws {
+        let journal = try LedgerStore()
+        let backup = try await journal.backup()
+        let other = try await journal.backup()
+        let data = try JournalBackup.open(file: backup.file, key: backup.key)
+        let pasted = "\u{feff}\n" + String(backup.key.dropLast()) + "\u{200b} "
+        XCTAssertEqual(try JournalBackup.open(file: backup.file, key: pasted), data)
+        XCTAssertThrowsError(try JournalBackup.open(file: Data("not a backup".utf8), key: backup.key)) {
+            guard case JournalFileError.fileFormat = $0 else { return XCTFail("Expected a file format error") }
+        }
+        XCTAssertThrowsError(try JournalBackup.open(file: backup.file, key: "incomplete")) {
+            guard case JournalFileError.keyFormat = $0 else { return XCTFail("Expected an incomplete key error") }
+        }
+        XCTAssertThrowsError(try JournalBackup.open(file: backup.file, key: other.key)) {
+            guard case JournalFileError.keyOrFile = $0 else { return XCTFail("Expected authentication to fail") }
+        }
+        await journal.close()
+    }
+
     func testReselectAndVerifySavedFileWithoutChangingAnExistingJournal() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }

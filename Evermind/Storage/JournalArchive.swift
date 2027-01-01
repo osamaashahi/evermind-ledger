@@ -3,12 +3,17 @@ import Foundation
 
 enum JournalFileError: LocalizedError {
     case notEmpty, invalid, tooLarge, checkpoint, mergeChanged
+    case fileFormat, keyFormat, keyOrFile, archiveContents
 
     var errorDescription: String? {
         switch self {
         case .mergeChanged: return "The journal or backup changed. Refresh the merge preview before continuing."
         case .notEmpty: return "Restore requires an empty journal. Your current journal is unchanged."
-        case .invalid: return "Check the backup file and recovery key. Use the key created with this file."
+        case .fileFormat: return "This file is incomplete or isn’t a Sumrise backup. Download the original .sumrise file in Files and select it again."
+        case .keyFormat: return "Paste the entire recovery key. A Sumrise key has 44 characters including the final = sign."
+        case .keyOrFile: return "This key couldn’t open this file. Check the key saved with this exact export. If they match, try another copy of the original file."
+        case .archiveContents: return "The key worked, but the journal inside the backup failed its safety checks. Keep this file and key. No entries were changed."
+        case .invalid: return "The backup contents couldn’t be verified. Keep the original file. Your journal is unchanged."
         case .tooLarge: return "This version supports backups up to 32 MB."
         case .checkpoint: return "Journal entries were removed, but storage cleanup is incomplete. Close and reopen Sumrise before continuing."
         }

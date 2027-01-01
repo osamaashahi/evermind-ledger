@@ -33,6 +33,13 @@ struct JournalBackupStatus: Codable, Equatable {
     let exportedAt: Date
     private(set) var verifiedAt: Date?
 
+    static func reference(for fileID: Data) -> String {
+        fileID.prefix(4).map { String(format: "%02X", $0) }.joined()
+    }
+
+    var reference: String { Self.reference(for: fileID) }
+    func matches(fileID: Data) -> Bool { self.fileID == fileID }
+
     static func current(defaults: UserDefaults = .standard) -> Self? {
         guard let bytes = defaults.data(forKey: key) else { return nil }
         return try? JSONDecoder().decode(Self.self, from: bytes)
@@ -54,6 +61,32 @@ struct JournalBackupStatus: Codable, Equatable {
 
     static func clear(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: key)
+    }
+}
+
+/// Accept equivalent encodings of a 32-byte recovery key. Never guess
+/// missing characters or ignore arbitrary punctuation in a pasted value.
+struct RecoveryKeyInput {
+    let count: Int
+    let bytes: Data?
+
+    init(_ typed: String) {
+        var text = String(typed.unicodeScalars.filter { scalar in
+            if scalar.properties.isWhitespace { return false }
+            switch scalar.value {
+            case 0x200B, 0x200E, 0x200F, 0xFEFF, 0x202A...0x202E, 0x2066...0x2069: return false
+            default: return true
+            }
+        })
+        count = text.count
+        if count == 43 { text.append("=") }
+        text = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        guard text.utf8.count == 44, let decoded = Data(base64Encoded: text),
+              decoded.count == 32, decoded.base64EncodedString() == text else {
+            bytes = nil
+            return
+        }
+        bytes = decoded
     }
 }
 
@@ -84,11 +117,12 @@ struct JournalBackup: Sendable {
 
     static func open(file: Data, key: String) throws -> Data {
         guard file.count <= maximumFileSize else { throw JournalFileError.tooLarge }
-        let compact = key.filter { !$0.isWhitespace }
-        guard file.starts(with: header), let secret = Data(base64Encoded: compact), secret.count == 32,
-              let box = try? AES.GCM.SealedBox(combined: Data(file.dropFirst(header.count))),
-              let data = try? AES.GCM.open(box, using: SymmetricKey(data: secret), authenticating: header)
-        else { throw JournalFileError.invalid }
+        guard file.starts(with: header), file.count > header.count + 28,
+              let box = try? AES.GCM.SealedBox(combined: Data(file.dropFirst(header.count)))
+        else { throw JournalFileError.fileFormat }
+        guard let secret = RecoveryKeyInput(key).bytes else { throw JournalFileError.keyFormat }
+        guard let data = try? AES.GCM.open(box, using: SymmetricKey(data: secret), authenticating: header)
+        else { throw JournalFileError.keyOrFile }
         return data
     }
 }
