@@ -251,7 +251,7 @@ struct MessageReviewSheet: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 LedgerFieldLabel(title: "Quantity", optional: true)
-                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 2 L or 500 g").foregroundColor(.journalMuted))
+                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 6, 2 L or 500 g").foregroundColor(.journalMuted))
                     .accessibilityLabel("Quantity")
                     .accessibilityIdentifier("reviewQuantity")
                     .focused($focus, equals: .quantity(id))
@@ -311,7 +311,7 @@ private struct ReviewEntry: Identifiable {
     }
 
     func rate(in currency: LedgerCurrency) -> String? {
-        guard let parsed = LedgerQuantity.parse(quantity, decimalSeparator: AmountFormat().decimalSeparator),
+        guard let parsed = LedgerQuantity.entered(quantity, decimalSeparator: AmountFormat().decimalSeparator),
               let minor = try? format.minorUnits(amount, currency: currency) else { return nil }
         return parsed.unitPrice(amountMinor: minor, currency: currency)?.label
     }

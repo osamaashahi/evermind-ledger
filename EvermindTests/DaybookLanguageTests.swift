@@ -14,6 +14,29 @@ final class DaybookLanguageTests: XCTestCase {
         ChatMessage(input: input, currency: input.currency, state: .review, attempt: nil, query: nil).proposal
     }
 
+    func testWholeCountsNeedAnExplicitTotalInJournalText() throws {
+        XCTAssertEqual(LedgerQuantity.entered(" 6 ", decimalSeparator: ".")?.label, "6 pcs")
+        XCTAssertEqual(LedgerQuantity.entered("1,5 L", decimalSeparator: ",")?.label, "1.5 L")
+        for value in ["0", "-2", "1.5", "6 6", "1000000000"] {
+            XCTAssertNil(LedgerQuantity.entered(value, decimalSeparator: "."))
+        }
+        for text in ["6 oranges 170", "6 oranges for 170 each", "6 oranges for 170?",
+                     "0 oranges for 170", "6 oranges for ?", "6 oranges for 170 or 180"] {
+            if case .entries = ConversationParser.journalRoute(input(text), known: []) {
+                XCTFail(text)
+            }
+        }
+        let value = input("6 oranges for 170")
+        guard case .entries(let rows) = ConversationParser.journalRoute(value, known: []) else {
+            return XCTFail(value.text)
+        }
+        let row = try XCTUnwrap(rows.first)
+        XCTAssertEqual(row.itemRange, 2..<9)
+        XCTAssertEqual(row.amountRange, 14..<17)
+        XCTAssertEqual(row.quantity, "6 pcs")
+        XCTAssertEqual(row.amount, "170")
+    }
+
     func testJournalKeepsBareItemsUnpricedAndPreservesListEvidence() throws {
         let cases: [(String, [String], [String?], [String?])] = [
             (" milk ", ["milk"], [nil], [nil]),

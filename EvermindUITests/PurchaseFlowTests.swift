@@ -281,6 +281,24 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
     }
 
+    func testCountedExpenseAndManualQuantity() {
+        start()
+        enter("Carrots", "50", quantity: "6")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 50.00")
+        post("6 oranges for 170")
+        checkTotal("USD 220.00")
+        XCTAssertFalse(app.buttons["reviewMessage"].exists)
+        app.terminate()
+        launch()
+        checkTotal("USD 220.00")
+        for item in ["oranges", "Carrots"] {
+            tap(app.buttons["dayPurchase-\(item)"])
+            checkField(app.textFields["quantityInput"], value: "6 pcs")
+            tap(app.buttons["Close"])
+        }
+    }
+
     func testCompactJournalSpacing() {
         start()
         post("Tea 25, Milk, Bread 150")

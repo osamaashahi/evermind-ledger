@@ -38,7 +38,7 @@ func localizedQuantity(_ value: String?) -> String {
 func canonicalQuantity(_ text: String) throws -> String? {
     let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
     if value.isEmpty { return nil }
-    guard let result = LedgerQuantity.parse(value, decimalSeparator: AmountFormat().decimalSeparator) else {
+    guard let result = LedgerQuantity.entered(value, decimalSeparator: AmountFormat().decimalSeparator) else {
         throw EntryError.invalidQuantity
     }
     return result.label
@@ -271,7 +271,7 @@ struct DaybookExpenseSheet: View {
             field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Pending" : "Price",
                   text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
         }
-        field("Quantity", placeholder: "e.g. 2 L or 500 g", text: $input.quantity, id: "quantityInput", key: .quantity)
+        field("Quantity", placeholder: "e.g. 6, 2 L or 500 g", text: $input.quantity, id: "quantityInput", key: .quantity)
         if let currency, let draft = try? input.draft(), let unit = draft.unitPrice(in: currency) {
             Text(unit.label).font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("entryRate")

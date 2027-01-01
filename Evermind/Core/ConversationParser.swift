@@ -153,13 +153,24 @@ enum ConversationParser {
         var text = trimmed(part)
         if journal, SpendingLanguage.isQuestion(String(text), following: false) { return false }
         var quantity: String?
+        var counted = false
         if text.first?.isNumber == true {
             guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
                   journal || !input.text.contains(where: \.isNewline) else { return false }
             var words = text.split(whereSeparator: \.isWhitespace)[...]
-            guard let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format),
-                  let first = words.first else { return false }
-            quantity = measure
+            if let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format) {
+                quantity = measure
+            } else {
+                // A bare count is unambiguous only with a separate total:
+                // "6 oranges for 170". Never infer a unit price or multiply.
+                guard journal, let count = words.first, count.allSatisfy(\.isNumber),
+                      let pieces = LedgerQuantity.entered(String(count), decimalSeparator: input.format.decimalSeparator)
+                else { return false }
+                quantity = pieces.label
+                counted = true
+                words.removeFirst()
+            }
+            guard let first = words.first else { return false }
             text = text[first.startIndex...]
         }
         let boundary = text.firstIndex(where: { $0.isNumber || $0 == "?" }) ?? text.endIndex
@@ -169,7 +180,14 @@ enum ConversationParser {
         } else if text[..<boundary].last?.isWhitespace != true {
             return false
         }
-        let item = trimmed(text[..<boundary])
+        var item = trimmed(text[..<boundary])
+        if quantity != nil, journal, let end = item.lastIndex(where: \.isWhitespace),
+           item[item.index(after: end)...].lowercased() == "for" {
+            guard boundary != text.endIndex, text[boundary].isNumber else { return false }
+            item = trimmed(item[..<end])
+        } else if counted {
+            return false
+        }
         let words = item.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty, words.allSatisfy(isLabelWord),
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)

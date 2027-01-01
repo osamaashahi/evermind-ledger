@@ -43,6 +43,21 @@ final class JournalInteractionTests: XCTestCase {
         return try await store.saveJournalEntries(input, entries: entries)
     }
 
+    func testCountedPurchaseUsesTotalAndPreservesOtherItems() async throws {
+        let store = try makeStore()
+        _ = try await send("6 oranges for 170", to: store)
+        let first = try await store.confirmCurrency(currency)
+        let oranges = try XCTUnwrap(first.purchases.first)
+        XCTAssertEqual(oranges.item, "oranges")
+        XCTAssertEqual(oranges.quantity, "6 pcs")
+        XCTAssertEqual(oranges.amountMinor, 17000)
+        XCTAssertEqual(first.pendingCount, 0)
+        let latest = try await send("6 oranges for 170, Carrots 50", to: store)
+        XCTAssertEqual(latest.purchases.count, 3)
+        XCTAssertEqual(latest.purchases.first { $0.item == "Carrots" }?.amountMinor, 5000)
+        XCTAssertEqual(try latest.totals(on: today)[currency], 39000)
+    }
+
     func testFeedbackOnlyReversesTheNewMixedSave() async throws {
         let store = try makeStore()
         let initial = try await send("Milk, Bread 150", to: store)

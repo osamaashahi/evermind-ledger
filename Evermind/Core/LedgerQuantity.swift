@@ -19,6 +19,16 @@ struct LedgerQuantity: Equatable, Sendable {
         "pack": "pack", "packs": "pack"
     ]
 
+    /// Only user-entered quantities may omit the unit. Keep stored labels
+    /// and general language parsing strict so prices never become counts.
+    static func entered(_ text: String, decimalSeparator: String) -> LedgerQuantity? {
+        let value = text.trimmingCharacters(in: .whitespaces)
+        if !value.isEmpty && value.allSatisfy(\.isNumber) {
+            return parse(value + " pcs")
+        }
+        return parse(value, decimalSeparator: decimalSeparator)
+    }
+
     static func parse(_ text: String) -> LedgerQuantity? {
         parse(text, decimalSeparator: ".")
     }
