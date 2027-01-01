@@ -295,6 +295,32 @@ final class BackupMergeTests: XCTestCase {
     }
 
     @MainActor
+    func testImmediateLockAndReopenAfterMergeKeepsBothJournalsEntries() async throws {
+        let source = try LedgerStore(url: location())
+        _ = try await source.chooseInitialCurrency(usd)
+        _ = try await source.submit(draft("Milk", "220"))
+        let archive = try await source.archive()
+        let file = location()
+        let session = LedgerSession(openStore: { try LedgerStore(url: file) })
+        await session.load()
+        try await session.apply(.add(draft("Tea", "5")))
+        try await session.apply(.confirm(usd))
+        let preview = try await session.previewMerge(archive)
+        try await session.mergeBackup(archive, expected: preview)
+        let expected = try XCTUnwrap(session.snapshot)
+        XCTAssertEqual(try expected.totals(on: day), [usd: 22_500])
+        for _ in 0..<20 {
+            session.lock()
+            session.lock() // Repeated notifications must retain the pending close.
+            XCTAssertNil(session.snapshot)
+            await session.load()
+            XCTAssertNil(session.unavailable)
+            XCTAssertEqual(session.snapshot, expected)
+        }
+        session.lock()
+    }
+
+    @MainActor
     func testVerifiedFileUpdatesSessionOnlyAfterFreshPreviewAndExplicitMerge() async throws {
         let source = try LedgerStore(url: location())
         _ = try await source.chooseInitialCurrency(usd)

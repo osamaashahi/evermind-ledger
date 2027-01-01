@@ -15,6 +15,7 @@ final class LedgerSession {
     @ObservationIgnored private let regionalCurrency: @Sendable () -> LedgerCurrency?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
+    @ObservationIgnored private var closing: Task<Void, Never>?
     private(set) var generation = 0
     /// Only whole-journal replacement or locking invalidates unrelated drafts.
     private(set) var journalIdentity = 0
@@ -59,6 +60,13 @@ final class LedgerSession {
         unavailable = nil
         defer { if generation == token { isBusy = false } }
         do {
+            // Closing SQLite can remove the WAL and shared-memory files.
+            // Let that finish before a quick unlock checks their protection.
+            if let closing {
+                await closing.value
+                guard generation == token else { return }
+                self.closing = nil
+            }
             let open = openStore
             let opened = try await Task.detached(priority: .userInitiated) { try open() }.value
             let current = try await opened.recoverConversation()
@@ -88,9 +96,10 @@ final class LedgerSession {
         invalidateJournal()
         snapshot = nil
         unavailable = "Unlock your iPhone to open your ledger."
-        let old = store
-        store = nil
-        Task { await old?.close() }
+        if let old = store {
+            store = nil
+            closing = Task { await old.close() }
+        }
     }
 
     enum Change {
