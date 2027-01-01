@@ -298,6 +298,35 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
     }
 
+    func testCompactJournalSpacing() {
+        start()
+        post("Tea 25, Milk, Bread 150")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 175.00")
+
+        func checkRows() {
+            let rows = ["dayPurchase-Tea", "price-Milk", "dayPurchase-Bread"].map { app.buttons[$0] }
+            for row in rows { XCTAssertTrue(row.waitForExistence(timeout: 10)) }
+            let frames = rows.map { $0.frame }.sorted { $0.minY < $1.minY }
+            let width = min(app.frame.width, 660)
+            for frame in frames {
+                XCTAssertEqual(frame.width, width - 44, accuracy: 1, "Keep one 22 pt margin on each side")
+                XCTAssertGreaterThanOrEqual(frame.height, 44)
+                XCTAssertLessThanOrEqual(frame.height, 56, "Single-line entries should stay compact at default text size")
+            }
+            for (first, next) in zip(frames, frames.dropFirst()) {
+                XCTAssertEqual(next.minY, first.maxY, accuracy: 1, "Rows should share a divider without a gap")
+            }
+        }
+
+        checkRows()
+        capture("Compact Daybook")
+        tap(app.buttons["allEntries"])
+        XCTAssertTrue(app.textFields["expenseSearch"].waitForExistence(timeout: 10))
+        checkRows()
+        capture("Compact All expenses")
+    }
+
     func testMixedSaveUndoAndPermanentDeletion() {
         start()
         post("Tea 25")

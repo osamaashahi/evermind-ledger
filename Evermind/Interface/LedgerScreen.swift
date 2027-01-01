@@ -85,16 +85,24 @@ struct LedgerScreen: View {
         let keyboardUp = focus.wrappedValue || searching
         return ScrollViewReader { proxy in
             List {
-                if page == .day {
-                    dayContent(index)
-                } else {
-                    timeline(index, matches: matches)
+                Group {
+                    if page == .day {
+                        dayContent(index)
+                    } else {
+                        timeline(index, matches: matches)
+                    }
                 }
+                // Set the cell insets on the list's direct content. Adding padding
+                // inside each cell can compound the system margins on iPhone.
+                .listRowInsets(EdgeInsets(top: 0, leading: 22, bottom: 0, trailing: 22))
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
             .listStyle(.plain)
             .listRowSpacing(0)
             .environment(\.defaultMinListRowHeight, 0)
             .scrollContentBackground(.hidden)
+            .contentMargins(.horizontal, 0, for: .scrollContent)
             .contentMargins(.top, 0, for: .scrollContent)
             .contentMargins(.bottom, 16, for: .scrollContent)
             .coordinateSpace(name: "journalList")
@@ -329,7 +337,7 @@ struct LedgerScreen: View {
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .padding(.vertical, 9)
+        .padding(.vertical, 6)
         .overlay(alignment: .top) { Color.journalRule.frame(height: 1) }
         .overlay(alignment: .bottom) { Color.journalRule.frame(height: 1) }
     }
@@ -357,7 +365,7 @@ struct LedgerScreen: View {
             .foregroundStyle(Color.accentColor)
             .accessibilityIdentifier(day.id == today ? "allEntries" : "returnToday")
         }
-        .padding(.top, 8).padding(.bottom, 5)
+        .padding(.top, 3).padding(.bottom, 2)
     }
 
     private var timelineHeading: some View {
@@ -441,7 +449,7 @@ struct LedgerScreen: View {
                     }
                 }
             }
-            .frame(minHeight: 44).padding(.top, 10)
+            .frame(minHeight: 44).padding(.top, 4)
         }.buttonStyle(.plain)
     }
 
@@ -484,8 +492,8 @@ struct LedgerScreen: View {
     private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
         Button { open(entry) } label: {
             rowContent(entry, multipleCurrencies: multipleCurrencies)
-                .padding(.horizontal, 14).padding(.vertical, 7)
-                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                .padding(.horizontal, 14).padding(.vertical, 5)
+                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain).multilineTextAlignment(.leading)
@@ -622,10 +630,6 @@ private struct JournalListRow: ViewModifier {
     func body(content: Content) -> some View {
         content
             .allowsHitTesting(!keyboardUp)
-            .padding(.horizontal, 22)
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
             .onGeometryChange(for: Bool.self) { geometry in
                 let frame = geometry.frame(in: .named("journalList"))
                 return frame.minY <= 0.5 && frame.maxY > 0.5
