@@ -182,7 +182,12 @@ final class PurchaseFlowTests: XCTestCase {
             XCTAssertTrue(ridge.waitForExistence(timeout: 10))
             capture("Daybook \(period)")
             if period == "Monthly" {
-                ridge.coordinate(withNormalizedOffset: CGVector(dx: 0.065, dy: 0.5)).tap()
+                // Only the first day is guaranteed to have elapsed. Align with
+                // its tick even when the chart bleeds beyond the list row.
+                let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'periodCell-'")).firstMatch
+                XCTAssertTrue(first.waitForExistence(timeout: 10))
+                ridge.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+                    .withOffset(CGVector(dx: first.frame.midX - ridge.frame.minX, dy: 0)).tap()
                 XCTAssertTrue(app.buttons["ridgeReadout"].waitForExistence(timeout: 10))
                 tap(app.buttons["clearRidgePreview"])
                 checkField(total, value: "Monthly")
@@ -229,6 +234,10 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["daybookSundial"].exists)
         XCTAssertTrue(app.buttons["chooseDate"].exists)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch.exists)
+        capture("Monthly without Sundial")
+        tap(app.buttons["chooseDate"])
+        tap(app.buttons["This month"])
+        checkField(app.buttons["dayTotal"], value: "Monthly")
         openMenuItem("settings", label: "Settings")
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         checkField(preview(system), value: "Sundial visible")

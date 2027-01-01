@@ -187,6 +187,7 @@ private struct AppearancePreview: View {
                         active: 6, phase: LunarPhase(day: day))
         }
         .accessibilityElement(children: .ignore)
+        .accessibilityHidden(false)
         .accessibilityLabel(scheme == .dark ? "Alpine in Ink" : "Alpine in Paper")
         .accessibilityValue(showSundial ? "Sundial visible" : "Sundial hidden")
         .accessibilityIdentifier(scheme == .dark ? "preview-Ink" : "preview-Paper")

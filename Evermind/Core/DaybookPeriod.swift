@@ -36,10 +36,19 @@ enum DaybookPeriod: String, CaseIterable {
               let date = calendar.date(byAdding: component, value: step, to: start),
               calendar.component(.era, from: date) == 1 else { return nil }
         let result = min(PurchaseDay.key(date, zone: .gmt), today)
-        // Advancing a partially elapsed period must not land in that same period.
-        if step > 0, result == today, let now = PurchaseDay.date(today, zone: .gmt),
-           calendar.isDate(start, equalTo: now, toGranularity: component) { return nil }
         return result == selected ? nil : result
+    }
+
+    /// The picker can move to today within the same period. Arrows and swipes
+    /// must cross a period boundary, even when the target date is capped at today.
+    func adjacent(to selected: String, forward: Bool, today: String,
+                  firstWeekday: Int = Calendar.current.firstWeekday) -> String? {
+        guard let target = move(selected, by: forward ? 1 : -1, today: today) else { return nil }
+        if forward, target == today,
+           let start = PurchaseDay.date(selected, zone: .gmt),
+           let now = PurchaseDay.date(today, zone: .gmt),
+           Self.calendar(firstWeekday).isDate(start, equalTo: now, toGranularity: component) { return nil }
+        return target
     }
 
     struct Window {

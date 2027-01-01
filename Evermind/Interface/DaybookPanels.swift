@@ -92,7 +92,7 @@ struct JournalBar: View {
     }
 
     private func stepButton(_ delta: Int) -> some View {
-        let next = period.move(selected, by: delta, today: today)
+        let next = period.adjacent(to: selected, forward: delta > 0, today: today)
         let unit = period.unitName
         return Button {
             if let next {
@@ -104,6 +104,7 @@ struct JournalBar: View {
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .disabled(next == nil)
+        .opacity(next == nil ? 0.32 : 1)
         .accessibilityLabel(delta < 0 ? "Previous \(unit)" : "Next \(unit)")
         .accessibilityIdentifier(delta < 0 ? "previousPeriod" : "nextPeriod")
     }

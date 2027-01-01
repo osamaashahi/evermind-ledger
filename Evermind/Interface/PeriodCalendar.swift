@@ -91,7 +91,7 @@ struct RidgeTimeline: View {
                 labels(Array(points.indices))
                     .modifier(DaySwipe { delta in
                         let forward = direction == .rightToLeft ? delta > 0 : delta < 0
-                        if let key = period.move(selected, by: forward ? 1 : -1, today: today) { move(key) }
+                        if let key = period.adjacent(to: selected, forward: forward, today: today) { move(key) }
                     })
             } else if period == .monthly {
                 monthTicks

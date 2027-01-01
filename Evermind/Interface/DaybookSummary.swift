@@ -33,7 +33,7 @@ struct DaybookSummary: View {
                 .contentShape(Rectangle())
                 .modifier(DaySwipe { delta in
                     let forward = direction == .rightToLeft ? delta > 0 : delta < 0
-                    guard let key = period.move(selected, by: forward ? 1 : -1, today: today) else { return }
+                    guard let key = period.adjacent(to: selected, forward: forward, today: today) else { return }
                     move(to: key)
                 })
             if point != nil {
@@ -95,6 +95,7 @@ struct DaybookSummary: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if showSundial {
                         dial(phase: phase, size: 112)
+                            .offset(y: 16)
                             .transition(reduceMotion ? .identity : .opacity)
                     }
                 }
@@ -128,6 +129,7 @@ struct DaybookSummary: View {
             Sundial(phase: phase, scrubbing: preview != nil).frame(width: size, height: size).contentShape(Circle())
         }
         .accessibilityIdentifier("daybookSundial")
+        .accessibilityHidden(false)
         .accessibilityLabel("Choose date")
         .accessibilityValue(scheme == .dark
             ? "\(phase.name), \(phase.percent)% illuminated"

@@ -18,11 +18,19 @@ final class DaybookPeriodTests: XCTestCase {
 
     func testNextPeriodStopsAtTheCurrentPeriodEvenIfItsFirstDayIsInThePast() {
         let today = "2026-06-18"
-        XCTAssertNil(DaybookPeriod.monthly.move("2026-06-03", by: 1, today: today))
-        XCTAssertNil(DaybookPeriod.yearly.move("2026-03-01", by: 1, today: today))
-        XCTAssertEqual(DaybookPeriod.monthly.move("2026-05-31", by: 1, today: today), today)
+        XCTAssertNil(DaybookPeriod.monthly.adjacent(to: "2026-06-03", forward: true, today: today))
+        XCTAssertNil(DaybookPeriod.yearly.adjacent(to: "2026-03-01", forward: true, today: today))
+        XCTAssertEqual(DaybookPeriod.monthly.adjacent(to: "2026-05-31", forward: true, today: today), today)
         let week = DaybookPeriod.weekly.window(in: empty, selected: today)
-        XCTAssertNil(DaybookPeriod.weekly.move(week.first, by: 1, today: today))
+        XCTAssertNil(DaybookPeriod.weekly.adjacent(to: week.first, forward: true, today: today))
+    }
+
+    func testWeekArrowsAcrossNewYearRespectTheRegionalWeekBoundary() {
+        let sunday = "2025-12-28", friday = "2026-01-02"
+        XCTAssertNil(DaybookPeriod.weekly.adjacent(to: sunday, forward: true, today: friday, firstWeekday: 1))
+        XCTAssertEqual(DaybookPeriod.weekly.adjacent(to: sunday, forward: true, today: friday, firstWeekday: 2), friday)
+        XCTAssertEqual(DaybookPeriod.weekly.adjacent(to: sunday, forward: false, today: friday, firstWeekday: 1),
+                       "2025-12-21")
     }
 
     func testCalendarWeekAcrossNewYearUsesLocalFirstWeekday() {
