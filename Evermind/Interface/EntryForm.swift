@@ -152,6 +152,7 @@ struct LedgerFieldLabel: View {
 struct DaybookExpenseSheet: View {
     let ledger: LedgerSession
     let purchase: Purchase?
+    private let didSubmit: (() -> Void)?
     @State private var suggestions: JournalSuggestions?
     @State private var input: EntryFields
     @State private var saving = false
@@ -168,10 +169,14 @@ struct DaybookExpenseSheet: View {
         var id: String { rawValue }
     }
 
-    init(ledger: LedgerSession, purchase: Purchase? = nil, day: String? = nil) {
+    init(ledger: LedgerSession, purchase: Purchase? = nil, day: String? = nil,
+         suggestedItem: String? = nil, didSubmit: (() -> Void)? = nil) {
         self.ledger = ledger
         self.purchase = purchase
-        _input = State(initialValue: EntryFields(purchase: purchase, day: day))
+        self.didSubmit = didSubmit
+        var fields = EntryFields(purchase: purchase, day: day)
+        if let suggestedItem { fields.item = suggestedItem }
+        _input = State(initialValue: fields)
     }
 
     private var currency: LedgerCurrency? { purchase?.currency ?? ledger.entryCurrency() }
@@ -233,7 +238,7 @@ struct DaybookExpenseSheet: View {
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents(purchase == nil && !size.isAccessibilitySize ? [.height(424), .large] : [.large])
-        .task { if purchase == nil { focus = .item } }
+        .task { if purchase == nil { focus = input.item.isEmpty ? .item : .amount } }
         .alert("Couldn’t finish", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
@@ -429,11 +434,13 @@ struct DaybookExpenseSheet: View {
                     if let currency { _ = try draft.minorUnits(in: currency) }
                     try await ledger.apply(.add(draft))
                     if ledger.snapshot?.currency == nil {
+                        didSubmit?()
                         savingCurrency = true
                         route = .currency
                         return
                     }
                 }
+                didSubmit?()
                 dismiss()
             } catch { failure = error.localizedDescription }
         }

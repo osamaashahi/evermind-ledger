@@ -46,6 +46,7 @@ struct LedgerScreen: View {
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var book: Daybook?
     @State private var searchResults: Daybook.Search?
+    @State private var revealedEntry: String?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -105,7 +106,9 @@ struct LedgerScreen: View {
                     focus.wrappedValue = false
                     searching = false
                 }
-            }, including: keyboardUp ? .all : .subviews)
+                revealedEntry = nil
+            }, including: keyboardUp || revealedEntry != nil ? .all : .subviews)
+            .onChange(of: keyboardUp) { revealedEntry = nil }
             .onChange(of: filtered, initial: true) {
                 guard page != .day || navigation.day == selected else { return }
                 guard let savedPosition else { return }
@@ -118,6 +121,7 @@ struct LedgerScreen: View {
                 if let id = savedPosition.target(in: days) { proxy.scrollTo(id, anchor: .top) }
             }
             .onChange(of: selected) {
+                revealedEntry = nil
                 if page == .day {
                     navigation.day = selected
                     navigation.positions[.day] = Daybook.Position("summary")
@@ -126,6 +130,7 @@ struct LedgerScreen: View {
             }
             .onChange(of: navigation.search) { _, term in
                 guard page == .all else { return }
+                revealedEntry = nil
                 searchResults = index.search(term)
                 if searchResults != nil && navigation.matchPosition?.id != "matches" {
                     navigation.matchPosition = Daybook.Position("matches")
@@ -163,15 +168,19 @@ struct LedgerScreen: View {
         let day = index.day(selected)
         VStack(spacing: 0) {
             summary(day)
-            strip(index)
+                .contentShape(Rectangle())
+                .modifier(DaySwipe { delta in
+                    guard !focus.wrappedValue,
+                          let next = PurchaseDay.offset(selected, by: delta < 0 ? 1 : -1),
+                          next <= today else { return }
+                    perform(.day(next))
+                })
+            WeekdayStrip(selected: selected, today: today, activeDays: index.activeDays,
+                         label: { stamp($0, full: true) }) { day in
+                guard !focus.wrappedValue, !searching else { return }
+                perform(.day(day))
+            }
         }
-        .contentShape(Rectangle())
-        .modifier(DaySwipe { delta in
-            guard !focus.wrappedValue,
-                  let next = PurchaseDay.offset(selected, by: delta < 0 ? 1 : -1),
-                  next <= today else { return }
-            perform(.day(next))
-        })
         .buttonStyle(.plain)
         .modifier(listRow("summary"))
         sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
@@ -298,41 +307,6 @@ struct LedgerScreen: View {
         .foregroundStyle(Color.daybookInk)
     }
 
-    private func strip(_ index: Daybook) -> some View {
-        HStack(spacing: 3) {
-            ForEach(Daybook.strip(selected: selected, today: today), id: \.self) { key in
-                if let date = PurchaseDay.date(key) {
-                    let active = selected == key
-                    Button { perform(.day(key)) } label: {
-                        VStack(spacing: 1) {
-                            Text(date.formatted(.dateTime.weekday(.abbreviated)))
-                                .font(.journalMeta(.caption2)).textCase(.uppercase).tracking(0.5)
-                                .foregroundStyle(active ? Color.journalOnAction : Color.journalMuted)
-                            Text(date.formatted(.dateTime.day())).font(.journal(.callout)).monospacedDigit()
-                            Circle().fill(active ? Color.journalAccent : Color.journalMuted)
-                                .frame(width: 3, height: 3)
-                                .opacity(index.activeDays.contains(key) ? 1 : 0)
-                        }
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .foregroundStyle(active ? Color.journalOnAction : Color.daybookInk)
-                        .background(active ? Color.journalAction : Color.clear, in: RoundedRectangle(cornerRadius: 7))
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(stamp(key, full: true))
-                    .accessibilityValue(index.activeDays.contains(key) ? "Has entries" : "No entries")
-                    .accessibilityAddTraits(active ? .isSelected : [])
-                    .accessibilityIdentifier("day-\(key)")
-                }
-            }
-        }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .padding(.vertical, 6)
-        .overlay(alignment: .top) { Color.journalRule.frame(height: 1) }
-        .overlay(alignment: .bottom) { Color.journalRule.frame(height: 1) }
-    }
-
     private func stamp(_ key: String, full: Bool = false) -> String {
         guard let date = PurchaseDay.date(key) else { return key }
         let style = Date.FormatStyle().weekday(full ? .wide : .abbreviated).month(.abbreviated).day()
@@ -452,6 +426,9 @@ struct LedgerScreen: View {
                                               bottomTrailingRadius: last ? 11 : 0, topTrailingRadius: first ? 11 : 0)
             let recent = isHighlighted(entry)
             rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
+                // Keep the group outline, separators and highlight stationary.
+                .modifier(JournalDeleteSwipe(id: entry.id, revealed: $revealedEntry,
+                                             pending: entry.isPending, delete: { delete(entry) }))
                 .background {
                     panel.fill(recent ? Color.journalPale : Color.paper)
                         .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
@@ -466,20 +443,15 @@ struct LedgerScreen: View {
                         .clipped().allowsHitTesting(false)
                 }
                 .modifier(listRow(entry.id, in: day, filtered: filtered))
-                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                    if !focus.wrappedValue && !searching {
-                        Button { perform(.delete(entry)) } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                        .tint(.red)
-                        .accessibilityIdentifier(entry.isPending ? "swipeDeletePending" : "swipeDeleteExpense")
-                    }
-                }
         }
     }
 
     private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
-        Button { open(entry) } label: {
+        // Capture the state before the list's simultaneous tap closes Delete.
+        let closing = revealedEntry != nil
+        return Button {
+            if closing { revealedEntry = nil } else { open(entry) }
+        } label: {
             rowContent(entry, multipleCurrencies: multipleCurrencies)
                 .padding(.horizontal, 14).padding(.vertical, 5)
                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
@@ -500,9 +472,20 @@ struct LedgerScreen: View {
 
     private func rowActions(_ entry: Daybook.Entry) -> some View {
         Button(entry.isPending ? "Delete pending entry" : "Delete expense", role: .destructive) {
-            perform(.delete(entry))
+            delete(entry)
         }
         .accessibilityIdentifier(entry.isPending ? "deletePending" : "deleteExpense")
+    }
+
+    private func delete(_ entry: Daybook.Entry) {
+        revealedEntry = nil
+        // A VoiceOver action can bypass the list's touch hit-testing gate.
+        guard !focus.wrappedValue, !searching else {
+            focus.wrappedValue = false
+            searching = false
+            return
+        }
+        perform(.delete(entry))
     }
 
     @ViewBuilder private func rowContent(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
@@ -625,14 +608,121 @@ private struct JournalListRow: ViewModifier {
     }
 }
 
-/// Only the landscape and date strip handle horizontal day navigation.
-/// Expense rows use the system list swipe behavior.
+/// Drag the weekdays directly, independently of the landscape's page swipe.
+private struct WeekdayStrip: View {
+    let selected: String
+    let today: String
+    let activeDays: Set<String>
+    let label: (String) -> String
+    let select: (String) -> Void
+
+    @Environment(\.layoutDirection) private var direction
+    @State private var dial = WeekdayDial()
+    @State private var tick = 0
+    @GestureState private var dragging = false
+    @State private var horizontal: Bool?
+
+    var body: some View {
+        interactiveStrip
+            .sensoryFeedback(.selection, trigger: tick)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("weekdayDial")
+    }
+
+    @ViewBuilder private var interactiveStrip: some View {
+        if #available(iOS 18.0, *) {
+            buttons.gesture(HorizontalJournalPan { pan in
+                switch pan.state {
+                case .began, .changed, .ended:
+                    scrub(pan.translation(in: pan.view).x, began: pan.state == .began)
+                default: break
+                }
+            })
+        } else {
+            // Share the iOS 17 list's vertical drag. Lock axis once per touch.
+            buttons.simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .global)
+                .updating($dragging) { _, active, _ in active = true }
+                .onChanged { value in
+                    let first = horizontal == nil
+                    let delta = value.translation
+                    if first { horizontal = abs(delta.width) > abs(delta.height) * 2 }
+                    if horizontal == true { scrub(delta.width, began: first) }
+                }
+                .onEnded { value in
+                    if horizontal == true { scrub(value.translation.width, began: false) }
+                    horizontal = nil
+                })
+                .onChange(of: dragging) { if !dragging { horizontal = nil } }
+        }
+    }
+
+    private func scrub(_ x: CGFloat, began: Bool) {
+        var updated = dial
+        if began { updated.begin(selected: selected, today: today) }
+        let translation = Double(direction == .rightToLeft ? -x : x)
+        guard let next = updated.scrub(translation: translation, today: today) else {
+            if updated != dial { dial = updated }
+            return
+        }
+        // Display the latest amount and rows together. Do not queue numeric
+        // transitions or a second day change on release.
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            dial = updated
+            tick &+= 1
+            select(next)
+        }
+    }
+
+    private var buttons: some View {
+        HStack(spacing: 3) {
+            ForEach(dial.days(selected: selected, today: today), id: \.self) { key in
+                if let date = PurchaseDay.date(key) {
+                    let active = selected == key
+                    Button { if !dragging { select(key) } } label: {
+                        VStack(spacing: 1) {
+                            Text(date.formatted(.dateTime.weekday(.abbreviated)))
+                                .font(.journalMeta(.caption2)).textCase(.uppercase).tracking(0.5)
+                                .foregroundStyle(active ? Color.journalOnAction : Color.journalMuted)
+                            Text(date.formatted(.dateTime.day())).font(.journal(.callout)).monospacedDigit()
+                            Circle().fill(active ? Color.journalAccent : Color.journalMuted)
+                                .frame(width: 3, height: 3)
+                                .opacity(activeDays.contains(key) ? 1 : 0)
+                        }
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .foregroundStyle(active ? Color.journalOnAction : Color.daybookInk)
+                        .background(active ? Color.journalAction : Color.clear, in: RoundedRectangle(cornerRadius: 7))
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(label(key))
+                    .accessibilityValue(activeDays.contains(key) ? "Has entries" : "No entries")
+                    .accessibilityAddTraits(active ? .isSelected : [])
+                    .accessibilityIdentifier("day-\(key)")
+                }
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .padding(.vertical, 6)
+        .overlay(alignment: .top) { Color.journalRule.frame(height: 1) }
+        .overlay(alignment: .bottom) { Color.journalRule.frame(height: 1) }
+        .contentShape(Rectangle())
+    }
+}
+
+/// The landscape pages one day on release. The strip handles its own pan.
 private struct DaySwipe: ViewModifier {
     let action: (CGFloat) -> Void
 
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
-            content.gesture(HorizontalJournalPan(action: action))
+            content.gesture(HorizontalJournalPan { pan in
+                guard pan.state == .ended else { return }
+                let delta = pan.translation(in: pan.view)
+                if abs(delta.x) >= 52 && abs(delta.x) > abs(delta.y) * 2 { action(delta.x) }
+            })
         } else {
             content.simultaneousGesture(DragGesture(minimumDistance: 28, coordinateSpace: .global)
                 .onEnded { gesture in
@@ -647,7 +737,7 @@ private struct DaySwipe: ViewModifier {
 
 @available(iOS 18.0, *)
 private struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
-    let action: (CGFloat) -> Void
+    let action: (UIPanGestureRecognizer) -> Void
 
     // Reject vertical pans before recognition so the list can still scroll.
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
@@ -668,9 +758,7 @@ private struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
-        guard pan.state == .ended else { return }
-        let delta = pan.translation(in: pan.view)
-        if abs(delta.x) >= 52 && abs(delta.x) > abs(delta.y) * 2 { action(delta.x) }
+        action(pan)
     }
 }
 

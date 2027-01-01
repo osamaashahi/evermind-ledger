@@ -34,6 +34,7 @@ private struct JournalContent: View {
     @State private var selectedPrice: (partID: UUID, input: ChatInput)?
     @State private var suggestions: JournalSuggestions?
     @State private var priceInput: ChatInput?
+    @State private var intentChoice: ChatInput?
     @State private var sending = false
     @State private var savedCount = 0
     @State private var receipt: JournalReceipt?
@@ -127,7 +128,10 @@ private struct JournalContent: View {
         }
         .onChange(of: phase) { _, value in
             if value == .active { today = PurchaseDay.key(Date()) }
-            if value == .background { priceInput = nil }
+            if value == .background {
+                priceInput = nil
+                intentChoice = nil
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             today = PurchaseDay.key(Date())
@@ -150,6 +154,23 @@ private struct JournalContent: View {
         )) {
             Button("OK", role: .cancel) {}
         } message: { Text(notice ?? "") }
+        .confirmationDialog("What would you like to do?", isPresented: Binding(
+            get: { intentChoice != nil }, set: { if !$0 { intentChoice = nil } }
+        ), titleVisibility: .visible, presenting: intentChoice) { input in
+            Button("Search spending") {
+                guard let snapshot = ledger.snapshot else { return }
+                composers.finish(input, succeeded: true)
+                lookup(input.text, in: snapshot, format: input.format)
+            }
+            Button("Add expense") {
+                guard let snapshot = ledger.snapshot else { return }
+                let item = JournalIntent.expenseName(input, known: suggestions?.labels ?? snapshot.knownNames)
+                present(.suggestedExpense(input, item))
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { input in
+            Text(verbatim: input.text)
+        }
         .confirmationDialog("Which item needs this price?", isPresented: Binding(
             get: { priceInput != nil }, set: { if !$0 { priceInput = nil } }
         ), titleVisibility: .visible, presenting: priceInput) { input in
@@ -172,6 +193,10 @@ private struct JournalContent: View {
             switch destination {
             case .manual:
                 DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
+            case .suggestedExpense(let input, let item):
+                DaybookExpenseSheet(ledger: ledger, day: JournalIntent.expenseDay(input, today: today), suggestedItem: item) {
+                    composers.finish(input, succeeded: true)
+                }
             case .result(let text, let query):
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
@@ -222,7 +247,7 @@ private struct JournalContent: View {
     private func openShortcut(_ intent: JournalShortcut) {
         shortcut = nil
         // A link is navigation only. Never displace an editor or submit an existing draft.
-        guard sheet == nil, priceInput == nil, let current = ledger.snapshot else { return }
+        guard sheet == nil, priceInput == nil, intentChoice == nil, let current = ledger.snapshot else { return }
         searching = false
         let now = PurchaseDay.key(.now)
         today = now
@@ -325,23 +350,29 @@ private struct JournalContent: View {
         }
     }
 
-    private func lookup(_ text: String, in snapshot: LedgerSnapshot) {
+    private func lookup(_ text: String, in snapshot: LedgerSnapshot, format: AmountFormat = AmountFormat()) {
         asking = false
-        let request = ChatInput(text: text, day: today, currency: snapshot.currency)
-        present(.result(text, ConversationParser.lookup(request, known: suggestions?.labels ?? snapshot.knownNames)))
+        let request = ChatInput(text: text, day: today, format: format, currency: snapshot.currency)
+        present(.result(text, JournalIntent.lookup(request, known: suggestions?.labels ?? snapshot.knownNames)))
     }
 
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         inputError = nil
         guard let snapshot = ledger.snapshot else { return }
-        let route = ConversationParser.journalRoute(input, known: snapshot.knownNames)
+        // Resolve intent before starting any durable capture. A cancelled
+        // choice leaves the original composer text and purchase day intact.
+        let known = suggestions?.labels ?? snapshot.knownNames
+        let intent = asking ? JournalIntent.question : JournalIntent.resolve(input, known: known)
         let offer = DaybookLanguage.offer(input)
-        let isQuestion: Bool
-        if case .query = route { isQuestion = true } else { isQuestion = asking }
-        if isQuestion && offer == nil {
+        if intent == .ambiguous {
+            typing = false
+            intentChoice = input
+            return
+        }
+        if intent == .question && offer == nil {
             composers.finish(input, succeeded: true)
-            lookup(input.text, in: snapshot)
+            lookup(input.text, in: snapshot, format: input.format)
             return
         }
         if input.format.hasAmbiguousGrouping(in: input.text) {
@@ -366,8 +397,12 @@ private struct JournalContent: View {
             return
         }
         let command: LedgerSession.Change
-        switch route {
-        case .query: return // Handled before expense validation.
+        switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
+        case .query:
+            // A malformed purchase list can look like a question. Keep every
+            // row editable instead of capturing it or dropping a bad fragment.
+            correctInput("Check each item and amount, then try again.")
+            return
         case .number:
             if snapshot.waitingForPrice.isEmpty { correctInput("Add an item name, for example Tea 180.") }
             else { typing = false; priceInput = input }
@@ -554,7 +589,7 @@ private struct JournalContent: View {
                     .accessibilityIdentifier("composerError")
                 }
                 JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
-                               destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
+                               today: today, destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
                                submit: { send(input) }, manual: { present(.manual) }, asking: asking,
                                ask: {
                                    inputError = nil

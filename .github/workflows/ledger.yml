@@ -14,7 +14,7 @@ on:
         options: [macos-26, macos-latest, macos-15-intel]
         default: macos-26
       ui_test:
-        description: Optional simulator group (qa or flows) or one PurchaseFlowTests method
+        description: Optional simulator group (qa, flows or journal) or one PurchaseFlowTests method
         type: string
         required: false
         default: ''
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   storage:
-    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa')
+    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal')
     concurrency:
       group: swift-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: true
@@ -54,7 +54,7 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests JournalIntentTests JournalSwipeTests WeekdayDialTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           for mode in offline supplied; do
@@ -74,7 +74,7 @@ jobs:
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls
   device-sdk:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa'))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal'))
     runs-on: macos-15-intel
     timeout-minutes: 15
     concurrency:
@@ -132,7 +132,7 @@ jobs:
             }
           find "$HOME/Library/Developer/Xcode/DerivedData" -name SumriseWidget.appex -type d -prune -exec du -sh {} +
       - name: Run iOS unit tests
-        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa')
+        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal')
         run: |
           set -o pipefail
           xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
@@ -151,6 +151,9 @@ jobs:
           targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
             case "$UI_TEST" in
+              journal) tests=(testAutomaticIntentAndChoice testWeekdayDialAndContainedSwipe
+                              testMixedSaveUndoAndPermanentDeletion testDaySwipeAndDraftDestination
+                              testCompactJournalSpacing testFirstOutsideTapDismissesComposerWithoutOpeningMenu) ;;
               qa) tests=(testJournalEntrySafetyAndKeyboard testCompactJournalSpacing testElectricityHistoryAndCategories
                          testFaceIDSettingsAndLockedLaunch testWidgetDestinationsOnlyNavigate) ;;
               flows) tests=(testCloseAndDeleteDraft testJournalDataAndErasureGuards
@@ -196,7 +199,7 @@ jobs:
             done
             exit 0
           fi
-          for test in testElectricityHistoryAndCategories testJournalEntrySafetyAndKeyboard testCloseAndDeleteDraft testWidgetDestinationsOnlyNavigate testCompactJournalSpacing testPendingDetailsAndReadOnlyComposer testPriceDraftAndReadOnlyCorrection; do
+          for test in testAutomaticIntentAndChoice testWeekdayDialAndContainedSwipe testElectricityHistoryAndCategories testJournalEntrySafetyAndKeyboard testCloseAndDeleteDraft testWidgetDestinationsOnlyNavigate testCompactJournalSpacing testPendingDetailsAndReadOnlyComposer testPriceDraftAndReadOnlyCorrection; do
             grep -q "$test.*passed" "$RUNNER_TEMP/ui.log"
           done
           grep -q 'testCurrencyRecoveryEditAndUndo.*passed' "$RUNNER_TEMP/ui.log"

@@ -49,7 +49,6 @@ final class PurchaseFlowTests: XCTestCase {
 
     private func tapRevealedDelete(on row: XCUIElement, identifier: String) {
         dragLeft(on: row, full: false)
-        // Native swipe actions can expose only their title in the accessibility tree.
         let action = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == 'Delete'", identifier)).firstMatch
         XCTAssertTrue(action.waitForExistence(timeout: 8))
         XCTAssertFalse(app.alerts.firstMatch.exists, "A short drag must only reveal the action")
@@ -554,6 +553,76 @@ final class PurchaseFlowTests: XCTestCase {
         checkField(search, value: "mil")
         tap(app.buttons["clearExpenseSearch"])
         XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 15))
+    }
+
+    func testAutomaticIntentAndChoice() {
+        start()
+        post("Coffee 25", expecting: "Save")
+        checkTotal("USD 25.00")
+        post("How much did I spend on coffee today?", expecting: "Check spending")
+        answer("USD 25.00")
+        tap(app.buttons["Close"])
+        post("coffee today", expecting: "Choose search or expense")
+        capture("Search or add a purchase")
+        tap(app.buttons["Cancel"])
+        let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        checkField(field, value: "coffee today")
+        tap(app.buttons["saveTyped"])
+        tap(app.buttons["Search spending"])
+        answer("USD 25.00")
+        tap(app.buttons["Close"])
+        checkTotal("USD 25.00")
+        post("coffee today", expecting: "Choose search or expense")
+        tap(app.buttons["Add expense"])
+        let item = app.textFields["itemInput"]
+        XCTAssertTrue(item.waitForExistence(timeout: 20))
+        XCTAssertEqual((item.value as? String)?.lowercased(), "coffee")
+        let amount = app.textFields["amountInput"]
+        tap(amount)
+        amount.typeText("5")
+        if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
+        tap(app.buttons["addExpense"])
+        checkTotal("USD 30.00")
+        XCTAssertFalse(app.buttons["saveTyped"].exists)
+        XCTAssertFalse(app.buttons["pendingCount"].exists)
+    }
+
+    func testWeekdayDialAndContainedSwipe() {
+        start()
+        post("Tea 25, Milk 40", expecting: "Save")
+        checkTotal("USD 65.00")
+        let tea = app.buttons["dayPurchase-Tea"]
+        let strip = app.descendants(matching: .any).matching(identifier: "weekdayDial").firstMatch
+        XCTAssertTrue(strip.waitForExistence(timeout: 15))
+        let earlier = strip.coordinate(withNormalizedOffset: CGVector(dx: 0.42, dy: 0.5))
+        let later = strip.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.5))
+        later.press(forDuration: 0.08, thenDragTo: earlier, withVelocity: .slow, thenHoldForDuration: 0.15)
+        checkTotal("USD 0.00")
+        XCTAssertFalse(tea.exists)
+        XCTAssertTrue(app.buttons["returnToday"].exists)
+        capture("Weekday scrub")
+        earlier.press(forDuration: 0.08, thenDragTo: later, withVelocity: .slow, thenHoldForDuration: 0.15)
+        if app.buttons["returnToday"].exists {
+            // Small differences in the system touch samples can leave a
+            // partial step at the end. Continue past the Today limit.
+            earlier.press(forDuration: 0.08, thenDragTo: later, withVelocity: .slow, thenHoldForDuration: 0.15)
+        }
+        checkTotal("USD 65.00")
+        XCTAssertTrue(tea.waitForExistence(timeout: 10))
+        let frame = tea.frame
+        dragLeft(on: tea, full: false)
+        let action = app.buttons.matching(NSPredicate(format: "label == 'Delete' OR identifier BEGINSWITH 'swipeDelete'")).firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 10))
+        XCTAssertTrue(action.isHittable)
+        XCTAssertGreaterThanOrEqual(action.frame.minX, frame.minX - 1)
+        XCTAssertLessThanOrEqual(action.frame.maxX, frame.maxX + 1)
+        XCTAssertEqual(action.frame.midY, frame.midY, accuracy: 2)
+        checkTotal("USD 65.00")
+        capture("Delete stays inside the row")
+        tap(action)
+        checkTotal("USD 40.00")
+        XCTAssertFalse(tea.exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists)
     }
 
     func testDaySwipeAndDraftDestination() {

@@ -7,6 +7,7 @@ struct JournalActions: View {
     let sending: Bool
     let entryCurrency: LedgerCurrency?
     let focus: FocusState<Bool>.Binding
+    let today: String
     let destinationDay: String
     let moveDraft: () -> Void
     let submit: () -> Void
@@ -20,12 +21,14 @@ struct JournalActions: View {
 
     var body: some View {
         let ready = !sending && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let date = input.day == PurchaseDay.key(.now) ? "" : dayLabel(input.day, today: "") + " · "
-        let label = sending ? "Working…" : (asking ? "Ask about spending" : (ready ? date + action : "Enter an expense or question"))
+        let intent: JournalIntent = asking ? .question :
+            (ready ? JournalIntent.resolve(input, known: snapshot.knownNames) : .expense)
+        let date = intent != .expense || input.day == today ? "" : dayLabel(input.day, today: "") + " · "
+        let label = sending ? "Working…" : (asking ? "Ask about spending" : (ready ? date + action(intent) : "Enter an expense or question"))
         let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
 
         VStack(spacing: 0) {
-            if !asking && showsExpenseDate { expenseDate }
+            if intent == .expense && showsExpenseDate { expenseDate }
             composer(ready: ready, label: label, shape: shape)
         }
         .buttonStyle(.plain)
@@ -169,9 +172,14 @@ struct JournalActions: View {
         return "Check spending · \(operation) · \(scope.comparisonLabel)"
     }
 
-    private var action: String {
+    private func action(_ intent: JournalIntent) -> String {
         if let offer = DaybookLanguage.offer(input) {
             return "Compare \(offer.item) · \(offer.amount) for \(offer.quantity)"
+        }
+        if intent == .ambiguous { return "Choose search or expense" }
+        if intent == .question {
+            let question = ChatInput(text: input.text, day: today, format: input.format, currency: input.currency)
+            return preview(for: JournalIntent.lookup(question, known: snapshot.knownNames))
         }
         switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
         case .entries(let entries):
@@ -194,7 +202,7 @@ struct JournalActions: View {
             }
             if !waiting.isEmpty { actions.append("Add price later for \(waiting.joined(separator: ", "))") }
             return actions.joined(separator: " · ")
-        case .query: return preview(for: ConversationParser.lookup(input, known: snapshot.knownNames))
+        case .query: return "Check each item and amount"
         case .number: return "Choose an expense"
         case .interpret: return "Check details"
         case .review: return "Check details"
