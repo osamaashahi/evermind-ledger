@@ -44,6 +44,8 @@ struct JournalScreen: View {
             if let previous, let current {
                 if previous.purchases != current.purchases || previous.waitingForPrice != current.waitingForPrice {
                     receipt = JournalReceipt(from: previous, to: current, removal: ledger.lastRemoval)
+                    // An earlier validation hint must never hide a later Undo.
+                    if receipt != nil { inputError = nil }
                 }
                 // One confirmation per commit, even for a whole shopping list.
                 if phase == .active, current.purchases.count > previous.purchases.count {

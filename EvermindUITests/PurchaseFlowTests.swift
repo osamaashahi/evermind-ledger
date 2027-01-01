@@ -291,8 +291,11 @@ final class PurchaseFlowTests: XCTestCase {
         app.terminate()
         launch()
         checkTotal("USD 25.00")
-        XCTAssertTrue(tea.exists)
-        tea.swipeLeft()
+        post("5")
+        tap(app.descendants(matching: .any).matching(identifier: "composerError").firstMatch)
+        let restored = app.buttons["dayPurchase-Tea"]
+        XCTAssertTrue(restored.waitForExistence(timeout: 8))
+        restored.swipeLeft()
         let remove = app.buttons["swipeRemoveExpense"]
         XCTAssertTrue(remove.waitForExistence(timeout: 8))
         checkTotal("USD 25.00")
