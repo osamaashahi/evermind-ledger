@@ -392,22 +392,34 @@ struct DaybookExpenseSheet: View {
         field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Add later" : "Price",
               text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
         date.font(.subheadline).padding(.horizontal, 14).ledgerPanel()
-        DisclosureGroup(isExpanded: $labelsExpanded) {
-            VStack(spacing: 12) {
-                field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
-                      text: $input.quantity, id: "quantityInput", key: .quantity)
-                PurchaseLabelFields(shop: $input.shop, variety: $input.variety, focus: $focus)
-            }.padding(.vertical, 10)
+        // Keep the disclosure button separate so the fields retain their
+        // own accessibility labels, focus and identifiers when expanded.
+        Button {
+            focus = nil
+            labelsExpanded.toggle()
         } label: {
             let details = [input.quantity, input.variety, input.shop].filter { !$0.isEmpty }
-            VStack(alignment: .leading, spacing: 3) {
-                Label("More details", systemImage: "slider.horizontal.3").font(.subheadline)
-                Text(details.isEmpty ? "Quantity, shop & variety" : details.joined(separator: " · "))
-                    .font(.caption).foregroundStyle(Color.journalMuted)
-            }.padding(.vertical, 10)
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Label("More details", systemImage: "slider.horizontal.3").font(.subheadline)
+                    Text(details.isEmpty ? "Quantity, shop & variety" : details.joined(separator: " · "))
+                        .font(.caption).foregroundStyle(Color.journalMuted)
+                }
+                Spacer()
+                Image(systemName: labelsExpanded ? "chevron.up" : "chevron.down")
+                    .font(.caption)
+            }
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            .ledgerPanel().contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityValue(labelsExpanded ? "Expanded" : "Collapsed")
         .accessibilityIdentifier("moreDetails")
-        .padding(.horizontal, 14).ledgerPanel()
+        if labelsExpanded {
+            field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
+                  text: $input.quantity, id: "quantityInput", key: .quantity)
+            PurchaseLabelFields(shop: $input.shop, variety: $input.variety, focus: $focus)
+        }
         if input.quantity.isEmpty, !input.item.isEmpty,
            let prior = QuantityReminder.lastQuantity(for: input.item, variety: PurchaseDraft.trimmedLabel(input.variety),
                                                      in: ledger.snapshot) {
