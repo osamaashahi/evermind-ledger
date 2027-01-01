@@ -69,8 +69,12 @@ final class ProposalIntegrityTests: XCTestCase {
         let saved = try await store.confirmCurrency(usd)
         XCTAssertEqual(saved.purchases.map(\.item), ["Tea"])
         XCTAssertEqual(saved.messages.last?.state, .review)
-        XCTAssertNil(saved.messages.last?.proposal)
+        let rebound = try XCTUnwrap(saved.messages.last?.proposal)
+        XCTAssertEqual(rebound.currency?.code, "EUR")
         try await assertRejected(proposed, by: store)
+        let recorded = try await store.confirmProposal(rebound)
+        XCTAssertEqual(recorded.currency, usd)
+        XCTAssertEqual(recorded.purchases.first?.currency.code, "EUR")
     }
 
     func testFirstCurrencyInvalidatesOldPreviewAndLaterDefaultOnlyAffectsNewEntries() async throws {

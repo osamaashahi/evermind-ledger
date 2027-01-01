@@ -1,5 +1,11 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import UIKit
+
+private func cancelledFileSelection(_ error: Error) -> Bool {
+    let reason = error as NSError
+    return error is CancellationError || (reason.domain == NSCocoaErrorDomain && reason.code == NSUserCancelledError)
+}
 
 private struct JournalDocument: FileDocument {
     static var readableContentTypes: [UTType] { [.data, .commaSeparatedText] }
@@ -20,6 +26,8 @@ struct JournalDataView: View {
     let ledger: LedgerSession
     @State private var backup: JournalBackup?
     @State private var recordedKey = false
+    @State private var clipboardChange: Int?
+    @State private var copied = false
     @State private var document: JournalDocument?
     @State private var exporting = false
     @State private var csv = false
@@ -33,8 +41,9 @@ struct JournalDataView: View {
     var body: some View {
         List {
             backupSection
-            BackupCheckSection(ledger: ledger, busy: $busy) {
+            BackupCheckSection(ledger: ledger, busy: $busy) { verifiedID in
                 status = JournalBackupStatus.current()
+                if verifiedID == backup?.fileID { finishBackup() }
             }
             Section {
                 Button("Export expenses as CSV") {
@@ -65,7 +74,7 @@ struct JournalDataView: View {
         .navigationBarBackButtonHidden(busy)
         .fileExporter(isPresented: $exporting, document: document,
                       contentType: csv ? .commaSeparatedText : .data,
-                      defaultFilename: csv ? "Sumrise-expenses.csv" : "Sumrise-\(PurchaseDay.key(.now)).sumrise") { result in
+                      defaultFilename: csv ? "Sumrise-expenses-\(PurchaseDay.key(.now)).csv" : "Sumrise-\(PurchaseDay.key(.now)).sumrise") { result in
             document = nil
             switch result {
             case .success:
@@ -75,9 +84,20 @@ struct JournalDataView: View {
                     status = JournalBackupStatus.recordExport(fileID: backup.fileID)
                     notice = "Backup exported. Choose the saved file and enter its key to verify it."
                 }
-            case .failure: notice = "Couldn’t save the file. Check the destination and try again."
+            case .failure(let error):
+                if !cancelledFileSelection(error) {
+                    notice = "Couldn’t save the file. Check the destination and try again."
+                }
             }
         }
+        .onChange(of: exporting) { _, visible in
+            // Some picker cancellations only reset the presentation binding.
+            if !visible { document = nil }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
+            finishBackup()
+        }
+        .onDisappear { clearClipboard() }
         .onChange(of: phase) { _, phase in
             if phase == .background {
                 erasing = false
@@ -108,18 +128,25 @@ struct JournalDataView: View {
                 LabeledContent("Verified", value: status.verifiedAt?.formatted(date: .abbreviated, time: .shortened) ?? "Not yet")
             }
             if let backup {
-                Text("Save this key separately in your password manager. You’ll need it to open this backup. Sumrise cannot recover it after you leave this screen.")
-                Text(verbatim: backup.key)
-                    .font(.system(.body, design: .monospaced)).textSelection(.enabled)
-                    .privacySensitive().accessibilityIdentifier("backupKey")
+                Text("Save this key in a password manager before leaving. Copy keeps it on this iPhone for one minute. Sumrise cannot recover a lost key.")
+                HStack {
+                    Text(verbatim: backup.key)
+                        .font(.system(.body, design: .monospaced))
+                        .privacySensitive().accessibilityIdentifier("backupKey")
+                    Button(copied ? "Copied" : "Copy") { copyKey(backup.key) }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(copied ? "Recovery key copied" : "Copy recovery key")
+                        .accessibilityIdentifier("copyBackupKey")
+                        .task(id: clipboardChange) {
+                            guard copied else { return }
+                            do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                            copied = false
+                        }
+                }
                 Toggle("I saved the recovery key", isOn: $recordedKey)
                 Button("Save encrypted backup") { export(backup.file, asCSV: false) }
                     .disabled(!recordedKey)
-                Button("Clear key and finish") {
-                    self.backup = nil
-                    recordedKey = false
-                    document = nil
-                }
+                Button("Clear key and finish", action: finishBackup)
             } else {
                 Button("Create encrypted backup") {
                     run { backup = try await ledger.backup() }
@@ -132,6 +159,31 @@ struct JournalDataView: View {
             Text("This journal is excluded from iPhone backups. An encrypted export includes saved entries, pending items, original text, currencies and history. Keep the file and key separately.")
         }
         .ledgerRows()
+    }
+
+    private func copyKey(_ key: String) {
+        let board = UIPasteboard.general
+        board.setItems([[UTType.utf8PlainText.identifier: key]], options: [
+            .localOnly: true, .expirationDate: Date().addingTimeInterval(60)
+        ])
+        clipboardChange = board.changeCount
+        copied = true
+    }
+
+    private func clearClipboard() {
+        // Never inspect or clear a later copy made by the user in another app.
+        guard let clipboardChange else { return }
+        let board = UIPasteboard.general
+        if board.changeCount == clipboardChange { board.items = [] }
+        self.clipboardChange = nil
+        copied = false
+    }
+
+    private func finishBackup() {
+        clearClipboard()
+        backup = nil
+        recordedKey = false
+        document = nil
     }
 
     private func export(_ data: Data, asCSV: Bool) {
@@ -170,7 +222,7 @@ struct JournalRecoveryHelp: View {
                     Text("You can check a saved backup here and restore it on an iPhone with an empty journal.")
                 }
                 .ledgerRows()
-                BackupCheckSection(ledger: nil, busy: $busy) {}
+                BackupCheckSection(ledger: nil, busy: $busy) { _ in }
             }
             .ledgerList("Recovery help")
             .disabled(busy)
@@ -188,7 +240,7 @@ struct JournalRecoveryHelp: View {
 private struct BackupCheckSection: View {
     let ledger: LedgerSession?
     @Binding var busy: Bool
-    let onVerified: () -> Void
+    let onVerified: (Data) -> Void
     @State private var eligibility: RestoreEligibility?
     @State private var importing = false
     @State private var selectedFile: Data?
@@ -196,12 +248,17 @@ private struct BackupCheckSection: View {
     @State private var summary: BackupSummary?
     @State private var restoreData: Data?
     @State private var problem: String?
+    @State private var verificationSession = UUID()
 
     private var guidance: String {
         guard ledger != nil else { return "Verification leaves your journal untouched." }
         switch eligibility {
         case .empty: return "This journal is empty. Verify the backup before restoring. A restore clears unsent text."
-        case .currencyOnly: return "This journal retains a saved currency. You can verify a backup here, but restoring requires an empty journal."
+        case .currencyOnly:
+            if summary != nil {
+                return "Only the currency setting remains. Erase this journal to reset it, then reopen the verified backup to restore."
+            }
+            return "Only the currency setting remains. Verify the backup here before resetting the journal."
         case .history: return "This journal contains records or history. You can verify a backup here, but restoring requires an empty journal."
         case nil: return "Verification is available. Restore requires a confirmed empty journal."
         }
@@ -216,22 +273,18 @@ private struct BackupCheckSection: View {
             }
             .accessibilityIdentifier("chooseBackup")
             .fileImporter(isPresented: $importing, allowedContentTypes: [.data]) { result in
-                if case .failure(let error) = result {
-                    let reason = error as NSError
-                    if reason.domain == NSCocoaErrorDomain && reason.code == NSUserCancelledError { return }
-                }
-                selectedFile = nil
-                summary = nil
-                restoreData = nil
-                key = ""
+                if case .failure(let error) = result, cancelledFileSelection(error) { return }
+                resetVerification()
                 guard case .success(let url) = result else {
                     problem = "Couldn’t open the selected file. Check that it’s available in Files and try again."
                     return
                 }
+                let session = verificationSession
                 run {
-                    selectedFile = try await Task.detached(priority: .userInitiated) {
+                    let bytes = try await Task.detached(priority: .userInitiated) {
                         try Self.readBackup(url)
                     }.value
+                    if session == verificationSession { selectedFile = bytes }
                 }
             }
             if let file = selectedFile {
@@ -260,6 +313,9 @@ private struct BackupCheckSection: View {
             Text(ledger == nil ? "Verify backup" : "Verify and restore").ledgerSectionLabel()
         }
         .ledgerRows()
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
+            resetVerification()
+        }
         .task(id: ledger?.version) {
             guard let ledger else { return }
             eligibility = nil
@@ -270,9 +326,29 @@ private struct BackupCheckSection: View {
         }
     }
 
+    private func resetVerification() {
+        verificationSession = UUID()
+        selectedFile = nil
+        summary = nil
+        restoreData = nil
+        key = ""
+        problem = nil
+    }
+
     private nonisolated static func readBackup(_ url: URL) throws -> Data {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        var coordinationError: NSError?
+        var result: Result<Data, Error>?
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { file in
+            result = Result { try readBytes(file) }
+        }
+        if let coordinationError { throw coordinationError }
+        guard let result else { throw JournalFileError.invalid }
+        return try result.get()
+    }
+
+    private nonisolated static func readBytes(_ url: URL) throws -> Data {
         let input = try FileHandle(forReadingFrom: url)
         defer { try? input.close() }
         var data = Data()
@@ -286,21 +362,26 @@ private struct BackupCheckSection: View {
 
     private func verify(_ file: Data) {
         let secret = key
+        let verification = verificationSession
         let session = ledger?.generation
         run {
             let (archive, fileID) = try await Task.detached(priority: .userInitiated) {
                 (try JournalBackup.open(file: file, key: secret), JournalBackup.identifier(for: file))
             }.value
             let verified = try await LedgerStore.verifyArchive(archive)
-            guard ledger?.generation == session else { return }
+            // A slow or failed initial eligibility lookup must not consume a
+            // valid file. Resolve the current state again after verification.
+            let current = try? await ledger?.restoreEligibility()
+            guard verification == verificationSession, ledger?.generation == session else { return }
+            eligibility = current
             JournalBackupStatus.recordVerification(fileID: fileID)
-            onVerified()
+            onVerified(fileID)
             key = ""
             selectedFile = nil
             summary = verified
             // Only an explicitly requested restore writes to the live journal.
             // It checks emptiness again under the write transaction.
-            restoreData = eligibility == .empty ? archive : nil
+            restoreData = current == .empty ? archive : nil
         }
     }
 

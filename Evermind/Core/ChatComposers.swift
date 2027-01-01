@@ -6,21 +6,30 @@ struct ChatComposers {
     private(set) var texts: [UUID: String] = [:]
     private var retries: [UUID: ChatInput] = [:]
 
+    private var formats: [UUID: AmountFormat] = [:]
     private var days: [UUID: String] = [:]
 
-    mutating func update(_ text: String, in chat: UUID, day: String? = nil) {
+    mutating func update(_ text: String, in chat: UUID, day: String? = nil, format: AmountFormat? = nil) {
         if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             days[chat] = nil
-        } else if days[chat] == nil {
-            days[chat] = day
+            formats[chat] = nil
+        } else {
+            if days[chat] == nil { days[chat] = day }
+            if formats[chat] == nil { formats[chat] = format ?? AmountFormat() }
         }
         texts[chat] = text.isEmpty ? nil : text
         if retries[chat]?.text != text { retries[chat] = nil }
     }
 
     func input(in chat: UUID, day: String, currency: LedgerCurrency?) -> ChatInput {
-        if let retry = retries[chat] { return retry }
-        return ChatInput(text: texts[chat] ?? "", day: day, currency: currency, chatID: chat)
+        if let retry = retries[chat] {
+            if retry.currency == currency { return retry }
+            // A different currency changes the meaning of the amount, not
+            // the original civil day or the decimal separators in the draft.
+            return ChatInput(text: retry.text, day: retry.day, format: retry.format, currency: currency, chatID: chat)
+        }
+        return ChatInput(text: texts[chat] ?? "", day: day,
+                         format: formats[chat] ?? AmountFormat(), currency: currency, chatID: chat)
     }
 
     // Pin the purchase day at first input, even across navigation or midnight.

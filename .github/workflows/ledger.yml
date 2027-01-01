@@ -14,7 +14,7 @@ on:
         options: [macos-26, macos-latest, macos-15-intel]
         default: macos-26
       ui_test:
-        description: Optional single PurchaseFlowTests method for a focused simulator rerun
+        description: Optional simulator group (qa or flows) or one PurchaseFlowTests method
         type: string
         required: false
         default: ''
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   storage:
-    if: github.event_name != 'workflow_dispatch' || inputs.ui_test == ''
+    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa')
     concurrency:
       group: swift-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: true
@@ -49,12 +49,12 @@ jobs:
         run: |
           set -o pipefail
           swift --version
-          swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift EvermindTests/InterpretationProbeTests.swift
+          swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift SumriseWidget/*.swift EvermindTests/InterpretationProbeTests.swift
           swift test 2>&1 | tee "$RUNNER_TEMP/core.log" || {
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           for mode in offline supplied; do
@@ -74,7 +74,7 @@ jobs:
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls
   device-sdk:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.ui_test == '')
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa'))
     runs-on: macos-15-intel
     timeout-minutes: 15
     concurrency:
@@ -130,8 +130,9 @@ jobs:
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/iphone.log" | head -25 | sed 's/^/::error::/'
               exit 1
             }
+          find "$HOME/Library/Developer/Xcode/DerivedData" -name SumriseWidget.appex -type d -prune -exec du -sh {} +
       - name: Run iOS unit tests
-        if: github.event_name != 'workflow_dispatch' || inputs.ui_test == ''
+        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa')
         run: |
           set -o pipefail
           xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
@@ -147,21 +148,32 @@ jobs:
           UI_TEST: ${{ inputs.ui_test }}
         run: |
           set -o pipefail
-          target=EvermindUITests
+          targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
-            [[ "$UI_TEST" =~ ^test[A-Za-z0-9_]+$ ]] &&
-              grep -Fq "func $UI_TEST()" EvermindUITests/PurchaseFlowTests.swift || {
-                echo "::error::Expected an existing PurchaseFlowTests method name."
-                exit 1
-              }
-            target="EvermindUITests/PurchaseFlowTests/$UI_TEST"
+            case "$UI_TEST" in
+              qa) tests=(testJournalEntrySafetyAndKeyboard testCompactJournalSpacing
+                         testFaceIDSettingsAndLockedLaunch testWidgetDestinationsOnlyNavigate) ;;
+              flows) tests=(testCloseAndDeleteDraft testJournalDataAndErasureGuards
+                            testMixedSaveUndoAndPermanentDeletion testPendingDetailsAndReadOnlyComposer
+                            testPriceDraftAndReadOnlyCorrection testFilterSpendingAndEditItsSource) ;;
+              *) tests=("$UI_TEST") ;;
+            esac
+            targets=()
+            for test in "${tests[@]}"; do
+              [[ "$test" =~ ^test[A-Za-z0-9_]+$ ]] &&
+                grep -Fq "func $test()" EvermindUITests/PurchaseFlowTests.swift || {
+                  echo "::error::Expected a test group or an existing PurchaseFlowTests method name."
+                  exit 1
+                }
+              targets+=("-only-testing:EvermindUITests/PurchaseFlowTests/$test")
+            done
           fi
           xcrun simctl bootstatus "$SIMULATOR_ID" -b
           perform_walkthroughs() {
             xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
               -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -destination-timeout 180 \
               -resultBundlePath "$RUNNER_TEMP/Evermind.xcresult" \
-              -parallel-testing-enabled NO -only-testing:"$target" \
+              -parallel-testing-enabled NO "${targets[@]}" \
               2>&1 | tee "$RUNNER_TEMP/ui.log"
           }
           for attempt in 1 2; do
@@ -178,10 +190,15 @@ jobs:
             exit 1
           done
           if [[ -n "$UI_TEST" ]]; then
-            grep -q "$UI_TEST.*passed" "$RUNNER_TEMP/ui.log"
-            echo "::notice::Passed $target"
+            for test in "${tests[@]}"; do
+              grep -q "$test.*passed" "$RUNNER_TEMP/ui.log"
+              echo "::notice::Passed $test"
+            done
             exit 0
           fi
+          for test in testJournalEntrySafetyAndKeyboard testCloseAndDeleteDraft testWidgetDestinationsOnlyNavigate testCompactJournalSpacing testPendingDetailsAndReadOnlyComposer testPriceDraftAndReadOnlyCorrection; do
+            grep -q "$test.*passed" "$RUNNER_TEMP/ui.log"
+          done
           grep -q 'testCurrencyRecoveryEditAndUndo.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testInterruptedConversationAndBothAnswers.*passed' "$RUNNER_TEMP/ui.log"
           grep -q 'testFilterSpendingAndEditItsSource.*passed' "$RUNNER_TEMP/ui.log"

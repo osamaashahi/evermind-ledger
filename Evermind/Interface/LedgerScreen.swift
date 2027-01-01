@@ -26,6 +26,7 @@ struct JournalNavigation {
 
 struct LedgerScreen: View {
     let snapshot: LedgerSnapshot
+    let entryCurrency: LedgerCurrency?
     let page: JournalPage
     let today: String
     let selected: String
@@ -221,7 +222,7 @@ struct LedgerScreen: View {
                 VStack(alignment: .leading, spacing: 4) {
                     if let totals {
                         if totals.isEmpty {
-                            figure(0, currency: snapshot.currency, compact: compact)
+                            figure(0, currency: entryCurrency, compact: compact)
                         } else {
                             ForEach(codes, id: \.code) { currency in
                                 figure(totals[currency, default: 0], currency: currency, compact: compact)
@@ -268,7 +269,7 @@ struct LedgerScreen: View {
 
     private func spokenTotal(_ totals: [LedgerCurrency: Int64]?) -> String {
         guard let totals else { return "Total unavailable" }
-        if totals.isEmpty { return snapshot.currency.map { "\($0.code) \($0.formatted(0))" } ?? "0" }
+        if totals.isEmpty { return entryCurrency.map { "\($0.code) \($0.formatted(0))" } ?? "0" }
         return totals.sorted { $0.key.code < $1.key.code }.map { currency, amount in
             "\(currency.code) \(currency.formatted(amount))"
         }.joined(separator: ", ")
@@ -512,6 +513,7 @@ struct LedgerScreen: View {
         if case .purchase(let purchase) = entry {
             let value = multipleCurrencies ? purchase.price : purchase.currency.journalAmount(purchase.amountMinor)
             let price = Text(verbatim: value).font(.journal(.headline)).monospacedDigit()
+                .accessibilityLabel(Text(verbatim: purchase.price))
                 .lineLimit(1).minimumScaleFactor(0.7)
             VStack(alignment: .leading, spacing: 3) {
                 if typeSize.isAccessibilitySize {

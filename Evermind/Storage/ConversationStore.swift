@@ -374,8 +374,19 @@ extension LedgerStore {
         .text(String(decoding: try JSONEncoder().encode(value), as: UTF8.self))
     }
 
-    func knownLabels() throws -> Set<String> {
-        Set(try database.strings("SELECT item_key FROM confirmed_labels"))
+    /// Current paid names include manual saves, renames and price replies.
+    /// No additional history of manual entries is persisted for recognition.
+    func knownLabels(active: [Purchase]? = nil) throws -> Set<String> {
+        var labels = Set(try database.strings("SELECT item_key FROM confirmed_labels"))
+        if let active {
+            labels.formUnion(active.lazy.map { ItemName.key($0.item) })
+        } else {
+            labels.formUnion(try database.strings("""
+                SELECT DISTINCT l.item_key FROM lines l
+                WHERE NOT EXISTS (SELECT 1 FROM revisions r WHERE r.replaces = l.revision)
+                """))
+        }
+        return labels
     }
 
     private func message(_ id: UUID) throws -> ChatMessage {

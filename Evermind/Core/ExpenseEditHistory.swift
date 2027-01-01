@@ -1,19 +1,12 @@
 import Foundation
 
-/// Compare each field independently, so renaming a purchase does not hide
-/// its last price correction. Unchanged saves remain visible in the source.
+/// Renaming a purchase must not hide its last price correction.
 struct ExpenseEdits {
     let previousPrice: Purchase?
-    let previousItem: String?
-    let previousDay: String?
-    let previousQuantity: String?
 
     init(_ current: Purchase, history: [Purchase]) {
         let earlier = history.lazy.filter { $0.id == current.id && $0.revision < current.revision }
         previousPrice = earlier.last { $0.amountMinor != current.amountMinor || $0.currency != current.currency }
-        previousItem = earlier.last { $0.item != current.item }?.item
-        previousDay = earlier.last { $0.paidDay != current.paidDay }?.paidDay
-        previousQuantity = earlier.last { $0.quantity != current.quantity }?.quantity
     }
 }
 

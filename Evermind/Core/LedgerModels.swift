@@ -55,8 +55,22 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
 
     func validate() throws {
         try Self.validateItem(item, quantity: quantity)
-        guard PurchaseDay.date(paidDay) != nil else { throw EntryError.invalidDay }
+        guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
         try format.validate(amount)
+    }
+
+    private func readStoredAmount(in currency: LedgerCurrency?) throws -> Int64 {
+        try Self.validateItem(item, quantity: quantity)
+        guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
+        return try format.storedUnits(amount, currency: currency)
+    }
+
+    func validateStoredDraft() throws {
+        _ = try readStoredAmount(in: nil)
+    }
+
+    func historicalMinorUnits(in currency: LedgerCurrency) throws -> Int64 {
+        try readStoredAmount(in: currency)
     }
 
     func minorUnits(in currency: LedgerCurrency) throws -> Int64 {
@@ -93,8 +107,15 @@ enum PurchaseDay {
         calendar.timeZone = .gmt
         guard let start = date(key, zone: .gmt),
               let result = calendar.date(byAdding: .day, value: days, to: start),
-              calendar.component(.era, from: result) == 1 else { return nil }
+              calendar.component(.era, from: result) == 1, calendar.component(.year, from: result) <= 9999 else { return nil }
         return Self.key(result, zone: .gmt)
+    }
+
+    /// Represent both ends at the same local hour as the stored civil date.
+    /// Keep an original date visible after crossing the international date line.
+    static func pickerLimit(original: String?, now: Date = .now, zone: TimeZone = .current) -> Date {
+        let today = date(key(now, zone: zone), zone: zone) ?? now
+        return max(today, original.flatMap { date($0, zone: zone) } ?? today)
     }
 
     static func date(_ key: String, zone: TimeZone = .current) -> Date? {

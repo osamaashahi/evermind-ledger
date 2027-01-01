@@ -76,7 +76,7 @@ struct SpendingResult: View {
                 SpendingSheet(ledger: ledger, filter: scope.filter).modifier(PrivacyCover())
             }
             .sheet(item: $inspecting) { purchase in
-                SourceSheet(ledger: ledger, purchase: purchase, historical: true)
+                SourceSheet(ledger: ledger, purchase: purchase)
                     .modifier(PrivacyCover())
             }
         } else if ledger.snapshot != nil {
@@ -159,7 +159,7 @@ struct SpendingResult: View {
                 .accessibilityIdentifier("answerUnitPrice")
             if query.metric == .unitPrice {
                 Text(verbatim: purchase.price + " for " + localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
-                .font(.subheadline).foregroundStyle(Color.journalBody)
+                    .font(.subheadline).foregroundStyle(Color.journalBody)
                 if let prior = report.purchases.dropFirst().first, let old = prior.unitPrice,
                    let difference = rate.difference(from: old) {
                     let previous = dayLabel(prior.paidDay, today: "")

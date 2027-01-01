@@ -57,6 +57,10 @@ final class JournalLock {
         verify(.unlock)
     }
 
+    func clearSetupMessage() {
+        if !locked && !authenticating { message = nil }
+    }
+
     func setEnabled(_ newValue: Bool) {
         guard !locked, newValue != enabled else { return }
         verify(newValue ? .enable : .disable)

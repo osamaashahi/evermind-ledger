@@ -63,7 +63,7 @@ private struct PriceSheet: View {
         item != part.item || entry.quantity != localizedQuantity(part.quantity)
             || entry.day != (part.paidDay ?? message.input.day)
     }
-    private var detailsOnly: Bool { changed && entry.amount.isEmpty && number == nil }
+    private var detailsOnly: Bool { changed && entry.blankPrice }
     private var action: String {
         if detailsOnly { return "Save changes" }
         return currency == nil ? "Continue to currency" : "Save price"
@@ -72,12 +72,13 @@ private struct PriceSheet: View {
     var body: some View {
         ConversationForm(ledger: ledger, title: "Enter price", action: action, identifier: "savePrice",
                          finishTyping: { focus = nil }, advance: detailsOnly ? nil : advance,
-                         canSave: !item.isEmpty && (!entry.amount.isEmpty || detailsOnly), prepare: reply) {
+                         deletion: .eraseEntries([], pending: [part]),
+                         canSave: !item.isEmpty && (!entry.blankPrice || detailsOnly), prepare: reply) {
             Section {
                 TextField("Amount", text: $entry.amount, prompt: Text("Amount").foregroundColor(.journalMuted))
                     .keyboardType(.decimalPad)
                     .focused($focus, equals: .amount)
-                    .accessibilityLabel("Price for \(part.item)")
+                    .accessibilityLabel("Price for \(item.isEmpty ? part.item : item)")
                     .accessibilityIdentifier("priceInput")
                     .monospacedDigit()
                     .ledgerInput(focused: focus == .amount)
@@ -123,13 +124,13 @@ private struct PriceSheet: View {
                     DatePicker("Purchase date", selection: Binding(
                         get: { PurchaseDay.date(entry.day) ?? .now },
                         set: { entry.day = PurchaseDay.key($0) }
-                    ), in: ...max(Date.now, PurchaseDay.date(part.paidDay ?? message.input.day) ?? .now),
+                    ), in: ...PurchaseDay.pickerLimit(original: part.paidDay ?? message.input.day),
                                displayedComponents: .date)
                     LabeledContent("Original entry") { Text(verbatim: message.input.text).font(.journalItalic(.body)) }
                 } label: {
                     VStack(alignment: .leading) {
                         Text("Edit details")
-                        Text([entry.quantity, dayLabel(entry.day, today: "")].filter { !$0.isEmpty }.joined(separator: " · "))
+                        Text([entry.quantity, dayLabel(entry.day, today: PurchaseDay.key(.now))].filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(.footnote).foregroundStyle(Color.journalBody)
                     }
                 }
@@ -154,7 +155,7 @@ private struct PriceSheet: View {
             if detailsOnly { return .editPending(part, edit) }
             details = edit
         }
-        if let currency = message.currency {
+        if let currency {
             _ = try entry.format.minorUnits(entry.amount, currency: currency)
         } else {
             try entry.format.validate(entry.amount)
@@ -193,7 +194,8 @@ struct MessageReviewSheet: View {
 
     var body: some View {
         ConversationForm(ledger: ledger, title: "Expense details", action: buttonTitle,
-                         identifier: "saveReview", finishTyping: { focus = nil }, canSave: canSave, prepare: review) {
+                         identifier: "saveReview", finishTyping: { focus = nil },
+                         deletion: .eraseReview(message), canSave: canSave, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
@@ -210,7 +212,7 @@ struct MessageReviewSheet: View {
                     if let currency, let label = entry.rate(in: currency) {
                         Text(verbatim: label).font(.footnote).foregroundStyle(Color.accentColor)
                     }
-                    if entry.format != AmountFormat(), let currency = message.currency,
+                    if entry.format != AmountFormat(), let currency,
                        let minor = try? entry.format.minorUnits(entry.amount, currency: currency) {
                         LabeledContent("To record", value: "\(currency.code) \(currency.formatted(minor))")
                             .monospacedDigit()
@@ -218,7 +220,7 @@ struct MessageReviewSheet: View {
                     DatePicker("Purchase date", selection: Binding(
                         get: { PurchaseDay.date(entry.day) ?? .now },
                         set: { $entry.day.wrappedValue = PurchaseDay.key($0) }
-                    ), in: ...max(Date.now, PurchaseDay.date(message.input.day) ?? .now), displayedComponents: .date)
+                    ), in: ...PurchaseDay.pickerLimit(original: message.input.day), displayedComponents: .date)
                     if entries.count > 1 {
                         Button("Remove item", role: .destructive) {
                             focus = nil
@@ -231,7 +233,7 @@ struct MessageReviewSheet: View {
                 .ledgerRows()
             }
             if entries.count > 1,
-               let total = try? AmountFormat.total(priced.map { ($0.amount, $0.format) }, currency: message.currency) {
+               let total = try? AmountFormat.total(priced.map { ($0.amount, $0.format) }, currency: currency) {
                 LabeledContent(priced.count == entries.count ? "Total" : "Subtotal", value: total)
                     .font(.journal(.title2)).monospacedDigit()
                     .accessibilityIdentifier("reviewTotal")
@@ -256,7 +258,7 @@ struct MessageReviewSheet: View {
     private var missingField: Field? {
         for entry in entries {
             if entry.item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return .item(entry.id) }
-            if entry.amount.isEmpty && !entry.canWait(on: message.input.day) { return .price(entry.id) }
+            if entry.blankPrice && !entry.canWait(on: message.input.day) { return .price(entry.id) }
         }
         return nil
     }
@@ -316,7 +318,7 @@ struct MessageReviewSheet: View {
     }
 
     private var priced: [ReviewEntry] {
-        entries.filter { !$0.amount.isEmpty }
+        entries.filter { !$0.blankPrice }
     }
 
     private var canSave: Bool {
@@ -331,6 +333,9 @@ struct MessageReviewSheet: View {
     }
 
     private func review() throws -> LedgerSession.Change {
+        if let currency {
+            for entry in priced { _ = try entry.format.minorUnits(entry.amount, currency: currency) }
+        }
         if let proposal = message.proposal, proposal.entries.count == entries.count,
            zip(proposal.entries, entries).allSatisfy({ source, entry in
                source.item == entry.item && (source.amount ?? "") == entry.amount &&
@@ -343,14 +348,14 @@ struct MessageReviewSheet: View {
             if let source = entry.source, entry.canWait(on: message.input.day) {
                 return .unpriced(source)
             }
-            if entry.amount.isEmpty {
+            if entry.blankPrice {
                 return .manualPending(PendingItemDetails(item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
                                                         quantity: try canonicalQuantity(entry.quantity), paidDay: entry.day))
             }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
                                       amount: entry.amount, format: entry.format, paidDay: entry.day,
                                       quantity: try canonicalQuantity(entry.quantity))
-            if let currency = message.currency {
+            if let currency {
                 _ = try draft.minorUnits(in: currency)
             } else {
                 try draft.validate()
@@ -365,9 +370,11 @@ private struct ReviewEntry: Identifiable, Equatable {
     let id = UUID()
     var source: ChatEntry? = nil
 
+    var blankPrice: Bool { amount.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
     func canWait(on originalDay: String) -> Bool {
         guard let source else { return false }
-        return source.amount == nil && amount.isEmpty && item == source.item && day == originalDay
+        return source.amount == nil && blankPrice && item == source.item && day == originalDay
             && quantity == localizedQuantity(source.quantity)
     }
 
@@ -396,6 +403,7 @@ private struct ConversationForm<Fields: View>: View {
     let identifier: String
     let finishTyping: () -> Void
     let advance: (() -> Void)?
+    let deletion: LedgerSession.JournalChange
     let canSave: Bool
     let prepare: () throws -> LedgerSession.Change
     let fields: () -> Fields
@@ -405,7 +413,7 @@ private struct ConversationForm<Fields: View>: View {
 
     init(ledger: LedgerSession, title: String, action: String, identifier: String,
          finishTyping: @escaping () -> Void, advance: (() -> Void)? = nil,
-         canSave: Bool = true, prepare: @escaping () throws -> LedgerSession.Change,
+         deletion: LedgerSession.JournalChange, canSave: Bool = true, prepare: @escaping () throws -> LedgerSession.Change,
          @ViewBuilder fields: @escaping () -> Fields) {
         self.ledger = ledger
         self.title = title
@@ -413,6 +421,7 @@ private struct ConversationForm<Fields: View>: View {
         self.identifier = identifier
         self.finishTyping = finishTyping
         self.advance = advance
+        self.deletion = deletion
         self.canSave = canSave
         self.prepare = prepare
         self.fields = fields
@@ -441,7 +450,16 @@ private struct ConversationForm<Fields: View>: View {
                     .overlay(alignment: .top) { Divider().overlay(Color.journalRule) }
                 }
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(identifier == "saveReview" ? "Close" : "Cancel") { dismiss() }
+                    }
+                    ToolbarItem(placement: .destructiveAction) {
+                        Button(role: .destructive, action: delete) {
+                            Image(systemName: "trash")
+                        }
+                        .accessibilityLabel(identifier == "saveReview" ? "Delete draft" : "Delete pending expense")
+                        .accessibilityIdentifier("deleteDraft")
+                    }
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
                         Button("Done", action: finishTyping).accessibilityIdentifier("finishTyping")
@@ -458,6 +476,21 @@ private struct ConversationForm<Fields: View>: View {
         .presentationBackground(Color.conversation)
         .interactiveDismissDisabled(saving)
         .modifier(PrivacyCover())
+    }
+
+    private func delete() {
+        guard !saving, !ledger.isBusy else { return }
+        finishTyping()
+        saving = true
+        let generation = ledger.generation
+        Task {
+            defer { saving = false }
+            guard ledger.generation == generation else { return }
+            do {
+                try await ledger.replaceJournal(deletion)
+                dismiss()
+            } catch { failure = error.localizedDescription }
+        }
     }
 
     private func submit(then next: (() -> Void)? = nil) {

@@ -47,6 +47,38 @@ struct JournalSuggestions {
         }
     }
 
+    // Only replace the current name. Keep quantities, separators and every
+    // earlier purchase byte-for-byte, including decimal commas.
+    private func fragment(in text: String, format: AmountFormat) -> Substring {
+        var tail = text[...]
+        for index in text.indices.reversed() where text[index].isNewline || text[index] == "," {
+            let after = text.index(after: index)
+            if text[index] == ",", index > text.startIndex, after < text.endIndex,
+               text[text.index(before: index)].isNumber, text[after].isNumber { continue }
+            tail = text[after...]
+            break
+        }
+        var words = tail.split(whereSeparator: \.isWhitespace)[...]
+        if let first = words.first, first.first?.isNumber == true {
+            if DaybookLanguage.takeQuantity(from: &words, format: format) == nil,
+               first.allSatisfy(\.isNumber) {
+                words.removeFirst()
+            }
+        }
+        guard let first = words.first else { return text[text.endIndex...] }
+        return text[first.startIndex...]
+    }
+
+    func composerMatches(_ text: String, format: AmountFormat) -> [String] {
+        matches(String(fragment(in: text, format: format)))
+    }
+
+    func completing(_ text: String, with name: String, format: AmountFormat) -> String {
+        let tail = fragment(in: text, format: format)
+        guard matches(String(tail)).contains(name) else { return text }
+        return String(text[..<tail.startIndex]) + name + " "
+    }
+
     func matches(_ text: String) -> [String] {
         let prefix = ItemName.key(text)
         guard !prefix.isEmpty, prefix.last?.isLetter == true, text.last?.isWhitespace != true else { return [] }

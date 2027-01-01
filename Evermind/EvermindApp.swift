@@ -21,7 +21,7 @@ struct EvermindApp: App {
                 } else {
                     JournalScreen(ledger: ledger, shortcut: $shortcut)
                         .id(ledger.journalIdentity)
-                        .background(JournalShield(lock: lock, covered: lock.locked, scheme: appearance.scheme))
+                        .background(JournalShield(lock: lock, inactive: phase != .active, scheme: appearance.scheme))
                         .allowsHitTesting(!lock.locked)
                         .accessibilityHidden(lock.locked)
                         .task {
@@ -42,14 +42,17 @@ struct EvermindApp: App {
                 if phase == .background {
                     // Keep drafts and in-progress exports in memory behind the
                     // shield. Actual loss of file protection still purges them.
+                    shortcut = nil
                     lock.endSession()
                 } else if phase == .active && UIApplication.shared.isProtectedDataAvailable {
                     lock.becameActive()
+                    Task { if !lock.locked && ledger.snapshot == nil { await ledger.load() } }
                 }
             }
             .onReceive(NotificationCenter.default.publisher(
                 for: UIApplication.protectedDataWillBecomeUnavailableNotification
             )) { _ in
+                shortcut = nil
                 lock.endSession()
                 ledger.lock()
                 Task { await Self.model.unload() }

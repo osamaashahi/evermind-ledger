@@ -111,7 +111,7 @@ final class QuantityStorageTests: XCTestCase {
         XCTAssertEqual(current.amountMinor, 40_550)
         XCTAssertEqual(revised.recordedMS[current.id], approved.recordedMS[milk.id])
         XCTAssertEqual(revised.editHistory[milk.id], [milk])
-        XCTAssertEqual(ExpenseEdits(current, history: [milk]).previousQuantity, "2 L")
+        XCTAssertEqual(revised.editHistory[milk.id]?.last?.quantity, "2 L")
         await store.close()
 
         let reader = try LedgerStore(url: url)

@@ -135,7 +135,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(error.waitForExistence(timeout: 10), "Missing Face ID guidance. \(app.debugDescription)")
         XCTAssertEqual(toggle.value as? String, "0")
         tap(app.buttons["Done"])
-        checkTotal("0")
+        checkTotal("USD 0.00")
 
         app.terminate()
         app.launchArguments += ["-requireFaceID", "YES"]
@@ -177,7 +177,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     func testCurrencyRecoveryEditAndUndo() {
         start()
-        checkTotal("0")
+        checkTotal("USD 0.00")
         capture("01 New ledger")
         post("Oats 4 USD", expecting: "Choose currency")
         XCTAssertTrue(app.buttons["currencySuggestion"].waitForExistence(timeout: 25))
@@ -214,7 +214,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     func testFilterSpendingAndEditItsSource() {
         start()
-        checkTotal("0")
+        checkTotal("USD 0.00")
         enter("Onions", "340")
         checkTotal("USD 340.00")
         enter("Carrots", "280")
@@ -325,6 +325,52 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertEqual(field.value as? String, "milk")
         tap(menu)
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
+    }
+
+    func testJournalEntrySafetyAndKeyboard() {
+        start()
+        checkTotal("USD 0.00")
+        let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        post("Milk 0,500")
+        XCTAssertTrue(app.staticTexts["composerError"].waitForExistence(timeout: 15))
+        checkField(field, value: "Milk 0,500")
+        checkTotal("USD 0.00")
+
+        app.terminate()
+        launch()
+        post("Bought 6 oranges for 170", expecting: "Save")
+        checkTotal("USD 170.00")
+        // An embedded Return must leave both lines in the composer until
+        // the inline arrow is tapped. post() checks the field before sending.
+        post("Tea 25\nBread 5", expecting: "Save")
+        checkTotal("USD 200.00")
+        let question = "How much did I spend today?"
+        ask(question)
+        answer("USD 200.00")
+        tap(app.buttons["editQuestion"])
+        checkField(field, value: question)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 15))
+        capture("Edit a spending question")
+    }
+
+    func testCloseAndDeleteDraft() {
+        start()
+        post("Dragon fruit", expecting: "Check details")
+        XCTAssertTrue(app.textFields["reviewItem"].waitForExistence(timeout: 40))
+        tap(app.buttons["Close"])
+        XCTAssertTrue(pendingReview.waitForExistence(timeout: 15))
+        app.terminate()
+        launch()
+        tap(pendingReview)
+        tap(app.buttons["deleteDraft"])
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        checkTotal("USD 0.00")
+        let deleted = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pendingReview)
+        XCTAssertEqual(XCTWaiter.wait(for: [deleted], timeout: 15), .completed)
+        app.terminate()
+        launch()
+        checkTotal("USD 0.00")
+        XCTAssertFalse(pendingReview.exists)
     }
 
     func testCountedExpenseAndManualQuantity() {
@@ -492,7 +538,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     func testDaybookFirstRunAndPendingManualPrice() {
         start()
-        checkTotal("0")
+        checkTotal("USD 0.00")
         XCTAssertEqual(app.staticTexts["daybookTitle"].label, "Sumrise")
         XCTAssertTrue(app.buttons["newExpense"].exists)
         XCTAssertEqual(app.buttons["askEvermind"].label, "Ask Sumrise")
@@ -666,14 +712,14 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertNotEqual(app.textFields["reviewAmount"].value as? String, "60")
         XCTAssertFalse(app.buttons["confirmDraft"].exists)
         XCTAssertFalse(app.buttons["currencySuggestion"].exists)
-        tap(app.buttons["Cancel"])
-        checkTotal("0")
+        tap(app.buttons["Close"])
+        checkTotal("USD 0.00")
         let pending = pendingReview
         XCTAssertTrue(pending.waitForExistence(timeout: 15))
         tapRevealedDelete(on: pending, identifier: "swipeDeletePending")
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pending)
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 15), .completed)
-        checkTotal("0")
+        checkTotal("USD 0.00")
         XCTAssertFalse(app.buttons["pendingCount"].exists)
     }
 
@@ -687,8 +733,8 @@ final class PurchaseFlowTests: XCTestCase {
         let item = app.textFields["reviewItem"]
         XCTAssertTrue(item.waitForExistence(timeout: 40))
         checkField(item, value: "Dragon fruit")
-        tap(app.buttons["Cancel"])
-        checkTotal("0")
+        tap(app.buttons["Close"])
+        checkTotal("USD 0.00")
         tap(app.buttons["pendingCount"])
         tap(pendingReview)
         XCTAssertTrue(item.waitForExistence(timeout: 15))
@@ -793,7 +839,7 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["editDraft"])
         XCTAssertTrue(app.textFields["reviewItem"].waitForExistence(timeout: 25))
         XCTAssertEqual(app.textFields["reviewAmount"].value as? String, "4.75")
-        tap(app.buttons["Cancel"])
+        tap(app.buttons["Close"])
         tap(app.buttons["confirmDraft"])
         checkTotal("USD 4.75")
         XCTAssertTrue(app.buttons["dayPurchase-latte"].exists)
@@ -834,7 +880,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     func testWidgetDestinationsOnlyNavigate() {
         start()
-        checkTotal("0")
+        checkTotal("USD 0.00")
         app.open(URL(string: "sumrise://new")!)
         XCTAssertTrue(app.textFields["itemInput"].waitForExistence(timeout: 20))
         tap(app.buttons["Close"])
@@ -845,7 +891,7 @@ final class PurchaseFlowTests: XCTestCase {
         post("Tea 150", expecting: "Ask about spending", focused: true)
         XCTAssertTrue(app.buttons["editQuestion"].waitForExistence(timeout: 20))
         tap(app.buttons["Close"])
-        checkTotal("0")
+        checkTotal("USD 0.00")
     }
 
     func testPriceDraftAndReadOnlyCorrection() {

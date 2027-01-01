@@ -47,8 +47,11 @@ extension ChatMessage {
             return nil
         }
         // A first currency choice can bind an earlier unconfirmed message.
-        if let hint = ConversationParser.suggestedCurrency(input), let currency, currency != hint {
-            return nil
+        if let currency {
+            if let hint = input.currencyHint, currency != hint { return nil }
+            for amount in entries.compactMap(\.amount) {
+                guard (try? input.format.minorUnits(amount, currency: currency)) != nil else { return nil }
+            }
         }
         return ExpenseProposal(id: id, day: input.day, currency: currency, format: input.format, entries: entries)
     }

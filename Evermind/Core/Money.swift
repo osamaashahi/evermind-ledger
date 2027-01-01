@@ -30,7 +30,7 @@ struct LedgerCurrency: Codable, Equatable, Hashable, Sendable {
     }
 
     static var suggested: LedgerCurrency? {
-        Locale.current.currency.flatMap { lookup($0.identifier) }
+        Locale.autoupdatingCurrent.currency.flatMap { lookup($0.identifier) }
     }
 
     var name: String {
@@ -38,8 +38,15 @@ struct LedgerCurrency: Codable, Equatable, Hashable, Sendable {
     }
 
     /// Use an exact decimal mantissa, including for values larger than 2^53.
-    func formatted(_ minorUnits: Int64, locale: Locale = .current) -> String {
+    func formatted(_ minorUnits: Int64, locale: Locale = .autoupdatingCurrent) -> String {
         Self.formatted(minorUnits, scale: scale, locale: locale)
+    }
+
+    /// Decimal pads cannot edit thousands separators reliably.
+    func editable(_ minorUnits: Int64, locale: Locale = .autoupdatingCurrent) -> String {
+        let rendered = formatted(minorUnits, locale: locale)
+        guard let separator = locale.groupingSeparator, !separator.isEmpty else { return rendered }
+        return rendered.replacingOccurrences(of: separator, with: "")
     }
 
     fileprivate static func formatted(_ minorUnits: Int64, scale: Int, locale: Locale) -> String {
@@ -61,7 +68,7 @@ struct AmountFormat: Codable, Equatable, Sendable {
     let groupingSize: Int
     let secondaryGroupingSize: Int
 
-    init(locale: Locale = .current) {
+    init(locale: Locale = .autoupdatingCurrent) {
         // NumberFormatter can report a secondary size of zero even when
         // Decimal.FormatStyle emits differently sized groups. Use the same
         // renderer for editing and capture, with no country-specific rules.
@@ -75,10 +82,50 @@ struct AmountFormat: Codable, Equatable, Sendable {
         secondaryGroupingSize = groups.count > 2 ? groups[groups.count - 2].count : primary
     }
 
+    private func normalizedGrouping(_ text: String) -> String {
+        var whole = text
+        // Accept the keyboard equivalent only when the captured locale groups
+        // that way. Never reinterpret a decimal point or comma.
+        if ["\u{00a0}", "\u{202f}"].contains(groupingSeparator) {
+            for space in [" ", "\u{00a0}", "\u{202f}"] where space != groupingSeparator {
+                whole = whole.replacingOccurrences(of: space, with: groupingSeparator)
+            }
+        } else if groupingSeparator == "’" {
+            whole = whole.replacingOccurrences(of: "'", with: groupingSeparator)
+        }
+        return whole
+    }
+
+    // Catch the most dangerous ambiguity while the original text is still
+    // editable, including amounts adjacent to an ISO code. No auto-conversion.
+    func hasAmbiguousGrouping(in text: String) -> Bool {
+        guard groupingSize > 0, let group = groupingSeparator.first, groupingSeparator.count == 1 else { return false }
+        for numeric in normalizedGrouping(text).split(whereSeparator: { !$0.isNumber && $0 != group && String($0) != decimalSeparator }) {
+            let token = numeric.drop(while: { $0 == group })
+            guard token.first?.wholeNumberValue == 0,
+                  let index = token.firstIndex(of: group),
+                  token[..<index].allSatisfy(\.isNumber),
+                  token[token.index(after: index)...].prefix(groupingSize).count == groupingSize,
+                  token[token.index(after: index)...].prefix(groupingSize).allSatisfy(\.isNumber)
+            else { continue }
+            return true
+        }
+        return false
+    }
+
     /// Before currency selection the syntax and positivity are known, but
     /// the allowed precision isn't. Keep the original text for confirmation.
     func validate(_ text: String) throws {
-        _ = try parse(text)
+        let amount = try parse(text)
+        // Even the least restrictive choice must fit in the ledger.
+        _ = try Self.units(amount, scale: amount.fractionCount, currency: nil)
+    }
+
+    /// Only for reading immutable receipts or a draft awaiting correction.
+    /// A future commit still has to pass the current rules.
+    func storedUnits(_ text: String, currency: LedgerCurrency?) throws -> Int64 {
+        let amount = try parse(text, historical: true)
+        return try Self.units(amount, scale: currency?.scale ?? amount.fractionCount, currency: currency)
     }
 
     func minorUnits(_ text: String, currency: LedgerCurrency) throws -> Int64 {
@@ -88,7 +135,7 @@ struct AmountFormat: Codable, Equatable, Sendable {
     /// Until the first currency is chosen, use the most precise entered price.
     /// Sum exactly even when the editor combines old and new number formats.
     static func total(_ prices: [(String, AmountFormat)], currency: LedgerCurrency?,
-                      locale: Locale = .current) throws -> String? {
+                      locale: Locale = .autoupdatingCurrent) throws -> String? {
         guard !prices.isEmpty else { return nil }
         let parsed = try prices.map { try $0.1.parse($0.0) }
         let scale = currency?.scale ?? parsed.map(\.fractionCount).max() ?? 0
@@ -119,7 +166,7 @@ struct AmountFormat: Codable, Equatable, Sendable {
         return result
     }
 
-    private func parse(_ text: String) throws -> (digits: [Int64], fractionCount: Int) {
+    private func parse(_ text: String, historical: Bool = false) throws -> (digits: [Int64], fractionCount: Int) {
         guard !decimalSeparator.isEmpty, decimalSeparator != groupingSeparator else {
             throw AmountError.unsupported
         }
@@ -127,12 +174,13 @@ struct AmountFormat: Codable, Equatable, Sendable {
         let parts = token.components(separatedBy: decimalSeparator)
         guard (1...2).contains(parts.count), !parts.contains("") else { throw AmountError.invalid }
 
-        let whole = parts[0]
+        let whole = normalizedGrouping(parts[0])
         let groups = groupingSeparator.isEmpty
             ? [whole] : whole.components(separatedBy: groupingSeparator)
         if groups.count > 1 {
             // Read groups from the right. Only the leading one can be short.
-            guard groupingSize > 0, secondaryGroupingSize > 0,
+            guard historical || groups[0].first?.wholeNumberValue != 0,
+                  groupingSize > 0, secondaryGroupingSize > 0,
                   groups.last?.count == groupingSize,
                   (1...secondaryGroupingSize).contains(groups[0].count),
                   groups.dropFirst().dropLast().allSatisfy({ $0.count == secondaryGroupingSize })

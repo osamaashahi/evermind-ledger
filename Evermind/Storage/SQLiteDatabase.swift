@@ -98,6 +98,11 @@ final class SQLiteDatabase {
 
     deinit { close() }
 
+    var inTransaction: Bool {
+        guard let handle else { return false }
+        return sqlite3_get_autocommit(handle) == 0
+    }
+
     func close() {
         if let handle {
             sqlite3_close_v2(handle)
@@ -131,11 +136,16 @@ final class SQLiteDatabase {
                 }
                 let staging = directory.appendingPathComponent(UUID().uuidString + ".sqlite")
                 try Data().write(to: staging, options: .withoutOverwriting)
-                defer { try? files.removeItem(at: staging) }
+                defer {
+                    try? files.removeItem(at: staging)
+                    try? files.removeItem(at: URL(fileURLWithPath: staging.path + "-journal"))
+                }
                 try protect(staging, type: .typeRegular)
-                let fresh = try SQLiteDatabase(staging)
-                try fresh.transaction { try fresh.script(LedgerSchema.v1) }
-                fresh.close()
+                do {
+                    let fresh = try SQLiteDatabase(staging)
+                    defer { fresh.close() }
+                    try fresh.transaction { try fresh.script(LedgerSchema.v1) }
+                }
                 try files.moveItem(at: staging, to: url)
             }
 
@@ -151,7 +161,6 @@ final class SQLiteDatabase {
             try protectFiles(at: url, requireSidecars: false)
             let db = try SQLiteDatabase(url)
             let latest = migrations.last?.version ?? 1
-            let current = try LedgerSchema.validate(db, latest: latest)
             try db.script("""
                 PRAGMA foreign_keys = ON;
                 PRAGMA recursive_triggers = ON;
@@ -159,6 +168,7 @@ final class SQLiteDatabase {
                 PRAGMA secure_delete = ON;
                 PRAGMA synchronous = FULL;
                 """)
+            let current = try LedgerSchema.validate(db, latest: latest)
             guard try db.integer("PRAGMA foreign_keys") == 1,
                   try db.integer("PRAGMA recursive_triggers") == 1,
                   try db.integer("PRAGMA temp_store") == 2,
@@ -216,6 +226,9 @@ final class SQLiteDatabase {
             return value
         } catch {
             try? script("ROLLBACK")
+            // An uncertain connection must never service another request with
+            // uncommitted data or suspended guards still visible.
+            if inTransaction { close() }
             throw error
         }
     }

@@ -2,11 +2,18 @@ import SwiftUI
 
 struct DaybookSheetTitle: View {
     let title: String
+    var editQuestion: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         HStack(spacing: 12) {
             Text(title).font(.journal(.title)).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
+            if let editQuestion {
+                Button(action: editQuestion) {
+                    Image(systemName: "pencil").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel("Edit question").accessibilityIdentifier("editQuestion")
+            }
             Button { dismiss() } label: {
                 Image(systemName: "xmark").font(.body.weight(.medium))
                     .frame(width: 44, height: 44).contentShape(Rectangle())

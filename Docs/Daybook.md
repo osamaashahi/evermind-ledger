@@ -8,15 +8,15 @@ Daybook starts in **System** unless you have already chosen an appearance. Switc
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
-## Face ID
+## Face ID and Touch ID
 
-**Settings → Privacy → Require Face ID** starts off. Enabling it requires a successful Face ID match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device and does not protect exported files.
+Under **Settings → Privacy**, **Require Face ID** or **Require Touch ID** starts off. Enabling it requires a successful biometric match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device and does not protect exported files.
 
-On a Face ID iPhone, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. During an ordinary app switch, drafts, forms and an unfinished backup stay in memory behind authentication. Try switching to a password manager and back, then verify that the key matches the same export. A device lock that removes data protection access, a terminated process or a relaunch clears unsaved work. The erase confirmation must never survive a trip to the background.
+On each supported iPhone type, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. During an ordinary app switch, drafts, forms and an unfinished backup stay in memory behind authentication. Try switching to a password manager and back, then verify that the key matches the same export. A device lock that removes data protection access, a terminated process or a relaunch clears unsaved work. The erase confirmation must never survive a trip to the background.
 
 ## Regional defaults
 
-Before the first save, **Settings → Default currency** shows the iPhone region’s currency when available. Use **Choose currency** to override it. A first entry with an explicit code requires a choice. A conflicting currency leaves the input editable. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.
+Before the first save, the zero total and **Settings → Default currency** show the iPhone region’s currency when available. Use **Choose currency** to override it. A first entry with an explicit code requires a choice. A conflicting currency leaves the input editable. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.
 
 Date and time labels follow device preferences. “This week” and “last week” follow the calendar’s first weekday. The strip always shows seven consecutive days. Try Saturday, Sunday and Monday as week starts and compare results with “last 7 days”. Weekend queries use the regional weekend.
 
@@ -34,15 +34,21 @@ Before installing over an earlier build, export an encrypted backup if you might
 
 ## Home Screen widget
 
-Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with Face ID enabled. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
+Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
 
 ## Test everyday tasks
+
+Check the app switcher with locking on and off, including when a chooser, Files, a recovery key or an alert is showing. No financial details or recovery key should be visible. Repeat the checks with VoiceOver. Try updating yesterday’s purchase to today before noon. Change time zones and check that saved calendar dates stay the same.
+
+The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `qa` for the full core checks, unsigned iOS build, iOS unit tests and four simulator scenarios covering entry, spacing, lock and widget URLs. Select `flows` for six further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
 
 - With a currency set, enter “6 oranges for 170”. Expect one expense for 170 with quantity 6 pcs. A whole number like 6 in a Quantity field also means pieces. Use a unit for measurements like 1.5 kg.
 - Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, confirm **Save as pending** in the details sheet or tap **+** and leave the amount blank.
 - Try “Milk 2 L 410” and “2 L milk 410”. Both should give 410 for 2 L. Try “Milk x 2”, “Coffee March 2026” and “Ali sent 500”. None should add spending without confirmation.
 - Start a known item name in the composer or form. Suggestions fill names only. Move an expense to a different date and use **View day**. Leave a receipt hidden under the keyboard for ten seconds and check that Undo expires (allow twenty seconds with VoiceOver).
 - Create two milk items without prices, one 1 L and one 2 L. Send a number, select the 2 L row and cancel. Verify the number remains in the composer. Select the row again, expand its details and correct the date, name or quantity. Saving should affect only that item.
+- Type “Bought 6 oranges for 170”, press Return, add “Tea 25” and tap the arrow. Expect 195. On a US keyboard, “Milk 0,500” should stay editable with an explanation. Try “Milk 0.500” with German number formatting. An existing draft keeps the number format from when typing began.
+- Open a draft that needs details. **Close** keeps the submitted note in Pending. Reopen it and use **Delete draft** to remove it permanently. Close without saving leaves the original submitted text intact and discards edits made only in the form.
 - Paste a list with a purchase on each line. Check the saved and pending counts. Use **Pending** to add missing amounts. With currency set and several unpriced items, **Save & next** advances to another item. **Save price** closes the sheet.
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
@@ -62,7 +68,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 
 ## Standalone lookups
 
-Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. **Edit question** returns the exact text in Ask mode. Tap the **Ask ×** control to leave Ask. A shelf offer typed in Ask shows only a comparison. The regular composer also offers a deliberate save. The journal has no history of new questions. Older conversations remain in the data for compatibility.
+Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. On a result, use the pencil to edit the question in Ask mode. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. **Edit question** returns the exact text in Ask mode. Tap the **Ask ×** control to leave Ask. A shelf offer typed in Ask shows only a comparison. The regular composer also offers a deliberate save. The journal has no history of new questions. Older conversations remain in the data for compatibility.
 
 Use the Daybook input bar for purchases. A fully parsed list saves in one action with the journal currency or the regional default. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
 

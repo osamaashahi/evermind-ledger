@@ -19,7 +19,7 @@ struct SourceSheet: View {
                 .sheet(isPresented: $editing, onDismiss: {
                     if ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
                 }) {
-                    DaybookExpenseSheet(ledger: ledger, purchase: purchase).modifier(PrivacyCover())
+                    DaybookExpenseSheet(ledger: ledger, purchase: purchase)
                 }
         }
         .presentationCornerRadius(25)

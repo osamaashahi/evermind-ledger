@@ -12,16 +12,26 @@ esac
 unset EVERMIND_RUN_INTERPRETATION_PROBE EVERMIND_RUN_EVALUATION
 swift --version
 python3 -BS Scripts/check-v13.py
-swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift
+swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift SumriseWidget/*.swift
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
+suites=(
+  ChatHistoryTests FrozenAnswerTests ExpenseEditHistoryTests ConversationDraftTests
+  ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests
+  V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests
+  QuestionDateTests ConversationalRetrievalTests SpendingAnalysisTests RetrievalDialogueTests
+  JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests
+  JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests
+  JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests
+)
 if [[ $mode == quick ]]; then
-  swift test --filter 'ChatHistoryTests|FrozenAnswerTests|ExpenseEditHistoryTests|Conversation(Draft|Parser|Store)Tests|ExpenseSuggestionTests|V13SuggestionTests|V13DraftTests|V13RuntimeTests|ProposalIntegrityTests|MoneyTests|HeaderTests|SpendingFilterTests|QuestionDateTests|ConversationalRetrievalTests|SpendingAnalysisTests|RetrievalDialogueTests|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases' 2>&1 | tee "$log"
+  filter=$(IFS='|'; echo "${suites[*]}")
+  swift test --filter "$filter|testConfirmationFirstConversation|testNoExpenseDraftOnPreviouslyLabeledNonPurchases" 2>&1 | tee "$log"
 else
   swift test 2>&1 | tee "$log"
 fi
 # A filter typo or missing SQLite module can otherwise lead to a green empty run.
-for suite in ChatHistoryTests FrozenAnswerTests ExpenseEditHistoryTests ConversationDraftTests ConversationParserTests ConversationStoreTests ExpenseSuggestionTests V13SuggestionTests V13DraftTests V13RuntimeTests ProposalIntegrityTests MoneyTests HeaderTests SpendingFilterTests QuestionDateTests ConversationalRetrievalTests SpendingAnalysisTests RetrievalDialogueTests; do
+for suite in "${suites[@]}"; do
   if ! grep -q "Test Suite '$suite' passed" "$log"; then
     echo "Missing passing suite $suite" >&2
     exit 1

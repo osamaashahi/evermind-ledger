@@ -16,7 +16,9 @@ enum ExpenseSuggestion {
         }
     }
 
-    static func entries(for input: ChatInput) -> [ChatEntry]? {
+    // Only the journal supports an implicit piece count with an explicit
+    // total. Do not reinterpret historical confirmation drafts as quantities.
+    static func entries(for input: ChatInput, journal: Bool = false) -> [ChatEntry]? {
         guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
               !input.text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return nil }
@@ -31,18 +33,24 @@ enum ExpenseSuggestion {
         var continuation: Form?
         var entries: [ChatEntry] = []
         for clause in clauses {
-            guard let (entry, form) = parse(clause, continuing: continuation, input: input)
+            guard let (entry, form) = parse(clause, continuing: continuation, input: input, journal: journal)
             else { return nil }
             entries.append(entry)
             // A missing price cannot borrow a later amount. In "bought milk
             // and bread for 5" the 5 could be for both items.
             continuation = entry.amount == nil ? nil : form
         }
+        if ConversationParser.hasMixedCurrencies(input) { return nil }
+        if input.currency == nil, let currency = ConversationParser.explicitCurrency(input) {
+            for amount in entries.compactMap(\.amount) {
+                guard (try? input.format.minorUnits(amount, currency: currency)) != nil else { return nil }
+            }
+        }
         return entries
     }
 
     private static func parse(_ clause: ArraySlice<Substring>, continuing previous: Form?,
-                              input: ChatInput) -> (ChatEntry, Form)? {
+                              input: ChatInput, journal: Bool) -> (ChatEntry, Form)? {
         var words = clause
         let personal = words.first?.lowercased() == "i"
         if personal { words.removeFirst() }
@@ -62,7 +70,7 @@ enum ExpenseSuggestion {
         }
 
         var label: ArraySlice<Substring>
-        let price: ArraySlice<Substring>
+        var price: ArraySlice<Substring>
         switch form {
         case .paid, .spent:
             let separator = form == .paid ? "for" : "on"
@@ -90,12 +98,28 @@ enum ExpenseSuggestion {
         if let article = label.first?.lowercased(), ["a", "an", "the", "my"].contains(article) {
             label.removeFirst()
         }
-        let quantity = DaybookLanguage.takeQuantity(from: &label, format: input.format)
+        var quantity = DaybookLanguage.takeQuantity(from: &label, format: input.format)
+        if journal, quantity == nil, form == .bought, !price.isEmpty {
+            quantity = DaybookLanguage.takeCount(from: &label, format: input.format)
+        }
         guard let item = span(label, in: input.text), label.allSatisfy(ConversationParser.isPurchaseWord) else { return nil }
+        // Keep the original numeric span. The message retains the ISO hint
+        // for first-currency confirmation and conflict checks.
+        var explicit: LedgerCurrency?
+        if let first = price.first, let prefix = ConversationParser.currencyCode(first) {
+            explicit = prefix
+            price.removeFirst()
+        } else if let last = price.last, let suffix = ConversationParser.currencyCode(last) {
+            explicit = suffix
+            price.removeLast()
+        }
+        if let explicit {
+            guard !price.isEmpty, input.currency == nil || input.currency?.code == explicit.code else { return nil }
+        }
         let amount = span(price, in: input.text)
         if let amount {
             do {
-                if let currency = input.currency {
+                if let currency = input.currency ?? explicit {
                     _ = try input.format.minorUnits(String(amount), currency: currency)
                 } else {
                     try input.format.validate(String(amount))

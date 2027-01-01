@@ -49,10 +49,16 @@ extension SpendingReport {
         }
     }
 
-    /// Don’t call a missing price a saving. Only compare amounts actually
-    /// recorded in the same currency on both sides.
+    /// A complete empty period has zero recorded spending. Keep missing
+    /// labels, unfinished amounts and cross-currency comparisons out of it.
     var differences: [LedgerCurrency: Int64] {
         guard let other = comparison, isComplete, other.isComplete else { return [:] }
+        if totals.isEmpty || other.totals.isEmpty {
+            let currencies = Set(totals.keys).union(other.totals.keys)
+            guard currencies.count == 1, let currency = currencies.first,
+                  query.items == .all, other.query.items == .all else { return [:] }
+            return [currency: totals[currency, default: 0] - other.totals[currency, default: 0]]
+        }
         var values = [LedgerCurrency: Int64]()
         for (currency, total) in totals {
             if let before = other.totals[currency] { values[currency] = total - before }

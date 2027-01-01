@@ -12,14 +12,10 @@ struct JournalScreen: View {
     @State private var history: [JournalPage] = []
 
     var body: some View {
-        // An individual deletion invalidates open editors and cached rows.
-        // Keep the user's unsent text and place in the same journal.
+        // Only whole-journal replacement resets the view hierarchy.
+        // Deleting one record must preserve unrelated sheets and drafts.
         JournalContent(ledger: ledger, composers: $composers, page: $page,
                        selectedDay: $selectedDay, navigation: $navigation, history: $history, asking: $asking, shortcut: $shortcut)
-            .id(ledger.generation)
-            .onChange(of: ledger.generation) {
-                if case .message = page { page = history.popLast() ?? .day }
-            }
     }
 }
 
@@ -74,6 +70,7 @@ private struct JournalContent: View {
         .onChange(of: ledger.version, initial: true) { _, _ in
             suggestions = ledger.snapshot.map(JournalSuggestions.init)
         }
+        .onChange(of: ledger.generation) { _, _ in reconcileDeletion() }
         .sheet(isPresented: $recovery) { JournalRecoveryHelp().modifier(PrivacyCover()) }
         .onChange(of: readyShortcut, initial: true) { _, intent in
             if let intent { openShortcut(intent) }
@@ -130,6 +127,7 @@ private struct JournalContent: View {
         }
         .onChange(of: phase) { _, value in
             if value == .active { today = PurchaseDay.key(Date()) }
+            if value == .background { priceInput = nil }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             today = PurchaseDay.key(Date())
@@ -177,11 +175,9 @@ private struct JournalContent: View {
             case .result(let text, let query):
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        DaybookSheetTitle(title: "Spending")
-                        SpendingResult(ledger: ledger, query: query, question: text) {
-                            editingQuestion = text
-                            sheet = nil
-                        }
+                        DaybookSheetTitle(title: "Spending", editQuestion:
+                            query.metric == .clarify || SpendingFilter(question: query) == nil ? nil : { edit(text) })
+                        SpendingResult(ledger: ledger, query: query, question: text) { edit(text) }
                     }.padding(20)
                 }
             case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
@@ -198,6 +194,23 @@ private struct JournalContent: View {
                                  batch: page == .pending)
             case .review(let message): MessageReviewSheet(ledger: ledger, message: message)
             }
+        }
+    }
+
+    private func reconcileDeletion() {
+        guard let snapshot = ledger.snapshot else { return }
+        receipt = nil
+        if case .message(let id) = page, !snapshot.messages.contains(where: { $0.id == id }) {
+            back()
+        }
+        switch sheet {
+        case .edit(let item) where !snapshot.purchases.contains(item):
+            sheet = nil
+        case .price(_, let part, _) where !snapshot.waitingForPrice.contains(where: { $0.id == part.id }):
+            sheet = nil
+        case .review(let original) where !snapshot.messages.contains(where: { $0.id == original.id }):
+            sheet = nil
+        default: break
         }
     }
 
@@ -221,11 +234,14 @@ private struct JournalContent: View {
             selectDay(now)
             present(.spending)
         case .ask:
-            guard composers.texts[current.activeChatID]?.isEmpty != false else {
+            if case .message = page { back() }
+            guard (composers.texts[current.activeChatID] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 correctInput("Finish your draft before opening Ask.")
                 return
             }
+            composers.update("", in: current.activeChatID)
             selectDay(now)
+            inputError = nil
             asking = true
             typing = true
         }
@@ -246,6 +262,11 @@ private struct JournalContent: View {
 
     private var todayFilter: SpendingFilter {
         SpendingFilter(journalDay: page == .day ? (selectedDay ?? today) : today, today: today)
+    }
+
+    private func edit(_ question: String) {
+        editingQuestion = question
+        sheet = nil
     }
 
     private func fill(_ example: String) {
@@ -322,6 +343,10 @@ private struct JournalContent: View {
         if isQuestion && offer == nil {
             composers.finish(input, succeeded: true)
             lookup(input.text, in: snapshot)
+            return
+        }
+        if input.format.hasAmbiguousGrouping(in: input.text) {
+            correctInput("Check the amount. Use 0\(input.format.decimalSeparator)50 for half, or 500 for five hundred.")
             return
         }
         if ConversationParser.hasMixedCurrencies(input) {
@@ -483,6 +508,8 @@ private struct JournalContent: View {
     private func journal(_ current: LedgerSnapshot) -> some View {
         let id = current.activeChatID
         let input = composers.journalInput(in: current, selected: destinationDay, today: today)
+        let matches = typing && !asking
+            ? suggestions?.composerMatches(input.text, format: input.format) ?? [] : []
         let binding = Binding(get: { composers.texts[id] ?? "" }, set: {
             inputError = nil
             composers.update($0, in: id, day: destinationDay)
@@ -503,7 +530,7 @@ private struct JournalContent: View {
                                    present: present, change: change, discard: { erase(.eraseReview(turn)) }).padding(22)
                 }.id(turn.id)
             } else {
-                LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
+                LedgerScreen(snapshot: current, entryCurrency: ledger.entryCurrency(), page: page, today: today, selected: selectedDay ?? today,
                              canSuggest: !typing && !asking && input.text.isEmpty, focus: $typing, searchFocus: $searching,
                              highlighted: receipt?.highlighted ?? [], navigation: $navigation, perform: perform)
                     .id(page)
@@ -530,9 +557,11 @@ private struct JournalContent: View {
                                    typing = true
                                }, example: { lookup($0, in: current) })
                     .toolbar {
-                        if typing && !asking, let choices = suggestions?.matches(binding.wrappedValue), !choices.isEmpty {
+                        if !matches.isEmpty, let suggestions {
                             ToolbarItem(placement: .keyboard) {
-                                JournalSuggestionsBar(matches: choices) { fill($0 + " ") }
+                                JournalSuggestionsBar(matches: matches) {
+                                    fill(suggestions.completing(binding.wrappedValue, with: $0, format: input.format))
+                                }
                             }
                         }
                     }

@@ -111,14 +111,28 @@ actor LedgerStore {
     /// Choosing a first default does not override a different code on an
     /// unrelated unpriced item. An explicit override covers its own whole list.
     private func bindFirstCurrency(_ choice: LedgerCurrency, confirming drafts: Set<UUID>) throws {
-        for message in try messages() where message.currency == nil && message.state == .posted {
-            guard message.parts.contains(where: \.needsPrice),
+        for message in try messages() where message.currency == nil {
+            guard message.unfinished || (message.state == .posted && message.parts.contains(where: \.needsPrice)),
                   !message.parts.contains(where: { $0.operationID.map(drafts.contains) == true }),
                   let hint = message.input.currencyHint, hint != choice else { continue }
             try register(hint)
             try database.execute("UPDATE chat_messages SET bound_code=? WHERE id=?", [.text(hint.code), .id(message.id)])
         }
         try database.execute("UPDATE chat_messages SET bound_code=? WHERE bound_code IS NULL", [.text(choice.code)])
+    }
+
+    /// Only by explicit user action. Do not modify the default, receipts,
+    /// captured text, or any message that already owns a purchase or card.
+    func recoverDraftCurrency(_ original: ChatMessage) throws -> LedgerSnapshot {
+        try database.transaction {
+            guard let current = try messages(original.id).first, current == original,
+                  let hint = current.recoverableCurrency else { throw LedgerError.conflict }
+            try register(hint)
+            try suspending(["protect_message"]) {
+                try database.execute("UPDATE chat_messages SET bound_code=? WHERE id=?", [.text(hint.code), .id(current.id)])
+            }
+            return try readSnapshot()
+        }
     }
 
     /// Explicit preference changes apply only to future purchases. A pending
@@ -290,7 +304,7 @@ actor LedgerStore {
             return purchase
         }
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),
-                                  messages: messages(), knownNames: knownLabels(), editHistory: editHistory(),
+                                  messages: messages(), knownNames: knownLabels(active: purchases), editHistory: editHistory(),
                                   chats: chats(), activeChatID: selectedChat(), recordedMS: recordedMS)
     }
 }

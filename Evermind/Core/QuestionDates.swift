@@ -151,7 +151,8 @@ enum QuestionDates {
                 }
                 if let y = leftYear ?? rightYear, left.contains(where: { months[$0] != nil }) { left.append(y) }
                 if let y = rightYear ?? leftYear, right.contains(where: { months[$0] != nil }) { right.append(y) }
-                guard let lower = period(left), let upper = period(right), lower.from < upper.until else { return nil }
+                guard let lower = period(left), let upper = period(right), lower.from < upper.until,
+                      lower.until <= upper.until else { return nil }
                 return Range(from: lower.from, until: upper.until)
             }
             return period(words)

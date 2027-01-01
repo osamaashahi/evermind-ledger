@@ -78,7 +78,8 @@ extension LedgerStore {
 
     /// Only the explicitly named local guards are suspended and only inside
     /// the write transaction. A throw also rolls back the DDL.
-    private func suspending(_ guards: [String], perform: () throws -> Void) throws {
+    func suspending(_ guards: [String], perform: () throws -> Void) throws {
+        guard database.inTransaction else { throw LedgerError.unavailable }
         var definitions = [String]()
         for name in guards {
             guard let sql = try database.strings("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='\(name)'").first
@@ -124,12 +125,49 @@ extension LedgerStore {
                     SELECT count(*) FROM chat_parts p JOIN chat_messages m ON m.id=p.message_id
                     JOIN chat_messages n ON n.id=p.number_message WHERE m.chat_id != n.chat_id
                     """) == 0 else { throw JournalFileError.invalid }
+            try validateRestoredRows(result)
             try verifyArchiveSources()
             for message in result.messages where message.state == .question {
                 do { _ = try readAnswer(for: message.id) }
                 catch SpendingError.overflow { continue } // valid saved overflow response
             }
             return result
+        }
+    }
+
+    /// Verify the invariants skipped by historical bulk insertion, including
+    /// voids (which have no line). A manual purchase may legitimately predate
+    /// today's default currency. Only an actual original binding constrains it.
+    private func validateRestoredRows(_ snapshot: LedgerSnapshot) throws {
+        guard try database.integer("""
+            SELECT count(*) FROM revisions child JOIN revisions parent ON parent.seq=child.replaces
+            WHERE child.code != parent.code OR child.scale != parent.scale
+            """) == 0,
+              try database.integer("""
+            SELECT count(*) FROM revisions r JOIN chat_parts p ON p.operation_id=r.operation_id
+            JOIN chat_messages m ON m.id=p.message_id
+            WHERE r.replaces IS NULL AND p.discarded=0 AND m.bound_code IS NOT NULL AND m.bound_code != r.code
+            """) == 0 else { throw JournalFileError.invalid }
+
+        for draft in snapshot.pending { try draft.validateStoredDraft() }
+        for message in snapshot.messages {
+            guard PurchaseDay.date(message.input.day, zone: .gmt) != nil else { throw JournalFileError.invalid }
+        }
+        for chat in snapshot.chats {
+            if let title = chat.customTitle {
+                guard title == LedgerChat.title(title),
+                      !title.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+                else { throw JournalFileError.invalid }
+            }
+        }
+        // The projected snapshot can show a corrected name in place of the
+        // original one. Validate the underlying stored names independently.
+        _ = try database.rows("SELECT item FROM chat_parts UNION ALL SELECT item_key FROM confirmed_labels") { row -> Void in
+            try PurchaseDraft.validateItem(row.text(0), quantity: nil)
+        }
+        _ = try database.rows("SELECT raw_label,item_key FROM lines") { row -> Void in
+            guard try ItemName.key(row.text(0)).utf8.elementsEqual(row.text(1).utf8)
+            else { throw JournalFileError.invalid }
         }
     }
 
@@ -205,8 +243,11 @@ extension LedgerStore {
             let revisions = Set(chain.map { $0.0 })
             var operations = Set(chain.map { $0.1 })
             var names = Set(pending.map { ItemName.key($0.item) })
+            var priceCardNames = Set<String>()
+            var erasedPurchases = [Purchase]()
             for purchase in purchases {
                 for source in try readSource(for: purchase) {
+                    erasedPurchases.append(source.purchase)
                     names.insert(ItemName.key(source.purchase.item))
                     if let prior = source.priorDraft { operations.insert(prior.id) }
                 }
@@ -224,12 +265,32 @@ extension LedgerStore {
                 }
                 let remainingDrafts = Set(before.pending.map(\.id)).subtracting(operations)
                 for message in before.messages {
-                    let selected = message.parts.filter { part in
+                    var selected = message.parts.filter { part in
                         cardIDs.contains(part.id) || part.operationID.map(operations.contains) == true
                     }
                     guard !selected.isEmpty else { continue }
-                    names.formUnion(selected.map { ItemName.key($0.item) })
-                    names.formUnion(selected.compactMap { $0.evidence.map { ItemName.key($0.item) } })
+                    // An old soft-discarded card cannot keep a message with no
+                    // surviving purchases alive after its last live sibling goes.
+                    let discarded = message.parts.filter(\.discarded)
+                    if selected.count + discarded.count == message.parts.count {
+                        selected += discarded
+                        operations.formUnion(discarded.compactMap(\.operationID))
+                    }
+
+                    // The projected name may have changed. A manual unpriced
+                    // card has no parsed evidence, so read its original label too.
+                    let originals = try database.rows("""
+                        SELECT id,item FROM chat_parts WHERE id IN (SELECT value FROM json_each(?))
+                        """, [try Self.json(selected.map(\.id))]) { try ($0.id(0), $0.text(1)) }
+                    let originalNames = Dictionary(originals, uniquingKeysWith: { first, _ in first })
+                    guard originalNames.count == selected.count else { throw LedgerError.damaged }
+                    for part in selected {
+                        let labels = [part.item, part.evidence?.item, originalNames[part.id]].compactMap { $0 }
+                        names.formUnion(labels.map(ItemName.key))
+                        if part.operationID == nil || part.replyText != nil {
+                            priceCardNames.formUnion(labels.map(ItemName.identity))
+                        }
+                    }
                     try eraseParts(selected, of: message, remainingDrafts: remainingDrafts)
                 }
                 try database.execute("""
@@ -251,9 +312,10 @@ extension LedgerStore {
                 for name in forgotten {
                     try database.execute("DELETE FROM confirmed_labels WHERE item_key=?", [.text(name)])
                 }
-                try removeRelatedAnswers(revisions: revisions, operations: operations, names: forgotten)
+                let forgottenIDs = Set(forgotten.map(ItemName.identity)).subtracting(retained.map(ItemName.identity))
+                try removeRelatedAnswers(revisions: revisions, operations: operations, names: forgottenIDs,
+                                         priceCardNames: priceCardNames, erasedPurchases: erasedPurchases)
             }
-            try recoverAttempts()
             _ = try LedgerSchema.validate(database, latest: JournalArchive.schema)
             return try readSnapshot()
         }
@@ -283,8 +345,12 @@ extension LedgerStore {
     }
 
     private func truncateHistory() -> Bool {
-        let result = try? database.rows("PRAGMA wal_checkpoint(TRUNCATE)") { try $0.integer(0) }
-        return result == [0]
+        // A successful WAL truncation reports no busy reader and no pages
+        // remaining in either count. A missing WAL reports negative counts.
+        let result = try? database.rows("PRAGMA wal_checkpoint(TRUNCATE)") { row in
+            try row.integer(0) == 0 && row.integer(1) == 0 && row.integer(2) == 0
+        }
+        return result == [true]
     }
 }
 #endif

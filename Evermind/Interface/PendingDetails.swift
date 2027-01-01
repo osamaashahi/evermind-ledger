@@ -81,10 +81,15 @@ struct PendingDetails: View {
                let currency = message.currency, currency != hint {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Check the currency").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
-                    Text("This entry says \(hint.code). Your first choice was \(currency.code). Nothing was added. Check your default before entering it again.")
+                    Text("This entry says \(hint.code). Your first choice was \(currency.code). Nothing was added.")
                         .foregroundStyle(Color.journalBody)
                     actions {
-                        Button("View currency") { present(.about) }
+                        if let code = message.recoverableCurrency?.code {
+                            Button("Review in \(code)") { change(.recoverDraftCurrency(message)) }
+                                .accessibilityIdentifier("recoverDraftCurrency")
+                        } else {
+                            Button("View currency") { present(.about) }
+                        }
                         dismissButton
                     }
                 }
@@ -99,13 +104,18 @@ struct PendingDetails: View {
                         dismissButton
                     }
                 }
-            } else if message.suggestionAttempt != nil {
+            } else if let attempt = message.suggestionAttempt {
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 10) {
-                        ProgressView().controlSize(.small).accessibilityHidden(true)
-                        Text("Checking expense…")
-                            .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
-                            .accessibilityIdentifier("checkingExpense")
+                    if ledger.suggestionFailed(attempt) {
+                        Text("Couldn’t save a suggestion.").font(.journal(.title3))
+                            .foregroundStyle(Color.daybookInk)
+                    } else {
+                        HStack(spacing: 10) {
+                            ProgressView().controlSize(.small).accessibilityHidden(true)
+                            Text("Checking expense…")
+                                .font(.journal(.title3)).foregroundStyle(Color.daybookInk)
+                                .accessibilityIdentifier("checkingExpense")
+                        }
                     }
                     Text("You’ll review it before anything is saved.")
                         .font(.subheadline).foregroundStyle(Color.journalBody)

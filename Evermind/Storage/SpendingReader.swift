@@ -93,22 +93,35 @@ extension LedgerStore {
     /// A saved answer must never silently change its total. Drop answers that
     /// used the erased data. An unrelated answer can point to the preceding
     /// surviving checkpoint without changing any of its operands.
-    func removeRelatedAnswers(revisions: Set<Int64>, operations: Set<UUID>, names: Set<String>) throws {
+    func removeRelatedAnswers(revisions: Set<Int64>, operations: Set<UUID>, names: Set<String>,
+                              priceCardNames: Set<String>, erasedPurchases: [Purchase]) throws {
         let decoder = JSONDecoder()
         let questions = try database.rows("""
             SELECT id,query,answer FROM chat_messages WHERE state='question'
             """) { try ($0.id(0), $0.text(1), $0.optionalText(2)) }
 
-        func mentions(_ label: String) -> Bool {
-            let key = ItemName.key(label)
-            return names.contains(key) || names.contains { name in
-                guard key.hasSuffix(" " + name) else { return false }
-                return LedgerQuantity.parse(String(key.dropLast(name.count + 1))) != nil
-            }
+        // Legacy answers retain only the item and an optional measurement
+        // for unpriced rows. Another paid item can still own the same label.
+        let cardNames = names.union(priceCardNames)
+        func mentionsCard(_ label: String) -> Bool {
+            if cardNames.contains(ItemName.identity(label)) { return true }
+            let fields = label.split(separator: " ", maxSplits: 2)
+            guard fields.count == 3, LedgerQuantity.parse(fields.prefix(2).joined(separator: " ")) != nil
+            else { return false }
+            return cardNames.contains(ItemName.identity(String(fields[2])))
         }
         func affected(_ value: SavedAnswer) -> Bool {
             !revisions.isDisjoint(with: value.revisions) || !operations.isDisjoint(with: value.pendingIDs)
-                || value.priceCards.contains(where: mentions) || value.missing.contains(where: mentions)
+                || value.priceCards.contains(where: mentionsCard)
+                || value.missing.contains { names.contains(ItemName.identity($0)) }
+        }
+        // Overflow responses lack operand IDs. Only drop them when the
+        // deleted payment (including a past edit) could have contributed.
+        func overlaps(_ scope: SpendingQuery) -> Bool {
+            let items = scope.namedItems.map { Set($0.map(ItemName.identity)) }
+            return erasedPurchases.contains { item in
+                scope.includes(day: item.paidDay) && items?.contains(ItemName.identity(item.item)) != false
+            }
         }
         func adjusted(_ saved: SavedAnswer) throws -> SavedAnswer {
             var updated = saved
@@ -125,7 +138,7 @@ extension LedgerStore {
         for (id, question, body) in questions {
             let query = try decoder.decode(SpendingQuery.self, from: Data(question.utf8))
             let labels = (query.namedItems ?? []) + (query.against?.query.namedItems ?? [])
-            var remove = labels.contains { names.contains(ItemName.key($0)) }
+            var remove = labels.contains { names.contains(ItemName.identity($0)) }
             var replacement: Answer?
             if let body, !remove {
                 switch try decoder.decode(Answer.self, from: Data(body.utf8)) {
@@ -139,7 +152,9 @@ extension LedgerStore {
                     if !remove, revisions.contains(left.checkpoint.revision) {
                         replacement = .comparison(try adjusted(left), try adjusted(right))
                     }
-                case .overflow, .clarification: break
+                case .overflow:
+                    remove = overlaps(query) || query.against.map { overlaps($0.query) } == true
+                case .clarification: break
                 }
             }
             if remove {
@@ -376,7 +391,7 @@ extension LedgerStore {
         let revision = try Self.purchase(row)
         let draft = try Self.decodeSource(row.text(11), id: row.id(10))
         guard revision.item == draft.item, revision.paidDay == draft.paidDay, revision.quantity == draft.quantity,
-              try draft.minorUnits(in: revision.currency) == revision.amountMinor
+              try draft.historicalMinorUnits(in: revision.currency) == revision.amountMinor
         else { throw SpendingError.unavailableSource }
         let prior = try draft.priorDraftID.map { id in
             let earlier = try Self.decodeSource(row.text(14), id: id)

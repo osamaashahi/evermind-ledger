@@ -191,9 +191,15 @@ struct PriceHistory: View {
         return LedgerPriceSeries.groups(in: snapshot).first { $0.id == key }
     }
 
+    @Environment(\.dismiss) private var dismiss
+
+    private var current: Purchase? {
+        ledger.snapshot?.purchases.first { $0.id == purchase.id }
+    }
+
     var body: some View {
-        PriceBookPanel(title: purchase.item) {
-            if let series = Self.series(for: purchase, in: ledger.snapshot) {
+        PriceBookPanel(title: current?.item ?? purchase.item) {
+            if let current, let series = Self.series(for: current, in: ledger.snapshot) {
                 let latest = series.latest
                 PriceReference(purchase: latest.purchase, price: latest.price, latest: true)
                     .padding(18)
@@ -208,7 +214,9 @@ struct PriceHistory: View {
             }
         }
         .sheet(item: $comparing) { ComparePrice(ledger: ledger, purchase: $0) }
-        .sheet(item: $inspecting) { DaybookExpenseSheet(ledger: ledger, purchase: $0) }
+        .sheet(item: $inspecting, onDismiss: {
+            if current?.unitPrice == nil { dismiss() }
+        }) { DaybookExpenseSheet(ledger: ledger, purchase: $0) }
     }
 }
 

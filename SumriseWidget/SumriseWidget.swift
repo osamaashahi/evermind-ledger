@@ -24,6 +24,7 @@ private struct Days: TimelineProvider {
 private struct ShortcutView: View {
     let day: JournalDay
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.colorScheme) private var scheme
     private var paper: Color {
         scheme == .dark ? Color(red: 0.094, green: 0.118, blue: 0.106) : Color(red: 0.929, green: 0.894, blue: 0.827)
@@ -49,11 +50,13 @@ private struct ShortcutView: View {
                     Link(destination: URL(string: "sumrise://today")!) {
                         Text("Today").frame(maxWidth: .infinity, minHeight: 36)
                             .background(paper, in: Capsule())
+                            .overlay { Capsule().strokeBorder(ink.opacity(0.35)) }
                             .accessibilityLabel("Today’s spending")
                     }
                     Link(destination: URL(string: "sumrise://ask")!) {
                         Text("Ask").frame(maxWidth: .infinity, minHeight: 36)
                             .background(paper, in: Capsule())
+                            .overlay { Capsule().strokeBorder(ink.opacity(0.35)) }
                             .accessibilityLabel("Ask about spending")
                     }
                 }
@@ -63,7 +66,9 @@ private struct ShortcutView: View {
         .foregroundStyle(ink)
         .lineLimit(1).minimumScaleFactor(0.7)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .widgetURL(URL(string: "sumrise://new"))
+        // The medium widget has three explicit links. A tap outside them
+        // opens the journal without requesting a new expense.
+        .widgetURL(family == .systemSmall ? URL(string: "sumrise://new") : nil)
         .containerBackground(for: .widget) {
             ZStack {
                 paper
@@ -79,7 +84,14 @@ private struct ShortcutView: View {
         Label("Expense", systemImage: "plus")
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 12).frame(minHeight: 36)
-            .foregroundStyle(paper).background(ink, in: Capsule())
+            // System tint can flatten an opaque fill and its label into one
+            // color. Outline the same capsule in accented or vibrant mode.
+            .foregroundStyle(renderingMode == .fullColor ? paper : ink)
+            .background {
+                if renderingMode == .fullColor { Capsule().fill(ink) }
+                else { Capsule().strokeBorder(ink) }
+            }
+            .widgetAccentable()
             .accessibilityLabel("New expense")
     }
 }

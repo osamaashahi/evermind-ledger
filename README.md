@@ -2,10 +2,10 @@
 
 A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to search all expenses, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
 
-- **Settings → Privacy → Require Face ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id).
+- **Settings → Privacy → Require Face ID** or **Require Touch ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id-and-touch-id).
 - The [Home Screen widget](Docs/Daybook.md#home-screen-widget) opens the expense form. Its medium size also opens today’s spending and Ask. Spending data stays in the app.
 - **+** opens the item, amount and optional quantity form. Leave the price blank to finish later.
-- The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Tap the up arrow to record a clear entry. Use Undo in the temporary confirmation to reverse that save. The first priced save defaults to the iPhone’s regional currency. Override it in Settings before the first save. A conflicting code leaves the draft editable. A model suggestion always needs explicit confirmation.
+- The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Return adds another line. Tap the up arrow to submit. Undo reverses a fresh save. Confirming an older draft keeps its earlier edits and has no Undo. The first priced save defaults to the iPhone’s regional currency. Override it in Settings before the first save. A conflicting code leaves the draft editable. A model suggestion always needs explicit confirmation.
 - Tap **Ask** to use the Daybook input bar for a read-only lookup. Hold **Ask** for examples. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain in local storage and backups.
 
 Use fictional expenses for this QA build. If you may return to an older version, first export an encrypted backup in the old build. This update upgrades the local journal to schema 8 on first launch. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.

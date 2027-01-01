@@ -40,20 +40,12 @@ struct JournalReceipt: Identifiable {
         }) {
             event = .confirmed([item])
         } else {
-            // A first-currency choice may commit several older drafts as well.
-            // Never offer a single undo that silently affects unrelated receipts.
-            if before.currency == nil, !added.isEmpty {
-                let ids = Set(added.map(\.id))
-                let sources = after.messages.filter { $0.parts.contains { part in
-                    part.operationID.map(ids.contains) == true
-                } }
-                if sources.count == 1, let source = sources.first,
-                   !source.parts.contains(where: { $0.replyText != nil }),
-                   Set(source.parts.compactMap(\.operationID)) == ids {
-                    event = .saved(added, source.parts.filter(\.needsPrice))
-                    return
-                }
-                if added.count > 1 { event = .confirmed(added); return }
+            // Confirming a previously captured draft may repair its price
+            // (new ID), or include unpriced siblings edited since capture.
+            // Deleting the resulting payment cannot restore that draft.
+            if !added.isEmpty, !before.pending.isEmpty {
+                event = .confirmed(added)
+                return
             }
             if !after.pending.isEmpty && after.pending.count > before.pending.count { return nil }
             event = .saved(added, pending)

@@ -41,7 +41,8 @@ struct V13Prediction: Codable, Equatable, Sendable {
         switch ConversationParser.parse(input) {
         case .entries, .number, .query: return nil
         case .review:
-            guard ConversationParser.suggestedEntry(input) == nil else { return nil }
+            guard ConversationParser.suggestedEntry(input) == nil,
+                  !SpendingLanguage.isQuestion(input.text, following: false) else { return nil }
         case .interpret:
             guard ExpenseSuggestion.entries(for: input) == nil else { return nil }
         }
@@ -84,7 +85,7 @@ struct V13Prediction: Codable, Equatable, Sendable {
         "paid", "spent", "bought", "purchased", "got", "picked", "covered", "ordered"
     ]
     private static let connectors: Set<String> = [
-        "i", "a", "an", "the", "my", "just", "for", "on", "at", "to", "from", "in", "of", "today"
+        "i", "a", "an", "the", "my", "just", "for", "on", "at", "to", "from", "in", "of", "today", "up"
     ]
     private static let excluded: Set<String> = [
         "previous", "ago", "yesterday", "tomorrow", "monday", "tuesday", "wednesday",

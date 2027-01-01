@@ -5,19 +5,17 @@ import SwiftUI
 struct ExpensePrices: View {
     let current: Purchase
     let history: [Purchase]
-    var entered: String?
 
     private var previous: Purchase? { ExpenseEdits(current, history: history).previousPrice }
 
     var spokenSummary: String {
         if let old = previous { return "Updated \(current.item) from \(old.price) to \(current.price)" }
-        if let entered { return "Saved \(current.item) for \(current.price), originally entered \(entered)" }
         return "Saved \(current.item) for \(current.price)"
     }
 
     var body: some View {
         let old = previous
-        let earlier = old.map { $0.currency.formatted($0.amountMinor) } ?? entered
+        let earlier = old.map { $0.currency.formatted($0.amountMinor) }
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .firstTextBaseline, spacing: 7) {
                 if let earlier { PreviousPrice(value: earlier).font(.subheadline).fixedSize() }

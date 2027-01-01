@@ -17,7 +17,7 @@ struct EntryFields {
 
     init(purchase: Purchase?, day: String?) {
         item = purchase?.item ?? ""
-        if let purchase { amount = purchase.currency.formatted(purchase.amountMinor) }
+        if let purchase { amount = purchase.currency.editable(purchase.amountMinor) }
         quantity = localizedQuantity(purchase?.quantity)
         self.day = purchase?.paidDay ?? day ?? PurchaseDay.key(Date())
     }
@@ -261,9 +261,9 @@ struct DaybookExpenseSheet: View {
             .accessibilityHint("Change the purchase date")
             if datePicker {
                 DatePicker("Purchase date", selection: Binding(
-                    get: { min(day, .now) },
+                    get: { day },
                     set: { input.day = PurchaseDay.key($0); datePicker = false }
-                ), in: ...Date.now, displayedComponents: .date)
+                ), in: ...PurchaseDay.pickerLimit(original: purchase?.paidDay ?? input.day), displayedComponents: .date)
                 .datePickerStyle(.graphical)
             }
         }
@@ -292,6 +292,7 @@ struct DaybookExpenseSheet: View {
             TextField(placeholder, text: text, prompt: Text(placeholder).foregroundColor(.journalMuted))
                 .focused($focus, equals: key)
                 .keyboardType(key == .amount ? .decimalPad : .default)
+                .autocorrectionDisabled(key == .quantity)
                 .submitLabel(key == .item ? .next : .done)
                 .onSubmit { focus = key == .item ? .amount : nil }
                 .accessibilityLabel(label)
@@ -356,7 +357,10 @@ struct DaybookExpenseSheet: View {
         Task {
             defer { saving = false }
             guard generation == ledger.generation else { return }
-            do { try await ledger.replaceJournal(.erasePurchase(item)) }
+            do {
+                try await ledger.replaceJournal(.erasePurchase(item))
+                dismiss()
+            }
             catch { failure = error.localizedDescription }
         }
     }
@@ -378,7 +382,7 @@ struct DaybookExpenseSheet: View {
                     try await ledger.apply(.addUnpriced(message, item: draft.item, quantity: draft.quantity))
                 } else {
                     try draft.validate()
-                    if let currency = current.currency { _ = try draft.minorUnits(in: currency) }
+                    if let currency { _ = try draft.minorUnits(in: currency) }
                     try await ledger.apply(.add(draft))
                     if ledger.snapshot?.currency == nil {
                         savingCurrency = true

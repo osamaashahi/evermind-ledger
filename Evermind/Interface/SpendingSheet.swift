@@ -158,7 +158,6 @@ private struct ItemPicker: View {
                     if !term.isEmpty && !choices.contains(where: { ItemName.identity($0) == ItemName.identity(term) }) {
                         Button {
                             draft.toggle(term)
-                            search = ""
                         } label: {
                             Label("Include “\(term)”", systemImage: "plus.circle")
                         }
@@ -168,7 +167,6 @@ private struct ItemPicker: View {
                         || ItemName.identity($0) == ItemName.identity(term) }, id: \.self) { name in
                         Button {
                             draft.toggle(name)
-                            search = ""
                         } label: {
                             choice(name, selected: draft.contains(name))
                         }
@@ -192,7 +190,7 @@ private struct ItemPicker: View {
                         filter.selection = draft.selection
                         dismiss()
                     }
-                    .disabled(draft.selection == .named([]) || !term.isEmpty)
+                    .disabled(draft.selection == .named([]))
                     .accessibilityIdentifier("applyItems")
                 }
             }

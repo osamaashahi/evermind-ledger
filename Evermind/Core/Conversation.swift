@@ -105,6 +105,16 @@ struct ChatMessage: Equatable, Identifiable, Sendable {
 
     var id: UUID { input.id }
     var unfinished: Bool { state == .received || state == .processing || state == .review }
+
+    /// Older versions could bind a note to the first default even when
+    /// its original text specified another currency. No posted value can
+    /// be changed through this recovery path.
+    var recoverableCurrency: LedgerCurrency? {
+        guard unfinished, parts.isEmpty, input.currency == nil, let currency,
+              !ConversationParser.hasMixedCurrencies(input), let hint = input.currencyHint,
+              hint.code != currency.code else { return nil }
+        return hint
+    }
 }
 
 struct PriceReply: Equatable, Sendable {

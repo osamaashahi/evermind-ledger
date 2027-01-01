@@ -10,6 +10,8 @@ struct CurrencySheet: View {
     @State private var search = ""
     @State private var prices: [UUID: String] = [:]
     @State private var failure: String?
+    @State private var applying = false
+    private var choosingFirst: Bool { mode == .changeDefault && ledger.snapshot?.currency == nil }
     private var hint: LedgerCurrency? {
         guard let snapshot = ledger.snapshot else { return nil }
         return snapshot.messages.currencyHint(for: snapshot.pending)
@@ -84,14 +86,14 @@ struct CurrencySheet: View {
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Name or currency code")
-            .ledgerList(mode == .changeDefault ? "Change currency" : "Which currency?")
+            .ledgerList(choosingFirst ? "Choose currency" : (mode == .changeDefault ? "Change currency" : "Which currency?"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(mode == .changeDefault ? "Cancel" : "Later") { dismiss() }
                         .accessibilityIdentifier("dismissCurrency")
                 }
             }
-            .alert(mode == .changeDefault ? "Change default currency?" : "Use a different currency?", isPresented: Binding(
+            .alert(choosingFirst ? "Choose default currency?" : (mode == .changeDefault ? "Change default currency?" : "Use a different currency?"), isPresented: Binding(
                 get: { proposed != nil }, set: { if !$0 { proposed = nil } }
             ), presenting: proposed) { currency in
                 Button("Use \(currency.code)") { apply(currency, overriding: hint) }
@@ -110,7 +112,7 @@ struct CurrencySheet: View {
             )) {
                 Button("OK", role: .cancel) {}
             } message: { Text(failure ?? "") }
-            .disabled(ledger.isBusy)
+            .disabled(ledger.isBusy || applying)
         }
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
@@ -118,7 +120,10 @@ struct CurrencySheet: View {
     }
 
     private func apply(_ currency: LedgerCurrency, overriding original: LedgerCurrency? = nil) {
+        guard !applying, !ledger.isBusy else { return }
+        applying = true
         Task {
+            defer { applying = false }
             do {
                 switch mode {
                 case .firstChoice:
@@ -170,6 +175,8 @@ struct AboutSheet: View {
     @Environment(JournalLock.self) private var lock
     let ledger: LedgerSession
     @State private var changingCurrency = false
+    @State private var choosingPending = false
+    @State private var biometry = DeviceAuthentication.biometricName
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -197,7 +204,8 @@ struct AboutSheet: View {
                                 .disabled(ledger.isBusy)
                                 .accessibilityIdentifier("changeCurrency")
                         } else {
-                            Text("Choose a currency for the expenses in Pending.").font(.footnote)
+                            Button("Choose a currency for pending expenses") { choosingPending = true }
+                                .font(.footnote).disabled(ledger.isBusy)
                         }
                     }
                     LabeledContent("Storage", value: "This iPhone")
@@ -208,7 +216,7 @@ struct AboutSheet: View {
                 }
                 .ledgerRows()
                 Section {
-                    Toggle("Require Face ID", isOn: Binding(
+                    Toggle("Require \(biometry)", isOn: Binding(
                         get: { lock.enabled }, set: { lock.setEnabled($0) }
                     ))
                     .disabled(lock.authenticating)
@@ -241,6 +249,10 @@ struct AboutSheet: View {
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents([.medium, .large])
+        .onDisappear { lock.clearSetupMessage() }
+        .sheet(isPresented: $choosingPending) {
+            CurrencySheet(ledger: ledger).modifier(PrivacyCover())
+        }
         .sheet(isPresented: $changingCurrency) {
             CurrencySheet(ledger: ledger, mode: .changeDefault)
                 .tint(.accentColor)

@@ -21,8 +21,22 @@ final class LedgerSession {
     @ObservationIgnored private let evaluationInterpreter: (any ExpenseInterpreter)?
     @ObservationIgnored private let suggestionModel: (any SuggestionModel)?
     @ObservationIgnored private let timeout: Duration
-    @ObservationIgnored private var attempts: [UUID: [Task<Void, Never>]] = [:]
-    private(set) var backgroundFailure: String?
+    private struct Attempt {
+        let work: Task<Void, Never>
+        let timer: Task<Void, Never>
+        var completing = false
+
+        func cancel() {
+            work.cancel()
+            timer.cancel()
+        }
+    }
+    @ObservationIgnored private var attempts: [UUID: Attempt] = [:]
+    private var failedAttempts: [UUID: String] = [:]
+    private var cleanupWarning: String?
+    var backgroundFailure: String? { cleanupWarning ?? failedAttempts.values.first }
+
+    func suggestionFailed(_ id: UUID) -> Bool { failedAttempts[id] != nil }
 
     // Only the evaluation harness opts into the historical automatic interpreter
     // pipeline. In the app, sending prose always stops at an editable draft.
@@ -63,9 +77,10 @@ final class LedgerSession {
     private func invalidateJournal() {
         generation += 1
         isBusy = false
-        for tasks in attempts.values { tasks.forEach { $0.cancel() } }
+        for attempt in attempts.values { attempt.cancel() }
         attempts.removeAll()
-        backgroundFailure = nil
+        failedAttempts.removeAll()
+        cleanupWarning = nil
     }
 
     func lock() {
@@ -87,6 +102,7 @@ final class LedgerSession {
         case saveJournal(ChatInput, [ChatEntry])
         case price(PriceReply)
         case editPending(ChatPart, PendingItemDetails)
+        case recoverDraftCurrency(ChatMessage)
         case confirmProposal(ExpenseProposal)
         case review(UUID, [ReviewedExpense])
         case discardChat(UUID)
@@ -150,6 +166,7 @@ final class LedgerSession {
                 else { throw error }
                 next = held
             }
+        case .recoverDraftCurrency(let message): next = try await store.recoverDraftCurrency(message)
         case .editPending(let part, let details): next = try await store.editPending(part, details: details)
         case .price(let reply): next = try await store.answer(reply)
         case .confirmProposal(let proposal): next = try await store.confirmProposal(proposal)
@@ -191,7 +208,6 @@ final class LedgerSession {
             }
         }
         snapshot = next
-        backgroundFailure = nil
         reconcileAttempts(next)
     }
 
@@ -200,7 +216,10 @@ final class LedgerSession {
     private func reconcileAttempts(_ current: LedgerSnapshot) {
         let live = Set(current.messages.compactMap { $0.suggestionAttempt ?? $0.attempt })
         for id in Array(attempts.keys) where !live.contains(id) {
-            attempts.removeValue(forKey: id)?.forEach { $0.cancel() }
+            attempts.removeValue(forKey: id)?.cancel()
+        }
+        if !failedAttempts.isEmpty {
+            failedAttempts = failedAttempts.filter { live.contains($0.key) }
         }
         for message in current.messages {
             let input = message.input
@@ -219,31 +238,45 @@ final class LedgerSession {
     }
 
     private func start(_ attempt: UUID, onTimeout: Change, operation: @escaping @MainActor () async -> Change) {
-        guard attempts[attempt] == nil else { return }
+        guard attempts[attempt] == nil, failedAttempts[attempt] == nil else { return }
         let work = Task { [weak self] in
             let result = await operation()
-            guard !Task.isCancelled else { return }
-            await self?.complete(result, attempt: attempt)
+            await self?.complete(result, attempt: attempt, timedOut: false)
         }
         let timer = Task { [weak self, timeout] in
             do { try await Task.sleep(for: timeout) } catch { return }
-            work.cancel()
-            await self?.complete(onTimeout, attempt: attempt)
+            await self?.complete(onTimeout, attempt: attempt, timedOut: true)
         }
-        attempts[attempt] = [work, timer]
+        attempts[attempt] = Attempt(work: work, timer: timer)
     }
 
-    private func complete(_ result: Change, attempt: UUID) async {
-        // Short database commits share this gate. Model work never holds it.
-        while isBusy {
-            do { try await Task.sleep(for: .milliseconds(10)) } catch { return }
-        }
-        guard !Task.isCancelled, attempts[attempt] != nil else { return }
-        do {
-            try await apply(result)
-        } catch {
-            guard !Task.isCancelled else { return }
-            backgroundFailure = error.localizedDescription
+    private func complete(_ result: Change, attempt: UUID, timedOut: Bool) async {
+        // Claim on the main actor before waiting for a database turn. A late
+        // timeout must not cancel a prediction that is already committing.
+        guard !Task.isCancelled, var pair = attempts[attempt], !pair.completing else { return }
+        pair.completing = true
+        attempts[attempt] = pair
+        if timedOut { pair.work.cancel() } else { pair.timer.cancel() }
+
+        // Retry the same token-checked write once. Never repeat inference on
+        // a storage error. Users can still edit or delete a failed draft.
+        for pass in 0...1 {
+            while isBusy {
+                do { try await Task.sleep(for: .milliseconds(10)) } catch { return }
+            }
+            guard !Task.isCancelled, attempts[attempt] != nil else { return }
+            do {
+                try await apply(result)
+                return
+            } catch {
+                guard !Task.isCancelled else { return }
+                if pass == 0 {
+                    do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
+                } else {
+                    attempts.removeValue(forKey: attempt)
+                    failedAttempts[attempt] = error.localizedDescription
+                }
+            }
         }
     }
 
@@ -288,11 +321,16 @@ final class LedgerSession {
         case .erase, .restore:
             journalIdentity += 1
             JournalBackupStatus.clear()
-        case .erasePurchase, .eraseEntries, .eraseDraft, .eraseReview: break
+            invalidateJournal()
+        case .erasePurchase, .eraseEntries, .eraseDraft, .eraseReview:
+            // Invalidate stale reads and editors, preserving work on surviving
+            // messages. Only a whole-journal replacement cancels every attempt.
+            generation += 1
+            isBusy = false
+            reconcileAttempts(result.snapshot)
         }
-        invalidateJournal()
         snapshot = result.snapshot
-        if !result.cleaned { backgroundFailure = JournalFileError.checkpoint.localizedDescription }
+        cleanupWarning = result.cleaned ? nil : JournalFileError.checkpoint.localizedDescription
     }
 
     func spending(_ query: SpendingQuery) async throws -> SpendingReport {

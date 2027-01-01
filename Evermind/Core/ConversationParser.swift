@@ -9,6 +9,7 @@ enum ConversationParser {
                       earlier: SpendingQuery? = nil, firstWeekday: Int = 2) -> ChatIntent {
         let result = parse(input, known: known, previous: previous, earlier: earlier, firstWeekday: firstWeekday)
         if case .review = result, SpendingLanguage.isQuestion(input.text, following: previous != nil) {
+            if previous == nil, possibleLabel(input) != nil { return .review }
             return .query(.clarification)
         }
         return result
@@ -23,7 +24,7 @@ enum ConversationParser {
         let key = ItemName.key(String(text))
         if text.first == "/" { return command(String(text), day: input.day) }
         if (try? input.format.validate(String(text))) != nil { return .number }
-        if let prices = DaybookLanguage.priceQuestion(input) { return .query(prices) }
+        if let prices = DaybookLanguage.priceQuestion(input, known: known) { return .query(prices) }
         let question = SpendingLanguage.isQuestion(String(text), following: previous != nil)
         // Confirmed multiword labels can begin with a weak imperative.
         // Never give a calendar fragment or interrogative write authority.
@@ -70,8 +71,12 @@ enum ConversationParser {
         switch intent {
         case .entries, .number, .query: return intent
         case .interpret:
-            if let entries = ExpenseSuggestion.entries(for: input) { return .entries(entries) }
+            if let entries = ExpenseSuggestion.entries(for: input, journal: true) { return .entries(entries) }
         case .review:
+            if let item = possibleLabel(input), known.contains(ItemName.key(item.item)),
+               let amount = item.amount, QuestionDates.parse(amount, day: input.day) == nil {
+                return .entries([item])
+            }
             if !SpendingLanguage.isQuestion(input.text, following: false),
                let list = shorthand(input, journal: true),
                list.bareItems.allSatisfy({ commonItems.contains($0) || known.contains($0) }) {
@@ -79,6 +84,30 @@ enum ConversationParser {
             }
         }
         return intent
+    }
+
+    // "Can opener 12" looks like a question to the date/command grammar.
+    // Only a complete, priced noun phrase can return to entry. An unfamiliar
+    // label is editable first. A question mark or qualifier always wins.
+    private static func possibleLabel(_ input: ChatInput) -> ChatEntry? {
+        guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
+              !input.text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+        else { return nil }
+        let words = input.text.split(whereSeparator: \.isWhitespace)
+        guard (3...5).contains(words.count), let head = words.first, let amount = words.last,
+              ["can", "sun", "show", "check"].contains(head.lowercased()),
+              let end = words.dropLast().last,
+              words.dropFirst().dropLast().allSatisfy({ isPurchaseWord($0) &&
+                  !SpendingLanguage.isQuestion(String($0), following: false) }),
+              (try? input.format.validate(String(amount))) != nil else { return nil }
+        if let currency = input.currency, (try? input.format.minorUnits(String(amount), currency: currency)) == nil {
+            return nil
+        }
+        let item = input.text[head.startIndex..<end.endIndex]
+        let start = input.text[..<item.startIndex].utf8.count
+        let price = input.text[..<amount.startIndex].utf8.count
+        return ChatEntry(item: String(item), amount: String(amount), itemRange: start..<(start + item.utf8.count),
+                         amountRange: price..<(price + amount.utf8.count))
     }
 
     /// Editable hints only. Never turn a partial match into payment evidence.
@@ -90,6 +119,9 @@ enum ConversationParser {
     }
 
     static func reviewFields(_ input: ChatInput) -> [ReviewFields] {
+        if let item = possibleLabel(input) {
+            return [ReviewFields(item: item.item, amount: item.amount, quantity: nil)]
+        }
         guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
               !SpendingLanguage.isQuestion(input.text, following: false) else { return [] }
         if let list = shorthand(input, journal: true) {
@@ -125,10 +157,11 @@ enum ConversationParser {
     // Some currency codes double as names, units or ordinary words. Require
     // uppercase for these so that "Bob 50" and "hair gel 5" keep their labels.
     private static let ordinaryCodes: Set<String> = [
-        "all", "ang", "bam", "bob", "cop", "cup", "gel", "mad", "pen", "ron", "rub", "top", "try"
+        "all", "ang", "bam", "bob", "cop", "cup", "gel", "mad", "mop",
+        "pen", "ron", "rub", "top", "try"
     ]
 
-    private static func currencyCode(_ token: Substring) -> LedgerCurrency? {
+    static func currencyCode(_ token: Substring) -> LedgerCurrency? {
         guard let currency = LedgerCurrency.lookup(String(token)),
               token == currency.code || !ordinaryCodes.contains(token.lowercased()) else { return nil }
         return currency
@@ -137,8 +170,18 @@ enum ConversationParser {
     private static func currencies(in input: ChatInput) -> Set<LedgerCurrency> {
         // Separating letters from numbers also catches "EUR5", "5eur" and
         // codes beside punctuation or a malformed price.
-        let tokens = input.text.split { !$0.isLetter }
-        return Set(tokens.compactMap(currencyCode))
+        let text = input.text
+        let tokens = text.split { !$0.isLetter }
+        // A hyphen or apostrophe inside a name is not an ISO boundary.
+        // Keep codes adjacent to numbers and ordinary punctuation visible.
+        let joiners: Set<Character> = ["-", "‐", "‑", "'", "’"]
+        return Set(tokens.compactMap { word in
+            guard let code = currencyCode(word) else { return nil }
+            let before = text[..<word.startIndex], after = text[word.endIndex...]
+            if let last = before.last, joiners.contains(last), before.dropLast().last?.isLetter == true { return nil }
+            if let first = after.first, joiners.contains(first), after.dropFirst().first?.isLetter == true { return nil }
+            return code
+        })
     }
 
     /// A recognized, consistent code can inform the first picker. Only a
@@ -176,8 +219,9 @@ enum ConversationParser {
 
     private static func shorthand(_ input: ChatInput, journal: Bool = false) -> ListInput? {
         var list = ListInput()
-        let source = trimmed(input.text[...])
+        var source = trimmed(input.text[...])
         if journal {
+            if source.last == ".", source.dropLast().last?.isNumber == true { source.removeLast() }
             guard source.utf8.count <= VerifiedPurchase.maximumBytes,
                   !source.unicodeScalars.contains(where: {
                       CharacterSet.controlCharacters.contains($0) && $0 != "\n" && $0 != "\r"
@@ -195,10 +239,20 @@ enum ConversationParser {
             } else if !journal || !source[index].isNewline {
                 continue
             }
-            guard append(source[start..<index], to: &list, input: input, journal: journal) else { return nil }
+            // Tolerate blank pasted lines and a comma followed by a newline.
+            // An empty comma-separated field still makes the list ambiguous.
+            if !source[index].isNewline || !trimmed(source[start..<index]).isEmpty {
+                guard append(source[start..<index], to: &list, input: input, journal: journal) else { return nil }
+            }
             start = source.index(after: index)
         }
         guard append(source[start...], to: &list, input: input, journal: journal) else { return nil }
+        // An ISO suffix on the last row also applies to preceding rows.
+        if input.currency == nil, let currency = list.currency {
+            for amount in list.entries.compactMap(\.amount) {
+                guard (try? input.format.minorUnits(amount, currency: currency)) != nil else { return nil }
+            }
+        }
         return list
     }
 
@@ -231,12 +285,10 @@ enum ConversationParser {
             } else {
                 // A bare count is unambiguous only with a separate total:
                 // "6 oranges for 170". Never infer a unit price or multiply.
-                guard journal, let count = words.first, count.allSatisfy(\.isNumber),
-                      let pieces = LedgerQuantity.entered(String(count), decimalSeparator: input.format.decimalSeparator)
+                guard journal, let pieces = DaybookLanguage.takeCount(from: &words, format: input.format)
                 else { return false }
-                quantity = pieces.label
+                quantity = pieces
                 counted = true
-                words.removeFirst()
             }
             guard let first = words.first else { return false }
             text = text[first.startIndex...]
@@ -275,11 +327,8 @@ enum ConversationParser {
             var words = price.split(whereSeparator: \.isWhitespace)[...]
             if let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format, allowOf: false) {
                 quantity = measure
-            } else if let count = words.first, count.allSatisfy(\.isNumber),
-                      words.dropFirst().first?.lowercased() == "for",
-                      let pieces = LedgerQuantity.entered(String(count), decimalSeparator: input.format.decimalSeparator) {
-                quantity = pieces.label
-                words.removeFirst()
+            } else if words.dropFirst().first?.lowercased() == "for" {
+                quantity = DaybookLanguage.takeCount(from: &words, format: input.format)
             }
             if quantity != nil {
                 if words.first?.lowercased() == "for" { words.removeFirst() }
@@ -360,7 +409,7 @@ enum ConversationParser {
     }
 
     private static let uncertainPurchase: Set<String> = [
-        "day", "days", "week", "weeks", "month", "months", "year", "years", "ago", "since",
+        "day", "days", "week", "weeks", "month", "months", "year", "years", "ago", "since", "up",
         "sent", "send", "gave", "got", "paidback", "borrow", "lend", "loan", "repayment", "iou",
         "debt", "advance", "reimburse", "savings", "saved", "save", "received", "gifted", "sold",
         "expected", "expect", "maybe", "probably", "approx", "approximately", "roughly", "costs",

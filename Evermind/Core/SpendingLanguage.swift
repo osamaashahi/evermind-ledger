@@ -52,8 +52,9 @@ enum SpendingLanguage {
     static func resolve(_ text: String, day: String, previous: SpendingQuery?,
                         earlier: SpendingQuery?, known: Set<String>, firstWeekday: Int = 2) -> SpendingQuery? {
         guard text.utf8.count <= 600 else { return nil }
-        let words = tokens(text)
-        guard !words.isEmpty, words.count <= 60 else { return nil }
+        let raw = tokens(text)
+        guard !raw.isEmpty, raw.count <= 60 else { return nil }
+        let words = protectingNames(raw, known: known)
         let keys = words.map { $0.lowercased() }
         // Never answer a filtered or attributed question with unfiltered spending.
         if !Set(keys).isDisjoint(with: ["we", "he", "she", "his", "her", "their", "our", "whose", "who",
@@ -116,10 +117,9 @@ enum SpendingLanguage {
     private static func tokens(_ text: String) -> [String] {
         var result = [String]()
         let body = text.trimmingCharacters(in: CharacterSet(charactersIn: " .?!"))
-            .replacingOccurrences(of: "’", with: "'")
             .replacingOccurrences(of: ",", with: " , ")
         for word in body.split(whereSeparator: \.isWhitespace) {
-            switch word.lowercased() {
+            switch word.lowercased().replacingOccurrences(of: "’", with: "'") {
             case "what's", "whats": result += ["what", "is"]
             case "when's": result += ["when", "is"]
             case "i've", "ive": result += ["i", "have"]
@@ -134,10 +134,57 @@ enum SpendingLanguage {
         return result
     }
 
+    /// A mobile keyboard can substitute typographic apostrophes. An exact
+    /// stored spelling takes priority when both names exist in the journal.
+    static func storedName(_ name: String, known: Set<String>) -> String? {
+        if known.contains(ItemName.key(name)) { return name }
+        let alternative: String
+        if name.contains("’") {
+            alternative = name.replacingOccurrences(of: "’", with: "'")
+        } else if name.contains("'") {
+            alternative = name.replacingOccurrences(of: "'", with: "’")
+        } else { return nil }
+        return known.contains(ItemName.key(alternative)) ? alternative : nil
+    }
+
+    // Match only an entire stored name after a scope marker. Keep named
+    // products such as "Vitamin B12", "Salt & Pepper" and "Sun cream"
+    // together before extracting dates or removing question vocabulary.
+    private static func protectingNames(_ words: [String], known: Set<String>) -> [String] {
+        guard !known.isEmpty else { return words }
+        var result = [String]()
+        var index = 0
+        let markers: Set<String> = ["on", "for", "about", "of", "and", ",", "compare", "vs", "versus", "with"]
+        while index < words.count {
+            var end = index + 1
+            var token = words[index]
+            if index > 0, markers.contains(words[index - 1].lowercased()) {
+                for upper in (end...words.count).reversed() {
+                    let part = words[index..<upper]
+                    guard part.contains(where: { word in
+                        word.contains(where: { !$0.isLetter }) ||
+                            (word.lowercased() == "sun" && part.count > 1)
+                    }) else { continue }
+                    let name = part.joined(separator: " ")
+                    guard name.contains(where: \.isLetter), let match = storedName(name, known: known) else { continue }
+                    token = match
+                    end = upper
+                    break
+                }
+            }
+            result.append(token)
+            index = end
+        }
+        return result
+    }
+
     private static func comparisonBoundary(_ keys: [String]) -> Int? {
         if let boundary = keys.firstIndex(where: { ["vs", "versus", "than", "against"].contains($0) }) { return boundary }
         if keys.contains("compare") || keys.contains("compared") || keys.contains("difference") {
-            return keys.firstIndex(where: { ["to", "with"].contains($0) }) ?? keys.firstIndex(of: "and")
+            // "Month to date" is one calendar expression, never two sides.
+            if let boundary = keys.firstIndex(of: "with") { return boundary }
+            return keys.indices.first { keys[$0] == "to" && keys.dropFirst($0 + 1).first != "date" }
+                ?? keys.firstIndex(of: "and")
         }
         if !Set(keys).isDisjoint(with: ["more", "less", "higher", "lower"]) {
             return keys.firstIndex(of: "or")
@@ -482,6 +529,11 @@ private extension SpendingLanguage {
         for start in keys.indices {
             let marked = start > 0 && ["on", "for", "about", "and", ","].contains(keys[start - 1])
             guard marked || !known.isEmpty else { continue }
+            if words[start].contains(where: { !$0.isLetter }),
+               known.contains(ItemName.key(words[start])), words[start].contains(where: \.isLetter) {
+                keys[start] = ""
+                continue
+            }
             var end = start
             while end < words.count && !boundaries.contains(keys[end])
                 && !subjects.contains(keys[end]) && ConversationParser.isLabelWord(words[end][...])
@@ -594,7 +646,7 @@ private extension SpendingLanguage {
                 continue
             }
             // Unknown scope qualifiers must not turn into an all-items answer.
-            guard ConversationParser.isLabelWord(body[index][...]),
+            guard key.isEmpty || ConversationParser.isLabelWord(body[index][...]),
                   !unsupported.contains(key), names.isEmpty || separated,
                   !(index + 1 < keys.count && ["paid", "pay", "buy", "bought", "spent", "spend"].contains(keys[index + 1]))
             else { return nil }
