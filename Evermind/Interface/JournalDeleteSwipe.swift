@@ -11,14 +11,14 @@ struct JournalDeleteSwipe: ViewModifier {
 
     @Environment(\.layoutDirection) private var direction
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var width: CGFloat = 0
+    @State private var rowSize = CGSize.zero
     @State private var translation: CGFloat?
     @GestureState private var legacyDrag = LegacyDrag.idle
 
     private enum LegacyDrag { case idle, vertical, horizontal(CGFloat) }
 
     private var swipe: JournalSwipe {
-        JournalSwipe(width: width, isOpen: revealed == id, rightToLeft: direction == .rightToLeft)
+        JournalSwipe(width: rowSize.width, isOpen: revealed == id, rightToLeft: direction == .rightToLeft)
     }
 
     private var distance: CGFloat {
@@ -28,16 +28,19 @@ struct JournalDeleteSwipe: ViewModifier {
 
     func body(content: Content) -> some View {
         let travel = distance
-        let row = content
-            .accessibilityAction(named: Text("Delete")) { delete() }
-            .offset(x: swipe.rightToLeft ? travel : -travel)
-            .overlay(alignment: .trailing) {
+        // Keep the moving button's context menu separate from the stationary
+        // action. Closed rows have no hidden, zero-width buttons in the list.
+        let row = ZStack(alignment: .trailing) {
+            content
+                .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }
+                .accessibilityAction(named: Text("Delete")) { delete() }
+                .offset(x: swipe.rightToLeft ? travel : -travel)
+            if travel > 0 {
                 Button(action: delete) {
                     Image(systemName: "trash")
                         .font(.system(size: 20, weight: .medium))
                         .foregroundStyle(.white)
-                        .frame(width: travel)
-                        .frame(maxHeight: .infinity)
+                        .frame(width: travel, height: rowSize.height)
                         .background(Color.red)
                         .clipped()
                         .contentShape(Rectangle())
@@ -47,14 +50,15 @@ struct JournalDeleteSwipe: ViewModifier {
                 .accessibilityHidden(!swipe.isOpen)
                 .accessibilityLabel("Delete")
                 .accessibilityIdentifier(pending ? "swipeDeletePending" : "swipeDeleteExpense")
+                .transition(.identity)
             }
-            .contentShape(Rectangle())
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: swipe.isOpen)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-            .onDisappear {
-                translation = nil
-                if revealed == id { revealed = nil }
-            }
+        }
+        .contentShape(Rectangle())
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: swipe.isOpen)
+        .onDisappear {
+            translation = nil
+            if revealed == id { revealed = nil }
+        }
 
         if #available(iOS 18.0, *) {
             row.gesture(JournalRowPan(changed: { translation = $0 }, ended: finish))

@@ -49,7 +49,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     private func tapRevealedDelete(on row: XCUIElement, identifier: String) {
         dragLeft(on: row, full: false)
-        let action = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == 'Delete'", identifier)).firstMatch
+        let action = app.buttons[identifier]
         XCTAssertTrue(action.waitForExistence(timeout: 8))
         XCTAssertFalse(app.alerts.firstMatch.exists, "A short drag must only reveal the action")
         XCTAssertTrue(action.isHittable)
@@ -567,8 +567,19 @@ final class PurchaseFlowTests: XCTestCase {
         answer("USD 25.00")
         tap(app.buttons["Close"])
         post("coffee today", expecting: "Choose search or expense")
+        let search = app.buttons["Search spending"]
+        XCTAssertTrue(search.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Add expense"].exists)
         capture("Search or add a purchase")
-        tap(app.buttons["Cancel"])
+        // iOS 26 can show a popover with outside-tap cancellation instead
+        // of a separate Cancel button.
+        if app.buttons["Cancel"].exists {
+            tap(app.buttons["Cancel"])
+        } else {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.24)).tap()
+        }
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: search)
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 10), .completed)
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         checkField(field, value: "coffee today")
         tap(app.buttons["saveTyped"])
@@ -615,14 +626,14 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(tea.waitForExistence(timeout: 10))
         let frame = tea.frame
         dragLeft(on: tea, full: false)
-        let action = app.buttons.matching(NSPredicate(format: "label == 'Delete' OR identifier BEGINSWITH 'swipeDelete'")).firstMatch
-        XCTAssertTrue(action.waitForExistence(timeout: 10))
-        XCTAssertTrue(action.isHittable)
+        let action = app.buttons["swipeDeleteExpense"]
+        capture("Delete stays inside the row")
+        XCTAssertTrue(action.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(action.isHittable, action.debugDescription)
         XCTAssertGreaterThanOrEqual(action.frame.minX, frame.minX - 1)
         XCTAssertLessThanOrEqual(action.frame.maxX, frame.maxX + 1)
         XCTAssertEqual(action.frame.midY, frame.midY, accuracy: 2)
         checkTotal("USD 65.00")
-        capture("Delete stays inside the row")
         tap(action)
         checkTotal("USD 40.00")
         XCTAssertFalse(tea.exists)
