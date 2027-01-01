@@ -106,6 +106,12 @@ private struct PriceSheet: View {
             }
             .ledgerRows()
             Section {
+                if entry.quantity.isEmpty, let prior = QuantityReminder.lastQuantity(for: item, variety: entry.varietyLabel,
+                                                                                    in: ledger.snapshot) {
+                    Button("Use last quantity · \(localizedQuantity(prior))") {
+                        entry.quantity = localizedQuantity(prior)
+                    }.font(.subheadline).buttonStyle(.borderless)
+                }
                 DisclosureGroup {
                     VStack(alignment: .leading, spacing: 6) {
                         LedgerFieldLabel(title: "Item")
@@ -332,6 +338,13 @@ struct MessageReviewSheet: View {
                     .accessibilityIdentifier("reviewQuantity")
                     .focused($focus, equals: .quantity(id))
                     .ledgerInput(focused: focus == .quantity(id))
+                if entry.wrappedValue.quantity.isEmpty,
+                   let prior = QuantityReminder.lastQuantity(for: entry.wrappedValue.item,
+                                                              variety: entry.wrappedValue.varietyLabel, in: ledger.snapshot) {
+                    Button("Use last quantity · \(localizedQuantity(prior))") {
+                        entry.quantity.wrappedValue = localizedQuantity(prior)
+                    }.font(.footnote).buttonStyle(.borderless)
+                }
             }
             if expandedLabels == id {
                 PurchaseLabelFields(shop: entry.shop, variety: entry.variety, focus: $labelFocus)

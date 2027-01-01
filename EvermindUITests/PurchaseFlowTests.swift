@@ -735,6 +735,37 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 560.00")
     }
 
+    func testQuantityReminderAndEggRecall() {
+        start()
+        post("6 Desi eggs for 170", expecting: "Save")
+        checkTotal("USD 170.00")
+        post("Desi eggs 180", expecting: "Save")
+        let usePrevious = app.buttons["useQuantity-0"]
+        XCTAssertTrue(usePrevious.waitForExistence(timeout: 15))
+        XCTAssertTrue(usePrevious.label.contains("6"))
+        capture("Optional repeat quantity")
+        tap(usePrevious)
+        let save = app.buttons["saveQuantities"]
+        tap(save)
+        checkTotal("USD 350.00")
+        post("how much have i been spending on eggs", expecting: "Check spending")
+        answer("USD 350.00")
+        capture("Eggs includes desi eggs")
+        tap(app.buttons["Close"])
+        post("Desi eggs 200", expecting: "Save")
+        XCTAssertTrue(save.waitForExistence(timeout: 15))
+        XCTAssertTrue(save.label.contains("without quantity"))
+        tap(save)
+        checkTotal("USD 550.00")
+        app.terminate()
+        launch()
+        checkTotal("USD 550.00")
+        openMenuItem("settings", label: "Settings")
+        tap(app.buttons["journalData"])
+        XCTAssertTrue(app.buttons["chooseBackup"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["restoreJournal"].exists)
+    }
+
     func testShopAndVarietyPriceHistory() {
         start()
         post("1 L Milk 250", expecting: "Save")

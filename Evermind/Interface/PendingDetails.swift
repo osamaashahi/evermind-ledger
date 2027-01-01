@@ -4,6 +4,7 @@ enum ConversationSheet: Identifiable {
     case currency, about, spending, allSpending, manual, book, dates
     case compare(Purchase, PurchaseDraft, readOnly: Bool)
     case suggestedExpense(ChatInput, String)
+    case quantities(ChatInput, [ChatEntry], [QuantityReminder])
     case edit(Purchase)
     case price(ChatMessage, ChatPart, ChatInput?)
     case result(String, SpendingQuery)
@@ -13,6 +14,7 @@ enum ConversationSheet: Identifiable {
         switch self {
         case .manual: return "manual"
         case .suggestedExpense(let input, _): return "suggested-\(input.id)"
+        case .quantities(let input, _, _): return "quantities-\(input.id)"
         case .book: return "book"
         case .allSpending: return "allSpending"
         case .dates: return "dates"

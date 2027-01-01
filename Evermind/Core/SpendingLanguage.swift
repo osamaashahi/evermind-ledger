@@ -529,6 +529,17 @@ private extension SpendingLanguage {
         for start in keys.indices {
             let marked = start > 0 && ["on", "for", "about", "and", ","].contains(keys[start - 1])
             guard marked || !known.isEmpty else { continue }
+            // "Whole" can also modify a time period. Dropping it from
+            // "whole milk" would turn a specific request into all milk.
+            if marked, ["whole", "regular"].contains(keys[start]) {
+                let end = min(start + 3, keys.count)
+                if let stop = ((start + 1)..<end).reversed().first(where: {
+                    GroceryRecall.contains(keys[start...$0].joined(separator: " "), for: keys[$0])
+                }) {
+                    for index in start...stop { keys[index] = "" }
+                    continue
+                }
+            }
             if words[start].contains(where: { !$0.isLetter }),
                known.contains(ItemName.key(words[start])), words[start].contains(where: \.isLetter) {
                 keys[start] = ""

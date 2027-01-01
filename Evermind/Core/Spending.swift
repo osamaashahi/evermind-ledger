@@ -52,6 +52,16 @@ struct SpendingQuery: Codable, Equatable, Sendable {
         case all
         case named([String])
         case category(ExpenseCategory)
+        // The labels are alternatives for one broad spending question.
+        // A date range can have complete coverage with just one of them.
+        case variants(of: String, labels: [String])
+
+        var labels: [String]? {
+            switch self {
+            case .named(let labels), .variants(_, let labels): return labels
+            case .all, .category: return nil
+            }
+        }
 
         var category: ExpenseCategory? {
             if case .category(let value) = self { return value }
@@ -107,6 +117,11 @@ struct SpendingQuery: Codable, Equatable, Sendable {
             selection = .all
         case .category:
             selection = items
+        case .variants(let name, let labels):
+            guard metric != .unitPrice, !labels.isEmpty,
+                  labels.allSatisfy({ GroceryRecall.contains($0, for: name) })
+            else { throw SpendingError.emptySelection }
+            selection = .variants(of: name, labels: ItemName.unique(labels))
         case .named(let names):
             let labels = names.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             guard !labels.isEmpty, labels.allSatisfy({
@@ -117,10 +132,7 @@ struct SpendingQuery: Codable, Equatable, Sendable {
         return SpendingQuery(items: selection, from: from, until: until, metric: metric, against: other)
     }
 
-    var namedItems: [String]? {
-        if case .named(let labels) = items { return labels }
-        return nil
-    }
+    var namedItems: [String]? { items.labels }
 
     func includes(day: String) -> Bool {
         if let from, day < from { return false }
@@ -224,10 +236,7 @@ struct SpendingFilter: Equatable {
         guard (try? query()) == scope else { return nil }
     }
 
-    var labels: [String] {
-        if case .named(let names) = selection { return names }
-        return []
-    }
+    var labels: [String] { selection.labels ?? [] }
 
     func contains(_ label: String) -> Bool {
         labels.contains { ItemName.identity($0) == ItemName.identity(label) }

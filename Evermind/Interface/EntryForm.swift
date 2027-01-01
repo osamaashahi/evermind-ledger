@@ -200,6 +200,7 @@ struct DaybookExpenseSheet: View {
     @State private var labelsExpanded = false
     @State private var input: EntryFields
     @State private var saving = false
+    @State private var previousQuantity: String?
     @State private var failure: String?
     @State private var datePicker = false
     @State private var historyExpanded = false
@@ -258,7 +259,7 @@ struct DaybookExpenseSheet: View {
                    let newAmount = try? draft.minorUnits(in: purchase.currency), newAmount != purchase.amountMinor {
                     original(purchase, updatedAmount: newAmount)
                 }
-                Button(title, action: commit)
+                Button(title, action: requestSave)
                     .buttonStyle(LedgerButtonStyle())
                     .accessibilityIdentifier(purchase == nil ? "addExpense" : "applyEdit")
                     .disabled(input.item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
@@ -302,6 +303,17 @@ struct DaybookExpenseSheet: View {
         .presentationBackground(Color.conversation)
         .presentationDetents(purchase == nil && !size.isAccessibilitySize && !labelsExpanded ? [.height(424), .large] : [.large])
         .task { if purchase == nil { focus = input.item.isEmpty ? .item : .amount } }
+        .confirmationDialog("Add quantity for \(input.item)?", isPresented: Binding(
+            get: { previousQuantity != nil }, set: { if !$0 { previousQuantity = nil } }
+        ), titleVisibility: .visible, presenting: previousQuantity) { previous in
+            Button("Use last · \(localizedQuantity(previous))") {
+                input.quantity = localizedQuantity(previous)
+                commit()
+            }
+            Button("Enter quantity") { focus = .quantity }
+            Button("Save without quantity", action: commit)
+            Button("Cancel", role: .cancel) {}
+        }
         .alert("Couldn’t finish", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
@@ -513,6 +525,17 @@ struct DaybookExpenseSheet: View {
                 dismiss()
             }
             catch { failure = error.localizedDescription }
+        }
+    }
+
+    private func requestSave() {
+        if purchase == nil, input.quantity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           let previous = QuantityReminder.lastQuantity(for: input.item, variety: PurchaseDraft.trimmedLabel(input.variety),
+                                                        in: ledger.snapshot) {
+            focus = nil
+            previousQuantity = previous
+        } else {
+            commit()
         }
     }
 

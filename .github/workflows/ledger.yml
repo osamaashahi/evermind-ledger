@@ -54,7 +54,7 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests JournalIntentTests JournalSwipeTests WeekdayDialTests ShopEntryTests ShopPriceTests ShopStorageTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests JournalIntentTests JournalSwipeTests WeekdayDialTests ShopEntryTests ShopPriceTests ShopStorageTests GroceryRecallTests QuantityReminderTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           for mode in offline supplied; do
@@ -142,6 +142,7 @@ jobs:
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/unit.log" | head -20 | sed 's/^/::error::/'
               exit 1
             }
+          grep -q 'testReselectAndVerifySavedFileWithoutChangingAnExistingJournal.*passed' "$RUNNER_TEMP/unit.log"
           echo "::notice::iOS unit $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/unit.log" | tail -1)"
       - name: Exercise purchase recovery, filters, source history and edits
         env:
@@ -151,7 +152,7 @@ jobs:
           targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
             case "$UI_TEST" in
-              shops) tests=(testShopAndVarietyPriceHistory testOneTapPriceComparisonAndHistory
+              shops) tests=(testShopAndVarietyPriceHistory testQuantityReminderAndEggRecall testOneTapPriceComparisonAndHistory
                             testElectricityHistoryAndCategories testPendingDetailsAndReadOnlyComposer
                             testDiscardManualPendingKeepsSpendingAndHistoryClean testCompactJournalSpacing) ;;
               journal) tests=(testAutomaticIntentAndChoice testWeekdayDialAndContainedSwipe

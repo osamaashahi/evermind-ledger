@@ -58,7 +58,12 @@ extension LedgerStore {
         let work = try cutoff == nil ? outstanding(in: scope, excluding: question) : Outstanding()
         var covered = Set(matches.map { ItemName.identity($0.item) })
         covered.formUnion(work.names)
-        let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
+        let missing: [String]
+        if case .variants(let name, _) = scope.items {
+            missing = covered.isEmpty ? [name] : []
+        } else {
+            missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
+        }
         return SpendingReport(query: scope, checkpoint: checkpoint, purchases: selected, totals: totals,
                               pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
                               isHistorical: cutoff != nil, priceCards: work.cards, priceCardDetails: work.details)
@@ -304,6 +309,9 @@ extension LedgerStore {
         func matches(_ name: String, _ day: String, category: ExpenseCategory? = nil) -> Bool {
             guard scope.includes(day: day) else { return false }
             if let filter = scope.items.category { return (category ?? .suggested(for: name)) == filter }
+            // An unpriced item may not have appeared in the paid labels
+            // that populated the query. Surface it without adding money.
+            if case .variants(let base, _) = scope.items { return GroceryRecall.contains(name, for: base) }
             return selected?.contains(ItemName.identity(name)) ?? true
         }
         var work = Outstanding()

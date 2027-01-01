@@ -36,6 +36,12 @@ Before installing over an earlier build, export an encrypted backup if you might
 
 Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
 
+## Repeat quantities and item totals
+
+When you add a familiar purchase without a quantity, Sumrise asks for the quantity if an earlier receipt had one. Choose the last quantity, type a different one, or save without it. The list composer asks once for all missing quantities. An earlier amount is never applied automatically. An old electricity count in pieces does not become a kWh suggestion.
+
+“How much have I been spending on eggs?” includes known egg varieties such as desi eggs, brown eggs and free-range eggs. The question covers recorded purchases across days. Similar rules apply to common types of milk, bread and rice. Asking about a specific label narrows the answer. Price comparisons keep different products and varieties separate.
+
 ## Shops and varieties
 
 In **New expense** or **Expense details**, tap **Shop & variety** next to Quantity. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.

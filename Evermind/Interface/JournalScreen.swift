@@ -40,6 +40,7 @@ private struct JournalContent: View {
     @State private var receipt: JournalReceipt?
     @State private var deletingEntries = false
     @State private var inputError: String?
+    @State private var quantityError: String?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
@@ -193,6 +194,15 @@ private struct JournalContent: View {
             switch destination {
             case .manual:
                 DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
+            case .quantities(let input, let entries, let reminders):
+                QuantityReminderSheet(reminders: reminders, input: input, entryCount: entries.count,
+                                      error: $quantityError) { choices in
+                    guard !sending, !ledger.isBusy else { return }
+                    quantityError = nil
+                    submit(.saveJournal(input, entries, quantities: choices), input: input)
+                }
+                .disabled(sending || ledger.isBusy)
+                .interactiveDismissDisabled(sending)
             case .suggestedExpense(let input, let item):
                 DaybookExpenseSheet(ledger: ledger, day: JournalIntent.expenseDay(input, today: today), suggestedItem: item) {
                     composers.finish(input, succeeded: true)
@@ -408,10 +418,20 @@ private struct JournalContent: View {
             else { typing = false; priceInput = input }
             return
         case .entries(let entries):
+            let reminders = QuantityReminder.missing(in: entries, snapshot: snapshot)
+            if !reminders.isEmpty {
+                quantityError = nil
+                present(.quantities(input, entries, reminders))
+                return
+            }
             command = .saveJournal(input, entries)
         case .interpret, .review:
             command = .journalDetails(input)
         }
+        submit(command, input: input)
+    }
+
+    private func submit(_ command: LedgerSession.Change, input: ChatInput) {
         typing = false
         sending = true
         Task {
@@ -419,6 +439,7 @@ private struct JournalContent: View {
             do {
                 try await ledger.apply(command)
                 composers.finish(input, succeeded: true)
+                if case .quantities = sheet { sheet = nil }
                 if let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
                     if message.state == .posted {
                         selectDay(message.input.day)
@@ -428,7 +449,11 @@ private struct JournalContent: View {
                 }
             } catch {
                 composers.finish(input, succeeded: false)
-                correctInput(error.localizedDescription)
+                if case .quantities = sheet {
+                    quantityError = error.localizedDescription
+                } else {
+                    correctInput(error.localizedDescription)
+                }
             }
         }
     }

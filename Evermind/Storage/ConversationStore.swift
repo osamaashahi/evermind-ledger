@@ -51,10 +51,18 @@ extension LedgerStore {
 
     /// The entries on the Save button must be exactly the entries we commit.
     /// Capture and posting are atomic, including a mixed paid/pending list.
-    func saveJournalEntries(_ input: ChatInput, entries: [ChatEntry]) throws -> LedgerSnapshot {
+    func saveJournalEntries(_ input: ChatInput, entries: [ChatEntry],
+                            quantities: [Int: String] = [:]) throws -> LedgerSnapshot {
         try database.transaction {
+            // Manual responses may only fill a missing quantity. Validate
+            // before capture and keep every original item, price and range.
+            for (index, label) in quantities {
+                guard entries.indices.contains(index), entries[index].quantity == nil,
+                      LedgerQuantity.parse(label)?.label == label else { throw EntryError.invalidQuantity }
+            }
             if let prior = try captureIfNew(input) {
-                guard prior.state == .posted, prior.parts.map(\.evidence) == entries.map(Optional.some)
+                guard prior.state == .posted, prior.parts.map(\.evidence) == entries.map(Optional.some),
+                      quantities.allSatisfy({ prior.parts[$0.key].quantity == $0.value })
                 else { throw LedgerError.conflict }
                 return try readSnapshot()
             }
@@ -67,7 +75,7 @@ extension LedgerStore {
             }
             _ = try AmountFormat.total(entries.compactMap(\.amount).map { ($0, input.format) },
                                        currency: input.currency)
-            try post(entries, to: message(input.id))
+            try post(entries, to: message(input.id), quantities: quantities)
             guard try message(input.id).state == .posted else { throw LedgerError.conflict }
             for entry in entries where entry.amount != nil { try rememberConfirmedName(entry.item) }
             return try readSnapshot()
@@ -176,7 +184,7 @@ extension LedgerStore {
         }
     }
 
-    private func post(_ entries: [ChatEntry], to message: ChatMessage) throws {
+    private func post(_ entries: [ChatEntry], to message: ChatMessage, quantities: [Int: String] = [:]) throws {
         guard !entries.isEmpty else { throw LedgerError.conflict }
         do { try checkCurrency(of: message) }
         catch LedgerError.currency {
@@ -194,12 +202,18 @@ extension LedgerStore {
         }
         for (position, entry) in entries.enumerated() {
             let id = UUID()
+            let quantity = entry.quantity ?? quantities[position]
             let draft = entry.amount.map {
                 PurchaseDraft(id: UUID(), item: entry.item, amount: $0,
-                              format: message.input.format, paidDay: message.input.day, quantity: entry.quantity,
+                              format: message.input.format, paidDay: message.input.day, quantity: quantity,
                               shop: entry.shop, variety: entry.variety)
             }
             try addPart(id, position: position, item: entry.item, draft: draft, evidence: entry, to: message)
+            if draft == nil, let chosen = quantities[position] {
+                let details = PendingItemDetails(item: entry.item, quantity: chosen, paidDay: message.input.day,
+                                                 shop: entry.shop, variety: entry.variety)
+                try writePendingDetails(details, for: id)
+            }
         }
         try update(message.id, .posted)
     }

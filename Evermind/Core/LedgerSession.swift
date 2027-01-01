@@ -99,7 +99,7 @@ final class LedgerSession {
         case renameChat(UUID, String)
         case send(ChatInput)
         case journalDetails(ChatInput)
-        case saveJournal(ChatInput, [ChatEntry])
+        case saveJournal(ChatInput, [ChatEntry], quantities: [Int: String] = [:])
         case price(PriceReply)
         case editPending(ChatPart, PendingItemDetails)
         case recoverDraftCurrency(ChatMessage)
@@ -130,7 +130,7 @@ final class LedgerSession {
         switch change {
         case .add(let draft): return [draft.id]
         case .price(let reply): return [reply.id]
-        case .saveJournal(let input, _): messageID = input.id
+        case .saveJournal(let input, _, _): messageID = input.id
         case .review(let id, _): messageID = id
         case .confirmProposal(let proposal): messageID = proposal.id
         default: return []
@@ -150,8 +150,8 @@ final class LedgerSession {
         case .newChat(let drafts): next = try await store.newChat(keepingDrafts: drafts)
         case .selectChat(let id): next = try await store.selectChat(id)
         case .renameChat(let id, let title): next = try await store.renameChat(id, title: title)
-        case .saveJournal(let input, let entries):
-            next = try await store.saveJournalEntries(input, entries: entries)
+        case .saveJournal(let input, let entries, let quantities):
+            next = try await store.saveJournalEntries(input, entries: entries, quantities: quantities)
         case .journalDetails(let input), .send(let input):
             let standalone: Bool
             if case .journalDetails = change { standalone = true } else { standalone = false }

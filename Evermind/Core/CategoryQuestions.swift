@@ -33,9 +33,20 @@ extension SpendingQuery {
         let request = text == input.text ? input : ChatInput(text: text, day: input.day, format: input.format, currency: input.currency)
         guard case .query(let query) = ConversationParser.route(request, known: known.union(terms), previous: nil,
                                                                firstWeekday: firstWeekday) else { return .clarification }
-        guard !terms.isEmpty, query.metric != .unitPrice else { return query }
+        guard query.metric != .unitPrice else { return query }
+        // A direct request for a specific purchase or a comparison between
+        // two different products must retain its exact labels. A comparison
+        // of periods for the same grocery can use the same set on both sides.
+        let includeVariants = !words.contains("only") && !text.hasPrefix("/") &&
+            ([.total, .list, .count, .exists].contains(query.metric)
+             || (query.metric == .compare && query.against?.items == query.items))
         func resolve(_ selection: Selection) -> Selection? {
             guard case .named(let names) = selection else { return selection }
+            if includeVariants, names.count == 1,
+               let expanded = GroceryRecall.selection(for: names[0], known: itemNames) {
+                return expanded
+            }
+            guard !terms.isEmpty else { return selection }
             let matches = names.compactMap { name -> ExpenseCategory? in
                 let key = ItemName.key(name)
                 return itemNames.contains(key) ? nil : categoryLabels[key]
