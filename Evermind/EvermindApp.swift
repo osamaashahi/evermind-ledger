@@ -21,7 +21,7 @@ struct EvermindApp: App {
                 } else {
                     JournalScreen(ledger: ledger, shortcut: $shortcut)
                         .id(ledger.journalIdentity)
-                        .background(JournalShield(lock: lock, inactive: phase != .active, scheme: appearance.scheme))
+                        .background(JournalShield(lock: lock, inactive: phase != .active, appearance: appearance))
                         .allowsHitTesting(!lock.locked)
                         .accessibilityHidden(lock.locked)
                         .task {
@@ -35,7 +35,7 @@ struct EvermindApp: App {
                 if let intent = JournalShortcut(url: url) { shortcut = intent }
             }
             .environment(lock)
-            .preferredColorScheme(appearance.scheme)
+            .background(DaybookWindowStyle(appearance: appearance).allowsHitTesting(false))
             .tint(.accentColor)
             .modifier(PrivacyCover())
             .onChange(of: phase, initial: true) { _, phase in

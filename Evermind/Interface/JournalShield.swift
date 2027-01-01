@@ -6,13 +6,13 @@ import UIKit
 struct JournalShield: UIViewRepresentable {
     let lock: JournalLock
     let inactive: Bool
-    let scheme: ColorScheme?
+    let appearance: DaybookAppearance
 
     func makeUIView(context: Context) -> Anchor { Anchor() }
 
     func updateUIView(_ view: Anchor, context: Context) {
         view.lock = lock
-        view.scheme = scheme
+        view.appearance = appearance
         view.inactive = inactive
         view.update(inactive || lock.locked)
     }
@@ -24,7 +24,7 @@ struct JournalShield: UIViewRepresentable {
     final class Anchor: UIView {
         weak var lock: JournalLock?
         var inactive = false
-        var scheme: ColorScheme?
+        var appearance = DaybookAppearance.system
         private var shield: UIWindow?
         private weak var original: UIWindow?
         private var blocked = false
@@ -66,7 +66,7 @@ struct JournalShield: UIViewRepresentable {
                 cover.rootViewController = controller
                 shield = cover
             }
-            cover.overrideUserInterfaceStyle = scheme == .dark ? .dark : scheme == .light ? .light : .unspecified
+            cover.overrideUserInterfaceStyle = appearance.interfaceStyle
             // App-switcher snapshots need a cover above UIKit dialogs too.
             // Keep transient system sheets and the keyboard's key window intact.
             if !inactive && lock.locked {

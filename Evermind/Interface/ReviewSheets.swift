@@ -286,7 +286,6 @@ struct AboutSheet: View {
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents([.large])
-        .preferredColorScheme(appearance.scheme)
         .onDisappear { lock.clearSetupMessage() }
         .sheet(isPresented: $choosingPending) {
             CurrencySheet(ledger: ledger).modifier(PrivacyCover())

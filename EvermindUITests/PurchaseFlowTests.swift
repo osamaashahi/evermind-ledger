@@ -190,13 +190,21 @@ final class PurchaseFlowTests: XCTestCase {
         start()
         openMenuItem("settings", label: "Settings")
         let theme = app.segmentedControls.firstMatch
-        for mode in ["Ink", "Paper"] {
-            tap(theme.buttons[mode])
-            let image = app.descendants(matching: .any).matching(identifier: "preview-\(mode)").firstMatch
-            XCTAssertTrue(image.waitForExistence(timeout: 12), "Preview should update while Settings is open")
-            capture("Settings \(mode)")
+        func preview(_ mode: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: "preview-\(mode)").firstMatch
         }
         tap(theme.buttons["System"])
+        let current = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'preview-'")).firstMatch
+        XCTAssertTrue(current.waitForExistence(timeout: 12))
+        let system = current.identifier == "preview-Ink" ? "Ink" : "Paper"
+        for mode in ["Ink", "Paper"] {
+            tap(theme.buttons[mode])
+            XCTAssertTrue(preview(mode).waitForExistence(timeout: 12), "Preview should update while Settings is open")
+            capture("Settings \(mode)")
+            tap(theme.buttons["System"])
+            XCTAssertTrue(preview(system).waitForExistence(timeout: 12), "System should restore the device appearance")
+        }
         tap(app.buttons["daybookPeriod"])
         tap(app.buttons["Monthly"])
         tap(app.buttons["Done"])

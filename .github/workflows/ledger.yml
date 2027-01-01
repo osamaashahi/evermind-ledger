@@ -140,7 +140,7 @@ jobs:
           targets=(-only-testing:EvermindTests)
           if [[ "$UI_TEST" == screens || "$UI_TEST" == periods ]]; then
             targets=()
-            for suite in DaybookPeriodTests SpendingFilterTests JournalBackupFileTests BackupMergeTests SpendingTrendsTests; do
+            for suite in JournalAppearanceTests DaybookPeriodTests SpendingFilterTests JournalBackupFileTests BackupMergeTests SpendingTrendsTests; do
               targets+=("-only-testing:EvermindTests/$suite")
             done
           fi

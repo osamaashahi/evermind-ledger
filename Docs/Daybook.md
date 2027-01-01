@@ -8,9 +8,9 @@ Open **Trends** from the menu for monthly comparisons. Use **All expenses** to s
 
 The pending count on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
-## Ink## Ink and Paper
+## Ink and Paper
 
-Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
+Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. With the iPhone in Light mode, choose Ink and then System. Expect Paper. In Dark mode, switch from Paper to System and expect Ink. With System selected, switch the iPhone appearance while Settings is open and verify the scene updates. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 

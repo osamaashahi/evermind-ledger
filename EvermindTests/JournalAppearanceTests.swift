@@ -16,6 +16,21 @@ final class JournalAppearanceTests: XCTestCase {
     }
 
     @MainActor
+    func testSystemClearsTheWindowOverrideAfterEitherTheme() {
+        let window = UIWindow(frame: .zero)
+        let anchor = DaybookWindowStyle.Anchor()
+        anchor.appearance = .dark
+        window.addSubview(anchor)
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .dark)
+        anchor.appearance = .system
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .unspecified)
+        anchor.appearance = .light
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .light)
+        anchor.appearance = .system
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .unspecified)
+    }
+
+    @MainActor
     func testJournalFacesAreRegistered() {
         for name in ["EBGaramond-Medium", "EBGaramond-MediumItalic",
                      "EBGaramond-SemiBold", "EvermindMono-Medium"] {

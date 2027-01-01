@@ -42,11 +42,39 @@ enum DaybookAppearance: String, CaseIterable, Identifiable {
 
     static let defaultMode = DaybookAppearance.system
     var id: String { rawValue }
-    var scheme: ColorScheme? {
+    var interfaceStyle: UIUserInterfaceStyle {
         switch self {
         case .light: return .light
         case .dark: return .dark
-        case .system: return nil
+        case .system: return .unspecified
+        }
+    }
+}
+
+/// Set the override once on this scene's window. Changing a sheet's
+/// preferredColorScheme back to nil can inherit the old presenting style.
+struct DaybookWindowStyle: UIViewRepresentable {
+    let appearance: DaybookAppearance
+
+    func makeUIView(context: Context) -> Anchor { Anchor() }
+
+    func updateUIView(_ view: Anchor, context: Context) {
+        view.appearance = appearance
+    }
+
+    final class Anchor: UIView {
+        var appearance = DaybookAppearance.system {
+            didSet { apply() }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            apply()
+        }
+
+        private func apply() {
+            guard let window, window.overrideUserInterfaceStyle != appearance.interfaceStyle else { return }
+            window.overrideUserInterfaceStyle = appearance.interfaceStyle
         }
     }
 }
