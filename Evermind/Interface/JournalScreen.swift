@@ -334,7 +334,6 @@ private struct JournalContent: View {
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         inputError = nil
-        typing = false
         guard let snapshot = ledger.snapshot else { return }
         let route = ConversationParser.journalRoute(input, known: snapshot.knownNames)
         let offer = DaybookLanguage.offer(input)
@@ -371,13 +370,14 @@ private struct JournalContent: View {
         case .query: return // Handled before expense validation.
         case .number:
             if snapshot.waitingForPrice.isEmpty { correctInput("Add an item name, for example Tea 180.") }
-            else { priceInput = input }
+            else { typing = false; priceInput = input }
             return
         case .entries(let entries):
             command = .saveJournal(input, entries)
         case .interpret, .review:
             command = .journalDetails(input)
         }
+        typing = false
         sending = true
         Task {
             defer { sending = false }
@@ -511,7 +511,8 @@ private struct JournalContent: View {
         let matches = typing && !asking
             ? suggestions?.composerMatches(input.text, format: input.format) ?? [] : []
         let binding = Binding(get: { composers.texts[id] ?? "" }, set: {
-            inputError = nil
+            // UIKit may echo the same value when editing focus changes.
+            if $0 != composers.texts[id] { inputError = nil }
             composers.update($0, in: id, day: destinationDay)
         })
         return VStack(spacing: 0) {
@@ -543,10 +544,14 @@ private struct JournalContent: View {
             } else {
                 feedback
                 if let inputError {
-                    Text(verbatim: inputError)
-                        .font(.footnote).foregroundStyle(Color.accentColor)
-                        .padding(.horizontal, 14).onTapGesture { typing = false }
-                        .accessibilityIdentifier("composerError")
+                    Button { typing = false } label: {
+                        Text(verbatim: inputError)
+                            .font(.footnote).foregroundStyle(Color.accentColor)
+                            .padding(.horizontal, 14)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Dismiss the keyboard")
+                    .accessibilityIdentifier("composerError")
                 }
                 JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
                                destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },

@@ -332,7 +332,10 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 0.00")
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         post("Milk 0,500")
-        XCTAssertTrue(app.staticTexts["composerError"].waitForExistence(timeout: 15))
+        let warning = app.buttons["composerError"]
+        XCTAssertTrue(warning.waitForExistence(timeout: 15), "Missing correction guidance. \(app.debugDescription)")
+        XCTAssertTrue(warning.label.contains("0.50") && warning.label.contains("500"))
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
         checkField(field, value: "Milk 0,500")
         checkTotal("USD 0.00")
 
