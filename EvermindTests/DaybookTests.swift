@@ -14,6 +14,27 @@ final class DaybookTests: XCTestCase {
         XCTAssertEqual(Daybook.strip(selected: "2023-12-31", today: day).last, "2023-12-31")
     }
 
+    func testPositionFollowsSurvivingRowsAfterDeletion() {
+        func entry(_ name: String) -> Daybook.Entry {
+            .purchase(Purchase(id: UUID(), lineID: UUID(), revision: 1, item: name,
+                               amountMinor: 100, currency: usd, paidDay: day))
+        }
+        let tea = entry("Tea"), bread = entry("Bread"), milk = entry("Milk")
+        var group = Daybook.Day(id: day, entries: [tea, bread, milk])
+        let position = Daybook.Position(bread.id, in: group)
+        group.entries = [bread, milk]
+        XCTAssertEqual(position.target(in: [group]), bread.id)
+        group.entries = [tea, milk]
+        XCTAssertEqual(position.target(in: [group]), milk.id)
+        group.entries = [tea]
+        XCTAssertEqual(position.target(in: [group]), tea.id)
+        group.entries = []
+        XCTAssertNil(position.target(in: [group]))
+        let previous = Daybook.Day(id: "2026-12-29", entries: [tea])
+        XCTAssertEqual(position.target(in: [previous]), previous.id)
+        XCTAssertNil(position.target(in: []))
+    }
+
     func testMultiCurrencyTotalsStaySeparateAndNeverWrap() throws {
         func row(_ amount: Int64, _ code: LedgerCurrency) -> Purchase {
             Purchase(id: UUID(), lineID: UUID(), revision: 1, item: "Coffee",

@@ -13,14 +13,14 @@ enum JournalAction {
 /// Keep the last visible entry on each screen while visiting another one.
 /// Search has its own position so clearing it restores the full timeline.
 struct JournalNavigation {
-    fileprivate var positions: [JournalPage: String] = [:]
+    fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
     fileprivate var search = ""
-    fileprivate var matchPosition: String?
+    fileprivate var matchPosition: Daybook.Position?
 
     func pastSummary(on selected: String) -> Bool {
         guard day == selected, let position = positions[.day] else { return false }
-        return position != "summary"
+        return position.id != "summary"
     }
 }
 
@@ -81,7 +81,7 @@ struct LedgerScreen: View {
 
     private func journalList(_ index: Daybook, matches: Daybook.Search?) -> some View {
         let filtered = matches != nil
-        let savedPosition = scrollPosition(filtered: filtered).wrappedValue
+        let savedPosition = filtered ? navigation.matchPosition : navigation.positions[page]
         let keyboardUp = focus.wrappedValue || searching
         return ScrollViewReader { proxy in
             List {
@@ -108,28 +108,47 @@ struct LedgerScreen: View {
                 }
             }, including: keyboardUp ? .all : .subviews)
             .onChange(of: filtered, initial: true) {
-                if let savedPosition { proxy.scrollTo(savedPosition, anchor: .top) }
+                guard page != .day || navigation.day == selected else { return }
+                guard let savedPosition else { return }
+                let days: [Daybook.Day]
+                switch page {
+                case .day: days = [index.day(selected)]
+                case .pending: days = index.unfinished
+                default: days = matches?.days ?? index.days
+                }
+                if let id = savedPosition.target(in: days) { proxy.scrollTo(id, anchor: .top) }
             }
             .onChange(of: selected) {
                 if page == .day {
-                    scrollPosition(filtered: false).wrappedValue = "summary"
+                    navigation.day = selected
+                    navigation.positions[.day] = Daybook.Position("summary")
                     proxy.scrollTo("summary", anchor: .top)
                 }
             }
             .onChange(of: navigation.search) { _, term in
                 guard page == .all else { return }
                 searchResults = index.search(term)
-                if searchResults != nil {
-                    navigation.matchPosition = "matches"
+                if searchResults != nil && navigation.matchPosition?.id != "matches" {
+                    navigation.matchPosition = Daybook.Position("matches")
                     if filtered { proxy.scrollTo("matches", anchor: .top) }
                 }
             }
         }
     }
 
-    private func listRow(_ id: String, filtered: Bool = false) -> JournalListRow {
-        JournalListRow(id: id, keyboardUp: focus.wrappedValue || searching,
-                       position: scrollPosition(filtered: filtered))
+    private func listRow(_ id: String, in group: Daybook.Day? = nil, filtered: Bool = false) -> JournalListRow {
+        JournalListRow(id: id, keyboardUp: focus.wrappedValue || searching) {
+            if filtered {
+                if navigation.matchPosition?.id != id {
+                    navigation.matchPosition = Daybook.Position(id, in: group)
+                }
+            } else {
+                if page == .day && navigation.day != selected { navigation.day = selected }
+                if navigation.positions[page]?.id != id {
+                    navigation.positions[page] = Daybook.Position(id, in: group)
+                }
+            }
+        }
     }
 
     private var dismissKeyboard: some View {
@@ -139,22 +158,6 @@ struct LedgerScreen: View {
                 searching = false
             }
             .accessibilityHidden(true)
-    }
-
-    private func scrollPosition(filtered: Bool) -> Binding<String?> {
-        Binding(get: {
-            if filtered { return navigation.matchPosition }
-            if page == .day && navigation.day != selected { return "summary" }
-            return navigation.positions[page]
-        }, set: { position in
-            guard let position else { return }
-            if filtered {
-                if navigation.matchPosition != position { navigation.matchPosition = position }
-            } else {
-                if page == .day && navigation.day != selected { navigation.day = selected }
-                if navigation.positions[page] != position { navigation.positions[page] = position }
-            }
-        })
     }
 
     @ViewBuilder private func dayContent(_ index: Daybook) -> some View {
@@ -193,7 +196,7 @@ struct LedgerScreen: View {
                 .modifier(listRow("empty"))
         }
         ForEach(groups) { group in
-            dateHeading(group).modifier(listRow(group.id, filtered: matches != nil))
+            dateHeading(group).modifier(listRow(group.id, in: group, filtered: matches != nil))
             rows(group, totals: group.totals, filtered: matches != nil)
         }
     }
@@ -464,7 +467,7 @@ struct LedgerScreen: View {
                         .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
                         .clipped().allowsHitTesting(false)
                 }
-                .modifier(listRow(entry.id, filtered: filtered))
+                .modifier(listRow(entry.id, in: day, filtered: filtered))
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     if !focus.wrappedValue && !searching {
                         // A destructive role would animate removal before confirmation.
@@ -607,8 +610,6 @@ struct LedgerScreen: View {
         }
         .frame(maxWidth: .infinity).padding(.vertical, 24)
     }
-
-
 }
 
 /// List does not publish scrollPosition like ScrollView. Track just the
@@ -616,7 +617,7 @@ struct LedgerScreen: View {
 private struct JournalListRow: ViewModifier {
     let id: String
     let keyboardUp: Bool
-    @Binding var position: String?
+    let reachedTop: () -> Void
 
     func body(content: Content) -> some View {
         content
@@ -629,7 +630,7 @@ private struct JournalListRow: ViewModifier {
                 let frame = geometry.frame(in: .named("journalList"))
                 return frame.minY <= 0.5 && frame.maxY > 0.5
             } action: { atTop in
-                if atTop && position != id { position = id }
+                if atTop { reachedTop() }
             }
             .id(id)
     }

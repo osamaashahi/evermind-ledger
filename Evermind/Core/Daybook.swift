@@ -79,6 +79,31 @@ struct Daybook {
         }
     }
 
+    /// Keep only the row ID and location. If a deletion removes the top
+    /// row, restore the next row at that location or the closest date.
+    struct Position {
+        let id: String
+        private let date: String?
+        private let offset: Int?
+
+        init(_ id: String, in group: Day? = nil) {
+            self.id = id
+            date = group?.id
+            offset = group?.entries.firstIndex { $0.id == id }
+        }
+
+        func target(in days: [Day]) -> String? {
+            guard let date else { return id }
+            guard let group = days.first(where: { $0.id == date }) else {
+                return days.first(where: { $0.id < date })?.id ?? days.last?.id
+            }
+            guard let offset else { return group.id }
+            guard !group.entries.isEmpty else { return nil }
+            if group.entries.contains(where: { $0.id == id }) { return id }
+            return group.entries[min(offset, group.entries.count - 1)].id
+        }
+    }
+
     struct Search {
         let days: [Day]
         var pending: Int { days.reduce(0) { $0 + $1.pending } }
