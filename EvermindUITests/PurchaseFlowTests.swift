@@ -316,10 +316,15 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons.matching(NSPredicate(format: "identifier == 'deleteExpense' OR label == 'Delete expense'")).firstMatch)
         tap(app.alerts.buttons["Cancel"])
         checkTotal("USD 25.00")
+        // The row stops participating in hit testing while the composer is
+        // focused. Capture its physical position before activating the field.
+        let rowFrame = tea.frame
+        let rowCenter = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: rowFrame.midX, dy: rowFrame.midY))
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         tap(field)
         field.typeText("Coffee 7")
-        tea.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        rowCenter.tap()
         XCTAssertFalse(app.buttons["applyEdit"].waitForExistence(timeout: 1))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
         checkField(field, value: "Coffee 7")
