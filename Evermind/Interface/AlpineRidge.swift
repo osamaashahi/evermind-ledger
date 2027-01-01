@@ -55,6 +55,18 @@ private struct GraphiteMountain: View, Equatable {
             context.stroke(baseline, with: .color(.journalLeader.opacity(0.72)),
                            style: StrokeStyle(lineWidth: 0.8, lineCap: .round, dash: [1, 4]))
             for slope in profile.slopes {
+                // On day one (or in January) there is no slope yet.
+                // Connect the lone marker to its tick without inventing terrain.
+                if slope.line.count == 1, let point = slope.line.first {
+                    if point.y < base {
+                        var guide = Path()
+                        guide.move(to: point)
+                        guide.addLine(to: CGPoint(x: point.x, y: base))
+                        context.stroke(guide, with: .color(.journalBody.opacity(0.55)),
+                                       style: StrokeStyle(lineWidth: 1, lineCap: .round, dash: [1, 3]))
+                    }
+                    continue
+                }
                 var mountain = Engraving(slope: slope, step: profile.step, dark: dark)
                 mountain.draw(in: context)
             }

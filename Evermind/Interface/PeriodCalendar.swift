@@ -360,7 +360,7 @@ struct MonthRibbon: View {
             if let day = DaybookPeriod.monthly.move(selected, by: offset, today: today) { move(day) }
         } label: {
             let style = Date.FormatStyle().month(.abbreviated)
-            Text(date.formatted(key.hasSuffix("-01-01") ? style.year(.twoDigits) : style))
+            Text(date.formatted(key.hasSuffix("-01-01") ? style.year() : style))
                 .font(.journal(.callout)).foregroundStyle(current ? Color.conversation : Color.daybookInk)
                 .padding(.horizontal, 11).padding(.vertical, 3)
                 .background(current ? Color.daybookInk : Color.clear, in: Capsule())
