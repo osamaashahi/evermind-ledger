@@ -72,15 +72,27 @@ struct JournalActions: View {
 
     private func composer(ready: Bool, label: String, shape: RoundedRectangle) -> some View {
         HStack(alignment: .bottom, spacing: 3) {
-            Button(action: manual) {
-                Image(systemName: "plus")
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(Color.daybookInk)
-                    .frame(width: 36, height: 36)
-                    .background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
-                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            Button(action: asking && ready ? ask : manual) {
+                if asking && ready {
+                    HStack(spacing: 4) {
+                        Text("Ask").font(.subheadline.weight(.medium))
+                        Image(systemName: "xmark").font(.caption.bold())
+                    }
+                    .foregroundStyle(Color.journalOnAction)
+                    .padding(.horizontal, 9).frame(minHeight: 36)
+                    .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 9))
+                    .frame(minHeight: 44).contentShape(Rectangle())
+                } else {
+                    Image(systemName: "plus")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundStyle(Color.daybookInk)
+                        .frame(width: 36, height: 36)
+                        .background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
             }
-            .accessibilityLabel("New expense").accessibilityIdentifier("newExpense")
+            .accessibilityLabel(asking && ready ? "Exit Ask" : "New expense")
+            .accessibilityIdentifier(asking && ready ? "exitAsk" : "newExpense")
             TextField("Log a purchase or ask…", text: $text,
                       prompt: Text(asking ? "What did I spend on coffee?" : "Log a purchase or ask…").foregroundColor(.journalMuted), axis: .vertical)
                 .font(.callout)

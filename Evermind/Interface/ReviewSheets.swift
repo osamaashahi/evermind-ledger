@@ -189,7 +189,16 @@ struct AboutSheet: View {
                                 .foregroundStyle(Color.journalPending)
                         }
                     } else {
-                        LabeledContent("Currency", value: "Choose after first entry")
+                        let suggested = ledger.entryCurrency()
+                        LabeledContent("Default currency", value: suggested.map { "\($0.code) (iPhone)" } ?? "Unselected")
+                            .accessibilityIdentifier("defaultCurrency")
+                        if ledger.snapshot?.pending.isEmpty == true {
+                            Button("Choose currency") { changingCurrency = true }
+                                .disabled(ledger.isBusy)
+                                .accessibilityIdentifier("changeCurrency")
+                        } else {
+                            Text("Choose a currency for the expenses in Pending.").font(.footnote)
+                        }
                     }
                     LabeledContent("Storage", value: "This iPhone")
                     NavigationLink("Journal data") { JournalDataView(ledger: ledger) }

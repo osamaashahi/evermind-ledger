@@ -17,7 +17,9 @@ struct ChatInput: Codable, Equatable, Sendable, Identifiable {
 
     var currencyHint: LedgerCurrency? {
         if let code = redactedCurrencyCode { return LedgerCurrency.lookup(code) }
-        return ConversationParser.suggestedCurrency(self)
+        // Even when the original note needed manual editing, an explicit
+        // currency must stop a first payment from silently using the locale.
+        return ConversationParser.suggestedCurrency(self) ?? ConversationParser.explicitCurrency(self)
     }
 
     func redacted(preserveCurrencyHint: Bool) -> ChatInput {
@@ -47,10 +49,22 @@ struct ChatEntry: Codable, Equatable, Sendable {
     var quantity: String? = nil
 }
 
-/// Manual review can leave an original price open while correcting a sibling.
+/// User-entered values are independent of the parser's immutable source ranges.
+struct PendingItemDetails: Equatable, Sendable {
+    let item: String
+    let quantity: String?
+    let paidDay: String
+
+    func validate() throws {
+        try PurchaseDraft.validateItem(item, quantity: quantity)
+        guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
+    }
+}
+
 enum ReviewedExpense: Sendable {
     case priced(PurchaseDraft)
     case unpriced(ChatEntry)
+    case manualPending(PendingItemDetails)
 }
 
 enum ChatIntent: Equatable, Sendable {
@@ -68,6 +82,7 @@ struct ChatPart: Equatable, Identifiable, Sendable {
     let replyText: String?
     let discarded: Bool
     var quantity: String? = nil
+    var paidDay: String? = nil
 
     var needsPrice: Bool { operationID == nil && !discarded }
 }
@@ -94,17 +109,19 @@ struct ChatMessage: Equatable, Identifiable, Sendable {
 
 struct PriceReply: Equatable, Sendable {
     let id: UUID
-    let messageID: UUID
-    let partID: UUID
+    let part: ChatPart
+    var messageID: UUID { part.messageID }
+    var partID: UUID { part.id }
+    let details: PendingItemDetails?
     let amount: String
     let format: AmountFormat
     let numberMessage: UUID?
 
     init(id: UUID = UUID(), part: ChatPart, amount: String, format: AmountFormat = AmountFormat(),
-         numberMessage: UUID? = nil) {
+         numberMessage: UUID? = nil, details: PendingItemDetails? = nil) {
         self.id = id
-        messageID = part.messageID
-        partID = part.id
+        self.part = part
+        self.details = details
         self.amount = amount
         self.format = format
         self.numberMessage = numberMessage

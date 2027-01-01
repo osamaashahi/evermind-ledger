@@ -74,7 +74,7 @@ struct V13Prediction: Codable, Equatable, Sendable {
                 let subject = words.prefix(index).map { $0.lowercased() }.filter { $0 != "just" }
                 guard subject.isEmpty || subject == ["i"] else { return nil }
             } else if !connectors.contains(key) {
-                guard ConversationParser.isLabelWord(word), !excluded.contains(key) else { return nil }
+                guard ConversationParser.isPurchaseWord(word), !excluded.contains(key) else { return nil }
             }
         }
         return amount
@@ -158,7 +158,7 @@ struct V13Prediction: Codable, Equatable, Sendable {
               name.endIndex <= literal.startIndex || literal.endIndex <= name.startIndex,
               name.first?.isLetter == true, name.last?.isWhitespace == false,
               input.text[..<name.startIndex].last?.isWhitespace != false,
-              name.split(whereSeparator: \.isWhitespace).allSatisfy(ConversationParser.isLabelWord),
+              name.split(whereSeparator: \.isWhitespace).allSatisfy(ConversationParser.isPurchaseWord),
               Self.hasPaymentEvidence(in: input.text, item: name, price: literal)
         else { return nil }
         let suffix = input.text[name.endIndex...]

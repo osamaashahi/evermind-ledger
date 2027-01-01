@@ -59,7 +59,8 @@ extension LedgerStore {
             }
             guard ConversationParser.journalRoute(input, known: try knownLabels()) == .entries(entries),
                   !entries.isEmpty else { throw LedgerError.conflict }
-            if let hint = ConversationParser.suggestedCurrency(input),
+            guard !ConversationParser.hasMixedCurrencies(input) else { throw LedgerError.currency }
+            if let hint = input.currencyHint,
                let expected = try input.currency ?? messages().currencyHint(for: pending()), hint != expected {
                 throw LedgerError.conflict
             }
@@ -117,13 +118,6 @@ extension LedgerStore {
         switch ConversationParser.route(message.input, known: try knownLabels(),
                                         previous: previous, earlier: earlier) {
         case .entries(let entries):
-            if let hint = ConversationParser.suggestedCurrency(message.input) {
-                let expected = try message.currency ?? messages().currencyHint(for: pending())
-                if let expected, expected != hint {
-                    try update(message.id, .review)
-                    return
-                }
-            }
             try post(entries, to: message)
         case .query(let query):
             try saveAnswer(to: message.id, query: query)
@@ -183,6 +177,11 @@ extension LedgerStore {
 
     private func post(_ entries: [ChatEntry], to message: ChatMessage) throws {
         guard !entries.isEmpty else { throw LedgerError.conflict }
+        do { try checkCurrency(of: message) }
+        catch LedgerError.currency {
+            try update(message.id, .review)
+            return
+        }
         // The first currency may have been selected while interpretation ran.
         if let currency = message.currency {
             for amount in entries.compactMap(\.amount) {
@@ -227,7 +226,8 @@ extension LedgerStore {
     }
 
     private func checkCurrency(of message: ChatMessage) throws {
-        guard let hint = ConversationParser.suggestedCurrency(message.input) else { return }
+        guard !ConversationParser.hasMixedCurrencies(message.input) else { throw LedgerError.currency }
+        guard let hint = message.input.currencyHint else { return }
         let expected = try message.currency ?? messages().currencyHint(for: pending())
         if let expected, expected != hint { throw LedgerError.currency }
     }
@@ -244,6 +244,11 @@ extension LedgerStore {
             var prices: [(String, AmountFormat)] = []
             for (position, item) in items.enumerated() {
                 switch item {
+                case .manualPending(let details):
+                    // A deliberate manual save has no parser/source byte ranges.
+                    let partID = UUID()
+                    try addPart(partID, position: position, item: details.item, draft: nil, evidence: nil, to: original)
+                    try writePendingDetails(details, for: partID)
                 case .unpriced(let entry):
                     guard entry.amount == nil, let index = available.firstIndex(of: entry)
                     else { throw LedgerError.conflict }
@@ -274,11 +279,33 @@ extension LedgerStore {
         if let draft, let currency = message.currency { try save(draft, currency: currency) }
     }
 
+    private func writePendingDetails(_ details: PendingItemDetails, for partID: UUID) throws {
+        try details.validate()
+        try database.execute("""
+            INSERT INTO pending_details(part_id,item,quantity,paid_day) VALUES(?,?,?,?)
+            ON CONFLICT(part_id) DO UPDATE SET item=excluded.item,quantity=excluded.quantity,paid_day=excluded.paid_day
+            """, [.id(partID), .text(details.item), details.quantity.map(SQLValue.text) ?? .null, .text(details.paidDay)])
+    }
+
+    func editPending(_ part: ChatPart, details: PendingItemDetails) throws -> LedgerSnapshot {
+        try database.transaction {
+            let original = try message(part.messageID)
+            guard original.state == .posted, part.needsPrice, original.parts.contains(part)
+            else { throw LedgerError.conflict }
+            try writePendingDetails(details, for: part.id)
+            return try readSnapshot()
+        }
+    }
+
     func answer(_ reply: PriceReply) throws -> LedgerSnapshot {
         try database.transaction {
             let original = try message(reply.messageID)
             guard original.state == .posted,
                   let part = original.parts.first(where: { $0.id == reply.partID }) else { throw LedgerError.conflict }
+            let details = reply.details ?? PendingItemDetails(item: reply.part.item, quantity: reply.part.quantity,
+                                                              paidDay: reply.part.paidDay ?? original.input.day)
+            let draft = PurchaseDraft(id: reply.id, item: details.item, amount: reply.amount,
+                                      format: reply.format, paidDay: details.paidDay, quantity: details.quantity)
             if !part.needsPrice {
                 let same = try database.rows("""
                     SELECT r.draft FROM chat_parts p JOIN receipts r ON r.operation_id=p.reply_id
@@ -286,9 +313,13 @@ extension LedgerStore {
                     """, [.id(part.id), .id(reply.id), .text(reply.amount), reply.numberMessage.map(SQLValue.id) ?? .null]) {
                     try JSONDecoder().decode(PurchaseDraft.self, from: Data($0.text(0).utf8))
                 }
-                guard same.first?.format == reply.format else { throw LedgerError.conflict }
+                guard same.first == draft else { throw LedgerError.conflict }
                 return try readSnapshot()
             }
+            guard part == reply.part else { throw LedgerError.conflict }
+            // A bound item keeps its original (possibly explicitly overridden)
+            // currency. An unbound item cannot silently join a conflicting queue.
+            if original.currency == nil { try checkCurrency(of: original) }
             if let numberID = reply.numberMessage {
                 let number = try message(numberID)
                 guard number.input.chatID == original.input.chatID, number.state == .number,
@@ -296,10 +327,9 @@ extension LedgerStore {
                 else { throw LedgerError.conflict }
                 try update(numberID, .linked)
             }
-            let draft = PurchaseDraft(id: reply.id, item: part.item, amount: reply.amount,
-                                      format: reply.format, paidDay: original.input.day, quantity: part.quantity)
             try draft.validate()
             try receive(id: draft.id, kind: "add", target: nil, draft: draft)
+            try database.execute("DELETE FROM pending_details WHERE part_id=?", [.id(part.id)])
             try database.execute("""
                 UPDATE chat_parts SET operation_id=?, reply_id=?, reply_text=?, number_message=?
                 WHERE id=? AND message_id=? AND operation_id IS NULL AND discarded=0
@@ -316,6 +346,7 @@ extension LedgerStore {
             guard let current = original.parts.first(where: { $0.id == part.id }),
                   current.needsPrice || current.discarded else { throw LedgerError.conflict }
             if !current.discarded {
+                try database.execute("DELETE FROM pending_details WHERE part_id=?", [.id(part.id)])
                 try database.execute("UPDATE chat_parts SET discarded=1 WHERE id=?", [.id(part.id)])
             }
             return try readSnapshot()
@@ -357,9 +388,12 @@ extension LedgerStore {
         let key: [SQLValue] = [id.map(SQLValue.id) ?? .null]
         var parts: [UUID: [ChatPart]] = [:]
         _ = try database.rows("""
-            SELECT p.id,p.message_id,p.item,p.evidence,coalesce(p.operation_id,''),
-                   coalesce(p.reply_text,''),p.discarded,json_extract(r.draft,'$.quantity')
+            SELECT p.id,p.message_id,coalesce(d.item,json_extract(r.draft,'$.item'),p.item),
+                   p.evidence,coalesce(p.operation_id,''),coalesce(p.reply_text,''),p.discarded,
+                   CASE WHEN d.part_id IS NULL THEN json_extract(r.draft,'$.quantity') ELSE d.quantity END,
+                   d.paid_day
             FROM chat_parts p LEFT JOIN receipts r ON r.operation_id=p.operation_id
+            LEFT JOIN pending_details d ON d.part_id=p.id
             WHERE ?1 IS NULL OR p.message_id=?1 ORDER BY p.message_id,p.position
             """, key) { row in
             let parent = try row.id(1)
@@ -367,11 +401,17 @@ extension LedgerStore {
             let reply = try row.text(5)
             // A manual correction has no interpreted evidence. It still owns
             // an immutable add receipt, even after edits or a currency repair.
-            let quantity = try row.optionalText(7) ?? evidence?.quantity
-            let part = try ChatPart(id: row.id(0), messageID: parent, item: row.text(2),
+            let item = try row.text(2)
+            let day = try row.optionalText(8)
+            let operation = try row.text(4)
+            // A nil quantity on a correction intentionally clears the old value.
+            let quantity = try day == nil && operation.isEmpty ? evidence?.quantity : row.optionalText(7)
+            if let day { try PendingItemDetails(item: item, quantity: quantity, paidDay: day).validate() }
+            let part = try ChatPart(id: row.id(0), messageID: parent, item: item,
                                     evidence: evidence,
-                                    operationID: row.text(4).isEmpty ? nil : row.id(4),
-                                    replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1, quantity: quantity)
+                                    operationID: operation.isEmpty ? nil : row.id(4),
+                                    replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1,
+                                    quantity: quantity, paidDay: day)
             parts[parent, default: []].append(part)
         }
         return try database.rows("""

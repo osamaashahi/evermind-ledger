@@ -12,13 +12,13 @@ The app bundles its illustrations and typefaces. Journal headings and amounts us
 
 **Settings → Privacy → Require Face ID** starts off. Enabling it requires a successful Face ID match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device and does not protect exported files.
 
-On a Face ID iPhone, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. Save edits before switching apps because locking closes the open journal and its unsaved forms.
+On a Face ID iPhone, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. During an ordinary app switch, drafts, forms and an unfinished backup stay in memory behind authentication. Try switching to a password manager and back, then verify that the key matches the same export. A device lock that removes data protection access, a terminated process or a relaunch clears unsaved work. The erase confirmation must never survive a trip to the background.
 
 ## Regional defaults
 
-The first priced save uses the iPhone region’s currency when available. A typed currency code, a previous unfinished currency choice or an incompatible amount still opens the currency picker. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.
+Before the first save, **Settings → Default currency** shows the iPhone region’s currency when available. Use **Choose currency** to override it. A first entry with an explicit code requires a choice. A conflicting currency leaves the input editable. To switch later, use **Settings → Change currency**. A region change never converts past payments or replaces the journal currency.
 
-Date and time labels follow device preferences. “This week” and “last week” follow the calendar’s first weekday. The strip always shows seven consecutive days. Try Sunday and Monday as week starts and compare results with “last 7 days”.
+Date and time labels follow device preferences. “This week” and “last week” follow the calendar’s first weekday. The strip always shows seven consecutive days. Try Saturday, Sunday and Monday as week starts and compare results with “last 7 days”. Weekend queries use the regional weekend.
 
 Quantity examples follow the measurement setting. Try **1 lb** and **16 oz** for the same item at the same total. They should show the same price per pound. Metric quantities stay metric. A bare count still means pieces.
 
@@ -26,16 +26,23 @@ Quantity examples follow the measurement setting. Try **1 lb** and **16 oz** for
 
 On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream receipt and two green pockets. The Xcode project, scheme, QA bundle identifier and storage keys keep their original names so an update can open existing test journals.
 
-Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
+Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select the same Personal Team for both **Evermind** and **SumriseWidget** under Signing & Capabilities. Keep the existing app bundle identifier to upgrade in place. The widget identifier must be the app identifier followed by .widget. Choose **Product → Test** for the iOS test targets.
 
 **Use fictional expenses.** This development build uses a local QA database excluded from device backups. Deleting an expense also erases its history. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
 
-Before installing over an earlier build, export an encrypted backup if you might want to downgrade. In the previous build this is under **Currency and settings → Journal data**. This update reads old backups and upgrades the local journal to schema 7 on launch. Older builds cannot open the upgraded journal.
+Before installing over an earlier build, export an encrypted backup if you might want to downgrade. Use **Settings → Journal data**. This update reads old backups and upgrades the local journal to schema 8 on launch. Older builds cannot open the upgraded journal.
+
+## Home Screen widget
+
+Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with Face ID enabled. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
 
 ## Test everyday tasks
 
 - With a currency set, enter “6 oranges for 170”. Expect one expense for 170 with quantity 6 pcs. A whole number like 6 in a Quantity field also means pieces. Use a unit for measurements like 1.5 kg.
-- Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, type “Item ?” or tap **+** and leave the amount blank.
+- Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, confirm **Save as pending** in the details sheet or tap **+** and leave the amount blank.
+- Try “Milk 2 L 410” and “2 L milk 410”. Both should give 410 for 2 L. Try “Milk x 2”, “Coffee March 2026” and “Ali sent 500”. None should add spending without confirmation.
+- Start a known item name in the composer or form. Suggestions fill names only. Move an expense to a different date and use **View day**. Leave a receipt hidden under the keyboard for ten seconds and check that Undo expires (allow twenty seconds with VoiceOver).
+- Create two milk items without prices, one 1 L and one 2 L. Send a number, select the 2 L row and cancel. Verify the number remains in the composer. Select the row again, expand its details and correct the date, name or quantity. Saving should affect only that item.
 - Paste a list with a purchase on each line. Check the saved and pending counts. Use **Pending** to add missing amounts. With currency set and several unpriced items, **Save & next** advances to another item. **Save price** closes the sheet.
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
@@ -55,7 +62,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 
 ## Standalone lookups
 
-Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. The journal has no history of new questions. Older conversations remain in the data for compatibility.
+Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. **Edit question** returns the exact text in Ask mode. Tap the **Ask ×** control to leave Ask. A shelf offer typed in Ask shows only a comparison. The regular composer also offers a deliberate save. The journal has no history of new questions. Older conversations remain in the data for compatibility.
 
 Use the Daybook input bar for purchases. A fully parsed list saves in one action with the journal currency or the regional default. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
 

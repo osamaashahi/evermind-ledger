@@ -551,6 +551,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
         XCTAssertTrue(app.buttons["dayPurchase-bread"].exists)
         ask("How much did I pay for milk last time?")
+        checkTotal("USD 410.00", id: "answerPaid")
         checkTotal("USD 205.00 / L", id: "answerUnitPrice")
         capture("20 Last price per litre")
         tap(app.buttons["answerCompare"])
@@ -829,6 +830,49 @@ final class PurchaseFlowTests: XCTestCase {
         }
         tap(app.buttons["Close"])
         checkTotal("USD 10.00")
+    }
+
+    func testWidgetDestinationsOnlyNavigate() {
+        start()
+        checkTotal("0")
+        app.open(URL(string: "sumrise://new")!)
+        XCTAssertTrue(app.textFields["itemInput"].waitForExistence(timeout: 20))
+        tap(app.buttons["Close"])
+        app.open(URL(string: "sumrise://today")!)
+        XCTAssertTrue(app.buttons["chooseItems"].waitForExistence(timeout: 20))
+        tap(app.buttons["Done"])
+        app.open(URL(string: "sumrise://ask")!)
+        post("Tea 150", expecting: "Ask about spending", focused: true)
+        XCTAssertTrue(app.buttons["editQuestion"].waitForExistence(timeout: 20))
+        tap(app.buttons["Close"])
+        checkTotal("0")
+    }
+
+    func testPriceDraftAndReadOnlyCorrection() {
+        start()
+        post("Tea 25, Milk, Bread 150", expecting: "Save")
+        checkTotal("USD 175.00")
+        post("170", expecting: "Choose an expense")
+        let choice = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Milk ·'")).firstMatch
+        tap(choice)
+        let price = app.textFields["priceInput"]
+        XCTAssertTrue(price.waitForExistence(timeout: 20))
+        checkField(price, value: "170")
+        tap(app.buttons["Cancel"])
+        let composer = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        checkField(composer, value: "170")
+        tap(app.buttons["saveTyped"])
+        tap(choice)
+        tap(app.buttons["savePrice"])
+        checkTotal("USD 345.00")
+        ask("Tea 150")
+        tap(app.buttons["editQuestion"])
+        checkField(composer, value: "Tea 150")
+        XCTAssertTrue(app.buttons["exitAsk"].waitForExistence(timeout: 15))
+        capture("Pending price and read-only correction")
+        tap(app.buttons["saveTyped"])
+        tap(app.buttons["Close"])
+        checkTotal("USD 345.00")
     }
 
     func testStandaloneNumberRequiresAnExplicitTarget() {

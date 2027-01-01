@@ -18,14 +18,23 @@ enum JournalFileError: LocalizedError {
 /// order, triggers and constraints always come from the local application.
 struct JournalArchive: Codable, Sendable {
     static let maximumSize = 32 * 1024 * 1024
-    // v7 only changes validation triggers, so v6 rows restore unchanged.
-    static let schema: Int64 = 7
-    static let tables = ["ledger_identity", "currency", "default_currency", "chats",
+    static let schema: Int64 = 8
+    static let legacyTables = ["ledger_identity", "currency", "default_currency", "chats",
                          "chat_selection", "receipts", "discarded", "chat_messages",
                          "chat_parts", "revisions", "lines", "confirmed_labels"]
+    static let tables = legacyTables + ["pending_details"]
 
     let version: Int64
     let rows: [String: [[SQLValue]]]
+}
+
+struct BackupSummary: Equatable, Sendable {
+    let expenses: Int
+    let pending: Int
+}
+
+enum RestoreEligibility: Equatable, Sendable {
+    case empty, currencyOnly, history
 }
 
 extension LedgerStore {
@@ -51,14 +60,20 @@ extension LedgerStore {
         }
     }
 
-    // Check persisted history too. A journal containing only dismissed or
-    // undone entries can look empty while still holding valuable evidence.
-    private func requireEmptyJournal() throws {
-        guard try database.integer("""
-            SELECT (SELECT count(*) FROM receipts) + (SELECT count(*) FROM chat_messages)
-                + (SELECT count(*) FROM currency) + (SELECT count(*) FROM confirmed_labels)
-                + (SELECT count(*) FROM chats WHERE title IS NOT NULL OR id != '\(LedgerChat.originalID.uuidString)')
-            """) == 0 else { throw JournalFileError.notEmpty }
+    // Use the same test for the UI hint and the final transactional guard.
+    // A journal can look empty while keeping a currency or older receipts.
+    func restoreEligibility() throws -> RestoreEligibility {
+        let state = try database.integer("""
+            SELECT CASE WHEN EXISTS(SELECT 1 FROM receipts)
+                OR EXISTS(SELECT 1 FROM chat_messages) OR EXISTS(SELECT 1 FROM confirmed_labels)
+                OR EXISTS(SELECT 1 FROM chats WHERE title IS NOT NULL OR id != '\(LedgerChat.originalID.uuidString)')
+                THEN 2 WHEN EXISTS(SELECT 1 FROM currency) THEN 1 ELSE 0 END
+            """)
+        switch state {
+        case 0: return .empty
+        case 1: return .currencyOnly
+        default: return .history
+        }
     }
 
     /// Only the explicitly named local guards are suspended and only inside
@@ -78,10 +93,11 @@ extension LedgerStore {
     func restoreArchive(_ data: Data) throws -> LedgerSnapshot {
         guard data.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
         guard let file = try? JSONDecoder().decode(JournalArchive.self, from: data),
-              (6...JournalArchive.schema).contains(file.version), Set(file.rows.keys) == Set(JournalArchive.tables)
+              (6...JournalArchive.schema).contains(file.version),
+              Set(file.rows.keys) == Set(file.version < 8 ? JournalArchive.legacyTables : JournalArchive.tables)
         else { throw JournalFileError.invalid }
         return try database.transaction {
-            try requireEmptyJournal()
+            guard try restoreEligibility() == .empty else { throw JournalFileError.notEmpty }
             try database.script("PRAGMA defer_foreign_keys = ON")
             // Historical purchases can have a different currency than today's
             // default. Questions and their original answers are restored together.
@@ -213,6 +229,7 @@ extension LedgerStore {
                     }
                     guard !selected.isEmpty else { continue }
                     names.formUnion(selected.map { ItemName.key($0.item) })
+                    names.formUnion(selected.compactMap { $0.evidence.map { ItemName.key($0.item) } })
                     try eraseParts(selected, of: message, remainingDrafts: remainingDrafts)
                 }
                 try database.execute("""
@@ -228,6 +245,7 @@ extension LedgerStore {
                 // Preserve labels and unrelated answers owned by other entries.
                 let retained = Set(try database.strings("SELECT DISTINCT item_key FROM lines"))
                     .union(try database.strings("SELECT DISTINCT item FROM chat_parts").map(ItemName.key))
+                    .union(try database.strings("SELECT DISTINCT item FROM pending_details").map(ItemName.key))
                     .union(before.pending.filter { remainingDrafts.contains($0.id) }.map { ItemName.key($0.item) })
                 let forgotten = names.subtracting(retained)
                 for name in forgotten {
@@ -254,8 +272,8 @@ extension LedgerStore {
         if selected.count == message.parts.count {
             try database.execute("DELETE FROM chat_messages WHERE id=?", [.id(message.id)])
         } else {
-            let hasUnboundDraft = message.currency == nil && message.parts.contains {
-                $0.operationID.map(remainingDrafts.contains) == true
+            let hasUnboundDraft = message.currency == nil && message.parts.contains { part in
+                part.operationID.map(remainingDrafts.contains) == true || (part.needsPrice && !selected.contains(part))
             }
             let redacted = message.input.redacted(preserveCurrencyHint: hasUnboundDraft)
             try database.execute("""

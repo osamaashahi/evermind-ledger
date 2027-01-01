@@ -402,7 +402,7 @@ struct LedgerScreen: View {
             } else {
                 if let totals = matches.totals {
                     if !totals.isEmpty {
-                        Text("Spent on matching items").font(.caption).foregroundStyle(Color.journalBody)
+                        Text(matches.includesPartialMatches ? "Spent on matches, including partial names" : "Spent on matching items").font(.caption).foregroundStyle(Color.journalBody)
                         ForEach(totals.keys.sorted { $0.code < $1.code }, id: \.code) { currency in
                             Text(currency.code + " " + currency.formatted(totals[currency, default: 0]))
                                 .font(.journal(.headline)).monospacedDigit()

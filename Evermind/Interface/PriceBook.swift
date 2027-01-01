@@ -36,7 +36,7 @@ struct PriceBook: View {
             .accessibilityIdentifier("priceBookRecord")
             .disabled(ledger.isBusy || ledger.snapshot == nil)
             .padding(.top, 12)
-            Text("Only purchases with quantities appear here. Tap an item to see the prices you paid.")
+            Text("Prices are grouped by item, currency and compatible units. Add a quantity to include a purchase.")
                 .font(.footnote)
                 .foregroundStyle(Color.journalBody)
                 .padding(.top, 12)
@@ -262,6 +262,7 @@ struct PriceRecords: View {
 struct ComparePrice: View {
     let ledger: LedgerSession
     let purchase: Purchase
+    private let readOnly: Bool
     private let format: AmountFormat
     @State private var amount: String
     @State private var count: String
@@ -275,7 +276,8 @@ struct ComparePrice: View {
     @FocusState private var editing: EntryField?
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(ledger: LedgerSession, purchase: Purchase, offer: PurchaseDraft? = nil) {
+    init(ledger: LedgerSession, purchase: Purchase, offer: PurchaseDraft? = nil, readOnly: Bool = false) {
+        self.readOnly = readOnly
         self.ledger = ledger
         self.purchase = purchase
         let price = purchase.unitPrice
@@ -302,7 +304,7 @@ struct ComparePrice: View {
                 Text("A purchase with a price and quantity is needed to compare.")
                     .foregroundStyle(Color.journalBody)
             }
-            Button("Close without saving") { dismiss() }
+            Button(readOnly ? "Done" : "Close without saving") { dismiss() }
                 .foregroundStyle(Color.accentColor)
                 .font(.footnote.weight(.medium))
                 .underline()
@@ -408,7 +410,7 @@ struct ComparePrice: View {
         .padding(.vertical, 16)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("priceVerdict")
-        if canSave {
+        if canSave && !readOnly {
             Button {
                 editing = nil
                 guard let proposed else { return }
@@ -424,7 +426,7 @@ struct ComparePrice: View {
             .buttonStyle(LedgerButtonStyle())
             .disabled(ledger.isBusy || proposed?.difference(from: reference) == nil)
             .accessibilityIdentifier("savePriceOffer")
-        } else {
+        } else if !readOnly {
             Text("Only a current purchase in your default currency can be used to record a new price.")
                 .font(.footnote).foregroundStyle(Color.journalBody)
         }

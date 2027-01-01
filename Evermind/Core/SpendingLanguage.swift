@@ -139,7 +139,9 @@ enum SpendingLanguage {
         if keys.contains("compare") || keys.contains("compared") || keys.contains("difference") {
             return keys.firstIndex(where: { ["to", "with"].contains($0) }) ?? keys.firstIndex(of: "and")
         }
-        if keys.contains("more") || keys.contains("less") { return keys.firstIndex(of: "or") }
+        if !Set(keys).isDisjoint(with: ["more", "less", "higher", "lower"]) {
+            return keys.firstIndex(of: "or")
+        }
         return nil
     }
 
@@ -185,6 +187,7 @@ enum SpendingLanguage {
             guard let date = extractPeriod(&body, day: day, previous: previous, firstWeekday: firstWeekday) else { return nil }
             period = date.range
             allTime = date.allTime
+            guard normalizePaymentTerms(&body, known: known) else { return nil }
             keys = labelAwareKeys(body, known: known)
             let set = Set(keys)
             let phrase = " " + keys.joined(separator: " ") + " "
@@ -199,7 +202,7 @@ enum SpendingLanguage {
             guard let action = operation(keys, comparing: comparing) else { return nil }
             metric = action.value
             guard let selection = selection(body, keys: keys, previous: previous,
-                                            metric: action.value, comparing: comparing) else { return nil }
+                                            metric: action.value, comparing: comparing, known: known) else { return nil }
             items = selection.value
             let short = set.isDisjoint(with: subjects) && set.isDisjoint(with: ["did", "have", "my", "i", "all"])
             let detail = items == nil && (!set.isDisjoint(with: ["each", "individual", "one", "then"])
@@ -408,6 +411,66 @@ private extension SpendingLanguage {
         "limit", "filter", "narrow", "down", "break", "into", "toward", "towards", "put"
     ]
 
+    /// Normalize only complete payment expressions. In particular a place
+    /// is not a merchant filter. Accept "at the …" only when the entire
+    /// remaining phrase is a single confirmed purchase label.
+    static func normalizePaymentTerms(_ body: inout [String], known: Set<String>) -> Bool {
+        let keys = body.map { $0.lowercased() }
+        var result = [String]()
+        var index = 0
+        while index < keys.count {
+            let rest = keys[index...]
+            let word = keys[index]
+            if rest.starts(with: ["breakdown", "by"]), rest.count >= 3,
+               ["transaction", "purchase", "payment"].contains(keys[index + 2]) {
+                result += ["list", "transactions"]
+                index += 3
+                continue
+            }
+            if word == "at", !rest.starts(with: ["at", "all"]) {
+                let token = rest.dropFirst().first == "the" ? 2 : 1
+                let name = rest.dropFirst(token).joined(separator: " ")
+                guard !name.isEmpty, known.contains(name) else { return false }
+                result.append("for")
+            } else if word == "separate", let next = rest.dropFirst().first,
+                      ["charges", "transactions", "payments", "purchases"].contains(next) {
+                result.append("individual")
+            } else if ["charge", "charges"].contains(word),
+                      rest.dropFirst().first == "for" || result.last?.lowercased() == "individual" {
+                result.append("payments")
+            } else if word == "bill", index > 0, keys[index - 1] == "per",
+                      !Set(keys).isDisjoint(with: ["average", "mean", "avg"]) {
+                result.append("payment")
+            } else {
+                result.append(body[index])
+            }
+            index += 1
+        }
+        body = result
+        return true
+    }
+
+    /// Preserve the entire label if it exists. Only remove a generic
+    /// descriptor if doing so resolves to one actual label in this ledger.
+    static func resolvedName(_ words: [String], known: Set<String>) -> String? {
+        let name = words.joined(separator: " ")
+        func matches(_ candidate: String) -> Bool {
+            !known.isDisjoint(with: ItemName.spellings(candidate))
+        }
+        guard !matches(name), words.count > 1 else { return name }
+        var candidates = [String]()
+        if let last = words.last?.lowercased(),
+           ["charge", "charges", "ride", "rides", "order", "orders"].contains(last) {
+            candidates.append(words.dropLast().joined(separator: " "))
+        }
+        if words.first?.lowercased() == "order" {
+            candidates.append(words.dropFirst().joined(separator: " "))
+        }
+        guard !candidates.isEmpty else { return name }
+        let confirmed = candidates.filter(matches)
+        return confirmed.count == 1 ? confirmed[0] : nil
+    }
+
     /// Keep a label intact when words like "first" or "work" are part of
     /// the noun phrase. Never discard the target and default to all expenses.
     static func labelAwareKeys(_ words: [String], known: Set<String>) -> [String] {
@@ -436,7 +499,7 @@ private extension SpendingLanguage {
     }
 
     static func selection(_ body: [String], keys: [String], previous: SpendingQuery?,
-                          metric: Metric?, comparing: Bool) -> Items? {
+                          metric: Metric?, comparing: Bool, known: Set<String>) -> Items? {
         let phrase = " " + keys.joined(separator: " ") + " "
         let set = Set(keys)
         let exclude = !set.isDisjoint(with: ["drop", "exclude"]) || (set.contains("leave") && set.contains("out"))
@@ -500,11 +563,17 @@ private extension SpendingLanguage {
         var names = [String]()
         var label = [String]()
         var separated = false
-        func finish() {
-            if label.isEmpty { return }
-            names.append(label.joined(separator: " "))
+        func finish() -> Bool {
+            if label.isEmpty { return true }
+            if explicitLabel {
+                names.append(label.joined(separator: " "))
+            } else {
+                guard let name = resolvedName(label, known: known) else { return false }
+                names.append(name)
+            }
             label = []
             separated = false
+            return true
         }
         for (index, key) in keys.enumerated() {
             // A confirmed compound name such as "Disney Plus" was already
@@ -515,13 +584,13 @@ private extension SpendingLanguage {
                       !["plus", "and", ",", "or"].contains(keys[index + 1]) else { return nil }
             }
             if key == "and" || key == "," || key == "or" || key == "plus" {
-                finish()
+                guard finish() else { return nil }
                 separated = true
                 continue
             }
             if explicitLabel, let asIndex = keys.firstIndex(of: "as"), index <= asIndex { continue }
             if syntax(key, at: index) {
-                finish()
+                guard finish() else { return nil }
                 continue
             }
             // Unknown scope qualifiers must not turn into an all-items answer.
@@ -531,7 +600,7 @@ private extension SpendingLanguage {
             else { return nil }
             label.append(body[index])
         }
-        finish()
+        guard finish() else { return nil }
         if names.isEmpty, !comparing, set.isDisjoint(with: ["those", "that", "it", "everything", "anything", "average", "all"]),
            [" spend on ", " spent on ", " pay for ", " paid for "].contains(where: phrase.contains),
            !phrase.contains(" thing i paid for ") { return nil }

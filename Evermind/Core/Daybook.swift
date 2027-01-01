@@ -39,7 +39,8 @@ struct Daybook {
         var day: String {
             switch self {
             case .purchase(let p): return p.paidDay
-            case .missing(let message, _), .review(let message): return message.input.day
+            case .missing(let message, let part): return part.paidDay ?? message.input.day
+            case .review(let message): return message.input.day
             case .currency(let d): return d.paidDay
             }
         }
@@ -106,6 +107,7 @@ struct Daybook {
 
     struct Search {
         let days: [Day]
+        var includesPartialMatches = false
         var pending: Int { days.reduce(0) { $0 + $1.pending } }
         var totals: [LedgerCurrency: Int64]? {
             try? days.lazy.flatMap(\.entries).compactMap(\.purchase).subtotals()
@@ -160,7 +162,10 @@ struct Daybook {
             }
             return rows.isEmpty ? nil : Day(id: day.id, entries: rows)
         }
-        return Search(days: matches)
+        let partial = matches.contains { day in
+            day.entries.contains { !spellings.contains(ItemName.key($0.item)) }
+        }
+        return Search(days: matches, includesPartialMatches: partial)
     }
 
     /// Keep the seven most recent dates anchored to today when possible.

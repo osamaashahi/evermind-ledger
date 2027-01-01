@@ -86,6 +86,7 @@ final class LedgerSession {
         case journalDetails(ChatInput)
         case saveJournal(ChatInput, [ChatEntry])
         case price(PriceReply)
+        case editPending(ChatPart, PendingItemDetails)
         case confirmProposal(ExpenseProposal)
         case review(UUID, [ReviewedExpense])
         case discardChat(UUID)
@@ -135,12 +136,12 @@ final class LedgerSession {
         case .renameChat(let id, let title): next = try await store.renameChat(id, title: title)
         case .saveJournal(let input, let entries):
             next = try await store.saveJournalEntries(input, entries: entries)
-        case .journalDetails(let input):
-            next = try await store.send(input, suggest: suggestionModel != nil, standalone: true)
-        case .send(let input):
+        case .journalDetails(let input), .send(let input):
+            let standalone: Bool
+            if case .journalDetails = change { standalone = true } else { standalone = false }
             do {
-                next = try await store.send(input, evaluateInterpreter: evaluationInterpreter != nil,
-                                            suggest: suggestionModel != nil)
+                next = try await store.send(input, evaluateInterpreter: !standalone && evaluationInterpreter != nil,
+                                            suggest: suggestionModel != nil, standalone: standalone)
             } catch {
                 // A separate capture may already be durable. Make that receipt
                 // visible and keep its identity for Retry or Dismiss.
@@ -149,6 +150,7 @@ final class LedgerSession {
                 else { throw error }
                 next = held
             }
+        case .editPending(let part, let details): next = try await store.editPending(part, details: details)
         case .price(let reply): next = try await store.answer(reply)
         case .confirmProposal(let proposal): next = try await store.confirmProposal(proposal)
         case .review(let id, let items): next = try await store.review(id, items: items)
@@ -166,7 +168,9 @@ final class LedgerSession {
             next = try await store.addUnpriced(input, item: item, quantity: quantity)
         case .confirm(let currency, let prices, let hint):
             next = try await store.confirmCurrency(currency, prices: prices, overriding: hint)
-        case .setDefault(let currency): next = try await store.setDefaultCurrency(currency)
+        case .setDefault(let currency):
+            if snapshot?.currency == nil { next = try await store.chooseInitialCurrency(currency) }
+            else { next = try await store.setDefaultCurrency(currency) }
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
         }
         guard generation == token else { throw LedgerError.unavailable }
@@ -243,6 +247,10 @@ final class LedgerSession {
         }
     }
 
+    func restoreEligibility() async throws -> RestoreEligibility {
+        try await read { try await $0.restoreEligibility() }
+    }
+
     #if canImport(CryptoKit)
     func backup() async throws -> JournalBackup {
         try await read { try await $0.backup() }
@@ -277,7 +285,9 @@ final class LedgerSession {
         }
         guard generation == token else { throw LedgerError.unavailable }
         switch change {
-        case .erase, .restore: journalIdentity += 1
+        case .erase, .restore:
+            journalIdentity += 1
+            JournalBackupStatus.clear()
         case .erasePurchase, .eraseEntries, .eraseDraft, .eraseReview: break
         }
         invalidateJournal()

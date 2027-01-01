@@ -91,7 +91,7 @@ enum ExpenseSuggestion {
             label.removeFirst()
         }
         let quantity = DaybookLanguage.takeQuantity(from: &label, format: input.format)
-        guard let item = span(label, in: input.text), label.allSatisfy(ConversationParser.isLabelWord) else { return nil }
+        guard let item = span(label, in: input.text), label.allSatisfy(ConversationParser.isPurchaseWord) else { return nil }
         let amount = span(price, in: input.text)
         if let amount {
             do {

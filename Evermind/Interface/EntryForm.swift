@@ -140,6 +140,7 @@ struct LedgerFieldLabel: View {
 struct DaybookExpenseSheet: View {
     let ledger: LedgerSession
     let purchase: Purchase?
+    @State private var suggestions: JournalSuggestions?
     @State private var input: EntryFields
     @State private var saving = false
     @State private var failure: String?
@@ -199,11 +200,20 @@ struct DaybookExpenseSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
+                if focus == .item, let choices = suggestions?.matches(input.item), !choices.isEmpty {
+                    JournalSuggestionsBar(matches: choices) { name in
+                        input.item = name
+                        focus = .amount
+                    }
+                }
                 Spacer()
                 Button("Done") { focus = nil }.accessibilityIdentifier("finishTyping")
             }
         }
         .foregroundStyle(Color.daybookInk)
+        .onChange(of: ledger.version, initial: true) { _, _ in
+            suggestions = ledger.snapshot.map(JournalSuggestions.init)
+        }
         .disabled(ledger.isBusy || saving)
         .interactiveDismissDisabled(saving || ledger.isBusy)
         .presentationCornerRadius(25)

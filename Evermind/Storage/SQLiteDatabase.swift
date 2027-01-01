@@ -65,19 +65,35 @@ struct SQLRow {
 final class SQLiteDatabase {
     private var handle: OpaquePointer?
 
-    private init(_ url: URL) throws {
+    private convenience init(_ url: URL) throws {
         var flags = SQLITE_OPEN_READWRITE
         #if os(iOS) && !targetEnvironment(simulator)
         flags |= SQLITE_OPEN_FILEPROTECTION_COMPLETE
         #endif
+        try self.init(path: url.path, flags: flags)
+    }
+
+    private init(path: String, flags: Int32) throws {
         var db: OpaquePointer?
-        let result = sqlite3_open_v2(url.path, &db, flags, nil)
+        let result = sqlite3_open_v2(path, &db, flags, nil)
         guard result == SQLITE_OK, let db else {
             sqlite3_close_v2(db)
             throw LedgerError.storage(result)
         }
         handle = db
         sqlite3_busy_timeout(db, 2_000)
+    }
+
+    /// Exercise the real schema, constraints and migrations without opening
+    /// the live journal or creating a plaintext file during verification.
+    static func verificationDatabase() throws -> SQLiteDatabase {
+        let db = try SQLiteDatabase(path: ":memory:", flags: SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_MEMORY)
+        try db.script("PRAGMA temp_store=MEMORY; PRAGMA foreign_keys=ON; PRAGMA recursive_triggers=ON;")
+        guard try db.integer("PRAGMA foreign_keys") == 1, try db.integer("PRAGMA temp_store") == 2
+        else { throw LedgerError.unavailable }
+        try db.transaction { try db.script(LedgerSchema.v1) }
+        try LedgerSchema.upgrade(db, migrations: LedgerSchema.migrations)
+        return db
     }
 
     deinit { close() }

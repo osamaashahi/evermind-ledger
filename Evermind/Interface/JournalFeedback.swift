@@ -3,6 +3,7 @@ import SwiftUI
 /// Feedback is confined to the current journal and never replaces the input.
 struct JournalFeedback: View {
     let receipt: JournalReceipt
+    let viewDay: (() -> Void)?
     let undo: (LedgerSession.JournalChange) -> Void
 
     var body: some View {
@@ -12,6 +13,12 @@ struct JournalFeedback: View {
                 .lineLimit(2).monospacedDigit()
                 .accessibilityIdentifier("journalFeedback")
             Spacer(minLength: 0)
+            if let viewDay {
+                Button("View day", action: viewDay)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("viewReceiptDay")
+            }
             if let action = receipt.undo {
                 Button("Undo") { undo(action) }
                     .font(.subheadline.weight(.semibold))

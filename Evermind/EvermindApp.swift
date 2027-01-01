@@ -8,6 +8,7 @@ struct EvermindApp: App {
     @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     @Environment(\.scenePhase) private var phase
     @State private var lock = JournalLock(authenticator: DeviceAuthentication())
+    @State private var shortcut: JournalShortcut?
     private static let model = V13Runtime()
     @State private var ledger = LedgerSession(suggestionModel: EvermindApp.model, timeout: .seconds(30),
                                               regionalCurrency: { LedgerCurrency.suggested })
@@ -15,11 +16,14 @@ struct EvermindApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if lock.locked {
+                if lock.locked && ledger.snapshot == nil {
                     LockedJournal()
                 } else {
-                    JournalScreen(ledger: ledger)
+                    JournalScreen(ledger: ledger, shortcut: $shortcut)
                         .id(ledger.journalIdentity)
+                        .background(JournalShield(lock: lock, covered: lock.locked, scheme: appearance.scheme))
+                        .allowsHitTesting(!lock.locked)
+                        .accessibilityHidden(lock.locked)
                         .task {
                             if !lock.locked && UIApplication.shared.isProtectedDataAvailable {
                                 await ledger.load()
@@ -27,14 +31,18 @@ struct EvermindApp: App {
                         }
                 }
             }
+            .onOpenURL { url in
+                if let intent = JournalShortcut(url: url) { shortcut = intent }
+            }
             .environment(lock)
             .preferredColorScheme(appearance.scheme)
             .tint(.accentColor)
             .modifier(PrivacyCover())
             .onChange(of: phase, initial: true) { _, phase in
                 if phase == .background {
+                    // Keep drafts and in-progress exports in memory behind the
+                    // shield. Actual loss of file protection still purges them.
                     lock.endSession()
-                    if lock.locked { ledger.lock() }
                 } else if phase == .active && UIApplication.shared.isProtectedDataAvailable {
                     lock.becameActive()
                 }
@@ -53,7 +61,7 @@ struct EvermindApp: App {
                 for: UIApplication.protectedDataDidBecomeAvailableNotification
             )) { _ in
                 if phase == .active { lock.becameActive() }
-                if !lock.locked { Task { await ledger.load() } }
+                Task { if !lock.locked { await ledger.load() } }
             }
         }
     }

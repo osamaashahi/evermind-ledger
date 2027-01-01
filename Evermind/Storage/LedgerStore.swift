@@ -24,6 +24,16 @@ actor LedgerStore {
         database = try SQLiteDatabase.open(at: url)
     }
 
+    private init() throws {
+        database = try SQLiteDatabase.verificationDatabase()
+    }
+
+    static func verifyArchive(_ data: Data) async throws -> BackupSummary {
+        let scratch = try LedgerStore()
+        let snapshot = try await scratch.restoreArchive(data)
+        return BackupSummary(expenses: snapshot.purchases.count, pending: snapshot.pendingCount)
+    }
+
     func close() { database.close() }
 
     func snapshot() throws -> LedgerSnapshot {
@@ -68,7 +78,7 @@ actor LedgerStore {
                 try register(choice)
                 try database.insert("INSERT INTO default_currency(singleton, code) VALUES(1, ?)", [.text(choice.code)])
             }
-            try database.execute("UPDATE chat_messages SET bound_code=? WHERE bound_code IS NULL", [.text(choice.code)])
+            try bindFirstCurrency(choice, confirming: Set(drafts.map(\.id)))
             for draft in drafts {
                 guard let newPrice = prices[draft.id], newPrice != draft.amount else {
                     try save(draft, currency: choice)
@@ -85,6 +95,30 @@ actor LedgerStore {
             }
             return try readSnapshot()
         }
+    }
+
+    /// A deliberate first choice in Settings must never commit pending drafts.
+    func chooseInitialCurrency(_ choice: LedgerCurrency) throws -> LedgerSnapshot {
+        try database.transaction {
+            guard try currency() == nil, try pending().isEmpty else { throw LedgerError.conflict }
+            try register(choice)
+            try database.insert("INSERT INTO default_currency(singleton, code) VALUES(1, ?)", [.text(choice.code)])
+            try bindFirstCurrency(choice, confirming: [])
+            return try readSnapshot()
+        }
+    }
+
+    /// Choosing a first default does not override a different code on an
+    /// unrelated unpriced item. An explicit override covers its own whole list.
+    private func bindFirstCurrency(_ choice: LedgerCurrency, confirming drafts: Set<UUID>) throws {
+        for message in try messages() where message.currency == nil && message.state == .posted {
+            guard message.parts.contains(where: \.needsPrice),
+                  !message.parts.contains(where: { $0.operationID.map(drafts.contains) == true }),
+                  let hint = message.input.currencyHint, hint != choice else { continue }
+            try register(hint)
+            try database.execute("UPDATE chat_messages SET bound_code=? WHERE id=?", [.text(hint.code), .id(message.id)])
+        }
+        try database.execute("UPDATE chat_messages SET bound_code=? WHERE bound_code IS NULL", [.text(choice.code)])
     }
 
     /// Explicit preference changes apply only to future purchases. A pending

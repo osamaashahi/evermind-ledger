@@ -7,7 +7,7 @@ import XCTest
 final class StorageTests: XCTestCase {
     private let usd = LedgerCurrency(code: "USD", scale: 2)
     private let yen = LedgerCurrency(code: "JPY", scale: 0)
-    private let v8 = LedgerSchema.Migration(version: 8, sql: "CREATE INDEX test_v8 ON revisions(paid_day)")
+    private let v9 = LedgerSchema.Migration(version: 9, sql: "CREATE INDEX test_v9 ON revisions(paid_day)")
 
     private func temporaryStore() -> URL {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -379,7 +379,7 @@ final class StorageTests: XCTestCase {
         let before = try history(old)
         old.close()
         let migrated = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 7)
+        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 8)
         XCTAssertEqual(try history(migrated), before)
         let token = try migrated.strings("SELECT token FROM ledger_identity")
         XCTAssertEqual(token.first?.count, 32)
@@ -456,7 +456,7 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(try history(restored), before)
         restored.close()
         let retry = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 7)
+        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 8)
         XCTAssertEqual(try history(retry), before)
         retry.close()
     }
@@ -476,12 +476,15 @@ final class StorageTests: XCTestCase {
         let snapshot = try await upgraded.snapshot()
         let archive = try await upgraded.archive()
         let current = try JSONDecoder().decode(JournalArchive.self, from: archive)
-        XCTAssertEqual(current.version, 7)
-        // The two formats have identical row layouts before a restoration.
-        let v6 = try JSONEncoder().encode(JournalArchive(version: 6, rows: current.rows))
-        let copy = try LedgerStore(url: temporaryStore())
-        let recovered = try await copy.restoreArchive(v6)
-        XCTAssertEqual(recovered, snapshot)
+        XCTAssertEqual(current.version, 8)
+        var legacyRows = current.rows
+        legacyRows.removeValue(forKey: "pending_details")
+        for version in Int64(6)...7 {
+            let legacy = try JSONEncoder().encode(JournalArchive(version: version, rows: legacyRows))
+            let copy = try LedgerStore(url: temporaryStore())
+            let recovered = try await copy.restoreArchive(legacy)
+            XCTAssertEqual(recovered, snapshot)
+        }
     }
 
     func testSyntheticNextUpgradeRollsBackAndRunsOnlyOnce() async throws {
@@ -489,7 +492,7 @@ final class StorageTests: XCTestCase {
         let original = try SQLiteDatabase.open(at: file)
         let before = try history(original)
         original.close()
-        let migrations = LedgerSchema.migrations + [v8]
+        let migrations = LedgerSchema.migrations + [v9]
         var injected = false
         XCTAssertThrowsError(try SQLiteDatabase.open(at: file, migrations: migrations, beforeCommit: {
             injected = true
@@ -497,14 +500,14 @@ final class StorageTests: XCTestCase {
         }))
         XCTAssertTrue(injected)
         let restored = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 7)
-        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v8'"), 0)
+        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 8)
+        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v9'"), 0)
         XCTAssertEqual(try history(restored), before)
         restored.close()
         for _ in 0..<2 {
             let upgraded = try SQLiteDatabase.open(at: file, migrations: migrations)
-            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 8)
-            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v8'"), 1)
+            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 9)
+            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v9'"), 1)
             XCTAssertEqual(try history(upgraded), before)
             upgraded.close()
         }

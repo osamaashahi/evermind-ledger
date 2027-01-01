@@ -306,8 +306,10 @@ extension LedgerStore {
             work.drafts.append(draft)
         }
         _ = try database.rows("""
-            SELECT p.item, json_extract(m.input,'$.day'), json_extract(p.evidence,'$.quantity')
+            SELECT coalesce(d.item,p.item), coalesce(d.paid_day,json_extract(m.input,'$.day')),
+                   CASE WHEN d.part_id IS NULL THEN json_extract(p.evidence,'$.quantity') ELSE d.quantity END
             FROM chat_parts p JOIN chat_messages m ON m.id=p.message_id
+            LEFT JOIN pending_details d ON d.part_id=p.id
             WHERE p.operation_id IS NULL AND p.discarded=0 ORDER BY m.rowid,p.position
             """) { row in
             let name = try row.text(0)

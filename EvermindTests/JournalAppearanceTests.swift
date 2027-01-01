@@ -5,6 +5,16 @@ import XCTest
 
 /// The hosted test target sees the app's compiled asset catalog and registered fonts.
 final class JournalAppearanceTests: XCTestCase {
+    func testWidgetIsEmbeddedWithArtworkAndNavigationScheme() throws {
+        let plugins = try XCTUnwrap(Bundle.main.builtInPlugInsURL)
+        let widget = try XCTUnwrap(Bundle(url: plugins.appendingPathComponent("SumriseWidget.appex")))
+        let config = try XCTUnwrap(widget.infoDictionary?["NSExtension"] as? [String: Any])
+        XCTAssertEqual(config["NSExtensionPointIdentifier"] as? String, "com.apple.widgetkit-extension")
+        XCTAssertNotNil(widget.url(forResource: "Assets", withExtension: "car"))
+        let urls = try XCTUnwrap(Bundle.main.infoDictionary?["CFBundleURLTypes"] as? [[String: Any]])
+        XCTAssertTrue(urls.contains { ($0["CFBundleURLSchemes"] as? [String])?.contains("sumrise") == true })
+    }
+
     @MainActor
     func testJournalFacesAreRegistered() {
         for name in ["EBGaramond-Medium", "EBGaramond-MediumItalic",

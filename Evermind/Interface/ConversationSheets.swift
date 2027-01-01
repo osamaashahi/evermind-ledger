@@ -19,6 +19,7 @@ struct PendingPriceFlow: View {
         let current = selection ?? Target(message: message, part: part)
         PriceSheet(ledger: ledger, message: current.message, part: current.part, number: number,
                    advance: advance(after: current))
+            .id(current.part.id)
     }
 
     private func advance(after current: Target) -> (() -> Void)? {
@@ -40,55 +41,60 @@ private struct PriceSheet: View {
     let message: ChatMessage
     let part: ChatPart
     let number: ChatInput?
-    @State private var amount = ""
-    @State private var format = AmountFormat()
-    @State private var operation = UUID()
-    @FocusState private var typing: Bool
-
     let advance: (() -> Void)?
+    @State private var entry: ReviewEntry
+    @State private var operation = UUID()
+    @FocusState private var focus: EntryField?
+
+    init(ledger: LedgerSession, message: ChatMessage, part: ChatPart, number: ChatInput?, advance: (() -> Void)?) {
+        self.ledger = ledger
+        self.message = message
+        self.part = part
+        self.number = number
+        self.advance = advance
+        _entry = State(initialValue: ReviewEntry(day: part.paidDay ?? message.input.day, item: part.item,
+                                                amount: number?.text ?? "", quantity: localizedQuantity(part.quantity),
+                                                format: number?.format ?? AmountFormat()))
+    }
+
     private var currency: LedgerCurrency? { message.currency ?? ledger.entryCurrency(for: message.input) }
+    private var item: String { entry.item.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var changed: Bool {
+        item != part.item || entry.quantity != localizedQuantity(part.quantity)
+            || entry.day != (part.paidDay ?? message.input.day)
+    }
+    private var detailsOnly: Bool { changed && entry.amount.isEmpty && number == nil }
+    private var action: String {
+        if detailsOnly { return "Save changes" }
+        return currency == nil ? "Continue to currency" : "Save price"
+    }
 
     var body: some View {
-        ConversationForm(ledger: ledger, title: "Enter price", action: currency == nil
-                         ? "Continue to currency" : "Save price", identifier: "savePrice",
-                         finishTyping: { typing = false }, advance: saveAndAdvance, prepare: reply) {
+        ConversationForm(ledger: ledger, title: "Enter price", action: action, identifier: "savePrice",
+                         finishTyping: { focus = nil }, advance: detailsOnly ? nil : advance,
+                         canSave: !item.isEmpty && (!entry.amount.isEmpty || detailsOnly), prepare: reply) {
             Section {
-                Text(verbatim: message.input.text)
-                    .font(.journalItalic(.title3))
-                LabeledContent("Purchase date", value: dayLabel(message.input.day, today: ""))
-                if let quantity = part.quantity {
-                    LabeledContent("Quantity", value: localizedQuantity(quantity))
-                }
-            } header: {
-                Text("Original entry").ledgerSectionLabel()
-            }
-            .ledgerRows()
-            Section {
-                if let number {
-                    LabeledContent("Amount", value: number.text)
-                        .monospacedDigit().accessibilityIdentifier("priceInput")
-                } else {
-                    TextField("Amount", text: $amount, prompt: Text("Amount").foregroundColor(.journalMuted))
-                        .keyboardType(.decimalPad)
-                        .focused($typing)
-                        .accessibilityLabel("Price for \(part.item)")
-                        .accessibilityIdentifier("priceInput")
-                        .onChange(of: amount) { _, _ in operation = UUID() }
-                        .monospacedDigit()
-                        .ledgerInput(focused: typing)
-                }
+                TextField("Amount", text: $entry.amount, prompt: Text("Amount").foregroundColor(.journalMuted))
+                    .keyboardType(.decimalPad)
+                    .focused($focus, equals: .amount)
+                    .accessibilityLabel("Price for \(part.item)")
+                    .accessibilityIdentifier("priceInput")
+                    .monospacedDigit()
+                    .ledgerInput(focused: focus == .amount)
                 if let currency {
                     LabeledContent("Currency", value: currency.code)
-                    if let minor = try? replyFormat.minorUnits(replyAmount, currency: currency) {
+                    if let minor = try? entry.format.minorUnits(entry.amount, currency: currency) {
                         LabeledContent("To record", value: "\(currency.code) \(currency.formatted(minor))")
                             .font(.journal(.title3)).monospacedDigit()
                     }
                 }
             } header: {
-                Text("How much was \(part.item)?").textCase(nil).font(.journal(.title2))
+                Text("How much was \(item.isEmpty ? part.item : item)?").textCase(nil).font(.journal(.title2))
                     .foregroundStyle(Color.daybookInk)
             } footer: {
-                if currency == nil {
+                if detailsOnly {
+                    Text("This item will stay pending.").foregroundStyle(Color.journalBody)
+                } else if currency == nil {
                     Text("Choose your currency next. Nothing counts until you confirm it.")
                         .foregroundStyle(Color.journalBody)
                 } else if let currency = message.currency, currency != ledger.snapshot?.currency {
@@ -96,40 +102,65 @@ private struct PriceSheet: View {
                 }
             }
             .ledgerRows()
+            Section {
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 6) {
+                        LedgerFieldLabel(title: "Item")
+                        TextField("Item", text: $entry.item)
+                            .accessibilityIdentifier("pendingItem")
+                            .focused($focus, equals: .item)
+                            .submitLabel(.next)
+                            .onSubmit { focus = .quantity }
+                            .ledgerInput(focused: focus == .item)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        LedgerFieldLabel(title: "Quantity", optional: true)
+                        TextField("Quantity", text: $entry.quantity, prompt: Text("e.g. 6, \(LedgerQuantity.examples())"))
+                            .accessibilityIdentifier("pendingQuantity")
+                            .focused($focus, equals: .quantity)
+                            .ledgerInput(focused: focus == .quantity)
+                    }
+                    DatePicker("Purchase date", selection: Binding(
+                        get: { PurchaseDay.date(entry.day) ?? .now },
+                        set: { entry.day = PurchaseDay.key($0) }
+                    ), in: ...max(Date.now, PurchaseDay.date(part.paidDay ?? message.input.day) ?? .now),
+                               displayedComponents: .date)
+                    LabeledContent("Original entry") { Text(verbatim: message.input.text).font(.journalItalic(.body)) }
+                } label: {
+                    VStack(alignment: .leading) {
+                        Text("Edit details")
+                        Text([entry.quantity, dayLabel(entry.day, today: "")].filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.footnote).foregroundStyle(Color.journalBody)
+                    }
+                }
+                .accessibilityIdentifier("pendingDetails")
+            }
+            .ledgerRows()
         }
-        .task(id: part.id) {
+        .onChange(of: entry) { _, _ in operation = UUID() }
+        .task {
             guard number == nil else { return }
-            // Reuse the same field and let the form re-enable after a save.
             await Task.yield()
-            if !Task.isCancelled { typing = true }
+            if !Task.isCancelled { focus = .amount }
         }
     }
-
-    private var saveAndAdvance: (() -> Void)? {
-        guard let advance else { return nil }
-        return {
-            // Invoked only after the previous price has been committed.
-            amount = ""
-            format = AmountFormat()
-            operation = UUID()
-            advance()
-        }
-    }
-
-    // An explicitly selected number must stay attached to its original text
-    // and captured number format, even if the device settings have changed.
-    private var replyAmount: String { number?.text ?? amount }
-    private var replyFormat: AmountFormat { number?.format ?? format }
 
     private func reply() throws -> LedgerSession.Change {
         guard part.messageID == message.id, part.needsPrice else { throw LedgerError.conflict }
-        if let currency = message.currency {
-            _ = try replyFormat.minorUnits(replyAmount, currency: currency)
-        } else {
-            try replyFormat.validate(replyAmount)
+        var details: PendingItemDetails?
+        if changed {
+            let edit = PendingItemDetails(item: item, quantity: try canonicalQuantity(entry.quantity), paidDay: entry.day)
+            try edit.validate()
+            if detailsOnly { return .editPending(part, edit) }
+            details = edit
         }
-        return .price(PriceReply(id: operation, part: part, amount: replyAmount,
-                                 format: replyFormat))
+        if let currency = message.currency {
+            _ = try entry.format.minorUnits(entry.amount, currency: currency)
+        } else {
+            try entry.format.validate(entry.amount)
+        }
+        return .price(PriceReply(id: operation, part: part, amount: entry.amount,
+                                 format: entry.format, details: details))
     }
 }
 
@@ -162,7 +193,7 @@ struct MessageReviewSheet: View {
 
     var body: some View {
         ConversationForm(ledger: ledger, title: "Expense details", action: buttonTitle,
-                         identifier: "saveReview", finishTyping: { focus = nil }, canSave: missingField == nil, prepare: review) {
+                         identifier: "saveReview", finishTyping: { focus = nil }, canSave: canSave, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
@@ -178,10 +209,6 @@ struct MessageReviewSheet: View {
                     reviewFields($entry)
                     if let currency, let label = entry.rate(in: currency) {
                         Text(verbatim: label).font(.footnote).foregroundStyle(Color.accentColor)
-                    }
-                    if entry.canWait(on: message.input.day) {
-                        Text("Leave this price blank to add it later.")
-                            .font(.footnote).foregroundStyle(Color.journalPending)
                     }
                     if entry.format != AmountFormat(), let currency = message.currency,
                        let minor = try? entry.format.minorUnits(entry.amount, currency: currency) {
@@ -240,10 +267,9 @@ struct MessageReviewSheet: View {
         case .item(let id):
             return entries.first(where: { $0.id == id })?.amount.isEmpty == false
                 ? "What did you buy?" : "Enter the item and total only if you paid for it."
-        case .price(let id):
-            let name = entries.first(where: { $0.id == id })?.item ?? "this item"
-            return "How much did you pay for \(name)?"
-        default: return "Check the details before saving."
+        default:
+            return priced.count == entries.count ? "Check the details before saving."
+                : "Leave a price blank to add it later."
         }
     }
 
@@ -290,12 +316,17 @@ struct MessageReviewSheet: View {
     }
 
     private var priced: [ReviewEntry] {
-        entries.filter { !$0.canWait(on: message.input.day) }
+        entries.filter { !$0.amount.isEmpty }
+    }
+
+    private var canSave: Bool {
+        !entries.isEmpty && entries.allSatisfy { !$0.item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     }
 
     private var buttonTitle: String {
-        if priced.isEmpty { return "Add price later" }
+        if priced.isEmpty { return "Save as pending" }
         if currency == nil { return "Continue to currency" }
+        if priced.count < entries.count { return "Save \(priced.count) · \(entries.count - priced.count) pending" }
         return priced.count == 1 ? "Save expense" : "Save \(priced.count) expenses"
     }
 
@@ -312,6 +343,10 @@ struct MessageReviewSheet: View {
             if let source = entry.source, entry.canWait(on: message.input.day) {
                 return .unpriced(source)
             }
+            if entry.amount.isEmpty {
+                return .manualPending(PendingItemDetails(item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
+                                                        quantity: try canonicalQuantity(entry.quantity), paidDay: entry.day))
+            }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
                                       amount: entry.amount, format: entry.format, paidDay: entry.day,
                                       quantity: try canonicalQuantity(entry.quantity))
@@ -326,7 +361,7 @@ struct MessageReviewSheet: View {
     }
 }
 
-private struct ReviewEntry: Identifiable {
+private struct ReviewEntry: Identifiable, Equatable {
     let id = UUID()
     var source: ChatEntry? = nil
 
@@ -397,6 +432,7 @@ private struct ConversationForm<Fields: View>: View {
                         if let advance {
                             Button("Save & next") { submit(then: advance) }
                                 .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                                .disabled(!canSave)
                                 .accessibilityIdentifier("saveNextPrice")
                         }
                     }

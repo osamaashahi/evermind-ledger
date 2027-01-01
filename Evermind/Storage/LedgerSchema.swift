@@ -321,9 +321,21 @@ enum LedgerSchema {
         BEGIN SELECT RAISE(ABORT, 'changed restoration'); END;
         """
 
+    // Corrections to an open item must never rewrite the captured text,
+    // interpreted evidence or immutable receipts. Pricing consumes this row.
+    static let v8 = """
+        CREATE TABLE pending_details (
+            part_id TEXT PRIMARY KEY REFERENCES chat_parts(id) ON DELETE CASCADE,
+            item TEXT NOT NULL CHECK (length(trim(item)) > 0),
+            quantity TEXT,
+            paid_day TEXT NOT NULL CHECK (date(paid_day, '+0 days') IS paid_day)
+        ) STRICT;
+        """
+
     static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
                              Migration(version: 4, sql: v4), Migration(version: 5, sql: v5),
-                             Migration(version: 6, sql: v6), Migration(version: 7, sql: v7)]
+                             Migration(version: 6, sql: v6), Migration(version: 7, sql: v7),
+                             Migration(version: 8, sql: v8)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -400,6 +412,13 @@ enum LedgerSchema {
             guard try database.integer("""
                 SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name='validate_restored_line'
                 """) == 1 else { throw LedgerError.unsupported }
+        }
+        if version >= 8 {
+            try database.script("SELECT part_id,item,quantity,paid_day FROM pending_details LIMIT 0;")
+            guard try database.integer("""
+                SELECT count(*) FROM pending_details d JOIN chat_parts p ON p.id=d.part_id
+                WHERE p.operation_id IS NOT NULL OR p.discarded=1
+                """) == 0 else { throw LedgerError.damaged }
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

@@ -2,7 +2,7 @@ import SwiftUI
 
 enum ConversationSheet: Identifiable {
     case currency, about, spending, allSpending, manual, book, dates
-    case compare(Purchase, PurchaseDraft)
+    case compare(Purchase, PurchaseDraft, readOnly: Bool)
     case edit(Purchase)
     case price(ChatMessage, ChatPart, ChatInput?)
     case result(String, SpendingQuery)
@@ -15,7 +15,7 @@ enum ConversationSheet: Identifiable {
         case .allSpending: return "allSpending"
         case .dates: return "dates"
         case .result: return "result"
-        case .compare(_, let draft): return "compare-\(draft.id)"
+        case .compare(_, let draft, _): return "compare-\(draft.id)"
         case .currency: return "currency"
         case .about: return "about"
         case .spending: return "spending"
@@ -29,8 +29,9 @@ enum ConversationSheet: Identifiable {
 extension ChatMessage {
     /// Keep interrupted writes and currency conflicts on their recovery screens.
     func canEditDirectly(in snapshot: LedgerSnapshot) -> Bool {
-        guard state == .review || state == .processing, suggestionAttempt == nil else { return false }
-        guard let hint = ConversationParser.suggestedCurrency(input) else { return true }
+        guard state == .review || state == .processing, suggestionAttempt == nil,
+              !ConversationParser.hasMixedCurrencies(input) else { return false }
+        guard let hint = input.currencyHint else { return true }
         if let currency, currency != hint { return false }
         if let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint { return false }
         return true
@@ -69,7 +70,14 @@ struct PendingDetails: View {
                 }
             }
         case .processing, .review:
-            if let hint = ConversationParser.suggestedCurrency(message.input),
+            if ConversationParser.hasMixedCurrencies(message.input) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Check the currencies").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
+                    Text("Enter purchases in each currency separately. Nothing was added.")
+                        .foregroundStyle(Color.journalBody)
+                    actions { dismissButton }
+                }
+            } else if let hint = message.input.currencyHint,
                let currency = message.currency, currency != hint {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Check the currency").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
@@ -80,7 +88,7 @@ struct PendingDetails: View {
                         dismissButton
                     }
                 }
-            } else if let hint = ConversationParser.suggestedCurrency(message.input),
+            } else if let hint = message.input.currencyHint,
                let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Which currency did you use?").font(.journal(.title3)).foregroundStyle(Color.daybookInk)

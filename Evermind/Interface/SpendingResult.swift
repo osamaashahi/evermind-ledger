@@ -5,6 +5,7 @@ struct SpendingResult: View {
     let ledger: LedgerSession
     let query: SpendingQuery
     let question: String
+    let editQuestion: () -> Void
     @State private var result: Result<SpendingReport, Error>?
     @State private var comparing: Purchase?
     @State private var priceHistory: Purchase?
@@ -26,6 +27,7 @@ struct SpendingResult: View {
                     .font(.subheadline)
                     .foregroundStyle(Color.journalBody)
                     .fixedSize(horizontal: false, vertical: true)
+                editButton
             }
             .answerPaper()
             .accessibilityIdentifier("clarifySpending")
@@ -59,10 +61,11 @@ struct SpendingResult: View {
                 } else {
                     ProgressView("Opening answer…")
                         .controlSize(.small)
-                        .task { await load() }
+                        .task(id: ledger.version) { await load() }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .onChange(of: ledger.version) { result = nil }
             .sheet(item: $comparing) { reference in
                 ComparePrice(ledger: ledger, purchase: reference).presentationBackground(Color.conversation)
             }
@@ -80,8 +83,15 @@ struct SpendingResult: View {
             VStack(alignment: .leading, spacing: 8) {
                 questionTitle
                 Text("I couldn’t verify the items or dates in this question.")
+                editButton
             }.answerPaper()
         }
+    }
+
+    private var editButton: some View {
+        Button("Edit question", action: editQuestion)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("editQuestion")
     }
 
     @ViewBuilder private var questionTitle: some View {
@@ -132,15 +142,23 @@ struct SpendingResult: View {
     private func breakdown(_ report: SpendingReport) -> some View {
         if query.metric == .latest || query.metric == .unitPrice, let purchase = report.purchases.first,
            let rate = purchase.unitPrice, let quantity = purchase.quantity {
-            let value = Text(verbatim: rate.formatted(rate.minorPerUnit, compact: true)).font(.journal(.largeTitle))
+            if query.metric == .latest {
+                Text(verbatim: purchase.price)
+                    .font(.journal(.largeTitle)).monospacedDigit()
+                    .accessibilityIdentifier("answerPaid")
+                Text(verbatim: localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
+                    .font(.subheadline).foregroundStyle(Color.journalBody)
+            }
+            let value = Text(verbatim: rate.formatted(rate.minorPerUnit, compact: true))
+                .font(query.metric == .latest ? .subheadline : .journal(.largeTitle))
             let unit = Text(verbatim: "\(rate.currency.code) / \(rate.per)").font(.journalMeta(.subheadline))
                 .foregroundStyle(Color.journalBody)
             Text("\(value) \(unit)").monospacedDigit()
                 .accessibilityLabel(Text(verbatim: rate.label))
                 .accessibilityIdentifier("answerUnitPrice")
-            Text(verbatim: purchase.price + " for " + localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
-                .font(.subheadline).foregroundStyle(Color.journalBody)
             if query.metric == .unitPrice {
+                Text(verbatim: purchase.price + " for " + localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
+                .font(.subheadline).foregroundStyle(Color.journalBody)
                 if let prior = report.purchases.dropFirst().first, let old = prior.unitPrice,
                    let difference = rate.difference(from: old) {
                     let previous = dayLabel(prior.paidDay, today: "")

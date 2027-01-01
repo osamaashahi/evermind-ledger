@@ -1,16 +1,16 @@
 import Foundation
 
 enum DaybookLanguage {
-    /// A quantity must precede the label, have an explicit unit and be
+    /// A measured quantity must have an explicit unit and be
     /// consumed in full. Leave the original slices intact for byte evidence.
-    static func takeQuantity(from words: inout ArraySlice<Substring>, format: AmountFormat) -> String? {
+    static func takeQuantity(from words: inout ArraySlice<Substring>, format: AmountFormat, allowOf: Bool = true) -> String? {
         guard let first = words.first, first.first?.isNumber == true else { return nil }
         let count = first.last?.isLetter == true ? 1 : 2
         guard words.count >= count,
               let quantity = LedgerQuantity.parse(words.prefix(count).joined(separator: " "),
                                                   decimalSeparator: format.decimalSeparator) else { return nil }
         words.removeFirst(count)
-        if words.first?.lowercased() == "of" { words.removeFirst() }
+        if allowOf, words.first?.lowercased() == "of" { words.removeFirst() }
         return quantity.label
     }
 

@@ -7,7 +7,7 @@ final class QuestionDateTests: XCTestCase {
     private func check(_ phrases: [String], _ from: String, _ until: String, on captured: String? = nil,
                        file: StaticString = #filePath, line: UInt = #line) {
         for phrase in phrases {
-            XCTAssertEqual(QuestionDates.parse(phrase, day: captured ?? day),
+            XCTAssertEqual(QuestionDates.parse(phrase, day: captured ?? day, locale: Locale(identifier: "en_US")),
                            QuestionDates.Range(from: from, until: until), phrase, file: file, line: line)
         }
     }
@@ -41,6 +41,23 @@ final class QuestionDateTests: XCTestCase {
         }
         XCTAssertEqual(QuestionDates.parse("this Sunday", day: day, firstWeekday: 1)?.from, "2026-07-12")
         XCTAssertNil(QuestionDates.parse("this Sunday", day: day, firstWeekday: 2))
+    }
+
+    func testWeekendUsesRegionIndependentlyOfWeekStart() {
+        let fridaySaturday = Locale(identifier: "ar_SA")
+        for first in [1, 2, 7] {
+            let completed = QuestionDates.parse("last weekend", day: day, firstWeekday: first, locale: fridaySaturday)
+            XCTAssertEqual(completed, .init(from: "2026-07-10", until: "2026-07-12"))
+            let partial = QuestionDates.parse("this weekend", day: "2026-07-10", firstWeekday: first, locale: fridaySaturday)
+            XCTAssertEqual(partial, .init(from: "2026-07-10", until: "2026-07-11"))
+        }
+        XCTAssertNil(QuestionDates.parse("this weekend", day: "2026-07-12", locale: fridaySaturday))
+        XCTAssertEqual(QuestionDates.parse("last weekend", day: "2026-07-10", locale: fridaySaturday),
+                       .init(from: "2026-07-03", until: "2026-07-05"))
+        XCTAssertEqual(QuestionDates.parse("weekend", day: "2026-07-12", locale: fridaySaturday),
+                       .init(from: "2026-07-10", until: "2026-07-12"))
+        XCTAssertEqual(QuestionDates.parse("last weekend", day: day, locale: Locale(identifier: "fa_IR")),
+                       .init(from: "2026-07-10", until: "2026-07-11"))
     }
 
     func testWeeksStartOnMondayAndWeekendsAreSaturdaySunday() {
@@ -91,7 +108,7 @@ final class QuestionDateTests: XCTestCase {
                        "from 2026-02-01 to 2026-02-30", "today and last month", "last Friday and today",
                        "coffee yesterday", "last night", "24 hours ago", "this Friday", "this weekend",
                        "tomorrow", "2026-07-16", "July 16", "December", "2027", "next month"] {
-            XCTAssertNil(QuestionDates.parse(phrase, day: day), phrase)
+            XCTAssertNil(QuestionDates.parse(phrase, day: day, locale: Locale(identifier: "en_US")), phrase)
         }
         XCTAssertNil(QuestionDates.parse("yesterday", day: "2026-02-29"))
         XCTAssertNil(QuestionDates.parse("yesterday", day: "0001-01-01"))

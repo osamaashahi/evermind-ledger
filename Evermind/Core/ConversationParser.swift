@@ -110,8 +110,39 @@ enum ConversationParser {
         return entry
     }
 
-    /// A suffix such as "220 EUR" can inform the first picker. The user's
-    /// confirmation is still required, and a different saved code needs review.
+    // A conflict must remain visible even when the text or amount cannot
+    // be parsed. This evidence alone never authorizes posting a payment.
+    static func explicitCurrency(_ input: ChatInput) -> LedgerCurrency? {
+        let codes = currencies(in: input)
+        guard codes.count == 1, let code = codes.first else { return nil }
+        return input.currency?.code == code.code ? input.currency : code
+    }
+
+    static func hasMixedCurrencies(_ input: ChatInput) -> Bool {
+        currencies(in: input).count > 1
+    }
+
+    // Some currency codes double as names, units or ordinary words. Require
+    // uppercase for these so that "Bob 50" and "hair gel 5" keep their labels.
+    private static let ordinaryCodes: Set<String> = [
+        "all", "ang", "bam", "bob", "cop", "cup", "gel", "mad", "pen", "ron", "rub", "top", "try"
+    ]
+
+    private static func currencyCode(_ token: Substring) -> LedgerCurrency? {
+        guard let currency = LedgerCurrency.lookup(String(token)),
+              token == currency.code || !ordinaryCodes.contains(token.lowercased()) else { return nil }
+        return currency
+    }
+
+    private static func currencies(in input: ChatInput) -> Set<LedgerCurrency> {
+        // Separating letters from numbers also catches "EUR5", "5eur" and
+        // codes beside punctuation or a malformed price.
+        let tokens = input.text.split { !$0.isLetter }
+        return Set(tokens.compactMap(currencyCode))
+    }
+
+    /// A recognized, consistent code can inform the first picker. Only a
+    /// fully parsed list can supply a currency for storage.
     static func suggestedCurrency(_ input: ChatInput) -> LedgerCurrency? {
         // Hints must survive a relaunch even if the known names have changed.
         // Only journalRoute authorizes saving a list with bare item names.
@@ -172,6 +203,21 @@ enum ConversationParser {
     }
 
     private static func append(_ part: Substring, to list: inout ListInput, input: ChatInput, journal: Bool) -> Bool {
+        // Each side must have an independent total. "Milk and bread for 5"
+        // and "Milk 5 and bread" cannot assign that amount unambiguously.
+        var start = part.startIndex
+        if journal {
+            for word in part.split(whereSeparator: \.isWhitespace) where word.lowercased() == "and" {
+                guard appendItem(part[start..<word.startIndex], to: &list, input: input, journal: true),
+                      list.entries.last?.amount != nil else { return false }
+                start = word.endIndex
+            }
+        }
+        guard appendItem(part[start...], to: &list, input: input, journal: journal) else { return false }
+        return start == part.startIndex || list.entries.last?.amount != nil
+    }
+
+    private static func appendItem(_ part: Substring, to list: inout ListInput, input: ChatInput, journal: Bool) -> Bool {
         var text = trimmed(part)
         if journal, SpendingLanguage.isQuestion(String(text), following: false) { return false }
         var quantity: String?
@@ -196,37 +242,72 @@ enum ConversationParser {
             text = text[first.startIndex...]
         }
         let boundary = text.firstIndex(where: { $0.isNumber || $0 == "?" }) ?? text.endIndex
+        var item = trimmed(text[..<boundary])
+        var price = text[boundary...]
+        var code: LedgerCurrency?
         if boundary == text.endIndex {
             guard journal else { return false }
             list.bareItems.append(ItemName.key(String(text)))
-        } else if text[..<boundary].last?.isWhitespace != true {
-            return false
+        } else {
+            // Consume a currency prefix before interpreting "for". Keep
+            // original slices throughout so byte ranges still match the note.
+            if journal, let token = item.split(whereSeparator: \.isWhitespace).last,
+               let prefix = currencyCode(token) {
+                code = prefix
+                item = trimmed(item[..<token.startIndex])
+            } else if text[..<boundary].last?.isWhitespace != true {
+                return false
+            } else if journal, let token = item.split(whereSeparator: \.isWhitespace).first,
+                      let prefix = currencyCode(token) {
+                code = prefix
+                item = trimmed(item[token.endIndex...])
+            }
         }
-        var item = trimmed(text[..<boundary])
-        if quantity != nil, journal, let end = item.lastIndex(where: \.isWhitespace),
+        if journal, let end = item.lastIndex(where: \.isWhitespace),
            item[item.index(after: end)...].lowercased() == "for" {
-            guard boundary != text.endIndex, text[boundary].isNumber else { return false }
+            guard price.first?.isNumber == true else { return false }
             item = trimmed(item[..<end])
         } else if counted {
             return false
+        } else if journal, quantity == nil, price.first?.isNumber == true {
+            // "Milk 2L 410" or "Oranges 6 for 170". A bare second
+            // number without a unit or "for" is never a quantity.
+            var words = price.split(whereSeparator: \.isWhitespace)[...]
+            if let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format, allowOf: false) {
+                quantity = measure
+            } else if let count = words.first, count.allSatisfy(\.isNumber),
+                      words.dropFirst().first?.lowercased() == "for",
+                      let pieces = LedgerQuantity.entered(String(count), decimalSeparator: input.format.decimalSeparator) {
+                quantity = pieces.label
+                words.removeFirst()
+            }
+            if quantity != nil {
+                if words.first?.lowercased() == "for" { words.removeFirst() }
+                if let token = words.first, let prefix = currencyCode(token) {
+                    guard code == nil else { return false }
+                    code = prefix
+                    words.removeFirst()
+                }
+                guard let first = words.first, first.first?.isNumber == true else { return false }
+                price = price[first.startIndex...]
+            }
         }
         let words = item.split(whereSeparator: \.isWhitespace)
-        guard !words.isEmpty, words.allSatisfy(isLabelWord),
+        guard !words.isEmpty, words.allSatisfy(isPurchaseWord),
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return false }
 
-        var price = text[boundary...]
-        if let space = price.lastIndex(where: \.isWhitespace) {
-            let token = String(price[price.index(after: space)...])
-            if token == token.uppercased(), let code = LedgerCurrency.lookup(token) {
-                // The suffix names the currency. Retain its captured scale
-                // when the device now reports different decimal metadata.
-                let currency = input.currency ?? code
-                guard currency.code == code.code, (list.currency ?? currency) == currency else { return false }
-                list.currency = currency
-                price = trimmed(price[..<space])
-                guard price != "?" else { return false }
-            }
+        if price.count > 3, let suffix = currencyCode(price.suffix(3)) {
+            guard code == nil, journal || price.dropLast(3).last?.isWhitespace == true else { return false }
+            code = suffix
+            price = trimmed(price.dropLast(3))
+        }
+        if let code {
+            // Retain the captured scale if the device's metadata changes.
+            let currency = input.currency ?? code
+            guard currency.code == code.code, (list.currency ?? currency) == currency,
+                  price.first?.isNumber == true else { return false }
+            list.currency = currency
         }
         let pending = price.isEmpty || price == "?"
         if !pending {
@@ -269,6 +350,23 @@ enum ConversationParser {
         return isItemWord(word)
             && !ambiguous.contains(key) && !context.contains(key)
     }
+
+    /// Apply the same safety checks to shorthand, explicit purchase
+    /// sentences and model drafts. A known label cannot override them.
+    static func isPurchaseWord(_ word: Substring) -> Bool {
+        let key = word.lowercased()
+        return isLabelWord(word) && currencyCode(word) == nil
+            && !QuestionDates.namedDayOrMonth(key) && !uncertainPurchase.contains(key)
+    }
+
+    private static let uncertainPurchase: Set<String> = [
+        "day", "days", "week", "weeks", "month", "months", "year", "years", "ago", "since",
+        "sent", "send", "gave", "got", "paidback", "borrow", "lend", "loan", "repayment", "iou",
+        "debt", "advance", "reimburse", "savings", "saved", "save", "received", "gifted", "sold",
+        "expected", "expect", "maybe", "probably", "approx", "approximately", "roughly", "costs",
+        "qty", "quantity", "count", "x", "units", "pieces", "pcs", "plus", "minus",
+        "rs", "rupees", "rupee", "pounds", "pound", "dollar", "dollars", "euros", "euro", "yen"
+    ]
 
     // Additional context in a noun phrase can change the payer, time, price
     // basis or intent. Leave those messages intact for explicit editing.

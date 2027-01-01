@@ -45,7 +45,8 @@ enum QuestionDates {
 
     /// Input must be the entire date expression. Unrecognized or incomplete
     /// ranges never degrade to a single endpoint or a wider default.
-    static func parse(_ phrase: String, day: String, firstWeekday: Int = 2) -> Range? {
+    static func parse(_ phrase: String, day: String, firstWeekday: Int = 2,
+                      locale: Locale = .autoupdatingCurrent) -> Range? {
         guard phrase.utf8.count <= 160 else { return nil }
         var words = phrase.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
         if let head = words.first, ["on", "in", "over", "during", "for", "throughout"].contains(head) {
@@ -53,7 +54,7 @@ enum QuestionDates {
         }
         if words.first == "the" { words.removeFirst() }
         guard let first = words.first, canStart(first),
-              let reader = Reader(day: day, firstWeekday: firstWeekday) else { return nil }
+              let reader = Reader(day: day, firstWeekday: firstWeekday, locale: locale) else { return nil }
         return reader.resolve(words)
     }
 
@@ -83,9 +84,10 @@ enum QuestionDates {
         let tomorrow: Date
         let year: Int
 
-        init?(day: String, firstWeekday: Int) {
+        init?(day: String, firstWeekday: Int, locale: Locale) {
             guard (1...7).contains(firstWeekday) else { return nil }
             var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = locale
             calendar.timeZone = .gmt
             calendar.firstWeekday = firstWeekday
             guard let today = PurchaseDay.date(day, zone: .gmt),
@@ -197,8 +199,7 @@ enum QuestionDates {
                 return single(move(.day, distance))
             }
             if last == "weekend", words.count == 1 || (words.count == 2 && (prior || current)) {
-                let back = prior || (!current && index < 5) ? 7 : 0
-                return span(move(.day, 5 - index - back), move(.day, 7 - index - back))
+                return weekend(prior: prior, current: current)
             }
             if words.count == 3, words[2] == "ago", let count = quantity(first),
                count == 1 || words[1].hasSuffix("s") {
@@ -265,6 +266,26 @@ enum QuestionDates {
             if let m = months[words[0]], let d = dayNumber(words[1]) { return single(date(requestedYear, m, d)) }
             if let d = dayNumber(words[0]), let m = months[words[1]] { return single(date(requestedYear, m, d)) }
             return nil
+        }
+
+        // Resolve complete civil dates, independent of the user's first weekday.
+        // Check each day because some regions have a single weekend day.
+        private func weekend(prior: Bool, current: Bool) -> Range? {
+            func isWeekend(_ offset: Int) -> Bool {
+                guard let date = move(.day, offset) else { return false }
+                return calendar.isDateInWeekend(date)
+            }
+            let todayIsWeekend = isWeekend(0)
+            if current && !todayIsWeekend { return nil }
+            // "Last weekend" excludes an in-progress weekend. Bare "weekend"
+            // includes the current weekend through today, or the last completed one.
+            let skip = prior && todayIsWeekend ? 7 : 0
+            guard let back = (skip..<(skip + 7)).first(where: { isWeekend(-$0) }) else { return nil }
+            var start = -back
+            var end = start + 1
+            while end - start < 7 && isWeekend(start - 1) { start -= 1 }
+            while end - start < 7 && end <= 0 && isWeekend(end) { end += 1 }
+            return span(move(.day, start), move(.day, end))
         }
 
         private func date(_ year: Int, _ month: Int, _ day: Int) -> Date? {

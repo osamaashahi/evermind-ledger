@@ -11,7 +11,11 @@ enum ItemName {
     // Only explicitly verified English pairs are interchangeable. In
     // particular, stripping "s" indiscriminately would damage names like gas.
     private static let pairs = [
-        ["onion", "onions"], ["carrot", "carrots"], ["egg", "eggs"]
+        ["onion", "onions"], ["carrot", "carrots"], ["egg", "eggs"],
+        ["orange", "oranges"], ["banana", "bananas"], ["apple", "apples"],
+        ["lemon", "lemons"], ["lime", "limes"], ["tomato", "tomatoes"],
+        ["potato", "potatoes"], ["pear", "pears"], ["mango", "mangoes"],
+        ["cucumber", "cucumbers"], ["avocado", "avocados"]
     ]
 
     static func spellings(_ label: String) -> [String] {

@@ -24,6 +24,38 @@ extension LedgerSnapshot {
     }
 }
 
+/// Only metadata about the latest encrypted export on this device. A successful
+/// check of another file must never mark the latest export as verified.
+struct JournalBackupStatus: Codable, Equatable {
+    private static let key = "sumrise.lastEncryptedBackup"
+    private let fileID: Data
+    let exportedAt: Date
+    private(set) var verifiedAt: Date?
+
+    static func current(defaults: UserDefaults = .standard) -> Self? {
+        guard let bytes = defaults.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(Self.self, from: bytes)
+    }
+
+    static func recordExport(fileID: Data, defaults: UserDefaults = .standard) -> Self {
+        let status = Self(fileID: fileID, exportedAt: Date())
+        defaults.set(try? JSONEncoder().encode(status), forKey: key)
+        return status
+    }
+
+    @discardableResult
+    static func recordVerification(fileID: Data, defaults: UserDefaults = .standard) -> Bool {
+        guard var status = current(defaults: defaults), status.fileID == fileID else { return false }
+        status.verifiedAt = Date()
+        defaults.set(try? JSONEncoder().encode(status), forKey: key)
+        return true
+    }
+
+    static func clear(defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key)
+    }
+}
+
 #if canImport(CryptoKit)
 import CryptoKit
 
@@ -33,6 +65,11 @@ struct JournalBackup: Sendable {
     static let maximumFileSize = JournalArchive.maximumSize + header.count + 28
     let key: String
     let file: Data
+    let fileID: Data
+
+    static func identifier(for file: Data) -> Data {
+        Data(SHA256.hash(data: file))
+    }
 
     init(archive: Data) throws {
         guard archive.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
@@ -40,6 +77,7 @@ struct JournalBackup: Sendable {
         let box = try AES.GCM.seal(archive, using: secret, authenticating: Self.header)
         guard let bytes = box.combined else { throw JournalFileError.invalid }
         file = Self.header + bytes
+        fileID = Self.identifier(for: file)
         key = secret.withUnsafeBytes { Data($0).base64EncodedString() }
     }
 
