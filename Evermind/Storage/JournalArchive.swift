@@ -2,10 +2,11 @@
 import Foundation
 
 enum JournalFileError: LocalizedError {
-    case notEmpty, invalid, tooLarge, checkpoint
+    case notEmpty, invalid, tooLarge, checkpoint, mergeChanged
 
     var errorDescription: String? {
         switch self {
+        case .mergeChanged: return "The journal or backup changed. Refresh the merge preview before continuing."
         case .notEmpty: return "Restore requires an empty journal. Your current journal is unchanged."
         case .invalid: return "Check the backup file and recovery key. Use the key created with this file."
         case .tooLarge: return "This version supports backups up to 32 MB."
@@ -40,24 +41,31 @@ enum RestoreEligibility: Equatable, Sendable {
 extension LedgerStore {
     /// pragma_table_info omits the generated chat ID. Preserve insertion
     /// order for replies, pending drafts and payments recorded the same day.
-    private func columns(_ table: String) throws -> [String] {
+    func columns(_ table: String) throws -> [String] {
         try database.strings("SELECT name FROM pragma_table_info('\(table)') ORDER BY cid")
     }
 
     func archive() throws -> Data {
-        try database.transaction(write: false) {
-            let version = try LedgerSchema.validate(database, latest: JournalArchive.schema)
-            var rows = [String: [[SQLValue]]]()
-            for table in JournalArchive.tables {
-                let names = try columns(table).joined(separator: ",")
-                rows[table] = try database.rows("SELECT \(names) FROM \(table) ORDER BY rowid") {
-                    try $0.archiveValues()
-                }
+        try database.transaction(write: false) { try archiveInTransaction() }
+    }
+
+    // Stable encoding lets a merge detect changes even to pending details,
+    // which do not advance the purchase revision number.
+    func archiveInTransaction() throws -> Data {
+        guard database.inTransaction else { throw LedgerError.unavailable }
+        let version = try LedgerSchema.validate(database, latest: JournalArchive.schema)
+        var rows = [String: [[SQLValue]]]()
+        for table in JournalArchive.tables {
+            let names = try columns(table).joined(separator: ",")
+            rows[table] = try database.rows("SELECT \(names) FROM \(table) ORDER BY rowid") {
+                try $0.archiveValues()
             }
-            let result = try JSONEncoder().encode(JournalArchive(version: version, rows: rows))
-            guard result.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
-            return result
         }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let result = try encoder.encode(JournalArchive(version: version, rows: rows))
+        guard result.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
+        return result
     }
 
     // Use the same test for the UI hint and the final transactional guard.
@@ -141,7 +149,7 @@ extension LedgerStore {
     /// Verify the invariants skipped by historical bulk insertion, including
     /// voids (which have no line). A manual purchase may legitimately predate
     /// today's default currency. Only an actual original binding constrains it.
-    private func validateRestoredRows(_ snapshot: LedgerSnapshot) throws {
+    func validateRestoredRows(_ snapshot: LedgerSnapshot) throws {
         guard try database.integer("""
             SELECT count(*) FROM revisions child JOIN revisions parent ON parent.seq=child.replaces
             WHERE child.code != parent.code OR child.scale != parent.scale

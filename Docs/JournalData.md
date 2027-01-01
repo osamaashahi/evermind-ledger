@@ -8,9 +8,19 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Setting
 | --- | --- |
 | Create encrypted backup | Captures journal data, currency choices, messages, pending items, edit history, saved answers and selected chat. Unsent drafts and appearance settings are excluded. |
 | Verify backup | Opens the selected file with its key and checks it in an isolated, in-memory journal. Shows the expense and pending counts. Your current journal stays untouched. |
-| Restore journal | Available after verification on an empty installation. A saved currency or older records can prevent restore even when the list is empty. There is no merge or automatic overwrite. |
+| Merge backup | After verification, adds only missing expenses and compatible pending entries. Keeps local edits, settings and saved answers. |
+| Restore journal | Available after verification on an empty installation. A saved currency or older records can make Merge backup available instead, even when the list looks empty. |
 | Export expenses as CSV | Saves current posted purchases with date, item, quantity, shop, variety, currency, exact decimal amount and category. This is a readable spreadsheet file. Anyone with access can read it. |
 | Erase journal | Requires typing ERASE and confirming. Clears journal history, chats, drafts, pending items, preferences stored in the ledger and saved answers. The display theme and app lock preference stay on the phone. The latest backup status clears. |
+
+## Add missing entries to your journal
+
+In **Settings → Journal data**, choose your saved file and verify it with its matching recovery key. Verification alone leaves the journal untouched. Review the proposed expense and pending counts, duplicates and conflicts. Tap **Merge backup** only if you want those additions. If everything is already present, there is nothing to merge. You never need to erase your journal to merge.
+
+- Each purchase has a permanent ID. Two distinct purchases can look identical. Both are preserved. An existing ID keeps its current version, even if the backup has a later edit.
+- Missing entries include any previously deleted purchases still in the backup. Importing them can bring them back, including their edit history.
+- Merging keeps your selected currency and existing answers. Answers from the backup stay in the file. Incompatible pending entries are skipped. Finish currency setup and check the file again if needed.
+- If the journal changes while you review the counts, refresh the preview. All additions commit together. A failed merge leaves the original journal in place.
 
 ## Transfer to another iPhone
 

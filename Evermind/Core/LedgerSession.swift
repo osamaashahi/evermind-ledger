@@ -280,6 +280,21 @@ final class LedgerSession {
         }
     }
 
+    func previewMerge(_ archive: Data) async throws -> MergePreview {
+        try await read { try await $0.previewMerge(archive) }
+    }
+
+    func mergeBackup(_ archive: Data, expected: MergePreview) async throws {
+        guard let store, !isBusy else { throw LedgerError.unavailable }
+        let token = generation
+        isBusy = true
+        defer { if generation == token { isBusy = false } }
+        let merged = try await store.mergeBackup(archive, expected: expected)
+        guard token == generation else { throw LedgerError.unavailable }
+        snapshot = merged
+        reconcileAttempts(merged)
+    }
+
     func restoreEligibility() async throws -> RestoreEligibility {
         try await read { try await $0.restoreEligibility() }
     }

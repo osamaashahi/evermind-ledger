@@ -24,7 +24,7 @@ actor LedgerStore {
         database = try SQLiteDatabase.open(at: url)
     }
 
-    private init() throws {
+    init() throws {
         database = try SQLiteDatabase.verificationDatabase()
     }
 

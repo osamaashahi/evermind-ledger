@@ -252,17 +252,19 @@ private struct BackupCheckList<Before: View, After: View>: View {
     @State private var reveal = 0
     @State private var key = ""
     @State private var summary: BackupSummary?
-    @State private var restoreData: Data?
+    @State private var verifiedArchive: Data?
+    @State private var mergePreview: MergePreview?
+    @State private var merged: String?
     @State private var problem: String?
     @State private var verificationSession = UUID()
 
     private var guidance: String {
         guard ledger != nil else { return "Verification leaves your journal untouched." }
+        if merged != nil { return "Choose another backup to check for more entries." }
         switch eligibility {
         case .empty: return "Verify the backup to see its contents. Tap Restore journal separately to load it into this empty journal. Restoring clears unsent text."
-        case .currencyOnly: return "This journal already has a currency setting. You can check a file here. Restore is available only on an empty installation."
-        case .history: return "Your journal already contains records. Checking a backup won’t add or replace expenses. Restore is available only on an empty installation."
-        case nil: return "Verification is available. Restore requires a confirmed empty journal."
+        case .currencyOnly, .history: return "Verify a backup to preview missing entries. Nothing changes until you tap Merge backup."
+        case nil: return "Verify the backup to see its contents."
         }
     }
 
@@ -307,13 +309,14 @@ private struct BackupCheckList<Before: View, After: View>: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.protectedDataWillBecomeUnavailableNotification)) { _ in
             resetVerification()
         }
+        .onChange(of: ledger?.generation) { resetVerification() }
         .task(id: ledger?.version) {
             guard let ledger else { return }
             eligibility = nil
+            mergePreview = nil
             let state = try? await ledger.restoreEligibility()
             guard !Task.isCancelled else { return }
             eligibility = state
-            if state != .empty { restoreData = nil }
         }
     }
 
@@ -343,14 +346,20 @@ private struct BackupCheckList<Before: View, After: View>: View {
                         .disabled(key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
-            if let summary {
+            if let merged {
+                Text(merged).accessibilityIdentifier("backupMerged")
+            } else if let summary {
                 Text("Backup verified. Expenses \(summary.expenses) · Pending \(summary.pending). Your journal is unchanged.")
                     .accessibilityIdentifier("backupVerified")
-                if let ledger, eligibility == .empty, let restoreData {
-                    Button("Restore journal") {
-                        run { try await ledger.replaceJournal(.restore(restoreData)) }
+                if let ledger, let eligibility, let verifiedArchive {
+                    if eligibility == .empty {
+                        Button("Restore journal") {
+                            run { try await ledger.replaceJournal(.restore(verifiedArchive)) }
+                        }
+                        .accessibilityIdentifier("restoreJournal")
+                    } else {
+                        mergeOptions(ledger, archive: verifiedArchive)
                     }
-                    .accessibilityIdentifier("restoreJournal")
                 }
             }
             if busy && ledger == nil { ProgressView() }
@@ -364,12 +373,64 @@ private struct BackupCheckList<Before: View, After: View>: View {
         .ledgerRows()
     }
 
+    @ViewBuilder
+    private func mergeOptions(_ ledger: LedgerSession, archive: Data) -> some View {
+        if let preview = mergePreview {
+            let hasAdditions = preview.expenses > 0 || preview.pending > 0
+            VStack(alignment: .leading, spacing: 5) {
+                Text(hasAdditions ? "To add · Expenses \(preview.expenses) · Pending \(preview.pending)" : "No new entries to add.")
+                    .font(.body.weight(.medium))
+                if preview.duplicates > 0 || preview.conflicts > 0 {
+                    Text("Skipped · Duplicates \(preview.duplicates) · Conflicts \(preview.conflicts)")
+                        .font(.footnote)
+                }
+                if preview.conflicts > 0 && ledger.snapshot?.currency == nil {
+                    Text("Finish choosing your journal currency and verify again to include priced expenses.")
+                        .font(.footnote)
+                }
+                if hasAdditions {
+                    Text("Your entries and settings stay as they are. Saved answers are skipped. Deleted entries in this backup may return.")
+                        .font(.footnote)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("mergePreview")
+            if hasAdditions {
+                Button("Merge backup") {
+                    run {
+                        let session = verificationSession
+                        mergePreview = nil
+                        try await ledger.mergeBackup(archive, expected: preview)
+                        guard session == verificationSession else { return }
+                        verifiedArchive = nil
+                        merged = "Backup merged. New expenses \(preview.expenses) · New pending entries \(preview.pending). Existing entries are unchanged."
+                    }
+                }
+                .accessibilityIdentifier("mergeBackup")
+            }
+        } else if !busy {
+            Button("Refresh merge preview") {
+                run { try await previewMerge(ledger, archive: archive) }
+            }
+            .accessibilityIdentifier("refreshMergePreview")
+        }
+    }
+
+    private func previewMerge(_ ledger: LedgerSession, archive: Data) async throws {
+        let session = verificationSession
+        let preview = try await ledger.previewMerge(archive)
+        guard session == verificationSession else { return }
+        mergePreview = preview
+    }
+
     private func resetVerification() {
         verificationSession = UUID()
         selectedFile = nil
         name = nil
         summary = nil
-        restoreData = nil
+        verifiedArchive = nil
+        mergePreview = nil
+        merged = nil
         key = ""
         problem = nil
     }
@@ -392,9 +453,10 @@ private struct BackupCheckList<Before: View, After: View>: View {
             key = ""
             selectedFile = nil
             summary = verified
-            // Only an explicitly requested restore writes to the live journal.
-            // It checks emptiness again under the write transaction.
-            restoreData = current == .empty ? archive : nil
+            // Recovery help and an unavailable journal remain verification-only.
+            guard let ledger, let current else { return }
+            verifiedArchive = archive
+            if current != .empty { try await previewMerge(ledger, archive: archive) }
         }
     }
 
@@ -403,11 +465,13 @@ private struct BackupCheckList<Before: View, After: View>: View {
         busy = true
         problem = nil
         let session = ledger?.generation
+        let verification = verificationSession
         Task { @MainActor in
             defer { busy = false; reveal &+= 1 }
-            guard session == ledger?.generation else { return }
+            guard session == ledger?.generation, verification == verificationSession else { return }
             do { try await action() }
             catch let error as JournalFileError { problem = error.localizedDescription }
+            catch let error as LedgerError { problem = error.localizedDescription }
             catch { problem = "Couldn’t check this backup. Check the file, key and available storage." }
         }
     }

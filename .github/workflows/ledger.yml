@@ -14,7 +14,7 @@ on:
         options: [macos-26, macos-latest, macos-15-intel]
         default: macos-26
       ui_test:
-        description: Optional simulator group (qa, flows, journal or shops) or one PurchaseFlowTests method
+        description: Optional simulator group (backup, qa, flows, journal or shops) or one PurchaseFlowTests method
         type: string
         required: false
         default: ''
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   storage:
-    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops')
+    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup')
     concurrency:
       group: swift-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: true
@@ -74,7 +74,7 @@ jobs:
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls
   device-sdk:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops'))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup'))
     runs-on: macos-15-intel
     timeout-minutes: 15
     concurrency:
@@ -132,19 +132,30 @@ jobs:
             }
           find "$HOME/Library/Developer/Xcode/DerivedData" -name SumriseWidget.appex -type d -prune -exec du -sh {} +
       - name: Run iOS unit tests
-        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops')
+        env:
+          UI_TEST: ${{ inputs.ui_test }}
+        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup')
         run: |
           set -o pipefail
+          targets=(-only-testing:EvermindTests)
+          if [[ "$UI_TEST" == backup ]]; then
+            targets=()
+            for suite in JournalBackupFileTests BackupMergeTests JournalArchiveTests ArchiveIntegrityTests BackupVerificationTests; do
+              targets+=("-only-testing:EvermindTests/$suite")
+            done
+          fi
           xcodebuild test-without-building -project Evermind.xcodeproj -scheme Evermind \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
-            -parallel-testing-enabled NO -only-testing:EvermindTests \
+            -parallel-testing-enabled NO "${targets[@]}" \
             2>&1 | tee "$RUNNER_TEMP/unit.log" || {
               grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/unit.log" | head -20 | sed 's/^/::error::/'
               exit 1
             }
           grep -q 'testReselectAndVerifySavedFileWithoutChangingAnExistingJournal.*passed' "$RUNNER_TEMP/unit.log"
+          grep -q 'testVerifiedFileUpdatesSessionOnlyAfterFreshPreviewAndExplicitMerge.*passed' "$RUNNER_TEMP/unit.log"
           echo "::notice::iOS unit $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/unit.log" | tail -1)"
       - name: Exercise purchase recovery, filters, source history and edits
+        if: inputs.ui_test != 'backup'
         env:
           UI_TEST: ${{ inputs.ui_test }}
         run: |
@@ -218,12 +229,12 @@ jobs:
           grep -q 'testDismissDraftAndHoldAnotherPayersMessage.*passed' "$RUNNER_TEMP/ui.log"
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
-        if: always()
+        if: always() && inputs.ui_test != 'backup'
         run: |
           if [ ! -d "$RUNNER_TEMP/Evermind.xcresult" ]; then exit 0; fi
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Evermind.xcresult" --output-path "$RUNNER_TEMP/screens"
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && inputs.ui_test != 'backup'
         with:
           name: Evermind-Simulator
           path: |
