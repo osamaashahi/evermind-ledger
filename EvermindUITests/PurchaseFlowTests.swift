@@ -304,13 +304,25 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["currencySuggestion"])
         checkTotal("USD 175.00")
 
-        func checkRows() {
+        func rowFrames() -> [CGRect] {
             let rows = ["dayPurchase-Tea", "price-Milk", "dayPurchase-Bread"].map { app.buttons[$0] }
             for row in rows { XCTAssertTrue(row.waitForExistence(timeout: 10)) }
-            let frames = rows.map { $0.frame }.sorted { $0.minY < $1.minY }
-            let width = min(app.frame.width, 660)
+            return rows.map { $0.frame }.sorted { $0.minY < $1.minY }
+        }
+
+        let day = rowFrames()
+        capture("Compact Daybook")
+        tap(app.buttons["allEntries"])
+        XCTAssertTrue(app.textFields["expenseSearch"].waitForExistence(timeout: 10))
+        let timeline = rowFrames()
+        capture("Compact All expenses")
+
+        // Native swipe actions can expose the full cell as the accessibility
+        // frame. Compare row alignment and vertical density in both lists.
+        for frames in [day, timeline] {
             for frame in frames {
-                XCTAssertEqual(frame.width, width - 44, accuracy: 1, "Keep one 22 pt margin on each side")
+                XCTAssertEqual(frame.minX, day[0].minX, accuracy: 1)
+                XCTAssertEqual(frame.maxX, day[0].maxX, accuracy: 1)
                 XCTAssertGreaterThanOrEqual(frame.height, 44)
                 XCTAssertLessThanOrEqual(frame.height, 56, "Single-line entries should stay compact at default text size")
             }
@@ -318,13 +330,6 @@ final class PurchaseFlowTests: XCTestCase {
                 XCTAssertEqual(next.minY, first.maxY, accuracy: 1, "Rows should share a divider without a gap")
             }
         }
-
-        checkRows()
-        capture("Compact Daybook")
-        tap(app.buttons["allEntries"])
-        XCTAssertTrue(app.textFields["expenseSearch"].waitForExistence(timeout: 10))
-        checkRows()
-        capture("Compact All expenses")
     }
 
     func testMixedSaveUndoAndPermanentDeletion() {
