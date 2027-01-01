@@ -7,7 +7,7 @@ enum JournalPage: Hashable {
 
 enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
-    case remove(Purchase), deletePending(Daybook.Entry)
+    case delete(Daybook.Entry)
 }
 
 /// Keep the last visible entry on each screen while visiting another one.
@@ -45,7 +45,6 @@ struct LedgerScreen: View {
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var book: Daybook?
     @State private var searchResults: Daybook.Search?
-    @State private var deletingPending: Daybook.Entry?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -63,15 +62,6 @@ struct LedgerScreen: View {
             journalList(index, matches: matches)
         }
         .foregroundStyle(Color.daybookInk)
-        .alert("Delete pending entry?", isPresented: Binding(
-            get: { deletingPending != nil }, set: { if !$0 { deletingPending = nil } }
-        ), presenting: deletingPending) { entry in
-            Button("Cancel", role: .cancel) {}
-            Button("Delete", role: .destructive) { perform(.deletePending(entry)) }
-                .accessibilityIdentifier("confirmDeletePending")
-        } message: { entry in
-            Text(verbatim: "\(entry.item) and its history will be permanently deleted. Your spending won’t change.")
-        }
         .onChange(of: snapshot, initial: true) { _, new in
             let latest = Daybook(new)
             book = latest
@@ -478,8 +468,7 @@ struct LedgerScreen: View {
                 .modifier(listRow(entry.id, in: day, filtered: filtered))
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     if !focus.wrappedValue && !searching {
-                        // A destructive role would animate removal before confirmation.
-                        Button { requestDeletion(entry) } label: {
+                        Button { perform(.delete(entry)) } label: {
                             Label("Delete", systemImage: "trash")
                         }
                         .tint(.red)
@@ -511,7 +500,7 @@ struct LedgerScreen: View {
 
     private func rowActions(_ entry: Daybook.Entry) -> some View {
         Button(entry.isPending ? "Delete pending entry" : "Delete expense", role: .destructive) {
-            requestDeletion(entry)
+            perform(.delete(entry))
         }
         .accessibilityIdentifier(entry.isPending ? "deletePending" : "deleteExpense")
     }
@@ -584,11 +573,6 @@ struct LedgerScreen: View {
         case .review: return "Details needed"
         case .purchase: return ""
         }
-    }
-
-    private func requestDeletion(_ entry: Daybook.Entry) {
-        if let purchase = entry.purchase { perform(.remove(purchase)) }
-        else { deletingPending = entry }
     }
 
     private func open(_ entry: Daybook.Entry) {

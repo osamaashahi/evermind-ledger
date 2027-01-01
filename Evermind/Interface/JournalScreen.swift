@@ -27,7 +27,6 @@ private struct JournalContent: View {
     @Binding var selectedDay: String?
     @Binding var navigation: JournalNavigation
     @Binding var history: [JournalPage]
-    @State private var deleting: Purchase?
     @State private var priceInput: ChatInput?
     @State private var sending = false
     @State private var savedCount = 0
@@ -127,7 +126,6 @@ private struct JournalContent: View {
             .presentationBackground(Color.conversation)
             .modifier(PrivacyCover())
         }
-        .deleteExpenseConfirmation(ledger: ledger, purchase: $deleting)
         .alert("Couldn’t finish", isPresented: Binding(
             get: { notice != nil }, set: { if !$0 { notice = nil } }
         )) {
@@ -396,13 +394,12 @@ private struct JournalContent: View {
         case .example(let text): fill(text)
         case .page(let next): navigate(to: next)
         case .day(let key): selectDay(key)
-        case .remove(let purchase): deleting = purchase
-        case .deletePending(let entry):
+        case .delete(let entry):
             switch entry {
             case .currency(let draft): erase(.eraseDraft(draft))
             case .missing(_, let part): erase(.eraseEntries([], pending: [part]))
             case .review(let message): erase(.eraseReview(message))
-            case .purchase(let purchase): deleting = purchase
+            case .purchase(let purchase): erase(.erasePurchase(purchase))
             }
         case .change(let command): change(command)
         case .sheet(let destination): present(destination)

@@ -25,7 +25,7 @@ Before installing over an earlier build, export an encrypted backup if you might
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
 - In **All expenses**, search for an item. Only matching paid amounts contribute to each currency total. Open and close a result, clear the search and check the previous list position.
-- In Daybook, All expenses, search results or Pending, swipe a row partway left and tap **Delete**. A full swipe goes straight to confirmation. Cancel and check that the row and total are unchanged. Then try again and confirm. Long-pressing a row also offers deletion. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
+- In Daybook, All expenses, search results or Pending, swipe a row partway left and tap **Delete**. A full swipe deletes immediately. A short swipe alone leaves the row and total unchanged. Long-pressing a row also offers deletion. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
 
 ## Try a first day
 
@@ -36,7 +36,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
 5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
-6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Delete expense**, confirm, and verify a total of 860 after relaunch.
+6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Delete expense** and verify a total of 860 after relaunch.
 
 ## Standalone lookups
 

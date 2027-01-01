@@ -128,7 +128,7 @@ The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two que
 
 ### Deleting an expense
 
-The journal uses [one erasure transaction](../Evermind/Storage/JournalArchive.swift) for confirmed deletions and for undoing a new save. Before deleting, the store checks every payment revision, open price and pending draft against the displayed values. It also checks that an unfinished review still has its original input and has no posted items. If a selected entry has changed, the entire operation stops.
+The journal uses [one erasure transaction](../Evermind/Storage/JournalArchive.swift) for individual deletions and for undoing a new save. Before deleting, the store checks every payment revision, open price and pending draft against the displayed values. It also checks that an unfinished review still has its original input and has no posted items. If a selected entry has changed, the entire operation stops.
 
 The store deletes the selected entries and their supporting records, including prior drafts, price replies, edits, review predictions and dependent saved answers. It removes the original text of a shared message while preserving its other items, their prices and quantities. If other drafts from that message still await a currency choice, their original ISO hint survives separately. Independent payments with the same name remain intact.
 

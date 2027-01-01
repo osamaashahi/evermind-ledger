@@ -105,10 +105,6 @@ extension View {
             .listRowSeparatorTint(Color.journalRule)
     }
 
-    func deleteExpenseConfirmation(ledger: LedgerSession, purchase: Binding<Purchase?>) -> some View {
-        modifier(DeleteExpenseConfirmation(ledger: ledger, purchase: purchase))
-    }
-
     func ledgerList(_ title: String) -> some View {
         scrollContentBackground(.hidden)
             .background(Color.conversation)
@@ -125,43 +121,6 @@ extension View {
                         .accessibilityAddTraits(.isHeader)
                 }
             }
-    }
-}
-
-private struct DeleteExpenseConfirmation: ViewModifier {
-    let ledger: LedgerSession
-    @Binding var purchase: Purchase?
-    @State private var deleting = false
-    @State private var failure: String?
-
-    func body(content: Content) -> some View {
-        content
-            .disabled(deleting)
-            .alert("Delete expense?", isPresented: Binding(
-                get: { purchase != nil }, set: { if !$0 { purchase = nil } }
-            ), presenting: purchase) { item in
-                Button("Cancel", role: .cancel) {}
-                Button("Delete", role: .destructive) { delete(item) }
-                    .accessibilityIdentifier("confirmDeleteExpense")
-                    .disabled(ledger.isBusy || deleting)
-            } message: { item in
-                Text(verbatim: "\(item.item) · \(item.price)\nThe original text and history will also be deleted. This can’t be undone.")
-            }
-            .alert("Couldn’t delete expense", isPresented: Binding(
-                get: { failure != nil }, set: { if !$0 { failure = nil } }
-            )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
-    }
-
-    private func delete(_ item: Purchase) {
-        guard !deleting else { return }
-        deleting = true
-        let session = ledger.generation
-        Task {
-            defer { deleting = false }
-            guard session == ledger.generation else { return }
-            do { try await ledger.replaceJournal(.erasePurchase(item)) }
-            catch { failure = error.localizedDescription }
-        }
     }
 }
 
@@ -186,7 +145,6 @@ struct DaybookExpenseSheet: View {
     @State private var failure: String?
     @State private var datePicker = false
     @State private var route: Route?
-    @State private var deleting: Purchase?
     @FocusState private var focus: EntryField?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var size
@@ -251,10 +209,9 @@ struct DaybookExpenseSheet: View {
         .presentationBackground(Color.conversation)
         .presentationDetents(purchase == nil && !size.isAccessibilitySize ? [.height(424), .large] : [.large])
         .task { if purchase == nil { focus = .item } }
-        .alert("Couldn’t save", isPresented: Binding(
+        .alert("Couldn’t finish", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
-        .deleteExpenseConfirmation(ledger: ledger, purchase: $deleting)
         .sheet(item: $route, onDismiss: {
             if let purchase, ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
             if savingCurrency { dismiss() }
@@ -375,10 +332,23 @@ struct DaybookExpenseSheet: View {
             Button("Entry history") { focus = nil; route = .source }
                 .frame(minHeight: 44).accessibilityIdentifier("entrySource")
             if !size.isAccessibilitySize { Spacer() }
-            Button("Delete expense", role: .destructive) { focus = nil; deleting = old }
+            Button("Delete expense", role: .destructive) { delete(old) }
                 .frame(minHeight: 44).accessibilityIdentifier("deleteExpense")
         }
         .font(.subheadline.weight(.medium))
+    }
+
+    private func delete(_ item: Purchase) {
+        guard !saving, !ledger.isBusy else { return }
+        focus = nil
+        saving = true
+        let generation = ledger.generation
+        Task {
+            defer { saving = false }
+            guard generation == ledger.generation else { return }
+            do { try await ledger.replaceJournal(.erasePurchase(item)) }
+            catch { failure = error.localizedDescription }
+        }
     }
 
     private func commit() {

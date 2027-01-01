@@ -22,9 +22,9 @@ Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identif
 
 ## Deleting an expense
 
-Choose **Delete expense** in the editor or swipe left on a row and tap **Delete**. Confirm once. This permanently removes the purchase, receipts, edits, linked price reply and saved answers that depend on it. A shared message loses its original text. Its other purchases and pending items keep their own details. Unrelated saved answers keep their original totals. There is no recently deleted list.
+Choose **Delete expense** in the editor or swipe left on a row and tap **Delete**. A full swipe deletes immediately. Deleting permanently removes the purchase, receipts, edits, linked price reply and saved answers that depend on it. A shared message loses its original text. Its other purchases and pending items keep their own details. Unrelated saved answers keep their original totals. There is no recently deleted list.
 
-**Undo** appears briefly after a new save. It deletes just the entries from that save together, including any pending items. If an entry has changed, the entire operation stops. There is no Undo after a confirmed deletion.
+**Undo** appears briefly after a new save. It deletes just the entries from that save together, including any pending items. If an entry has changed, the entire operation stops. There is no Undo after deletion.
 
 Erasure acts on the local journal. It cannot retract previous exports, remove independent mentions in unrelated chats or promise forensic removal from flash storage. Remove copies you no longer need from their destinations. The app uses SQLite secure deletion and requests a truncated write-ahead log after erasure. A failed cleanup is reported separately.
 
