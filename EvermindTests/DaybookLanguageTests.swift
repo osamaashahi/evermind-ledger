@@ -14,6 +14,20 @@ final class DaybookLanguageTests: XCTestCase {
         ChatMessage(input: input, currency: input.currency, state: .review, attempt: nil, query: nil).proposal
     }
 
+    func testReviewHintsPreserveOnlyUnambiguousFields() {
+        typealias Fields = ConversationParser.ReviewFields
+        XCTAssertEqual(ConversationParser.reviewFields(input("Paid 170")),
+                       [Fields(item: "", amount: "170", quantity: nil)])
+        XCTAssertEqual(ConversationParser.reviewFields(input("Dragon fruit")),
+                       [Fields(item: "Dragon fruit", amount: nil, quantity: nil)])
+        XCTAssertEqual(ConversationParser.reviewFields(input("2 L milk 300, Dragon fruit")),
+                       [Fields(item: "milk", amount: "300", quantity: "2 L"),
+                        Fields(item: "Dragon fruit", amount: nil, quantity: nil)])
+        for text in ["Sam paid 60 for dinner", "Milk 200, 3 or 4", "How much did I spend?", "Paid -5"] {
+            XCTAssertTrue(ConversationParser.reviewFields(input(text)).isEmpty, text)
+        }
+    }
+
     func testWholeCountsNeedAnExplicitTotalInJournalText() throws {
         XCTAssertEqual(LedgerQuantity.entered(" 6 ", decimalSeparator: ".")?.label, "6 pcs")
         XCTAssertEqual(LedgerQuantity.entered("1,5 L", decimalSeparator: ",")?.label, "1.5 L")

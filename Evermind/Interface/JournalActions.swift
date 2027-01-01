@@ -10,7 +10,9 @@ struct JournalActions: View {
     let moveDraft: () -> Void
     let submit: () -> Void
     let manual: () -> Void
+    let asking: Bool
     let ask: () -> Void
+    let example: (String) -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var heightClass
@@ -18,11 +20,11 @@ struct JournalActions: View {
     var body: some View {
         let ready = !sending && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let date = input.day == PurchaseDay.key(.now) ? "" : dayLabel(input.day, today: "") + " · "
-        let label = sending ? "Working…" : (ready ? date + action : "Enter an expense or question")
+        let label = sending ? "Working…" : (asking ? "Ask about spending" : (ready ? date + action : "Enter an expense or question"))
         let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
 
         VStack(spacing: 0) {
-            if showsExpenseDate { expenseDate }
+            if !asking && showsExpenseDate { expenseDate }
             composer(ready: ready, label: label, shape: shape)
         }
         .buttonStyle(.plain)
@@ -79,7 +81,7 @@ struct JournalActions: View {
             }
             .accessibilityLabel("New expense").accessibilityIdentifier("newExpense")
             TextField("Log a purchase or ask…", text: $text,
-                      prompt: Text("Log a purchase or ask…").foregroundColor(.journalMuted), axis: .vertical)
+                      prompt: Text(asking ? "What did I spend on coffee?" : "Log a purchase or ask…").foregroundColor(.journalMuted), axis: .vertical)
                 .font(.callout)
                 .foregroundStyle(Color.daybookInk)
                 .lineLimit(1...(typeSize.isAccessibilitySize || heightClass == .compact ? 2 : 4))
@@ -106,10 +108,21 @@ struct JournalActions: View {
             } else {
                 Button(action: ask) {
                     Text("Ask").font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.daybookInk).padding(.horizontal, 13)
-                        .frame(minHeight: 36).background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
+                        .foregroundStyle(asking ? Color.journalOnAction : Color.daybookInk).padding(.horizontal, 13)
+                        .frame(minHeight: 36).background(asking ? Color.journalAction : Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
                         .frame(minHeight: 44).contentShape(Rectangle())
-                }.accessibilityLabel("Ask \(EvermindApp.displayName)").accessibilityIdentifier("askEvermind")
+                }
+                .accessibilityLabel(asking ? "Exit Ask" : "Ask \(EvermindApp.displayName)")
+                .accessibilityIdentifier("askEvermind")
+                .contextMenu {
+                    let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
+                    Button("Last price for \(last?.item ?? "milk")") {
+                        example("How much did I pay for \(last?.item ?? "milk") last time?")
+                    }
+                    Button("Today’s spending") { example("How much did I spend today?") }
+                    Button("Yesterday’s spending") { example("What did I spend yesterday?") }
+                    Button("This month’s spending") { example("How much did I spend this month?") }
+                }
             }
         }
         .padding(3)

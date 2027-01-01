@@ -35,19 +35,21 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Tap the up arrow and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
 2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
-4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
+4. Repeat the comparison and tap **Save purchase** once. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
 5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
 6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Delete expense** and verify a total of 860 after relaunch.
 
 ## Standalone lookups
 
-Tap **Ask** and choose an example or type a question. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. The journal has no history of new questions. Older conversations remain in the data for compatibility.
+Hold **Ask** for examples or tap it to ask a question in the Daybook input bar. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. The journal has no history of new questions. Older conversations remain in the data for compatibility.
 
 Use the Daybook input bar for purchases. A fully parsed list saves in one action after currency setup. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
 
 ## Checks before a wider trial
 
-- Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
+- Enter “Dragon fruit” as a new item and cancel the editor. Open the row in **Pending**. Check that the item is filled in and enter only the total.
+- Open an expense with a quantity and expand **History**. Check the comparable prices and recorded entry together.
+- Select a day in the calendar and check that it opens immediately. Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
 - Save an unpriced item, then long-press its row and delete it. Confirm that it leaves Pending and spending is unchanged.
 - Verify System, Warm paper and Dark ink. In each theme, check the sun or moon stays round and clear of the date and amount. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.
 - Install over an earlier QA build with the same team and identifier. Confirm that the existing spending history, appearance and currency selection are intact. Relaunch and verify original amounts, pending items and price history. Changing the default currency must leave previous purchases and calculations in their own currency.

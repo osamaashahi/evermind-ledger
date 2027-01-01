@@ -184,8 +184,8 @@ struct PriceHistory: View {
     @State private var comparing: Purchase?
     @State private var inspecting: Purchase?
 
-    private var series: LedgerPriceSeries? {
-        guard let snapshot = ledger.snapshot, let price = purchase.unitPrice else { return nil }
+    static func series(for purchase: Purchase, in snapshot: LedgerSnapshot?) -> LedgerPriceSeries? {
+        guard let snapshot, let price = purchase.unitPrice else { return nil }
         let key = LedgerPriceSeries.Key(name: ItemName.identity(purchase.item),
                                         currency: price.currency, per: price.per)
         return LedgerPriceSeries.groups(in: snapshot).first { $0.id == key }
@@ -193,7 +193,7 @@ struct PriceHistory: View {
 
     var body: some View {
         PriceBookPanel(title: purchase.item) {
-            if let series {
+            if let series = Self.series(for: purchase, in: ledger.snapshot) {
                 let latest = series.latest
                 PriceReference(purchase: latest.purchase, price: latest.price, latest: true)
                     .padding(18)
@@ -202,20 +202,7 @@ struct PriceHistory: View {
                 Button("Compare a new price") { comparing = latest.purchase }
                     .buttonStyle(LedgerButtonStyle())
                     .padding(.top, 16)
-                Text("Price history · \(series.id.currency.code) / \(series.id.per)")
-                    .font(.journalMeta(.footnote))
-                    .foregroundStyle(Color.journalBody)
-                    .accessibilityAddTraits(.isHeader)
-                    .padding(.top, 26)
-                LazyVStack(spacing: 0) {
-                    ForEach(series.records) { record in
-                        historyRow(record)
-                        Divider().overlay(Color.journalRule)
-                    }
-                }
-                Text("Only purchases of this item with comparable quantities and the same currency appear here.")
-                    .font(.footnote).foregroundStyle(Color.journalBody)
-                    .padding(.top, 14)
+                PriceRecords(series: series) { inspecting = $0 }
             } else {
                 Text("There are no matching purchases in your journal.").foregroundStyle(Color.journalBody)
             }
@@ -223,28 +210,52 @@ struct PriceHistory: View {
         .sheet(item: $comparing) { ComparePrice(ledger: ledger, purchase: $0) }
         .sheet(item: $inspecting) { DaybookExpenseSheet(ledger: ledger, purchase: $0) }
     }
+}
+
+struct PriceRecords: View {
+    let series: LedgerPriceSeries
+    var inspect: ((Purchase) -> Void)?
+
+    var body: some View {
+        Text("Price history · \(series.id.currency.code) / \(series.id.per)")
+            .font(.journalMeta(.footnote))
+            .foregroundStyle(Color.journalBody)
+            .accessibilityAddTraits(.isHeader)
+            .padding(.top, 26)
+        LazyVStack(spacing: 0) {
+            ForEach(series.records) { record in
+                if let inspect {
+                    Button { inspect(record.purchase) } label: { historyRow(record) }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("View the journal entry")
+                } else {
+                    historyRow(record)
+                }
+                Divider().overlay(Color.journalRule)
+            }
+        }
+        Text("Only purchases of this item with comparable quantities and the same currency appear here.")
+            .font(.footnote).foregroundStyle(Color.journalBody)
+            .padding(.top, 14)
+    }
 
     private func historyRow(_ row: LedgerPriceSeries.Record) -> some View {
-        Button {
-            inspecting = row.purchase
-        } label: {
-            HStack(spacing: 8) {
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(priceDay(row.purchase, year: true)).font(.journal(.body))
-                    Text("\(row.purchase.price) for \(localizedQuantity(row.purchase.quantity))")
-                        .font(.footnote).foregroundStyle(Color.journalBody)
-                }
-                Spacer()
-                Text(row.price.formatted(row.price.minorPerUnit, compact: true))
-                    .fontWeight(.semibold).monospacedDigit()
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(priceDay(row.purchase, year: true)).font(.journal(.body))
+                Text("\(row.purchase.price) for \(localizedQuantity(row.purchase.quantity))")
+                    .font(.footnote).foregroundStyle(Color.journalBody)
+            }
+            Spacer()
+            Text(row.price.formatted(row.price.minorPerUnit, compact: true))
+                .fontWeight(.semibold).monospacedDigit()
+            if inspect != nil {
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.journalBody)
             }
-            .multilineTextAlignment(.leading)
-            .padding(.vertical, 14)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("View the journal entry")
+        .multilineTextAlignment(.leading)
+        .padding(.vertical, 14)
+        .contentShape(Rectangle())
     }
 }
 
@@ -255,7 +266,6 @@ struct ComparePrice: View {
     @State private var amount: String
     @State private var count: String
     @State private var unit: String
-    @State private var confirming: PurchaseDraft?
     @State private var operationID = UUID()
     @State private var day = PurchaseDay.key(.now)
     @State private var saving = false
@@ -319,14 +329,6 @@ struct ComparePrice: View {
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.height(645), .large])
         .interactiveDismissDisabled(saving)
         .disabled(saving)
-        .confirmationDialog("Record this purchase?", isPresented: Binding(
-            get: { confirming != nil }, set: { if !$0 { confirming = nil } }
-        ), titleVisibility: .visible, presenting: confirming) { draft in
-            Button("Save purchase") { save(draft) }
-            Button("Cancel", role: .cancel) {}
-        } message: { draft in
-            Text("\(purchase.item) · \(localizedQuantity(draft.quantity)) for \(purchase.currency.code) \(draft.amount) on \(draft.paidDay).")
-        }
         .alert("Couldn’t save purchase", isPresented: Binding(
             get: { notice != nil }, set: { if !$0 { notice = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(notice ?? "") }
@@ -410,8 +412,8 @@ struct ComparePrice: View {
             Button {
                 editing = nil
                 guard let proposed else { return }
-                confirming = PurchaseDraft(id: operationID, item: purchase.item, amount: amount,
-                                           format: format, paidDay: day, quantity: proposed.quantity.label)
+                save(PurchaseDraft(id: operationID, item: purchase.item, amount: amount,
+                                   format: format, paidDay: day, quantity: proposed.quantity.label))
             } label: {
                 if let minor {
                     Text("Save purchase · \(purchase.currency.code) \(purchase.currency.formatted(minor))")

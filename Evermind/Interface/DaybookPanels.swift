@@ -75,82 +75,20 @@ struct JournalBar: View {
     }
 }
 
-struct DaybookQuestions: View {
-    let snapshot: LedgerSnapshot
-    let ledger: LedgerSession
-    @State private var text = ""
-    @State private var answer: SpendingQuery?
-    @FocusState private var focused: Bool
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                DaybookSheetTitle(title: "Ask \(EvermindApp.displayName)")
-                if let answer {
-                    SpendingResult(ledger: ledger, query: answer, question: text)
-                    Button("New question") {
-                        self.answer = nil
-                        text = ""
-                        focused = true
-                    }.buttonStyle(LedgerButtonStyle()).accessibilityIdentifier("newQuestion")
-                } else {
-                    TextField("What did I spend on coffee?", text: $text)
-                        .focused($focused).submitLabel(.search).onSubmit { lookup(text) }
-                        .autocorrectionDisabled().accessibilityIdentifier("questionInput")
-                        .ledgerInput(focused: focused).contentShape(Rectangle())
-                        .simultaneousGesture(TapGesture().onEnded { focused = true })
-                    if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        Button("Check spending") { lookup(text) }
-                            .buttonStyle(LedgerButtonStyle()).accessibilityIdentifier("lookup")
-                    }
-                    Text("Examples").font(.journalMeta(.caption)).textCase(.uppercase)
-                        .foregroundStyle(Color.journalMuted).padding(.top, 10)
-                    let last = snapshot.purchases.first { $0.quantity != nil } ?? snapshot.purchases.first
-                    example("How much did I pay for \(last?.item ?? "milk") last time?", id: "askLast")
-                    example("How much did I spend today?", id: "askToday")
-                    example("What did I spend yesterday?", id: "askYesterday")
-                    example("How much did I spend this month?", id: "askMonth")
-                }
-            }
-            .padding(21).foregroundStyle(Color.daybookInk)
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .presentationDetents([.large])
-    }
-
-    private func lookup(_ value: String) {
-        guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        focused = false
-        text = value
-        let input = ChatInput(text: value, currency: snapshot.currency)
-        answer = ConversationParser.lookup(input, known: snapshot.knownNames)
-    }
-
-    @ViewBuilder private func example(_ title: String, id: String) -> some View {
-        Button { lookup(title) } label: {
-            Text(verbatim: title).multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain).accessibilityIdentifier(id)
-        Color.journalRule.frame(height: 1)
-    }
-}
-
 struct JournalCalendar: View {
     let selected: String
     let pick: (String) -> Void
-    @State private var date = Date()
     var body: some View {
         ScrollView {
             VStack {
                 DaybookSheetTitle(title: "Browse by date")
-                DatePicker("Date", selection: $date, in: ...Date.now, displayedComponents: .date)
+                DatePicker("Date", selection: Binding(
+                    get: { min(PurchaseDay.date(selected) ?? .now, .now) },
+                    set: { pick(PurchaseDay.key($0)) }
+                ), in: ...Date.now, displayedComponents: .date)
                     .datePickerStyle(.graphical)
-                Button("View entries") { pick(PurchaseDay.key(date)) }.buttonStyle(LedgerButtonStyle())
             }.padding(20)
         }
-        .onAppear { date = min(PurchaseDay.date(selected) ?? .now, .now) }
         .presentationDetents([.height(526), .large])
         .presentationBackground(Color.conversation)
     }

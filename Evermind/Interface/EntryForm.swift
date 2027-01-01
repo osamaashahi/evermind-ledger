@@ -144,13 +144,14 @@ struct DaybookExpenseSheet: View {
     @State private var saving = false
     @State private var failure: String?
     @State private var datePicker = false
+    @State private var historyExpanded = false
     @State private var route: Route?
     @FocusState private var focus: EntryField?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var size
 
     private enum Route: String, Identifiable {
-        case history, source, compare, currency
+        case compare, currency
         var id: String { rawValue }
     }
 
@@ -219,12 +220,8 @@ struct DaybookExpenseSheet: View {
             Group {
                 switch destination {
                 case .currency: CurrencySheet(ledger: ledger)
-                case .source:
-                    if let purchase { SourceSheet(ledger: ledger, purchase: purchase) }
                 case .compare:
                     if let purchase { ComparePrice(ledger: ledger, purchase: purchase) }
-                case .history:
-                    if let purchase { PriceHistory(ledger: ledger, purchase: purchase) }
                 }
             }
             .modifier(PrivacyCover())
@@ -312,30 +309,29 @@ struct DaybookExpenseSheet: View {
 
     @ViewBuilder private func details(_ old: Purchase) -> some View {
         if old.unitPrice != nil {
-            let layout = size.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-                : AnyLayout(HStackLayout(spacing: 20))
-            layout {
-                Button("Compare a price") { focus = nil; route = .compare }
-                    .frame(minHeight: 44).accessibilityIdentifier("entryCompare")
-                Button("Price history") { focus = nil; route = .history }
-                    .frame(minHeight: 44).accessibilityIdentifier("entryHistory")
-            }
-            .font(.subheadline.weight(.medium))
-            .disabled(!unchanged)
+            Button("Compare a price") { focus = nil; route = .compare }
+                .frame(minHeight: 44).accessibilityIdentifier("entryCompare")
+                .font(.subheadline.weight(.medium))
+                .disabled(!unchanged)
         }
         Divider().overlay(Color.journalRule)
         let actions = size.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(spacing: 16))
         actions {
-            Button("Entry history") { focus = nil; route = .source }
-                .frame(minHeight: 44).accessibilityIdentifier("entrySource")
+            Button(historyExpanded ? "Hide history" : "History") {
+                focus = nil
+                historyExpanded.toggle()
+            }
+            .frame(minHeight: 44).accessibilityIdentifier("entryHistory")
             if !size.isAccessibilitySize { Spacer() }
             Button("Delete expense", role: .destructive) { delete(old) }
                 .frame(minHeight: 44).accessibilityIdentifier("deleteExpense")
         }
         .font(.subheadline.weight(.medium))
+        if historyExpanded {
+            EntryHistory(ledger: ledger, purchase: old)
+        }
     }
 
     private func delete(_ item: Purchase) {

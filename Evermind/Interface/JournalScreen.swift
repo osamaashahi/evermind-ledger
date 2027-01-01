@@ -6,13 +6,15 @@ struct JournalScreen: View {
     @State private var page: JournalPage = .day
     @State private var selectedDay: String?
     @State private var navigation = JournalNavigation()
+    // Keep the read-only flag alongside the draft across journal rebuilds.
+    @State private var asking = false
     @State private var history: [JournalPage] = []
 
     var body: some View {
         // An individual deletion invalidates open editors and cached rows.
         // Keep the user's unsent text and place in the same journal.
         JournalContent(ledger: ledger, composers: $composers, page: $page,
-                       selectedDay: $selectedDay, navigation: $navigation, history: $history)
+                       selectedDay: $selectedDay, navigation: $navigation, history: $history, asking: $asking)
             .id(ledger.generation)
             .onChange(of: ledger.generation) {
                 if case .message = page { page = history.popLast() ?? .day }
@@ -27,6 +29,7 @@ private struct JournalContent: View {
     @Binding var selectedDay: String?
     @Binding var navigation: JournalNavigation
     @Binding var history: [JournalPage]
+    @Binding var asking: Bool
     @State private var priceInput: ChatInput?
     @State private var sending = false
     @State private var savedCount = 0
@@ -80,10 +83,20 @@ private struct JournalContent: View {
                     }
                 }
                 if case .message(let id) = page, let message = current.messages.first(where: { $0.id == id }),
-                   [.posted, .discarded, .linked, .question].contains(message.state) {
-                    back()
-                }
+                   !message.unfinished { back() }
                 announceChanges(from: previous, to: current)
+            }
+        }
+        .onChange(of: readyForEditor, initial: true) { _, message in
+            if let message {
+                back()
+                present(.review(message))
+            }
+        }
+        .onChange(of: typing) { _, focused in
+            if !focused, let id = ledger.snapshot?.activeChatID,
+               composers.texts[id]?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false {
+                asking = false
             }
         }
         .onChange(of: phase) { _, value in
@@ -98,7 +111,6 @@ private struct JournalContent: View {
                     switch destination {
                     case .manual:
                         DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
-                    case .ask: DaybookQuestions(snapshot: current, ledger: ledger)
                     case .result(let text, let query):
                         ScrollView {
                             VStack(alignment: .leading, spacing: 18) {
@@ -167,6 +179,10 @@ private struct JournalContent: View {
 
     private func present(_ destination: ConversationSheet) {
         typing = false
+        // A manual entry started during prediction should return to the journal
+        // even if the prediction finishes while the user is editing.
+        if case .review(let turn) = destination, turn.suggestionAttempt != nil,
+           case .message = page { back() }
         sheet = destination
     }
 
@@ -204,15 +220,26 @@ private struct JournalContent: View {
         }
     }
 
+    private func lookup(_ text: String, in snapshot: LedgerSnapshot) {
+        asking = false
+        let request = ChatInput(text: text, day: today, currency: snapshot.currency)
+        present(.result(text, ConversationParser.lookup(request, known: snapshot.knownNames)))
+    }
+
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         inputError = nil
         typing = false
+        guard let snapshot = ledger.snapshot else { return }
+        if asking {
+            composers.finish(input, succeeded: true)
+            lookup(input.text, in: snapshot)
+            return
+        }
         if let offer = DaybookLanguage.offer(input) {
             showComparison(input, offer: offer)
             return
         }
-        guard let snapshot = ledger.snapshot else { return }
         let command: LedgerSession.Change
         switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
         case .query(let query):
@@ -243,7 +270,7 @@ private struct JournalContent: View {
                     if message.state == .posted {
                         selectDay(message.input.day)
                     } else {
-                        navigate(to: .message(message.id))
+                        openDetails(message, fromJournal: false)
                     }
                 }
             } catch {
@@ -251,6 +278,24 @@ private struct JournalContent: View {
                 correctInput(error.localizedDescription)
             }
         }
+    }
+
+    private func openDetails(_ message: ChatMessage, fromJournal: Bool) {
+        if let snapshot = ledger.snapshot, message.canEditDirectly(in: snapshot),
+           fromJournal || message.proposal?.modelSuggested != true {
+            present(.review(message))
+        } else {
+            navigate(to: .message(message.id))
+        }
+    }
+
+    // A pending suggestion or currency choice may finish while its recovery
+    // screen is open. Never replace an editor the user already started.
+    private var readyForEditor: ChatMessage? {
+        guard sheet == nil, case .message(let id) = page, let current = ledger.snapshot,
+              let turn = current.messages.first(where: { $0.id == id }),
+              turn.canEditDirectly(in: current), turn.proposal?.modelSuggested != true else { return nil }
+        return turn
     }
 
     private var destinationDay: String { page == .day ? selectedDay ?? today : today }
@@ -355,7 +400,7 @@ private struct JournalContent: View {
                 }.id(turn.id)
             } else {
                 LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
-                             canSuggest: !typing && input.text.isEmpty, focus: $typing, searchFocus: $searching,
+                             canSuggest: !typing && !asking && input.text.isEmpty, focus: $typing, searchFocus: $searching,
                              highlighted: receipt?.highlighted ?? [], navigation: $navigation, perform: perform)
                     .id(page)
             }
@@ -374,7 +419,12 @@ private struct JournalContent: View {
                 }
                 JournalActions(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
                                destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
-                               submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) })
+                               submit: { send(input) }, manual: { present(.manual) }, asking: asking,
+                               ask: {
+                                   inputError = nil
+                                   asking.toggle()
+                                   typing = true
+                               }, example: { lookup($0, in: current) })
                     .overlay {
                         if searching {
                             Color.clear.contentShape(Rectangle())
@@ -392,6 +442,10 @@ private struct JournalContent: View {
     private func perform(_ action: JournalAction) {
         switch action {
         case .example(let text): fill(text)
+        case .page(.message(let id)):
+            if let message = ledger.snapshot?.messages.first(where: { $0.id == id }) {
+                openDetails(message, fromJournal: true)
+            }
         case .page(let next): navigate(to: next)
         case .day(let key): selectDay(key)
         case .delete(let entry):

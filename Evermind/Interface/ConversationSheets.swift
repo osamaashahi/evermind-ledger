@@ -150,19 +150,23 @@ struct MessageReviewSheet: View {
             ReviewEntry(source: suggestion, day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
                         quantity: localizedQuantity(suggestion.quantity), format: suggestion.amount == nil ? AmountFormat() : message.input.format)
         }
-        _entries = State(initialValue: entries ?? [ReviewEntry(day: message.input.day)])
+        let fields = entries ?? ConversationParser.reviewFields(message.input).map { hint in
+            ReviewEntry(day: message.input.day, item: hint.item, amount: hint.amount ?? "",
+                        quantity: localizedQuantity(hint.quantity), format: hint.amount == nil ? AmountFormat() : message.input.format)
+        }
+        _entries = State(initialValue: fields.isEmpty ? [ReviewEntry(day: message.input.day)] : fields)
     }
 
     var body: some View {
         ConversationForm(ledger: ledger, title: "Expense details", action: buttonTitle,
-                         identifier: "saveReview", finishTyping: { focus = nil }, prepare: review) {
+                         identifier: "saveReview", finishTyping: { focus = nil }, canSave: missingField == nil, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
             } header: {
                 Text("Original entry").ledgerSectionLabel()
             } footer: {
-                Text("Include each purchase once. Enter the total paid for each item.")
+                Text(guidance)
                     .foregroundStyle(Color.journalBody)
             }
             .ledgerRows()
@@ -214,10 +218,30 @@ struct MessageReviewSheet: View {
             .accessibilityIdentifier("addReviewItem")
             .ledgerRows()
         }
-        .onAppear {
-            if let missing = entries.first(where: { !$0.item.isEmpty && $0.amount.isEmpty }) {
-                focus = .price(missing.id)
-            }
+        .task {
+            await Task.yield()
+            if !Task.isCancelled { focus = missingField }
+        }
+    }
+
+    private var missingField: Field? {
+        for entry in entries {
+            if entry.item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return .item(entry.id) }
+            if entry.amount.isEmpty && !entry.canWait(on: message.input.day) { return .price(entry.id) }
+        }
+        return nil
+    }
+
+    private var guidance: String {
+        if message.proposal?.modelSuggested == true { return "Suggested by Sumrise. Check the details before saving." }
+        switch missingField {
+        case .item(let id):
+            return entries.first(where: { $0.id == id })?.amount.isEmpty == false
+                ? "What did you buy?" : "Enter the item and total only if you paid for it."
+        case .price(let id):
+            let name = entries.first(where: { $0.id == id })?.item ?? "this item"
+            return "How much did you pay for \(name)?"
+        default: return "Check the details before saving."
         }
     }
 
@@ -235,7 +259,7 @@ struct MessageReviewSheet: View {
                         .accessibilityIdentifier("reviewItem")
                         .focused($focus, equals: .item(id))
                         .submitLabel(.next)
-                        .onSubmit { focus = .price(id) }
+                        .onSubmit { focus = entry.wrappedValue.amount.isEmpty ? .price(id) : missingField }
                         .ledgerInput(focused: focus == .item(id))
                 }
                 VStack(alignment: .leading, spacing: 6) {
@@ -335,6 +359,7 @@ private struct ConversationForm<Fields: View>: View {
     let identifier: String
     let finishTyping: () -> Void
     let advance: (() -> Void)?
+    let canSave: Bool
     let prepare: () throws -> LedgerSession.Change
     let fields: () -> Fields
     @Environment(\.dismiss) private var dismiss
@@ -343,7 +368,7 @@ private struct ConversationForm<Fields: View>: View {
 
     init(ledger: LedgerSession, title: String, action: String, identifier: String,
          finishTyping: @escaping () -> Void, advance: (() -> Void)? = nil,
-         prepare: @escaping () throws -> LedgerSession.Change,
+         canSave: Bool = true, prepare: @escaping () throws -> LedgerSession.Change,
          @ViewBuilder fields: @escaping () -> Fields) {
         self.ledger = ledger
         self.title = title
@@ -351,6 +376,7 @@ private struct ConversationForm<Fields: View>: View {
         self.identifier = identifier
         self.finishTyping = finishTyping
         self.advance = advance
+        self.canSave = canSave
         self.prepare = prepare
         self.fields = fields
     }
@@ -364,6 +390,7 @@ private struct ConversationForm<Fields: View>: View {
                     VStack(spacing: 2) {
                         Button(action) { submit() }
                             .buttonStyle(LedgerButtonStyle())
+                            .disabled(!canSave)
                             .accessibilityIdentifier(identifier)
                         if let advance {
                             Button("Save & next") { submit(then: advance) }

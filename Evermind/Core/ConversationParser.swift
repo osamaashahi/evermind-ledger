@@ -81,6 +81,28 @@ enum ConversationParser {
         return intent
     }
 
+    /// Editable hints only. Never turn a partial match into payment evidence.
+    /// A list must parse in full, even if only one price is missing.
+    struct ReviewFields: Equatable {
+        let item: String
+        let amount: String?
+        let quantity: String?
+    }
+
+    static func reviewFields(_ input: ChatInput) -> [ReviewFields] {
+        guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
+              !SpendingLanguage.isQuestion(input.text, following: false) else { return [] }
+        if let list = shorthand(input, journal: true) {
+            return list.entries.map { ReviewFields(item: $0.item, amount: $0.amount, quantity: $0.quantity) }
+        }
+        let words = input.text.split(whereSeparator: \.isWhitespace)
+        if words.count == 2, ["spent", "paid"].contains(words[0].lowercased()),
+           (try? input.format.validate(String(words[1]))) != nil {
+            return [ReviewFields(item: "", amount: String(words[1]), quantity: nil)]
+        }
+        return []
+    }
+
     static func suggestedEntry(_ input: ChatInput) -> ChatEntry? {
         guard let list = shorthand(input), !list.measured, list.entries.count == 1,
               let entry = list.entries.first, entry.item.contains(where: \.isWhitespace)

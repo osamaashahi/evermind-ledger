@@ -170,7 +170,7 @@ struct ExpenseDraftCard: View {
             }
             .accessibilityIdentifier(unpriced ? "confirmDraft" : "editDraft")
             Button(role: .destructive, action: cancel) {
-                Text("Dismiss")
+                Text("Delete")
                     .frame(minHeight: 44)
                     .foregroundStyle(Color.journalMuted)
                     .contentShape(Rectangle())

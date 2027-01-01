@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ConversationSheet: Identifiable {
-    case currency, about, spending, allSpending, manual, book, dates, ask
+    case currency, about, spending, allSpending, manual, book, dates
     case compare(Purchase, PurchaseDraft)
     case edit(Purchase)
     case price(ChatMessage, ChatPart, ChatInput?)
@@ -14,7 +14,6 @@ enum ConversationSheet: Identifiable {
         case .book: return "book"
         case .allSpending: return "allSpending"
         case .dates: return "dates"
-        case .ask: return "ask"
         case .result: return "result"
         case .compare(_, let draft): return "compare-\(draft.id)"
         case .currency: return "currency"
@@ -24,6 +23,17 @@ enum ConversationSheet: Identifiable {
         case .price(_, let part, _): return "price-\(part.id)"
         case .review(let message): return "review-\(message.id)"
         }
+    }
+}
+
+extension ChatMessage {
+    /// Keep interrupted writes and currency conflicts on their recovery screens.
+    func canEditDirectly(in snapshot: LedgerSnapshot) -> Bool {
+        guard state == .review || state == .processing, suggestionAttempt == nil else { return false }
+        guard let hint = ConversationParser.suggestedCurrency(input) else { return true }
+        if let currency, currency != hint { return false }
+        if let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint { return false }
+        return true
     }
 }
 
@@ -51,7 +61,7 @@ struct PendingDetails: View {
         case .received:
             VStack(alignment: .leading) {
                 Text("This entry didn’t finish saving.").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
-                Text("Try again, or dismiss it if you’ve already added the expense.")
+                Text("Try again, or delete it if you’ve already added the expense.")
                     .font(.subheadline).foregroundStyle(Color.journalBody)
                 actions {
                     Button("Retry") { change(.journalDetails(message.input)) }
@@ -104,35 +114,15 @@ struct PendingDetails: View {
                                  cancel: discard)
                     .disabled(ledger.isBusy)
             } else {
-                manualReview
+                ProgressView("Opening details…")
             }
         case .number, .discarded, .linked, .posted, .question:
             EmptyView()
         }
     }
 
-    private var manualReview: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Add expense details").font(.journal(.title3)).foregroundStyle(Color.daybookInk)
-            Text(reason).font(.subheadline).foregroundStyle(Color.journalBody)
-            actions {
-                Button("Enter details") { present(.review(message)) }
-                    .fontWeight(.semibold).accessibilityIdentifier("reviewMessage")
-                dismissButton
-            }
-        }
-    }
-
-    private var reason: String {
-        let input = message.input
-        if input.text.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("/") {
-            return "Nothing was added. Try asking “How much did I spend today?”"
-        }
-        return "Enter the item and price, or dismiss this entry."
-    }
-
     private var dismissButton: some View {
-        Button("Dismiss", role: .destructive, action: discard)
+        Button("Delete", role: .destructive, action: discard)
             .accessibilityIdentifier("dismissMessage")
     }
 
