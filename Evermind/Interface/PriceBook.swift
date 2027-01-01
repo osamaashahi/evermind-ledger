@@ -1,187 +1,5 @@
 import SwiftUI
 
-/// All three sheets use the active ledger. A quote stays in the sheet's
-/// local state until the person explicitly confirms a purchase.
-struct PriceBook: View {
-    let ledger: LedgerSession
-    @State private var search = ""
-    @FocusState private var searching: Bool
-    @State private var destination: Destination?
-    @State private var index: [LedgerPriceSeries] = []
-
-    private enum Destination: Identifiable {
-        case history(Purchase), compare(Purchase), record
-
-        var id: String {
-            switch self {
-            case .history(let purchase): return "history-\(purchase.id)"
-            case .compare(let purchase): return "compare-\(purchase.id)"
-            case .record: return "record"
-            }
-        }
-    }
-
-    var body: some View {
-        PriceBookPanel(title: "Price book") {
-            FieldsScene()
-            finder.padding(.top, -23)
-            if ledger.snapshot != nil {
-                let term = ItemName.key(search)
-                results(term.isEmpty ? index : index.filter { $0.matches(term) })
-            }
-            Button { destination = .record } label: {
-                Label("Record a purchase", systemImage: "plus")
-            }
-            .buttonStyle(LedgerButtonStyle())
-            .accessibilityIdentifier("priceBookRecord")
-            .disabled(ledger.isBusy || ledger.snapshot == nil)
-            .padding(.top, 12)
-            Text("Add a quantity to compare prices. Purchases are grouped by item, variety, currency and compatible units.")
-                .font(.footnote)
-                .foregroundStyle(Color.journalBody)
-                .padding(.top, 12)
-        }
-        .onChange(of: ledger.version, initial: true) { _, _ in
-            index = ledger.snapshot.map { LedgerPriceSeries.groups(in: $0) } ?? []
-        }
-        .sheet(item: $destination) { route in
-            switch route {
-            case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
-            case .compare(let purchase): ComparePrice(ledger: ledger, purchase: purchase)
-            case .record: DaybookExpenseSheet(ledger: ledger)
-            }
-        }
-    }
-
-    private var finder: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted).accessibilityHidden(true)
-            TextField("Find an item", text: $search, prompt: Text("Find an item").foregroundColor(.journalMuted))
-                .focused($searching)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .accessibilityIdentifier("priceBookSearch")
-            if !search.isEmpty {
-                Button { search = "" } label: {
-                    Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44)
-                }
-                .foregroundStyle(Color.journalBody)
-                .accessibilityLabel("Clear search")
-            }
-        }
-        .padding(.leading, 14)
-        .padding(.trailing, search.isEmpty ? 14 : 0)
-        .frame(minHeight: 48)
-        .ledgerInput(focused: searching, inset: 0)
-        .shadow(color: .black.opacity(0.09), radius: 12, y: 8)
-    }
-
-    @ViewBuilder
-    private func results(_ groups: [LedgerPriceSeries]) -> some View {
-        let currencies = Set(groups.map(\.id.currency))
-        let common = currencies.count == 1 ? currencies.first : nil
-        HStack(alignment: .firstTextBaseline) {
-            Text("Last paid").font(.journal(.title2)).accessibilityAddTraits(.isHeader)
-            Spacer()
-            Text(common.map { "\($0.code) per unit" } ?? "Price per unit")
-                .font(.caption).foregroundStyle(Color.journalBody)
-                .multilineTextAlignment(.trailing)
-        }
-        .padding(.top, 24).padding(.bottom, 12)
-        if let first = groups.first {
-            VStack(spacing: 0) {
-                priceRow(first, showCurrency: common == nil)
-                Divider().overlay(Color.journalRule)
-                Button {
-                    destination = .compare(first.latest.purchase)
-                } label: {
-                    HStack {
-                        Text("Compare a new price")
-                        Spacer()
-                        Image(systemName: "arrow.right")
-                    }
-                    .font(.footnote.weight(.medium))
-                    .frame(minHeight: 46)
-                    .contentShape(Rectangle())
-                }
-                .foregroundStyle(Color.accentColor)
-                .accessibilityHint("Compare a price for \(first.latest.purchase.itemWithVariety)")
-                .accessibilityIdentifier("priceBookCompare")
-            }
-            .padding(.horizontal, 16)
-            .ledgerPanel()
-            LazyVStack(spacing: 0) {
-                ForEach(groups.dropFirst()) { group in
-                    priceRow(group, showCurrency: common == nil)
-                    if group.id != groups.last?.id { Divider().overlay(Color.journalRule) }
-                }
-            }
-        } else {
-            Text(ItemName.key(search).isEmpty
-                 ? "Add a quantity like \(LedgerQuantity.examples()) to start comparing prices."
-                 : "No measured purchases match that name.")
-                .foregroundStyle(Color.journalBody)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, 18)
-        }
-    }
-
-    private func priceRow(_ group: LedgerPriceSeries, showCurrency: Bool) -> some View {
-        let current = group.latest
-        let shopCount = group.latestByShop.count
-        let details = [current.purchase.shop, priceDay(current.purchase), localizedQuantity(current.purchase.quantity)]
-            .compactMap { $0 }.joined(separator: " · ")
-        let name = VStack(alignment: .leading, spacing: 3) {
-            Text(verbatim: current.purchase.itemWithVariety).font(.journal(.body))
-            Text(verbatim: details)
-                .font(.caption).foregroundStyle(Color.journalBody)
-        }
-        let price = VStack(alignment: .trailing, spacing: 4) {
-            Text(current.price.bookLabel(showCurrency: showCurrency)).font(.subheadline.weight(.semibold))
-            Text(shopCount > 1 ? "\(shopCount) shops" : change(group))
-                .font(.caption).foregroundStyle(Color.journalBody)
-        }
-        .monospacedDigit()
-        return Button {
-            destination = .history(current.purchase)
-        } label: {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
-                    name.fixedSize()
-                    Spacer(minLength: 0)
-                    if group.records.count > 1 && shopCount < 2 { PriceTrace(group: group) }
-                    price.fixedSize()
-                }
-                HStack {
-                    name.fixedSize()
-                    Spacer(minLength: 4)
-                    price.fixedSize()
-                }
-                VStack(alignment: .leading, spacing: 10) {
-                    name
-                    price.frame(maxWidth: .infinity, alignment: .trailing)
-                }
-            }
-            .multilineTextAlignment(.leading)
-            .padding(.vertical, 14)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Open price history")
-        .accessibilityIdentifier("priceBookItem-\(current.purchase.id)")
-    }
-
-    private func change(_ group: LedgerPriceSeries) -> String {
-        let current = group.latest.price
-        guard let previous = group.records.dropFirst().first?.price,
-              let delta = current.difference(from: previous) else { return "First purchase" }
-        if delta == 0 { return "Same price" }
-        let value = current.formatted(delta.magnitude, compact: true)
-        return "\(delta > 0 ? "+" : "−")\(value) / \(current.per)"
-    }
-}
-
 struct PriceHistory: View {
     let ledger: LedgerSession
     let purchase: Purchase
@@ -210,6 +28,11 @@ struct PriceHistory: View {
                         .ledgerPanel()
                 } else if let variety = latest.purchase.variety {
                     Text(verbatim: variety).font(.journal(.body))
+                }
+                if series.records.count > 1 {
+                    Text("Recent prices · \(series.id.currency.code) / \(series.id.per)")
+                        .font(.journalMeta(.caption)).padding(.top, 14)
+                    PriceTrace(group: series)
                 }
                 Button("Compare a new price") { comparing = latest.purchase }
                     .buttonStyle(LedgerButtonStyle())
@@ -605,7 +428,7 @@ private struct PriceTrace: View {
             context.stroke(line, with: ink, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
             context.fill(Path(ellipseIn: CGRect(x: end.x - 2.5, y: end.y - 2.5, width: 5, height: 5)), with: ink)
         }
-        .frame(width: 67, height: 28)
+        .frame(height: 88)
         .accessibilityHidden(true)
     }
 }

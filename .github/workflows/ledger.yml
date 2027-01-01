@@ -14,7 +14,7 @@ on:
         options: [macos-26, macos-latest, macos-15-intel]
         default: macos-26
       ui_test:
-        description: Optional simulator group (backup, qa, flows, journal or shops) or one PurchaseFlowTests method
+        description: Optional simulator group (screens, qa, flows, journal or shops) or one PurchaseFlowTests method
         type: string
         required: false
         default: ''
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   storage:
-    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup')
+    if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'screens')
     concurrency:
       group: swift-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: true
@@ -74,7 +74,7 @@ jobs:
       - name: Check the report script without Apple Intelligence
         run: bash Scripts/evaluate.sh --controls
   device-sdk:
-    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup'))
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'screens'))
     runs-on: macos-15-intel
     timeout-minutes: 15
     concurrency:
@@ -134,13 +134,13 @@ jobs:
       - name: Run iOS unit tests
         env:
           UI_TEST: ${{ inputs.ui_test }}
-        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'backup')
+        if: github.event_name != 'workflow_dispatch' || (inputs.ui_test == '' || inputs.ui_test == 'qa' || inputs.ui_test == 'journal' || inputs.ui_test == 'shops' || inputs.ui_test == 'screens')
         run: |
           set -o pipefail
           targets=(-only-testing:EvermindTests)
-          if [[ "$UI_TEST" == backup ]]; then
+          if [[ "$UI_TEST" == screens ]]; then
             targets=()
-            for suite in JournalBackupFileTests BackupMergeTests JournalArchiveTests ArchiveIntegrityTests BackupVerificationTests SpendingTrendsTests; do
+            for suite in SpendingFilterTests JournalBackupFileTests BackupMergeTests SpendingTrendsTests; do
               targets+=("-only-testing:EvermindTests/$suite")
             done
           fi
@@ -162,7 +162,8 @@ jobs:
           targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
             case "$UI_TEST" in
-              backup) tests=(testBackupMergeAndMonthlyTrends testBackupRestoreInEmptyJournal) ;;
+              screens) tests=(testBreakdownOpensMatchingExpenses testSearchExpensesAndCompleteTwoPrices
+                              testMonthlyTrendsFromSpending testJournalDataAndErasureGuards testShopAndVarietyPriceHistory) ;;
               shops) tests=(testShopAndVarietyPriceHistory testQuantityReminderAndEggRecall testOneTapPriceComparisonAndHistory
                             testElectricityHistoryAndCategories testPendingDetailsAndReadOnlyComposer
                             testDiscardManualPendingKeepsSpendingAndHistoryClean testCompactJournalSpacing) ;;

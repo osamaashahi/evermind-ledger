@@ -1,17 +1,50 @@
 #if os(iOS) && !SWIFT_PACKAGE
 import Foundation
-import UniformTypeIdentifiers
 import XCTest
 @testable import Evermind
 
+private struct JournalBackupFile: Sendable {
+    let name: String
+    let bytes: Data
+    let fileID: Data
+
+    var reference: String { JournalBackupStatus.reference(for: fileID) }
+
+    func matches(_ export: JournalBackup) -> Bool { export.fileID == fileID }
+
+    init(reading url: URL) throws {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        var coordinationError: NSError?
+        var result: Result<Data, Error>?
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { file in
+            result = Result { try Self.readBytes(file) }
+        }
+        if let coordinationError { throw coordinationError }
+        guard let result else { throw JournalFileError.fileFormat }
+        name = url.lastPathComponent
+        bytes = try result.get()
+        fileID = JournalBackup.identifier(for: bytes)
+    }
+
+    private static func readBytes(_ url: URL) throws -> Data {
+        let input = try FileHandle(forReadingFrom: url)
+        defer { try? input.close() }
+        var data = Data()
+        while data.count <= JournalBackup.maximumFileSize,
+              let chunk = try input.read(upToCount: 65536), !chunk.isEmpty {
+            data.append(chunk)
+        }
+        guard !data.isEmpty else { throw JournalFileError.fileFormat }
+        guard data.count <= JournalBackup.maximumFileSize else { throw JournalFileError.tooLarge }
+        return data
+    }
+}
+
 final class JournalBackupFileTests: XCTestCase {
-    func testFilesRegistrationAndGenericDataFallback() throws {
-        let type = JournalBackupFile.type
-        XCTAssertEqual(type.preferredFilenameExtension, "sumrise")
-        XCTAssertTrue(type.conforms(to: .data))
-        XCTAssertTrue(JournalBackupFile.readableTypes.contains(.data))
-        let types = try XCTUnwrap(Bundle.main.infoDictionary?["UTExportedTypeDeclarations"] as? [[String: Any]])
-        XCTAssertTrue(types.contains { $0["UTTypeIdentifier"] as? String == type.identifier })
+    func testBackupTypeIsNotRegistered() {
+        let types = Bundle.main.infoDictionary?["UTExportedTypeDeclarations"] as? [[String: Any]] ?? []
+        XCTAssertFalse(types.contains { $0["UTTypeIdentifier"] as? String == "com.osamaashahi.sumrise.backup" })
     }
 
     func testBackupImportDistinguishesFileFormatKeyAndAuthentication() async throws {

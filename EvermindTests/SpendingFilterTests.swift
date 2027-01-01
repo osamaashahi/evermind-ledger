@@ -3,6 +3,30 @@ import XCTest
 @testable import Evermind
 
 final class SpendingFilterTests: XCTestCase {
+    func testJournalDrillDownPreservesShopDatesCategoryAndCurrency() throws {
+        let usd = try XCTUnwrap(LedgerCurrency.lookup("USD"))
+        let jpy = try XCTUnwrap(LedgerCurrency.lookup("JPY"))
+        func row(_ day: String, _ currency: LedgerCurrency, _ shop: String, _ category: ExpenseCategory? = nil) -> Purchase {
+            Purchase(id: UUID(), lineID: UUID(), revision: 1, item: "Milk", amountMinor: 250,
+                     currency: currency, paidDay: day, categoryOverride: category, shop: shop)
+        }
+        let pending = PurchaseDraft(id: UUID(), item: "Milk", amount: "3", format: AmountFormat(),
+                                    paidDay: "2026-06-16", shop: "West Market")
+        let rows = [row("2026-06-11", usd, "West Market"), row("2026-06-12", usd, "West Market"),
+                    row("2026-06-18", jpy, "West Market"), row("2026-06-13", usd, "East"),
+                    row("2026-06-15", usd, "West Market", .dining)]
+        let book = Daybook(LedgerSnapshot(currency: usd, purchases: rows, pending: [pending]))
+        var scope = Daybook.Scope.week(ending: "2026-06-18")
+        scope.text = "west"
+        XCTAssertEqual(book.matching(scope).totals, [usd: 500, jpy: 250])
+        let matched = book.matching(scope.narrowed(to: .groceries))
+        XCTAssertEqual(matched.totals, [usd: 250, jpy: 250])
+        XCTAssertEqual(matched.pending, 1)
+        XCTAssertEqual(matched.purchases.map(\.id), [rows[2].id, rows[1].id])
+        scope.text = "missing"
+        XCTAssertTrue(book.matching(scope).days.isEmpty)
+    }
+
     func testLastDeselectionDoesNotBroadenTheSelection() throws {
         var filter = SpendingFilter()
         XCTAssertEqual(try filter.query(), SpendingQuery(items: .all))

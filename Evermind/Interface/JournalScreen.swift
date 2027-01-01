@@ -40,7 +40,6 @@ private struct JournalContent: View {
     @State private var receipt: JournalReceipt?
     @State private var deletingEntries = false
     @State private var inputError: String?
-    @State private var quantityError: String?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
@@ -105,7 +104,7 @@ private struct JournalContent: View {
                     !previous.pending.contains(where: { $0.id == draft.id })
                 }) {
                     // A manual entry owns its own nested currency sheet.
-                    if sheet?.id != "manual", sheet?.id != "book" {
+                    if sheet?.id != "manual" {
                         pendingChoice = true
                         if sheet == nil { showQueuedChoice() }
                     }
@@ -126,6 +125,9 @@ private struct JournalContent: View {
                composers.texts[id]?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false {
                 asking = false
             }
+        }
+        .onChange(of: today) { _, day in
+            if navigation.scope.filter.period == .day { navigation.scope.filter.day = day }
         }
         .onChange(of: phase) { _, value in
             if value == .active { today = PurchaseDay.key(Date()) }
@@ -194,15 +196,6 @@ private struct JournalContent: View {
             switch destination {
             case .manual:
                 DaybookExpenseSheet(ledger: ledger, day: page == .day ? selectedDay : nil)
-            case .quantities(let input, let entries, let reminders):
-                QuantityReminderSheet(reminders: reminders, input: input, entryCount: entries.count,
-                                      error: $quantityError) { choices in
-                    guard !sending, !ledger.isBusy else { return }
-                    quantityError = nil
-                    submit(.saveJournal(input, entries, quantities: choices), input: input)
-                }
-                .disabled(sending || ledger.isBusy)
-                .interactiveDismissDisabled(sending)
             case .suggestedExpense(let input, let item):
                 DaybookExpenseSheet(ledger: ledger, day: JournalIntent.expenseDay(input, today: today), suggestedItem: item) {
                     composers.finish(input, succeeded: true)
@@ -216,24 +209,15 @@ private struct JournalContent: View {
                     }.padding(20)
                 }
             case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
-            case .book: PriceBook(ledger: ledger)
-            case .trends:
-                if let snapshot = ledger.snapshot,
-                   let currency = snapshot.currency ?? snapshot.purchases.first?.currency ?? ledger.entryCurrency() {
-                    TrendsView(snapshot: snapshot, currency: currency)
-                } else {
-                    VStack(spacing: 16) {
-                        DaybookSheetTitle(title: "Trends")
-                        Text("Choose a currency and save an expense to see monthly spending.")
-                        Spacer()
-                    }.padding(20)
-                }
+            case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
             case .compare(let purchase, let offer, let readOnly):
                 ComparePrice(ledger: ledger, purchase: purchase, offer: offer, readOnly: readOnly)
-            case .allSpending: SpendingSheet(ledger: ledger)
+            case .allSpending:
+                let scope = page == .all ? navigation.scope : Daybook.Scope.week(ending: today)
+                SpendingSheet(ledger: ledger, filter: scope.filter, search: scope.text, showExpenses: showExpenses)
             case .currency: CurrencySheet(ledger: ledger)
             case .about: AboutSheet(ledger: ledger)
-            case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
+            case .spending: SpendingSheet(ledger: ledger, filter: todayFilter, showExpenses: showExpenses)
             case .edit(let purchase): DaybookExpenseSheet(ledger: ledger, purchase: purchase)
             case .price(let original, let part, let number):
                 PendingPriceFlow(ledger: ledger, message: original, part: part, number: number,
@@ -319,6 +303,13 @@ private struct JournalContent: View {
         guard !sending, let id = ledger.snapshot?.activeChatID else { return }
         composers.update(example, in: id, day: destinationDay)
         typing = true
+    }
+
+    private func showExpenses(_ scope: Daybook.Scope) {
+        sheet = nil
+        navigation.scope = scope
+        navigation.matchPosition = nil
+        navigate(to: .all)
     }
 
     private func showQueuedChoice() {
@@ -429,12 +420,6 @@ private struct JournalContent: View {
             else { typing = false; priceInput = input }
             return
         case .entries(let entries):
-            let reminders = QuantityReminder.missing(in: entries, snapshot: snapshot)
-            if !reminders.isEmpty {
-                quantityError = nil
-                present(.quantities(input, entries, reminders))
-                return
-            }
             command = .saveJournal(input, entries)
         case .interpret, .review:
             command = .journalDetails(input)
@@ -450,7 +435,6 @@ private struct JournalContent: View {
             do {
                 try await ledger.apply(command)
                 composers.finish(input, succeeded: true)
-                if case .quantities = sheet { sheet = nil }
                 if let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
                     if message.state == .posted {
                         selectDay(message.input.day)
@@ -460,11 +444,7 @@ private struct JournalContent: View {
                 }
             } catch {
                 composers.finish(input, succeeded: false)
-                if case .quantities = sheet {
-                    quantityError = error.localizedDescription
-                } else {
-                    correctInput(error.localizedDescription)
-                }
+                correctInput(error.localizedDescription)
             }
         }
     }
@@ -602,7 +582,7 @@ private struct JournalContent: View {
                                    present: present, change: change, discard: { erase(.eraseReview(turn)) }).padding(22)
                 }.id(turn.id)
             } else {
-                LedgerScreen(snapshot: current, entryCurrency: ledger.entryCurrency(), page: page, today: today, selected: selectedDay ?? today,
+                LedgerScreen(ledger: ledger, snapshot: current, entryCurrency: ledger.entryCurrency(), page: page, today: today, selected: selectedDay ?? today,
                              canSuggest: !typing && !asking && input.text.isEmpty, focus: $typing, searchFocus: $searching,
                              highlighted: receipt?.highlighted ?? [], navigation: $navigation, perform: perform)
                     .id(page)
@@ -624,30 +604,32 @@ private struct JournalContent: View {
                     .accessibilityHint("Dismiss the keyboard")
                     .accessibilityIdentifier("composerError")
                 }
-                JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
-                               today: today, destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
-                               submit: { send(input) }, manual: { present(.manual) }, asking: asking,
-                               ask: {
-                                   inputError = nil
-                                   asking.toggle()
-                                   typing = true
-                               }, example: { lookup($0, in: current) })
-                    .toolbar {
-                        if !matches.isEmpty, let suggestions {
-                            ToolbarItem(placement: .keyboard) {
-                                JournalSuggestionsBar(matches: matches) {
-                                    fill(suggestions.completing(binding.wrappedValue, with: $0, format: input.format))
+                if page == .day || !input.text.isEmpty || asking {
+                    JournalActions(snapshot: current, text: binding, input: input, sending: sending, entryCurrency: ledger.entryCurrency(for: input), focus: $typing,
+                                   today: today, destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
+                                   submit: { send(input) }, manual: { present(.manual) }, asking: asking,
+                                   ask: {
+                                       inputError = nil
+                                       asking.toggle()
+                                       typing = true
+                                   }, example: { lookup($0, in: current) })
+                        .toolbar {
+                            if !matches.isEmpty, let suggestions {
+                                ToolbarItem(placement: .keyboard) {
+                                    JournalSuggestionsBar(matches: matches) {
+                                        fill(suggestions.completing(binding.wrappedValue, with: $0, format: input.format))
+                                    }
                                 }
                             }
                         }
-                    }
-                    .overlay {
-                        if searching {
-                            Color.clear.contentShape(Rectangle())
-                                .onTapGesture { searching = false }
-                                .accessibilityHidden(true)
+                        .overlay {
+                            if searching {
+                                Color.clear.contentShape(Rectangle())
+                                    .onTapGesture { searching = false }
+                                    .accessibilityHidden(true)
+                            }
                         }
-                    }
+                }
             }
         }
         .frame(maxWidth: 660)
@@ -685,7 +667,7 @@ private struct JournalContent: View {
                   $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency &&
                       $0.id.per == quantity.per && $0.id.variety == offer.variety.map(ItemName.key)
               }) else {
-            correctInput("No matching price for \(offer.item). Check the variety, unit and currency in Price book.")
+            correctInput("No matching price for \(offer.item). Check the variety, unit and currency in the expense history.")
             return
         }
         let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,

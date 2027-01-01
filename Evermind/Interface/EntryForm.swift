@@ -200,7 +200,6 @@ struct DaybookExpenseSheet: View {
     @State private var labelsExpanded = false
     @State private var input: EntryFields
     @State private var saving = false
-    @State private var previousQuantity: String?
     @State private var failure: String?
     @State private var datePicker = false
     @State private var historyExpanded = false
@@ -210,7 +209,7 @@ struct DaybookExpenseSheet: View {
     @Environment(\.dynamicTypeSize) private var size
 
     private enum Route: String, Identifiable {
-        case compare, currency
+        case history, currency
         var id: String { rawValue }
     }
 
@@ -253,18 +252,21 @@ struct DaybookExpenseSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 DaybookSheetTitle(title: purchase == nil ? "New expense" : "Expense details")
-                date
                 inputs
                 if let purchase, let draft = try? input.draft(),
                    let newAmount = try? draft.minorUnits(in: purchase.currency), newAmount != purchase.amountMinor {
                     original(purchase, updatedAmount: newAmount)
                 }
-                Button(title, action: requestSave)
+                Button(title, action: commit)
                     .buttonStyle(LedgerButtonStyle())
                     .accessibilityIdentifier(purchase == nil ? "addExpense" : "applyEdit")
                     .disabled(input.item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
                               (purchase != nil && pending) || unchanged)
                 if let purchase { details(purchase) }
+                else {
+                    Text("Leave the amount blank to add a price later.")
+                        .font(.footnote).foregroundStyle(Color.journalMuted)
+                }
             }
             .padding(.horizontal, 21).padding(.top, 13).padding(.bottom, 25)
             .frame(maxWidth: 620)
@@ -301,19 +303,8 @@ struct DaybookExpenseSheet: View {
         .interactiveDismissDisabled(saving || ledger.isBusy)
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
-        .presentationDetents(purchase == nil && !size.isAccessibilitySize && !labelsExpanded ? [.height(424), .large] : [.large])
+        .presentationDetents([.large])
         .task { if purchase == nil { focus = input.item.isEmpty ? .item : .amount } }
-        .confirmationDialog("Add quantity for \(input.item)?", isPresented: Binding(
-            get: { previousQuantity != nil }, set: { if !$0 { previousQuantity = nil } }
-        ), titleVisibility: .visible, presenting: previousQuantity) { previous in
-            Button("Use last · \(localizedQuantity(previous))") {
-                input.quantity = localizedQuantity(previous)
-                commit()
-            }
-            Button("Enter quantity") { focus = .quantity }
-            Button("Save without quantity", action: commit)
-            Button("Cancel", role: .cancel) {}
-        }
         .alert("Couldn’t finish", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
@@ -324,8 +315,8 @@ struct DaybookExpenseSheet: View {
             Group {
                 switch destination {
                 case .currency: CurrencySheet(ledger: ledger)
-                case .compare:
-                    if let purchase { ComparePrice(ledger: ledger, purchase: purchase) }
+                case .history:
+                    if let purchase { PriceHistory(ledger: ledger, purchase: purchase) }
                 }
             }
             .modifier(PrivacyCover())
@@ -341,24 +332,24 @@ struct DaybookExpenseSheet: View {
         let style = Date.FormatStyle().weekday(.abbreviated).month(.abbreviated).day()
         let stamp = day.formatted(input.day.prefix(4) == today.prefix(4) ? style : style.year())
         let prefix = input.day == today ? "Today · " : ""
-        let hint = purchase == nil ? ". Leave a price blank to finish later." : ""
-        return VStack(alignment: .leading, spacing: 4) {
-            let row = size.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-                : AnyLayout(HStackLayout())
-            row {
-                Button {
-                    focus = nil
-                    datePicker.toggle()
-                } label: {
-                    Text(prefix + stamp + hint)
-                        .font(.subheadline).foregroundStyle(Color.journalBody)
-                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44)
-                }
-                .accessibilityHint("Change the purchase date")
-                if purchase != nil {
-                    if !size.isAccessibilitySize { Spacer(minLength: 0) }
+        return VStack(spacing: 0) {
+            Button {
+                focus = nil
+                datePicker.toggle()
+            } label: {
+                HStack {
+                    Label("Date", systemImage: "calendar")
+                    Spacer()
+                    Text(prefix + stamp)
+                    Image(systemName: "chevron.down").font(.caption2)
+                }.frame(minHeight: 46)
+            }
+            .accessibilityHint("Change the purchase date")
+            if purchase != nil || !pending {
+                Divider()
+                HStack {
+                    Label("Category", systemImage: "tag")
+                    Spacer()
                     categoryMenu
                 }
             }
@@ -397,18 +388,35 @@ struct DaybookExpenseSheet: View {
     }
 
     @ViewBuilder private var inputs: some View {
-        let layout = size.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
-        layout {
-            field("Item", placeholder: "Item name", text: $input.item, id: "itemInput", key: .item)
-            field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Pending" : "Price",
-                  text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
+        field("Item", placeholder: "Item name", text: $input.item, id: "itemInput", key: .item)
+        field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Add later" : "Price",
+              text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
+        date.font(.subheadline).padding(.horizontal, 14).ledgerPanel()
+        DisclosureGroup(isExpanded: $labelsExpanded) {
+            VStack(spacing: 12) {
+                field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
+                      text: $input.quantity, id: "quantityInput", key: .quantity)
+                PurchaseLabelFields(shop: $input.shop, variety: $input.variety, focus: $focus)
+            }.padding(.vertical, 10)
+        } label: {
+            let details = [input.quantity, input.variety, input.shop].filter { !$0.isEmpty }
+            VStack(alignment: .leading, spacing: 3) {
+                Label("More details", systemImage: "slider.horizontal.3").font(.subheadline)
+                Text(details.isEmpty ? "Quantity, shop & variety" : details.joined(separator: " · "))
+                    .font(.caption).foregroundStyle(Color.journalMuted)
+            }.padding(.vertical, 10)
         }
-        field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
-              text: $input.quantity, id: "quantityInput", key: .quantity)
-        if labelsExpanded {
-            PurchaseLabelFields(shop: $input.shop, variety: $input.variety, focus: $focus)
+        .accessibilityIdentifier("moreDetails")
+        .padding(.horizontal, 14).ledgerPanel()
+        if input.quantity.isEmpty, !input.item.isEmpty,
+           let prior = QuantityReminder.lastQuantity(for: input.item, variety: PurchaseDraft.trimmedLabel(input.variety),
+                                                     in: ledger.snapshot) {
+            Button("Use last quantity · \(localizedQuantity(prior))") {
+                input.quantity = localizedQuantity(prior)
+                labelsExpanded = true
+                focus = nil
+            }
+            .font(.subheadline).accessibilityIdentifier("useLastQuantity")
         }
         if let currency, let draft = try? input.draft(), let unit = draft.unitPrice(in: currency) {
             Text(unit.label).font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
@@ -419,11 +427,7 @@ struct DaybookExpenseSheet: View {
     private func field(_ label: String, placeholder: String, text: Binding<String>, id: String,
                        key: EntryField) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            if key == .quantity {
-                quantityHeader(label)
-            } else {
-                LedgerFieldLabel(title: label)
-            }
+            LedgerFieldLabel(title: label, optional: key == .quantity)
             TextField(placeholder, text: text, prompt: Text(placeholder).foregroundColor(.journalMuted))
                 .focused($focus, equals: key)
                 .keyboardType(key == .amount ? .decimalPad : .default)
@@ -441,38 +445,6 @@ struct DaybookExpenseSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func quantityHeader(_ title: String) -> some View {
-        let summary = [input.shop, input.variety].compactMap(PurchaseDraft.trimmedLabel).joined(separator: " · ")
-        let stacked = size >= .xxLarge
-        let layout = stacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
-        return layout {
-            LedgerFieldLabel(title: title, optional: true).layoutPriority(1)
-            if !stacked { Spacer(minLength: 0) }
-            Button {
-                focus = nil
-                labelsExpanded.toggle()
-            } label: {
-                HStack(spacing: 4) {
-                    Text(verbatim: labelsExpanded || summary.isEmpty ? "Shop & variety" : summary)
-                        .lineLimit(stacked ? nil : 1)
-                    Image(systemName: labelsExpanded ? "chevron.up" : "chevron.down")
-                        .font(.caption2.weight(.semibold))
-                }
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.accentColor)
-                .padding(.top, 12).padding(.bottom, 6)
-                .contentShape(Rectangle())
-            }
-            .padding(.top, -12).padding(.bottom, -6)
-            .accessibilityLabel("Shop and variety")
-            .accessibilityValue(summary)
-            .accessibilityHint(labelsExpanded ? "Hide optional fields" : "Show optional fields")
-            .accessibilityIdentifier("shopAndVariety")
-        }
-    }
-
     private func original(_ old: Purchase, updatedAmount: Int64) -> some View {
         let delta = updatedAmount - old.amountMinor
         return VStack(alignment: .leading, spacing: 6) {
@@ -487,17 +459,21 @@ struct DaybookExpenseSheet: View {
 
     @ViewBuilder private func details(_ old: Purchase) -> some View {
         if old.unitPrice != nil {
-            Button("Compare a price") { focus = nil; route = .compare }
-                .frame(minHeight: 44).accessibilityIdentifier("entryCompare")
-                .font(.subheadline.weight(.medium))
-                .disabled(!unchanged)
+            Button {
+                focus = nil
+                route = .history
+            } label: {
+                Label("Price history", systemImage: "chart.xyaxis.line").frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            }
+            .disabled(!unchanged)
+            .accessibilityIdentifier("entryPriceHistory")
         }
         Divider().overlay(Color.journalRule)
         let actions = size.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(spacing: 16))
         actions {
-            Button(historyExpanded ? "Hide history" : "History") {
+            Button(historyExpanded ? "Hide entry history" : "Entry history") {
                 focus = nil
                 historyExpanded.toggle()
             }
@@ -525,17 +501,6 @@ struct DaybookExpenseSheet: View {
                 dismiss()
             }
             catch { failure = error.localizedDescription }
-        }
-    }
-
-    private func requestSave() {
-        if purchase == nil, input.quantity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-           let previous = QuantityReminder.lastQuantity(for: input.item, variety: PurchaseDraft.trimmedLabel(input.variety),
-                                                        in: ledger.snapshot) {
-            focus = nil
-            previousQuantity = previous
-        } else {
-            commit()
         }
     }
 

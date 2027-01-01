@@ -31,7 +31,6 @@ struct JournalBar: View {
     let backTitle: String
     let back: () -> Void
     let perform: (JournalAction) -> Void
-    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
 
     var body: some View {
         HStack(spacing: 0) {
@@ -60,16 +59,17 @@ struct JournalBar: View {
             }
             Spacer(minLength: 0)
             Menu {
-                Button("All expenses") { perform(.page(.all)) }.accessibilityIdentifier("menuEntries")
-                Button("Price book") { perform(.sheet(.book)) }.accessibilityIdentifier("priceBook")
-                Button("Trends") { perform(.sheet(.trends)) }.accessibilityIdentifier("trends")
-                Button("Pending (\(pending))") { perform(.page(.pending)) }
-                Button("Browse by date") { perform(.sheet(.dates)) }
+                if page != .day {
+                    Button("Daybook") { perform(.page(.day)) }
+                }
+                if page != .all {
+                    Button("All expenses") { perform(.page(.all)) }.accessibilityIdentifier("menuEntries")
+                }
                 Button("Spending") { perform(.sheet(.allSpending)) }.accessibilityIdentifier("showSpending")
+                if pending > 0 && page != .pending {
+                    Button("Pending (\(pending))") { perform(.page(.pending)) }
+                }
                 Divider()
-                Picker("Appearance", selection: $appearance) {
-                    ForEach(DaybookAppearance.allCases) { mode in Text(mode.rawValue).tag(mode) }
-                }.pickerStyle(.menu)
                 Button("Settings") { perform(.sheet(.about)) }.accessibilityIdentifier("settings")
             } label: {
                 Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(Rectangle())

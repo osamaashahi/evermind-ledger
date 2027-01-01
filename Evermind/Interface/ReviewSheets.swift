@@ -172,6 +172,7 @@ struct CurrencySheet: View {
 }
 
 struct AboutSheet: View {
+    @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     @Environment(JournalLock.self) private var lock
     let ledger: LedgerSession
     @State private var changingCurrency = false
@@ -182,6 +183,21 @@ struct AboutSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Picker("Appearance", selection: $appearance) {
+                        Text("System").tag(DaybookAppearance.system)
+                        Text("Paper").tag(DaybookAppearance.light)
+                        Text("Ink").tag(DaybookAppearance.dark)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("appearance")
+                    JournalLandscape()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.conversation)
+                } header: {
+                    Text("Appearance").ledgerSectionLabel()
+                }
+                .ledgerRows()
                 Section {
                     if let snapshot = ledger.snapshot, let currency = snapshot.currency {
                         LabeledContent("Default currency", value: currency.code)
@@ -234,7 +250,7 @@ struct AboutSheet: View {
                 }
                 .ledgerRows()
                 Section {
-                    Text("Use sample expenses while we verify recovery. This ledger is excluded from device backups.")
+                    Text("Use sample expenses only. Your journal lives on this iPhone and is excluded from device backups.")
                     Text("Deleting an expense also deletes its edits and linked records.")
                 } header: {
                     Text("Test build").ledgerSectionLabel()
@@ -248,7 +264,7 @@ struct AboutSheet: View {
         }
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.large])
         .onDisappear { lock.clearSetupMessage() }
         .sheet(isPresented: $choosingPending) {
             CurrencySheet(ledger: ledger).modifier(PrivacyCover())

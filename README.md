@@ -1,16 +1,18 @@
 # Sumrise
 
-A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to search all expenses, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
+A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Open **All expenses** to filter by date, category, item or shop. Choose **Breakdown** for totals and select a category to return to the matching expenses. **Spending → Trends** shows monthly comparisons. **Settings → Appearance** switches themes. Both Rakaposhi scenes and the fonts are bundled for offline use.
 
 - **Settings → Privacy → Require Face ID** or **Require Touch ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id-and-touch-id).
 - The [Home Screen widget](Docs/Daybook.md#home-screen-widget) opens the expense form. Its medium size also opens today’s spending and Ask. Spending data stays in the app.
 - Drag across the weekday strip to change the selected day, entries and total. Swipe inside an expense row to reveal **Delete**. A full swipe erases it immediately.
-- **+** opens the item, amount and optional quantity form. Leave the price blank to finish later. Expand [Shop & variety](Docs/Daybook.md#shops-and-varieties) to distinguish stores and products.
+- **+** opens the item, amount and optional quantity form. Leave the price blank to finish later. Expand [More details](Docs/Daybook.md#shops-and-varieties) to distinguish stores and products.
 - The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Return adds another line. Tap the up arrow to submit. Undo reverses a fresh save. Confirming an older draft keeps its earlier edits and has no Undo. The first priced save defaults to the iPhone’s regional currency. Override it in Settings before the first save. A conflicting code leaves the draft editable. A model suggestion always needs explicit confirmation.
-- [Categories and history](Docs/Daybook.md#categories-and-edit-history) work offline. Filter **Spending** by category, correct a category beside the expense date, or open **History** to see just the changes. Electricity accepts kWh.
-- Ask right in the input bar. “How much did I spend on milk?” opens a read-only result. “Coffee today” lets you choose **Search spending** or **Add expense**. Use **Ask** to force a lookup or hold it for examples. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain in local storage and backups.
+- [Categories and history](Docs/Daybook.md#categories-and-edit-history) work offline. Filter **Spending** by category, correct a category beside the expense date, or open **Entry history** to see just the changes. Electricity accepts kWh.
+- Ask right in the input bar. “How much did I spend on milk?” opens a read-only result. “Coffee today” lets you choose **Search spending** or **Add expense**. Use **Ask** to force a lookup or hold it for examples. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain on this iPhone.
 
-Use fictional expenses for this QA build. If you may return to an older version, first export an encrypted backup in the old build. This update upgrades the local journal to schema 9 on first launch. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
+- Tap a measured purchase and open **Price history** to compare an offer. **Pending** accepts a price inline for an item with a confirmed currency.
+
+Use fictional expenses for this QA build. There is no backup, restore or export in this build. The journal is excluded from device backups. Removing the app or erasing the journal permanently removes local data. The schema remains at version 9.
 
 ## Run on an iPhone or Simulator
 

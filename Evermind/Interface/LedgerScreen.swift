@@ -15,8 +15,8 @@ enum JournalAction {
 struct JournalNavigation {
     fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
-    fileprivate var search = ""
-    fileprivate var matchPosition: Daybook.Position?
+    var scope = Daybook.Scope()
+    var matchPosition: Daybook.Position?
 
     func pastSummary(on selected: String) -> Bool {
         guard day == selected, let position = positions[.day] else { return false }
@@ -25,6 +25,8 @@ struct JournalNavigation {
 }
 
 struct LedgerScreen: View {
+    let ledger: LedgerSession
+    @State private var editingPrice: UUID?
     let snapshot: LedgerSnapshot
     let entryCurrency: LedgerCurrency?
     let page: JournalPage
@@ -51,12 +53,15 @@ struct LedgerScreen: View {
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
         let index = book ?? Daybook(snapshot)
-        let matches = page == .all && book == nil ? index.search(navigation.search) : searchResults
+        let matches = page == .all && book == nil ? index.matching(navigation.scope) : searchResults
         VStack(spacing: 0) {
             if page == .all {
                 VStack(spacing: 6) {
                     timelineHeading
                     searchField
+                    if !searching {
+                        JournalFilters(filter: $navigation.scope.filter)
+                    }
                 }
                 .padding(.horizontal, 22).padding(.bottom, 6)
                 .overlay { if focus.wrappedValue { dismissKeyboard } }
@@ -67,12 +72,12 @@ struct LedgerScreen: View {
         .onChange(of: snapshot, initial: true) { _, new in
             let latest = Daybook(new)
             book = latest
-            searchResults = page == .all ? latest.search(navigation.search) : nil
+            searchResults = page == .all ? latest.matching(navigation.scope) : nil
         }
     }
 
     private func journalList(_ index: Daybook, matches: Daybook.Search?) -> some View {
-        let filtered = matches != nil
+        let filtered = matches != nil && !ItemName.key(navigation.scope.text).isEmpty
         let savedPosition = filtered ? navigation.matchPosition : navigation.positions[page]
         let keyboardUp = focus.wrappedValue || searching
         return ScrollViewReader { proxy in
@@ -128,13 +133,18 @@ struct LedgerScreen: View {
                     proxy.scrollTo("summary", anchor: .top)
                 }
             }
-            .onChange(of: navigation.search) { _, term in
+            .onChange(of: navigation.scope) { _, scope in
                 guard page == .all else { return }
                 revealedEntry = nil
-                searchResults = index.search(term)
-                if searchResults != nil && navigation.matchPosition?.id != "matches" {
+                searchResults = index.matching(scope)
+                if !ItemName.key(scope.text).isEmpty {
                     navigation.matchPosition = Daybook.Position("matches")
-                    if filtered { proxy.scrollTo("matches", anchor: .top) }
+                    proxy.scrollTo("matches", anchor: .top)
+                } else if let saved = navigation.positions[.all], let days = searchResults?.days,
+                          let id = saved.target(in: days) {
+                    proxy.scrollTo(id, anchor: .top)
+                } else {
+                    proxy.scrollTo("matches", anchor: .top)
                 }
             }
         }
@@ -195,17 +205,25 @@ struct LedgerScreen: View {
 
     @ViewBuilder private func timeline(_ index: Daybook, matches: Daybook.Search?) -> some View {
         let groups = page == .pending ? index.unfinished : matches?.days ?? index.days
-        if page == .pending { timelineHeading.modifier(listRow("pendingHeading")) }
+        let searchingItems = page == .all && !ItemName.key(navigation.scope.text).isEmpty
+        if page == .pending {
+            timelineHeading.modifier(listRow("pendingHeading"))
+            if !groups.isEmpty {
+                Text("Pending entries stay out of spending until you finish them.")
+                    .font(.footnote).foregroundStyle(Color.journalMuted)
+                    .padding(.vertical, 8).modifier(listRow("pendingHelp"))
+            }
+        }
         if let matches {
-            searchSummary(matches).modifier(listRow("matches", filtered: true))
+            searchSummary(matches).modifier(listRow("matches", filtered: searchingItems))
         } else if groups.isEmpty {
             Text(page == .pending ? "All caught up." : "Your expenses will appear here.")
                 .foregroundStyle(Color.journalBody).padding(.vertical, 24)
                 .modifier(listRow("empty"))
         }
         ForEach(groups) { group in
-            dateHeading(group).modifier(listRow(group.id, in: group, filtered: matches != nil))
-            rows(group, totals: group.totals, filtered: matches != nil)
+            dateHeading(group).modifier(listRow(group.id, in: group, filtered: searchingItems))
+            rows(group, totals: group.totals, filtered: searchingItems)
         }
     }
 
@@ -336,12 +354,14 @@ struct LedgerScreen: View {
         HStack {
             Text(page == .pending ? "Pending" : "All expenses").font(.journal(.title))
             Spacer()
-            if searching {
+            if page == .pending {
+                Text("All dates").ledgerSectionLabel()
+            } else if searching {
                 Button("Done") { searching = false }
                     .font(.subheadline.weight(.medium)).frame(minHeight: 44)
                     .foregroundStyle(Color.accentColor)
-            } else if page == .all && ItemName.key(navigation.search).isEmpty {
-                Button("Spending") { perform(.sheet(.allSpending)) }
+            } else if page == .all {
+                Button("Breakdown") { perform(.sheet(.allSpending)) }
                     .font(.subheadline.weight(.medium)).frame(minHeight: 44)
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("showSpending")
@@ -353,13 +373,13 @@ struct LedgerScreen: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted)
                 .accessibilityHidden(true)
-            TextField("Search by item, shop or variety", text: $navigation.search)
+            TextField("Search by item, shop or variety", text: $navigation.scope.text)
                 .focused(searchFocus)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .submitLabel(.search).onSubmit { searching = false }
                 .frame(minHeight: 44).accessibilityIdentifier("expenseSearch")
-            if !navigation.search.isEmpty {
-                Button { navigation.search = "" } label: {
+            if !navigation.scope.text.isEmpty {
+                Button { navigation.scope.text = "" } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(Color.journalMuted)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
@@ -377,15 +397,26 @@ struct LedgerScreen: View {
             } else {
                 if let totals = matches.totals {
                     if !totals.isEmpty {
-                        Text(matches.includesPartialMatches ? "Spent on matches, including partial names" : "Spent on matching items").font(.caption).foregroundStyle(Color.journalBody)
+                        Text(matches.includesPartialMatches ? "Including partial matches" : "\(matches.purchases.count) paid")
+                            .ledgerSectionLabel()
                         ForEach(totals.keys.sorted { $0.code < $1.code }, id: \.code) { currency in
                             Text(currency.code + " " + currency.formatted(totals[currency, default: 0]))
-                                .font(.journal(.headline)).monospacedDigit()
+                                .font(.journal(.title)).monospacedDigit()
                                 .accessibilityIdentifier("searchTotal-\(currency.code)")
                         }
                     }
                 } else {
                     Text("Total unavailable").font(.headline)
+                }
+                if !navigation.scope.text.isEmpty,
+                   let purchase = matches.purchases.first(where: {
+                       $0.unitPrice != nil && ItemName.identity($0.item) == ItemName.identity(navigation.scope.text)
+                   }) {
+                    Button("Price history for " + [purchase.item, purchase.variety].compactMap { $0 }.joined(separator: " · ")) {
+                        perform(.sheet(.history(purchase)))
+                    }
+                    .buttonStyle(.borderless).font(.subheadline)
+                    .accessibilityIdentifier("searchPriceHistory")
                 }
                 let pending = matches.pending
                 if pending > 0 {
@@ -425,25 +456,47 @@ struct LedgerScreen: View {
             let panel = UnevenRoundedRectangle(topLeadingRadius: first ? 11 : 0, bottomLeadingRadius: last ? 11 : 0,
                                               bottomTrailingRadius: last ? 11 : 0, topTrailingRadius: first ? 11 : 0)
             let recent = isHighlighted(entry)
-            rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
-                // Keep the group outline, separators and highlight stationary.
-                .modifier(JournalDeleteSwipe(id: entry.id, revealed: $revealedEntry,
-                                             pending: entry.isPending, delete: { delete(entry) }))
-                .background {
-                    panel.fill(recent ? Color.journalPale : Color.paper)
-                        .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
-                }
-                .clipShape(panel)
-                .overlay(alignment: .bottom) {
-                    if !last { Color.journalRuleSoft.frame(height: 1).allowsHitTesting(false) }
-                }
-                .overlay {
-                    panel.strokeBorder(Color.journalRule)
-                        .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
-                        .clipped().allowsHitTesting(false)
-                }
-                .modifier(listRow(entry.id, in: day, filtered: filtered))
+            if page == .pending, case .missing(let message, let part) = entry, editingPrice == part.id,
+               let currency = message.currency {
+                let next = nextPending(after: part.id)
+                InlinePrice(ledger: ledger, part: part, currency: currency, metadata: metadata(entry),
+                            hasNext: next != nil, complete: { editingPrice = $0 ? next : nil },
+                            details: { amount, format in
+                                let number = amount.isEmpty ? nil : ChatInput(text: amount, day: entry.day, format: format, currency: currency)
+                                perform(.sheet(.price(message, part, number)))
+                            })
+                    .id(part.id)
+                    .modifier(listRow(entry.id, in: day, filtered: filtered))
+            } else {
+                rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
+                    // Keep the group outline, separators and highlight stationary.
+                    .modifier(JournalDeleteSwipe(id: entry.id, revealed: $revealedEntry,
+                                                 pending: entry.isPending, delete: { delete(entry) }))
+                    .background {
+                        panel.fill(recent ? Color.journalPale : Color.paper)
+                            .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
+                    }
+                    .clipShape(panel)
+                    .overlay(alignment: .bottom) {
+                        if !last { Color.journalRuleSoft.frame(height: 1).allowsHitTesting(false) }
+                    }
+                    .overlay {
+                        panel.strokeBorder(Color.journalRule)
+                            .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
+                            .clipped().allowsHitTesting(false)
+                    }
+                    .modifier(listRow(entry.id, in: day, filtered: filtered))
+            }
         }
+    }
+
+    private func nextPending(after id: UUID) -> UUID? {
+        let ids = (book ?? Daybook(snapshot)).unfinished.flatMap(\.entries).compactMap { entry -> UUID? in
+            guard case .missing(let message, let part) = entry, message.currency != nil else { return nil }
+            return part.id
+        }
+        guard ids.count > 1, let index = ids.firstIndex(of: id) else { return nil }
+        return ids[(index + 1) % ids.count]
     }
 
     private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
@@ -563,7 +616,9 @@ struct LedgerScreen: View {
     private func open(_ entry: Daybook.Entry) {
         switch entry {
         case .purchase(let purchase): perform(.sheet(.edit(purchase)))
-        case .missing(let message, let part): perform(.sheet(.price(message, part, nil)))
+        case .missing(let message, let part):
+            if page == .pending, message.currency != nil { editingPrice = part.id }
+            else { perform(.sheet(.price(message, part, nil))) }
         case .currency:
             if let currency = snapshot.currency { perform(.change(.confirm(currency))) }
             else { perform(.sheet(.currency)) }
@@ -586,6 +641,73 @@ struct LedgerScreen: View {
             }
         }
         .frame(maxWidth: .infinity).padding(.vertical, 24)
+    }
+}
+
+private struct InlinePrice: View {
+    let ledger: LedgerSession
+    let part: ChatPart
+    let currency: LedgerCurrency
+    let metadata: String
+    let hasNext: Bool
+    let complete: (Bool) -> Void
+    let details: (String, AmountFormat) -> Void
+    @State private var amount = ""
+    @State private var format = AmountFormat()
+    @State private var operation = UUID()
+    @State private var saving = false
+    @State private var errorMessage: String?
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(verbatim: part.item).font(.journal(.title2))
+                Spacer()
+                Button { complete(false) } label: { Image(systemName: "chevron.up") }
+                    .accessibilityLabel("Collapse")
+            }
+            Text(verbatim: metadata).font(.footnote).foregroundStyle(Color.journalMuted)
+            HStack {
+                TextField("Amount", text: $amount)
+                    .keyboardType(.decimalPad).focused($focused)
+                    .accessibilityLabel("Price for \(part.item)").accessibilityIdentifier("priceInput")
+                    .onChange(of: amount) { _, _ in operation = UUID(); errorMessage = nil }
+                Text(currency.code).font(.journalMeta(.caption))
+            }.ledgerInput(focused: focused)
+            if let errorMessage { Text(errorMessage).font(.footnote).foregroundStyle(Color.accentColor) }
+            Button("Save price") { save(advance: false) }
+                .buttonStyle(LedgerButtonStyle()).disabled(amount.isEmpty)
+                .accessibilityIdentifier("savePrice")
+            HStack {
+                Button("Edit details") { focused = false; details(amount, format) }
+                Spacer()
+                if hasNext {
+                    Button("Save & next") { save(advance: true) }
+                        .disabled(amount.isEmpty).accessibilityIdentifier("saveNextPrice")
+                }
+            }.font(.subheadline).frame(minHeight: 44)
+        }
+        .buttonStyle(.borderless).padding(14).ledgerPanel()
+        .disabled(saving || ledger.isBusy)
+        .task { focused = true }
+    }
+
+    private func save(advance: Bool) {
+        guard !saving, !ledger.isBusy else { return }
+        let reply = PriceReply(id: operation, part: part, amount: amount, format: format)
+        saving = true
+        Task {
+            defer { saving = false }
+            do {
+                _ = try format.minorUnits(reply.amount, currency: currency)
+                try await ledger.apply(.price(reply))
+                complete(advance)
+            } catch {
+                errorMessage = error.localizedDescription
+                focused = true
+            }
+        }
     }
 }
 

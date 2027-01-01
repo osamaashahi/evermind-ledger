@@ -1,18 +1,20 @@
 # Sumrise for iPhone
 
-Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. The menu opens **Price book**, **Pending**, **All expenses**, **Spending**, **Appearance** and **Settings**.
+Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. Use **All expenses** to search by item, shop or variety and filter by date or category. Tap **Breakdown** to inspect those same payments. **Spending** opens the last seven days from Daybook. Tap a bar, category or **View expenses** to inspect the purchases. Each currency has its own total. Ask in Spending is a read-only lookup across the journal. Include dates and items in the question.
 
-## Ink and Paper
+The pending count on Daybook is for the selected day. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
-Daybook starts in **System** unless you have already chosen an appearance. Switch between **Dark ink**, **Warm paper** and **System** under **Sumrise menu → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
+## Ink## Ink and Paper
+
+Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. System follows the iPhone setting. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
 ## Face ID and Touch ID
 
-Under **Settings → Privacy**, **Require Face ID** or **Require Touch ID** starts off. Enabling it requires a successful biometric match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device and does not protect exported files.
+Under **Settings → Privacy**, **Require Face ID** or **Require Touch ID** starts off. Enabling it requires a successful biometric match. On launch and after returning from the background, iOS asks you to authenticate before the journal opens. Your iPhone passcode is the fallback for unlocking or turning off protection. Only iOS handles biometrics. The switch controls access to this app on this device.
 
-On each supported iPhone type, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. During an ordinary app switch, drafts, forms and an unfinished backup stay in memory behind authentication. Try switching to a password manager and back, then verify that the key matches the same export. A device lock that removes data protection access, a terminated process or a relaunch clears unsaved work. The erase confirmation must never survive a trip to the background.
+On each supported iPhone type, cancel setup and check the switch stays off. Enable it, leave Sumrise while viewing an expense and reopen. Cancel authentication and check the journal stays hidden. Tap **Unlock Sumrise** to retry. Repeat after a cold launch. Cancel turning the switch off, then authenticate to turn it off and verify it stays off after relaunch. During an ordinary app switch, drafts and forms stay in memory behind authentication. A device lock that removes data protection access, a terminated process or a relaunch clears unsaved work. The erase confirmation must never survive a trip to the background.
 
 ## Regional defaults
 
@@ -28,9 +30,9 @@ On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream r
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select the same Personal Team for both **Evermind** and **SumriseWidget** under Signing & Capabilities. Keep the existing app bundle identifier to upgrade in place. The widget identifier must be the app identifier followed by .widget. Choose **Product → Test** for the iOS test targets.
 
-**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Deleting an expense also erases its history. Open **Settings → Journal data** for [encrypted backup, merge, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Deleting an expense also erases its history. **Settings → Journal data** contains only guarded erasure. There is no backup, restore, merge or export. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
 
-Before installing over an earlier build, export an encrypted backup if you might want to downgrade. Use **Settings → Journal data**. This update reads old backups and upgrades the local journal to schema 9 on launch. Older builds cannot open the upgraded journal.
+This release uses schema 9. Older builds may not open an upgraded journal.
 
 ## Home Screen widget
 
@@ -38,27 +40,27 @@ Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, an
 
 ## Repeat quantities and item totals
 
-When you add a familiar purchase without a quantity, Sumrise asks for the quantity if an earlier receipt had one. Choose the last quantity, type a different one, or save without it. The list composer asks once for all missing quantities. An earlier amount is never applied automatically. An old electricity count in pieces does not become a kWh suggestion.
+When you add a familiar purchase without a quantity, saving proceeds without interruption. In the form choose **Use last quantity** to reuse an earlier measurement. An earlier amount is never applied automatically. An old electricity count in pieces does not become a kWh suggestion.
 
-“How much have I been spending on eggs?” includes known egg varieties such as desi eggs, brown eggs and free-range eggs. The question covers recorded purchases across days. Similar rules apply to common types of milk, bread and rice. Asking about a specific label narrows the answer. Price comparisons keep different products and varieties separate.
+“How much have I been spending on eggs?” includes known varieties such as desi eggs. Price comparisons still require matching products.
 
 ## Trends
 
-Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
+Open **Spending → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
 
 For this month, compare the same number of days in each month. The main total still covers every payment to date. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
 
 ## Shops and varieties
 
-In **New expense** or **Expense details**, tap **Shop & variety** next to Quantity. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.
+In **New expense** or **Expense details**, tap **More details**. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.
 
-Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open **Price book → Milk · Whole** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
+Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open the Whole milk expense and choose **Price history** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
 
-With no quantity, open **History** on the expense to see receipt totals from different shops. Add a quantity to compare unit prices. For a shop name with digits or a more complex label, use the optional fields in the form.
+With no quantity, open **Entry history** on the expense to see receipt totals from different shops. Add a quantity to compare unit prices. For a shop name with digits or a more complex label, use the optional fields in the form.
 
 ## Categories and edit history
 
-Sumrise assigns a category from the item name on this iPhone. The same rules work for older journals, new purchases and restored receipts. Unknown names and conflicting matches go to **Other**. Tap a saved expense, choose the category beside the purchase date and save to correct that purchase. **Automatic** returns to the suggested category. A correction travels with the receipt in encrypted backups. The original text, amount and other purchases with the same name stay intact.
+Sumrise assigns a category from the item name on this iPhone. The same rules work for older journals and new purchases. Unknown names and conflicting matches go to **Other**. Tap a saved expense, choose the category beside the purchase date and save to correct that purchase. **Automatic** returns to the suggested category. The original text, amount and other purchases with the same name stay intact.
 
 Use **Spending → Category** with any date range, or ask “How much did I spend on groceries today?” Choosing an individual item replaces the category filter. If a purchase is literally named “Car”, ask about “car category” for the wider group. Questions can compare two categories. When a list mixes category and item names, request one at a time.
 
@@ -66,13 +68,13 @@ Water tankers and water bills belong to **Utilities**. Bottled water belongs to 
 
 Enter “Electricity 17320” and add quantity “433” in the expense editor. Check for **433 kWh** at **40 per kWh**, with total 17,320. Older explicit “433 pcs” amounts stay as recorded. Replace the quantity with “433 kWh” to correct one. Unrelated counts such as six oranges still use pieces.
 
-Open **History** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
+Open **Entry history** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
 
 ## Test everyday tasks
 
-Check the app switcher with locking on and off, including when a chooser, Files, a recovery key or an alert is showing. No financial details or recovery key should be visible. Repeat the checks with VoiceOver. Try updating yesterday’s purchase to today before noon. Change time zones and check that saved calendar dates stay the same.
+Check the app switcher with locking on and off, including when a chooser or an alert is showing. No financial details should be visible. Repeat the checks with VoiceOver. Try updating yesterday’s purchase to today before noon. Change time zones and check that saved calendar dates stay the same.
 
-The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `qa` for the full core checks, unsigned iOS build, iOS unit tests and five simulator scenarios covering entry, spacing, lock, widget URLs, categories and electricity. Select `flows` for seven further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. Select `journal` for device and unit checks plus six simulator scenarios for intent, the weekday dial, deletion, compact layout and keyboard behavior. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
+The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `screens` for the simplified screens and `qa` for the full core checks, unsigned iOS build, iOS unit tests and five simulator scenarios covering entry, spacing, lock, widget URLs, categories and electricity. Select `flows` for seven further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. Select `journal` for device and unit checks plus six simulator scenarios for intent, the weekday dial, deletion, compact layout and keyboard behavior. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
 
 - With a currency set, enter “6 oranges for 170”. Expect one expense for 170 with quantity 6 pcs. A whole number like 6 in a Quantity field also means pieces. Use a unit for measurements like 1.5 kg.
 - Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, confirm **Save as pending** in the details sheet or tap **+** and leave the amount blank.
@@ -95,7 +97,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Tap the up arrow. On an iPhone set to the US region, the first save should use USD automatically. After saving, Daybook should show 560. The milk row should show 2 L.
 2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
-4. Repeat the comparison and tap **Save purchase** once. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
+4. Repeat the comparison and tap **Save purchase** once. Spending should reach 860. Open **Milk → Price history** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
 5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
 6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Delete expense** and verify a total of 860 after relaunch.
 
@@ -108,7 +110,7 @@ Use the Daybook input bar for purchases. A fully parsed list saves in one action
 ## Checks before a wider trial
 
 - Enter “Dragon fruit” as a new item and cancel the editor. Open the row in **Pending**. Check that the item is filled in and enter only the total.
-- Open an expense with a quantity and expand **History**. Check the comparable prices and recorded entry together.
+- Open an expense with a quantity and expand **Entry history**. Check the comparable prices and recorded entry together.
 - Select a day in the calendar and check that it opens immediately. Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
 - Save an unpriced item, then long-press its row and delete it. Confirm that it leaves Pending and spending is unchanged.
 - Verify System, Warm paper and Dark ink. In each theme, check the sun or moon stays round and clear of the date and amount. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.

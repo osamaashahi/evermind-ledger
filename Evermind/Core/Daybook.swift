@@ -124,7 +124,51 @@ struct Daybook {
         }
     }
 
+    /// The same scope drives the timeline, totals and drill-downs. A shop or
+    /// partial item search must not turn into a whole-item spending query.
+    struct Scope: Equatable {
+        var text = ""
+        var filter = SpendingFilter()
+
+        static func week(ending day: String) -> Self {
+            var scope = Self()
+            scope.filter.period = .range
+            scope.filter.first = PurchaseDay.offset(day, by: -6) ?? day
+            scope.filter.last = day
+            return scope
+        }
+
+        func narrowed(to category: ExpenseCategory) -> Self {
+            var result = self
+            result.filter.selection = .category(category)
+            return result
+        }
+    }
+
+    func matching(_ scope: Scope) -> Search {
+        guard let query = try? scope.filter.query() else { return Search(days: []) }
+        let candidates = search(scope.text) ?? Search(days: days)
+        let names = query.namedItems.map { Set($0.map(ItemName.identity)) }
+        let groups = candidates.days.compactMap { day -> Day? in
+            guard query.includes(day: day.id) else { return nil }
+            let entries = day.entries.filter { entry in
+                if let category = query.items.category {
+                    if case .currency(let draft) = entry { return draft.category == category }
+                    return (entry.purchase?.category ?? .suggested(for: entry.item)) == category
+                }
+                if case .variants(let base, _) = query.items, entry.isPending {
+                    return GroceryRecall.contains(entry.item, for: base)
+                }
+                return names?.contains(ItemName.identity(entry.item)) ?? true
+            }
+            return entries.isEmpty ? nil : Day(id: day.id, entries: entries)
+        }
+        return Search(days: groups, includesPartialMatches: candidates.includesPartialMatches)
+    }
+
     struct Search {
+        var purchases: [Purchase] { days.flatMap { $0.entries.compactMap(\.purchase) } }
+
         let days: [Day]
         var includesPartialMatches = false
         var pending: Int { days.reduce(0) { $0 + $1.pending } }

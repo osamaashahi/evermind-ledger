@@ -4,12 +4,11 @@ import XCTest
 final class PurchaseFlowTests: XCTestCase {
     private var app: XCUIApplication!
 
-    private func start(largeText: Bool = false, backupFixture: Bool = false) {
+    private func start(largeText: Bool = false) {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchEnvironment["EVERMIND_UI_TEST_ID"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        if backupFixture { app.launchEnvironment["SUMRISE_BACKUP_FIXTURE"] = "1" }
         if largeText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         }
@@ -71,6 +70,8 @@ final class PurchaseFlowTests: XCTestCase {
             checkField(amount, value: price)
         }
         if let quantity {
+            if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
+            tap(app.buttons["moreDetails"])
             let count = app.textFields["quantityInput"]
             tap(count)
             count.typeText(quantity)
@@ -149,33 +150,12 @@ final class PurchaseFlowTests: XCTestCase {
     }
     #endif
 
-    func testBackupMergeAndMonthlyTrends() {
-        start(backupFixture: true)
-        enter("Tea", "5")
-        checkTotal("USD 5.00")
-        openMenuItem("settings", label: "Settings")
-        tap(app.buttons["journalData"])
-        tap(app.buttons["chooseBackup"])
-        tap(app.buttons["verifyBackup"])
-        let merge = app.buttons["mergeBackup"]
-        XCTAssertTrue(merge.waitForExistence(timeout: 45))
-        XCTAssertTrue(merge.isEnabled && merge.isHittable)
-        capture("Verified backup with missing expenses")
-        tap(merge)
-        XCTAssertTrue(app.staticTexts["backupMerged"].waitForExistence(timeout: 30))
-        tap(app.buttons["closeBackupResult"])
-        tap(app.buttons["chooseBackup"])
-        tap(app.buttons["verifyBackup"])
-        XCTAssertTrue(merge.waitForExistence(timeout: 45))
-        XCTAssertFalse(merge.isEnabled)
-        capture("All backed up expenses already present")
-        tap(app.buttons["closeBackupResult"])
-        app.terminate()
-        launch()
-        // On hosted Intel simulators the first accessibility query after
-        // relaunch can block for longer than the usual 30 seconds.
-        checkTotal("USD 1,005.00", timeout: 90)
-        openMenuItem("trends", label: "Trends")
+    func testMonthlyTrendsFromSpending() {
+        start()
+        enter("Electricity", "1000", quantity: "25 kWh")
+        checkTotal("USD 1,000.00")
+        openMenuItem("showSpending", label: "Spending")
+        tap(app.buttons["trends"])
         let utilities = app.buttons["trendCategory-utilities"]
         XCTAssertTrue(utilities.waitForExistence(timeout: 25))
         capture("Monthly spending")
@@ -187,18 +167,19 @@ final class PurchaseFlowTests: XCTestCase {
         capture("Electricity receipts")
     }
 
-    func testBackupRestoreInEmptyJournal() {
-        start(backupFixture: true)
-        openMenuItem("settings", label: "Settings")
-        tap(app.buttons["journalData"])
-        tap(app.buttons["chooseBackup"])
-        tap(app.buttons["verifyBackup"])
-        let restore = app.buttons["restoreJournal"]
-        XCTAssertTrue(restore.waitForExistence(timeout: 45))
-        XCTAssertTrue(restore.isEnabled && restore.isHittable)
-        capture("Restore on an empty installation")
-        tap(restore)
-        checkTotal("USD 1,000.00")
+    func testBreakdownOpensMatchingExpenses() {
+        start()
+        post("Milk 20, Bread 10, Taxi 50", expecting: "Save")
+        checkTotal("USD 80.00")
+        openMenuItem("showSpending", label: "Spending")
+        checkTotal("USD 80.00", id: "spending-USD")
+        tap(app.buttons["breakdown-groceries"])
+        checkTotal("USD 30.00", id: "searchTotal-USD")
+        XCTAssertTrue(app.buttons["dayPurchase-Milk"].exists)
+        XCTAssertFalse(app.buttons["dayPurchase-Taxi"].exists)
+        tap(app.buttons["showSpending"])
+        checkTotal("USD 30.00", id: "spending-USD")
+        capture("Groceries in both views")
     }
 
     func testJournalDataAndErasureGuards() {
@@ -210,10 +191,10 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 5.00")
         openMenuItem("settings", label: "Settings")
         tap(app.buttons["journalData"])
-        XCTAssertTrue(app.buttons["exportCSV"].waitForExistence(timeout: 15))
-        tap(app.buttons["createBackup"])
-        XCTAssertTrue(app.staticTexts["backupKey"].waitForExistence(timeout: 15))
-        XCTAssertFalse(app.buttons["Save encrypted backup"].isEnabled)
+        XCTAssertTrue(app.buttons["eraseJournal"].waitForExistence(timeout: 15))
+        for name in ["exportCSV", "createBackup", "chooseBackup", "restoreJournal", "mergeBackup"] {
+            XCTAssertFalse(app.buttons[name].exists)
+        }
         app.terminate()
         launch()
         checkTotal("USD 5.00")
@@ -276,7 +257,8 @@ final class PurchaseFlowTests: XCTestCase {
 
         openMenuItem("showSpending", label: "Spending")
         checkTotal("USD 900.00", id: "spending-USD")
-        tap(app.segmentedControls.buttons["Today"])
+        tap(app.buttons["choosePeriod"])
+        tap(app.buttons["Today"])
         tap(app.buttons["chooseItems"])
         tap(app.buttons["select-Onions"])
         tap(app.buttons["select-Carrots"])
@@ -443,6 +425,7 @@ final class PurchaseFlowTests: XCTestCase {
         let category = app.buttons["expenseCategory"]
         XCTAssertTrue(category.waitForExistence(timeout: 15))
         checkField(category, value: "Utilities")
+        tap(app.buttons["moreDetails"])
         let quantity = app.textFields["quantityInput"]
         tap(quantity)
         quantity.typeText("433")
@@ -450,7 +433,9 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["applyEdit"])
         checkTotal("USD 17,320.00")
         tap(expense)
+        tap(app.buttons["moreDetails"])
         checkField(quantity, value: "433 kWh")
+        tap(app.buttons["moreDetails"])
         XCTAssertTrue(app.staticTexts["entryRate"].label.contains("40.00 / kWh"))
         tap(app.buttons["entryHistory"])
         let change = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Added quantity' AND label CONTAINS '433 kWh'")).firstMatch
@@ -493,6 +478,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 220.00")
         for item in ["oranges", "Carrots"] {
             tap(app.buttons["dayPurchase-\(item)"])
+            tap(app.buttons["moreDetails"])
             checkField(app.textFields["quantityInput"], value: "6 pcs")
             tap(app.buttons["Close"])
         }
@@ -748,6 +734,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["pendingCount"].exists)
         tap(app.buttons["dayPurchase-Bread"])
         checkTotal("USD 100.00 / pack", id: "entryRate")
+        tap(app.buttons["moreDetails"])
         XCTAssertEqual(app.textFields["quantityInput"].value as? String, "1 pack")
     }
 
@@ -799,30 +786,21 @@ final class PurchaseFlowTests: XCTestCase {
         post("6 Desi eggs for 170", expecting: "Save")
         checkTotal("USD 170.00")
         post("Desi eggs 180", expecting: "Save")
-        let usePrevious = app.buttons["useQuantity-0"]
-        XCTAssertTrue(usePrevious.waitForExistence(timeout: 15))
-        XCTAssertTrue(usePrevious.label.contains("6"))
-        capture("Optional repeat quantity")
-        tap(usePrevious)
-        let save = app.buttons["saveQuantities"]
-        tap(save)
+        XCTAssertFalse(app.buttons["saveQuantities"].exists)
         checkTotal("USD 350.00")
         post("how much have i been spending on eggs", expecting: "Check spending")
         answer("USD 350.00")
         capture("Eggs includes desi eggs")
         tap(app.buttons["Close"])
         post("Desi eggs 200", expecting: "Save")
-        XCTAssertTrue(save.waitForExistence(timeout: 15))
-        XCTAssertTrue(save.label.contains("without quantity"))
-        tap(save)
         checkTotal("USD 550.00")
         app.terminate()
         launch()
         checkTotal("USD 550.00")
-        openMenuItem("settings", label: "Settings")
-        tap(app.buttons["journalData"])
-        XCTAssertTrue(app.buttons["chooseBackup"].waitForExistence(timeout: 15))
-        XCTAssertFalse(app.buttons["restoreJournal"].exists)
+        tap(app.buttons["dayPurchase-Desi eggs"].firstMatch)
+        XCTAssertTrue(app.buttons["useLastQuantity"].waitForExistence(timeout: 15))
+        tap(app.buttons["useLastQuantity"])
+        checkField(app.textFields["quantityInput"], value: "6 pcs")
     }
 
     func testShopAndVarietyPriceHistory() {
@@ -830,7 +808,7 @@ final class PurchaseFlowTests: XCTestCase {
         post("1 L Milk 250", expecting: "Save")
         checkTotal("USD 250.00")
         tap(app.buttons["dayPurchase-Milk"])
-        tap(app.buttons["shopAndVariety"])
+        tap(app.buttons["moreDetails"])
         let shop = app.textFields["shopInput"]
         let variety = app.textFields["varietyInput"]
         tap(shop)
@@ -848,12 +826,11 @@ final class PurchaseFlowTests: XCTestCase {
         app.terminate()
         launch()
         checkTotal("USD 700.00")
-        openMenuItem("priceBook", label: "Price book")
-        let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceBookItem-' AND label CONTAINS 'Whole'")).firstMatch
+        let whole = app.buttons.matching(NSPredicate(format: "identifier == 'dayPurchase-Milk' AND label CONTAINS 'Whole'")).firstMatch
         tap(whole)
+        tap(app.buttons["entryPriceHistory"])
         XCTAssertTrue(app.staticTexts["Last paid by shop · USD / L"].waitForExistence(timeout: 25))
         capture("Whole milk prices by shop")
-        // The price book beneath this sheet still contains the Skim product.
         // Assert the receipt rows in the opened series, not the whole app.
         let history = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceHistoryRow-'"))
         for (name, amount) in [("West Market", "250"), ("Fresh Mart", "260")] {
@@ -878,8 +855,9 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["Close without saving"])
         checkTotal("USD 410.00")
 
-        openMenuItem("priceBook", label: "Price book")
-        tap(app.buttons["priceBookCompare"])
+        tap(app.buttons["dayPurchase-Milk"])
+        tap(app.buttons["entryPriceHistory"])
+        tap(app.buttons["Compare a new price"])
         replaceAmount("1.5", in: app.textFields["offerQuantity"])
         let price = app.textFields["offerAmount"]
         tap(price)
@@ -890,9 +868,6 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(verdict.waitForExistence(timeout: 25))
         tap(app.buttons["savePriceOffer"])
         XCTAssertFalse(app.alerts.firstMatch.exists)
-        let items = NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-                                "priceBookItem-", "200 / L")
-        tap(app.buttons.matching(items).firstMatch)
         XCTAssertTrue(app.staticTexts["Price history · USD / L"].waitForExistence(timeout: 25))
         for amount in ["USD 300.00 for 1.5 L", "USD 410.00 for 2 L"] {
             let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", amount)).firstMatch
