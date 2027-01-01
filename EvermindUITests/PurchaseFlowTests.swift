@@ -793,12 +793,16 @@ final class PurchaseFlowTests: XCTestCase {
         let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceBookItem-' AND label CONTAINS 'Whole'")).firstMatch
         tap(whole)
         XCTAssertTrue(app.staticTexts["Last paid by shop · USD / L"].waitForExistence(timeout: 25))
+        capture("Whole milk prices by shop")
+        // The price book beneath this sheet still contains the Skim product.
+        // Assert the receipt rows in the opened series, not the whole app.
+        let history = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceHistoryRow-'"))
         for (name, amount) in [("West Market", "250"), ("Fresh Mart", "260")] {
-            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", name, amount)).firstMatch
+            let row = history.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", name, amount)).firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 15), "Missing \(name) at \(amount)")
         }
-        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'East Market'")).firstMatch.exists)
-        capture("Whole milk prices by shop")
+        XCTAssertEqual(history.count, 2)
+        XCTAssertFalse(history.matching(NSPredicate(format: "label CONTAINS 'East Market'")).firstMatch.exists)
     }
 
     func testOneTapPriceComparisonAndHistory() {

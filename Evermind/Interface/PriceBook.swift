@@ -255,6 +255,7 @@ struct PriceRecords: View {
                     Button { inspect(record.purchase) } label: { historyRow(record) }
                         .buttonStyle(.plain)
                         .accessibilityHint("View the journal entry")
+                        .accessibilityIdentifier("priceHistoryRow-\(record.id)")
                 } else {
                     historyRow(record)
                 }
