@@ -201,13 +201,9 @@ final class PurchaseFlowTests: XCTestCase {
     }
 
     private func post(_ text: String, expecting action: String? = nil) {
-        tap(app.buttons["typeExpense"])
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         let save = app.buttons["saveTyped"]
-        // Type opens the editor with focus. Swiping the journal while the
-        // keyboard appears can interrupt input on a slower Simulator.
-        XCTAssertTrue(field.waitForExistence(timeout: 20))
-        if !app.keyboards.firstMatch.waitForExistence(timeout: 3) { field.tap() }
+        tap(field)
         field.typeText(text)
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
         XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 8), .completed,
@@ -432,7 +428,8 @@ final class PurchaseFlowTests: XCTestCase {
     func testWelcomeQuestionAndEmptyAnswer() {
         start()
         XCTAssertFalse(app.buttons["recentQuestions"].exists)
-        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "chatInput").firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["typeExpense"].exists)
         tap(app.buttons["daybookMenu"])
         XCTAssertTrue(app.buttons["All entries"].waitForExistence(timeout: 15) || app.buttons["menuEntries"].exists)
         XCTAssertFalse(app.buttons["conversations"].exists)
@@ -451,7 +448,7 @@ final class PurchaseFlowTests: XCTestCase {
         post("Coffee 7, Tea 3")
         tap(app.buttons["currencySuggestion"])
         checkTotal("USD 10.00")
-        ask("How much did I spend on coffee today?")
+        post("How much did I spend on coffee today?", expecting: "Check spending")
         answer("USD 7.00")
         tap(app.buttons["Close"])
         tap(app.buttons["askEvermind"])

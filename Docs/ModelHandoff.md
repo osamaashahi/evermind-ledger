@@ -6,7 +6,7 @@
 
 | Area | Active path | Safety boundary |
 | --- | --- | --- |
-| Direct entry | `ConversationParser`, `ExpenseSuggestion`, `DaybookLanguage` | The Type action shows the parsed lines before saving. Unpriced entries stay pending. |
+| Direct entry | `ConversationParser`, `ExpenseSuggestion`, `DaybookLanguage` | The Daybook input bar shows the parsed lines before saving. Unpriced entries stay pending. |
 | Harder purchase sentences | `V13Runtime` loads the packaged JavaScript and weights. `V13Suggestion` verifies the original text and price. | The result is an editable draft. A timeout or invalid prediction leaves manual review available. Only explicit confirmation can save a suggestion. |
 | Spending questions | `SpendingLanguage` and `QuestionDates` resolve scope. `SpendingReader` computes answers from confirmed revisions. | Keep named items, dates and currencies separate. Ask for clarification when scope is unclear. Never let a model write SQL or invent an amount. |
 
@@ -62,4 +62,4 @@ Run `bash Scripts/query-standalone.sh check` to rebuild the candidate and compar
 
 ## Journal interface
 
-Ask now uses an independent read-only call to the Swift parser and spending reader. It supplies no conversation context and saves no new question. Type shows prices, names and quantities before committing a deterministic parse. The model still only proposes drafts. Use the standalone check for the current question goal. Keep the multi-turn tests as historical controls and for compatibility with older storage. The previous 144-message replay tests the historical confirmation path. See the direct-save tests in JournalArchiveTests and the separate journal check on 972 labeled non-purchases for the current entry path.
+Ask now uses an independent read-only call to the Swift parser and spending reader. It supplies no conversation context and saves no new question. The Daybook input bar shows prices, names and quantities before committing a deterministic parse. The model still only proposes drafts. Use the standalone check for the current question goal. Keep the multi-turn tests as historical controls and for compatibility with older storage. The previous 144-message replay tests the historical confirmation path. See the direct-save tests in JournalArchiveTests and the separate journal check on 972 labeled non-purchases for the current entry path.

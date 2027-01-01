@@ -10,66 +10,90 @@ struct JournalActions: View {
     let manual: () -> Void
     let ask: () -> Void
 
-    @Binding var editing: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var heightClass
 
     var body: some View {
-        VStack(spacing: 10) {
-            if editing {
-                HStack(spacing: 12) {
-                    TextField("Tea 180, bread 80", text: $text, axis: .vertical)
-                        .lineLimit(1...4).focused(focus)
-                        .font(.body).autocorrectionDisabled().textInputAutocapitalization(.never)
-                        .accessibilityLabel("Expense").accessibilityIdentifier("expenseInput")
-                        .ledgerInput(focused: focus.wrappedValue)
-                        .contentShape(Rectangle())
-                        .simultaneousGesture(TapGesture().onEnded { focus.wrappedValue = true })
-                        .task {
-                            await Task.yield()
-                            guard !Task.isCancelled else { return }
-                            focus.wrappedValue = true
-                        }
-                    Button("Cancel") { text = ""; editing = false; focus.wrappedValue = false }
-                        .frame(minHeight: 44).foregroundStyle(Color.journalBody)
+        let ready = !sending && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let date = input.day == PurchaseDay.key(.now) ? "" : dayLabel(input.day, today: "") + " · "
+        let label = sending ? "Working…" : (ready ? date + action : "Enter an expense or question")
+        let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
+
+        VStack(spacing: 7) {
+            HStack(alignment: .bottom, spacing: 3) {
+                Button(action: manual) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundStyle(Color.daybookInk)
+                        .frame(width: 36, height: 36)
+                        .background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
-                if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    let date = input.day == PurchaseDay.key(.now) ? "" : dayLabel(input.day, today: "") + " · "
-                    Button(action: submit) {
-                        Text(verbatim: sending ? "Saving…" : date + action)
-                    }.buttonStyle(LedgerButtonStyle()).accessibilityIdentifier("saveTyped")
-                }
-            } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 16) {
-                        manualButton
-                        typeButton.fixedSize()
-                        askButton.fixedSize()
-                    }
-                    VStack {
-                        manualButton
-                        HStack(spacing: 24) { typeButton; askButton }
-                    }
+                .accessibilityLabel("New expense").accessibilityIdentifier("newExpense")
+                TextField("Log a purchase or ask…", text: $text,
+                          prompt: Text("Log a purchase or ask…").foregroundColor(.journalMuted), axis: .vertical)
+                    .font(.callout)
+                    .foregroundStyle(Color.daybookInk)
+                    .lineLimit(1...(typeSize.isAccessibilitySize || heightClass == .compact ? 2 : 4))
+                    .focused(focus).autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .submitLabel(.done).onSubmit { focus.wrappedValue = false }
+                    .padding(.vertical, 10).frame(minHeight: 44)
+                    .accessibilityIdentifier("expenseInput")
+                if ready || sending {
+                    Button { text = "" } label: {
+                        Image(systemName: "xmark").font(.footnote)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }.accessibilityLabel("Clear input")
+                } else {
+                    Button(action: ask) {
+                        Text("Ask").font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.daybookInk).padding(.horizontal, 13)
+                            .frame(minHeight: 36).background(Color.journalPale, in: RoundedRectangle(cornerRadius: 9))
+                            .frame(minHeight: 44).contentShape(Rectangle())
+                    }.accessibilityLabel("Ask \(EvermindApp.displayName)").accessibilityIdentifier("askEvermind")
                 }
             }
+            .padding(.leading, 3).padding(.trailing, 7).padding(.vertical, 3)
+            .background {
+                shape.fill(Color.paper).shadow(color: .black.opacity(0.12), radius: 12, y: 5)
+            }
+            .overlay { shape.strokeBorder(focus.wrappedValue ? Color.accentColor : Color.journalRule).allowsHitTesting(false) }
+
+            if ready || sending {
+                let limit: CGFloat = heightClass == .compact ? 60 : 112
+                HStack(spacing: 8) {
+                    let copy = Text(verbatim: label)
+                        .font(.subheadline.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    // A scrollable long receipt cannot double as a commit button.
+                    ViewThatFits(in: .vertical) {
+                        Button(action: submit) { copy.contentShape(Rectangle()) }
+                        ScrollView { copy.padding(.trailing, 8) }
+                            .frame(height: limit).scrollIndicators(.visible)
+                    }
+                    .frame(maxHeight: limit)
+                    .accessibilityHidden(true)
+                    Button(action: submit) {
+                        Group {
+                            if sending { ProgressView().tint(Color.journalOnAction) }
+                            else { Image(systemName: "arrow.right").font(.headline) }
+                        }
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(label).accessibilityIdentifier("saveTyped")
+                }
+                .padding(.leading, 16).padding(.trailing, 3).padding(.vertical, 2)
+                .foregroundStyle(Color.journalOnAction)
+                .background(Color.journalAction, in: RoundedRectangle(cornerRadius: 10))
+                .disabled(!ready)
+            }
         }
+        .buttonStyle(.plain)
         .foregroundStyle(Color.daybookInk)
         .disabled(sending)
-        .padding(.horizontal, 20).padding(.vertical, 10)
+        .padding(.horizontal, 14)
+        .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)
         .background(Color.conversation)
-    }
-
-    private var manualButton: some View {
-        Button("New expense", action: manual).buttonStyle(LedgerButtonStyle())
-            .accessibilityIdentifier("newExpense")
-    }
-
-    private var typeButton: some View {
-        Button("Type") { editing = true }.frame(minWidth: 44, minHeight: 44)
-            .accessibilityLabel("Type expense").accessibilityIdentifier("typeExpense")
-    }
-
-    private var askButton: some View {
-        Button("Ask", action: ask).frame(minWidth: 44, minHeight: 44)
-            .accessibilityLabel("Ask \(EvermindApp.displayName)").accessibilityIdentifier("askEvermind")
     }
 
     private func preview(for query: SpendingQuery) -> String {

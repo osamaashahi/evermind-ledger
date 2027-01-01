@@ -20,18 +20,18 @@ Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Ever
 
 Start with a fresh test ledger, English (US) number formatting and a currency with two decimal places.
 
-1. Tap **Type** and enter “Bought 2L milk for 410 and bread for 150”. Check both amounts on the action and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
+1. In the Daybook input bar, enter “Bought 2L milk for 410 and bread for 150”. Check both amounts on the action and choose a currency. After saving, Daybook should show 560. The milk row should show 2 L.
 2. Ask “How much did I pay for milk last time?” Look for 410 and 205 per litre. Tap the linked row to check the source. Return to Daybook.
-3. Tap **Type** and enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
+3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
-5. Tap **New expense**. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
+5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
 6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Undo the expense and verify a total of 860.
 
 ## Standalone lookups
 
 Tap **Ask** and choose an example or type a question. Try “How much did I spend on coffee today?” followed by a new lookup for “How much did I spend today?” The second result must cover all items. Typing “Tea 150” in Ask must leave the ledger untouched. The journal has no history of new questions. Older conversations remain in the data for compatibility.
 
-Use **Type** for purchases. A fully parsed list saves in one action after currency setup. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
+Use the Daybook input bar for purchases. A fully parsed list saves in one action after currency setup. Missing prices go to Pending. A number by itself requires a specific target. An ambiguous entry and a model suggestion require explicit input. No model output can directly write a purchase.
 
 ## Checks before a wider trial
 

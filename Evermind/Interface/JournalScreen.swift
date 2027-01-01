@@ -3,7 +3,6 @@ import SwiftUI
 struct JournalScreen: View {
     let ledger: LedgerSession
     @State private var composers = ChatComposers()
-    @State private var editing = false
     @State private var priceInput: ChatInput?
     @State private var sending = false
     @State private var savedCount = 0
@@ -109,7 +108,6 @@ struct JournalScreen: View {
                     if let entry = snapshot.messages.first(where: { $0.id == part.messageID }) {
                         Button("\(part.item) · \(dayLabel(entry.input.day, today: today))") {
                             composers.finish(input, succeeded: true)
-                            editing = false
                             present(.price(entry, part, input))
                         }
                     }
@@ -125,7 +123,6 @@ struct JournalScreen: View {
 
     private func fill(_ example: String) {
         guard !sending, let id = ledger.snapshot?.activeChatID else { return }
-        editing = true
         composers.update(example, in: id)
         typing = true
     }
@@ -188,7 +185,6 @@ struct JournalScreen: View {
         switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
         case .query(let query):
             composers.finish(input, succeeded: true)
-            editing = false
             present(.result(input.text, query))
             return
         case .number:
@@ -210,7 +206,6 @@ struct JournalScreen: View {
             defer { sending = false }
             do {
                 try await ledger.apply(command)
-                editing = false
                 composers.finish(input, succeeded: true)
                 if let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
                     if message.state == .posted {
@@ -252,7 +247,7 @@ struct JournalScreen: View {
                 }.id(turn.id)
             } else {
                 LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
-                             canSuggest: !editing, perform: perform)
+                             canSuggest: !typing && input.text.isEmpty, perform: perform)
                     .id(page)
             }
             if let failure = ledger.backgroundFailure {
@@ -262,8 +257,7 @@ struct JournalScreen: View {
                 EmptyView()
             } else {
                 JournalActions(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
-                               submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) },
-                               editing: $editing)
+                               submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) })
             }
         }
         .frame(maxWidth: 660)
@@ -298,7 +292,6 @@ struct JournalScreen: View {
         let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,
                                   format: input.format, paidDay: input.day, quantity: offer.quantity)
         composers.finish(input, succeeded: true)
-        editing = false
         present(.compare(reference.latest.purchase, draft))
     }
 }

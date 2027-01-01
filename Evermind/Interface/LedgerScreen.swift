@@ -372,7 +372,7 @@ struct LedgerScreen: View {
         VStack(spacing: 10) {
             if snapshot.purchases.isEmpty && snapshot.pendingCount == 0 && selected == today {
                 Text("Your first entry").font(.journal(.title2))
-                Text("Choose New expense or type a purchase like “Tea 180”.")
+                Text("Type a purchase like “Tea 180” or tap + to enter the details.")
                     .font(.subheadline).foregroundStyle(Color.journalBody).multilineTextAlignment(.center)
                 if canSuggest {
                     Button("Try “Tea 180”") { perform(.example("Tea 180")) }
