@@ -172,12 +172,22 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 25.00")
         let total = app.buttons["dayTotal"]
         checkField(total, value: "Daily")
+        let ridge = app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch
+        XCTAssertTrue(ridge.waitForExistence(timeout: 10))
         for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
             tap(total)
             checkField(total, value: period)
             checkTotal("USD 25.00")
             XCTAssertTrue(app.buttons["pendingCount"].exists)
+            XCTAssertTrue(ridge.waitForExistence(timeout: 10))
             capture("Daybook \(period)")
+            if period == "Monthly" {
+                ridge.coordinate(withNormalizedOffset: CGVector(dx: 0.065, dy: 0.5)).tap()
+                XCTAssertTrue(app.buttons["ridgeReadout"].waitForExistence(timeout: 10))
+                tap(app.buttons["clearRidgePreview"])
+                checkField(total, value: "Monthly")
+                XCTAssertTrue(app.buttons["pendingCount"].waitForExistence(timeout: 10))
+            }
         }
         tap(total)
         checkField(total, value: "Weekly")
@@ -205,6 +215,10 @@ final class PurchaseFlowTests: XCTestCase {
             tap(theme.buttons["System"])
             XCTAssertTrue(preview(system).waitForExistence(timeout: 12), "System should restore the device appearance")
         }
+        let toggle = app.switches["showSundial"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
+        if toggle.value as? String != "0" { toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
+        checkField(preview(system), value: "Sundial hidden")
         tap(app.buttons["daybookPeriod"])
         tap(app.buttons["Monthly"])
         tap(app.buttons["Done"])
@@ -212,6 +226,14 @@ final class PurchaseFlowTests: XCTestCase {
         app.terminate()
         launch()
         checkField(app.buttons["dayTotal"], value: "Monthly")
+        XCTAssertFalse(app.buttons["daybookSundial"].exists)
+        XCTAssertTrue(app.buttons["chooseDate"].exists)
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch.exists)
+        openMenuItem("settings", label: "Settings")
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        checkField(preview(system), value: "Sundial visible")
+        tap(app.buttons["Done"])
+        XCTAssertTrue(app.buttons["daybookSundial"].waitForExistence(timeout: 15))
         tap(app.buttons["dayTotal"])
         tap(app.buttons["dayTotal"])
         checkField(app.buttons["dayTotal"], value: "Daily")

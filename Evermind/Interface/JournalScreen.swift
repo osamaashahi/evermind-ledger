@@ -212,7 +212,7 @@ private struct JournalContent: View {
                         SpendingResult(ledger: ledger, query: query, question: text, showExpenses: showExpenses) { edit(text) }
                     }.padding(20)
                 }
-            case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
+            case .dates: JournalCalendar(period: period, selected: selectedDay ?? today, today: today) { sheet = nil; perform(.day($0)) }
             case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
             case .compare(let purchase, let offer, let readOnly):
                 ComparePrice(ledger: ledger, purchase: purchase, offer: offer, readOnly: readOnly)
@@ -580,7 +580,8 @@ private struct JournalContent: View {
             composers.update($0, in: id, day: destinationDay)
         })
         return VStack(spacing: 0) {
-            JournalBar(page: page, pending: current.pendingCount, compactTotal: compactTotal(index),
+            JournalBar(page: page, period: period, selected: destinationDay, today: today,
+                       pending: current.pendingCount, compactTotal: compactTotal(index),
                        backTitle: backTitle, back: back, perform: perform)
                 .overlay {
                     if typing || searching {
@@ -655,6 +656,7 @@ private struct JournalContent: View {
         case .cyclePeriod:
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.36)) { period = period.next }
         case .inspect(let key, let view):
+            if key != destinationDay { receipt = nil }
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
                 period = view
                 selectDay(key)

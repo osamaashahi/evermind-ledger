@@ -48,7 +48,6 @@ struct LedgerScreen: View {
         get { searchFocus.wrappedValue }
         nonmutating set { searchFocus.wrappedValue = newValue }
     }
-    @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var searchResults: Daybook.Search?
     @State private var revealedEntry: String?
 
@@ -184,34 +183,11 @@ struct LedgerScreen: View {
     @ViewBuilder private func dayContent(_ index: Daybook) -> some View {
         let window = period.window(in: index, selected: selected)
         let day = window.summary
-        VStack(spacing: 0) {
-            summary(day, title: period == .daily ? stamp(selected, full: true) : period.title(for: window))
-                .contentShape(Rectangle())
-                .modifier(DaySwipe { delta in
-                    guard !focus.wrappedValue,
-                          let next = period.move(selected, by: delta < 0 ? 1 : -1, today: today) else { return }
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
-                        perform(.day(next))
-                    }
-                })
-            Group {
-                if period == .daily {
-                    WeekdayStrip(selected: selected, today: today, activeDays: index.activeDays,
-                                 label: { stamp($0, full: true) }) { day in
-                        guard !focus.wrappedValue, !searching else { return }
-                        perform(.day(day))
-                    }
-                } else {
-                    PeriodCalendar(period: period, window: window, today: today, selected: selected, inspect: inspect)
-                }
-            }
-            .id(period)
-            .transition(reduceMotion ? .identity : .opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
-        }
-        .buttonStyle(.plain)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.36), value: period)
-        .sensoryFeedback(.selection, trigger: period)
-        .modifier(listRow("summary"))
+        let ridge = DaybookRidge(period: period, index: index, window: window, selected: selected, today: today)
+        DaybookSummary(period: period, window: window, ridge: ridge, selected: selected,
+                       today: today, entryCurrency: entryCurrency, perform: perform)
+            .buttonStyle(.plain)
+            .modifier(listRow("summary"))
         sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
         if period == .daily {
             if day.entries.isEmpty { emptyDay.buttonStyle(.borderless).modifier(listRow("empty")) }
@@ -296,120 +272,6 @@ struct LedgerScreen: View {
             dateHeading(group).modifier(listRow(group.id, in: group, filtered: searchingItems))
             rows(group, totals: group.totals, filtered: searchingItems)
         }
-    }
-
-    private func summary(_ day: Daybook.Day, title: String) -> some View {
-        let totals = day.totals
-        let codes = totals?.keys.sorted { $0.code < $1.code } ?? []
-        let compact = codes.count > 1 ||
-            codes.contains { $0.journalAmount(totals?[$0] ?? 0).count > 8 }
-        return VStack(alignment: .leading, spacing: 0) {
-            Button { perform(.sheet(.dates)) } label: {
-                HStack(spacing: 5) {
-                    Text(title).contentTransition(reduceMotion ? .identity : .opacity)
-                    Image(systemName: "chevron.down").font(.caption2)
-                }
-                .font(.journalMeta(.caption))
-                .textCase(.uppercase).tracking(0.8)
-                .foregroundStyle(Color.accentColor)
-                .frame(minHeight: 44)
-                .shadow(color: .conversation, radius: 2)
-            }
-            .accessibilityIdentifier("chooseDate")
-            Button { perform(.cyclePeriod) } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    if let totals {
-                        if totals.isEmpty {
-                            figure(0, currency: entryCurrency, compact: compact)
-                        } else {
-                            ForEach(codes, id: \.code) { currency in
-                                figure(totals[currency, default: 0], currency: currency, compact: compact)
-                            }
-                        }
-                    } else { Text("Total unavailable").font(.headline) }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("dayTotal")
-            .accessibilityLabel(Text(verbatim: spokenTotal(totals)))
-            .accessibilityValue(period.rawValue)
-            .accessibilityHint("Switch to \(period.next.rawValue.lowercased()) view")
-            let metaLayout = typeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-                : AnyLayout(HStackLayout(spacing: 7))
-            metaLayout {
-                Button { perform(.cyclePeriod) } label: {
-                    HStack(spacing: 3) {
-                        Text(period.rawValue).contentTransition(reduceMotion ? .identity : .opacity)
-                        Image(systemName: "arrow.triangle.2.circlepath").font(.caption2)
-                    }
-                    .font(.footnote.weight(.medium)).foregroundStyle(Color.accentColor)
-                    .frame(minHeight: 44)
-                }
-                .accessibilityIdentifier("currentPeriod")
-                .accessibilityHint("Change the period")
-                if !typeSize.isAccessibilitySize { Text("·").foregroundStyle(Color.journalBody) }
-                Text(day.entries.count == 1 ? "1 entry" : "\(day.entries.count) entries")
-                    .foregroundStyle(Color.journalBody)
-                if day.pending > 0 {
-                    if !typeSize.isAccessibilitySize { Text("·").foregroundStyle(Color.journalBody) }
-                    Button { perform(.page(.pending)) } label: {
-                        HStack(spacing: 3) {
-                            Text("\(day.pending) pending")
-                            Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
-                        }.frame(minHeight: 44)
-                    }
-                    .foregroundStyle(Color.journalPending)
-                    .fontWeight(.semibold)
-                    .accessibilityIdentifier("pendingCount")
-                }
-            }
-            .font(.footnote)
-            .frame(minHeight: 40)
-            .shadow(color: .conversation, radius: 2)
-        }
-        .padding(.vertical, 5)
-        .frame(minHeight: 157, alignment: .leading)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            JournalLandscape()
-                .frame(maxWidth: .infinity, maxHeight: 180, alignment: .trailing)
-                .opacity(compact || typeSize.isAccessibilitySize ? 0.22 : 1)
-                .padding(.horizontal, -22)
-        }
-    }
-
-    private func spokenTotal(_ totals: [LedgerCurrency: Int64]?) -> String {
-        guard let totals else { return "Total unavailable" }
-        if totals.isEmpty { return entryCurrency.map { "\($0.code) \($0.formatted(0))" } ?? "0" }
-        return totals.sorted { $0.key.code < $1.key.code }.map { currency, amount in
-            "\(currency.code) \(currency.formatted(amount))"
-        }.joined(separator: ", ")
-    }
-
-    private func figure(_ amount: Int64, currency: LedgerCurrency?, compact: Bool) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
-        let size = compact ? amountSize * 2 / 3 : amountSize
-        return layout {
-            Text(verbatim: currency?.journalAmount(amount) ?? "0")
-                .font(.custom("EBGaramond-Medium", fixedSize: size))
-                .monospacedDigit()
-                .tracking(-1.7)
-                .shadow(color: .conversation, radius: 3)
-                .minimumScaleFactor(0.25).lineLimit(1)
-                .contentTransition(reduceMotion ? .identity : .numericText())
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: amount)
-                .accessibilityIdentifier("todayAmount")
-            if let currency {
-                Text(currency.code).font(.journalMeta(.subheadline)).foregroundStyle(Color.journalBody)
-                    .shadow(color: .conversation, radius: 3)
-            }
-        }
-        .foregroundStyle(Color.daybookInk)
     }
 
     private func stamp(_ key: String, full: Bool = false) -> String {
@@ -820,112 +682,8 @@ private struct JournalListRow: ViewModifier {
     }
 }
 
-/// Drag the weekdays directly, independently of the landscape's page swipe.
-private struct WeekdayStrip: View {
-    let selected: String
-    let today: String
-    let activeDays: Set<String>
-    let label: (String) -> String
-    let select: (String) -> Void
-
-    @Environment(\.layoutDirection) private var direction
-    @State private var dial = WeekdayDial()
-    @State private var tick = 0
-    @GestureState private var dragging = false
-    @State private var horizontal: Bool?
-
-    var body: some View {
-        interactiveStrip
-            .sensoryFeedback(.selection, trigger: tick)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("weekdayDial")
-    }
-
-    @ViewBuilder private var interactiveStrip: some View {
-        if #available(iOS 18.0, *) {
-            buttons.gesture(HorizontalJournalPan { pan in
-                switch pan.state {
-                case .began, .changed, .ended:
-                    scrub(pan.translation(in: pan.view).x, began: pan.state == .began)
-                default: break
-                }
-            })
-        } else {
-            // Share the iOS 17 list's vertical drag. Lock axis once per touch.
-            buttons.simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .global)
-                .updating($dragging) { _, active, _ in active = true }
-                .onChanged { value in
-                    let first = horizontal == nil
-                    let delta = value.translation
-                    if first { horizontal = abs(delta.width) > abs(delta.height) * 2 }
-                    if horizontal == true { scrub(delta.width, began: first) }
-                }
-                .onEnded { value in
-                    if horizontal == true { scrub(value.translation.width, began: false) }
-                    horizontal = nil
-                })
-                .onChange(of: dragging) { if !dragging { horizontal = nil } }
-        }
-    }
-
-    private func scrub(_ x: CGFloat, began: Bool) {
-        var updated = dial
-        if began { updated.begin(selected: selected, today: today) }
-        let translation = Double(direction == .rightToLeft ? -x : x)
-        guard let next = updated.scrub(translation: translation, today: today) else {
-            if updated != dial { dial = updated }
-            return
-        }
-        // Display the latest amount and rows together. Do not queue numeric
-        // transitions or a second day change on release.
-        var transaction = Transaction(animation: nil)
-        transaction.disablesAnimations = true
-        withTransaction(transaction) {
-            dial = updated
-            tick &+= 1
-            select(next)
-        }
-    }
-
-    private var buttons: some View {
-        HStack(spacing: 3) {
-            ForEach(dial.days(selected: selected, today: today), id: \.self) { key in
-                if let date = PurchaseDay.date(key) {
-                    let active = selected == key
-                    Button { if !dragging { select(key) } } label: {
-                        VStack(spacing: 1) {
-                            Text(date.formatted(.dateTime.weekday(.abbreviated)))
-                                .font(.journalMeta(.caption2)).textCase(.uppercase).tracking(0.5)
-                                .foregroundStyle(active ? Color.journalOnAction : Color.journalMuted)
-                            Text(date.formatted(.dateTime.day())).font(.journal(.callout)).monospacedDigit()
-                            Circle().fill(active ? Color.journalAccent : Color.journalMuted)
-                                .frame(width: 3, height: 3)
-                                .opacity(activeDays.contains(key) ? 1 : 0)
-                        }
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .foregroundStyle(active ? Color.journalOnAction : Color.daybookInk)
-                        .background(active ? Color.journalAction : Color.clear, in: RoundedRectangle(cornerRadius: 7))
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(label(key))
-                    .accessibilityValue(activeDays.contains(key) ? "Has entries" : "No entries")
-                    .accessibilityAddTraits(active ? .isSelected : [])
-                    .accessibilityIdentifier("day-\(key)")
-                }
-            }
-        }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .padding(.vertical, 6)
-        .overlay(alignment: .top) { Color.journalRule.frame(height: 1) }
-        .overlay(alignment: .bottom) { Color.journalRule.frame(height: 1) }
-        .contentShape(Rectangle())
-    }
-}
-
-/// The landscape pages one day on release. The strip handles its own pan.
-private struct DaySwipe: ViewModifier {
+/// Swipe the summary to move one period. The ridge handles its own pan.
+struct DaySwipe: ViewModifier {
     let action: (CGFloat) -> Void
 
     func body(content: Content) -> some View {
@@ -948,7 +706,7 @@ private struct DaySwipe: ViewModifier {
 }
 
 @available(iOS 18.0, *)
-private struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
+struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
     let action: (UIPanGestureRecognizer) -> Void
 
     // Reject vertical pans before recognition so the list can still scroll.

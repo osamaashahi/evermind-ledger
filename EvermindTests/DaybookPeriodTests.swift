@@ -16,6 +16,15 @@ final class DaybookPeriodTests: XCTestCase {
         XCTAssertNil(DaybookPeriod.daily.move("2026-01-02", by: 1, today: "2026-01-02"))
     }
 
+    func testNextPeriodStopsAtTheCurrentPeriodEvenIfItsFirstDayIsInThePast() {
+        let today = "2026-06-18"
+        XCTAssertNil(DaybookPeriod.monthly.move("2026-06-03", by: 1, today: today))
+        XCTAssertNil(DaybookPeriod.yearly.move("2026-03-01", by: 1, today: today))
+        XCTAssertEqual(DaybookPeriod.monthly.move("2026-05-31", by: 1, today: today), today)
+        let week = DaybookPeriod.weekly.window(in: empty, selected: today)
+        XCTAssertNil(DaybookPeriod.weekly.move(week.first, by: 1, today: today))
+    }
+
     func testCalendarWeekAcrossNewYearUsesLocalFirstWeekday() {
         let monday = DaybookPeriod.weekly.window(in: empty, selected: "2026-01-01", firstWeekday: 2)
         XCTAssertEqual(monday.first, "2025-12-29")

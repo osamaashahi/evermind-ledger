@@ -1,8 +1,15 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Tap the total to cycle **Daily → Weekly → Monthly → Yearly → Daily**. The illustrated header and compact total both work. Changing **Settings → Daybook view** sets the same saved preference. The calendar stays anchored to the selected date. Tap the date above the total to jump, or swipe the landscape to move one period. A new expense always uses the displayed expense date, and any existing draft keeps its own date.
+Daybook starts in Daily. Tap the total to cycle **Daily → Weekly → Monthly → Yearly → Daily**. Tap the period name to choose a view directly. The compact total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
 
-Weeks start on the regional first weekday. Weekly and Monthly show active days and their subtotals. Yearly groups them by month. Tap a month to open Monthly or a day to open Daily. Pending items count as entries only. Totals stay separate by currency and the calendar never ranks amounts across currencies. Test the cycle with Reduce Motion enabled as well.
+The Graphite ridge follows committed purchases. The crest meets each recorded total, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
+
+- **Daily** shows seven consecutive days. Drag the ridge or weekday labels to select a day.
+- **Weekly** compares four week ranges using the device’s first weekday. Tap a range to see its days.
+- **Monthly** shows the days in a month. Scroll the month names to switch months.
+- **Yearly** shows twelve months. In Monthly and Yearly, drag the ridge to see an amount. Tap that amount to open its day or month.
+
+Moving the preview marker leaves draft dates alone. A new expense uses the displayed expense date, and an existing draft keeps its own date. Repeat the period cycle with Reduce Motion enabled.
 
 Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
@@ -10,7 +17,9 @@ The pending count on Daybook is for the selected period. **Pending** covers all 
 
 ## Ink and Paper
 
-Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. With the iPhone in Light mode, choose Ink and then System. Expect Paper. In Dark mode, switch from Paper to System and expect Ink. With System selected, switch the iPhone appearance while Settings is open and verify the scene updates. The Rakaposhi illustration switches between amber sunlight and moonlight. The lake, pine trees and mountain share one frame across both appearances.
+Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. With the iPhone in Light mode, choose Ink and then System. Expect Paper. In Dark mode, switch from Paper to System and expect Ink. With System selected, switch the iPhone appearance while Settings is open and verify the scene updates. The Daybook uses a sun in Paper and an approximate local-noon moon phase in Ink. Weekly uses the last day of the week and Yearly the last day of the selected month, capped at today. The small ridge marker and the Sundial share the same date.
+
+Turn off **Settings → Appearance → Show Sundial**. Verify that the preview updates, then relaunch. The large dial should stay hidden, the small marker should remain, and tapping the date should still open the picker. Turn the switch back on and check both themes.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 

@@ -36,6 +36,9 @@ enum DaybookPeriod: String, CaseIterable {
               let date = calendar.date(byAdding: component, value: step, to: start),
               calendar.component(.era, from: date) == 1 else { return nil }
         let result = min(PurchaseDay.key(date, zone: .gmt), today)
+        // Advancing a partially elapsed period must not land in that same period.
+        if step > 0, result == today, let now = PurchaseDay.date(today, zone: .gmt),
+           calendar.isDate(start, equalTo: now, toGranularity: component) { return nil }
         return result == selected ? nil : result
     }
 
