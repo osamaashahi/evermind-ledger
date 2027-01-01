@@ -239,19 +239,30 @@ struct JournalScreen: View {
         let input = journalInput(in: current)
         let binding = Binding(get: { composers.texts[id] ?? "" }, set: { composers.update($0, in: id) })
         return VStack(spacing: 0) {
-            JournalBar(page: page, pending: current.pendingCount, perform: perform)
-            if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
-                ScrollView {
-                    PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
-                                   present: present, change: change).padding(22)
-                }.id(turn.id)
-            } else {
-                LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
-                             canSuggest: !typing && input.text.isEmpty, perform: perform)
-                    .id(page)
+            VStack(spacing: 0) {
+                JournalBar(page: page, pending: current.pendingCount, perform: perform)
+                if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
+                    ScrollView {
+                        PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
+                                       present: present, change: change).padding(22)
+                    }.id(turn.id)
+                } else {
+                    LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
+                                 canSuggest: !typing && input.text.isEmpty, perform: perform)
+                        .id(page)
+                }
+                if let failure = ledger.backgroundFailure {
+                    Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
+                }
             }
-            if let failure = ledger.backgroundFailure {
-                Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
+            .overlay {
+                // Consume the touch above the journal, leaving composer controls live.
+                if typing {
+                    Color.clear.contentShape(Rectangle())
+                        .onTapGesture { typing = false }
+                        .gesture(DragGesture().onEnded { _ in typing = false })
+                        .accessibilityHidden(true)
+                }
             }
             if case .message = page {
                 EmptyView()

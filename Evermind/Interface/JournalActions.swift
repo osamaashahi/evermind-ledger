@@ -73,7 +73,9 @@ struct JournalActions: View {
         .disabled(sending)
         .padding(.horizontal, 14)
         .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)
-        .background(Color.conversation)
+        .background {
+            Color.conversation.onTapGesture { focus.wrappedValue = false }
+        }
     }
 
     private func preview(for query: SpendingQuery) -> String {

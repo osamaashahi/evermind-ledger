@@ -249,6 +249,24 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertEqual(total.label, amount, file: file, line: line)
     }
 
+    func testFirstOutsideTapDismissesComposerWithoutOpeningMenu() {
+        start()
+        let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        tap(field)
+        field.typeText("milk")
+        let menu = app.buttons["daybookMenu"]
+        // Tap the physical position even when the dismissal layer covers the button.
+        menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let settings = app.buttons.matching(NSPredicate(
+            format: "identifier == %@ OR label == %@", "settings", "Currency and settings"
+        )).firstMatch
+        XCTAssertFalse(settings.waitForExistence(timeout: 1))
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertEqual(field.value as? String, "milk")
+        tap(menu)
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+    }
+
     func testDaybookFirstRunAndPendingManualPrice() {
         start()
         checkTotal("0")
