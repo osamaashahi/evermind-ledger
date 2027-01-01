@@ -80,12 +80,12 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["addExpense"])
     }
 
-    private func checkTotal(_ expected: String, id: String = "dayTotal",
+    private func checkTotal(_ expected: String, id: String = "dayTotal", timeout: TimeInterval = 30,
                             file: StaticString = #filePath, line: UInt = #line) {
         let total = id == "dayTotal" ? app.buttons[id] : app.staticTexts[id]
         let matches = NSPredicate(format: "exists == true AND label == %@", expected)
         let check = XCTNSPredicateExpectation(predicate: matches, object: total)
-        XCTAssertEqual(XCTWaiter.wait(for: [check], timeout: 30), .completed,
+        XCTAssertEqual(XCTWaiter.wait(for: [check], timeout: timeout), .completed,
                        "Expected \(expected) for \(id), found \(total.exists ? total.label : "missing")",
                        file: file, line: line)
     }
@@ -172,7 +172,9 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["closeBackupResult"])
         app.terminate()
         launch()
-        checkTotal("USD 1,005.00")
+        // On hosted Intel simulators the first accessibility query after
+        // relaunch can block for longer than the usual 30 seconds.
+        checkTotal("USD 1,005.00", timeout: 90)
         openMenuItem("trends", label: "Trends")
         let utilities = app.buttons["trendCategory-utilities"]
         XCTAssertTrue(utilities.waitForExistence(timeout: 25))
