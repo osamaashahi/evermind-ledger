@@ -36,6 +36,24 @@ struct Daybook {
             }
         }
 
+        var shop: String? {
+            switch self {
+            case .purchase(let p): return p.shop
+            case .missing(_, let part): return part.shop
+            case .currency(let d): return d.shop
+            case .review: return nil
+            }
+        }
+
+        var variety: String? {
+            switch self {
+            case .purchase(let p): return p.variety
+            case .missing(_, let part): return part.variety
+            case .currency(let d): return d.variety
+            case .review: return nil
+            }
+        }
+
         var day: String {
             switch self {
             case .purchase(let p): return p.paidDay
@@ -58,7 +76,8 @@ struct Daybook {
             return history.contains { old in
                 old.item != purchase.item || old.quantity != purchase.quantity ||
                 old.amountMinor != purchase.amountMinor || old.currency != purchase.currency ||
-                old.paidDay != purchase.paidDay
+                old.paidDay != purchase.paidDay || old.shop != purchase.shop ||
+                old.variety != purchase.variety || old.categoryOverride != purchase.categoryOverride
             }
         }
 
@@ -158,12 +177,18 @@ struct Daybook {
         let matches = days.compactMap { day -> Day? in
             let rows = day.entries.filter { entry in
                 let key = ItemName.key(entry.item)
-                return key.localizedStandardContains(term) || spellings.contains(key)
+                if key.localizedStandardContains(term) || spellings.contains(key) { return true }
+                guard entry.variety != nil || entry.shop != nil else { return false }
+                let details = [entry.item, entry.variety, entry.shop].compactMap { $0 }.joined(separator: " ")
+                return ItemName.key(details).localizedStandardContains(term)
             }
             return rows.isEmpty ? nil : Day(id: day.id, entries: rows)
         }
         let partial = matches.contains { day in
-            day.entries.contains { !spellings.contains(ItemName.key($0.item)) }
+            day.entries.contains { entry in
+                !spellings.contains(ItemName.key(entry.item)) &&
+                    entry.shop.map(ItemName.key) != term && entry.variety.map(ItemName.key) != term
+            }
         }
         return Search(days: matches, includesPartialMatches: partial)
     }

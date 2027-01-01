@@ -272,10 +272,10 @@ final class JournalArchiveTests: XCTestCase {
                     purchase("麵", Int64.max, usd)]
         let snapshot = LedgerSnapshot(currency: usd, purchases: rows, pending: [])
         XCTAssertEqual(String(decoding: snapshot.purchasesCSV(), as: UTF8.self),
-                       "Date,Item,Quantity,Currency,Amount,Category\r\n" +
-                       "\(day),\"Coffee, \"\"hot\"\"\",\"\",USD,0.03,Dining\r\n" +
-                       "\(day),\"' =1+1\",\"\",JPY,17,Other\r\n" +
-                       "\(day),\"麵\",\"\",USD,92233720368547758.07,Other\r\n")
+                       "Date,Item,Quantity,Shop,Variety,Currency,Amount,Category\r\n" +
+                       "\(day),\"Coffee, \"\"hot\"\"\",\"\",\"\",\"\",USD,0.03,Dining\r\n" +
+                       "\(day),\"' =1+1\",\"\",\"\",\"\",JPY,17,Other\r\n" +
+                       "\(day),\"麵\",\"\",\"\",\"\",USD,92233720368547758.07,Other\r\n")
     }
 
     @MainActor

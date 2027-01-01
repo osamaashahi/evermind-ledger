@@ -8,7 +8,7 @@ extension LedgerStore {
     func editHistory() throws -> [UUID: [Purchase]] {
         let previous = try database.rows("""
             SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
+                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, \(Self.receiptLabels)
             FROM revisions next
             JOIN revisions r ON r.seq = next.replaces
             JOIN lines l ON l.revision = r.seq
@@ -61,7 +61,7 @@ extension LedgerStore {
         let missing = (names ?? []).filter { !covered.contains(ItemName.identity($0)) }
         return SpendingReport(query: scope, checkpoint: checkpoint, purchases: selected, totals: totals,
                               pending: work.drafts, missing: missing, unfinishedCount: work.unknown,
-                              isHistorical: cutoff != nil, priceCards: work.cards)
+                              isHistorical: cutoff != nil, priceCards: work.cards, priceCardDetails: work.details)
     }
 
     /// Keep IDs of immutable evidence instead of copying the entire ledger
@@ -230,7 +230,7 @@ extension LedgerStore {
         let checkpoint = try checkedCheckpoint(saved.checkpoint)
         let purchases = try database.rows("""
             SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
+                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, \(Self.receiptLabels)
             FROM json_each(?1) a JOIN revisions r ON r.seq = a.value
             JOIN lines l ON l.revision = r.seq
             JOIN receipts current ON current.operation_id = r.operation_id
@@ -257,7 +257,7 @@ extension LedgerStore {
     // or the original price was corrected during currency selection.
     private static let matchedPurchases = """
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-               r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
+               r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, \(receiptLabels)
         FROM revisions r JOIN lines l ON l.revision = r.seq
         JOIN receipts current ON current.operation_id = r.operation_id
         JOIN receipts origin ON origin.operation_id = r.payment_id
@@ -292,6 +292,7 @@ extension LedgerStore {
     private struct Outstanding {
         var drafts: [PurchaseDraft] = []
         var cards: [String] = []
+        var details: [Int: String] = [:]
         var names: Set<String> = []
         var unknown = 0
     }
@@ -333,7 +334,9 @@ extension LedgerStore {
         }
         _ = try database.rows("""
             SELECT coalesce(d.item,p.item), coalesce(d.paid_day,json_extract(m.input,'$.day')),
-                   CASE WHEN d.part_id IS NULL THEN json_extract(p.evidence,'$.quantity') ELSE d.quantity END
+                   CASE WHEN d.part_id IS NULL THEN json_extract(p.evidence,'$.quantity') ELSE d.quantity END,
+                   CASE WHEN d.part_id IS NULL THEN json_extract(p.evidence,'$.variety') ELSE d.variety END,
+                   CASE WHEN d.part_id IS NULL THEN json_extract(p.evidence,'$.shop') ELSE d.shop END
             FROM chat_parts p JOIN chat_messages m ON m.id=p.message_id
             LEFT JOIN pending_details d ON d.part_id=p.id
             WHERE p.operation_id IS NULL AND p.discarded=0 ORDER BY m.rowid,p.position
@@ -341,6 +344,8 @@ extension LedgerStore {
             let name = try row.text(0)
             if try matches(name, row.text(1)) {
                 let quantity = try row.optionalText(2)
+                let labels = try [row.optionalText(3), row.optionalText(4)].compactMap { $0 }
+                if !labels.isEmpty { work.details[work.cards.count] = labels.joined(separator: " · ") }
                 work.cards.append(quantity.map { $0 + " " + name } ?? name)
                 work.names.insert(ItemName.identity(name))
             }
@@ -361,15 +366,15 @@ extension LedgerStore {
 
     private static let sourceRows = """
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor, r.code, r.scale,
-               r.paid_day, l.quantity_decimal, l.unit, json_extract(m.draft, '$.categoryOverride'),
-               m.draft, m.received_ms, m.time_zone,
-               coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,''), m.operation_id
+               r.paid_day, l.quantity_decimal, l.unit, \(receiptLabels),
+               current.draft, current.received_ms, current.time_zone,
+               coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,''), current.operation_id
         FROM revisions r
         JOIN lines l ON l.revision = r.seq
-        JOIN receipts m ON m.operation_id = r.operation_id
+        JOIN receipts current ON current.operation_id = r.operation_id
         LEFT JOIN chat_parts part ON part.operation_id = r.payment_id
         LEFT JOIN chat_messages msg ON msg.id = part.message_id
-        LEFT JOIN discarded d ON d.operation_id = json_extract(m.draft, '$.priorDraftID')
+        LEFT JOIN discarded d ON d.operation_id = json_extract(current.draft, '$.priorDraftID')
         LEFT JOIN receipts prior ON prior.operation_id = d.operation_id
         """
 
@@ -401,23 +406,25 @@ extension LedgerStore {
 
     private static func sourceRow(_ row: SQLRow) throws -> PurchaseSource {
         let revision = try Self.purchase(row)
-        let draft = try Self.decodeSource(row.text(11), id: row.id(17))
+        let draft = try Self.decodeSource(row.text(13), id: row.id(19))
         guard revision.item == draft.item, revision.paidDay == draft.paidDay, revision.quantity == draft.quantity,
+              revision.shop == draft.shop, revision.variety == draft.variety,
               try draft.historicalMinorUnits(in: revision.currency) == revision.amountMinor
         else { throw SpendingError.unavailableSource }
         let prior = try draft.priorDraftID.map { id in
-            let earlier = try Self.decodeSource(row.text(14), id: id)
+            let earlier = try Self.decodeSource(row.text(16), id: id)
             guard draft.id == revision.id, earlier.priorDraftID == nil,
                   draft.item == earlier.item, draft.paidDay == earlier.paidDay, draft.quantity == earlier.quantity,
                   draft.format == earlier.format, draft.amount != earlier.amount,
-                  draft.categoryOverride == earlier.categoryOverride
+                  draft.categoryOverride == earlier.categoryOverride, draft.shop == earlier.shop,
+                  draft.variety == earlier.variety
             else { throw SpendingError.unavailableSource }
             return earlier
         }
-        let original = try row.text(15)
-        let reply = try row.text(16)
+        let original = try row.text(17)
+        let reply = try row.text(18)
         return try PurchaseSource(purchase: revision, draft: draft, priorDraft: prior,
-                                  receivedMS: row.integer(12), timeZone: row.text(13),
+                                  receivedMS: row.integer(14), timeZone: row.text(15),
                                   originalText: original.isEmpty ? nil : original,
                                   replyText: reply.isEmpty ? nil : reply)
     }

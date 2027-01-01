@@ -274,7 +274,7 @@ private struct JournalContent: View {
 
     private func priceLabel(_ part: ChatPart, entry: ChatMessage, snapshot: LedgerSnapshot) -> String {
         let day = part.paidDay ?? entry.input.day
-        var pieces = [part.item, localizedQuantity(part.quantity), dayLabel(day, today: today)]
+        var pieces = [part.item, part.variety ?? "", localizedQuantity(part.quantity), part.shop ?? "", dayLabel(day, today: today)]
         let matches = snapshot.waitingForPrice.filter { $0.item == part.item && $0.quantity == part.quantity }
         if matches.count > 1 {
             if let ms = entry.receivedMS {
@@ -642,17 +642,18 @@ private struct JournalContent: View {
         }
     }
 
-    private func showComparison(_ input: ChatInput, offer: (item: String, amount: String, quantity: String)) {
+    private func showComparison(_ input: ChatInput, offer: DaybookLanguage.Offer) {
         guard let snapshot = ledger.snapshot, let currency = input.currency,
               let quantity = LedgerQuantity.parse(offer.quantity),
               let reference = LedgerPriceSeries.groups(in: snapshot).first(where: {
-                  $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency && $0.id.per == quantity.per
+                  $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency &&
+                      $0.id.per == quantity.per && $0.id.variety == offer.variety.map(ItemName.key)
               }) else {
-            correctInput("Record \(offer.item) with a matching quantity and currency first.")
+            correctInput("No matching price for \(offer.item). Check the variety, unit and currency in Price book.")
             return
         }
         let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,
-                                  format: input.format, paidDay: input.day, quantity: offer.quantity)
+                                  format: input.format, paidDay: input.day, quantity: offer.quantity, variety: offer.variety)
         composers.finish(input, succeeded: true)
         present(.compare(reference.latest.purchase, draft, readOnly: asking))
         asking = false

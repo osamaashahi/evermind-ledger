@@ -143,6 +143,10 @@ struct SpendingResult: View {
     private func breakdown(_ report: SpendingReport) -> some View {
         if query.metric == .latest || query.metric == .unitPrice, let purchase = report.purchases.first,
            let rate = purchase.unitPrice, let quantity = purchase.quantity {
+            let details = [purchase.variety, purchase.shop].compactMap { $0 }.joined(separator: " · ")
+            if !details.isEmpty {
+                Text(verbatim: details).font(.subheadline.weight(.medium)).foregroundStyle(Color.journalBody)
+            }
             if query.metric == .latest {
                 Text(verbatim: purchase.price)
                     .font(.journal(.largeTitle)).monospacedDigit()
@@ -160,15 +164,16 @@ struct SpendingResult: View {
             if query.metric == .unitPrice {
                 Text(verbatim: purchase.price + " for " + localizedQuantity(quantity) + " · " + dayLabel(purchase.paidDay, today: ""))
                     .font(.subheadline).foregroundStyle(Color.journalBody)
-                if let prior = report.purchases.dropFirst().first, let old = prior.unitPrice,
+                if let prior = report.purchases.dropFirst().first, prior.priceSeriesKey == purchase.priceSeriesKey,
+                   let old = prior.unitPrice,
                    let difference = rate.difference(from: old) {
-                    let previous = dayLabel(prior.paidDay, today: "")
+                    let previous = [prior.shop, dayLabel(prior.paidDay, today: "")].compactMap { $0 }.joined(separator: " · ")
                     let change = difference == 0 ? "Same unit price" :
                         "\(rate.currency.code) \(rate.formatted(difference.magnitude)) \(difference > 0 ? "more" : "less") per \(rate.per)"
                     Text(verbatim: "\(change) compared with \(previous) (\(old.label)).")
                         .font(.subheadline).foregroundStyle(Color.journalBody)
                 } else {
-                    Text("Only one measured purchase in this unit and currency.")
+                    Text("Only one comparable purchase recorded.")
                         .font(.footnote).foregroundStyle(Color.journalMuted)
                 }
             }
@@ -254,8 +259,8 @@ struct SpendingResult: View {
     }
 
     private func contribution(_ purchase: Purchase, showDay: Bool) -> some View {
-        let title = Text(verbatim: purchase.item).font(.callout)
-        let metadata = [localizedQuantity(purchase.quantity), showDay ? dayLabel(purchase.paidDay, today: "") : ""]
+        let title = Text(verbatim: purchase.itemWithVariety).font(.callout)
+        let metadata = [purchase.shop ?? "", localizedQuantity(purchase.quantity), showDay ? dayLabel(purchase.paidDay, today: "") : ""]
             .filter { !$0.isEmpty }.joined(separator: " · ")
         let price = Text(verbatim: purchase.price).font(.journal(.title3)).monospacedDigit()
         return Button {
@@ -614,12 +619,14 @@ struct SpendingGaps: View {
                 .accessibilityIdentifier("missingItems")
         }
         ForEach(report.pending) { draft in
-            Label("\(draft.item) is pending. Finish saving it in your ledger.",
+            let name = [draft.item, draft.variety, draft.shop].compactMap { $0 }.joined(separator: " · ")
+            Label("\(name) is pending. Finish saving it in your ledger.",
                   systemImage: "clock")
                 .accessibilityIdentifier("pendingExpense")
         }
         ForEach(report.priceCards.indices, id: \.self) { index in
-            Label("\(report.priceCards[index]) still needs a price.",
+            let name = [report.priceCards[index], report.priceCardDetails[index]].compactMap { $0 }.joined(separator: " · ")
+            Label("\(name) still needs a price.",
                   systemImage: "clock")
                 .accessibilityIdentifier("pendingExpense")
         }
@@ -661,10 +668,10 @@ struct SpendingSourceLink: View {
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(verbatim: purchase.item).font(.callout).foregroundStyle(Color.daybookInk)
+            Text(verbatim: purchase.itemWithVariety).font(.callout).foregroundStyle(Color.daybookInk)
             let quantity = localizedQuantity(purchase.quantity)
             let day = dayLabel(purchase.paidDay, today: "")
-            Text(verbatim: quantity.isEmpty ? day : quantity + " · " + day)
+            Text(verbatim: [purchase.shop ?? "", quantity, day].filter { !$0.isEmpty }.joined(separator: " · "))
                 .font(.caption).foregroundStyle(Color.journalBody)
         }
     }

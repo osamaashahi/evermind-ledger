@@ -30,12 +30,13 @@ extension LedgerStore {
     /// An explicit manual save with no amount creates just one price card.
     /// Capture and card commit together, so an interruption cannot leave a
     /// manual item waiting to be interpreted as a new sentence.
-    func addUnpriced(_ input: ChatInput, item: String, quantity: String?) throws -> LedgerSnapshot {
-        try PurchaseDraft.validateItem(item, quantity: quantity)
+    func addUnpriced(_ input: ChatInput, item: String, quantity: String?, shop: String? = nil,
+                     variety: String? = nil) throws -> LedgerSnapshot {
+        try PurchaseDraft.validateItem(item, quantity: quantity, shop: shop, variety: variety)
         guard let span = input.text.range(of: item, options: [.literal, .backwards]) else { throw LedgerError.conflict }
         let start = input.text[..<span.lowerBound].utf8.count
         let source = ChatEntry(item: item, amount: nil, itemRange: start..<(start + item.utf8.count),
-                               amountRange: nil, quantity: quantity)
+                               amountRange: nil, quantity: quantity, shop: shop, variety: variety)
         return try database.transaction {
             if let prior = try captureIfNew(input) {
                 guard prior.state == .posted, prior.parts.count == 1, prior.parts.first?.evidence == source
@@ -195,7 +196,8 @@ extension LedgerStore {
             let id = UUID()
             let draft = entry.amount.map {
                 PurchaseDraft(id: UUID(), item: entry.item, amount: $0,
-                              format: message.input.format, paidDay: message.input.day, quantity: entry.quantity)
+                              format: message.input.format, paidDay: message.input.day, quantity: entry.quantity,
+                              shop: entry.shop, variety: entry.variety)
             }
             try addPart(id, position: position, item: entry.item, draft: draft, evidence: entry, to: message)
         }
@@ -270,7 +272,8 @@ extension LedgerStore {
 
     private func addPart(_ id: UUID, position: Int, item: String, draft: PurchaseDraft?,
                          evidence: ChatEntry?, to message: ChatMessage) throws {
-        try PurchaseDraft.validateItem(item, quantity: draft?.quantity ?? evidence?.quantity)
+        try PurchaseDraft.validateItem(item, quantity: draft?.quantity ?? evidence?.quantity,
+                                       shop: draft?.shop ?? evidence?.shop, variety: draft?.variety ?? evidence?.variety)
         if let draft { try receive(id: draft.id, kind: "add", target: nil, draft: draft) }
         try database.insert("""
             INSERT INTO chat_parts(id,message_id,position,item,evidence,operation_id) VALUES(?,?,?,?,?,?)
@@ -282,9 +285,11 @@ extension LedgerStore {
     private func writePendingDetails(_ details: PendingItemDetails, for partID: UUID) throws {
         try details.validate()
         try database.execute("""
-            INSERT INTO pending_details(part_id,item,quantity,paid_day) VALUES(?,?,?,?)
-            ON CONFLICT(part_id) DO UPDATE SET item=excluded.item,quantity=excluded.quantity,paid_day=excluded.paid_day
-            """, [.id(partID), .text(details.item), details.quantity.map(SQLValue.text) ?? .null, .text(details.paidDay)])
+            INSERT INTO pending_details(part_id,item,quantity,paid_day,shop,variety) VALUES(?,?,?,?,?,?)
+            ON CONFLICT(part_id) DO UPDATE SET item=excluded.item,quantity=excluded.quantity,paid_day=excluded.paid_day,
+                shop=excluded.shop,variety=excluded.variety
+            """, [.id(partID), .text(details.item), details.quantity.map(SQLValue.text) ?? .null, .text(details.paidDay),
+                  details.shop.map(SQLValue.text) ?? .null, details.variety.map(SQLValue.text) ?? .null])
     }
 
     func editPending(_ part: ChatPart, details: PendingItemDetails) throws -> LedgerSnapshot {
@@ -303,9 +308,11 @@ extension LedgerStore {
             guard original.state == .posted,
                   let part = original.parts.first(where: { $0.id == reply.partID }) else { throw LedgerError.conflict }
             let details = reply.details ?? PendingItemDetails(item: reply.part.item, quantity: reply.part.quantity,
-                                                              paidDay: reply.part.paidDay ?? original.input.day)
+                                                              paidDay: reply.part.paidDay ?? original.input.day,
+                                                              shop: reply.part.shop, variety: reply.part.variety)
             let draft = PurchaseDraft(id: reply.id, item: details.item, amount: reply.amount,
-                                      format: reply.format, paidDay: details.paidDay, quantity: details.quantity)
+                                      format: reply.format, paidDay: details.paidDay, quantity: details.quantity,
+                                      shop: details.shop, variety: details.variety)
             if !part.needsPrice {
                 let same = try database.rows("""
                     SELECT r.draft FROM chat_parts p JOIN receipts r ON r.operation_id=p.reply_id
@@ -402,7 +409,9 @@ extension LedgerStore {
             SELECT p.id,p.message_id,coalesce(d.item,json_extract(r.draft,'$.item'),p.item),
                    p.evidence,coalesce(p.operation_id,''),coalesce(p.reply_text,''),p.discarded,
                    CASE WHEN d.part_id IS NULL THEN json_extract(r.draft,'$.quantity') ELSE d.quantity END,
-                   d.paid_day
+                   d.paid_day,
+                   CASE WHEN d.part_id IS NULL THEN json_extract(r.draft,'$.shop') ELSE d.shop END,
+                   CASE WHEN d.part_id IS NULL THEN json_extract(r.draft,'$.variety') ELSE d.variety END
             FROM chat_parts p LEFT JOIN receipts r ON r.operation_id=p.operation_id
             LEFT JOIN pending_details d ON d.part_id=p.id
             WHERE ?1 IS NULL OR p.message_id=?1 ORDER BY p.message_id,p.position
@@ -415,14 +424,19 @@ extension LedgerStore {
             let item = try row.text(2)
             let day = try row.optionalText(8)
             let operation = try row.text(4)
-            // A nil quantity on a correction intentionally clears the old value.
-            let quantity = try day == nil && operation.isEmpty ? evidence?.quantity : row.optionalText(7)
-            if let day { try PendingItemDetails(item: item, quantity: quantity, paidDay: day).validate() }
+            // A correction can intentionally clear any of the original fields.
+            let useEvidence = day == nil && operation.isEmpty
+            let quantity = try useEvidence ? evidence?.quantity : row.optionalText(7)
+            let shop = try useEvidence ? evidence?.shop : row.optionalText(9)
+            let variety = try useEvidence ? evidence?.variety : row.optionalText(10)
+            if let day {
+                try PendingItemDetails(item: item, quantity: quantity, paidDay: day, shop: shop, variety: variety).validate()
+            }
             let part = try ChatPart(id: row.id(0), messageID: parent, item: item,
                                     evidence: evidence,
                                     operationID: operation.isEmpty ? nil : row.id(4),
                                     replyText: reply.isEmpty ? nil : reply, discarded: row.integer(6) == 1,
-                                    quantity: quantity, paidDay: day)
+                                    quantity: quantity, paidDay: day, shop: shop, variety: variety)
             parts[parent, default: []].append(part)
         }
         return try database.rows("""

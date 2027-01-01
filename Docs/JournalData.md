@@ -2,14 +2,14 @@
 
 Use fictional purchases while verifying the build. In **Sumrise menu → Settings → Journal data**, choose the operation you need.
 
-**Before updating**, keep a backup from the previous version if you may need to return to it. The first launch upgrades the journal to schema 8. Older builds cannot open an upgraded journal or restore its new backups.
+**Before updating**, keep a backup from the previous version if you may need to return to it. The first launch upgrades the journal to schema 9. Older builds cannot open an upgraded journal or restore its new backups.
 
 | Operation | What it does |
 | --- | --- |
 | Create encrypted backup | Captures journal data, currency choices, messages, pending items, edit history, saved answers and selected chat. Unsent drafts and appearance settings are excluded. |
 | Verify backup | Opens the selected file with its key and checks it in an isolated, in-memory journal. Shows the expense and pending counts. Your current journal stays untouched. |
 | Restore journal | Available after verification on an empty installation. A saved currency or older records can prevent restore even when the list is empty. There is no merge or automatic overwrite. |
-| Export expenses as CSV | Saves current posted purchases with date, item, quantity, currency, exact decimal amount and category. This is a readable spreadsheet file. Anyone with access can read it. |
+| Export expenses as CSV | Saves current posted purchases with date, item, quantity, shop, variety, currency, exact decimal amount and category. This is a readable spreadsheet file. Anyone with access can read it. |
 | Erase journal | Requires typing ERASE and confirming. Clears journal history, chats, drafts, pending items, preferences stored in the ledger and saved answers. The display theme and app lock preference stay on the phone. The latest backup status clears. |
 
 ## Transfer to another iPhone
@@ -20,7 +20,7 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Setting
 4. On an empty installation, choose the backup, enter its matching key and tap **Verify backup**. Review the counts and tap **Restore journal**. Existing unsent text clears. Interrupted predictions return to review.
 5. Compare currencies, totals, pending prices, edits, original sources and earlier answers with the original phone. Finish a pending item and relaunch. Keep the old backup until the results match.
 
-Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. Sumrise reads schema 6, 7 and 8 backups and writes schema 8, with a limit of 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. Verification checks dates, names, search keys, pending amounts, the original currency binding and currency continuity across edits. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
+Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. Sumrise reads schema 6, 7, 8 and 9 backups and writes schema 9, with a limit of 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. Verification checks dates, names, search keys, pending amounts, the original currency binding and currency continuity across edits. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
 
 ## When the journal cannot open
 

@@ -99,24 +99,25 @@ struct ExpenseDraftCard: View {
         if let quantity = entry.quantity.flatMap(LedgerQuantity.parse), let currency = proposal.currency,
            let amount = entry.amount, let minor = try? proposal.format.minorUnits(amount, currency: currency),
            let price = quantity.unitPrice(amountMinor: minor, currency: currency) {
-            Text(verbatim: comparisonLabel(price, item: entry.item))
+            Text(verbatim: comparisonLabel(price, entry: entry))
                 .font(.footnote).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("draftRate")
         }
     }
 
-    private func comparisonLabel(_ price: LedgerUnitPrice, item: String) -> String {
-        let key = LedgerPriceSeries.Key(name: ItemName.identity(item), currency: price.currency, per: price.per)
+    private func comparisonLabel(_ price: LedgerUnitPrice, entry: ChatEntry) -> String {
+        let key = LedgerPriceSeries.Key(name: entry.item, currency: price.currency, per: price.per, variety: entry.variety)
         let series = LedgerPriceSeries.groups(in: snapshot).first { $0.id == key }
         guard let prior = series?.records.first(where: { $0.purchase.paidDay <= proposal.day }) else {
             return price.label
         }
-        return price.label + " · Previously " + prior.price.formatted(prior.price.minorPerUnit)
+        let atShop = prior.purchase.shop.map { " at " + $0 } ?? ""
+        return price.label + " · Previously " + prior.price.formatted(prior.price.minorPerUnit) + atShop
     }
 
     private func lineName(_ entry: ChatEntry) -> String {
-        guard let quantity = entry.quantity else { return entry.item }
-        return entry.item + " · " + localizedQuantity(quantity)
+        [entry.item, entry.variety, entry.shop, entry.quantity.map { localizedQuantity($0) }]
+            .compactMap { $0 }.joined(separator: " · ")
     }
 
     private func row<Price: View>(_ label: String, @ViewBuilder price: () -> Price) -> some View {

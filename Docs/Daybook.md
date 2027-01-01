@@ -30,11 +30,19 @@ Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Ever
 
 **Use fictional expenses.** This development build uses a local QA database excluded from device backups. Deleting an expense also erases its history. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
 
-Before installing over an earlier build, export an encrypted backup if you might want to downgrade. Use **Settings → Journal data**. This update reads old backups and upgrades the local journal to schema 8 on launch. Older builds cannot open the upgraded journal.
+Before installing over an earlier build, export an encrypted backup if you might want to downgrade. Use **Settings → Journal data**. This update reads old backups and upgrades the local journal to schema 9 on launch. Older builds cannot open the upgraded journal.
 
 ## Home Screen widget
 
 Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
+
+## Shops and varieties
+
+In **New expense** or **Expense details**, tap **Shop & variety** next to Quantity. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.
+
+Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open **Price book → Milk · Whole** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
+
+With no quantity, open **History** on the expense to see receipt totals from different shops. Add a quantity to compare unit prices. For a shop name with digits or a more complex label, use the optional fields in the form.
 
 ## Categories and edit history
 
@@ -42,9 +50,11 @@ Sumrise assigns a category from the item name on this iPhone. The same rules wor
 
 Use **Spending → Category** with any date range, or ask “How much did I spend on groceries today?” Choosing an individual item replaces the category filter. If a purchase is literally named “Car”, ask about “car category” for the wider group. Questions can compare two categories. When a list mixes category and item names, request one at a time.
 
+Water tankers and water bills belong to **Utilities**. Bottled water belongs to **Groceries**, and water equipment such as a pump or filter belongs to **Household**.
+
 Enter “Electricity 17320” and add quantity “433” in the expense editor. Check for **433 kWh** at **40 per kWh**, with total 17,320. Older explicit “433 pcs” amounts stay as recorded. Replace the quantity with “433 kWh” to correct one. Unrelated counts such as six oranges still use pieces.
 
-Open **History** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare matching units and currency only.
+Open **History** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
 
 ## Test everyday tasks
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum EntryField: Hashable { case item, amount, quantity }
+enum EntryField: Hashable { case item, amount, quantity, shop, variety }
 
 struct EntryFields {
     private(set) var operationID = UUID()
@@ -16,6 +16,8 @@ struct EntryFields {
         }
     }
     var quantity = "" { didSet { if quantity != oldValue { operationID = UUID() } } }
+    var shop = "" { didSet { if shop != oldValue { operationID = UUID() } } }
+    var variety = "" { didSet { if variety != oldValue { operationID = UUID() } } }
     var day = PurchaseDay.key(Date()) { didSet { if day != oldValue { operationID = UUID() } } }
 
     init(purchase: Purchase?, day: String?) {
@@ -23,15 +25,20 @@ struct EntryFields {
         categoryOverride = purchase?.categoryOverride
         if let purchase { amount = purchase.currency.editable(purchase.amountMinor) }
         quantity = localizedQuantity(purchase?.quantity)
+        shop = purchase?.shop ?? ""
+        variety = purchase?.variety ?? ""
         self.day = purchase?.paidDay ?? day ?? PurchaseDay.key(Date())
     }
 
     func draft() throws -> PurchaseDraft {
         let name = item.trimmingCharacters(in: .whitespacesAndNewlines)
         let value = try canonicalQuantity(quantity, item: name)
-        try PurchaseDraft.validateItem(name, quantity: value)
+        let shop = PurchaseDraft.trimmedLabel(self.shop)
+        let variety = PurchaseDraft.trimmedLabel(self.variety)
+        try PurchaseDraft.validateItem(name, quantity: value, shop: shop, variety: variety)
         return PurchaseDraft(id: operationID, item: name, amount: amount.trimmingCharacters(in: .whitespaces),
-                             format: format, paidDay: day, quantity: value, categoryOverride: categoryOverride)
+                             format: format, paidDay: day, quantity: value, categoryOverride: categoryOverride,
+                             shop: shop, variety: variety)
     }
 }
 
@@ -149,11 +156,48 @@ struct LedgerFieldLabel: View {
     }
 }
 
+/// Reuse these inputs when recording, editing, or pricing a pending purchase.
+struct PurchaseLabelFields: View {
+    @Binding var shop: String
+    @Binding var variety: String
+    let focus: FocusState<EntryField?>.Binding
+    @Environment(\.dynamicTypeSize) private var size
+
+    var body: some View {
+        let layout = size.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
+        layout {
+            field("Shop", prompt: "Shop name", value: $shop, key: .shop)
+            field("Variety", prompt: "Type or brand", value: $variety, key: .variety)
+        }
+    }
+
+    private func field(_ title: String, prompt: String, value: Binding<String>, key: EntryField) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            LedgerFieldLabel(title: title, optional: true)
+            TextField(prompt, text: value, prompt: Text(prompt).foregroundColor(.journalMuted))
+                .focused(focus, equals: key)
+                .autocorrectionDisabled()
+                .submitLabel(key == .shop ? .next : .done)
+                .onSubmit { focus.wrappedValue = key == .shop ? .variety : nil }
+                .accessibilityLabel(title)
+                .accessibilityIdentifier(key == .shop ? "shopInput" : "varietyInput")
+                .ledgerInput(focused: focus.wrappedValue == key)
+                .contentShape(Rectangle())
+                .simultaneousGesture(TapGesture().onEnded { focus.wrappedValue = key })
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct DaybookExpenseSheet: View {
     let ledger: LedgerSession
     let purchase: Purchase?
     private let didSubmit: (() -> Void)?
     @State private var suggestions: JournalSuggestions?
+    @State private var shops: [String] = []
+    @State private var labelsExpanded = false
     @State private var input: EntryFields
     @State private var saving = false
     @State private var failure: String?
@@ -183,7 +227,8 @@ struct DaybookExpenseSheet: View {
     private var pending: Bool { input.amount.trimmingCharacters(in: .whitespaces).isEmpty }
     private var unchanged: Bool {
         guard let purchase, let draft = try? input.draft(),
-              purchase.categoryOverride == draft.categoryOverride else { return false }
+              purchase.categoryOverride == draft.categoryOverride,
+              purchase.shop == draft.shop, purchase.variety == draft.variety else { return false }
         return draft.item == purchase.item && draft.quantity == purchase.quantity &&
             draft.paidDay == purchase.paidDay && (try? draft.minorUnits(in: purchase.currency)) == purchase.amountMinor
     }
@@ -193,6 +238,14 @@ struct DaybookExpenseSheet: View {
         if input.item.isEmpty { return "Save expense" }
         if pending { return "Save as pending" }
         return currency == nil ? "Continue to currency" : "Save expense"
+    }
+
+    private var matchingShops: [String] {
+        let prefix = ItemName.key(input.shop)
+        return Array(shops.lazy.filter {
+            let name = ItemName.key($0)
+            return name != prefix && (prefix.isEmpty || name.hasPrefix(prefix))
+        }.prefix(5))
     }
 
     var body: some View {
@@ -224,6 +277,14 @@ struct DaybookExpenseSheet: View {
                         input.item = name
                         focus = .amount
                     }
+                } else if focus == .shop {
+                    let choices = matchingShops
+                    if !choices.isEmpty {
+                        JournalSuggestionsBar(matches: choices, hint: "Fill shop name") { name in
+                            input.shop = name
+                            focus = .variety
+                        }
+                    }
                 }
                 Spacer()
                 Button("Done") { focus = nil }.accessibilityIdentifier("finishTyping")
@@ -232,12 +293,14 @@ struct DaybookExpenseSheet: View {
         .foregroundStyle(Color.daybookInk)
         .onChange(of: ledger.version, initial: true) { _, _ in
             suggestions = ledger.snapshot.map(JournalSuggestions.init)
+            var seen = Set<String>()
+            shops = ledger.snapshot?.purchases.compactMap(\.shop).filter { seen.insert(ItemName.key($0)).inserted } ?? []
         }
         .disabled(ledger.isBusy || saving)
         .interactiveDismissDisabled(saving || ledger.isBusy)
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
-        .presentationDetents(purchase == nil && !size.isAccessibilitySize ? [.height(424), .large] : [.large])
+        .presentationDetents(purchase == nil && !size.isAccessibilitySize && !labelsExpanded ? [.height(424), .large] : [.large])
         .task { if purchase == nil { focus = input.item.isEmpty ? .item : .amount } }
         .alert("Couldn’t finish", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
@@ -332,6 +395,9 @@ struct DaybookExpenseSheet: View {
         }
         field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
               text: $input.quantity, id: "quantityInput", key: .quantity)
+        if labelsExpanded {
+            PurchaseLabelFields(shop: $input.shop, variety: $input.variety, focus: $focus)
+        }
         if let currency, let draft = try? input.draft(), let unit = draft.unitPrice(in: currency) {
             Text(unit.label).font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("entryRate")
@@ -341,7 +407,11 @@ struct DaybookExpenseSheet: View {
     private func field(_ label: String, placeholder: String, text: Binding<String>, id: String,
                        key: EntryField) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            LedgerFieldLabel(title: label, optional: key == .quantity)
+            if key == .quantity {
+                quantityHeader(label)
+            } else {
+                LedgerFieldLabel(title: label)
+            }
             TextField(placeholder, text: text, prompt: Text(placeholder).foregroundColor(.journalMuted))
                 .focused($focus, equals: key)
                 .keyboardType(key == .amount ? .decimalPad : .default)
@@ -357,6 +427,38 @@ struct DaybookExpenseSheet: View {
                 })
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func quantityHeader(_ title: String) -> some View {
+        let summary = [input.shop, input.variety].compactMap(PurchaseDraft.trimmedLabel).joined(separator: " · ")
+        let stacked = size >= .xxLarge
+        let layout = stacked
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+        return layout {
+            LedgerFieldLabel(title: title, optional: true).layoutPriority(1)
+            if !stacked { Spacer(minLength: 0) }
+            Button {
+                focus = nil
+                labelsExpanded.toggle()
+            } label: {
+                HStack(spacing: 4) {
+                    Text(verbatim: labelsExpanded || summary.isEmpty ? "Shop & variety" : summary)
+                        .lineLimit(stacked ? nil : 1)
+                    Image(systemName: labelsExpanded ? "chevron.up" : "chevron.down")
+                        .font(.caption2.weight(.semibold))
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+                .padding(.top, 12).padding(.bottom, 6)
+                .contentShape(Rectangle())
+            }
+            .padding(.top, -12).padding(.bottom, -6)
+            .accessibilityLabel("Shop and variety")
+            .accessibilityValue(summary)
+            .accessibilityHint(labelsExpanded ? "Hide optional fields" : "Show optional fields")
+            .accessibilityIdentifier("shopAndVariety")
+        }
     }
 
     private func original(_ old: Purchase, updatedAmount: Int64) -> some View {
@@ -428,7 +530,8 @@ struct DaybookExpenseSheet: View {
                     let text = [draft.quantity, draft.item, "?"].compactMap { $0 }.joined(separator: " ")
                     let message = ChatInput(id: draft.id, text: text, day: draft.paidDay, format: draft.format,
                                             currency: current.currency, chatID: current.activeChatID)
-                    try await ledger.apply(.addUnpriced(message, item: draft.item, quantity: draft.quantity))
+                    try await ledger.apply(.addUnpriced(message, item: draft.item, quantity: draft.quantity,
+                                                        shop: draft.shop, variety: draft.variety))
                 } else {
                     try draft.validate()
                     if let currency { _ = try draft.minorUnits(in: currency) }

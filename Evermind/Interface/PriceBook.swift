@@ -36,7 +36,7 @@ struct PriceBook: View {
             .accessibilityIdentifier("priceBookRecord")
             .disabled(ledger.isBusy || ledger.snapshot == nil)
             .padding(.top, 12)
-            Text("Prices are grouped by item, currency and compatible units. Add a quantity to include a purchase.")
+            Text("Add a quantity to compare prices. Purchases are grouped by item, variety, currency and compatible units.")
                 .font(.footnote)
                 .foregroundStyle(Color.journalBody)
                 .padding(.top, 12)
@@ -106,7 +106,7 @@ struct PriceBook: View {
                     .contentShape(Rectangle())
                 }
                 .foregroundStyle(Color.accentColor)
-                .accessibilityHint("Compare a price for \(first.latest.purchase.item)")
+                .accessibilityHint("Compare a price for \(first.latest.purchase.itemWithVariety)")
                 .accessibilityIdentifier("priceBookCompare")
             }
             .padding(.horizontal, 16)
@@ -129,14 +129,18 @@ struct PriceBook: View {
 
     private func priceRow(_ group: LedgerPriceSeries, showCurrency: Bool) -> some View {
         let current = group.latest
+        let shopCount = group.latestByShop.count
+        let details = [current.purchase.shop, priceDay(current.purchase), localizedQuantity(current.purchase.quantity)]
+            .compactMap { $0 }.joined(separator: " · ")
         let name = VStack(alignment: .leading, spacing: 3) {
-            Text(current.purchase.item).font(.journal(.body))
-            Text("\(priceDay(current.purchase)) · \(localizedQuantity(current.purchase.quantity))")
+            Text(verbatim: current.purchase.itemWithVariety).font(.journal(.body))
+            Text(verbatim: details)
                 .font(.caption).foregroundStyle(Color.journalBody)
         }
         let price = VStack(alignment: .trailing, spacing: 4) {
             Text(current.price.bookLabel(showCurrency: showCurrency)).font(.subheadline.weight(.semibold))
-            Text(change(group)).font(.caption).foregroundStyle(Color.journalBody)
+            Text(shopCount > 1 ? "\(shopCount) shops" : change(group))
+                .font(.caption).foregroundStyle(Color.journalBody)
         }
         .monospacedDigit()
         return Button {
@@ -146,7 +150,7 @@ struct PriceBook: View {
                 HStack(spacing: 12) {
                     name.fixedSize()
                     Spacer(minLength: 0)
-                    if group.records.count > 1 { PriceTrace(group: group) }
+                    if group.records.count > 1 && shopCount < 2 { PriceTrace(group: group) }
                     price.fixedSize()
                 }
                 HStack {
@@ -185,9 +189,7 @@ struct PriceHistory: View {
     @State private var inspecting: Purchase?
 
     static func series(for purchase: Purchase, in snapshot: LedgerSnapshot?) -> LedgerPriceSeries? {
-        guard let snapshot, let price = purchase.unitPrice else { return nil }
-        let key = LedgerPriceSeries.Key(name: ItemName.identity(purchase.item),
-                                        currency: price.currency, per: price.per)
+        guard let snapshot, let key = purchase.priceSeriesKey else { return nil }
         return LedgerPriceSeries.groups(in: snapshot).first { $0.id == key }
     }
 
@@ -201,10 +203,14 @@ struct PriceHistory: View {
         PriceBookPanel(title: current?.item ?? purchase.item) {
             if let current, let series = Self.series(for: current, in: ledger.snapshot) {
                 let latest = series.latest
-                PriceReference(purchase: latest.purchase, price: latest.price, latest: true)
-                    .padding(18)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .ledgerPanel()
+                if series.latestByShop.count < 2 {
+                    PriceReference(purchase: latest.purchase, price: latest.price, latest: true)
+                        .padding(18)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .ledgerPanel()
+                } else if let variety = latest.purchase.variety {
+                    Text(verbatim: variety).font(.journal(.body))
+                }
                 Button("Compare a new price") { comparing = latest.purchase }
                     .buttonStyle(LedgerButtonStyle())
                     .padding(.top, 16)
@@ -225,13 +231,26 @@ struct PriceRecords: View {
     var inspect: ((Purchase) -> Void)?
 
     var body: some View {
-        Text("Price history · \(series.id.currency.code) / \(series.id.per)")
+        let shops = series.latestByShop
+        if shops.count > 1 {
+            section("Last paid by shop", records: shops)
+            let shown = Set(shops.map(\.id))
+            let rest = series.records.filter { !shown.contains($0.id) }
+            if !rest.isEmpty { section("Other purchases", records: rest) }
+        } else {
+            section("Price history", records: series.records)
+        }
+    }
+
+    @ViewBuilder
+    private func section(_ title: String, records: [LedgerPriceSeries.Record]) -> some View {
+        Text("\(title) · \(series.id.currency.code) / \(series.id.per)")
             .font(.journalMeta(.footnote))
             .foregroundStyle(Color.journalBody)
             .accessibilityAddTraits(.isHeader)
             .padding(.top, 26)
         LazyVStack(spacing: 0) {
-            ForEach(series.records) { record in
+            ForEach(records) { record in
                 if let inspect {
                     Button { inspect(record.purchase) } label: { historyRow(record) }
                         .buttonStyle(.plain)
@@ -242,21 +261,20 @@ struct PriceRecords: View {
                 Divider().overlay(Color.journalRule)
             }
         }
-        Text("Only purchases of this item with comparable quantities and the same currency appear here.")
-            .font(.footnote).foregroundStyle(Color.journalBody)
-            .padding(.top, 14)
     }
 
     private func historyRow(_ row: LedgerPriceSeries.Record) -> some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 5) {
-                Text(priceDay(row.purchase, year: true)).font(.journal(.body))
-                Text("\(row.purchase.price) for \(localizedQuantity(row.purchase.quantity))")
+                let day = priceDay(row.purchase, year: true)
+                Text(verbatim: row.purchase.shop ?? day).font(.journal(.body))
+                let prefix = row.purchase.shop == nil ? "" : day + " · "
+                Text("\(prefix)\(row.purchase.price) for \(localizedQuantity(row.purchase.quantity))")
                     .font(.footnote).foregroundStyle(Color.journalBody)
             }
             Spacer()
             Text(row.price.formatted(row.price.minorPerUnit, compact: true))
-                .fontWeight(.semibold).monospacedDigit()
+                .fontWeight(.semibold).monospacedDigit().layoutPriority(1)
             if inspect != nil {
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.journalBody)
             }
@@ -275,6 +293,7 @@ struct ComparePrice: View {
     @State private var amount: String
     @State private var count: String
     @State private var unit: String
+    @State private var shop: String
     @State private var operationID = UUID()
     @State private var day = PurchaseDay.key(.now)
     @State private var saving = false
@@ -290,14 +309,22 @@ struct ComparePrice: View {
         self.purchase = purchase
         let price = purchase.unitPrice
         let offered = offer?.quantity.flatMap(LedgerQuantity.parse)
-        let matching = offer.map { ItemName.identity($0.item) == ItemName.identity(purchase.item) } == true
-            && offered?.per == price?.per && offered != nil
+        let matching: Bool
+        if let offer, let offered {
+            let key = LedgerPriceSeries.Key(name: offer.item, currency: purchase.currency, per: offered.per, variety: offer.variety)
+            matching = purchase.priceSeriesKey == key
+        } else {
+            matching = false
+        }
         let size = matching ? offered : price?.quantity
         let format = matching ? offer?.format ?? AmountFormat() : AmountFormat()
         self.format = format
         _amount = State(initialValue: matching ? offer?.amount ?? "" : "")
         _count = State(initialValue: size?.count.replacingOccurrences(of: ".", with: format.decimalSeparator) ?? "")
         _unit = State(initialValue: size?.unit ?? "")
+        // A quote is often from a different shop. Never carry the reference
+        // shop over to a new purchase without the user's input.
+        _shop = State(initialValue: matching ? offer?.shop ?? "" : "")
     }
 
     var body: some View {
@@ -326,7 +353,7 @@ struct ComparePrice: View {
                 }
             }
         }
-        .onChange(of: [amount, count, unit]) { _, _ in
+        .onChange(of: [amount, count, unit, shop]) { _, _ in
             operationID = UUID()
             day = PurchaseDay.key(.now)
         }
@@ -419,11 +446,25 @@ struct ComparePrice: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("priceVerdict")
         if canSave && !readOnly {
+            HStack {
+                Text("Shop").font(.subheadline.weight(.medium))
+                TextField("Optional", text: $shop)
+                    .multilineTextAlignment(.trailing)
+                    .focused($editing, equals: .shop)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+                    .onSubmit { editing = nil }
+                    .accessibilityLabel("Shop")
+                    .accessibilityIdentifier("offerShop")
+            }
+            .ledgerInput(focused: editing == .shop)
+            .padding(.bottom, 12)
             Button {
                 editing = nil
                 guard let proposed else { return }
                 save(PurchaseDraft(id: operationID, item: purchase.item, amount: amount,
-                                   format: format, paidDay: day, quantity: proposed.quantity.label))
+                                   format: format, paidDay: day, quantity: proposed.quantity.label,
+                                   shop: PurchaseDraft.trimmedLabel(shop), variety: purchase.variety))
             } label: {
                 if let minor {
                     Text("Save purchase · \(purchase.currency.code) \(purchase.currency.formatted(minor))")
@@ -520,7 +561,8 @@ private struct PriceReference: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("\(latest ? "Last paid" : "You paid") · \(priceDay(purchase))")
+            let details = [purchase.variety, purchase.shop, priceDay(purchase)].compactMap { $0 }.joined(separator: " · ")
+            Text("\(latest ? "Last paid" : "You paid") · \(details)")
                 .font(.footnote).foregroundStyle(Color.journalBody)
             Text(price.bookLabel(showCurrency: true))
                 .font(.title2.weight(.semibold)).monospacedDigit()

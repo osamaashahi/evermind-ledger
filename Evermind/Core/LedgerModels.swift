@@ -27,6 +27,8 @@ struct Purchase: Identifiable, Codable, Equatable, Sendable {
     // Automatic labels also work for existing receipts. An explicit correction
     // belongs to this revision and travels with its original draft in backups.
     var categoryOverride: ExpenseCategory? = nil
+    var shop: String? = nil
+    var variety: String? = nil
     var category: ExpenseCategory { categoryOverride ?? .suggested(for: item) }
 }
 
@@ -45,30 +47,47 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
     // Automatic labels also work for existing receipts. An explicit correction
     // belongs to this revision and travels with its original draft in backups.
     var categoryOverride: ExpenseCategory? = nil
+    var shop: String? = nil
+    var variety: String? = nil
     var category: ExpenseCategory { categoryOverride ?? .suggested(for: item) }
 
     func correctingPrice(_ price: String) -> PurchaseDraft {
         PurchaseDraft(id: UUID(), item: item, amount: price, format: format,
-                      paidDay: paidDay, priorDraftID: id, quantity: quantity, categoryOverride: categoryOverride)
+                      paidDay: paidDay, priorDraftID: id, quantity: quantity, categoryOverride: categoryOverride,
+                      shop: shop, variety: variety)
     }
 
-    static func validateItem(_ item: String, quantity: String?) throws {
+    static func trimmedLabel(_ text: String) -> String? {
+        let result = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return result.isEmpty ? nil : result
+    }
+
+    static func validateLabels(shop: String?, variety: String?) throws {
+        for case let value? in [shop, variety] {
+            guard value == trimmedLabel(value), value.count <= 80,
+                  !value.unicodeScalars.contains(where: CharacterSet.controlCharacters.union(.newlines).contains)
+            else { throw EntryError.invalidLabel }
+        }
+    }
+
+    static func validateItem(_ item: String, quantity: String?, shop: String? = nil, variety: String? = nil) throws {
         guard !item.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { throw EntryError.invalidItem }
         if let quantity, LedgerQuantity.parse(quantity)?.label != quantity {
             throw EntryError.invalidQuantity
         }
+        try validateLabels(shop: shop, variety: variety)
     }
 
     func validate() throws {
-        try Self.validateItem(item, quantity: quantity)
+        try Self.validateItem(item, quantity: quantity, shop: shop, variety: variety)
         guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
         try format.validate(amount)
     }
 
     private func readStoredAmount(in currency: LedgerCurrency?) throws -> Int64 {
-        try Self.validateItem(item, quantity: quantity)
+        try Self.validateItem(item, quantity: quantity, shop: shop, variety: variety)
         guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
         return try format.storedUnits(amount, currency: currency)
     }
@@ -88,12 +107,13 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
 }
 
 enum EntryError: LocalizedError {
-    case invalidItem, invalidDay, invalidQuantity
+    case invalidItem, invalidDay, invalidQuantity, invalidLabel
 
     var errorDescription: String? {
         switch self {
         case .invalidItem: return "Enter an item name on one line."
         case .invalidDay: return "Choose a valid purchase date."
+        case .invalidLabel: return "Keep shop and variety on one line each, up to 80 characters."
         case .invalidQuantity: return "Enter a whole count like 6 or a measurement like \(LedgerQuantity.examples())."
         }
     }

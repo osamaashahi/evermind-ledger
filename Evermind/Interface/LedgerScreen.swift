@@ -353,7 +353,7 @@ struct LedgerScreen: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted)
                 .accessibilityHidden(true)
-            TextField("Search by item", text: $navigation.search)
+            TextField("Search by item, shop or variety", text: $navigation.search)
                 .focused(searchFocus)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .submitLabel(.search).onSubmit { searching = false }
@@ -493,6 +493,7 @@ struct LedgerScreen: View {
             .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
         let info = metadata(entry)
         let note = Text(verbatim: info).font(.caption).foregroundStyle(Color.journalMuted)
+            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
         if case .purchase(let purchase) = entry {
             let value = multipleCurrencies ? purchase.price : purchase.currency.journalAmount(purchase.amountMinor)
             let price = Text(verbatim: value).font(.journal(.headline)).monospacedDigit()
@@ -541,7 +542,7 @@ struct LedgerScreen: View {
     }
 
     private func metadata(_ entry: Daybook.Entry) -> String {
-        var parts = [localizedQuantity(entry.quantity)].filter { !$0.isEmpty }
+        var parts = [localizedQuantity(entry.quantity), entry.variety ?? "", entry.shop ?? ""].filter { !$0.isEmpty }
         if case .currency(let draft) = entry { parts.append(draft.amount) }
         if let milliseconds = entry.recorded(in: snapshot) {
             parts.append(Date(timeIntervalSince1970: Double(milliseconds) / 1000).formatted(date: .omitted, time: .shortened))

@@ -24,7 +24,7 @@ suites=(
   JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests
   JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests
   ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests
-  JournalIntentTests JournalSwipeTests WeekdayDialTests
+  JournalIntentTests JournalSwipeTests WeekdayDialTests ShopEntryTests ShopPriceTests ShopStorageTests
 )
 if [[ $mode == quick ]]; then
   filter=$(IFS='|'; echo "${suites[*]}")

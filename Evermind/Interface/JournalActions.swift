@@ -174,7 +174,8 @@ struct JournalActions: View {
 
     private func action(_ intent: JournalIntent) -> String {
         if let offer = DaybookLanguage.offer(input) {
-            return "Compare \(offer.item) · \(offer.amount) for \(offer.quantity)"
+            let name = [offer.item, offer.variety].compactMap { $0 }.joined(separator: " · ")
+            return "Compare \(name) · \(offer.amount) for \(offer.quantity)"
         }
         if intent == .ambiguous { return "Choose search or expense" }
         if intent == .question {
@@ -186,7 +187,8 @@ struct JournalActions: View {
             var saving: [String] = []
             var waiting: [String] = []
             for entry in entries {
-                let name = (entry.quantity.map { localizedQuantity($0) + " " } ?? "") + entry.item
+                let label = [entry.item, entry.variety, entry.shop].compactMap { $0 }.joined(separator: " · ")
+                let name = (entry.quantity.map { localizedQuantity($0) + " " } ?? "") + label
                 if let amount = entry.amount {
                     if let currency = entryCurrency, let value = try? input.format.minorUnits(amount, currency: currency) {
                         saving.append("\(name) \(currency.code) \(currency.formatted(value))")

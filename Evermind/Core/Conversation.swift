@@ -47,6 +47,8 @@ struct ChatEntry: Codable, Equatable, Sendable {
     let itemRange: Range<Int>
     let amountRange: Range<Int>?
     var quantity: String? = nil
+    var shop: String? = nil
+    var variety: String? = nil
 }
 
 /// User-entered values are independent of the parser's immutable source ranges.
@@ -54,9 +56,11 @@ struct PendingItemDetails: Equatable, Sendable {
     let item: String
     let quantity: String?
     let paidDay: String
+    var shop: String? = nil
+    var variety: String? = nil
 
     func validate() throws {
-        try PurchaseDraft.validateItem(item, quantity: quantity)
+        try PurchaseDraft.validateItem(item, quantity: quantity, shop: shop, variety: variety)
         guard PurchaseDay.date(paidDay, zone: .gmt) != nil else { throw EntryError.invalidDay }
     }
 }
@@ -83,6 +87,8 @@ struct ChatPart: Equatable, Identifiable, Sendable {
     let discarded: Bool
     var quantity: String? = nil
     var paidDay: String? = nil
+    var shop: String? = nil
+    var variety: String? = nil
 
     var needsPrice: Bool { operationID == nil && !discarded }
 }

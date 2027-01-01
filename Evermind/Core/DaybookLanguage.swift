@@ -50,7 +50,14 @@ enum DaybookLanguage {
 
     /// A shelf price is a comparison input only. Never turn it into a
     /// purchase proposal. Preserve the amount in its captured number format.
-    static func offer(_ input: ChatInput) -> (item: String, amount: String, quantity: String)? {
+    struct Offer {
+        let item: String
+        let amount: String
+        let quantity: String
+        let variety: String?
+    }
+
+    static func offer(_ input: ChatInput) -> Offer? {
         guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
               !input.text.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
               !input.text.contains(where: \.isNewline) else { return nil }
@@ -67,9 +74,11 @@ enum DaybookLanguage {
         guard let quantity = takeQuantity(from: &words, format: input.format) ?? takeCount(from: &words, format: input.format),
               let boundary = words.firstIndex(where: { $0.lowercased() == "for" }) else { return nil }
         let label = words[..<boundary]
-        guard let first = label.first, let last = label.last,
-              label.allSatisfy(ConversationParser.isLabelWord) else { return nil }
-        let item = String(input.text[first.startIndex..<last.endIndex])
+        guard let first = label.first, let last = label.last else { return nil }
+        var name = input.text[first.startIndex..<last.endIndex]
+        let variety = ConversationParser.takeVariety(from: &name)
+        guard !name.isEmpty, name.split(whereSeparator: \.isWhitespace).allSatisfy(ConversationParser.isLabelWord) else { return nil }
+        let item = String(name)
         var price = words[(boundary + 1)...]
         if let prefix = price.first, let code = ConversationParser.currencyCode(prefix) {
             guard input.currency?.code == code.code else { return nil }
@@ -87,6 +96,6 @@ enum DaybookLanguage {
                 try input.format.validate(amount)
             }
         } catch { return nil }
-        return (item, amount, quantity.resolved(for: item).label)
+        return Offer(item: item, amount: amount, quantity: quantity.resolved(for: item).label, variety: variety)
     }
 }

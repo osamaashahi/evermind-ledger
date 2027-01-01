@@ -110,7 +110,7 @@ final class LedgerSession {
         case finishChat(UUID, UUID, [ChatEntry]?)
         case finishSuggestion(UUID, UUID, V13Prediction?)
         case add(PurchaseDraft)
-        case addUnpriced(ChatInput, item: String, quantity: String?)
+        case addUnpriced(ChatInput, item: String, quantity: String?, shop: String? = nil, variety: String? = nil)
         case confirm(LedgerCurrency, prices: [UUID: String] = [:], overriding: LedgerCurrency? = nil)
         case setDefault(LedgerCurrency)
         case edit(PurchaseDraft, Purchase)
@@ -181,8 +181,8 @@ final class LedgerSession {
         case .finishSuggestion(let id, let attempt, let prediction):
             next = try await store.finishSuggestion(id, attempt: attempt, prediction: prediction)
         case .add(let draft): next = try await store.submit(draft)
-        case .addUnpriced(let input, let item, let quantity):
-            next = try await store.addUnpriced(input, item: item, quantity: quantity)
+        case .addUnpriced(let input, let item, let quantity, let shop, let variety):
+            next = try await store.addUnpriced(input, item: item, quantity: quantity, shop: shop, variety: variety)
         case .confirm(let currency, let prices, let hint):
             next = try await store.confirmCurrency(currency, prices: prices, overriding: hint)
         case .setDefault(let currency):

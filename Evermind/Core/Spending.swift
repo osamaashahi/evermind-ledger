@@ -146,6 +146,9 @@ struct SpendingReport: Equatable, Sendable {
     let isHistorical: Bool
 
     var priceCards: [String] = []
+    // Live presentation only. Historical answers keep the original labels
+    // used to identify and erase references to pending items.
+    var priceCardDetails: [Int: String] = [:]
     indirect enum Reference: Equatable, Sendable { case report(SpendingReport) }
     var reference: Reference?
     var comparison: SpendingReport? {

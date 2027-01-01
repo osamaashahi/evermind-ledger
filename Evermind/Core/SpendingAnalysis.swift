@@ -6,11 +6,8 @@ extension SpendingQuery {
     func contributions(_ matches: [Purchase]) -> [Purchase] {
         switch metric {
         case .unitPrice:
-            guard let newest = matches.first(where: { $0.unitPrice != nil }),
-                  let rate = newest.unitPrice else { return [] }
-            return Array(matches.lazy.filter {
-                $0.currency == newest.currency && $0.unitPrice?.per == rate.per
-            }.prefix(2))
+            guard let key = matches.lazy.compactMap(\.priceSeriesKey).first else { return [] }
+            return Array(matches.lazy.filter { $0.priceSeriesKey == key }.prefix(2))
         case .latest: return Array(matches.prefix(1))
         case .first: return Array(matches.suffix(1))
         case .largest, .smallest:

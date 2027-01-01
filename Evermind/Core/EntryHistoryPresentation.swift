@@ -1,7 +1,7 @@
 /// The source reader returns the cited revision first, followed by its ancestors.
 /// Compare adjacent saved values, never the unsaved form or a later live revision.
 struct EntryHistoryPresentation {
-    enum Field: Hashable { case item, amount, quantity, day, category }
+    enum Field: Hashable { case item, amount, quantity, shop, variety, day, category }
 
     struct Edit: Identifiable {
         let previous: Purchase
@@ -26,6 +26,8 @@ struct EntryHistoryPresentation {
             if old.item != new.item { fields.append(.item) }
             if old.amountMinor != new.amountMinor || old.currency != new.currency { fields.append(.amount) }
             if old.quantity != new.quantity { fields.append(.quantity) }
+            if old.shop != new.shop { fields.append(.shop) }
+            if old.variety != new.variety { fields.append(.variety) }
             if old.paidDay != new.paidDay { fields.append(.day) }
             if old.item == new.item && old.category != new.category { fields.append(.category) }
             if fields.isEmpty {

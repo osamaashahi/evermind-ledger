@@ -46,7 +46,7 @@ struct CurrencySheet: View {
                 } else if mode == .firstChoice {
                     Section {
                         ForEach(ledger.snapshot?.pending ?? []) { draft in
-                            LabeledContent([draft.item, draft.quantity].compactMap { $0 }.joined(separator: " · ")) {
+                            LabeledContent([draft.item, draft.variety, draft.quantity, draft.shop].compactMap { $0 }.joined(separator: " · ")) {
                                 TextField("Amount", text: Binding(
                                     get: { prices[draft.id] ?? draft.amount },
                                     set: { prices[draft.id] = $0 }

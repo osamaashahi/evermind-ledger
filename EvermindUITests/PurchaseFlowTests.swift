@@ -735,6 +735,41 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 560.00")
     }
 
+    func testShopAndVarietyPriceHistory() {
+        start()
+        post("1 L Milk 250", expecting: "Save")
+        checkTotal("USD 250.00")
+        tap(app.buttons["dayPurchase-Milk"])
+        tap(app.buttons["shopAndVariety"])
+        let shop = app.textFields["shopInput"]
+        let variety = app.textFields["varietyInput"]
+        tap(shop)
+        shop.typeText("West Market")
+        checkField(shop, value: "West Market")
+        tap(variety)
+        variety.typeText("Whole")
+        checkField(variety, value: "Whole")
+        if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
+        capture("Optional shop and variety")
+        tap(app.buttons["applyEdit"])
+        checkTotal("USD 250.00")
+        post("1 L Milk (Whole) 260 at Fresh Mart, 1 L Milk (Skim) 190 at East Market", expecting: "Save")
+        checkTotal("USD 700.00")
+        app.terminate()
+        launch()
+        checkTotal("USD 700.00")
+        openMenuItem("priceBook", label: "Price book")
+        let whole = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceBookItem-' AND label CONTAINS 'Whole'")).firstMatch
+        tap(whole)
+        XCTAssertTrue(app.staticTexts["Last paid by shop · USD / L"].waitForExistence(timeout: 25))
+        for (name, amount) in [("West Market", "250"), ("Fresh Mart", "260")] {
+            let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS %@", name, amount)).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 15), "Missing \(name) at \(amount)")
+        }
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label CONTAINS 'East Market'")).firstMatch.exists)
+        capture("Whole milk prices by shop")
+    }
+
     func testOneTapPriceComparisonAndHistory() {
         start()
         enter("Milk", "410", quantity: "2 L")

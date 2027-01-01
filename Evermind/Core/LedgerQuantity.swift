@@ -166,6 +166,15 @@ extension Purchase {
     }
 
     var unitPriceLabel: String? { unitPrice?.label }
+
+    var priceSeriesKey: LedgerPriceSeries.Key? {
+        guard let unitPrice else { return nil }
+        return .init(name: item, currency: currency, per: unitPrice.per, variety: variety)
+    }
+
+    var itemWithVariety: String {
+        variety.map { item + " · " + $0 } ?? item
+    }
 }
 
 extension PurchaseDraft {
@@ -180,6 +189,16 @@ struct LedgerPriceSeries: Identifiable, Sendable {
         let name: String
         let currency: LedgerCurrency
         let per: String
+        let variety: String?
+
+        // A missing variety is a separate group. A shop, on the other hand,
+        // is a place to compare prices for the same product.
+        init(name: String, currency: LedgerCurrency, per: String, variety: String? = nil) {
+            self.name = ItemName.identity(name)
+            self.currency = currency
+            self.per = per
+            self.variety = variety.map(ItemName.key)
+        }
     }
 
     struct Record: Identifiable, Sendable {
@@ -198,29 +217,65 @@ struct LedgerPriceSeries: Identifiable, Sendable {
     }
 
     func matches(_ term: String) -> Bool {
-        ItemName.spellings(id.name).contains { $0.contains(term) }
+        ItemName.spellings(id.name).contains { name in
+            if let variety = id.variety { return (name + " " + variety).contains(term) }
+            return name.contains(term)
+        }
     }
 
-    static func groups(in snapshot: LedgerSnapshot, matching search: String = "") -> [Self] {
-        let term = ItemName.key(search)
+    /// Pick the latest measured purchase at each named shop before sorting by
+    /// price. A historical discount must never replace a more recent price.
+    var latestByShop: [Record] {
+        var seen = Set<String>()
+        let latest = records.filter { record in
+            guard let shop = record.purchase.shop else { return false }
+            let key = ItemName.key(shop)
+            return !key.isEmpty && seen.insert(key).inserted
+        }
+        return latest.sorted { ($0.price.difference(from: $1.price) ?? 0) < 0 }
+    }
+
+    /// Unknown quantities allow a receipt lookup, never a unit price ranking.
+    static func latestUnmeasuredByShop(for purchase: Purchase, in snapshot: LedgerSnapshot?) -> [Purchase] {
+        guard let snapshot, purchase.quantity == nil else { return [] }
+        let name = ItemName.identity(purchase.item)
+        let variety = purchase.variety.map(ItemName.key)
+        let matches = newestFirst(in: snapshot) { row in
+            row.quantity == nil && row.shop != nil && row.currency == purchase.currency &&
+                ItemName.identity(row.item) == name && row.variety.map(ItemName.key) == variety
+        }
+        var seen = Set<String>()
+        return matches.filter { row in
+            guard let shop = row.shop else { return false }
+            let key = ItemName.key(shop)
+            return !key.isEmpty && seen.insert(key).inserted
+        }
+    }
+
+    private static func newestFirst(in snapshot: LedgerSnapshot, where included: (Purchase) -> Bool) -> [Purchase] {
         // An edit increments a revision. It does not turn an older purchase
         // into the latest one when several were made on the same day.
         let originals = snapshot.editHistory
         func order(_ purchase: Purchase) -> Int64 {
             originals[purchase.id]?.first?.revision ?? purchase.revision
         }
-        let entries = snapshot.purchases.filter { $0.quantity != nil }.sorted { lhs, rhs in
+        return snapshot.purchases.filter(included).sorted { lhs, rhs in
             if lhs.paidDay != rhs.paidDay { return lhs.paidDay > rhs.paidDay }
             let left = snapshot.recordedMS[lhs.id] ?? .min
             let right = snapshot.recordedMS[rhs.id] ?? .min
             if left != right { return left > right }
             return order(lhs) > order(rhs)
         }
+    }
+
+    static func groups(in snapshot: LedgerSnapshot, matching search: String = "") -> [Self] {
+        let term = ItemName.key(search)
+        let entries = newestFirst(in: snapshot) { $0.quantity != nil }
         var positions: [Key: Int] = [:]
         var groups: [Self] = []
         for purchase in entries {
             guard let price = purchase.unitPrice else { continue }
-            let key = Key(name: ItemName.identity(purchase.item), currency: price.currency, per: price.per)
+            let key = Key(name: purchase.item, currency: price.currency, per: price.per, variety: purchase.variety)
             let record = Record(purchase: purchase, price: price)
             if let position = positions[key] {
                 groups[position].records.append(record)

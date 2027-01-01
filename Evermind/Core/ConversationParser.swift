@@ -115,6 +115,8 @@ enum ConversationParser {
         let item: String
         let amount: String?
         let quantity: String?
+        var shop: String? = nil
+        var variety: String? = nil
     }
 
     static func reviewFields(_ input: ChatInput) -> [ReviewFields] {
@@ -124,7 +126,8 @@ enum ConversationParser {
         guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
               !SpendingLanguage.isQuestion(input.text, following: false) else { return [] }
         if let list = shorthand(input, journal: true) {
-            return list.entries.map { ReviewFields(item: $0.item, amount: $0.amount, quantity: $0.quantity) }
+            return list.entries.map { ReviewFields(item: $0.item, amount: $0.amount, quantity: $0.quantity,
+                                                  shop: $0.shop, variety: $0.variety) }
         }
         let words = input.text.split(whereSeparator: \.isWhitespace)
         if words.count == 2, ["spent", "paid"].contains(words[0].lowercased()),
@@ -273,6 +276,18 @@ enum ConversationParser {
     private static func appendItem(_ part: Substring, to list: inout ListInput, input: ChatInput, journal: Bool) -> Bool {
         var text = trimmed(part)
         if journal, SpendingLanguage.isQuestion(String(text), following: false) { return false }
+        // A shop follows a complete amount ("Milk 250 at Fresh Mart").
+        // Do not treat a second number, time, rate or ISO code as a shop.
+        // Slicing the original text preserves receipt evidence byte offsets.
+        var shop: String?
+        if journal, let marker = text.split(whereSeparator: \.isWhitespace).first(where: {
+            $0 == "@" || $0.lowercased() == "at" || $0.lowercased() == "from"
+        }) {
+            let label = trimmed(text[marker.endIndex...])
+            guard labelWords(label, isShop: true) else { return false }
+            shop = String(label)
+            text = trimmed(text[..<marker.startIndex])
+        }
         var quantity: LedgerQuantity.Input?
         var counted = false
         if text.first?.isNumber == true {
@@ -345,6 +360,10 @@ enum ConversationParser {
                 price = price[first.startIndex...]
             }
         }
+        // Parentheses explicitly distinguish the variety from the item name.
+        // Never strip free-form notes or numerical quantities from a receipt.
+        var variety: String?
+        if journal { variety = takeVariety(from: &item) }
         let words = item.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty, words.allSatisfy(isPurchaseWord),
               !item.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
@@ -363,6 +382,7 @@ enum ConversationParser {
             list.currency = currency
         }
         let pending = price.isEmpty || price == "?"
+        if shop != nil && pending && price != "?" { return false }
         if !pending {
             do {
                 if let currency = input.currency {
@@ -379,8 +399,41 @@ enum ConversationParser {
         }
         list.entries.append(ChatEntry(item: String(item), amount: pending ? nil : String(price),
                                       itemRange: offsets(item), amountRange: pending ? nil : offsets(price),
-                                      quantity: quantity?.resolved(for: String(item)).label))
+                                      quantity: quantity?.resolved(for: String(item)).label,
+                                      shop: shop, variety: variety))
         return true
+    }
+
+    static func takeVariety(from item: inout Substring) -> String? {
+        guard item.last == ")", let open = item.firstIndex(of: "(") else { return nil }
+        let label = trimmed(item[item.index(after: open)..<item.index(before: item.endIndex)])
+        guard labelWords(label, isShop: false) else { return nil }
+        item = trimmed(item[..<open])
+        return String(label)
+    }
+
+    // Keep status, time and rate language in the editable draft. These words
+    // could qualify the entire purchase, even inside parentheses.
+    private static let labelQualifiers: Set<String> = [
+        "unpaid", "pending", "outstanding", "cancelled", "canceled", "unconfirmed", "postponed",
+        "noon", "midnight", "morning", "evening", "night", "yday", "tonight", "previously",
+        "only", "instead", "almost", "partially", "excluded", "plus", "extra", "tax", "tip",
+        "cheaper", "expensive", "versus", "vs", "freebie", "discounted", "reimbursable"
+    ]
+
+    private static func labelWords(_ label: Substring, isShop: Bool) -> Bool {
+        guard !label.isEmpty, label.count <= 80 else { return false }
+        let words = label.split(whereSeparator: \.isWhitespace)
+        guard words.count <= 6 else { return false }
+        return words.allSatisfy { word in
+            if isShop, word == "A" || word == "a" { return words.count > 1 }
+            return word.split(omittingEmptySubsequences: false, whereSeparator: {
+                $0 == "-" || $0 == "’" || $0 == "'"
+            }).allSatisfy {
+                isPurchaseWord($0) && !labelQualifiers.contains($0.lowercased())
+                    && !SpendingLanguage.isQuestion(String($0), following: false)
+            }
+        }
     }
 
     private static func trimmed(_ text: Substring) -> Substring {

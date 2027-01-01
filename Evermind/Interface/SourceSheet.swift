@@ -44,6 +44,21 @@ struct EntryHistory: View {
                     if let series = PriceHistory.series(for: purchase, in: ledger.snapshot),
                        series.records.count > 1 {
                         PriceRecords(series: series)
+                    } else if purchase.quantity == nil {
+                        let receipts = LedgerPriceSeries.latestUnmeasuredByShop(for: purchase, in: ledger.snapshot)
+                        if receipts.count > 1 {
+                            Text("Last paid by shop").ledgerSectionLabel()
+                            ForEach(receipts) { receipt in
+                                LabeledContent {
+                                    Text(verbatim: receipt.price).monospacedDigit()
+                                } label: {
+                                    Text(verbatim: receipt.shop ?? "")
+                                    Text(dayLabel(receipt.paidDay, today: ""))
+                                }
+                            }
+                            Text("These are purchase totals. Add quantities to compare unit prices.")
+                                .font(.footnote).foregroundStyle(Color.journalBody)
+                        }
                     }
                 }
             } else {
@@ -103,6 +118,8 @@ struct EntryHistory: View {
     private var summary: some View {
         Section {
             LabeledContent("Item", value: purchase.item)
+            if let shop = purchase.shop { LabeledContent("Shop", value: shop) }
+            if let variety = purchase.variety { LabeledContent("Variety", value: variety) }
             LabeledContent("Category", value: purchase.category.title)
             if let quantity = purchase.quantity {
                 LabeledContent("Quantity", value: localizedQuantity(quantity))
@@ -138,17 +155,26 @@ struct EntryHistory: View {
             }
             .monospacedDigit()
         case .quantity:
-            if old.quantity == nil {
-                Text("Added quantity · \(localizedQuantity(new.quantity))")
-            } else if new.quantity == nil {
-                Text("Removed quantity · \(localizedQuantity(old.quantity))")
-            } else {
-                Text("Quantity · \(localizedQuantity(old.quantity)) → \(localizedQuantity(new.quantity))")
-            }
+            labelChange("Quantity", from: old.quantity.map { localizedQuantity($0) },
+                        to: new.quantity.map { localizedQuantity($0) })
+        case .shop:
+            labelChange("Shop", from: old.shop, to: new.shop)
+        case .variety:
+            labelChange("Variety", from: old.variety, to: new.variety)
         case .day:
             Text("Purchase date · \(dayLabel(old.paidDay, today: "")) → \(dayLabel(new.paidDay, today: ""))")
         case .category:
             Text("Category · \(old.category.title) → \(new.category.title)")
+        }
+    }
+
+    @ViewBuilder private func labelChange(_ name: String, from old: String?, to new: String?) -> some View {
+        if let old, let new {
+            Text(verbatim: "\(name) · \(old) → \(new)")
+        } else if let new {
+            Text(verbatim: "Added \(name.lowercased()) · \(new)")
+        } else if let old {
+            Text(verbatim: "Removed \(name.lowercased()) · \(old)")
         }
     }
 

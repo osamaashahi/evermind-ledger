@@ -2,6 +2,7 @@ import SwiftUI
 
 struct JournalSuggestionsBar: View {
     let matches: [String]
+    var hint = "Fill item name"
     let choose: (String) -> Void
 
     var body: some View {
@@ -11,7 +12,7 @@ struct JournalSuggestionsBar: View {
                     Button { choose(name) } label: {
                         Text(verbatim: name).lineLimit(1).frame(minHeight: 44)
                     }
-                    .accessibilityHint("Fill item name")
+                    .accessibilityHint(hint)
                     .accessibilityIdentifier("complete-\(name)")
                 }
             }

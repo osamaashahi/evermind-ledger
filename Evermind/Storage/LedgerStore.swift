@@ -270,10 +270,15 @@ actor LedgerStore {
         }
     }
 
-    // Keep the original view unchanged so opening an existing ledger requires
-    // no migration. Repairing the first price does not reset the capture time.
+    // Keep the original view unchanged. Repairing the first price does not
+    // reset the capture time. Use the same metadata order for every projection.
+    static let receiptLabels = """
+        json_extract(current.draft, '$.categoryOverride'), json_extract(current.draft, '$.shop'),
+        json_extract(current.draft, '$.variety')
+        """
+
     private static let activePurchases = """
-        SELECT p.*, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride'),
+        SELECT p.*, l.quantity_decimal, l.unit, \(receiptLabels),
                coalesce(m.received_ms, prior.received_ms, origin.received_ms)
         FROM active_purchases p JOIN lines l ON l.revision = p.seq
         JOIN revisions revision ON revision.seq = p.seq
@@ -300,14 +305,15 @@ actor LedgerStore {
         }
         return try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
                             amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
-                            paidDay: row.text(7), quantity: quantity, categoryOverride: category)
+                            paidDay: row.text(7), quantity: quantity, categoryOverride: category,
+                            shop: row.optionalText(11), variety: row.optionalText(12))
     }
 
     func readSnapshot() throws -> LedgerSnapshot {
         var recordedMS: [UUID: Int64] = [:]
         let purchases = try database.rows(Self.activePurchases + " ORDER BY p.paid_day DESC, p.seq DESC") { row in
             let purchase = try Self.purchase(row)
-            recordedMS[purchase.id] = try row.integer(11)
+            recordedMS[purchase.id] = try row.integer(13)
             return purchase
         }
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),

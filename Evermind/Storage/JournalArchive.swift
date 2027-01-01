@@ -18,7 +18,7 @@ enum JournalFileError: LocalizedError {
 /// order, triggers and constraints always come from the local application.
 struct JournalArchive: Codable, Sendable {
     static let maximumSize = 32 * 1024 * 1024
-    static let schema: Int64 = 8
+    static let schema: Int64 = 9
     static let legacyTables = ["ledger_identity", "currency", "default_currency", "chats",
                          "chat_selection", "receipts", "discarded", "chat_messages",
                          "chat_parts", "revisions", "lines", "confirmed_labels"]
@@ -105,7 +105,10 @@ extension LedgerStore {
             try suspending(["keep_identity", "capture_first", "validate_currency"]) {
                 try database.script("DELETE FROM ledger_identity; DELETE FROM chat_selection; DELETE FROM chats;")
                 for table in JournalArchive.tables {
-                    let names = try columns(table)
+                    // v8 pending corrections predate shop and variety. Restore
+                    // the original four values with both newer labels absent.
+                    let names = table == "pending_details" && file.version == 8
+                        ? ["part_id", "item", "quantity", "paid_day"] : try columns(table)
                     let placeholders = names.map { _ in "?" }.joined(separator: ",")
                     let insert = "INSERT INTO \(table)(\(names.joined(separator: ","))) VALUES(\(placeholders))"
                     for values in file.rows[table] ?? [] {
@@ -152,6 +155,11 @@ extension LedgerStore {
         for draft in snapshot.pending { try draft.validateStoredDraft() }
         for message in snapshot.messages {
             guard PurchaseDay.date(message.input.day, zone: .gmt) != nil else { throw JournalFileError.invalid }
+            for part in message.parts {
+                // Corrections can hide the original labels. Check both forms.
+                try PurchaseDraft.validateLabels(shop: part.evidence?.shop, variety: part.evidence?.variety)
+                try PurchaseDraft.validateLabels(shop: part.shop, variety: part.variety)
+            }
         }
         for chat in snapshot.chats {
             if let title = chat.customTitle {

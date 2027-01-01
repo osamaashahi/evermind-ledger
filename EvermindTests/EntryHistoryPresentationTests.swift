@@ -16,9 +16,29 @@ final class EntryHistoryPresentationTests: XCTestCase {
     }
 
     private func draft(_ item: String = "Electricity", amount: String = "17320", quantity: String? = nil,
-                       on date: String? = nil, category: ExpenseCategory? = nil) -> PurchaseDraft {
+                       on date: String? = nil, category: ExpenseCategory? = nil,
+                       shop: String? = nil, variety: String? = nil) -> PurchaseDraft {
         PurchaseDraft(id: UUID(), item: item, amount: amount, format: format, paidDay: date ?? day,
-                      quantity: quantity, categoryOverride: category)
+                      quantity: quantity, categoryOverride: category, shop: shop, variety: variety)
+    }
+
+    func testShopAndVarietyChangesStaySeparateFromPriceChanges() async throws {
+        let store = try await ledger()
+        var state = try await store.submit(draft("Eggs", amount: "250"))
+        for edit in [draft("Eggs", amount: "250", shop: "West", variety: "Free range"),
+                     draft("Eggs", amount: "250", shop: "East", variety: "Free range"),
+                     draft("Eggs", amount: "260", shop: "East", variety: "Free range"),
+                     draft("Eggs", amount: "260", shop: "East")] {
+            state = try await store.edit(edit, replacing: XCTUnwrap(state.purchases.first))
+        }
+        let sources = try await store.source(for: XCTUnwrap(state.purchases.first))
+        let history = try XCTUnwrap(EntryHistoryPresentation(sources))
+        XCTAssertEqual(history.edits.map(\.fields), [[.variety], [.amount], [.shop], [.shop, .variety]])
+        XCTAssertEqual(history.edits.first?.previous.variety, "Free range")
+        XCTAssertEqual(history.edits.first?.source.purchase.shop, "East")
+        XCTAssertNil(history.edits.first?.source.purchase.variety)
+        XCTAssertTrue(history.unchanged.isEmpty)
+        await store.close()
     }
 
     func testOnlyAddedQuantityAndNoLaterPriceInHistoricalCitation() async throws {

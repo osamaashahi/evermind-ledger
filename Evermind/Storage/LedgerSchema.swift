@@ -332,10 +332,17 @@ enum LedgerSchema {
         ) STRICT;
         """
 
+    // Only open, corrected items need dedicated columns. Posted purchases
+    // and their revisions carry optional labels in the existing draft JSON.
+    static let v9 = """
+        ALTER TABLE pending_details ADD COLUMN shop TEXT;
+        ALTER TABLE pending_details ADD COLUMN variety TEXT;
+        """
+
     static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
                              Migration(version: 4, sql: v4), Migration(version: 5, sql: v5),
                              Migration(version: 6, sql: v6), Migration(version: 7, sql: v7),
-                             Migration(version: 8, sql: v8)]
+                             Migration(version: 8, sql: v8), Migration(version: 9, sql: v9)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -419,6 +426,9 @@ enum LedgerSchema {
                 SELECT count(*) FROM pending_details d JOIN chat_parts p ON p.id=d.part_id
                 WHERE p.operation_id IS NOT NULL OR p.discarded=1
                 """) == 0 else { throw LedgerError.damaged }
+        }
+        if version >= 9 {
+            try database.script("SELECT shop,variety FROM pending_details LIMIT 0;")
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

@@ -54,7 +54,8 @@ private struct PriceSheet: View {
         self.advance = advance
         _entry = State(initialValue: ReviewEntry(day: part.paidDay ?? message.input.day, item: part.item,
                                                 amount: number?.text ?? "", quantity: localizedQuantity(part.quantity),
-                                                format: number?.format ?? AmountFormat()))
+                                                format: number?.format ?? AmountFormat(),
+                                                shop: part.shop ?? "", variety: part.variety ?? ""))
     }
 
     private var currency: LedgerCurrency? { message.currency ?? ledger.entryCurrency(for: message.input) }
@@ -62,6 +63,7 @@ private struct PriceSheet: View {
     private var changed: Bool {
         item != part.item || entry.quantity != localizedQuantity(part.quantity)
             || entry.day != (part.paidDay ?? message.input.day)
+            || entry.shopLabel != part.shop || entry.varietyLabel != part.variety
     }
     private var detailsOnly: Bool { changed && entry.blankPrice }
     private var action: String {
@@ -122,6 +124,7 @@ private struct PriceSheet: View {
                             .focused($focus, equals: .quantity)
                             .ledgerInput(focused: focus == .quantity)
                     }
+                    PurchaseLabelFields(shop: $entry.shop, variety: $entry.variety, focus: $focus)
                     DatePicker("Purchase date", selection: Binding(
                         get: { PurchaseDay.date(entry.day) ?? .now },
                         set: { entry.day = PurchaseDay.key($0) }
@@ -131,7 +134,7 @@ private struct PriceSheet: View {
                 } label: {
                     VStack(alignment: .leading) {
                         Text("Edit details")
-                        Text([entry.quantity, dayLabel(entry.day, today: PurchaseDay.key(.now))].filter { !$0.isEmpty }.joined(separator: " · "))
+                        Text(entry.summary)
                             .font(.footnote).foregroundStyle(Color.journalBody)
                     }
                 }
@@ -152,7 +155,7 @@ private struct PriceSheet: View {
         var details: PendingItemDetails?
         if changed {
             let edit = PendingItemDetails(item: item, quantity: try canonicalQuantity(entry.quantity, item: item),
-                                          paidDay: entry.day)
+                                          paidDay: entry.day, shop: entry.shopLabel, variety: entry.varietyLabel)
             try edit.validate()
             if detailsOnly { return .editPending(part, edit) }
             details = edit
@@ -172,6 +175,8 @@ struct MessageReviewSheet: View {
     let message: ChatMessage
     @State private var entries: [ReviewEntry]
     @FocusState private var focus: Field?
+    @FocusState private var labelFocus: EntryField?
+    @State private var expandedLabels: UUID?
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var currency: LedgerCurrency? { message.currency ?? ledger.entryCurrency(for: message.input) }
@@ -185,18 +190,20 @@ struct MessageReviewSheet: View {
         self.message = message
         let entries = message.proposal?.entries.map { suggestion in
             ReviewEntry(source: suggestion, day: message.input.day, item: suggestion.item, amount: suggestion.amount ?? "",
-                        quantity: localizedQuantity(suggestion.quantity), format: suggestion.amount == nil ? AmountFormat() : message.input.format)
+                        quantity: localizedQuantity(suggestion.quantity), format: suggestion.amount == nil ? AmountFormat() : message.input.format,
+                        shop: suggestion.shop ?? "", variety: suggestion.variety ?? "")
         }
         let fields = entries ?? ConversationParser.reviewFields(message.input).map { hint in
             ReviewEntry(day: message.input.day, item: hint.item, amount: hint.amount ?? "",
-                        quantity: localizedQuantity(hint.quantity), format: hint.amount == nil ? AmountFormat() : message.input.format)
+                        quantity: localizedQuantity(hint.quantity), format: hint.amount == nil ? AmountFormat() : message.input.format,
+                        shop: hint.shop ?? "", variety: hint.variety ?? "")
         }
         _entries = State(initialValue: fields.isEmpty ? [ReviewEntry(day: message.input.day)] : fields)
     }
 
     var body: some View {
         ConversationForm(ledger: ledger, title: "Expense details", action: buttonTitle,
-                         identifier: "saveReview", finishTyping: { focus = nil },
+                         identifier: "saveReview", finishTyping: { focus = nil; labelFocus = nil },
                          deletion: .eraseReview(message), canSave: canSave, prepare: review) {
             Section {
                 Text(verbatim: message.input.text)
@@ -306,13 +313,28 @@ struct MessageReviewSheet: View {
                 }
             }
             VStack(alignment: .leading, spacing: 6) {
-                LedgerFieldLabel(title: quantityTitle(for: entry.wrappedValue.item), optional: true)
+                HStack {
+                    LedgerFieldLabel(title: quantityTitle(for: entry.wrappedValue.item), optional: true)
+                    Spacer(minLength: 4)
+                    Button {
+                        focus = nil
+                        labelFocus = nil
+                        expandedLabels = expandedLabels == id ? nil : id
+                    } label: {
+                        Text(verbatim: expandedLabels == id ? "Hide details" : entry.wrappedValue.labelSummary)
+                            .font(.footnote.weight(.medium))
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    }.buttonStyle(.borderless)
+                }
                 TextField("Quantity", text: entry.quantity,
                           prompt: Text(quantityPrompt(for: entry.wrappedValue.item)).foregroundColor(.journalMuted))
                     .accessibilityLabel(quantityTitle(for: entry.wrappedValue.item))
                     .accessibilityIdentifier("reviewQuantity")
                     .focused($focus, equals: .quantity(id))
                     .ledgerInput(focused: focus == .quantity(id))
+            }
+            if expandedLabels == id {
+                PurchaseLabelFields(shop: entry.shop, variety: entry.variety, focus: $labelFocus)
             }
         }
         .textFieldStyle(.plain)
@@ -342,6 +364,7 @@ struct MessageReviewSheet: View {
         if let proposal = message.proposal, proposal.entries.count == entries.count,
            zip(proposal.entries, entries).allSatisfy({ source, entry in
                source.item == entry.item && (source.amount ?? "") == entry.amount &&
+                   source.shop == entry.shopLabel && source.variety == entry.varietyLabel &&
                    localizedQuantity(source.quantity) == entry.quantity &&
                    (source.amount == nil || entry.format == proposal.format) && entry.day == proposal.day
            }) {
@@ -354,10 +377,12 @@ struct MessageReviewSheet: View {
             let quantity = try canonicalQuantity(entry.quantity, item: entry.item)
             if entry.blankPrice {
                 return .manualPending(PendingItemDetails(item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
-                                                        quantity: quantity, paidDay: entry.day))
+                                                        quantity: quantity, paidDay: entry.day,
+                                                        shop: entry.shopLabel, variety: entry.varietyLabel))
             }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
-                                      amount: entry.amount, format: entry.format, paidDay: entry.day, quantity: quantity)
+                                      amount: entry.amount, format: entry.format, paidDay: entry.day, quantity: quantity,
+                                      shop: entry.shopLabel, variety: entry.varietyLabel)
             if let currency {
                 _ = try draft.minorUnits(in: currency)
             } else {
@@ -379,6 +404,7 @@ private struct ReviewEntry: Identifiable, Equatable {
         guard let source else { return false }
         return source.amount == nil && blankPrice && item == source.item && day == originalDay
             && quantity == localizedQuantity(source.quantity)
+            && source.shop == shopLabel && source.variety == varietyLabel
     }
 
     func rate(in currency: LedgerCurrency) -> String? {
@@ -397,6 +423,18 @@ private struct ReviewEntry: Identifiable, Equatable {
     }
     var quantity = ""
     var format = AmountFormat()
+    var shop = ""
+    var variety = ""
+    var labelSummary: String {
+        let labels = [shopLabel, varietyLabel].compactMap { $0 }
+        return labels.isEmpty ? "Shop & variety" : labels.joined(separator: " · ")
+    }
+    var shopLabel: String? { PurchaseDraft.trimmedLabel(shop) }
+    var varietyLabel: String? { PurchaseDraft.trimmedLabel(variety) }
+    var summary: String {
+        [quantity, variety, shop, dayLabel(day, today: PurchaseDay.key(.now))]
+            .filter { !$0.isEmpty }.joined(separator: " · ")
+    }
 }
 
 private struct ConversationForm<Fields: View>: View {
