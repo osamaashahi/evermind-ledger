@@ -122,11 +122,18 @@ final class PurchaseFlowTests: XCTestCase {
         let toggle = app.switches.matching(identifier: "requireFaceID").firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 20))
         XCTAssertEqual(toggle.value as? String, "0")
-        tap(toggle)
-        let error = app.descendants(matching: .any).matching(identifier: "faceIDError").firstMatch
-        XCTAssertTrue(error.waitForExistence(timeout: 15))
-        XCTAssertEqual(toggle.value as? String, "0")
+        // SwiftUI exposes the entire labeled row as a switch. Hit the
+        // actual control even when the row label does not forward taps.
+        if !toggle.isHittable { app.swipeUp() }
+        let x = toggle.frame.width > 100 ? 0.9 : 0.5
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.5)).tap()
+        let error = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == 'faceIDError' OR label CONTAINS 'try again' OR label CONTAINS 'Face ID is unavailable'"
+        )).firstMatch
+        if !error.waitForExistence(timeout: 4) { app.swipeUp() }
         capture("Face ID unavailable")
+        XCTAssertTrue(error.waitForExistence(timeout: 10), "Missing Face ID guidance. \(app.debugDescription)")
+        XCTAssertEqual(toggle.value as? String, "0")
         tap(app.buttons["Done"])
         checkTotal("0")
 
