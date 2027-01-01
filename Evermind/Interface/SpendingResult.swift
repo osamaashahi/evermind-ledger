@@ -23,6 +23,7 @@ struct SpendingResult: View {
             VStack(alignment: .leading, spacing: 8) {
                 questionTitle
                 Text("Which expenses should I check?").font(.journal(.title3))
+                    .accessibilityIdentifier("clarifySpending")
                 Text("Try naming the item and time period, like “How much did I spend on coffee last week?”")
                     .font(.subheadline)
                     .foregroundStyle(Color.journalBody)
@@ -30,7 +31,6 @@ struct SpendingResult: View {
                 editButton
             }
             .answerPaper()
-            .accessibilityIdentifier("clarifySpending")
 
         } else if let filter = SpendingFilter(question: query), ledger.snapshot != nil {
             VStack(alignment: .leading, spacing: 16) {
@@ -90,6 +90,7 @@ struct SpendingResult: View {
 
     private var editButton: some View {
         Button("Edit question", action: editQuestion)
+            .foregroundStyle(Color.accentColor)
             .frame(minHeight: 44)
             .accessibilityIdentifier("editQuestion")
     }
