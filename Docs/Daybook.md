@@ -42,6 +42,12 @@ When you add a familiar purchase without a quantity, Sumrise asks for the quanti
 
 “How much have I been spending on eggs?” includes known egg varieties such as desi eggs, brown eggs and free-range eggs. The question covers recorded purchases across days. Similar rules apply to common types of milk, bread and rice. Asking about a specific label narrows the answer. Price comparisons keep different products and varieties separate.
 
+## Trends
+
+Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
+
+For this month, compare the same number of days in each month. The main total still covers every payment to date. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
+
 ## Shops and varieties
 
 In **New expense** or **Expense details**, tap **Shop & variety** next to Quantity. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.

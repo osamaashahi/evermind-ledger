@@ -62,6 +62,7 @@ struct JournalBar: View {
             Menu {
                 Button("All expenses") { perform(.page(.all)) }.accessibilityIdentifier("menuEntries")
                 Button("Price book") { perform(.sheet(.book)) }.accessibilityIdentifier("priceBook")
+                Button("Trends") { perform(.sheet(.trends)) }.accessibilityIdentifier("trends")
                 Button("Pending (\(pending))") { perform(.page(.pending)) }
                 Button("Browse by date") { perform(.sheet(.dates)) }
                 Button("Spending") { perform(.sheet(.allSpending)) }.accessibilityIdentifier("showSpending")

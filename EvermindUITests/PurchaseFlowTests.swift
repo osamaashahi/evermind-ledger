@@ -4,11 +4,12 @@ import XCTest
 final class PurchaseFlowTests: XCTestCase {
     private var app: XCUIApplication!
 
-    private func start(largeText: Bool = false) {
+    private func start(largeText: Bool = false, backupFixture: Bool = false) {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchEnvironment["EVERMIND_UI_TEST_ID"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if backupFixture { app.launchEnvironment["SUMRISE_BACKUP_FIXTURE"] = "1" }
         if largeText {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         }
@@ -147,6 +148,56 @@ final class PurchaseFlowTests: XCTestCase {
         capture("Locked journal")
     }
     #endif
+
+    func testBackupMergeAndMonthlyTrends() {
+        start(backupFixture: true)
+        enter("Tea", "5")
+        checkTotal("USD 5.00")
+        openMenuItem("settings", label: "Settings")
+        tap(app.buttons["journalData"])
+        tap(app.buttons["chooseBackup"])
+        tap(app.buttons["verifyBackup"])
+        let merge = app.buttons["mergeBackup"]
+        XCTAssertTrue(merge.waitForExistence(timeout: 45))
+        XCTAssertTrue(merge.isEnabled && merge.isHittable)
+        capture("Verified backup with missing expenses")
+        tap(merge)
+        XCTAssertTrue(app.staticTexts["backupMerged"].waitForExistence(timeout: 30))
+        tap(app.buttons["closeBackupResult"])
+        tap(app.buttons["chooseBackup"])
+        tap(app.buttons["verifyBackup"])
+        XCTAssertTrue(merge.waitForExistence(timeout: 45))
+        XCTAssertFalse(merge.isEnabled)
+        capture("All backed up expenses already present")
+        tap(app.buttons["closeBackupResult"])
+        app.terminate()
+        launch()
+        checkTotal("USD 1,005.00")
+        openMenuItem("trends", label: "Trends")
+        let utilities = app.buttons["trendCategory-utilities"]
+        XCTAssertTrue(utilities.waitForExistence(timeout: 25))
+        capture("Monthly spending")
+        tap(utilities)
+        tap(app.buttons["trendItem-Electricity"])
+        XCTAssertTrue(app.buttons["trendReceipts"].waitForExistence(timeout: 25))
+        capture("Electricity usage and average cost")
+        tap(app.buttons["trendReceipts"])
+        capture("Electricity receipts")
+    }
+
+    func testBackupRestoreInEmptyJournal() {
+        start(backupFixture: true)
+        openMenuItem("settings", label: "Settings")
+        tap(app.buttons["journalData"])
+        tap(app.buttons["chooseBackup"])
+        tap(app.buttons["verifyBackup"])
+        let restore = app.buttons["restoreJournal"]
+        XCTAssertTrue(restore.waitForExistence(timeout: 45))
+        XCTAssertTrue(restore.isEnabled && restore.isHittable)
+        capture("Restore on an empty installation")
+        tap(restore)
+        checkTotal("USD 1,000.00")
+    }
 
     func testJournalDataAndErasureGuards() {
         start()

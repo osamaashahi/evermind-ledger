@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum ConversationSheet: Identifiable {
-    case currency, about, spending, allSpending, manual, book, dates
+    case currency, about, spending, allSpending, manual, book, trends, dates
     case compare(Purchase, PurchaseDraft, readOnly: Bool)
     case suggestedExpense(ChatInput, String)
     case quantities(ChatInput, [ChatEntry], [QuantityReminder])
@@ -16,6 +16,7 @@ enum ConversationSheet: Identifiable {
         case .suggestedExpense(let input, _): return "suggested-\(input.id)"
         case .quantities(let input, _, _): return "quantities-\(input.id)"
         case .book: return "book"
+        case .trends: return "trends"
         case .allSpending: return "allSpending"
         case .dates: return "dates"
         case .result: return "result"

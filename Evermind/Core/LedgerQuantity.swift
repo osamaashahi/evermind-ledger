@@ -111,7 +111,7 @@ struct LedgerQuantity: Equatable, Sendable {
         }
     }
 
-    fileprivate var normalized: Decimal {
+    var normalized: Decimal {
         switch unit {
         case "mL", "g": return value / 1000
         case "oz": return value / 16

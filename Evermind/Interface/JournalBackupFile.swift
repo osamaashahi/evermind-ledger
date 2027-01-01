@@ -41,3 +41,34 @@ struct JournalBackupFile: Sendable {
         return data
     }
 }
+#if DEBUG && targetEnvironment(simulator)
+extension JournalBackupFile {
+    // A UI test can stand in for the external Files provider. Keep the same
+    // encrypted file for repeated selections during this simulator launch.
+    private static let fixture = Task.detached { () async throws -> (JournalBackupFile, String) in
+        let store = try LedgerStore()
+        _ = try await store.chooseInitialCurrency(LedgerCurrency(code: "USD", scale: 2))
+        let format = AmountFormat(locale: Locale(identifier: "en_US"))
+        let now = Date()
+        let calendar = Calendar(identifier: .gregorian)
+        for (offset, usage) in [-4: 67, -3: 78, -2: 65, -1: 45, 0: 100].sorted(by: { $0.key < $1.key }) {
+            guard let date = calendar.date(byAdding: .month, value: offset, to: now) else {
+                throw JournalFileError.invalid
+            }
+            let day = PurchaseDay.key(date)
+            let entry = PurchaseDraft(id: UUID(), item: "Electricity", amount: String(usage * 10),
+                                      format: format, paidDay: day, quantity: "\(usage) kWh")
+            _ = try await store.submit(entry)
+        }
+        let backup = try await store.backup()
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".sumrise")
+        try backup.file.write(to: url, options: .withoutOverwriting)
+        defer { try? FileManager.default.removeItem(at: url) }
+        return (try JournalBackupFile(reading: url), backup.key)
+    }
+
+    static func testFixture() async throws -> (JournalBackupFile, String) {
+        try await fixture.value
+    }
+}
+#endif

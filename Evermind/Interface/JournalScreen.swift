@@ -217,6 +217,17 @@ private struct JournalContent: View {
                 }
             case .dates: JournalCalendar(selected: selectedDay ?? today) { sheet = nil; perform(.day($0)) }
             case .book: PriceBook(ledger: ledger)
+            case .trends:
+                if let snapshot = ledger.snapshot,
+                   let currency = snapshot.currency ?? snapshot.purchases.first?.currency ?? ledger.entryCurrency() {
+                    TrendsView(snapshot: snapshot, currency: currency)
+                } else {
+                    VStack(spacing: 16) {
+                        DaybookSheetTitle(title: "Trends")
+                        Text("Choose a currency and save an expense to see monthly spending.")
+                        Spacer()
+                    }.padding(20)
+                }
             case .compare(let purchase, let offer, let readOnly):
                 ComparePrice(ledger: ledger, purchase: purchase, offer: offer, readOnly: readOnly)
             case .allSpending: SpendingSheet(ledger: ledger)

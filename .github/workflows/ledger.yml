@@ -140,7 +140,7 @@ jobs:
           targets=(-only-testing:EvermindTests)
           if [[ "$UI_TEST" == backup ]]; then
             targets=()
-            for suite in JournalBackupFileTests BackupMergeTests JournalArchiveTests ArchiveIntegrityTests BackupVerificationTests; do
+            for suite in JournalBackupFileTests BackupMergeTests JournalArchiveTests ArchiveIntegrityTests BackupVerificationTests SpendingTrendsTests; do
               targets+=("-only-testing:EvermindTests/$suite")
             done
           fi
@@ -155,7 +155,6 @@ jobs:
           grep -q 'testVerifiedFileUpdatesSessionOnlyAfterFreshPreviewAndExplicitMerge.*passed' "$RUNNER_TEMP/unit.log"
           echo "::notice::iOS unit $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/unit.log" | tail -1)"
       - name: Exercise purchase recovery, filters, source history and edits
-        if: inputs.ui_test != 'backup'
         env:
           UI_TEST: ${{ inputs.ui_test }}
         run: |
@@ -163,6 +162,7 @@ jobs:
           targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
             case "$UI_TEST" in
+              backup) tests=(testBackupMergeAndMonthlyTrends testBackupRestoreInEmptyJournal) ;;
               shops) tests=(testShopAndVarietyPriceHistory testQuantityReminderAndEggRecall testOneTapPriceComparisonAndHistory
                             testElectricityHistoryAndCategories testPendingDetailsAndReadOnlyComposer
                             testDiscardManualPendingKeepsSpendingAndHistoryClean testCompactJournalSpacing) ;;
@@ -229,12 +229,12 @@ jobs:
           grep -q 'testDismissDraftAndHoldAnotherPayersMessage.*passed' "$RUNNER_TEMP/ui.log"
           echo "::notice::iPhone UI $(grep -E 'Executed [0-9]+ tests' "$RUNNER_TEMP/ui.log" | tail -1)"
       - name: Collect the synthetic iPhone walkthrough
-        if: always() && inputs.ui_test != 'backup'
+        if: always()
         run: |
           if [ ! -d "$RUNNER_TEMP/Evermind.xcresult" ]; then exit 0; fi
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Evermind.xcresult" --output-path "$RUNNER_TEMP/screens"
       - uses: actions/upload-artifact@v7
-        if: always() && inputs.ui_test != 'backup'
+        if: always()
         with:
           name: Evermind-Simulator
           path: |
