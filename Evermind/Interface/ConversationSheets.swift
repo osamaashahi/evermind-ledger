@@ -115,8 +115,9 @@ private struct PriceSheet: View {
                             .ledgerInput(focused: focus == .item)
                     }
                     VStack(alignment: .leading, spacing: 6) {
-                        LedgerFieldLabel(title: "Quantity", optional: true)
-                        TextField("Quantity", text: $entry.quantity, prompt: Text("e.g. 6, \(LedgerQuantity.examples())"))
+                        LedgerFieldLabel(title: quantityTitle(for: item), optional: true)
+                        TextField("Quantity", text: $entry.quantity, prompt: Text(quantityPrompt(for: item)))
+                            .accessibilityLabel(quantityTitle(for: item))
                             .accessibilityIdentifier("pendingQuantity")
                             .focused($focus, equals: .quantity)
                             .ledgerInput(focused: focus == .quantity)
@@ -150,7 +151,8 @@ private struct PriceSheet: View {
         guard part.messageID == message.id, part.needsPrice else { throw LedgerError.conflict }
         var details: PendingItemDetails?
         if changed {
-            let edit = PendingItemDetails(item: item, quantity: try canonicalQuantity(entry.quantity), paidDay: entry.day)
+            let edit = PendingItemDetails(item: item, quantity: try canonicalQuantity(entry.quantity, item: item),
+                                          paidDay: entry.day)
             try edit.validate()
             if detailsOnly { return .editPending(part, edit) }
             details = edit
@@ -304,9 +306,10 @@ struct MessageReviewSheet: View {
                 }
             }
             VStack(alignment: .leading, spacing: 6) {
-                LedgerFieldLabel(title: "Quantity", optional: true)
-                TextField("Quantity", text: entry.quantity, prompt: Text("e.g. 6, \(LedgerQuantity.examples())").foregroundColor(.journalMuted))
-                    .accessibilityLabel("Quantity")
+                LedgerFieldLabel(title: quantityTitle(for: entry.wrappedValue.item), optional: true)
+                TextField("Quantity", text: entry.quantity,
+                          prompt: Text(quantityPrompt(for: entry.wrappedValue.item)).foregroundColor(.journalMuted))
+                    .accessibilityLabel(quantityTitle(for: entry.wrappedValue.item))
                     .accessibilityIdentifier("reviewQuantity")
                     .focused($focus, equals: .quantity(id))
                     .ledgerInput(focused: focus == .quantity(id))
@@ -348,13 +351,13 @@ struct MessageReviewSheet: View {
             if let source = entry.source, entry.canWait(on: message.input.day) {
                 return .unpriced(source)
             }
+            let quantity = try canonicalQuantity(entry.quantity, item: entry.item)
             if entry.blankPrice {
                 return .manualPending(PendingItemDetails(item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
-                                                        quantity: try canonicalQuantity(entry.quantity), paidDay: entry.day))
+                                                        quantity: quantity, paidDay: entry.day))
             }
             let draft = PurchaseDraft(id: entry.id, item: entry.item.trimmingCharacters(in: .whitespacesAndNewlines),
-                                      amount: entry.amount, format: entry.format, paidDay: entry.day,
-                                      quantity: try canonicalQuantity(entry.quantity))
+                                      amount: entry.amount, format: entry.format, paidDay: entry.day, quantity: quantity)
             if let currency {
                 _ = try draft.minorUnits(in: currency)
             } else {
@@ -379,7 +382,7 @@ private struct ReviewEntry: Identifiable, Equatable {
     }
 
     func rate(in currency: LedgerCurrency) -> String? {
-        guard let parsed = LedgerQuantity.entered(quantity, decimalSeparator: AmountFormat().decimalSeparator),
+        guard let parsed = LedgerQuantity.entered(quantity, decimalSeparator: AmountFormat().decimalSeparator, item: item),
               let minor = try? format.minorUnits(amount, currency: currency) else { return nil }
         return parsed.unitPrice(amountMinor: minor, currency: currency)?.label
     }

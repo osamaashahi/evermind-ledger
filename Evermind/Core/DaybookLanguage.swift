@@ -3,25 +3,25 @@ import Foundation
 enum DaybookLanguage {
     /// A measured quantity must have an explicit unit and be
     /// consumed in full. Leave the original slices intact for byte evidence.
-    static func takeQuantity(from words: inout ArraySlice<Substring>, format: AmountFormat, allowOf: Bool = true) -> String? {
+    static func takeQuantity(from words: inout ArraySlice<Substring>, format: AmountFormat, allowOf: Bool = true) -> LedgerQuantity.Input? {
         guard let first = words.first, first.first?.isNumber == true else { return nil }
         let count = first.last?.isLetter == true ? 1 : 2
         guard words.count >= count,
-              let quantity = LedgerQuantity.parse(words.prefix(count).joined(separator: " "),
+              let quantity = LedgerQuantity.Input(words.prefix(count).joined(separator: " "),
                                                   decimalSeparator: format.decimalSeparator) else { return nil }
         words.removeFirst(count)
         if allowOf, words.first?.lowercased() == "of" { words.removeFirst() }
-        return quantity.label
+        return quantity
     }
 
-    /// In a phrase with an explicit total, an integer can be a piece count.
+    /// In a phrase with an explicit total, an integer can be a quantity.
     /// Never infer counts from prices, unit rates or decimal fragments.
-    static func takeCount(from words: inout ArraySlice<Substring>, format: AmountFormat) -> String? {
+    static func takeCount(from words: inout ArraySlice<Substring>, format: AmountFormat) -> LedgerQuantity.Input? {
         guard let count = words.first, count.allSatisfy(\.isNumber),
-              let pieces = LedgerQuantity.entered(String(count), decimalSeparator: format.decimalSeparator)
+              let quantity = LedgerQuantity.Input(String(count), decimalSeparator: format.decimalSeparator, allowCount: true)
         else { return nil }
         words.removeFirst()
-        return pieces.label
+        return quantity
     }
 
     /// Only a single unqualified item can be compared to its previous rate.
@@ -87,6 +87,6 @@ enum DaybookLanguage {
                 try input.format.validate(amount)
             }
         } catch { return nil }
-        return (item, amount, quantity)
+        return (item, amount, quantity.resolved(for: item).label)
     }
 }

@@ -36,11 +36,21 @@ Before installing over an earlier build, export an encrypted backup if you might
 
 Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
 
+## Categories and edit history
+
+Sumrise assigns a category from the item name on this iPhone. The same rules work for older journals, new purchases and restored receipts. Unknown names and conflicting matches go to **Other**. Tap a saved expense, choose the category beside the purchase date and save to correct that purchase. **Automatic** returns to the suggested category. A correction travels with the receipt in encrypted backups. The original text, amount and other purchases with the same name stay intact.
+
+Use **Spending → Category** with any date range, or ask “How much did I spend on groceries today?” Choosing an individual item replaces the category filter. If a purchase is literally named “Car”, ask about “car category” for the wider group. Questions can compare two categories. When a list mixes category and item names, request one at a time.
+
+Enter “Electricity 17320” and add quantity “433” in the expense editor. Check for **433 kWh** at **40 per kWh**, with total 17,320. Older explicit “433 pcs” amounts stay as recorded. Replace the quantity with “433 kWh” to correct one. Unrelated counts such as six oranges still use pieces.
+
+Open **History** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare matching units and currency only.
+
 ## Test everyday tasks
 
 Check the app switcher with locking on and off, including when a chooser, Files, a recovery key or an alert is showing. No financial details or recovery key should be visible. Repeat the checks with VoiceOver. Try updating yesterday’s purchase to today before noon. Change time zones and check that saved calendar dates stay the same.
 
-The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `qa` for the full core checks, unsigned iOS build, iOS unit tests and four simulator scenarios covering entry, spacing, lock and widget URLs. Select `flows` for six further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
+The **Ledger checks** GitHub workflow accepts an empty test name for all suites. Select `qa` for the full core checks, unsigned iOS build, iOS unit tests and five simulator scenarios covering entry, spacing, lock, widget URLs, categories and electricity. Select `flows` for seven further simulator scenarios covering recovery, deletion, pending items, filtering and Ask. A single test method name also works. See the [10,000-purchase and offline model measurements](JournalPerformance.md) for device profiling follow-up.
 
 - With a currency set, enter “6 oranges for 170”. Expect one expense for 170 with quantity 6 pcs. A whole number like 6 in a Quantity field also means pieces. Use a unit for measurements like 1.5 kg.
 - Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, confirm **Save as pending** in the details sheet or tap **+** and leave the amount blank.

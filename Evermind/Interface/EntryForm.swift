@@ -5,6 +5,9 @@ enum EntryField: Hashable { case item, amount, quantity }
 struct EntryFields {
     private(set) var operationID = UUID()
     private(set) var format = AmountFormat()
+    var categoryOverride: ExpenseCategory? {
+        didSet { if categoryOverride != oldValue { operationID = UUID() } }
+    }
     var item = "" { didSet { if item != oldValue { operationID = UUID() } } }
     var amount = "" {
         didSet {
@@ -17,6 +20,7 @@ struct EntryFields {
 
     init(purchase: Purchase?, day: String?) {
         item = purchase?.item ?? ""
+        categoryOverride = purchase?.categoryOverride
         if let purchase { amount = purchase.currency.editable(purchase.amountMinor) }
         quantity = localizedQuantity(purchase?.quantity)
         self.day = purchase?.paidDay ?? day ?? PurchaseDay.key(Date())
@@ -24,10 +28,10 @@ struct EntryFields {
 
     func draft() throws -> PurchaseDraft {
         let name = item.trimmingCharacters(in: .whitespacesAndNewlines)
-        let value = try canonicalQuantity(quantity)
+        let value = try canonicalQuantity(quantity, item: name)
         try PurchaseDraft.validateItem(name, quantity: value)
         return PurchaseDraft(id: operationID, item: name, amount: amount.trimmingCharacters(in: .whitespaces),
-                             format: format, paidDay: day, quantity: value)
+                             format: format, paidDay: day, quantity: value, categoryOverride: categoryOverride)
     }
 }
 
@@ -35,10 +39,18 @@ func localizedQuantity(_ value: String?) -> String {
     (value ?? "").replacingOccurrences(of: ".", with: AmountFormat().decimalSeparator)
 }
 
-func canonicalQuantity(_ text: String) throws -> String? {
+func quantityTitle(for item: String) -> String {
+    LedgerQuantity.isElectricity(item) ? "Quantity (e.g. kWh)" : "Quantity"
+}
+
+func quantityPrompt(for item: String) -> String {
+    LedgerQuantity.isElectricity(item) ? "e.g. 433 kWh" : "e.g. 6, \(LedgerQuantity.examples())"
+}
+
+func canonicalQuantity(_ text: String, item: String) throws -> String? {
     let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
     if value.isEmpty { return nil }
-    guard let result = LedgerQuantity.entered(value, decimalSeparator: AmountFormat().decimalSeparator) else {
+    guard let result = LedgerQuantity.entered(value, decimalSeparator: AmountFormat().decimalSeparator, item: item) else {
         throw EntryError.invalidQuantity
     }
     return result.label
@@ -165,7 +177,8 @@ struct DaybookExpenseSheet: View {
     private var currency: LedgerCurrency? { purchase?.currency ?? ledger.entryCurrency() }
     private var pending: Bool { input.amount.trimmingCharacters(in: .whitespaces).isEmpty }
     private var unchanged: Bool {
-        guard let purchase, let draft = try? input.draft() else { return false }
+        guard let purchase, let draft = try? input.draft(),
+              purchase.categoryOverride == draft.categoryOverride else { return false }
         return draft.item == purchase.item && draft.quantity == purchase.quantity &&
             draft.paidDay == purchase.paidDay && (try? draft.minorUnits(in: purchase.currency)) == purchase.amountMinor
     }
@@ -183,8 +196,9 @@ struct DaybookExpenseSheet: View {
                 DaybookSheetTitle(title: purchase == nil ? "New expense" : "Expense details")
                 date
                 inputs
-                if let purchase, !unchanged {
-                    original(purchase)
+                if let purchase, let draft = try? input.draft(),
+                   let newAmount = try? draft.minorUnits(in: purchase.currency), newAmount != purchase.amountMinor {
+                    original(purchase, updatedAmount: newAmount)
                 }
                 Button(title, action: commit)
                     .buttonStyle(LedgerButtonStyle())
@@ -249,16 +263,25 @@ struct DaybookExpenseSheet: View {
         let prefix = input.day == today ? "Today · " : ""
         let hint = purchase == nil ? ". Leave a price blank to finish later." : ""
         return VStack(alignment: .leading, spacing: 4) {
-            Button {
-                focus = nil
-                datePicker.toggle()
-            } label: {
-                Text(prefix + stamp + hint)
-                    .font(.subheadline).foregroundStyle(Color.journalBody)
-                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                    .frame(minHeight: 44)
+            let row = size.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+                : AnyLayout(HStackLayout())
+            row {
+                Button {
+                    focus = nil
+                    datePicker.toggle()
+                } label: {
+                    Text(prefix + stamp + hint)
+                        .font(.subheadline).foregroundStyle(Color.journalBody)
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityHint("Change the purchase date")
+                if purchase != nil {
+                    if !size.isAccessibilitySize { Spacer(minLength: 0) }
+                    categoryMenu
+                }
             }
-            .accessibilityHint("Change the purchase date")
             if datePicker {
                 DatePicker("Purchase date", selection: Binding(
                     get: { day },
@@ -267,6 +290,30 @@ struct DaybookExpenseSheet: View {
                 .datePickerStyle(.graphical)
             }
         }
+    }
+
+    private var categoryMenu: some View {
+        let automatic = ExpenseCategory.suggested(for: input.item)
+        let current = input.categoryOverride ?? automatic
+        return Menu {
+            Picker("Category", selection: $input.categoryOverride) {
+                Text("Automatic · \(automatic.title)").tag(ExpenseCategory?.none)
+                ForEach(ExpenseCategory.allCases) { category in
+                    Text(category.title).tag(Optional(category))
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(current.title)
+                Image(systemName: "chevron.down").font(.caption2.bold())
+            }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Color.accentColor)
+            .frame(minHeight: 44)
+        }
+        .accessibilityLabel("Category")
+        .accessibilityValue(current.title)
+        .accessibilityIdentifier("expenseCategory")
     }
 
     @ViewBuilder private var inputs: some View {
@@ -278,7 +325,8 @@ struct DaybookExpenseSheet: View {
             field(currency.map { "Amount (\($0.code))" } ?? "Amount", placeholder: purchase == nil ? "Pending" : "Price",
                   text: $input.amount, id: purchase == nil ? "amountInput" : "editAmountInput", key: .amount)
         }
-        field("Quantity", placeholder: "e.g. 6, \(LedgerQuantity.examples())", text: $input.quantity, id: "quantityInput", key: .quantity)
+        field(quantityTitle(for: input.item), placeholder: quantityPrompt(for: input.item),
+              text: $input.quantity, id: "quantityInput", key: .quantity)
         if let currency, let draft = try? input.draft(), let unit = draft.unitPrice(in: currency) {
             Text(unit.label).font(.subheadline.weight(.medium)).foregroundStyle(Color.accentColor)
                 .accessibilityIdentifier("entryRate")
@@ -306,16 +354,12 @@ struct DaybookExpenseSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func original(_ old: Purchase) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Original").ledgerSectionLabel()
-            Text([old.item, old.quantity, old.price].compactMap { $0 }.joined(separator: " · "))
-                .font(.journal(.title3)).monospacedDigit()
-            if let draft = try? input.draft(), let minor = try? draft.minorUnits(in: old.currency), minor != old.amountMinor {
-                let delta = minor - old.amountMinor
-                Text("Spending \(delta > 0 ? "increases" : "decreases") by \(old.currency.code) \(old.currency.formatted(abs(delta))).")
-                    .font(.subheadline).foregroundStyle(Color.journalBody)
-            }
+    private func original(_ old: Purchase, updatedAmount: Int64) -> some View {
+        let delta = updatedAmount - old.amountMinor
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Previously paid · \(old.price)").ledgerSectionLabel()
+            Text("Spending \(delta > 0 ? "increases" : "decreases") by \(old.currency.code) \(old.currency.formatted(abs(delta))).")
+                .font(.subheadline).foregroundStyle(Color.journalBody)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)

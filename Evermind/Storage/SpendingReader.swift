@@ -8,10 +8,11 @@ extension LedgerStore {
     func editHistory() throws -> [UUID: [Purchase]] {
         let previous = try database.rows("""
             SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit
+                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
             FROM revisions next
             JOIN revisions r ON r.seq = next.replaces
             JOIN lines l ON l.revision = r.seq
+            JOIN receipts current ON current.operation_id = r.operation_id
             ORDER BY r.seq
             """, read: Self.purchase)
         return Dictionary(grouping: previous, by: \.id)
@@ -43,12 +44,15 @@ extension LedgerStore {
         let checkpoint = try checkedCheckpoint(cutoff)
         let names = scope.namedItems
         let alternatives = names?.flatMap(ItemName.spellings)
-        let matches = try database.rows(Self.matchedPurchases, [
+        let rows = try database.rows(Self.matchedPurchases, [
             .integer(checkpoint.revision),
             scope.from.map(SQLValue.text) ?? .null,
             scope.until.map(SQLValue.text) ?? .null,
             try alternatives.map(Self.json) ?? .null
         ], read: Self.purchase)
+        // Filter before selecting latest/largest or adding money. A category
+        // can include two different classifications for the same item name.
+        let matches = scope.items.category.map { category in rows.filter { $0.category == category } } ?? rows
         let selected = scope.contributions(matches)
         let totals = try selected.subtotals()
         let work = try cutoff == nil ? outstanding(in: scope, excluding: question) : Outstanding()
@@ -226,9 +230,10 @@ extension LedgerStore {
         let checkpoint = try checkedCheckpoint(saved.checkpoint)
         let purchases = try database.rows("""
             SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit
+                   r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
             FROM json_each(?1) a JOIN revisions r ON r.seq = a.value
             JOIN lines l ON l.revision = r.seq
+            JOIN receipts current ON current.operation_id = r.operation_id
             WHERE r.seq <= ?2 AND NOT EXISTS (
                 SELECT 1 FROM revisions n WHERE n.replaces = r.seq AND n.seq <= ?2)
             ORDER BY a.key
@@ -247,13 +252,14 @@ extension LedgerStore {
     }
 
     // A successor outside the selected dates or with a different label still
-    // supersedes the old purchase. Only a typed .all binds NULL for names.
+    // supersedes the old purchase. Categories are resolved after date filtering.
     // Match the price book even when a missing price was supplied later
     // or the original price was corrected during currency selection.
     private static let matchedPurchases = """
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor,
-               r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit
+               r.code, r.scale, r.paid_day, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride')
         FROM revisions r JOIN lines l ON l.revision = r.seq
+        JOIN receipts current ON current.operation_id = r.operation_id
         JOIN receipts origin ON origin.operation_id = r.payment_id
         JOIN revisions initial ON initial.operation_id = r.payment_id
         LEFT JOIN receipts prior ON prior.operation_id = json_extract(origin.draft, '$.priorDraftID')
@@ -294,27 +300,32 @@ extension LedgerStore {
     /// of the revision under review. Never count a draft as confirmed money.
     private func outstanding(in scope: SpendingQuery, excluding question: UUID?) throws -> Outstanding {
         let selected = scope.namedItems.map { Set($0.map(ItemName.identity)) }
-        func matches(_ name: String, _ day: String) -> Bool {
-            scope.includes(day: day) && (selected?.contains(ItemName.identity(name)) ?? true)
+        func matches(_ name: String, _ day: String, category: ExpenseCategory? = nil) -> Bool {
+            guard scope.includes(day: day) else { return false }
+            if let filter = scope.items.category { return (category ?? .suggested(for: name)) == filter }
+            return selected?.contains(ItemName.identity(name)) ?? true
         }
         var work = Outstanding()
         _ = try database.rows("""
-            SELECT m.operation_id, coalesce(m.draft, ''), coalesce(l.raw_label, ''), coalesce(old.paid_day, '')
+            SELECT m.operation_id, coalesce(m.draft, ''), coalesce(l.raw_label, ''), coalesce(old.paid_day, ''),
+                   json_extract(earlier.draft, '$.categoryOverride')
             FROM unfinished_receipts u JOIN receipts m USING (operation_id)
             LEFT JOIN revisions old ON old.seq = m.target
             LEFT JOIN lines l ON l.revision = old.seq
+            LEFT JOIN receipts earlier ON earlier.operation_id = old.operation_id
             ORDER BY m.rowid
             """) { row in
             let body = try row.text(1)
             let oldLabel = try row.text(2)
             let oldDay = try row.text(3)
-            let oldMatches = !oldLabel.isEmpty && matches(oldLabel, oldDay)
+            let oldCategory = try row.optionalText(4).flatMap(ExpenseCategory.init(rawValue:))
+            let oldMatches = !oldLabel.isEmpty && matches(oldLabel, oldDay, category: oldCategory)
             if body.isEmpty {
                 if oldLabel.isEmpty || oldMatches { work.unknown += 1 }
                 return
             }
             let draft = try Self.decodeSource(body, id: row.id(0))
-            let newMatches = matches(draft.item, draft.paidDay)
+            let newMatches = matches(draft.item, draft.paidDay, category: draft.categoryOverride)
             guard newMatches || oldMatches else { return }
             if newMatches { work.names.insert(ItemName.identity(draft.item)) }
             if oldMatches { work.names.insert(ItemName.identity(oldLabel)) }
@@ -350,8 +361,9 @@ extension LedgerStore {
 
     private static let sourceRows = """
         SELECT r.payment_id, l.line_id, r.seq, l.raw_label, r.total_minor, r.code, r.scale,
-               r.paid_day, l.quantity_decimal, l.unit, m.operation_id, m.draft, m.received_ms, m.time_zone,
-               coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,'')
+               r.paid_day, l.quantity_decimal, l.unit, json_extract(m.draft, '$.categoryOverride'),
+               m.draft, m.received_ms, m.time_zone,
+               coalesce(prior.draft, ''),coalesce(json_extract(msg.input,'$.text'),''),coalesce(part.reply_text,''), m.operation_id
         FROM revisions r
         JOIN lines l ON l.revision = r.seq
         JOIN receipts m ON m.operation_id = r.operation_id
@@ -389,7 +401,7 @@ extension LedgerStore {
 
     private static func sourceRow(_ row: SQLRow) throws -> PurchaseSource {
         let revision = try Self.purchase(row)
-        let draft = try Self.decodeSource(row.text(11), id: row.id(10))
+        let draft = try Self.decodeSource(row.text(11), id: row.id(17))
         guard revision.item == draft.item, revision.paidDay == draft.paidDay, revision.quantity == draft.quantity,
               try draft.historicalMinorUnits(in: revision.currency) == revision.amountMinor
         else { throw SpendingError.unavailableSource }
@@ -397,7 +409,8 @@ extension LedgerStore {
             let earlier = try Self.decodeSource(row.text(14), id: id)
             guard draft.id == revision.id, earlier.priorDraftID == nil,
                   draft.item == earlier.item, draft.paidDay == earlier.paidDay, draft.quantity == earlier.quantity,
-                  draft.format == earlier.format, draft.amount != earlier.amount
+                  draft.format == earlier.format, draft.amount != earlier.amount,
+                  draft.categoryOverride == earlier.categoryOverride
             else { throw SpendingError.unavailableSource }
             return earlier
         }

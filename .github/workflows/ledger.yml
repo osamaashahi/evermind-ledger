@@ -54,7 +54,7 @@ jobs:
             grep -E '(error:|failed|Fatal error)' "$RUNNER_TEMP/core.log" | head -25 | sed 's/^/::error::/'
             exit 1
           }
-          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests; do
+          for suite in StorageTests RetrievalTests ReferenceParityTests RecallScaleTests RawEvaluationTests LedgerEvaluationTests CoffeeOrderTests IntentShadowTests JournalArchiveTests JournalLockTests BackupVerificationTests StorageTests PendingDetailsTests JournalShortcutTests SessionTests JournalSafetyTests JournalSessionRecoveryTests JournalLanguageRegressionTests ArchiveIntegrityTests JournalInteractionTests ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests; do
             grep -q "$suite" "$RUNNER_TEMP/core.log"
           done
           for mode in offline supplied; do
@@ -151,10 +151,10 @@ jobs:
           targets=(-only-testing:EvermindUITests)
           if [[ -n "$UI_TEST" ]]; then
             case "$UI_TEST" in
-              qa) tests=(testJournalEntrySafetyAndKeyboard testCompactJournalSpacing
+              qa) tests=(testJournalEntrySafetyAndKeyboard testCompactJournalSpacing testElectricityHistoryAndCategories
                          testFaceIDSettingsAndLockedLaunch testWidgetDestinationsOnlyNavigate) ;;
               flows) tests=(testCloseAndDeleteDraft testJournalDataAndErasureGuards
-                            testMixedSaveUndoAndPermanentDeletion testPendingDetailsAndReadOnlyComposer
+                            testMixedSaveUndoAndPermanentDeletion testPendingDetailsAndReadOnlyComposer testOneTapPriceComparisonAndHistory
                             testPriceDraftAndReadOnlyCorrection testFilterSpendingAndEditItsSource) ;;
               *) tests=("$UI_TEST") ;;
             esac
@@ -196,7 +196,7 @@ jobs:
             done
             exit 0
           fi
-          for test in testJournalEntrySafetyAndKeyboard testCloseAndDeleteDraft testWidgetDestinationsOnlyNavigate testCompactJournalSpacing testPendingDetailsAndReadOnlyComposer testPriceDraftAndReadOnlyCorrection; do
+          for test in testElectricityHistoryAndCategories testJournalEntrySafetyAndKeyboard testCloseAndDeleteDraft testWidgetDestinationsOnlyNavigate testCompactJournalSpacing testPendingDetailsAndReadOnlyComposer testPriceDraftAndReadOnlyCorrection; do
             grep -q "$test.*passed" "$RUNNER_TEMP/ui.log"
           done
           grep -q 'testCurrencyRecoveryEditAndUndo.*passed' "$RUNNER_TEMP/ui.log"

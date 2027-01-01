@@ -51,6 +51,12 @@ struct SpendingQuery: Codable, Equatable, Sendable {
     enum Selection: Codable, Equatable, Sendable {
         case all
         case named([String])
+        case category(ExpenseCategory)
+
+        var category: ExpenseCategory? {
+            if case .category(let value) = self { return value }
+            return nil
+        }
     }
 
     enum Metric: String, Codable, Sendable {
@@ -99,6 +105,8 @@ struct SpendingQuery: Codable, Equatable, Sendable {
         switch items {
         case .all:
             selection = .all
+        case .category:
+            selection = items
         case .named(let names):
             let labels = names.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             guard !labels.isEmpty, labels.allSatisfy({

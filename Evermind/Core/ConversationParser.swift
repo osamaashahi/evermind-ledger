@@ -60,8 +60,7 @@ enum ConversationParser {
 
     /// Ask never submits a purchase, even when the text looks like shorthand.
     static func lookup(_ input: ChatInput, known: Set<String>, firstWeekday: Int = Calendar.autoupdatingCurrent.firstWeekday) -> SpendingQuery {
-        guard case .query(let query) = route(input, known: known, previous: nil, firstWeekday: firstWeekday) else { return .clarification }
-        return query
+        SpendingQuery.lookup(input, known: known, firstWeekday: firstWeekday)
     }
 
     /// The journal has a single, explicit Save action for an exact parse.
@@ -274,7 +273,7 @@ enum ConversationParser {
     private static func appendItem(_ part: Substring, to list: inout ListInput, input: ChatInput, journal: Bool) -> Bool {
         var text = trimmed(part)
         if journal, SpendingLanguage.isQuestion(String(text), following: false) { return false }
-        var quantity: String?
+        var quantity: LedgerQuantity.Input?
         var counted = false
         if text.first?.isNumber == true {
             guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
@@ -330,7 +329,12 @@ enum ConversationParser {
             } else if words.dropFirst().first?.lowercased() == "for" {
                 quantity = DaybookLanguage.takeCount(from: &words, format: input.format)
             }
-            if quantity != nil {
+            if let quantity, words.isEmpty, quantity.resolved(for: String(item)).unit == "kWh" {
+                // "Electricity 433 units" gives consumption only. Keep it
+                // pending for the actual charge, just like a missing price.
+                list.bareItems.append(ItemName.key(String(item)))
+                price = price[price.endIndex...]
+            } else if quantity != nil {
                 if words.first?.lowercased() == "for" { words.removeFirst() }
                 if let token = words.first, let prefix = currencyCode(token) {
                     guard code == nil else { return false }
@@ -375,7 +379,7 @@ enum ConversationParser {
         }
         list.entries.append(ChatEntry(item: String(item), amount: pending ? nil : String(price),
                                       itemRange: offsets(item), amountRange: pending ? nil : offsets(price),
-                                      quantity: quantity))
+                                      quantity: quantity?.resolved(for: String(item)).label))
         return true
     }
 

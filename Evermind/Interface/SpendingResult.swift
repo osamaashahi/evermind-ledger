@@ -333,7 +333,8 @@ private extension View {
 
 extension SpendingFilter {
     var itemLabel: String {
-        labels.isEmpty ? "All expenses" : labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
+        if let category = selection.category { return category.title }
+        return labels.isEmpty ? "All expenses" : labels.formatted(.list(type: .and).locale(Locale(identifier: "en")))
     }
 
     var comparisonLabel: String { "\(itemLabel) · \(periodLabel)" }

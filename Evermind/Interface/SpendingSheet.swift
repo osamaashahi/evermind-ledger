@@ -3,6 +3,7 @@ import SwiftUI
 struct SpendingSheet: View {
     let ledger: LedgerSession
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var size
     @State private var filter: SpendingFilter
     @State private var choosingItems = false
     @State private var inspecting: Purchase?
@@ -88,22 +89,56 @@ struct SpendingSheet: View {
                 DatePicker("Through", selection: date($filter.last),
                            in: date($filter.first).wrappedValue..., displayedComponents: .date)
             }
-            Button {
-                choosingItems = true
-            } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "line.3.horizontal.decrease").foregroundStyle(Color.accentColor)
-                    Text(filter.selection == .all ? "All items" : filter.labels.joined(separator: ", "))
-                        .foregroundStyle(Color.daybookInk).multilineTextAlignment(.leading)
-                    Spacer()
-                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(Color.journalBody)
+            let layout = size.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
+                Button {
+                    choosingItems = true
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "line.3.horizontal.decrease").foregroundStyle(Color.accentColor)
+                        Text(filter.labels.isEmpty ? "All items" : filter.labels.joined(separator: ", "))
+                            .foregroundStyle(Color.daybookInk).multilineTextAlignment(.leading)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(Color.journalBody)
+                    }
+                    .frame(minHeight: 34)
+                    .contentShape(Rectangle())
                 }
-                .frame(minHeight: 34)
-                .contentShape(Rectangle())
+                .accessibilityIdentifier("chooseItems")
+                .buttonStyle(.borderless)
+                categoryMenu
             }
-            .accessibilityIdentifier("chooseItems")
         }
         .ledgerRows()
+    }
+
+    private var categoryMenu: some View {
+        let selected = filter.selection.category
+        return Menu {
+            Picker("Category", selection: Binding(
+                get: { filter.selection.category },
+                set: { filter.selection = $0.map(SpendingQuery.Selection.category) ?? .all }
+            )) {
+                Text("All categories").tag(ExpenseCategory?.none)
+                ForEach(ExpenseCategory.allCases) { category in
+                    Text(category.title).tag(Optional(category))
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(selected?.title ?? "Category")
+                Image(systemName: "chevron.down").font(.caption2.bold())
+            }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Color.accentColor)
+            .frame(minHeight: 34)
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel("Filter by category")
+        .accessibilityValue(selected?.title ?? "All categories")
+        .accessibilityIdentifier("chooseCategory")
     }
 
     private func date(_ key: Binding<String>) -> Binding<Date> {
@@ -190,7 +225,7 @@ private struct ItemPicker: View {
                         filter.selection = draft.selection
                         dismiss()
                     }
-                    .disabled(draft.selection == .named([]))
+                    .disabled(draft.selection == .named([]) || draft.selection.category != nil)
                     .accessibilityIdentifier("applyItems")
                 }
             }

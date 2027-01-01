@@ -133,7 +133,7 @@ enum ExpenseSuggestion {
         }
         return (ChatEntry(item: String(item), amount: amount.map(String.init),
                           itemRange: offsets(item), amountRange: amount.map(offsets),
-                          quantity: quantity), form)
+                          quantity: quantity?.resolved(for: String(item)).label), form)
     }
 
     // Keep the captured bytes, including spaces within a label or grouped number.

@@ -33,17 +33,18 @@ struct EntryHistory: View {
     let purchase: Purchase
     var historical = false
     var edit: (() -> Void)?
-    @State private var history: [PurchaseSource] = []
+    @State private var history: EntryHistoryPresentation?
     @State private var failure: String?
 
     var body: some View {
         Group {
             if edit == nil {
                 VStack(alignment: .leading, spacing: 14) {
-                    if let series = PriceHistory.series(for: purchase, in: ledger.snapshot) {
+                    revisions
+                    if let series = PriceHistory.series(for: purchase, in: ledger.snapshot),
+                       series.records.count > 1 {
                         PriceRecords(series: series)
                     }
-                    revisions
                 }
             } else {
                 List { revisions }
@@ -53,7 +54,9 @@ struct EntryHistory: View {
         .task(id: ledger.version) {
             guard ledger.snapshot != nil else { return }
             do {
-                history = try await ledger.source(for: purchase)
+                let sources = try await ledger.source(for: purchase)
+                guard !Task.isCancelled else { return }
+                history = EntryHistoryPresentation(sources)
                 failure = nil
             } catch {
                 if !Task.isCancelled { failure = error.localizedDescription }
@@ -67,76 +70,131 @@ struct EntryHistory: View {
                 .ledgerRows()
         } else if let failure {
             Text(failure).ledgerRows()
-        } else if history.isEmpty {
-            ProgressView("Checking entry…").ledgerRows()
+        } else if let history {
+            // Inline editing already shows the item, total, quantity, rate and day.
+            if let edit {
+                summary
+                if !historical {
+                    Button("Edit expense", action: edit)
+                        .buttonStyle(LedgerButtonStyle())
+                        .accessibilityIdentifier("editSource")
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            }
+            Section {
+                ForEach(history.edits) { change in
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(change.fields, id: \.self) { field in
+                            difference(field, from: change.previous, to: change.source.purchase)
+                        }
+                        timestamp(change.source)
+                    }
+                    .accessibilityElement(children: .contain)
+                }
+                provenance(history)
+            }
+            .ledgerRows()
         } else {
-            if let first = history.first, let message = first.originalText {
-                Section {
-                    evidence("Original entry", message, identifier: "sourceMessage")
-                    if let reply = first.replyText {
-                        evidence("Price reply", reply, identifier: "sourceReply")
-                    }
-                }
-                .ledgerRows()
+            ProgressView("Checking entry…").ledgerRows()
+        }
+    }
+
+    private var summary: some View {
+        Section {
+            LabeledContent("Item", value: purchase.item)
+            LabeledContent("Category", value: purchase.category.title)
+            if let quantity = purchase.quantity {
+                LabeledContent("Quantity", value: localizedQuantity(quantity))
             }
-            ForEach(history) { source in
-                Section {
-                    LabeledContent("Item", value: source.draft.item)
-                    if let quantity = source.purchase.quantity {
-                        LabeledContent("Quantity", value: localizedQuantity(quantity))
-                    }
-                    if let rate = source.purchase.unitPriceLabel {
-                        LabeledContent("Unit price", value: rate)
-                            .monospacedDigit()
-                    }
-                    LabeledContent("Paid") {
-                        if source.purchase.amountMinor != purchase.amountMinor {
-                            PreviousPrice(value: source.purchase.price)
-                        } else {
-                            Text(verbatim: source.purchase.price)
-                                .font(.journal(.title3))
-                                .foregroundStyle(Color.daybookInk)
-                        }
-                    }
+            if let rate = purchase.unitPriceLabel {
+                LabeledContent("Unit price", value: rate).monospacedDigit()
+            }
+            LabeledContent("Paid") {
+                Text(verbatim: purchase.price)
+                    .font(.journal(.title3))
+                    .foregroundStyle(Color.daybookInk)
+            }
+            .monospacedDigit()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Paid \(purchase.price)")
+            LabeledContent("Purchase date", value: dayLabel(purchase.paidDay, today: ""))
+        } header: {
+            Text(historical ? "Included in this answer" : "Included in spending")
+                .ledgerSectionLabel(.accentColor)
+        }
+        .ledgerRows()
+    }
+
+    @ViewBuilder private func difference(_ field: EntryHistoryPresentation.Field,
+                                         from old: Purchase, to new: Purchase) -> some View {
+        switch field {
+        case .item:
+            Text("Item · \(old.item) → \(new.item)")
+        case .amount:
+            ViewThatFits(in: .horizontal) {
+                HStack { priceChange(from: old, to: new) }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading, spacing: 6) { priceChange(from: old, to: new) }
+            }
+            .monospacedDigit()
+        case .quantity:
+            if old.quantity == nil {
+                Text("Added quantity · \(localizedQuantity(new.quantity))")
+            } else if new.quantity == nil {
+                Text("Removed quantity · \(localizedQuantity(old.quantity))")
+            } else {
+                Text("Quantity · \(localizedQuantity(old.quantity)) → \(localizedQuantity(new.quantity))")
+            }
+        case .day:
+            Text("Purchase date · \(dayLabel(old.paidDay, today: "")) → \(dayLabel(new.paidDay, today: ""))")
+        case .category:
+            Text("Category · \(old.category.title) → \(new.category.title)")
+        }
+    }
+
+    @ViewBuilder private func priceChange(from old: Purchase, to new: Purchase) -> some View {
+        Text("Paid").accessibilityHidden(true)
+        PreviousPrice(value: old.price)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Paid \(old.price)")
+        Text("→ \(new.price)").accessibilityLabel("Changed to \(new.price)")
+    }
+
+    private func provenance(_ history: EntryHistoryPresentation) -> some View {
+        let original = history.original
+        return DisclosureGroup {
+            if let message = original.originalText {
+                evidence(message, identifier: "sourceMessage")
+            } else if original.replyText == nil {
+                LabeledContent("Amount entered", value: original.draft.amount)
                     .monospacedDigit()
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Paid \(source.purchase.price)")
-                    LabeledContent("Purchase date", value: dayLabel(source.draft.paidDay, today: ""))
-                    LabeledContent("Amount entered", value: source.draft.amount)
-                        .monospacedDigit()
-                        .accessibilityIdentifier("entered-\(source.id)")
-                    if let earlier = source.priorDraft {
-                        LabeledContent("Before price correction") {
-                            PreviousPrice(value: earlier.amount)
-                        }
-                    }
-                    LabeledContent("Recorded", value: recordedTime(source))
-                        .font(.footnote)
-                } header: {
-                    if source.purchase == purchase {
-                        Text(historical ? "Included in this answer" : "Included in spending")
-                            .ledgerSectionLabel(.accentColor)
-                    } else if source.id == history.last?.id {
-                        Text("Original entry").ledgerSectionLabel()
-                    } else {
-                        Text("Earlier entry").ledgerSectionLabel()
-                    }
-                }
-                .ledgerRows()
+                    .accessibilityIdentifier("entered-\(original.id)")
             }
-            if !historical, let edit {
-                Button("Edit expense", action: edit)
-                    .buttonStyle(LedgerButtonStyle())
-                    .accessibilityIdentifier("editSource")
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+            if let reply = original.replyText {
+                evidence(reply, title: "Price reply", identifier: "sourceReply")
+            }
+            if let earlier = original.priorDraft {
+                LabeledContent("Before price correction") { PreviousPrice(value: earlier.amount) }
+            }
+            ForEach(history.unchanged) { source in
+                LabeledContent("Saved without changes", value: recordedTime(source))
+                    .font(.footnote)
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Original entry")
+                timestamp(original)
             }
         }
     }
 
-    private func evidence(_ title: String, _ text: String, identifier: String) -> some View {
+    private func timestamp(_ source: PurchaseSource) -> some View {
+        Text(verbatim: recordedTime(source)).font(.footnote).foregroundStyle(Color.journalBody)
+    }
+
+    private func evidence(_ text: String, title: String? = nil, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).ledgerSectionLabel()
+            if let title { Text(title).ledgerSectionLabel() }
             Text(verbatim: text).font(.journalItalic(.title3)).accessibilityIdentifier(identifier)
         }
         .padding(.vertical, 4)
@@ -144,8 +202,8 @@ struct EntryHistory: View {
 
     private func recordedTime(_ entry: PurchaseSource) -> String {
         let date = Date(timeIntervalSince1970: Double(entry.receivedMS) / 1000)
-        var style = Date.FormatStyle(date: .abbreviated, time: .shortened)
+        var style = Date.FormatStyle(date: .abbreviated, time: .shortened).timeZone(.specificName(.short))
         style.timeZone = TimeZone(identifier: entry.timeZone) ?? .gmt
-        return "\(date.formatted(style)) · \(style.timeZone.identifier)"
+        return date.formatted(style)
     }
 }

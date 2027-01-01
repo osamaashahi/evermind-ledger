@@ -373,6 +373,45 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(pendingReview.exists)
     }
 
+    func testElectricityHistoryAndCategories() {
+        start()
+        post("Electricity 17320", expecting: "Save")
+        checkTotal("USD 17,320.00")
+        let expense = app.buttons["dayPurchase-Electricity"]
+        tap(expense)
+        let category = app.buttons["expenseCategory"]
+        XCTAssertTrue(category.waitForExistence(timeout: 15))
+        checkField(category, value: "Utilities")
+        let quantity = app.textFields["quantityInput"]
+        tap(quantity)
+        quantity.typeText("433")
+        if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
+        tap(app.buttons["applyEdit"])
+        checkTotal("USD 17,320.00")
+        tap(expense)
+        checkField(quantity, value: "433 kWh")
+        XCTAssertTrue(app.staticTexts["entryRate"].label.contains("40.00 / kWh"))
+        tap(app.buttons["entryHistory"])
+        let change = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Added quantity' AND label CONTAINS '433 kWh'")).firstMatch
+        if !change.isHittable { app.swipeUp() }
+        XCTAssertTrue(change.waitForExistence(timeout: 15))
+        XCTAssertFalse(paid("USD 17,320.00").exists)
+        capture("Electricity change history")
+        tap(app.buttons["Close"])
+
+        post("Milk 10", expecting: "Save")
+        checkTotal("USD 17,330.00")
+        ask("How much did I spend on groceries today?")
+        answer("USD 10.00")
+        tap(app.buttons["Close"])
+        openMenuItem("showSpending", label: "Spending")
+        tap(app.buttons["chooseCategory"])
+        tap(app.buttons["Utilities"])
+        checkTotal("USD 17,320.00", id: "spending-USD")
+        XCTAssertFalse(app.buttons["source-Milk"].exists)
+        capture("Utilities filter")
+    }
+
     func testCountedExpenseAndManualQuantity() {
         start()
         enter("Carrots", "50", quantity: "6")
@@ -653,7 +692,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Price history · USD / L"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["USD 300.00 for 1.5 L"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["USD 410.00 for 2 L"].waitForExistence(timeout: 15))
-        XCTAssertTrue(paid("USD 300.00").exists || paid("USD 410.00").exists)
+        XCTAssertFalse(paid("USD 300.00").exists || paid("USD 410.00").exists)
         capture("23 Inline history")
     }
 

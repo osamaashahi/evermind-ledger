@@ -15,9 +15,9 @@ extension LedgerSnapshot {
             let padded = String(repeating: "0", count: max(0, scale + 1 - digits.count)) + digits
             return String(padded.dropLast(scale)) + "." + String(padded.suffix(scale))
         }
-        var csv = "Date,Item,Quantity,Currency,Amount\r\n"
+        var csv = "Date,Item,Quantity,Currency,Amount,Category\r\n"
         for row in purchases {
-            csv += [row.paidDay, quote(row.item), quote(row.quantity ?? ""), row.currency.code, amount(row)]
+            csv += [row.paidDay, quote(row.item), quote(row.quantity ?? ""), row.currency.code, amount(row), row.category.title]
                 .joined(separator: ",") + "\r\n"
         }
         return Data(csv.utf8)

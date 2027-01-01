@@ -9,7 +9,7 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Setting
 | Create encrypted backup | Captures journal data, currency choices, messages, pending items, edit history, saved answers and selected chat. Unsent drafts and appearance settings are excluded. |
 | Verify backup | Opens the selected file with its key and checks it in an isolated, in-memory journal. Shows the expense and pending counts. Your current journal stays untouched. |
 | Restore journal | Available after verification on an empty installation. A saved currency or older records can prevent restore even when the list is empty. There is no merge or automatic overwrite. |
-| Export expenses as CSV | Saves current posted purchases with date, item, quantity, currency and exact decimal amount. This is a readable spreadsheet file. Anyone with access can read it. |
+| Export expenses as CSV | Saves current posted purchases with date, item, quantity, currency, exact decimal amount and category. This is a readable spreadsheet file. Anyone with access can read it. |
 | Erase journal | Requires typing ERASE and confirming. Clears journal history, chats, drafts, pending items, preferences stored in the ledger and saved answers. The display theme and app lock preference stay on the phone. The latest backup status clears. |
 
 ## Transfer to another iPhone

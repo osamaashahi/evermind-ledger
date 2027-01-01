@@ -24,6 +24,10 @@ struct Purchase: Identifiable, Codable, Equatable, Sendable {
     let currency: LedgerCurrency
     let paidDay: String
     var quantity: String? = nil
+    // Automatic labels also work for existing receipts. An explicit correction
+    // belongs to this revision and travels with its original draft in backups.
+    var categoryOverride: ExpenseCategory? = nil
+    var category: ExpenseCategory { categoryOverride ?? .suggested(for: item) }
 }
 
 /// Each intent keeps its original ID across retries and its own number format.
@@ -38,10 +42,14 @@ struct PurchaseDraft: Identifiable, Codable, Equatable, Sendable {
     var priorDraftID: UUID? = nil
     // A missing measurement stays unknown, including in pre-quantity receipts.
     var quantity: String? = nil
+    // Automatic labels also work for existing receipts. An explicit correction
+    // belongs to this revision and travels with its original draft in backups.
+    var categoryOverride: ExpenseCategory? = nil
+    var category: ExpenseCategory { categoryOverride ?? .suggested(for: item) }
 
     func correctingPrice(_ price: String) -> PurchaseDraft {
         PurchaseDraft(id: UUID(), item: item, amount: price, format: format,
-                      paidDay: paidDay, priorDraftID: id, quantity: quantity)
+                      paidDay: paidDay, priorDraftID: id, quantity: quantity, categoryOverride: categoryOverride)
     }
 
     static func validateItem(_ item: String, quantity: String?) throws {

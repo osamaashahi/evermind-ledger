@@ -273,8 +273,11 @@ actor LedgerStore {
     // Keep the original view unchanged so opening an existing ledger requires
     // no migration. Repairing the first price does not reset the capture time.
     private static let activePurchases = """
-        SELECT p.*, l.quantity_decimal, l.unit, coalesce(m.received_ms, prior.received_ms, origin.received_ms)
+        SELECT p.*, l.quantity_decimal, l.unit, json_extract(current.draft, '$.categoryOverride'),
+               coalesce(m.received_ms, prior.received_ms, origin.received_ms)
         FROM active_purchases p JOIN lines l ON l.revision = p.seq
+        JOIN revisions revision ON revision.seq = p.seq
+        JOIN receipts current ON current.operation_id = revision.operation_id
         JOIN receipts origin ON origin.operation_id = p.payment_id
         LEFT JOIN receipts prior ON prior.operation_id = json_extract(origin.draft, '$.priorDraftID')
         LEFT JOIN chat_parts part ON part.operation_id = p.payment_id
@@ -291,16 +294,20 @@ actor LedgerStore {
             quantity = label
         default: throw LedgerError.damaged
         }
+        let category = try row.optionalText(10).map { raw -> ExpenseCategory in
+            guard let value = ExpenseCategory(rawValue: raw) else { throw LedgerError.damaged }
+            return value
+        }
         return try Purchase(id: row.id(0), lineID: row.id(1), revision: row.integer(2), item: row.text(3),
                             amountMinor: row.integer(4), currency: LedgerCurrency(code: row.text(5), scale: Int(row.integer(6))),
-                            paidDay: row.text(7), quantity: quantity)
+                            paidDay: row.text(7), quantity: quantity, categoryOverride: category)
     }
 
     func readSnapshot() throws -> LedgerSnapshot {
         var recordedMS: [UUID: Int64] = [:]
         let purchases = try database.rows(Self.activePurchases + " ORDER BY p.paid_day DESC, p.seq DESC") { row in
             let purchase = try Self.purchase(row)
-            recordedMS[purchase.id] = try row.integer(10)
+            recordedMS[purchase.id] = try row.integer(11)
             return purchase
         }
         return try LedgerSnapshot(currency: currency(), purchases: purchases, pending: pending(),

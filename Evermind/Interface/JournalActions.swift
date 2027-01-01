@@ -194,7 +194,7 @@ struct JournalActions: View {
             }
             if !waiting.isEmpty { actions.append("Add price later for \(waiting.joined(separator: ", "))") }
             return actions.joined(separator: " · ")
-        case .query(let query): return preview(for: query)
+        case .query: return preview(for: ConversationParser.lookup(input, known: snapshot.knownNames))
         case .number: return "Choose an expense"
         case .interpret: return "Check details"
         case .review: return "Check details"

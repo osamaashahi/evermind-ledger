@@ -18,17 +18,39 @@ struct LedgerQuantity: Equatable, Sendable {
         "g": "g", "gram": "g", "grams": "g",
         "pc": "pcs", "pcs": "pcs", "piece": "pcs", "pieces": "pcs", "unit": "pcs", "units": "pcs",
         "dozen": "dozen", "dozens": "dozen", "doz": "dozen",
+        "kwh": "kWh", "kilowatt-hour": "kWh", "kilowatt-hours": "kWh",
         "pack": "pack", "packs": "pack"
     ]
 
-    /// Only user-entered quantities may omit the unit. Keep stored labels
-    /// and general language parsing strict so prices never become counts.
-    static func entered(_ text: String, decimalSeparator: String) -> LedgerQuantity? {
-        let value = text.trimmingCharacters(in: .whitespaces)
-        if !value.isEmpty && value.allSatisfy(\.isNumber) {
-            return parse(value + " pcs")
+    static func isElectricity(_ item: String) -> Bool {
+        ["electricity", "electricity bill", "electric bill", "power bill"].contains(ItemName.key(item))
+    }
+
+    /// The name can follow the measurement ("433 units of electricity").
+    /// Keep generic counts distinct from explicit pieces until we know it.
+    /// Stored quantities always go through parse instead and never change.
+    struct Input {
+        private let quantity: LedgerQuantity
+        private let generic: Bool
+
+        init?(_ text: String, decimalSeparator: String, allowCount: Bool = false) {
+            let raw = text.trimmingCharacters(in: .whitespaces)
+            let bare = allowCount && !raw.isEmpty && raw.allSatisfy(\.isNumber)
+            guard let parsed = LedgerQuantity.parse(bare ? raw + " pcs" : raw, decimalSeparator: decimalSeparator)
+            else { return nil }
+            let unit = raw.drop(while: { !$0.isLetter }).lowercased()
+            self.quantity = parsed
+            self.generic = bare || unit == "unit" || unit == "units"
         }
-        return parse(value, decimalSeparator: decimalSeparator)
+
+        func resolved(for item: String) -> LedgerQuantity {
+            guard generic, LedgerQuantity.isElectricity(item) else { return quantity }
+            return LedgerQuantity(count: quantity.count, unit: "kWh", value: quantity.value)
+        }
+    }
+
+    static func entered(_ text: String, decimalSeparator: String, item: String = "") -> LedgerQuantity? {
+        Input(text, decimalSeparator: decimalSeparator, allowCount: true)?.resolved(for: item)
     }
 
     static func parse(_ text: String) -> LedgerQuantity? {
@@ -75,7 +97,7 @@ struct LedgerQuantity: Equatable, Sendable {
         case "kg", "g": return ["kg", "g"]
         case "lb", "oz": return ["lb", "oz"]
         case "pcs", "dozen": return ["pcs", "dozen"]
-        default: return ["pack"]
+        default: return [unit]
         }
     }
 
@@ -85,7 +107,7 @@ struct LedgerQuantity: Equatable, Sendable {
         case "kg", "g": return "kg"
         case "lb", "oz": return "lb"
         case "pcs", "dozen": return "pc"
-        default: return "pack"
+        default: return unit
         }
     }
 
