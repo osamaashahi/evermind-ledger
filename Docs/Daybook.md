@@ -14,7 +14,7 @@ On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream r
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
-**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Removing an expense retains history. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Deleting an expense also erases its history. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
 
 Before installing over an earlier build, export an encrypted backup if you might want to downgrade. In the previous build this is under **Currency and settings → Journal data**. This update reads old backups and upgrades the local journal to schema 7 on launch. Older builds cannot open the upgraded journal.
 
@@ -25,7 +25,7 @@ Before installing over an earlier build, export an encrypted backup if you might
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
 - In **All expenses**, search for an item. Only matching paid amounts contribute to each currency total. Open and close a result, clear the search and check the previous list position.
-- Swipe left on a saved row to reveal **Remove**, or long-press and choose **Remove expense**. Swiping alone should leave the total unchanged. Tap **Undo** promptly to restore it and verify its original date, quantity, edits and price. Inside the editor, **More** holds the original entry history and permanent erasure. Permanent erasure has no Undo.
+- Swipe left on a saved row to reveal **Delete**, or long-press and choose **Delete expense**. Swiping alone leaves the total unchanged. Cancel the confirmation, then try again and confirm. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
 
 ## Try a first day
 
@@ -36,7 +36,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
 5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
-6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Remove expense** and verify a total of 860. Tap **Undo** to restore the same expense and confirm the total is 980 again.
+6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Delete expense**, confirm, and verify a total of 860 after relaunch.
 
 ## Standalone lookups
 
@@ -47,7 +47,7 @@ Use the Daybook input bar for purchases. A fully parsed list saves in one action
 ## Checks before a wider trial
 
 - Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
-- Save an unpriced item, then long-press its row and discard it. Confirm that it leaves Pending and spending is unchanged.
+- Save an unpriced item, then long-press its row and delete it. Confirm that it leaves Pending and spending is unchanged.
 - Verify System, Warm paper and Dark ink. In each theme, check the sun or moon stays round and clear of the date and amount. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.
 - Install over an earlier QA build with the same team and identifier. Confirm that the existing spending history, appearance and currency selection are intact. Relaunch and verify original amounts, pending items and price history. Changing the default currency must leave previous purchases and calculations in their own currency.
 - On a physical iPhone, verify the privacy cover in the app switcher, lock and unlock the device, and check protected file access and recovery. A Simulator alone cannot verify those protections.

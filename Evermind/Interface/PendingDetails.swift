@@ -34,6 +34,7 @@ struct PendingDetails: View {
     let today: String
     let present: (ConversationSheet) -> Void
     let change: (LedgerSession.Change) -> Void
+    let discard: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -100,7 +101,7 @@ struct PendingDetails: View {
                 ExpenseDraftCard(proposal: proposal, today: today, snapshot: snapshot,
                                  confirm: { change(.confirmProposal(proposal)) },
                                  edit: { present(.review(message)) },
-                                 cancel: { change(.discardChat(message.id)) })
+                                 cancel: discard)
                     .disabled(ledger.isBusy)
             } else {
                 manualReview
@@ -131,7 +132,7 @@ struct PendingDetails: View {
     }
 
     private var dismissButton: some View {
-        Button("Dismiss", role: .destructive) { change(.discardChat(message.id)) }
+        Button("Dismiss", role: .destructive, action: discard)
             .accessibilityIdentifier("dismissMessage")
     }
 

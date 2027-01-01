@@ -7,7 +7,7 @@ enum JournalPage: Hashable {
 
 enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
-    case remove(Purchase)
+    case remove(Purchase), deletePending(Daybook.Entry)
 }
 
 /// Keep the last visible entry on each screen while visiting another one.
@@ -45,8 +45,8 @@ struct LedgerScreen: View {
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var book: Daybook?
     @State private var searchResults: Daybook.Search?
-    @State private var revealed: UUID?
-    @State private var removal: Daybook.Entry?
+    @State private var revealed: String?
+    @State private var deletingPending: Daybook.Entry?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -84,12 +84,14 @@ struct LedgerScreen: View {
             }
         }
         .foregroundStyle(Color.daybookInk)
-        .confirmationDialog("Discard this pending entry?", isPresented: Binding(
-            get: { removal != nil }, set: { if !$0 { removal = nil } }
-        ), titleVisibility: .visible, presenting: removal) { entry in
-            Button("Discard entry", role: .destructive) { discard(entry) }
+        .alert("Delete pending entry?", isPresented: Binding(
+            get: { deletingPending != nil }, set: { if !$0 { deletingPending = nil } }
+        ), presenting: deletingPending) { entry in
+            Button("Cancel", role: .cancel) {}
+            Button("Delete", role: .destructive) { perform(.deletePending(entry)) }
+                .accessibilityIdentifier("confirmDeletePending")
         } message: { entry in
-            Text(verbatim: entry.item + " will leave Pending. Your spending will stay the same.")
+            Text(verbatim: "\(entry.item) and its history will be permanently deleted. Your spending won’t change.")
         }
         .onChange(of: snapshot, initial: true) { _, new in
             let latest = Daybook(new)
@@ -444,8 +446,9 @@ struct LedgerScreen: View {
         }
     }
 
-    @ViewBuilder private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
-        let button = Button {
+    private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
+        let showing = revealed == entry.id
+        return Button {
             if revealed != nil { revealed = nil }
             else { open(entry) }
         } label: {
@@ -458,38 +461,31 @@ struct LedgerScreen: View {
         .accessibilityIdentifier(identifier(entry))
         .contextMenu { rowActions(entry) }
         .accessibilityActions { rowActions(entry) }
-
-        if let purchase = entry.purchase {
-            let showing = revealed == purchase.id
-            button
-                .offset(x: showing ? -92 : 0)
-                .overlay(alignment: .trailing) {
-                    if showing {
-                        Button(role: .destructive) {
-                            revealed = nil
-                            perform(.remove(purchase))
-                        } label: {
-                            ViewThatFits(in: .horizontal) {
-                                Text("Remove").font(.subheadline.weight(.semibold)).fixedSize()
-                                Image(systemName: "trash")
-                            }
-                            .foregroundStyle(Color.journalOnAction)
-                            .frame(width: 92).frame(maxHeight: .infinity)
-                            .background(Color.journalAccent).contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Remove expense").accessibilityIdentifier("swipeRemoveExpense")
-                        .transition(.move(edge: .trailing))
-                    }
-                }
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: showing)
-                .modifier(JournalSwipe { delta in
-                    guard !focus.wrappedValue, !searching else { return }
-                    revealed = delta < 0 ? purchase.id : nil
-                })
-        } else {
-            button
+        .offset(x: showing ? -92 : 0)
+        .overlay(alignment: .trailing) {
+            if showing { swipeDelete(entry) }
         }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: showing)
+        .modifier(JournalSwipe { delta in
+            guard !focus.wrappedValue, !searching else { return }
+            revealed = delta < 0 ? entry.id : nil
+        })
+    }
+
+    private func swipeDelete(_ entry: Daybook.Entry) -> some View {
+        Button(role: .destructive) { requestDeletion(entry) } label: {
+            ViewThatFits(in: .horizontal) {
+                Text("Delete").font(.subheadline.weight(.semibold)).fixedSize()
+                Image(systemName: "trash")
+            }
+            .foregroundStyle(Color.journalOnAction)
+            .frame(width: 92).frame(maxHeight: .infinity)
+            .background(Color.journalAccent).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(entry.isPending ? "Delete pending entry" : "Delete expense")
+        .accessibilityIdentifier(entry.isPending ? "swipeDeletePending" : "swipeDeleteExpense")
+        .transition(.move(edge: .trailing))
     }
 
     private func isHighlighted(_ entry: Daybook.Entry) -> Bool {
@@ -500,13 +496,11 @@ struct LedgerScreen: View {
         }
     }
 
-    @ViewBuilder private func rowActions(_ entry: Daybook.Entry) -> some View {
-        if let purchase = entry.purchase {
-            Button("Remove expense", role: .destructive) { perform(.remove(purchase)) }
-                .accessibilityIdentifier("removeExpense")
-        } else {
-            Button("Discard pending entry", role: .destructive) { removal = entry }
+    private func rowActions(_ entry: Daybook.Entry) -> some View {
+        Button(entry.isPending ? "Delete pending entry" : "Delete expense", role: .destructive) {
+            requestDeletion(entry)
         }
+        .accessibilityIdentifier(entry.isPending ? "deletePending" : "deleteExpense")
     }
 
     @ViewBuilder private func rowContent(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
@@ -579,13 +573,10 @@ struct LedgerScreen: View {
         }
     }
 
-    private func discard(_ entry: Daybook.Entry) {
-        switch entry {
-        case .currency(let draft): perform(.change(.discard(draft.id)))
-        case .missing(_, let part): perform(.change(.discardCard(part)))
-        case .review(let message): perform(.change(.discardChat(message.id)))
-        case .purchase: break
-        }
+    private func requestDeletion(_ entry: Daybook.Entry) {
+        revealed = nil
+        if let purchase = entry.purchase { perform(.remove(purchase)) }
+        else { deletingPending = entry }
     }
 
     private func open(_ entry: Daybook.Entry) {
@@ -620,7 +611,7 @@ struct LedgerScreen: View {
 }
 
 /// Only decisive horizontal motion changes a date or reveals an action.
-/// A swipe never commits a removal, regardless of distance or speed.
+/// A swipe never commits a deletion, regardless of distance or speed.
 private struct JournalSwipe: ViewModifier {
     let action: (CGFloat) -> Void
 

@@ -7,7 +7,7 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Setting
 | Operation | What it does |
 | --- | --- |
 | Create encrypted backup | Captures journal data, currency choices, messages, pending items, edit history, saved answers and selected chat. Unsent drafts and appearance settings are excluded. |
-| Restore journal | Opens a trusted backup using its own key. Only an empty journal can receive a backup. Even an undone purchase or dismissed message counts as history. There is no merge or automatic overwrite. |
+| Restore journal | Opens a trusted backup using its own key. Only an empty journal can receive a backup. Legacy records from older versions can count as history. There is no merge or automatic overwrite. |
 | Export expenses as CSV | Saves current posted purchases with date, item, quantity, currency and exact decimal amount. This is a readable spreadsheet file. Anyone with access can read it. |
 | Erase journal | Requires typing ERASE and confirming. Clears journal history, chats, drafts, pending items, preferences stored in the ledger and saved answers. The display theme stays on the phone. |
 
@@ -20,11 +20,11 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Setting
 
 Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. Sumrise reads schema 6 and 7 backups and writes schema 7, with a limit of 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
 
-## Undo and erasure
+## Deleting an expense
 
-**Remove expense** removes a purchase from spending and keeps the historical record. Tap **Undo** while the removal confirmation is visible to restore the same payment, including its original date, quantity and currency. **Undo** after a new save reverses the entries in that confirmation together. If an entry has changed, the reversal stops and all entries remain as they were.
+Choose **Delete expense** in the editor or swipe left on a row and tap **Delete**. Confirm once. This permanently removes the purchase, receipts, edits, linked price reply and saved answers that depend on it. A shared message loses its original text. Its other purchases and pending items keep their own details. Unrelated saved answers keep their original totals. There is no recently deleted list.
 
-**Erase permanently** in the details of an active purchase removes its receipts, earlier versions, linked price reply and saved questions about that item or dependent on its values. A shared message loses its original text. Its other purchases and pending items keep their own details. A saved answer with unrelated operands keeps its original total. Returning to Daybook clears unsent drafts.
+**Undo** appears briefly after a new save. It deletes just the entries from that save together, including any pending items. If an entry has changed, the entire operation stops. There is no Undo after a confirmed deletion.
 
 Erasure acts on the local journal. It cannot retract previous exports, remove independent mentions in unrelated chats or promise forensic removal from flash storage. Remove copies you no longer need from their destinations. The app uses SQLite secure deletion and requests a truncated write-ahead log after erasure. A failed cleanup is reported separately.
 

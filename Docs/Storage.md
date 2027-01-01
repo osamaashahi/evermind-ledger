@@ -66,7 +66,7 @@ Step 1A creates the iPhone store directly in its first format. There is no app u
 
 - **Payment.** Give a purchase a stable payment ID. Each immutable revision has its own ID, decision order, source links, predecessor where applicable, payment day, currency code, fractional scale and total in minor units. Keep voids and review decisions auditable.
 - **Line.** Each saved revision owns its lines. Keep the logical line ID across ordinary corrections, with a unique pair of revision and line IDs. Store the raw item label, canonical key and amount on the line. Quantity, unit, quoted amount and price basis can be absent. Never infer a quantity of one from a missing value.
-- **Commit.** Until Step 4 each saved payment revision must have exactly one line equal to its total. Validate and commit header, line, evidence and decision together. If any part fails, roll back that write. A previously captured input must remain recoverable. An edit replaces the whole revision. Undo voids the payment.
+- **Commit.** Until Step 4 each saved payment revision must have exactly one line equal to its total. Validate and commit header, line, evidence and decision together. If any part fails, roll back that write. A previously captured input must remain recoverable. An edit replaces the whole revision. Older journals can contain voided payments.
 - **Read.** Resolve the effective revision before applying item or day filters. Sum headers once for overall totals and matching lines once for item totals. “Milk 220, Tea 150” creates two independent payments. Route a shared basket to review until Step 4. Never add a header to its own lines.
 
 ### Native v2 spending reads
@@ -126,11 +126,13 @@ A saved answer contains the ledger checkpoint, ordered revision IDs, integer tot
 
 The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Explicit erasure removes dependent answers and preserves unrelated operands.
 
-### Native v7 removal recovery
+### Deleting an expense
 
-[LedgerStore](../Evermind/Storage/LedgerStore.swift) reverses a save in one transaction. Each active payment must still match its captured revision and each unpriced card must still be open. A conflict rolls back the entire group.
+The journal uses [one erasure transaction](../Evermind/Storage/JournalArchive.swift) for confirmed deletions and for undoing a new save. Before deleting, the store checks every payment revision, open price and pending draft against the displayed values. It also checks that an unfinished review still has its original input and has no posted items. If a selected entry has changed, the entire operation stops.
 
-Removal appends a void. The temporary Undo action identifies the exact payment, revision and removal operation. Restoration appends a successor to that void with the same payment ID, line ID, original currency, date, price, label and measurements. The v7 validation triggers reject any different restoration. Spending checkpoints between the two events continue to show the expense as removed. A permanent erase also removes the intervening void receipts. Version 6 backups have the same table layout and remain readable.
+The store deletes the selected entries and their supporting records, including prior drafts, price replies, edits, review predictions and dependent saved answers. It removes the original text of a shared message while preserving its other items, their prices and quantities. If other drafts from that message still await a currency choice, their original ISO hint survives separately. Independent payments with the same name remain intact.
+
+The version 7 schema accepts journals containing earlier voids and restorations. Deleting a restored purchase removes all of its revisions, including the intervening void receipts. Unrelated history stays intact. Version 6 backups have the same table layout and remain readable.
 
 ### Preferences and money
 
@@ -181,6 +183,6 @@ One Swift actor should own the system SQLite connection and private prepared sta
 
 Use synthetic data until device protection and recovery are verified. Protect the directory and existing files before opening. Create sidecars before writing user data. Verify complete file protection and backup exclusion on the database, WAL and SHM after creation, reopening and recreation. Lock the device during a save, unlock and retry with the same ID. Expect exactly one purchase. A locked store must never appear empty.
 
-Ordinary undo preserves history. The [journal data controls](JournalData.md) use separate, explicit erasure transactions. Only the local guards needed for the operation are suspended. Their definitions are restored and the schema is checked before commit. Erasing an active expense also removes linked receipts and dependent answers. Whole-journal erasure rotates the ledger identity. See [archive tests](../EvermindTests/JournalArchiveTests.swift).
+The [journal data controls](JournalData.md) use explicit erasure transactions. Only the local guards needed for the operation are suspended. Their definitions are restored and the schema is checked before commit. Erasing an active expense also removes linked receipts and dependent answers. Whole-journal erasure rotates the ledger identity. See [archive tests](../EvermindTests/JournalArchiveTests.swift).
 
 Run `python3 -B -m unittest discover -s Tests -v` from the repository root for nine native schema tests and 16 prototype cases. Run `swift test` for the native store, retrieval and session tests plus all 16 reference histories through a Swift caller. See [Step 1B checks](Acceptance.md#step-1b-checks) for the distinction between native and reference coverage. Physical file protection still needs device testing. The native suite separately covers stale replies after relaunch.

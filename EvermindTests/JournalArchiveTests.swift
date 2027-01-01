@@ -305,6 +305,106 @@ final class JournalArchiveTests: XCTestCase {
         } catch LedgerError.unavailable {}
     }
 
+    func testErasingAnOpenPricePreservesSiblingsAndRemovesPriorAnswers() async throws {
+        let file = location()
+        let store = try LedgerStore(url: file)
+        let line = input("Marigold ?, Bread 100, Tea ?")
+        _ = try await store.send(line)
+        let initial = try await store.confirmCurrency(usd)
+        let flower = try XCTUnwrap(initial.waitingForPrice.first { $0.item == "Marigold" })
+        let dependent = input("How much did I spend today?", currency: usd)
+        _ = try await store.send(dependent)
+        let unrelated = input("How much did I spend on bread today?", currency: usd)
+        _ = try await store.send(unrelated)
+        let (remaining, cleaned) = try await store.eraseEntries([], pending: [flower])
+        XCTAssertTrue(cleaned)
+        XCTAssertEqual(remaining.waitingForPrice.map(\.item), ["Tea"])
+        XCTAssertEqual(remaining.purchases, initial.purchases)
+        XCTAssertFalse(remaining.messages.contains { $0.id == dependent.id })
+        let saved = try await store.answer(for: unrelated.id)
+        XCTAssertEqual(saved?.totals, [usd: 10000])
+        let data = try await store.archive()
+        let text = String(decoding: data, as: UTF8.self)
+        XCTAssertFalse(text.lowercased().contains("marigold"))
+        XCTAssertFalse(text.contains(flower.id.uuidString))
+        for path in [file.path, file.path + "-wal"] where FileManager.default.fileExists(atPath: path) {
+            let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
+            XCTAssertNil(bytes.range(of: Data("Marigold".utf8)))
+        }
+        let copy = try LedgerStore(url: location())
+        let restored = try await copy.restoreArchive(data)
+        XCTAssertEqual(restored, remaining)
+        let tea = try XCTUnwrap(restored.waitingForPrice.first)
+        let paid = try await copy.answer(PriceReply(part: tea, amount: "20", format: format))
+        XCTAssertEqual(try paid.totals(on: day), [usd: 12000])
+    }
+
+    func testErasingDraftRemovesLabelAndEvidenceButKeepsSiblingCurrency() async throws {
+        let store = try LedgerStore(url: location())
+        let line = input("Saffron tea 743 EUR, Bread 2, Milk ?")
+        guard case .entries(let items) = ConversationParser.journalRoute(line, known: [])
+        else { return XCTFail("Expected a list with one currency hint") }
+        let waiting = try await store.saveJournalEntries(line, entries: items)
+        let tea = try XCTUnwrap(waiting.pending.first { $0.item == "Saffron tea" })
+        XCTAssertTrue(waiting.knownNames.contains("saffron tea"))
+        let remaining = try await store.eraseDraft(tea).snapshot
+        XCTAssertFalse(remaining.knownNames.contains("saffron tea"))
+        XCTAssertEqual(remaining.currentChatTitle, "Bread, Milk")
+        XCTAssertEqual(remaining.pending.map(\.item), ["Bread"])
+        XCTAssertEqual(remaining.waitingForPrice.map(\.item), ["Milk"])
+        let data = try await store.archive()
+        let text = String(decoding: data, as: UTF8.self)
+        XCTAssertFalse(text.lowercased().contains("saffron"))
+        XCTAssertFalse(text.contains(tea.id.uuidString))
+        let copy = try LedgerStore(url: location())
+        let restored = try await copy.restoreArchive(data)
+        XCTAssertEqual(restored, remaining)
+        let eur = try XCTUnwrap(LedgerCurrency.lookup("EUR"))
+        XCTAssertEqual(restored.messages.currencyHint(for: restored.pending), eur)
+        do {
+            _ = try await copy.confirmCurrency(usd)
+            XCTFail("Deleting a sibling cannot silently change the list currency")
+        } catch LedgerError.currency {}
+        let paid = try await copy.confirmCurrency(eur)
+        XCTAssertEqual(try paid.totals(on: day), [eur: 200])
+        do {
+            _ = try await copy.eraseDraft(XCTUnwrap(restored.pending.first))
+            XCTFail("A stale currency draft cannot delete a confirmed purchase")
+        } catch LedgerError.conflict {}
+    }
+
+    func testErasingReviewRemovesPredictionAndCannotRemoveAConfirmedPurchase() async throws {
+        let store = try LedgerStore(url: location())
+        let request = input("Just spent 4.75 on a latte.")
+        let start = try await store.send(request, suggest: true)
+        let token = try XCTUnwrap(start.messages.first?.suggestionAttempt)
+        let prediction = V13Prediction(ready: true, event: true, readyScore: 0.9664286129248263,
+            intent: "purchase", item: .init(start: 21, end: 26), paid: .init(start: 11, end: 15))
+        let proposal = try await store.finishSuggestion(request.id, attempt: token, prediction: prediction)
+        XCTAssertEqual(proposal.messages.first?.prediction, prediction)
+        let review = try XCTUnwrap(start.messages.first)
+        let erased = try await store.eraseReview(review)
+        XCTAssertTrue(erased.snapshot.messages.isEmpty)
+        XCTAssertEqual(erased.snapshot.currentChatTitle, "New chat")
+        let data = try await store.archive()
+        let archive = try JSONDecoder().decode(JournalArchive.self, from: data)
+        for name in ["chat_messages", "chat_parts", "receipts", "confirmed_labels"] {
+            XCTAssertEqual(archive.rows[name]?.count, 0)
+        }
+        let copy = try LedgerStore(url: location())
+        let restored = try await copy.restoreArchive(data)
+        XCTAssertEqual(restored, erased.snapshot)
+        let candidate = try await store.send(input("I paid 3 for coffee"))
+        let stale = try XCTUnwrap(candidate.messages.first)
+        let approved = try await store.confirmProposal(XCTUnwrap(stale.proposal))
+        do {
+            _ = try await store.eraseReview(stale)
+            XCTFail("A completed review must reject stale deletion")
+        } catch LedgerError.conflict {}
+        let reloaded = try await store.snapshot()
+        XCTAssertEqual(reloaded, approved)
+    }
+
     func testErasingOneLineRemovesHistoryAndAnswersButKeepsSiblings() async throws {
         let url = location()
         let store = try LedgerStore(url: url)

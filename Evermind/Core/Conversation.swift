@@ -11,6 +11,21 @@ struct ChatInput: Codable, Equatable, Sendable, Identifiable {
     let day: String
     let format: AmountFormat
     let currency: LedgerCurrency?
+    // An ISO hint belongs to the entire list. After deleting one item, the
+    // original text must go, but remaining drafts still need their currency.
+    private var redactedCurrencyCode: String?
+
+    var currencyHint: LedgerCurrency? {
+        if let code = redactedCurrencyCode { return LedgerCurrency.lookup(code) }
+        return ConversationParser.suggestedCurrency(self)
+    }
+
+    func redacted(preserveCurrencyHint: Bool) -> ChatInput {
+        var copy = ChatInput(id: id, text: "Original message removed", day: day,
+                             format: format, currency: currency, chatID: chatID)
+        if preserveCurrencyHint { copy.redactedCurrencyCode = currencyHint?.code }
+        return copy
+    }
 
     init(id: UUID = UUID(), text: String, day: String = PurchaseDay.key(Date()),
          format: AmountFormat = AmountFormat(), currency: LedgerCurrency? = nil,
@@ -114,7 +129,7 @@ extension Array where Element == ChatMessage {
         for message in self where message.parts.contains(where: {
             $0.operationID.map(waiting.contains) == true
         }) {
-            if let hint = ConversationParser.suggestedCurrency(message.input) { return hint }
+            if let hint = message.input.currencyHint { return hint }
         }
         return nil
     }

@@ -3,15 +3,36 @@ import SwiftUI
 struct JournalScreen: View {
     let ledger: LedgerSession
     @State private var composers = ChatComposers()
-    @State private var priceInput: ChatInput?
-    @State private var sending = false
-    @State private var savedCount = 0
     @State private var page: JournalPage = .day
     @State private var selectedDay: String?
     @State private var navigation = JournalNavigation()
     @State private var history: [JournalPage] = []
+
+    var body: some View {
+        // An individual deletion invalidates open editors and cached rows.
+        // Keep the user's unsent text and place in the same journal.
+        JournalContent(ledger: ledger, composers: $composers, page: $page,
+                       selectedDay: $selectedDay, navigation: $navigation, history: $history)
+            .id(ledger.generation)
+            .onChange(of: ledger.generation) {
+                if case .message = page { page = history.popLast() ?? .day }
+            }
+    }
+}
+
+private struct JournalContent: View {
+    let ledger: LedgerSession
+    @Binding var composers: ChatComposers
+    @Binding var page: JournalPage
+    @Binding var selectedDay: String?
+    @Binding var navigation: JournalNavigation
+    @Binding var history: [JournalPage]
+    @State private var deleting: Purchase?
+    @State private var priceInput: ChatInput?
+    @State private var sending = false
+    @State private var savedCount = 0
     @State private var receipt: JournalReceipt?
-    @State private var undoing = false
+    @State private var deletingEntries = false
     @State private var inputError: String?
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var sheet: ConversationSheet?
@@ -43,8 +64,7 @@ struct JournalScreen: View {
         .onChange(of: ledger.snapshot) { previous, current in
             if let previous, let current {
                 if previous.purchases != current.purchases || previous.waitingForPrice != current.waitingForPrice {
-                    receipt = JournalReceipt(from: previous, to: current, removal: ledger.lastRemoval)
-                    // An earlier validation hint must never hide a later Undo.
+                    receipt = JournalReceipt(from: previous, to: current)
                     if receipt != nil { inputError = nil }
                 }
                 // One confirmation per commit, even for a whole shopping list.
@@ -107,6 +127,7 @@ struct JournalScreen: View {
             .presentationBackground(Color.conversation)
             .modifier(PrivacyCover())
         }
+        .deleteExpenseConfirmation(ledger: ledger, purchase: $deleting)
         .alert("Couldn’t finish", isPresented: Binding(
             get: { notice != nil }, set: { if !$0 { notice = nil } }
         )) {
@@ -275,17 +296,17 @@ struct JournalScreen: View {
         page = .day
     }
 
-    private func undo(_ command: LedgerSession.Change) {
-        guard !ledger.isBusy, !undoing else { return }
-        undoing = true
+    private func erase(_ command: LedgerSession.JournalChange) {
+        guard !ledger.isBusy, !deletingEntries else { return }
+        deletingEntries = true
         let generation = ledger.generation
         Task {
-            defer { undoing = false }
+            defer { deletingEntries = false }
             guard ledger.generation == generation else { return }
             do {
-                try await ledger.apply(command)
-                if case .undoSave = command, voiceOver {
-                    UIAccessibility.post(notification: .announcement, argument: "Save undone.")
+                try await ledger.replaceJournal(command)
+                if voiceOver {
+                    UIAccessibility.post(notification: .announcement, argument: "Deleted.")
                 }
             } catch { notice = error.localizedDescription }
         }
@@ -293,8 +314,8 @@ struct JournalScreen: View {
 
     @ViewBuilder private var feedback: some View {
         if let receipt, !typing, !searching, sheet == nil, phase == .active, inputError == nil {
-            JournalFeedback(receipt: receipt, undo: undo)
-                .disabled(undoing || ledger.isBusy)
+            JournalFeedback(receipt: receipt, undo: erase)
+                .disabled(deletingEntries || ledger.isBusy)
                 .task(id: receipt.id) {
                     do {
                         try await Task.sleep(for: .seconds(voiceOver ? 18 : 7))
@@ -332,7 +353,7 @@ struct JournalScreen: View {
             if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
                 ScrollView {
                     PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
-                                   present: present, change: change).padding(22)
+                                   present: present, change: change, discard: { erase(.eraseReview(turn)) }).padding(22)
                 }.id(turn.id)
             } else {
                 LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
@@ -375,7 +396,14 @@ struct JournalScreen: View {
         case .example(let text): fill(text)
         case .page(let next): navigate(to: next)
         case .day(let key): selectDay(key)
-        case .remove(let purchase): change(.undo(purchase, UUID()))
+        case .remove(let purchase): deleting = purchase
+        case .deletePending(let entry):
+            switch entry {
+            case .currency(let draft): erase(.eraseDraft(draft))
+            case .missing(_, let part): erase(.eraseEntries([], pending: [part]))
+            case .review(let message): erase(.eraseReview(message))
+            case .purchase(let purchase): deleting = purchase
+            }
         case .change(let command): change(command)
         case .sheet(let destination): present(destination)
         }

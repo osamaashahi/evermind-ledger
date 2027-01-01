@@ -3,7 +3,7 @@ import SwiftUI
 /// Feedback is confined to the current journal and never replaces the input.
 struct JournalFeedback: View {
     let receipt: JournalReceipt
-    let undo: (LedgerSession.Change) -> Void
+    let undo: (LedgerSession.JournalChange) -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -17,7 +17,7 @@ struct JournalFeedback: View {
                     .font(.subheadline.weight(.semibold))
                     .frame(minWidth: 44, minHeight: 44)
                     .accessibilityIdentifier("undoLastChange")
-                    .accessibilityHint(Text(verbatim: undoHint))
+                    .accessibilityHint("Delete the entries from this save")
             }
         }
         .frame(minHeight: 44)
@@ -46,13 +46,6 @@ struct JournalFeedback: View {
             if items.count == 1, let item = items.first { return "\(item.item) · \(item.price) recorded" }
             return "\(items.count) expenses saved"
         case .updated(let item): return "Updated \(item.item) · \(item.price)"
-        case .removed(let item, _): return "Removed \(item.item) · \(item.price)"
-        case .restored(let item): return "Restored \(item.item) · \(item.price)"
         }
-    }
-
-    private var undoHint: String {
-        if case .removed = receipt.event { return "Restore this expense" }
-        return "Remove the entries from this save"
     }
 }

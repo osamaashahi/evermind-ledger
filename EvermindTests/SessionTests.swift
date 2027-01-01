@@ -42,26 +42,45 @@ final class SessionTests: XCTestCase {
     }
 
     @MainActor
-    func testRemovalTargetOnlyLivesUntilNextMutationOrLock() async throws {
+    func testOnlyFullReplacementAndLockChangeJournalIdentity() async throws {
         let file = location()
-        let session = LedgerSession { try LedgerStore(url: file) }
+        let store = try LedgerStore(url: file)
+        let session = LedgerSession { store }
         await session.load()
+        let identity = session.journalIdentity
+        let before = session.generation
         let draft = PurchaseDraft(id: UUID(), item: "Tea", amount: "50",
                                   format: AmountFormat(), paidDay: "2026-03-11")
         try await session.apply(.add(draft))
+        try await session.replaceJournal(.eraseDraft(draft))
+        XCTAssertEqual(session.journalIdentity, identity)
+        XCTAssertGreaterThan(session.generation, before)
+        XCTAssertTrue(session.snapshot?.pending.isEmpty == true)
+        try await session.apply(.send(ChatInput(text: "Sam paid 5 for dinner")))
+        let review = try XCTUnwrap(session.snapshot?.messages.first)
+        try await session.replaceJournal(.eraseReview(review))
+        XCTAssertEqual(session.journalIdentity, identity)
+        XCTAssertTrue(session.snapshot?.messages.isEmpty == true)
+        try await session.apply(.send(ChatInput(text: "Rice ?")))
+        let part = try XCTUnwrap(session.snapshot?.waitingForPrice.first)
+        try await session.replaceJournal(.eraseEntries([], pending: [part]))
+        XCTAssertEqual(session.journalIdentity, identity)
+        XCTAssertTrue(session.snapshot?.messages.isEmpty == true)
+        try await session.apply(.add(draft))
         try await session.apply(.confirm(XCTUnwrap(LedgerCurrency.lookup("EUR"))))
-        let first = try XCTUnwrap(session.snapshot?.purchases.first)
-        let removal = UUID()
-        try await session.apply(.undo(first, removal))
-        XCTAssertEqual(session.lastRemoval?.purchase, first)
-        XCTAssertEqual(session.lastRemoval?.id, removal)
-        try await session.apply(.restoreExpense(first, removalID: removal))
-        XCTAssertNil(session.lastRemoval)
-        let second = try XCTUnwrap(session.snapshot?.purchases.first)
-        try await session.apply(.undo(second, UUID()))
-        XCTAssertEqual(session.lastRemoval?.purchase, second)
+        let fresh = try XCTUnwrap(session.snapshot?.purchases.first)
+        let saved = try await store.archive()
+        try await session.replaceJournal(.erasePurchase(fresh))
+        XCTAssertEqual(session.journalIdentity, identity)
+        XCTAssertTrue(session.snapshot?.purchases.isEmpty == true)
+        XCTAssertTrue(session.snapshot?.editHistory.isEmpty == true)
+        try await session.replaceJournal(.erase)
+        XCTAssertEqual(session.journalIdentity, identity + 1)
+        try await session.replaceJournal(.restore(saved))
+        XCTAssertEqual(session.journalIdentity, identity + 2)
+        XCTAssertEqual(session.snapshot?.purchases, [fresh])
         session.lock()
-        XCTAssertNil(session.lastRemoval)
+        XCTAssertEqual(session.journalIdentity, identity + 3)
     }
 
     @MainActor

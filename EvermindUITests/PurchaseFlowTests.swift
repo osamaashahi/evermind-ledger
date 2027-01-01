@@ -95,8 +95,7 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["currencySuggestion"])
         checkTotal("USD 5.00")
         tap(app.buttons["dayPurchase-Tea"])
-        tap(app.buttons["entryMore"])
-        tap(app.buttons.matching(NSPredicate(format: "identifier == 'eraseExpense' OR label BEGINSWITH 'Erase permanently'")).firstMatch)
+        tap(app.buttons["deleteExpense"])
         tap(app.alerts.buttons["Cancel"])
         tap(app.buttons["Close"])
         checkTotal("USD 5.00")
@@ -110,9 +109,8 @@ final class PurchaseFlowTests: XCTestCase {
         launch()
         checkTotal("USD 5.00")
         tap(app.buttons["dayPurchase-Tea"])
-        tap(app.buttons["entryMore"])
-        tap(app.buttons.matching(NSPredicate(format: "identifier == 'eraseExpense' OR label BEGINSWITH 'Erase permanently'")).firstMatch)
-        tap(app.alerts.buttons["Erase permanently"])
+        tap(app.buttons["deleteExpense"])
+        tap(app.alerts.buttons["Delete"])
         checkTotal("USD 0.00")
         app.terminate()
         launch()
@@ -144,9 +142,8 @@ final class PurchaseFlowTests: XCTestCase {
         replaceAmount("3")
         checkTotal("USD 7.00")
         tap(app.buttons["dayPurchase-Tea"])
-        tap(app.buttons["undoExpense"])
-        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Remove expense", "undoExpense")
-        tap(app.buttons.matching(confirm).firstMatch)
+        tap(app.buttons["deleteExpense"])
+        tap(app.alerts.buttons["Delete"])
         checkTotal("USD 4.00")
 
         app.terminate()
@@ -269,7 +266,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
     }
 
-    func testMixedSaveUndoAndRemovalRecovery() {
+    func testMixedSaveUndoAndPermanentDeletion() {
         start()
         post("Tea 25")
         tap(app.buttons["currencySuggestion"])
@@ -284,25 +281,26 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["dayPurchase-Bread"].exists)
         let tea = app.buttons["dayPurchase-Tea"]
         tea.press(forDuration: 1.2)
-        tap(app.buttons.matching(NSPredicate(format: "identifier == 'removeExpense' OR label == 'Remove expense'")).firstMatch)
-        checkTotal("USD 0.00")
-        tap(app.buttons["undoLastChange"])
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'deleteExpense' OR label == 'Delete expense'")).firstMatch)
+        tap(app.alerts.buttons["Cancel"])
         checkTotal("USD 25.00")
+        let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        tap(field)
+        field.typeText("Coffee 7")
+        app.buttons["daybookMenu"].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        tea.swipeLeft()
+        let delete = app.buttons["swipeDeleteExpense"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 8))
+        checkTotal("USD 25.00")
+        tap(delete)
+        tap(app.alerts.buttons["Delete"])
+        checkTotal("USD 0.00")
+        XCTAssertFalse(app.buttons["undoLastChange"].exists)
+        checkField(field, value: "Coffee 7")
         app.terminate()
         launch()
-        checkTotal("USD 25.00")
-        post("5")
-        tap(app.descendants(matching: .any).matching(identifier: "composerError").firstMatch)
-        let restored = app.buttons["dayPurchase-Tea"]
-        XCTAssertTrue(restored.waitForExistence(timeout: 8))
-        restored.swipeLeft()
-        let remove = app.buttons["swipeRemoveExpense"]
-        XCTAssertTrue(remove.waitForExistence(timeout: 8))
-        checkTotal("USD 25.00")
-        tap(remove)
         checkTotal("USD 0.00")
-        tap(app.buttons["undoLastChange"])
-        checkTotal("USD 25.00")
+        XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
     }
 
     func testSearchExpensesAndCompleteTwoPrices() {
@@ -405,8 +403,8 @@ final class PurchaseFlowTests: XCTestCase {
         let pending = app.buttons["price-Rice"]
         XCTAssertTrue(pending.waitForExistence(timeout: 25))
         pending.press(forDuration: 1.2)
-        tap(app.buttons["Discard pending entry"])
-        tap(app.buttons["Discard entry"])
+        tap(app.buttons["Delete pending entry"])
+        tap(app.buttons["Delete"])
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: pending)
         XCTAssertEqual(XCTWaiter.wait(for: [gone], timeout: 15), .completed)
         checkTotal("USD 180.00")
@@ -507,9 +505,8 @@ final class PurchaseFlowTests: XCTestCase {
         replaceAmount("8")
         checkTotal("USD 11.00")
         tap(app.buttons["dayPurchase-bread"])
-        tap(app.buttons["undoExpense"])
-        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Remove expense", "undoExpense")
-        tap(app.buttons.matching(confirm).firstMatch)
+        tap(app.buttons["deleteExpense"])
+        tap(app.alerts.buttons["Delete"])
         checkTotal("USD 8.00")
         XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
         XCTAssertFalse(app.buttons["dayPurchase-bread"].exists)

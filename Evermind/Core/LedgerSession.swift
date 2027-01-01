@@ -10,13 +10,13 @@ final class LedgerSession {
         didSet { version += 1 }
     }
     private(set) var version = 0
-    // A transient undo target for a removal from the journal or a nested editor.
-    private(set) var lastRemoval: (purchase: Purchase, id: UUID)?
     private(set) var isBusy = false
     private(set) var unavailable: String?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
     private var store: LedgerStore?
     private(set) var generation = 0
+    /// Only whole-journal replacement or locking invalidates unrelated drafts.
+    private(set) var journalIdentity = 0
     @ObservationIgnored private let evaluationInterpreter: (any ExpenseInterpreter)?
     @ObservationIgnored private let suggestionModel: (any SuggestionModel)?
     @ObservationIgnored private let timeout: Duration
@@ -59,7 +59,6 @@ final class LedgerSession {
 
     private func invalidateJournal() {
         generation += 1
-        lastRemoval = nil
         isBusy = false
         for tasks in attempts.values { tasks.forEach { $0.cancel() } }
         attempts.removeAll()
@@ -67,6 +66,7 @@ final class LedgerSession {
     }
 
     func lock() {
+        journalIdentity += 1
         invalidateJournal()
         snapshot = nil
         unavailable = "Unlock your iPhone to open your ledger."
@@ -85,7 +85,6 @@ final class LedgerSession {
         case price(PriceReply)
         case confirmProposal(ExpenseProposal)
         case review(UUID, [ReviewedExpense])
-        case discardCard(ChatPart)
         case discardChat(UUID)
         case retryChat(UUID)
         case finishChat(UUID, UUID, [ChatEntry]?)
@@ -94,11 +93,7 @@ final class LedgerSession {
         case addUnpriced(ChatInput, item: String, quantity: String?)
         case confirm(LedgerCurrency, prices: [UUID: String] = [:], overriding: LedgerCurrency? = nil)
         case setDefault(LedgerCurrency)
-        case discard(UUID)
         case edit(PurchaseDraft, Purchase)
-        case undo(Purchase, UUID)
-        case undoSave([Purchase], pending: [ChatPart] = [])
-        case restoreExpense(Purchase, removalID: UUID)
     }
 
     func apply(_ change: Change) async throws {
@@ -130,7 +125,6 @@ final class LedgerSession {
         case .price(let reply): next = try await store.answer(reply)
         case .confirmProposal(let proposal): next = try await store.confirmProposal(proposal)
         case .review(let id, let items): next = try await store.review(id, items: items)
-        case .discardCard(let part): next = try await store.discardCard(part)
         case .discardChat(let id): next = try await store.discardMessage(id)
         case .retryChat(let id):
             guard evaluationInterpreter != nil else { throw LedgerError.conflict }
@@ -146,22 +140,9 @@ final class LedgerSession {
         case .confirm(let currency, let prices, let hint):
             next = try await store.confirmCurrency(currency, prices: prices, overriding: hint)
         case .setDefault(let currency): next = try await store.setDefaultCurrency(currency)
-        case .discard(let id): next = try await store.discardPending(id: id)
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
-        case .undo(let purchase, let id): next = try await store.undo(purchase, operationID: id)
-        case .undoSave(let purchases, let pending):
-            next = try await store.undoSave(purchases, pending: pending)
-        case .restoreExpense(let purchase, let removalID):
-            next = try await store.restoreExpense(purchase, removalID: removalID)
         }
         guard generation == token else { throw LedgerError.unavailable }
-        if case .undo(let purchase, let id) = change,
-           snapshot?.purchases.contains(purchase) == true,
-           !next.purchases.contains(where: { $0.id == purchase.id }) {
-            lastRemoval = (purchase, id)
-        } else {
-            lastRemoval = nil
-        }
         snapshot = next
         backgroundFailure = nil
         reconcileAttempts(next)
@@ -231,6 +212,9 @@ final class LedgerSession {
         case restore(Data)
         case erase
         case erasePurchase(Purchase)
+        case eraseEntries([Purchase], pending: [ChatPart] = [])
+        case eraseDraft(PurchaseDraft)
+        case eraseReview(ChatMessage)
     }
 
     func replaceJournal(_ change: JournalChange) async throws {
@@ -242,9 +226,17 @@ final class LedgerSession {
         switch change {
         case .restore(let data): result = (try await store.restoreArchive(data), true)
         case .erasePurchase(let purchase): result = try await store.erasePurchase(purchase)
+        case .eraseEntries(let purchases, let pending):
+            result = try await store.eraseEntries(purchases, pending: pending)
+        case .eraseDraft(let draft): result = try await store.eraseDraft(draft)
+        case .eraseReview(let message): result = try await store.eraseReview(message)
         case .erase: result = try await store.eraseJournal()
         }
         guard generation == token else { throw LedgerError.unavailable }
+        switch change {
+        case .erase, .restore: journalIdentity += 1
+        case .erasePurchase, .eraseEntries, .eraseDraft, .eraseReview: break
+        }
         invalidateJournal()
         snapshot = result.snapshot
         if !result.cleaned { backgroundFailure = JournalFileError.checkpoint.localizedDescription }

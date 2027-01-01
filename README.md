@@ -12,7 +12,7 @@ Use fictional expenses for this QA build. If you may return to an older version,
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. Select your development team under Signing & Capabilities for a physical device.
 2. Choose **Product → Run**. In the Daybook input bar, enter “Bought milk for 220 and bread for 150”. Check the amounts before tapping the currency action. Confirm the currency. Expect **370**.
-3. Tap milk, change the amount to 200 and save. Tap **Ask** and choose today’s spending. Expect **350**. Close the result, open bread and choose **Remove expense**. Ask for today's spending again. Expect **200**.
+3. Tap milk, change the amount to 200 and save. Tap **Ask** and choose today’s spending. Expect **350**. Close the result, open bread and choose **Delete expense** and confirm. This also erases the expense’s history. Ask for today's spending again. Expect **200**.
 4. Type “Tea 150, Coffee ?”. Only tea counts until you fill in the pending price. Try “Just spent 4.75 on a latte.” with a decimal point and a currency that allows cents. A V13 suggestion remains editable. “Sam paid 60 for dinner” must stay out of spending.
 5. Run **Product → Test** and the [Daybook walkthrough](Docs/Daybook.md). A Simulator cannot verify locked-file protection. Complete the physical device checks before using real data.
 

@@ -7,8 +7,6 @@ struct JournalReceipt: Identifiable {
         case saved([Purchase], [ChatPart])
         case confirmed([Purchase])
         case updated(Purchase)
-        case removed(Purchase, UUID)
-        case restored(Purchase)
     }
 
     let id = UUID()
@@ -18,25 +16,18 @@ struct JournalReceipt: Identifiable {
         switch event {
         case .saved(let purchases, let pending): return Set(purchases.map(\.id) + pending.map(\.id))
         case .confirmed(let items): return Set(items.map(\.id))
-        case .updated(let item), .restored(let item): return [item.id]
-        case .removed: return []
+        case .updated(let item): return [item.id]
         }
     }
 
-    var undo: LedgerSession.Change? {
+    var undo: LedgerSession.JournalChange? {
         switch event {
-        case .saved(let purchases, let pending): return .undoSave(purchases, pending: pending)
-        case .removed(let item, let operation): return .restoreExpense(item, removalID: operation)
-        case .updated, .confirmed, .restored: return nil
+        case .saved(let purchases, let pending): return .eraseEntries(purchases, pending: pending)
+        case .updated, .confirmed: return nil
         }
     }
 
-    init?(from before: LedgerSnapshot, to after: LedgerSnapshot, removal: (purchase: Purchase, id: UUID)?) {
-        if let removal, before.purchases.contains(removal.purchase),
-           !after.purchases.contains(where: { $0.id == removal.purchase.id }) {
-            event = .removed(removal.purchase, removal.id)
-            return
-        }
+    init?(from before: LedgerSnapshot, to after: LedgerSnapshot) {
         let prior = Dictionary(uniqueKeysWithValues: before.purchases.map { ($0.id, $0.revision) })
         let added = after.purchases.filter { prior[$0.id] == nil }
         let waiting = Set(before.waitingForPrice.map(\.id))
@@ -44,8 +35,6 @@ struct JournalReceipt: Identifiable {
         if added.isEmpty && pending.isEmpty {
             guard let changed = after.purchases.first(where: { prior[$0.id] != $0.revision }) else { return nil }
             event = .updated(changed)
-        } else if let item = added.first, after.editHistory[item.id]?.isEmpty == false {
-            event = .restored(item)
         } else if let item = added.first, added.count == 1, after.messages.contains(where: {
             $0.parts.contains { $0.operationID == item.id && ($0.replyText != nil || waiting.contains($0.id)) }
         }) {

@@ -77,7 +77,7 @@ final class ConversationDraftTests: XCTestCase {
             XCTAssertEqual(source.first?.originalText, original.text)
         }
         let bread = try XCTUnwrap(saved.purchases.first { $0.item == "bread" })
-        try await session.apply(.undo(bread, UUID()))
+        try await session.replaceJournal(.erasePurchase(bread))
         session.lock()
         await session.load()
         XCTAssertEqual(try session.snapshot?.totals(on: day), [usd: 22_000])

@@ -183,7 +183,7 @@ struct AboutSheet: View {
                             .accessibilityHint("Choose the currency for future expenses.")
                             .accessibilityIdentifier("changeCurrency")
                         if !snapshot.pending.isEmpty {
-                            Text("Save or discard pending expenses before changing the currency.")
+                            Text("Save or delete pending expenses before changing the currency.")
                                 .font(.footnote)
                                 .foregroundStyle(Color.journalPending)
                         }
@@ -199,7 +199,7 @@ struct AboutSheet: View {
                 .ledgerRows()
                 Section {
                     Text("Use sample expenses while we verify recovery. This ledger is excluded from device backups.")
-                    Text("Removing an expense keeps its history. Tap Undo right after removal to restore it.")
+                    Text("Deleting an expense also deletes its edits and linked records.")
                 } header: {
                     Text("Test build").ledgerSectionLabel()
                 }

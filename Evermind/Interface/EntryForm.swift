@@ -105,6 +105,10 @@ extension View {
             .listRowSeparatorTint(Color.journalRule)
     }
 
+    func deleteExpenseConfirmation(ledger: LedgerSession, purchase: Binding<Purchase?>) -> some View {
+        modifier(DeleteExpenseConfirmation(ledger: ledger, purchase: purchase))
+    }
+
     func ledgerList(_ title: String) -> some View {
         scrollContentBackground(.hidden)
             .background(Color.conversation)
@@ -121,6 +125,43 @@ extension View {
                         .accessibilityAddTraits(.isHeader)
                 }
             }
+    }
+}
+
+private struct DeleteExpenseConfirmation: ViewModifier {
+    let ledger: LedgerSession
+    @Binding var purchase: Purchase?
+    @State private var deleting = false
+    @State private var failure: String?
+
+    func body(content: Content) -> some View {
+        content
+            .disabled(deleting)
+            .alert("Delete expense?", isPresented: Binding(
+                get: { purchase != nil }, set: { if !$0 { purchase = nil } }
+            ), presenting: purchase) { item in
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive) { delete(item) }
+                    .accessibilityIdentifier("confirmDeleteExpense")
+                    .disabled(ledger.isBusy || deleting)
+            } message: { item in
+                Text(verbatim: "\(item.item) · \(item.price)\nThe original text and history will also be deleted. This can’t be undone.")
+            }
+            .alert("Couldn’t delete expense", isPresented: Binding(
+                get: { failure != nil }, set: { if !$0 { failure = nil } }
+            )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
+    }
+
+    private func delete(_ item: Purchase) {
+        guard !deleting else { return }
+        deleting = true
+        let session = ledger.generation
+        Task {
+            defer { deleting = false }
+            guard session == ledger.generation else { return }
+            do { try await ledger.replaceJournal(.erasePurchase(item)) }
+            catch { failure = error.localizedDescription }
+        }
     }
 }
 
@@ -145,8 +186,7 @@ struct DaybookExpenseSheet: View {
     @State private var failure: String?
     @State private var datePicker = false
     @State private var route: Route?
-    @State private var undo = false
-    @State private var erasing = false
+    @State private var deleting: Purchase?
     @FocusState private var focus: EntryField?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var size
@@ -206,7 +246,7 @@ struct DaybookExpenseSheet: View {
         }
         .foregroundStyle(Color.daybookInk)
         .disabled(ledger.isBusy || saving)
-        .interactiveDismissDisabled(saving)
+        .interactiveDismissDisabled(saving || ledger.isBusy)
         .presentationCornerRadius(25)
         .presentationBackground(Color.conversation)
         .presentationDetents(purchase == nil && !size.isAccessibilitySize ? [.height(424), .large] : [.large])
@@ -214,24 +254,7 @@ struct DaybookExpenseSheet: View {
         .alert("Couldn’t save", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
-        .confirmationDialog("Remove this expense?", isPresented: $undo, titleVisibility: .visible) {
-            Button("Remove expense", role: .destructive) { commit(removing: true) }
-        } message: { Text("This removes the expense from spending and keeps its history.") }
-        .alert("Permanently erase this expense?", isPresented: $erasing, presenting: purchase) { item in
-            Button("Cancel", role: .cancel) {}
-            Button("Erase permanently", role: .destructive) {
-                saving = true
-                let session = ledger.generation
-                Task {
-                    defer { saving = false }
-                    guard session == ledger.generation else { return }
-                    do { try await ledger.replaceJournal(.erasePurchase(item)) }
-                    catch { failure = error.localizedDescription }
-                }
-            }
-        } message: { item in
-            Text("Erase \(item.item) · \(item.price), all its edits, its original text and any linked records. Other items on the same entry stay in your journal. Unsent drafts will clear. Exported files are unaffected.")
-        }
+        .deleteExpenseConfirmation(ledger: ledger, purchase: $deleting)
         .sheet(item: $route, onDismiss: {
             if let purchase, ledger.snapshot?.purchases.contains(purchase) != true { dismiss() }
             if savingCurrency { dismiss() }
@@ -345,52 +368,42 @@ struct DaybookExpenseSheet: View {
             .disabled(!unchanged)
         }
         Divider().overlay(Color.journalRule)
-        HStack {
-            Menu {
-                Button("View original entry and edits") { focus = nil; route = .source }
-                    .accessibilityIdentifier("entrySource")
-                Button("Erase permanently…", role: .destructive) { focus = nil; erasing = true }
-                    .accessibilityIdentifier("eraseExpense")
-            } label: {
-                Text("More").frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityIdentifier("entryMore")
-            Spacer()
-            Button("Remove expense", role: .destructive) { focus = nil; undo = true }
-                .frame(minHeight: 44).accessibilityIdentifier("undoExpense")
+        let actions = size.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 16))
+        actions {
+            Button("Entry history") { focus = nil; route = .source }
+                .frame(minHeight: 44).accessibilityIdentifier("entrySource")
+            if !size.isAccessibilitySize { Spacer() }
+            Button("Delete expense", role: .destructive) { focus = nil; deleting = old }
+                .frame(minHeight: 44).accessibilityIdentifier("deleteExpense")
         }
         .font(.subheadline.weight(.medium))
     }
 
-    private func commit() { commit(removing: false) }
-
-    private func commit(removing: Bool) {
+    private func commit() {
         guard !saving, !ledger.isBusy, let current = ledger.snapshot else { return }
         focus = nil
         saving = true
         Task {
             defer { saving = false }
             do {
-                if removing, let purchase {
-                    try await ledger.apply(.undo(purchase, UUID()))
+                let draft = try input.draft()
+                if let purchase {
+                    try await ledger.apply(.edit(draft, purchase))
+                } else if pending {
+                    let text = [draft.quantity, draft.item, "?"].compactMap { $0 }.joined(separator: " ")
+                    let message = ChatInput(id: draft.id, text: text, day: draft.paidDay, format: draft.format,
+                                            currency: current.currency, chatID: current.activeChatID)
+                    try await ledger.apply(.addUnpriced(message, item: draft.item, quantity: draft.quantity))
                 } else {
-                    let draft = try input.draft()
-                    if let purchase {
-                        try await ledger.apply(.edit(draft, purchase))
-                    } else if pending {
-                        let text = [draft.quantity, draft.item, "?"].compactMap { $0 }.joined(separator: " ")
-                        let message = ChatInput(id: draft.id, text: text, day: draft.paidDay, format: draft.format,
-                                                currency: current.currency, chatID: current.activeChatID)
-                        try await ledger.apply(.addUnpriced(message, item: draft.item, quantity: draft.quantity))
-                    } else {
-                        try draft.validate()
-                        if let currency = current.currency { _ = try draft.minorUnits(in: currency) }
-                        try await ledger.apply(.add(draft))
-                        if ledger.snapshot?.currency == nil {
-                            savingCurrency = true
-                            route = .currency
-                            return
-                        }
+                    try draft.validate()
+                    if let currency = current.currency { _ = try draft.minorUnits(in: currency) }
+                    try await ledger.apply(.add(draft))
+                    if ledger.snapshot?.currency == nil {
+                        savingCurrency = true
+                        route = .currency
+                        return
                     }
                 }
                 dismiss()

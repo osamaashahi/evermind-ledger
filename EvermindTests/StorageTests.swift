@@ -135,7 +135,7 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(try db.integer("SELECT count(*) FROM active_purchases"), 0)
     }
 
-    func testUndoSaveIsAtomicAcrossMixedRowsAndRejectsStalePriceCards() async throws {
+    func testDeleteMixedSaveRemovesAllEvidenceAndRejectsStaleRows() async throws {
         let store = try LedgerStore(url: temporaryStore())
         _ = try await store.submit(draft("Tea", "1"))
         let before = try await store.confirmCurrency(usd)
@@ -146,33 +146,40 @@ final class StorageTests: XCTestCase {
         let first = try await store.saveJournalEntries(input, entries: parsed)
         let added = first.purchases.filter { !before.purchases.contains($0) }
         XCTAssertEqual(added.count, 2)
-        let undone = try await store.undoSave(added, pending: first.waitingForPrice)
-        XCTAssertEqual(undone.purchases, before.purchases)
-        XCTAssertTrue(undone.waitingForPrice.isEmpty)
-        let replay = try await store.saveJournalEntries(input, entries: parsed)
-        XCTAssertEqual(undone, replay)
+        let (undone, cleaned) = try await store.eraseEntries(added, pending: first.waitingForPrice)
+        XCTAssertTrue(cleaned)
+        XCTAssertEqual(undone, before)
+        let exported = try await store.archive()
+        let body = String(decoding: exported, as: UTF8.self)
+        XCTAssertFalse(body.contains(input.id.uuidString))
+        XCTAssertFalse(body.contains("Milk"))
+        XCTAssertFalse(body.contains("Coffee"))
+        let copy = try LedgerStore(url: temporaryStore())
+        let restored = try await copy.restoreArchive(exported)
+        XCTAssertEqual(restored, before)
 
         let next = try await store.send(ChatInput(text: "Bread 2, Rice ?", currency: usd))
         let bread = try XCTUnwrap(next.purchases.first { $0.item == "Bread" })
         let rice = try XCTUnwrap(next.waitingForPrice.first)
         let priced = try await store.answer(PriceReply(part: rice, amount: "4"))
         do {
-            _ = try await store.undoSave([bread], pending: [rice])
-            XCTFail("An already priced row must block undo of all siblings")
+            _ = try await store.eraseEntries([bread], pending: [rice])
+            XCTFail("An already priced row must block deletion of all siblings")
         } catch LedgerError.conflict {}
         let unchanged = try await store.snapshot()
         XCTAssertEqual(unchanged, priced)
         let corrected = try await store.edit(draft("Bread", "5"), replacing: bread)
         do {
-            _ = try await store.undoSave([XCTUnwrap(before.purchases.first), bread])
+            _ = try await store.eraseEntries([XCTUnwrap(before.purchases.first), bread])
             XCTFail("An edited purchase must block the entire reversal")
         } catch LedgerError.conflict {}
         let stillCorrected = try await store.snapshot()
         XCTAssertEqual(stillCorrected, corrected)
     }
 
-    func testRestoringExactRemovalPreservesHistoryCurrencyCheckpointsBackupAndErasure() async throws {
-        let store = try LedgerStore(url: temporaryStore())
+    func testLegacyV7RestoredPurchasesRemainReadableAndFullyErasable() async throws {
+        let file = temporaryStore()
+        let store = try LedgerStore(url: file)
         _ = try await store.submit(draft("Tea", "3"))
         let initial = try await store.confirmCurrency(usd)
         let original = try XCTUnwrap(initial.purchases.first)
@@ -188,13 +195,30 @@ final class StorageTests: XCTestCase {
         let empty = try await store.spending(scope)
         let question = ChatInput(text: "How much did I spend today?", currency: yen)
         _ = try await store.send(question)
-        for (purchase, id) in [(original, removal), (latest, UUID())] {
-            do {
-                _ = try await store.restoreExpense(purchase, removalID: id)
-                XCTFail("A stale purchase or unrelated removal ID must fail")
-            } catch LedgerError.conflict {}
+        await store.close()
+        // Reproduce the v7 restoration layout without retaining a production
+        // path to resurrect a removed purchase.
+        let fixture = try SQLiteDatabase.open(at: file)
+        let successor = UUID()
+        try fixture.transaction {
+            try fixture.execute("""
+                INSERT INTO receipts
+                SELECT ?, 'edit', 3, json_set(draft, '$.id', ?), 1, 'UTC', 'en_US'
+                FROM receipts WHERE operation_id=?
+                """, [.id(successor), .id(successor), .id(revised.id)])
+            try fixture.execute("""
+                INSERT INTO revisions
+                SELECT 4, ?, payment_id, 3, 1, paid_day, code, scale, total_minor, line_id
+                FROM revisions WHERE seq=2
+                """, [.id(successor)])
+            try fixture.execute("""
+                INSERT INTO lines SELECT 4, line_id, raw_label, item_key, amount_minor, quantity_decimal,
+                    unit, quoted_minor, price_basis FROM lines WHERE revision=2
+                """, [])
         }
-        let restored = try await store.restoreExpense(latest, removalID: removal)
+        fixture.close()
+        let reopened = try LedgerStore(url: file)
+        let restored = try await reopened.snapshot()
         XCTAssertEqual(restored.currency, yen)
         XCTAssertEqual(restored.recordedMS, edited.recordedMS)
         XCTAssertEqual(restored.purchases.count, 1)
@@ -204,16 +228,11 @@ final class StorageTests: XCTestCase {
         XCTAssertGreaterThan(current.revision, latest.revision)
         XCTAssertEqual(current.quantity, revised.quantity)
         XCTAssertEqual(try restored.totals(on: original.paidDay), [usd: 425])
-        let prior = try await store.spending(scope, through: empty.checkpoint)
+        let prior = try await reopened.spending(scope, through: empty.checkpoint)
         XCTAssertTrue(prior.purchases.isEmpty)
-        let history = try await store.source(for: current)
+        let history = try await reopened.source(for: current)
         XCTAssertEqual(history.map(\.purchase), [current, latest, original])
-        do {
-            _ = try await store.restoreExpense(latest, removalID: removal)
-            XCTFail("A restored void must not be applied twice")
-        } catch LedgerError.conflict {}
-
-        let data = try await store.archive()
+        let data = try await reopened.archive()
         let copy = try LedgerStore(url: temporaryStore())
         // The search key is absent from the source draft. A restoration must
         // preserve it too, or a payment might disappear from filtered totals.
