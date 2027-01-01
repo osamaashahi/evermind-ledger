@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum JournalPage: Hashable {
     case day, all, pending, message(UUID)
@@ -6,6 +7,21 @@ enum JournalPage: Hashable {
 
 enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
+    case remove(Purchase)
+}
+
+/// Keep the last visible entry on each screen while visiting another one.
+/// Search has its own position so clearing it restores the full timeline.
+struct JournalNavigation {
+    fileprivate var positions: [JournalPage: String] = [:]
+    fileprivate var day: String?
+    fileprivate var search = ""
+    fileprivate var matchPosition: String?
+
+    func pastSummary(on selected: String) -> Bool {
+        guard day == selected, let position = positions[.day] else { return false }
+        return position != "summary"
+    }
 }
 
 struct LedgerScreen: View {
@@ -14,46 +30,60 @@ struct LedgerScreen: View {
     let today: String
     let selected: String
     let canSuggest: Bool
+    let focus: FocusState<Bool>.Binding
+    let searchFocus: FocusState<Bool>.Binding
+    let highlighted: Set<UUID>
+    @Binding var navigation: JournalNavigation
     let perform: (JournalAction) -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var searching: Bool {
+        get { searchFocus.wrappedValue }
+        nonmutating set { searchFocus.wrappedValue = newValue }
+    }
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 57
     @State private var book: Daybook?
+    @State private var searchResults: Daybook.Search?
+    @State private var revealed: UUID?
     @State private var removal: Daybook.Entry?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
         let index = book ?? Daybook(snapshot)
-        let day = index.day(selected)
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-                if page == .day {
-                    summary(day)
-                    strip(index)
-                    sectionHeading(day)
-                    if day.entries.isEmpty { emptyDay }
-                    else { rows(day, totals: day.totals) }
-                    if day.pending == 0 && snapshot.pendingCount > 0 {
-                        Button("Unfinished entries · \(snapshot.pendingCount)") { perform(.page(.pending)) }
-                            .font(.subheadline).frame(minHeight: 44)
-                    }
-                } else {
-                    let groups = page == .pending ? index.unfinished : index.days
+        let matches = page == .all && book == nil ? index.search(navigation.search) : searchResults
+        VStack(spacing: 0) {
+            if page == .all {
+                VStack(spacing: 6) {
                     timelineHeading
-                    if groups.isEmpty {
-                        Text(page == .pending ? "All caught up." : "Your expenses will appear here.")
-                            .foregroundStyle(Color.journalBody).padding(.vertical, 24)
+                    searchField
+                }
+                .padding(.horizontal, 22).padding(.bottom, 6)
+                .overlay { if focus.wrappedValue { dismissKeyboard } }
+            }
+            GeometryReader { space in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        if page == .day {
+                            dayContent(index)
+                        } else {
+                            timeline(index, matches: matches)
+                        }
                     }
-                    ForEach(groups) { group in
-                        dateHeading(group)
-                        rows(group, totals: group.totals)
+                    .scrollTargetLayout()
+                    .padding(.horizontal, 22).padding(.bottom, 16)
+                    .frame(maxWidth: .infinity, minHeight: space.size.height, alignment: .topLeading)
+                    // Intercept the first tap, including on empty days, but keep
+                    // the gesture inside the scroll view for keyboard dragging.
+                    .overlay {
+                        if focus.wrappedValue || searching { dismissKeyboard }
                     }
                 }
+                .scrollPosition(id: scrollPosition(filtered: matches != nil), anchor: .top)
+                .scrollDismissesKeyboard(.interactively)
             }
-            .padding(.horizontal, 22).padding(.bottom, 16)
-            .foregroundStyle(Color.daybookInk)
         }
-        .scrollDismissesKeyboard(.interactively)
+        .foregroundStyle(Color.daybookInk)
         .confirmationDialog("Discard this pending entry?", isPresented: Binding(
             get: { removal != nil }, set: { if !$0 { removal = nil } }
         ), titleVisibility: .visible, presenting: removal) { entry in
@@ -61,7 +91,80 @@ struct LedgerScreen: View {
         } message: { entry in
             Text(verbatim: entry.item + " will leave Pending. Your spending will stay the same.")
         }
-        .onChange(of: snapshot, initial: true) { _, new in book = Daybook(new) }
+        .onChange(of: snapshot, initial: true) { _, new in
+            let latest = Daybook(new)
+            book = latest
+            searchResults = page == .all ? latest.search(navigation.search) : nil
+            revealed = nil
+        }
+        .onChange(of: selected) { revealed = nil }
+        .onChange(of: focus.wrappedValue) { revealed = nil }
+        .onChange(of: searching) { revealed = nil }
+    }
+
+    private var dismissKeyboard: some View {
+        Color.clear.contentShape(Rectangle())
+            .onTapGesture {
+                focus.wrappedValue = false
+                searching = false
+            }
+            .accessibilityHidden(true)
+    }
+
+    private func scrollPosition(filtered: Bool) -> Binding<String?> {
+        Binding(get: {
+            if filtered { return navigation.matchPosition }
+            if page == .day && navigation.day != selected { return "summary" }
+            return navigation.positions[page]
+        }, set: { position in
+            guard let position else { return }
+            if filtered {
+                if navigation.matchPosition != position { navigation.matchPosition = position }
+            } else {
+                if page == .day && navigation.day != selected { navigation.day = selected }
+                if navigation.positions[page] != position { navigation.positions[page] = position }
+            }
+        })
+    }
+
+    @ViewBuilder private func dayContent(_ index: Daybook) -> some View {
+        let day = index.day(selected)
+        VStack(spacing: 0) {
+            summary(day)
+            strip(index)
+        }
+        .contentShape(Rectangle())
+        .modifier(JournalSwipe { delta in
+            guard !focus.wrappedValue,
+                  let next = PurchaseDay.offset(selected, by: delta < 0 ? 1 : -1),
+                  next <= today else { return }
+            perform(.day(next))
+        })
+        .id("summary")
+        sectionHeading(day).id("dayHeading")
+        if day.entries.isEmpty { emptyDay.id("empty") }
+        else { rows(day, totals: day.totals) }
+        if day.pending == 0 && snapshot.pendingCount > 0 {
+            Button("Pending · \(snapshot.pendingCount)") { perform(.page(.pending)) }
+                .font(.subheadline).frame(minHeight: 44)
+                .id("pending")
+        }
+    }
+
+    @ViewBuilder private func timeline(_ index: Daybook, matches: Daybook.Search?) -> some View {
+        let groups = page == .pending ? index.unfinished : matches?.days ?? index.days
+        if page == .pending { timelineHeading.id("pendingHeading") }
+        if let matches {
+            searchSummary(matches).id("matches")
+        } else if groups.isEmpty {
+            Text(page == .pending ? "All caught up." : "Your expenses will appear here.")
+                .foregroundStyle(Color.journalBody).padding(.vertical, 24)
+                .id("empty")
+        }
+        ForEach(groups) { group in
+            dateHeading(group).id(group.id)
+            rows(group, totals: group.totals)
+        }
     }
 
     private func summary(_ day: Daybook.Day) -> some View {
@@ -151,6 +254,8 @@ struct LedgerScreen: View {
                 .tracking(-1.7)
                 .shadow(color: .conversation, radius: 3)
                 .minimumScaleFactor(0.25).lineLimit(1)
+                .contentTransition(reduceMotion ? .identity : .numericText())
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: amount)
                 .accessibilityIdentifier("todayAmount")
             if let currency {
                 Text(currency.code).font(.journalMeta(.subheadline)).foregroundStyle(Color.journalBody)
@@ -211,7 +316,7 @@ struct LedgerScreen: View {
                 else { perform(.day(today)) }
             } label: {
                 HStack(spacing: 5) {
-                    Text(day.id == today ? "All entries" : "Today")
+                    Text(day.id == today ? "All expenses" : "Today")
                     Image(systemName: "chevron.right").font(.caption2)
                 }.font(.footnote.weight(.medium)).frame(minHeight: 44)
             }
@@ -223,15 +328,74 @@ struct LedgerScreen: View {
 
     private var timelineHeading: some View {
         HStack {
-            Text(page == .pending ? "Pending" : "All entries").font(.journal(.title))
+            Text(page == .pending ? "Pending" : "All expenses").font(.journal(.title))
             Spacer()
-            if page == .all {
-                Button("Filter") { perform(.sheet(.allSpending)) }
+            if searching {
+                Button("Done") { searching = false }
+                    .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+                    .foregroundStyle(Color.accentColor)
+            } else if page == .all && ItemName.key(navigation.search).isEmpty {
+                Button("Spending") { perform(.sheet(.allSpending)) }
                     .font(.subheadline.weight(.medium)).frame(minHeight: 44)
                     .foregroundStyle(Color.accentColor)
                     .accessibilityIdentifier("showSpending")
             }
         }
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted)
+                .accessibilityHidden(true)
+            TextField("Search by item", text: $navigation.search)
+                .focused(searchFocus)
+                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .submitLabel(.search).onSubmit { searching = false }
+                .frame(minHeight: 44).accessibilityIdentifier("expenseSearch")
+            if !navigation.search.isEmpty {
+                Button { navigation.search = "" } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(Color.journalMuted)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityLabel("Clear search").accessibilityIdentifier("clearExpenseSearch")
+            }
+        }
+        .padding(.leading, 12)
+        .ledgerInput(focused: searching, inset: 0)
+        .onChange(of: navigation.search) { _, term in
+            searchResults = book?.search(term)
+            if searchResults != nil, navigation.matchPosition != "matches" {
+                navigation.matchPosition = "matches"
+            }
+            revealed = nil
+        }
+    }
+
+    private func searchSummary(_ matches: Daybook.Search) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if matches.days.isEmpty {
+                Text("No matching expenses.").foregroundStyle(Color.journalBody)
+            } else {
+                if let totals = matches.totals {
+                    if !totals.isEmpty {
+                        Text("Spent on matching items").font(.caption).foregroundStyle(Color.journalBody)
+                        ForEach(totals.keys.sorted { $0.code < $1.code }, id: \.code) { currency in
+                            Text(currency.code + " " + currency.formatted(totals[currency, default: 0]))
+                                .font(.journal(.headline)).monospacedDigit()
+                                .accessibilityIdentifier("searchTotal-\(currency.code)")
+                        }
+                    }
+                } else {
+                    Text("Total unavailable").font(.headline)
+                }
+                let pending = matches.pending
+                if pending > 0 {
+                    Text("\(pending) pending · excluded from spending")
+                        .font(.footnote).foregroundStyle(Color.journalPending)
+                }
+            }
+        }
+        .padding(.top, 12)
     }
 
     private func dateHeading(_ group: Daybook.Day) -> some View {
@@ -255,27 +419,94 @@ struct LedgerScreen: View {
     }
 
     private func rows(_ day: Daybook.Day, totals: [LedgerCurrency: Int64]?) -> some View {
-        let panel = RoundedRectangle(cornerRadius: 11, style: .continuous)
-        return LazyVStack(spacing: 0) {
-            ForEach(day.entries) { entry in
-                Button { open(entry) } label: {
-                    rowContent(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
-                        .padding(.horizontal, 14).padding(.vertical, 9)
-                        .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
-                        .contentShape(Rectangle())
+        // Keep each entry a distinct scroll target, even on days with many expenses.
+        ForEach(day.entries) { entry in
+            let first = day.entries.first?.id == entry.id
+            let last = day.entries.last?.id == entry.id
+            let panel = UnevenRoundedRectangle(topLeadingRadius: first ? 11 : 0, bottomLeadingRadius: last ? 11 : 0,
+                                              bottomTrailingRadius: last ? 11 : 0, topTrailingRadius: first ? 11 : 0)
+            let recent = isHighlighted(entry)
+            rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
+                .background {
+                    panel.fill(recent ? Color.journalPale : Color.paper)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
                 }
-                .buttonStyle(.plain).multilineTextAlignment(.leading)
-                .accessibilityIdentifier(identifier(entry))
-                .contextMenu {
-                    if entry.isPending {
-                        Button("Discard pending entry", role: .destructive) { removal = entry }
+                .clipShape(panel)
+                .overlay(alignment: .bottom) {
+                    if !last { Color.journalRuleSoft.frame(height: 1).allowsHitTesting(false) }
+                }
+                .overlay {
+                    panel.strokeBorder(Color.journalRule)
+                        .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
+                        .clipped().allowsHitTesting(false)
+                }
+                .id(entry.id)
+        }
+    }
+
+    @ViewBuilder private func rowButton(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
+        let button = Button {
+            if revealed != nil { revealed = nil }
+            else { open(entry) }
+        } label: {
+            rowContent(entry, multipleCurrencies: multipleCurrencies)
+                .padding(.horizontal, 14).padding(.vertical, 7)
+                .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).multilineTextAlignment(.leading)
+        .accessibilityIdentifier(identifier(entry))
+        .contextMenu { rowActions(entry) }
+        .accessibilityActions { rowActions(entry) }
+
+        if let purchase = entry.purchase {
+            let showing = revealed == purchase.id
+            button
+                .offset(x: showing ? -92 : 0)
+                .overlay(alignment: .trailing) {
+                    if showing {
+                        Button(role: .destructive) {
+                            revealed = nil
+                            perform(.remove(purchase))
+                        } label: {
+                            ViewThatFits(in: .horizontal) {
+                                Text("Remove").font(.subheadline.weight(.semibold)).fixedSize()
+                                Image(systemName: "trash")
+                            }
+                            .foregroundStyle(Color.journalOnAction)
+                            .frame(width: 92).frame(maxHeight: .infinity)
+                            .background(Color.journalAccent).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Remove expense").accessibilityIdentifier("swipeRemoveExpense")
+                        .transition(.move(edge: .trailing))
                     }
                 }
-                if day.entries.last?.id != entry.id { Color.journalRuleSoft.frame(height: 1) }
-            }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: showing)
+                .modifier(JournalSwipe { delta in
+                    guard !focus.wrappedValue, !searching else { return }
+                    revealed = delta < 0 ? purchase.id : nil
+                })
+        } else {
+            button
         }
-        .background(Color.paper, in: panel)
-        .overlay { panel.strokeBorder(Color.journalRule).allowsHitTesting(false) }
+    }
+
+    private func isHighlighted(_ entry: Daybook.Entry) -> Bool {
+        switch entry {
+        case .purchase(let purchase): return highlighted.contains(purchase.id)
+        case .missing(_, let part): return highlighted.contains(part.id)
+        default: return false
+        }
+    }
+
+    @ViewBuilder private func rowActions(_ entry: Daybook.Entry) -> some View {
+        if let purchase = entry.purchase {
+            Button("Remove expense", role: .destructive) { perform(.remove(purchase)) }
+                .accessibilityIdentifier("removeExpense")
+        } else {
+            Button("Discard pending entry", role: .destructive) { removal = entry }
+        }
     }
 
     @ViewBuilder private func rowContent(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
@@ -335,7 +566,7 @@ struct LedgerScreen: View {
         if let milliseconds = entry.recorded(in: snapshot) {
             parts.append(Date(timeIntervalSince1970: Double(milliseconds) / 1000).formatted(date: .omitted, time: .shortened))
         }
-        if case .purchase(let p) = entry, snapshot.editHistory[p.id]?.isEmpty == false { parts.append("Edited") }
+        if entry.wasEdited(in: snapshot) { parts.append("Edited") }
         return parts.joined(separator: " · ")
     }
 
@@ -386,6 +617,56 @@ struct LedgerScreen: View {
     }
 
 
+}
+
+/// Only decisive horizontal motion changes a date or reveals an action.
+/// A swipe never commits a removal, regardless of distance or speed.
+private struct JournalSwipe: ViewModifier {
+    let action: (CGFloat) -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.gesture(HorizontalJournalPan(action: action))
+        } else {
+            content.simultaneousGesture(DragGesture(minimumDistance: 28, coordinateSpace: .global)
+                .onEnded { gesture in
+                    let delta = gesture.translation
+                    if abs(delta.width) >= 52 && abs(delta.width) > abs(delta.height) * 2 {
+                        action(delta.width)
+                    }
+                })
+        }
+    }
+}
+
+@available(iOS 18.0, *)
+private struct HorizontalJournalPan: UIGestureRecognizerRepresentable {
+    let action: (CGFloat) -> Void
+
+    // Reject vertical pans before recognition so the scroll view always
+    // receives them, even on rows with a context menu.
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return false }
+            let velocity = pan.velocity(in: pan.view)
+            return abs(velocity.x) > abs(velocity.y) * 2
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 1
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        guard pan.state == .ended else { return }
+        let delta = pan.translation(in: pan.view)
+        if abs(delta.x) >= 52 && abs(delta.x) > abs(delta.y) * 2 { action(delta.x) }
+    }
 }
 
 extension LedgerCurrency {

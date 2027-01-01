@@ -42,6 +42,29 @@ final class SessionTests: XCTestCase {
     }
 
     @MainActor
+    func testRemovalTargetOnlyLivesUntilNextMutationOrLock() async throws {
+        let file = location()
+        let session = LedgerSession { try LedgerStore(url: file) }
+        await session.load()
+        let draft = PurchaseDraft(id: UUID(), item: "Tea", amount: "50",
+                                  format: AmountFormat(), paidDay: "2026-03-11")
+        try await session.apply(.add(draft))
+        try await session.apply(.confirm(XCTUnwrap(LedgerCurrency.lookup("EUR"))))
+        let first = try XCTUnwrap(session.snapshot?.purchases.first)
+        let removal = UUID()
+        try await session.apply(.undo(first, removal))
+        XCTAssertEqual(session.lastRemoval?.purchase, first)
+        XCTAssertEqual(session.lastRemoval?.id, removal)
+        try await session.apply(.restoreExpense(first, removalID: removal))
+        XCTAssertNil(session.lastRemoval)
+        let second = try XCTUnwrap(session.snapshot?.purchases.first)
+        try await session.apply(.undo(second, UUID()))
+        XCTAssertEqual(session.lastRemoval?.purchase, second)
+        session.lock()
+        XCTAssertNil(session.lastRemoval)
+    }
+
+    @MainActor
     func testOpenFailureDoesNotProduceAnEmptyLedger() async {
         let session = LedgerSession { throw LedgerError.unavailable }
         await session.load()

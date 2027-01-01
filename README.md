@@ -1,18 +1,18 @@
 # Sumrise
 
-A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to browse all entries, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
+A private iPhone spending journal built with SwiftUI and system SQLite. **Daybook** opens on the day's expenses and total. Use the menu to search all expenses, open Pending, compare unit prices, filter spending, change currency or choose an appearance. Both Rakaposhi scenes and the fonts are bundled for offline use.
 
 - **+** opens the item, amount and optional quantity form. Leave the price blank to finish later.
-- The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Check the item names, prices, quantities and date on the Save action. The first priced entry asks for a currency. A model suggestion always needs explicit confirmation.
+- The **Daybook input bar** accepts individual purchases, lists and explicit payment sentences. Tap the up arrow to record a clear entry. Use Undo in the temporary confirmation to reverse that save. The first priced entry asks for a currency. A model suggestion always needs explicit confirmation.
 - **Ask** runs a standalone, read-only lookup. Tap an example or type a complete question. Each lookup starts with no prior item or date. Closing the result leaves no new saved question. Existing records from older versions remain in local storage and backups.
 
-Use fictional expenses for this QA build. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
+Use fictional expenses for this QA build. If you may return to an older version, first export an encrypted backup in the old build. This update upgrades the local journal to schema 7 on first launch. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](Docs/JournalData.md). Verify recovery on an isolated device before personal use.
 
 ## Run on an iPhone or Simulator
 
 1. Open [Evermind.xcodeproj](Evermind.xcodeproj) in Xcode 26 or newer. Select the shared **Evermind** scheme and an iPhone running iOS 17 or later. Select your development team under Signing & Capabilities for a physical device.
 2. Choose **Product → Run**. In the Daybook input bar, enter “Bought milk for 220 and bread for 150”. Check the amounts before tapping the currency action. Confirm the currency. Expect **370**.
-3. Tap milk, change the amount to 200 and save. Tap **Ask** and choose today’s spending. Expect **350**. Close the result, open bread and choose **Undo expense**. Ask for today's spending again. Expect **200**.
+3. Tap milk, change the amount to 200 and save. Tap **Ask** and choose today’s spending. Expect **350**. Close the result, open bread and choose **Remove expense**. Ask for today's spending again. Expect **200**.
 4. Type “Tea 150, Coffee ?”. Only tea counts until you fill in the pending price. Try “Just spent 4.75 on a latte.” with a decimal point and a currency that allows cents. A V13 suggestion remains editable. “Sam paid 60 for dinner” must stay out of spending.
 5. Run **Product → Test** and the [Daybook walkthrough](Docs/Daybook.md). A Simulator cannot verify locked-file protection. Complete the physical device checks before using real data.
 

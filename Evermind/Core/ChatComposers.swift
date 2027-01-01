@@ -6,7 +6,14 @@ struct ChatComposers {
     private(set) var texts: [UUID: String] = [:]
     private var retries: [UUID: ChatInput] = [:]
 
-    mutating func update(_ text: String, in chat: UUID) {
+    private var days: [UUID: String] = [:]
+
+    mutating func update(_ text: String, in chat: UUID, day: String? = nil) {
+        if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            days[chat] = nil
+        } else if days[chat] == nil {
+            days[chat] = day
+        }
         texts[chat] = text.isEmpty ? nil : text
         if retries[chat]?.text != text { retries[chat] = nil }
     }
@@ -14,6 +21,24 @@ struct ChatComposers {
     func input(in chat: UUID, day: String, currency: LedgerCurrency?) -> ChatInput {
         if let retry = retries[chat] { return retry }
         return ChatInput(text: texts[chat] ?? "", day: day, currency: currency, chatID: chat)
+    }
+
+    // Pin the purchase day at first input, even across navigation or midnight.
+    // Questions and offers continue to use the actual civil day.
+    func journalInput(in snapshot: LedgerSnapshot, selected: String, today: String) -> ChatInput {
+        let id = snapshot.activeChatID
+        let base = input(in: id, day: today, currency: snapshot.currency)
+        let day = days[id] ?? selected
+        guard day != today, retries[id] == nil else { return base }
+        if case .query = ConversationParser.journalRoute(base, known: snapshot.knownNames) { return base }
+        if DaybookLanguage.offer(base) != nil { return base }
+        return input(in: id, day: day, currency: snapshot.currency)
+    }
+
+    mutating func moveDraft(in chat: UUID, to day: String) {
+        guard texts[chat] != nil else { return }
+        retries[chat] = nil
+        days[chat] = day
     }
 
     mutating func finish(_ input: ChatInput, succeeded: Bool) {

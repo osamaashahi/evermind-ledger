@@ -1,6 +1,8 @@
 # Journal data and recovery
 
-Use fictional purchases while verifying the build. In **Sumrise menu → Currency and settings → Journal data**, choose the operation you need.
+Use fictional purchases while verifying the build. In **Sumrise menu → Settings → Journal data**, choose the operation you need.
+
+**Before updating**, keep a backup from the previous version if you may need to return to it. The first launch upgrades the journal to schema 7. Older builds cannot open an upgraded journal or restore its new backups.
 
 | Operation | What it does |
 | --- | --- |
@@ -16,11 +18,13 @@ Use fictional purchases while verifying the build. In **Sumrise menu → Currenc
 3. On an empty installation, choose the backup, enter its matching key and tap **Restore journal**. Existing unsent text clears. Interrupted predictions return to review.
 4. Compare currencies, totals, pending prices, edits, original sources and earlier answers with the original phone. Finish a pending item and relaunch. Keep the old backup until the results match.
 
-Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. The first version supports schema 6 and up to 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
+Backups use CryptoKit AES-GCM with a random 256-bit key. The file header identifies the format and is authenticated. Sumrise reads schema 6 and 7 backups and writes schema 7, with a limit of 32 MiB of unencrypted journal payload. Restores bind values to local tables inside one SQLite transaction. They never run SQL supplied by the file. A failed validation rolls the transaction back. Device backup exclusion still applies to the live database. Copies saved through Files follow the chosen destination’s storage policy.
 
 ## Undo and erasure
 
-**Undo expense** removes a purchase from spending and keeps the historical record. **Erase permanently** in the details of an active purchase removes its receipts, earlier versions, linked price reply and saved questions about that item or dependent on its values. A shared message loses its original text. Its other purchases and pending items keep their own details. A saved answer with unrelated operands keeps its original total. Returning to Daybook clears unsent drafts.
+**Remove expense** removes a purchase from spending and keeps the historical record. Tap **Undo** while the removal confirmation is visible to restore the same payment, including its original date, quantity and currency. **Undo** after a new save reverses the entries in that confirmation together. If an entry has changed, the reversal stops and all entries remain as they were.
+
+**Erase permanently** in the details of an active purchase removes its receipts, earlier versions, linked price reply and saved questions about that item or dependent on its values. A shared message loses its original text. Its other purchases and pending items keep their own details. A saved answer with unrelated operands keeps its original total. Returning to Daybook clears unsent drafts.
 
 Erasure acts on the local journal. It cannot retract previous exports, remove independent mentions in unrelated chats or promise forensic removal from flash storage. Remove copies you no longer need from their destinations. The app uses SQLite secure deletion and requests a truncated write-ahead log after erasure. A failed cleanup is reported separately.
 

@@ -73,7 +73,8 @@ enum ConversationParser {
             if let entries = ExpenseSuggestion.entries(for: input) { return .entries(entries) }
         case .review:
             if !SpendingLanguage.isQuestion(input.text, following: false),
-               let list = shorthand(input), !list.measured {
+               let list = shorthand(input, journal: true),
+               list.bareItems.allSatisfy({ commonItems.contains($0) || known.contains($0) }) {
                 return .entries(list.entries)
             }
         }
@@ -90,14 +91,29 @@ enum ConversationParser {
     /// A suffix such as "220 EUR" can inform the first picker. The user's
     /// confirmation is still required, and a different saved code needs review.
     static func suggestedCurrency(_ input: ChatInput) -> LedgerCurrency? {
-        shorthand(input)?.currency
+        // Hints must survive a relaunch even if the known names have changed.
+        // Only journalRoute authorizes saving a list with bare item names.
+        if let list = shorthand(input) { return list.currency }
+        return shorthand(input, journal: true)?.currency
     }
 
     private struct ListInput {
         var entries: [ChatEntry] = []
+        var bareItems: [String] = []
         var currency: LedgerCurrency?
         var measured: Bool { entries.contains { $0.quantity != nil } }
     }
+
+    // A bare word could just as easily be a command, greeting or name.
+    // Accept familiar purchases or confirmed labels. "Item ?" remains
+    // available for an unfamiliar label without assigning it a price.
+    private static let commonItems: Set<String> = [
+        "milk", "bread", "egg", "eggs", "rice", "flour", "butter", "cheese", "yogurt", "oil",
+        "sugar", "salt", "chicken", "meat", "fish", "fruit", "apples", "bananas", "vegetables",
+        "onions", "potatoes", "tomatoes", "groceries", "water", "tea", "coffee", "juice", "snacks",
+        "breakfast", "lunch", "dinner", "taxi", "bus", "train", "fuel", "petrol", "gas", "parking",
+        "rent", "electricity", "internet", "laundry", "medicine", "soap", "shampoo", "toothpaste"
+    ]
 
     static func measuredEntries(_ input: ChatInput) -> [ChatEntry]? {
         guard let list = shorthand(input), list.measured,
@@ -105,38 +121,54 @@ enum ConversationParser {
         return list.entries
     }
 
-    private static func shorthand(_ input: ChatInput) -> ListInput? {
+    private static func shorthand(_ input: ChatInput, journal: Bool = false) -> ListInput? {
         var list = ListInput()
-        let source = input.text
+        let source = trimmed(input.text[...])
+        if journal {
+            guard source.utf8.count <= VerifiedPurchase.maximumBytes,
+                  !source.unicodeScalars.contains(where: {
+                      CharacterSet.controlCharacters.contains($0) && $0 != "\n" && $0 != "\r"
+                  }) else { return nil }
+        }
         var start = source.startIndex
         // Before a quantity, require a space after the comma. Keep adjacent
         // digits together for prices like 1,500 and quantities like 1,5 L.
-        for comma in source.indices where source[comma] == "," {
-            let remainder = source[source.index(after: comma)...]
-            let tail = remainder.drop(while: \.isWhitespace)
-            guard tail.first?.isLetter == true ||
-                    (remainder.first?.isWhitespace == true && tail.first?.isNumber == true) else { continue }
-            guard append(source[start..<comma], to: &list, input: input) else { return nil }
-            start = tail.startIndex
+        for index in source.indices {
+            if source[index] == "," {
+                let remainder = source[source.index(after: index)...]
+                let tail = remainder.drop(while: \.isWhitespace)
+                guard tail.first?.isLetter == true ||
+                        (remainder.first?.isWhitespace == true && tail.first?.isNumber == true) else { continue }
+            } else if !journal || !source[index].isNewline {
+                continue
+            }
+            guard append(source[start..<index], to: &list, input: input, journal: journal) else { return nil }
+            start = source.index(after: index)
         }
-        guard append(source[start...], to: &list, input: input) else { return nil }
+        guard append(source[start...], to: &list, input: input, journal: journal) else { return nil }
         return list
     }
 
-    private static func append(_ part: Substring, to list: inout ListInput, input: ChatInput) -> Bool {
+    private static func append(_ part: Substring, to list: inout ListInput, input: ChatInput, journal: Bool) -> Bool {
         var text = trimmed(part)
+        if journal, SpendingLanguage.isQuestion(String(text), following: false) { return false }
         var quantity: String?
         if text.first?.isNumber == true {
             guard input.text.utf8.count <= VerifiedPurchase.maximumBytes,
-                  !input.text.contains(where: \.isNewline) else { return false }
+                  journal || !input.text.contains(where: \.isNewline) else { return false }
             var words = text.split(whereSeparator: \.isWhitespace)[...]
             guard let measure = DaybookLanguage.takeQuantity(from: &words, format: input.format),
                   let first = words.first else { return false }
             quantity = measure
             text = text[first.startIndex...]
         }
-        guard let boundary = text.firstIndex(where: { $0.isNumber || $0 == "?" }),
-              text[..<boundary].last?.isWhitespace == true else { return false }
+        let boundary = text.firstIndex(where: { $0.isNumber || $0 == "?" }) ?? text.endIndex
+        if boundary == text.endIndex {
+            guard journal else { return false }
+            list.bareItems.append(ItemName.key(String(text)))
+        } else if text[..<boundary].last?.isWhitespace != true {
+            return false
+        }
         let item = trimmed(text[..<boundary])
         let words = item.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty, words.allSatisfy(isLabelWord),
@@ -156,7 +188,7 @@ enum ConversationParser {
                 guard price != "?" else { return false }
             }
         }
-        let pending = price == "?"
+        let pending = price.isEmpty || price == "?"
         if !pending {
             do {
                 if let currency = input.currency {

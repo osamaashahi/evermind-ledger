@@ -199,13 +199,13 @@ struct AboutSheet: View {
                 .ledgerRows()
                 Section {
                     Text("Use sample expenses while we verify recovery. This ledger is excluded from device backups.")
-                    Text("Undo removes an expense from spending and keeps its history.")
+                    Text("Removing an expense keeps its history. Tap Undo right after removal to restore it.")
                 } header: {
                     Text("Test build").ledgerSectionLabel()
                 }
                 .ledgerRows()
             }
-            .ledgerList("About \(EvermindApp.displayName)")
+            .ledgerList("Settings")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }

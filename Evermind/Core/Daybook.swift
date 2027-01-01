@@ -44,9 +44,21 @@ struct Daybook {
             }
         }
 
-        var isPending: Bool {
-            if case .purchase = self { return false }
-            return true
+        var purchase: Purchase? {
+            if case .purchase(let value) = self { return value }
+            return nil
+        }
+
+        var isPending: Bool { purchase == nil }
+
+        func wasEdited(in snapshot: LedgerSnapshot) -> Bool {
+            guard let purchase, let history = snapshot.editHistory[purchase.id] else { return false }
+            // Undoing removal creates another revision with the same contents.
+            return history.contains { old in
+                old.item != purchase.item || old.quantity != purchase.quantity ||
+                old.amountMinor != purchase.amountMinor || old.currency != purchase.currency ||
+                old.paidDay != purchase.paidDay
+            }
         }
 
         func recorded(in snapshot: LedgerSnapshot) -> Int64? {
@@ -63,10 +75,15 @@ struct Daybook {
         var entries: [Entry]
         var pending: Int { entries.filter(\.isPending).count }
         var totals: [LedgerCurrency: Int64]? {
-            try? entries.compactMap { entry -> Purchase? in
-                if case .purchase(let purchase) = entry { return purchase }
-                return nil
-            }.subtotals()
+            try? entries.lazy.compactMap(\.purchase).subtotals()
+        }
+    }
+
+    struct Search {
+        let days: [Day]
+        var pending: Int { days.reduce(0) { $0 + $1.pending } }
+        var totals: [LedgerCurrency: Int64]? {
+            try? days.lazy.flatMap(\.entries).compactMap(\.purchase).subtotals()
         }
     }
 
@@ -103,6 +120,22 @@ struct Daybook {
 
     func day(_ key: String) -> Day {
         days.first { $0.id == key } ?? Day(id: key, entries: [])
+    }
+
+    /// Keep the journal's dates and row order. Both daily and overall totals are
+    /// computed from the matching rows, including only committed purchases.
+    func search(_ text: String) -> Search? {
+        let term = ItemName.key(text)
+        guard !term.isEmpty else { return nil }
+        let spellings = ItemName.spellings(term)
+        let matches = days.compactMap { day -> Day? in
+            let rows = day.entries.filter { entry in
+                let key = ItemName.key(entry.item)
+                return key.localizedStandardContains(term) || spellings.contains(key)
+            }
+            return rows.isEmpty ? nil : Day(id: day.id, entries: rows)
+        }
+        return Search(days: matches)
     }
 
     /// Keep the seven most recent dates anchored to today when possible.

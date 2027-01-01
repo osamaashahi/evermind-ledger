@@ -1,6 +1,42 @@
 import SwiftUI
 
-struct PriceSheet: View {
+/// Offer a deliberate next step only when working through the Pending list.
+/// Each price has a fresh field, operation ID and original purchase date.
+struct PendingPriceFlow: View {
+    let ledger: LedgerSession
+    let message: ChatMessage
+    let part: ChatPart
+    let number: ChatInput?
+    let batch: Bool
+    @State private var selection: Target?
+
+    private struct Target {
+        let message: ChatMessage
+        let part: ChatPart
+    }
+
+    var body: some View {
+        let current = selection ?? Target(message: message, part: part)
+        PriceSheet(ledger: ledger, message: current.message, part: current.part, number: number,
+                   advance: advance(after: current))
+            .id(current.part.id)
+    }
+
+    private func advance(after current: Target) -> (() -> Void)? {
+        guard batch, number == nil, current.message.currency != nil,
+              let snapshot = ledger.snapshot else { return nil }
+        let remaining: [Target] = Daybook(snapshot).unfinished.flatMap(\.entries).compactMap { entry in
+            guard case .missing(let message, let part) = entry, message.currency != nil else { return nil }
+            return Target(message: message, part: part)
+        }
+        guard remaining.count > 1, let index = remaining.firstIndex(where: { $0.part.id == current.part.id })
+        else { return nil }
+        let next = remaining[(index + 1) % remaining.count]
+        return { selection = next }
+    }
+}
+
+private struct PriceSheet: View {
     let ledger: LedgerSession
     let message: ChatMessage
     let part: ChatPart
@@ -10,17 +46,12 @@ struct PriceSheet: View {
     @State private var operation = UUID()
     @FocusState private var typing: Bool
 
-    init(ledger: LedgerSession, message: ChatMessage, part: ChatPart, number: ChatInput? = nil) {
-        self.ledger = ledger
-        self.message = message
-        self.part = part
-        self.number = number
-    }
+    let advance: (() -> Void)?
 
     var body: some View {
         ConversationForm(ledger: ledger, title: "Enter price", action: message.currency == nil
                          ? "Continue to currency" : "Save price", identifier: "savePrice",
-                         finishTyping: { typing = false }, prepare: reply) {
+                         finishTyping: { typing = false }, advance: advance, prepare: reply) {
             Section {
                 Text(verbatim: message.input.text)
                     .font(.journalItalic(.title3))
@@ -66,6 +97,7 @@ struct PriceSheet: View {
             }
             .ledgerRows()
         }
+        .task { if number == nil { typing = true } }
     }
 
     // An explicitly selected number must stay attached to its original text
@@ -287,6 +319,7 @@ private struct ConversationForm<Fields: View>: View {
     let action: String
     let identifier: String
     let finishTyping: () -> Void
+    let advance: (() -> Void)?
     let prepare: () throws -> LedgerSession.Change
     let fields: () -> Fields
     @Environment(\.dismiss) private var dismiss
@@ -294,13 +327,15 @@ private struct ConversationForm<Fields: View>: View {
     @State private var failure: String?
 
     init(ledger: LedgerSession, title: String, action: String, identifier: String,
-         finishTyping: @escaping () -> Void, prepare: @escaping () throws -> LedgerSession.Change,
+         finishTyping: @escaping () -> Void, advance: (() -> Void)? = nil,
+         prepare: @escaping () throws -> LedgerSession.Change,
          @ViewBuilder fields: @escaping () -> Fields) {
         self.ledger = ledger
         self.title = title
         self.action = action
         self.identifier = identifier
         self.finishTyping = finishTyping
+        self.advance = advance
         self.prepare = prepare
         self.fields = fields
     }
@@ -311,12 +346,19 @@ private struct ConversationForm<Fields: View>: View {
                 .ledgerList(title)
                 .scrollDismissesKeyboard(.interactively)
                 .safeAreaInset(edge: .bottom) {
-                    Button(action, action: submit)
-                        .buttonStyle(LedgerButtonStyle())
-                        .accessibilityIdentifier(identifier)
-                        .padding(.horizontal, 20).padding(.vertical, 12)
-                        .background(Color.conversation)
-                        .overlay(alignment: .top) { Divider().overlay(Color.journalRule) }
+                    VStack(spacing: 2) {
+                        Button(action) { submit() }
+                            .buttonStyle(LedgerButtonStyle())
+                            .accessibilityIdentifier(identifier)
+                        if let advance {
+                            Button("Save & next") { submit(then: advance) }
+                                .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                                .accessibilityIdentifier("saveNextPrice")
+                        }
+                    }
+                    .padding(.horizontal, 20).padding(.vertical, 12)
+                    .background(Color.conversation)
+                    .overlay(alignment: .top) { Divider().overlay(Color.journalRule) }
                 }
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -338,7 +380,7 @@ private struct ConversationForm<Fields: View>: View {
         .modifier(PrivacyCover())
     }
 
-    private func submit() {
+    private func submit(then next: (() -> Void)? = nil) {
         guard !saving, !ledger.isBusy else { return }
         finishTyping()
         saving = true
@@ -346,7 +388,7 @@ private struct ConversationForm<Fields: View>: View {
             defer { saving = false }
             do {
                 try await ledger.apply(prepare())
-                dismiss()
+                if let next { next() } else { dismiss() }
             } catch {
                 failure = error.localizedDescription
             }

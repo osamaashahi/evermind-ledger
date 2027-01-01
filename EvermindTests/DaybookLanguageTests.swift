@@ -14,6 +14,65 @@ final class DaybookLanguageTests: XCTestCase {
         ChatMessage(input: input, currency: input.currency, state: .review, attempt: nil, query: nil).proposal
     }
 
+    func testJournalKeepsBareItemsUnpricedAndPreservesListEvidence() throws {
+        let cases: [(String, [String], [String?], [String?])] = [
+            (" milk ", ["milk"], [nil], [nil]),
+            ("Milk, Bread 150, Eggs", ["Milk", "Bread", "Eggs"], [nil, "150", nil], [nil, nil, nil]),
+            ("Milk 200,Bread", ["Milk", "Bread"], ["200", nil], [nil, nil]),
+            ("  2L milk\r\nCafe\u{301}  noir 1,500.25 PKR\n白茶\n", ["milk", "Cafe\u{301}  noir", "白茶"],
+             [nil, "1,500.25", nil], ["2 L", nil, nil]),
+            ("Milk powder, Eggs ?", ["Milk powder", "Eggs"], [nil, nil], [nil, nil])
+        ]
+        for (text, names, amounts, quantities) in cases {
+            let request = input(text)
+            let known: Set<String> = ["milk powder", "白茶"]
+            guard case .entries(let entries) = ConversationParser.journalRoute(request, known: known) else {
+                return XCTFail(text)
+            }
+            XCTAssertEqual(entries.map(\.item), names, text)
+            XCTAssertEqual(entries.map(\.amount), amounts, text)
+            XCTAssertEqual(entries.map(\.quantity), quantities, text)
+            let source = Array(text.utf8)
+            for entry in entries {
+                XCTAssertEqual(Array(source[entry.itemRange]), Array(entry.item.utf8), text)
+                if let amount = entry.amount {
+                    let range = try XCTUnwrap(entry.amountRange)
+                    XCTAssertEqual(Array(source[range]), Array(amount.utf8), text)
+                } else {
+                    XCTAssertNil(entry.amountRange, text)
+                }
+            }
+            XCTAssertEqual(ConversationParser.lookup(request, known: known), .clarification, text)
+            XCTAssertEqual(ConversationParser.parse(request, known: known), .review, text)
+        }
+        let comma = input("Bread\n1,5 L milk 300,25\nEggs", locale: "de_DE")
+        guard case .entries(let list) = ConversationParser.journalRoute(comma, known: []) else {
+            return XCTFail(comma.text)
+        }
+        XCTAssertEqual(list.map(\.amount), [nil, "300,25", nil])
+        XCTAssertEqual(list[1].quantity, "1.5 L")
+    }
+
+    func testJournalDoesNotConvertAmbiguousFragmentsOrQuestionsIntoPurchases() {
+        for text in [
+            "Hi", "Help", "Cancel", "Refund", "Income", "USD", "Tomorrow", "Maybe", "Sam",
+            "Buy milk", "I need milk", "Milk powder", "Milk and Bread", "How much milk", "Milk?",
+            "Milk 250?", "Milk, show 80", "Milk, Sam paid 50 for bread", "Milk\nWhat about tea?",
+            "Milk\nCoffee 5\nBudget 40", "Milk\n150", "Milk\nBread 2.009", "Milk, Bread 1,50",
+            "Milk, Bread 99 USD", "Milk 150 PKR\nBread 100 USD", "Milk 250, unknown",
+            "Milk,,Bread", "Milk,", "2L milk\n410", "Milk\tBread 5", "Milk\nBread\nRent due"
+        ] {
+            if case .entries = ConversationParser.journalRoute(input(text), known: []) {
+                XCTFail("Unexpected direct save: \(text)")
+            }
+        }
+        for text in ["Milk?", "How much did I spend on milk?", "Milk today", "Show milk"] {
+            guard case .query = ConversationParser.journalRoute(input(text), known: ["milk"]) else {
+                return XCTFail(text)
+            }
+        }
+    }
+
     func testMeasuredPurchasesRequireConfirmationAndKeepLiteralEvidence() throws {
         let cases: [(String, [String], [String?], [String?])] = [
             ("Bought 2L milk for 410 and bread for 150", ["milk", "bread"], ["410", "150"], ["2 L", nil]),

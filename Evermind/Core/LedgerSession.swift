@@ -10,6 +10,8 @@ final class LedgerSession {
         didSet { version += 1 }
     }
     private(set) var version = 0
+    // A transient undo target for a removal from the journal or a nested editor.
+    private(set) var lastRemoval: (purchase: Purchase, id: UUID)?
     private(set) var isBusy = false
     private(set) var unavailable: String?
     @ObservationIgnored private let openStore: @Sendable () throws -> LedgerStore
@@ -57,6 +59,7 @@ final class LedgerSession {
 
     private func invalidateJournal() {
         generation += 1
+        lastRemoval = nil
         isBusy = false
         for tasks in attempts.values { tasks.forEach { $0.cancel() } }
         attempts.removeAll()
@@ -94,6 +97,8 @@ final class LedgerSession {
         case discard(UUID)
         case edit(PurchaseDraft, Purchase)
         case undo(Purchase, UUID)
+        case undoSave([Purchase], pending: [ChatPart] = [])
+        case restoreExpense(Purchase, removalID: UUID)
     }
 
     func apply(_ change: Change) async throws {
@@ -144,8 +149,19 @@ final class LedgerSession {
         case .discard(let id): next = try await store.discardPending(id: id)
         case .edit(let draft, let old): next = try await store.edit(draft, replacing: old)
         case .undo(let purchase, let id): next = try await store.undo(purchase, operationID: id)
+        case .undoSave(let purchases, let pending):
+            next = try await store.undoSave(purchases, pending: pending)
+        case .restoreExpense(let purchase, let removalID):
+            next = try await store.restoreExpense(purchase, removalID: removalID)
         }
         guard generation == token else { throw LedgerError.unavailable }
+        if case .undo(let purchase, let id) = change,
+           snapshot?.purchases.contains(purchase) == true,
+           !next.purchases.contains(where: { $0.id == purchase.id }) {
+            lastRemoval = (purchase, id)
+        } else {
+            lastRemoval = nil
+        }
         snapshot = next
         backgroundFailure = nil
         reconcileAttempts(next)

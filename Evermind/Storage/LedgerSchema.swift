@@ -281,9 +281,49 @@ enum LedgerSchema {
         BEGIN SELECT RAISE(ABORT,'capture question first'); END;
         """
 
+    // A void can now have exactly one successor: a faithful restoration of
+    // the purchase it removed. There are no updates to existing records.
+    static let v7 = """
+        DROP TRIGGER validate_revision;
+        CREATE TRIGGER validate_revision BEFORE INSERT ON revisions BEGIN
+            SELECT RAISE(ABORT, 'invalid source') WHERE NOT EXISTS (
+                SELECT 1 FROM receipts r WHERE r.operation_id = NEW.operation_id
+                    AND r.target IS NEW.replaces
+                    AND (r.kind = 'void') = (NEW.line_id IS NULL)
+                    AND NOT EXISTS (SELECT 1 FROM discarded d WHERE d.operation_id = r.operation_id)
+            );
+            SELECT RAISE(ABORT, 'wrong origin') WHERE NEW.replaces IS NULL
+                AND NEW.payment_id <> NEW.operation_id;
+            SELECT RAISE(ABORT, 'invalid predecessor') WHERE NEW.replaces IS NOT NULL
+                AND NOT EXISTS (
+                    SELECT 1 FROM revisions p WHERE p.seq = NEW.replaces AND p.payment_id = NEW.payment_id
+                        AND (
+                            (p.line_id IS NOT NULL AND (NEW.line_id IS NULL OR NEW.line_id = p.line_id))
+                            OR (p.line_id IS NULL AND EXISTS (
+                                SELECT 1 FROM revisions old WHERE old.seq = p.replaces
+                                    AND old.line_id = NEW.line_id AND old.total_minor = NEW.total_minor
+                                    AND old.paid_day = NEW.paid_day AND old.code = NEW.code AND old.scale = NEW.scale
+                            ))
+                        )
+                );
+        END;
+
+        CREATE TRIGGER validate_restored_line BEFORE INSERT ON lines
+        WHEN EXISTS (
+            SELECT 1 FROM revisions r JOIN revisions v ON v.seq = r.replaces
+            WHERE r.seq = NEW.revision AND v.line_id IS NULL AND NOT EXISTS (
+                SELECT 1 FROM lines prior WHERE prior.revision = v.replaces
+                    AND prior.raw_label = NEW.raw_label AND prior.item_key = NEW.item_key
+                    AND prior.quantity_decimal IS NEW.quantity_decimal AND prior.unit IS NEW.unit
+                    AND prior.quoted_minor IS NEW.quoted_minor AND prior.price_basis IS NEW.price_basis
+            )
+        )
+        BEGIN SELECT RAISE(ABORT, 'changed restoration'); END;
+        """
+
     static let migrations = [Migration(version: 2, sql: v2), Migration(version: 3, sql: v3),
                              Migration(version: 4, sql: v4), Migration(version: 5, sql: v5),
-                             Migration(version: 6, sql: v6)]
+                             Migration(version: 6, sql: v6), Migration(version: 7, sql: v7)]
 
     struct Migration: Sendable {
         let version: Int64
@@ -355,6 +395,11 @@ enum LedgerSchema {
             guard try database.integer("""
                 SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name IN ('seal_answer','capture_first')
                 """) == 2 else { throw LedgerError.unsupported }
+        }
+        if version >= 7 {
+            guard try database.integer("""
+                SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND name='validate_restored_line'
+                """) == 1 else { throw LedgerError.unsupported }
         }
         guard try database.strings("PRAGMA quick_check") == ["ok"],
               try database.integer("SELECT count(*) FROM pragma_foreign_key_check") == 0

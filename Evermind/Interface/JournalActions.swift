@@ -6,6 +6,8 @@ struct JournalActions: View {
     let input: ChatInput
     let sending: Bool
     let focus: FocusState<Bool>.Binding
+    let destinationDay: String
+    let moveDraft: () -> Void
     let submit: () -> Void
     let manual: () -> Void
     let ask: () -> Void
@@ -19,6 +21,53 @@ struct JournalActions: View {
         let label = sending ? "Working…" : (ready ? date + action : "Enter an expense or question")
         let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
 
+        VStack(spacing: 0) {
+            if showsExpenseDate { expenseDate }
+            composer(ready: ready, label: label, shape: shape)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Color.daybookInk)
+        .disabled(sending)
+        .padding(.horizontal, 14)
+        .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)
+        .background {
+            Color.conversation.onTapGesture { focus.wrappedValue = false }
+        }
+    }
+
+    private var showsExpenseDate: Bool {
+        guard input.day != PurchaseDay.key(.now) || input.day != destinationDay else { return false }
+        if DaybookLanguage.offer(input) != nil { return false }
+        switch ConversationParser.journalRoute(input, known: snapshot.knownNames) {
+        case .query, .number: return false
+        default: return true
+        }
+    }
+
+    private var expenseDate: some View {
+        let today = PurchaseDay.key(.now)
+        return HStack {
+            Text("Expense date · \(dayLabel(input.day, today: today))")
+                .foregroundStyle(Color.journalBody)
+                .accessibilityIdentifier("composerDate")
+            Spacer()
+            if input.day != destinationDay && !focus.wrappedValue {
+                Button("Move to \(dayLabel(destinationDay, today: today))", action: moveDraft)
+                    .foregroundStyle(Color.accentColor).frame(minHeight: 44)
+                    .accessibilityIdentifier("moveDraft")
+            }
+        }
+        .font(.footnote.weight(.medium))
+        .padding(.bottom, 5)
+        .overlay {
+            if focus.wrappedValue {
+                Color.clear.contentShape(Rectangle()).onTapGesture { focus.wrappedValue = false }
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private func composer(ready: Bool, label: String, shape: RoundedRectangle) -> some View {
         HStack(alignment: .bottom, spacing: 3) {
             Button(action: manual) {
                 Image(systemName: "plus")
@@ -68,14 +117,6 @@ struct JournalActions: View {
             shape.fill(Color.paper).shadow(color: .black.opacity(0.12), radius: 12, y: 5)
         }
         .overlay { shape.strokeBorder(focus.wrappedValue ? Color.accentColor : Color.journalRule).allowsHitTesting(false) }
-        .buttonStyle(.plain)
-        .foregroundStyle(Color.daybookInk)
-        .disabled(sending)
-        .padding(.horizontal, 14)
-        .padding(.top, 8).padding(.bottom, heightClass == .compact ? 4 : 10)
-        .background {
-            Color.conversation.onTapGesture { focus.wrappedValue = false }
-        }
     }
 
     private func preview(for query: SpendingQuery) -> String {

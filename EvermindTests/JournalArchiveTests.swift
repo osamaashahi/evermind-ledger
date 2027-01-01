@@ -58,6 +58,51 @@ final class JournalArchiveTests: XCTestCase {
         XCTAssertEqual(restored, recovered)
     }
 
+    func testBareItemNeedsNeitherPriceNorCurrencyOnFirstLaunch() async throws {
+        let store = try LedgerStore(url: location())
+        let request = input("milk")
+        guard case .entries(let entries) = ConversationParser.journalRoute(request, known: []) else {
+            return XCTFail("Expected an unpriced item")
+        }
+        let saved = try await store.saveJournalEntries(request, entries: entries)
+        XCTAssertEqual(saved.waitingForPrice.map(\.item), ["milk"])
+        XCTAssertTrue(saved.pending.isEmpty)
+        XCTAssertNil(saved.currency)
+        XCTAssertEqual(try saved.totals(on: day), [:])
+        XCTAssertEqual(saved.messages.first?.state, .posted)
+    }
+
+    func testImplicitPendingListSavesAtomicallyAndAcceptsPricesAfterRestore() async throws {
+        let store = try LedgerStore(url: location())
+        let request = input("Milk\nBread 150 USD\nEggs")
+        guard case .entries(let entries) = ConversationParser.journalRoute(request, known: []) else {
+            return XCTFail("Expected two unpriced items and one payment")
+        }
+        let invalid = input("Milk\nBread 150 USD\nRefund 5")
+        do {
+            _ = try await store.saveJournalEntries(invalid, entries: entries)
+            XCTFail("An invalid line cannot be ignored")
+        } catch LedgerError.conflict {}
+        let empty = try await store.snapshot()
+        XCTAssertTrue(empty.messages.isEmpty)
+        let pending = try await store.saveJournalEntries(request, entries: entries)
+        XCTAssertEqual(pending.pending.map(\.item), ["Bread"])
+        XCTAssertEqual(pending.messages.currencyHint(for: pending.pending), usd)
+        XCTAssertEqual(pending.waitingForPrice.map(\.item), ["Milk", "Eggs"])
+        let saved = try await store.confirmCurrency(usd)
+        XCTAssertEqual(try saved.totals(on: day), [usd: 15000])
+        let replay = try await store.saveJournalEntries(request, entries: entries)
+        XCTAssertEqual(replay, saved)
+
+        let copy = try LedgerStore(url: location())
+        let restored = try await copy.restoreArchive(store.archive())
+        XCTAssertEqual(restored, saved)
+        let milk = try XCTUnwrap(restored.waitingForPrice.first)
+        let priced = try await copy.answer(PriceReply(part: milk, amount: "250", format: format))
+        XCTAssertEqual(try priced.totals(on: day), [usd: 40000])
+        XCTAssertEqual(priced.waitingForPrice.map(\.item), ["Eggs"])
+    }
+
     func testAskIsReadOnlyAndIndependentOfPreviousQuestions() async throws {
         let store = try LedgerStore(url: location())
         _ = try await store.send(input("Coffee 7, Tea 3"))

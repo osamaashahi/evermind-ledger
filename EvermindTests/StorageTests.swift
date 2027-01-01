@@ -7,7 +7,7 @@ import XCTest
 final class StorageTests: XCTestCase {
     private let usd = LedgerCurrency(code: "USD", scale: 2)
     private let yen = LedgerCurrency(code: "JPY", scale: 0)
-    private let v7 = LedgerSchema.Migration(version: 7, sql: "CREATE INDEX test_v7 ON revisions(paid_day)")
+    private let v8 = LedgerSchema.Migration(version: 8, sql: "CREATE INDEX test_v8 ON revisions(paid_day)")
 
     private func temporaryStore() -> URL {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -135,6 +135,109 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(try db.integer("SELECT count(*) FROM active_purchases"), 0)
     }
 
+    func testUndoSaveIsAtomicAcrossMixedRowsAndRejectsStalePriceCards() async throws {
+        let store = try LedgerStore(url: temporaryStore())
+        _ = try await store.submit(draft("Tea", "1"))
+        let before = try await store.confirmCurrency(usd)
+        let input = ChatInput(text: "Tea 1, Coffee 3, Milk ?", day: "2026-02-01", currency: usd)
+        guard case .entries(let parsed) = ConversationParser.journalRoute(input, known: []) else {
+            return XCTFail("Expected a mixed list")
+        }
+        let first = try await store.saveJournalEntries(input, entries: parsed)
+        let added = first.purchases.filter { !before.purchases.contains($0) }
+        XCTAssertEqual(added.count, 2)
+        let undone = try await store.undoSave(added, pending: first.waitingForPrice)
+        XCTAssertEqual(undone.purchases, before.purchases)
+        XCTAssertTrue(undone.waitingForPrice.isEmpty)
+        let replay = try await store.saveJournalEntries(input, entries: parsed)
+        XCTAssertEqual(undone, replay)
+
+        let next = try await store.send(ChatInput(text: "Bread 2, Rice ?", currency: usd))
+        let bread = try XCTUnwrap(next.purchases.first { $0.item == "Bread" })
+        let rice = try XCTUnwrap(next.waitingForPrice.first)
+        let priced = try await store.answer(PriceReply(part: rice, amount: "4"))
+        do {
+            _ = try await store.undoSave([bread], pending: [rice])
+            XCTFail("An already priced row must block undo of all siblings")
+        } catch LedgerError.conflict {}
+        let unchanged = try await store.snapshot()
+        XCTAssertEqual(unchanged, priced)
+        let corrected = try await store.edit(draft("Bread", "5"), replacing: bread)
+        do {
+            _ = try await store.undoSave([XCTUnwrap(before.purchases.first), bread])
+            XCTFail("An edited purchase must block the entire reversal")
+        } catch LedgerError.conflict {}
+        let stillCorrected = try await store.snapshot()
+        XCTAssertEqual(stillCorrected, corrected)
+    }
+
+    func testRestoringExactRemovalPreservesHistoryCurrencyCheckpointsBackupAndErasure() async throws {
+        let store = try LedgerStore(url: temporaryStore())
+        _ = try await store.submit(draft("Tea", "3"))
+        let initial = try await store.confirmCurrency(usd)
+        let original = try XCTUnwrap(initial.purchases.first)
+        var revised = draft("Green tea", "4.25")
+        revised.quantity = "500 g"
+        let edited = try await store.edit(revised, replacing: original)
+        let latest = try XCTUnwrap(edited.purchases.first)
+        _ = try await store.setDefaultCurrency(yen)
+        let removal = UUID()
+        let removed = try await store.undo(latest, operationID: removal)
+        XCTAssertTrue(removed.purchases.isEmpty)
+        let scope = SpendingQuery(items: .all)
+        let empty = try await store.spending(scope)
+        let question = ChatInput(text: "How much did I spend today?", currency: yen)
+        _ = try await store.send(question)
+        for (purchase, id) in [(original, removal), (latest, UUID())] {
+            do {
+                _ = try await store.restoreExpense(purchase, removalID: id)
+                XCTFail("A stale purchase or unrelated removal ID must fail")
+            } catch LedgerError.conflict {}
+        }
+        let restored = try await store.restoreExpense(latest, removalID: removal)
+        XCTAssertEqual(restored.currency, yen)
+        XCTAssertEqual(restored.recordedMS, edited.recordedMS)
+        XCTAssertEqual(restored.purchases.count, 1)
+        let current = try XCTUnwrap(restored.purchases.first)
+        XCTAssertEqual(current.id, latest.id)
+        XCTAssertEqual(current.lineID, latest.lineID)
+        XCTAssertGreaterThan(current.revision, latest.revision)
+        XCTAssertEqual(current.quantity, revised.quantity)
+        XCTAssertEqual(try restored.totals(on: original.paidDay), [usd: 425])
+        let prior = try await store.spending(scope, through: empty.checkpoint)
+        XCTAssertTrue(prior.purchases.isEmpty)
+        let history = try await store.source(for: current)
+        XCTAssertEqual(history.map(\.purchase), [current, latest, original])
+        do {
+            _ = try await store.restoreExpense(latest, removalID: removal)
+            XCTFail("A restored void must not be applied twice")
+        } catch LedgerError.conflict {}
+
+        let data = try await store.archive()
+        let copy = try LedgerStore(url: temporaryStore())
+        // The search key is absent from the source draft. A restoration must
+        // preserve it too, or a payment might disappear from filtered totals.
+        let archive = try JSONDecoder().decode(JournalArchive.self, from: data)
+        var corrupt = archive.rows
+        let lastLine = try XCTUnwrap(corrupt["lines"]?.indices.last)
+        corrupt["lines"]?[lastLine][3] = .text("different key")
+        let altered = try JSONEncoder().encode(JournalArchive(version: archive.version, rows: corrupt))
+        do {
+            _ = try await copy.restoreArchive(altered)
+            XCTFail("A restoration must match the exact removed line")
+        } catch LedgerError.storage(_) {}
+        let recovered = try await copy.restoreArchive(data)
+        XCTAssertEqual(restored, recovered)
+        let erased = try await copy.erasePurchase(current)
+        XCTAssertTrue(erased.snapshot.purchases.isEmpty)
+        let answer = try await copy.answer(for: question.id)
+        XCTAssertEqual(answer?.totals, [:])
+        let afterErase = try await copy.archive()
+        let rows = try JSONDecoder().decode(JournalArchive.self, from: afterErase).rows
+        XCTAssertEqual(rows["receipts"]?.count, 0)
+        XCTAssertEqual(rows["revisions"]?.count, 0)
+    }
+
     func testFailureBetweenHeaderAndChildPreservesOriginalDraft() async throws {
         let file = temporaryStore()
         let db = try SQLiteDatabase.open(at: file)
@@ -257,7 +360,7 @@ final class StorageTests: XCTestCase {
         let before = try history(old)
         old.close()
         let migrated = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 6)
+        XCTAssertEqual(try migrated.integer("PRAGMA user_version"), 7)
         XCTAssertEqual(try history(migrated), before)
         let token = try migrated.strings("SELECT token FROM ledger_identity")
         XCTAssertEqual(token.first?.count, 32)
@@ -334,9 +437,32 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(try history(restored), before)
         restored.close()
         let retry = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 6)
+        XCTAssertEqual(try retry.integer("PRAGMA user_version"), 7)
         XCTAssertEqual(try history(retry), before)
         retry.close()
+    }
+
+    func testRecoveryMigrationRollbackAndLegacyArchive() async throws {
+        let file = try legacyFixture()
+        let previous = LedgerSchema.migrations.filter { $0.version <= 6 }
+        let original = try SQLiteDatabase.open(at: file, migrations: previous)
+        let before = try history(original)
+        original.close()
+        XCTAssertThrowsError(try SQLiteDatabase.open(at: file, beforeCommit: { throw LedgerError.unavailable }))
+        let old = try SQLiteDatabase.open(at: file, migrations: previous)
+        XCTAssertEqual(try old.integer("PRAGMA user_version"), 6)
+        XCTAssertEqual(try history(old), before)
+        old.close()
+        let upgraded = try LedgerStore(url: file)
+        let snapshot = try await upgraded.snapshot()
+        let archive = try await upgraded.archive()
+        let current = try JSONDecoder().decode(JournalArchive.self, from: archive)
+        XCTAssertEqual(current.version, 7)
+        // The two formats have identical row layouts before a restoration.
+        let v6 = try JSONEncoder().encode(JournalArchive(version: 6, rows: current.rows))
+        let copy = try LedgerStore(url: temporaryStore())
+        let recovered = try await copy.restoreArchive(v6)
+        XCTAssertEqual(recovered, snapshot)
     }
 
     func testSyntheticNextUpgradeRollsBackAndRunsOnlyOnce() async throws {
@@ -344,7 +470,7 @@ final class StorageTests: XCTestCase {
         let original = try SQLiteDatabase.open(at: file)
         let before = try history(original)
         original.close()
-        let migrations = LedgerSchema.migrations + [v7]
+        let migrations = LedgerSchema.migrations + [v8]
         var injected = false
         XCTAssertThrowsError(try SQLiteDatabase.open(at: file, migrations: migrations, beforeCommit: {
             injected = true
@@ -352,14 +478,14 @@ final class StorageTests: XCTestCase {
         }))
         XCTAssertTrue(injected)
         let restored = try SQLiteDatabase.open(at: file)
-        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 6)
-        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v7'"), 0)
+        XCTAssertEqual(try restored.integer("PRAGMA user_version"), 7)
+        XCTAssertEqual(try restored.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v8'"), 0)
         XCTAssertEqual(try history(restored), before)
         restored.close()
         for _ in 0..<2 {
             let upgraded = try SQLiteDatabase.open(at: file, migrations: migrations)
-            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 7)
-            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v7'"), 1)
+            XCTAssertEqual(try upgraded.integer("PRAGMA user_version"), 8)
+            XCTAssertEqual(try upgraded.integer("SELECT count(*) FROM sqlite_schema WHERE name='test_v8'"), 1)
             XCTAssertEqual(try history(upgraded), before)
             upgraded.close()
         }

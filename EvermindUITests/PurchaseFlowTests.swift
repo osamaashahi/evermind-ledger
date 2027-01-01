@@ -95,11 +95,12 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["currencySuggestion"])
         checkTotal("USD 5.00")
         tap(app.buttons["dayPurchase-Tea"])
-        tap(app.buttons["eraseExpense"])
+        tap(app.buttons["entryMore"])
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'eraseExpense' OR label BEGINSWITH 'Erase permanently'")).firstMatch)
         tap(app.alerts.buttons["Cancel"])
         tap(app.buttons["Close"])
         checkTotal("USD 5.00")
-        openMenuItem("settings", label: "Currency and settings")
+        openMenuItem("settings", label: "Settings")
         tap(app.buttons["journalData"])
         XCTAssertTrue(app.buttons["exportCSV"].waitForExistence(timeout: 15))
         tap(app.buttons["createBackup"])
@@ -109,7 +110,8 @@ final class PurchaseFlowTests: XCTestCase {
         launch()
         checkTotal("USD 5.00")
         tap(app.buttons["dayPurchase-Tea"])
-        tap(app.buttons["eraseExpense"])
+        tap(app.buttons["entryMore"])
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'eraseExpense' OR label BEGINSWITH 'Erase permanently'")).firstMatch)
         tap(app.alerts.buttons["Erase permanently"])
         checkTotal("USD 0.00")
         app.terminate()
@@ -143,7 +145,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 7.00")
         tap(app.buttons["dayPurchase-Tea"])
         tap(app.buttons["undoExpense"])
-        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Undo expense", "undoExpense")
+        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Remove expense", "undoExpense")
         tap(app.buttons.matching(confirm).firstMatch)
         checkTotal("USD 4.00")
 
@@ -167,7 +169,7 @@ final class PurchaseFlowTests: XCTestCase {
         enter("Flour", "280")
         checkTotal("USD 900.00")
 
-        openMenuItem("showSpending", label: "Filter spending")
+        openMenuItem("showSpending", label: "Spending")
         checkTotal("USD 900.00", id: "spending-USD")
         tap(app.segmentedControls.buttons["Today"])
         tap(app.buttons["chooseItems"])
@@ -258,13 +260,101 @@ final class PurchaseFlowTests: XCTestCase {
         // Tap the physical position even when the dismissal layer covers the button.
         menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let settings = app.buttons.matching(NSPredicate(
-            format: "identifier == %@ OR label == %@", "settings", "Currency and settings"
+            format: "identifier == %@ OR label == %@", "settings", "Settings"
         )).firstMatch
         XCTAssertFalse(settings.waitForExistence(timeout: 1))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
         XCTAssertEqual(field.value as? String, "milk")
         tap(menu)
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
+    }
+
+    func testMixedSaveUndoAndRemovalRecovery() {
+        start()
+        post("Tea 25")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 25.00")
+        post("Milk, Bread 150", expecting: "Add price later")
+        checkTotal("USD 175.00")
+        XCTAssertTrue(app.buttons["price-Milk"].exists)
+        XCTAssertFalse(app.buttons["reviewMessage"].exists)
+        tap(app.buttons["undoLastChange"])
+        checkTotal("USD 25.00")
+        XCTAssertFalse(app.buttons["price-Milk"].exists)
+        XCTAssertFalse(app.buttons["dayPurchase-Bread"].exists)
+        let tea = app.buttons["dayPurchase-Tea"]
+        tea.press(forDuration: 1.2)
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'removeExpense' OR label == 'Remove expense'")).firstMatch)
+        checkTotal("USD 0.00")
+        tap(app.buttons["undoLastChange"])
+        checkTotal("USD 25.00")
+        app.terminate()
+        launch()
+        checkTotal("USD 25.00")
+        XCTAssertTrue(tea.exists)
+        tea.swipeLeft()
+        let remove = app.buttons["swipeRemoveExpense"]
+        XCTAssertTrue(remove.waitForExistence(timeout: 8))
+        checkTotal("USD 25.00")
+        tap(remove)
+        checkTotal("USD 0.00")
+        tap(app.buttons["undoLastChange"])
+        checkTotal("USD 25.00")
+    }
+
+    func testSearchExpensesAndCompleteTwoPrices() {
+        start()
+        post("Tea 25, Milk, Bread")
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 25.00")
+        tap(app.buttons["pendingCount"])
+        tap(app.buttons["price-Milk"])
+        let price = app.textFields["priceInput"]
+        XCTAssertTrue(price.waitForExistence(timeout: 15))
+        price.typeText("50")
+        tap(app.buttons["saveNextPrice"])
+        let next = app.textFields.matching(NSPredicate(format: "label == 'Price for Bread'")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 15))
+        next.typeText("15")
+        tap(app.buttons["savePrice"])
+        XCTAssertTrue(app.staticTexts["All caught up."].waitForExistence(timeout: 15))
+        tap(app.buttons["backToDaybook"])
+        checkTotal("USD 90.00")
+        tap(app.buttons["allEntries"])
+        let search = app.textFields["expenseSearch"]
+        tap(search)
+        search.typeText("mil")
+        checkTotal("USD 50.00", id: "searchTotal-USD")
+        XCTAssertFalse(app.buttons["dayPurchase-Tea"].exists)
+        tap(app.buttons["Done"])
+        tap(app.buttons["dayPurchase-Milk"])
+        tap(app.buttons["Close"])
+        checkField(search, value: "mil")
+        tap(app.buttons["clearExpenseSearch"])
+        XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 15))
+    }
+
+    func testDaySwipeAndDraftDestination() {
+        start()
+        let total = app.buttons["dayTotal"]
+        XCTAssertTrue(total.waitForExistence(timeout: 20))
+        total.swipeRight()
+        XCTAssertTrue(app.buttons["returnToday"].waitForExistence(timeout: 8))
+        let date = app.staticTexts["composerDate"]
+        XCTAssertTrue(date.exists)
+        let earlier = date.label
+        let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
+        tap(field)
+        field.typeText("Milk 250")
+        total.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        tap(app.buttons["returnToday"])
+        XCTAssertEqual(date.label, earlier)
+        checkField(field, value: "Milk 250")
+        tap(app.buttons["moveDraft"])
+        XCTAssertFalse(date.exists)
+        tap(app.buttons["saveTyped"])
+        tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 250.00")
     }
 
     func testDaybookFirstRunAndPendingManualPrice() {
@@ -415,7 +505,7 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 11.00")
         tap(app.buttons["dayPurchase-bread"])
         tap(app.buttons["undoExpense"])
-        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Undo expense", "undoExpense")
+        let confirm = NSPredicate(format: "label == %@ AND identifier != %@", "Remove expense", "undoExpense")
         tap(app.buttons.matching(confirm).firstMatch)
         checkTotal("USD 8.00")
         XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
@@ -452,10 +542,10 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch.waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["typeExpense"].exists)
         tap(app.buttons["daybookMenu"])
-        XCTAssertTrue(app.buttons["All entries"].waitForExistence(timeout: 15) || app.buttons["menuEntries"].exists)
+        XCTAssertTrue(app.buttons["All expenses"].waitForExistence(timeout: 15) || app.buttons["menuEntries"].exists)
         XCTAssertFalse(app.buttons["conversations"].exists)
         XCTAssertFalse(app.buttons["Conversations"].exists)
-        tap(app.buttons.matching(NSPredicate(format: "identifier == 'menuEntries' OR label == 'All entries'")).firstMatch)
+        tap(app.buttons.matching(NSPredicate(format: "identifier == 'menuEntries' OR label == 'All expenses'")).firstMatch)
         tap(app.buttons["backToDaybook"])
         tap(app.buttons["askEvermind"])
         tap(app.buttons["askToday"])

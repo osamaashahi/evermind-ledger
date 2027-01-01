@@ -126,6 +126,12 @@ A saved answer contains the ledger checkpoint, ordered revision IDs, integer tot
 
 The [regression tests](../EvermindTests/FrozenAnswerTests.swift) include two questions at revision zero with different gaps, repeated identical questions, cross-chat changes, migration rollback and interrupted writes. Explicit erasure removes dependent answers and preserves unrelated operands.
 
+### Native v7 removal recovery
+
+[LedgerStore](../Evermind/Storage/LedgerStore.swift) reverses a save in one transaction. Each active payment must still match its captured revision and each unpriced card must still be open. A conflict rolls back the entire group.
+
+Removal appends a void. The temporary Undo action identifies the exact payment, revision and removal operation. Restoration appends a successor to that void with the same payment ID, line ID, original currency, date, price, label and measurements. The v7 validation triggers reject any different restoration. Spending checkpoints between the two events continue to show the expense as removed. A permanent erase also removes the intervening void receipts. Version 6 backups have the same table layout and remain readable.
+
 ### Preferences and money
 
 - **First price.** The ledger starts without a currency. Store the original text, number format and send ID before asking. Maintain one recoverable currency question per ledger. A suggestion has no authority to post spending. Confirm with one serialized operation that persists the selection and binds outstanding inputs to it. Resume each input by its original ID. A retry or crash must never count it twice.
@@ -140,7 +146,7 @@ The prototype already sets SQLite `user_version = 1` and leaves `application_id 
 Use one transaction per upgrade. The [production v1 → v2 migration](../Evermind/Storage/LedgerSchema.swift) preserves the code and scale referenced by existing payments, creates the default preference and assigns the ledger a stable identity. Validate the new schema, version and foreign keys before commit. A failure must leave the old file usable.
 
 1. **Success.** Reopen a populated v1 file twice. Verify exact source and line IDs, prices, prior repairs, edits, voids, pending drafts and the original currency. Verify an empty store still needs a first choice.
-2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4, v4 → v5 and v5 → v6 migrations and a test-only v6 → v7 change to ensure the upgrade runner remains reusable.
+2. **Failure.** Inject a failure after writing schema and version but before commit. Reopen at v1 and compare schema, rows and keys. Retry successfully. Repeat with the production v3 → v4, v4 → v5, v5 → v6 and v6 → v7 migrations and a test-only v7 → v8 change to ensure the upgrade runner remains reusable.
 
 ### Step 2 · Quantities and clarification
 

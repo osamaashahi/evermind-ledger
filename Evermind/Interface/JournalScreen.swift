@@ -8,11 +8,18 @@ struct JournalScreen: View {
     @State private var savedCount = 0
     @State private var page: JournalPage = .day
     @State private var selectedDay: String?
+    @State private var navigation = JournalNavigation()
+    @State private var history: [JournalPage] = []
+    @State private var receipt: JournalReceipt?
+    @State private var undoing = false
+    @State private var inputError: String?
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @State private var sheet: ConversationSheet?
     @State private var pendingChoice = false
     @State private var notice: String?
     @State private var today = PurchaseDay.key(Date())
     @FocusState private var typing: Bool
+    @FocusState private var searching: Bool
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -35,6 +42,9 @@ struct JournalScreen: View {
         .sensoryFeedback(.success, trigger: savedCount)
         .onChange(of: ledger.snapshot) { previous, current in
             if let previous, let current {
+                if previous.purchases != current.purchases || previous.waitingForPrice != current.waitingForPrice {
+                    receipt = JournalReceipt(from: previous, to: current, removal: ledger.lastRemoval)
+                }
                 // One confirmation per commit, even for a whole shopping list.
                 if phase == .active, current.purchases.count > previous.purchases.count {
                     savedCount += 1
@@ -50,8 +60,7 @@ struct JournalScreen: View {
                 }
                 if case .message(let id) = page, let message = current.messages.first(where: { $0.id == id }),
                    [.posted, .discarded, .linked, .question].contains(message.state) {
-                    selectedDay = message.input.day == today ? nil : message.input.day
-                    page = .day
+                    back()
                 }
                 announceChanges(from: previous, to: current)
             }
@@ -86,7 +95,8 @@ struct JournalScreen: View {
                     case .spending: SpendingSheet(ledger: ledger, filter: todayFilter)
                     case .edit(let purchase): DaybookExpenseSheet(ledger: ledger, purchase: purchase)
                     case .price(let original, let part, let number):
-                        PriceSheet(ledger: ledger, message: original, part: part, number: number)
+                        PendingPriceFlow(ledger: ledger, message: original, part: part, number: number,
+                                         batch: page == .pending)
                     case .review(let message): MessageReviewSheet(ledger: ledger, message: message)
                     }
                 }
@@ -123,7 +133,7 @@ struct JournalScreen: View {
 
     private func fill(_ example: String) {
         guard !sending, let id = ledger.snapshot?.activeChatID else { return }
-        composers.update(example, in: id)
+        composers.update(example, in: id, day: destinationDay)
         typing = true
     }
 
@@ -175,6 +185,7 @@ struct JournalScreen: View {
 
     private func send(_ input: ChatInput) {
         guard !sending, !ledger.isBusy, !input.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        inputError = nil
         typing = false
         if let offer = DaybookLanguage.offer(input) {
             showComparison(input, offer: offer)
@@ -188,13 +199,13 @@ struct JournalScreen: View {
             present(.result(input.text, query))
             return
         case .number:
-            if snapshot.waitingForPrice.isEmpty { notice = "Include the item name, for example Tea 180." }
+            if snapshot.waitingForPrice.isEmpty { correctInput("Add an item name, for example Tea 180.") }
             else { priceInput = input }
             return
         case .entries(let entries):
             if let hint = ConversationParser.suggestedCurrency(input),
                let pending = snapshot.messages.currencyHint(for: snapshot.pending), pending != hint {
-                notice = "Choose the currency for your pending expenses first."
+                correctInput("Choose the currency for your pending expenses first.")
                 return
             }
             command = .saveJournal(input, entries)
@@ -209,66 +220,147 @@ struct JournalScreen: View {
                 composers.finish(input, succeeded: true)
                 if let message = ledger.snapshot?.messages.first(where: { $0.id == input.id }) {
                     if message.state == .posted {
-                        selectedDay = message.input.day == today ? nil : message.input.day
-                        page = .day
+                        selectDay(message.input.day)
                     } else {
-                        page = .message(message.id)
+                        navigate(to: .message(message.id))
                     }
                 }
             } catch {
                 composers.finish(input, succeeded: false)
-                notice = error.localizedDescription
+                correctInput(error.localizedDescription)
             }
         }
     }
 
-    // A backdated entry follows the visible day. Relative questions keep the
-    // real civil date as their reference, even while browsing older entries.
-    private func journalInput(in snapshot: LedgerSnapshot) -> ChatInput {
-        let id = snapshot.activeChatID
-        let input = composers.input(in: id, day: today, currency: snapshot.currency)
-        guard page == .day, let day = selectedDay, day != today else { return input }
-        let route = ConversationParser.journalRoute(input, known: snapshot.knownNames)
-        if case .query = route { return input }
-        if DaybookLanguage.offer(input) != nil { return input }
-        return composers.input(in: id, day: day, currency: snapshot.currency)
+    private var destinationDay: String { page == .day ? selectedDay ?? today : today }
+
+    private func correctInput(_ explanation: String) {
+        inputError = explanation
+        typing = true
+        if voiceOver { UIAccessibility.post(notification: .announcement, argument: explanation) }
+    }
+
+    private var backTitle: String {
+        switch history.last {
+        case .all: return "All expenses"
+        case .pending: return "Pending"
+        default: return EvermindApp.displayName
+        }
+    }
+
+    private func back() {
+        typing = false
+        page = history.popLast() ?? .day
+    }
+
+    private func navigate(to next: JournalPage) {
+        typing = false
+        guard next != page else { return }
+        if let index = history.firstIndex(of: next) {
+            history.removeSubrange(index...)
+        } else if case .message = page {
+            // An unfinished expense remains accessible in Pending.
+        } else {
+            history.append(page)
+        }
+        page = next
+    }
+
+    private func selectDay(_ key: String) {
+        typing = false
+        selectedDay = key == today ? nil : key
+        history.removeAll()
+        page = .day
+    }
+
+    private func undo(_ command: LedgerSession.Change) {
+        guard !ledger.isBusy, !undoing else { return }
+        undoing = true
+        let generation = ledger.generation
+        Task {
+            defer { undoing = false }
+            guard ledger.generation == generation else { return }
+            do {
+                try await ledger.apply(command)
+                if case .undoSave = command, voiceOver {
+                    UIAccessibility.post(notification: .announcement, argument: "Save undone.")
+                }
+            } catch { notice = error.localizedDescription }
+        }
+    }
+
+    @ViewBuilder private var feedback: some View {
+        if let receipt, !typing, !searching, sheet == nil, phase == .active, inputError == nil {
+            JournalFeedback(receipt: receipt, undo: undo)
+                .disabled(undoing || ledger.isBusy)
+                .task(id: receipt.id) {
+                    do {
+                        try await Task.sleep(for: .seconds(voiceOver ? 18 : 7))
+                        if self.receipt?.id == receipt.id { self.receipt = nil }
+                    } catch { /* A newer change or sheet cancelled this timer. */ }
+                }
+        }
+    }
+
+    private func compactTotal(_ snapshot: LedgerSnapshot) -> String? {
+        guard page == .day, navigation.pastSummary(on: destinationDay),
+              let totals = try? snapshot.totals(on: destinationDay), !totals.isEmpty else { return nil }
+        let date = dayLabel(destinationDay, today: today)
+        guard totals.count == 1, let (code, amount) = totals.first else { return date + " · Multiple currencies" }
+        return date + " · " + code.code + " " + code.journalAmount(amount)
     }
 
     private func journal(_ current: LedgerSnapshot) -> some View {
         let id = current.activeChatID
-        let input = journalInput(in: current)
-        let binding = Binding(get: { composers.texts[id] ?? "" }, set: { composers.update($0, in: id) })
+        let input = composers.journalInput(in: current, selected: destinationDay, today: today)
+        let binding = Binding(get: { composers.texts[id] ?? "" }, set: {
+            inputError = nil
+            composers.update($0, in: id, day: destinationDay)
+        })
         return VStack(spacing: 0) {
-            VStack(spacing: 0) {
-                JournalBar(page: page, pending: current.pendingCount, perform: perform)
-                if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
-                    ScrollView {
-                        PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
-                                       present: present, change: change).padding(22)
-                    }.id(turn.id)
-                } else {
-                    LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
-                                 canSuggest: !typing && input.text.isEmpty, perform: perform)
-                        .id(page)
+            JournalBar(page: page, pending: current.pendingCount, compactTotal: compactTotal(current),
+                       backTitle: backTitle, back: back, perform: perform)
+                .overlay {
+                    if typing || searching {
+                        Color.clear.contentShape(Rectangle())
+                            .onTapGesture { typing = false; searching = false }
+                            .accessibilityHidden(true)
+                    }
                 }
-                if let failure = ledger.backgroundFailure {
-                    Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
-                }
+            if case .message(let messageID) = page, let turn = current.messages.first(where: { $0.id == messageID }) {
+                ScrollView {
+                    PendingDetails(ledger: ledger, snapshot: current, message: turn, today: today,
+                                   present: present, change: change).padding(22)
+                }.id(turn.id)
+            } else {
+                LedgerScreen(snapshot: current, page: page, today: today, selected: selectedDay ?? today,
+                             canSuggest: !typing && input.text.isEmpty, focus: $typing, searchFocus: $searching,
+                             highlighted: receipt?.highlighted ?? [], navigation: $navigation, perform: perform)
+                    .id(page)
             }
-            .overlay {
-                // Consume the touch above the journal, leaving composer controls live.
-                if typing {
-                    Color.clear.contentShape(Rectangle())
-                        .onTapGesture { typing = false }
-                        .gesture(DragGesture().onEnded { _ in typing = false })
-                        .accessibilityHidden(true)
-                }
+            if let failure = ledger.backgroundFailure {
+                Text(failure).font(.footnote).foregroundStyle(Color.accentColor)
             }
             if case .message = page {
                 EmptyView()
             } else {
+                feedback
+                if let inputError {
+                    Text(verbatim: inputError)
+                        .font(.footnote).foregroundStyle(Color.accentColor)
+                        .padding(.horizontal, 14).onTapGesture { typing = false }
+                        .accessibilityIdentifier("composerError")
+                }
                 JournalActions(snapshot: current, text: binding, input: input, sending: sending, focus: $typing,
+                               destinationDay: destinationDay, moveDraft: { composers.moveDraft(in: id, to: destinationDay) },
                                submit: { send(input) }, manual: { present(.manual) }, ask: { present(.ask) })
+                    .overlay {
+                        if searching {
+                            Color.clear.contentShape(Rectangle())
+                                .onTapGesture { searching = false }
+                                .accessibilityHidden(true)
+                        }
+                    }
             }
         }
         .frame(maxWidth: 660)
@@ -279,13 +371,9 @@ struct JournalScreen: View {
     private func perform(_ action: JournalAction) {
         switch action {
         case .example(let text): fill(text)
-        case .page(let next):
-            typing = false
-            page = next
-        case .day(let key):
-            typing = false
-            selectedDay = key == today ? nil : key
-            page = .day
+        case .page(let next): navigate(to: next)
+        case .day(let key): selectDay(key)
+        case .remove(let purchase): change(.undo(purchase, UUID()))
         case .change(let command): change(command)
         case .sheet(let destination): present(destination)
         }
@@ -297,7 +385,7 @@ struct JournalScreen: View {
               let reference = LedgerPriceSeries.groups(in: snapshot).first(where: {
                   $0.id.name == ItemName.identity(offer.item) && $0.id.currency == currency && $0.id.per == quantity.per
               }) else {
-            notice = "Record a purchase of \(offer.item) with a matching quantity and currency first."
+            correctInput("Record \(offer.item) with a matching quantity and currency first.")
             return
         }
         let draft = PurchaseDraft(id: input.id, item: reference.latest.purchase.item, amount: offer.amount,

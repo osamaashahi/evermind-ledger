@@ -1,6 +1,6 @@
 # Sumrise for iPhone
 
-Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. The menu opens **Price book**, **Pending**, **All entries**, filters, appearance and currency settings.
+Daybook opens on today’s spending. The date strip marks days with entries. Tap the date above the total to reach older dates, the total to inspect spending, or a row to see its details. The menu opens **Price book**, **Pending**, **All expenses**, **Spending**, **Appearance** and **Settings**.
 
 ## Ink and Paper
 
@@ -14,7 +14,18 @@ On the Home Screen, look for **Sumrise** with an orange sunrise behind a cream r
 
 Use a Mac with Xcode 26 or newer. Open **Evermind.xcodeproj**, select the **Evermind** scheme and pick an iPhone Simulator running iOS 17 or later. Choose **Product → Run**. To use a physical iPhone, select your own development team under Signing & Capabilities. Choose **Product → Test** for the iOS test targets.
 
-**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Undo retains history. Open **Currency and settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
+**Use fictional expenses.** This development build uses a local QA database excluded from device backups. Removing an expense retains history. Open **Settings → Journal data** for [encrypted backup, restore, CSV export and erasure](JournalData.md). Verify recovery on an isolated device before personal use. The English parser and optional expense suggestions run locally. Tap the circular up arrow inside the field to submit. Verify saved item names and dates, and check the purchases behind an answer.
+
+Before installing over an earlier build, export an encrypted backup if you might want to downgrade. In the previous build this is under **Currency and settings → Journal data**. This update reads old backups and upgrades the local journal to schema 7 on launch. Older builds cannot open the upgraded journal.
+
+## Test everyday tasks
+
+- Type “Milk” and tap the arrow. The pending row should add nothing to the total. “Milk, Bread 150” should record only 150. Undo that mixed save and verify the earlier Milk row remains. Familiar names work alone. For an unfamiliar name, type “Item ?” or tap **+** and leave the amount blank.
+- Paste a list with a purchase on each line. Check the saved and pending counts. Use **Pending** to add missing amounts. With currency set and several unpriced items, **Save & next** advances to another item. **Save price** closes the sheet.
+- Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
+- Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
+- In **All expenses**, search for an item. Only matching paid amounts contribute to each currency total. Open and close a result, clear the search and check the previous list position.
+- Swipe left on a saved row to reveal **Remove**, or long-press and choose **Remove expense**. Swiping alone should leave the total unchanged. Tap **Undo** promptly to restore it and verify its original date, quantity, edits and price. Inside the editor, **More** holds the original entry history and permanent erasure. Permanent erasure has no Undo.
 
 ## Try a first day
 
@@ -25,7 +36,7 @@ Start with a fresh test ledger, English (US) number formatting and a currency wi
 3. In the Daybook input bar, enter “Is 1.5 L of milk for 300 cheaper?” The new rate is 200 per litre, 5 less. Close without saving. Spending should still be 560.
 4. Repeat the comparison and confirm the purchase. Spending should reach 860. Open **Price book** to check both prices. Ask “Is milk getting more expensive?” The newer purchase should be cheaper. Ask for the last price again. Check the new purchase appears.
 5. Tap **+** for a new expense. Enter Rice and 500 g. Leave the amount blank and save as pending. Relaunch the app. Spending should still be 860. Add a price of 120 to the pending row. Expect 980 total and a rice price of 240 per kg.
-6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Undo the expense and verify a total of 860.
+6. Tap the rice row and change its quantity to 1 kg. Expect 980 total and 120 per kg. Check the original and edited quantities in the entry history. Choose **Remove expense** and verify a total of 860. Tap **Undo** to restore the same expense and confirm the total is 980 again.
 
 ## Standalone lookups
 

@@ -18,7 +18,8 @@ enum JournalFileError: LocalizedError {
 /// order, triggers and constraints always come from the local application.
 struct JournalArchive: Codable, Sendable {
     static let maximumSize = 32 * 1024 * 1024
-    static let schema: Int64 = 6
+    // v7 only changes validation triggers, so v6 rows restore unchanged.
+    static let schema: Int64 = 7
     static let tables = ["ledger_identity", "currency", "default_currency", "chats",
                          "chat_selection", "receipts", "discarded", "chat_messages",
                          "chat_parts", "revisions", "lines", "confirmed_labels"]
@@ -77,7 +78,7 @@ extension LedgerStore {
     func restoreArchive(_ data: Data) throws -> LedgerSnapshot {
         guard data.count <= JournalArchive.maximumSize else { throw JournalFileError.tooLarge }
         guard let file = try? JSONDecoder().decode(JournalArchive.self, from: data),
-              file.version == JournalArchive.schema, Set(file.rows.keys) == Set(JournalArchive.tables)
+              (6...JournalArchive.schema).contains(file.version), Set(file.rows.keys) == Set(JournalArchive.tables)
         else { throw JournalFileError.invalid }
         return try database.transaction {
             try requireEmptyJournal()
@@ -145,8 +146,12 @@ extension LedgerStore {
         let snapshot = try database.transaction {
             guard try readSnapshot().purchases.contains(purchase) else { throw LedgerError.conflict }
             let history = try readSource(for: purchase)
-            let revisions = Set(history.map(\.purchase.revision))
-            let operations = Set(history.flatMap { [$0.draft.id, $0.priorDraft?.id].compactMap { $0 } })
+            // A restored purchase has intervening voids with no line or
+            // source draft. Include their receipts and answer checkpoints.
+            let chain = try database.rows("SELECT seq, operation_id FROM revisions WHERE payment_id=?",
+                                          [.id(purchase.id)]) { try ($0.integer(0), $0.id(1)) }
+            let revisions = Set(chain.map { $0.0 })
+            let operations = Set(chain.map { $0.1 }).union(history.compactMap { $0.priorDraft?.id })
             let names = Set(history.map { ItemName.key($0.purchase.item) })
             let parent = try database.rows("""
                 SELECT message_id,number_message FROM chat_parts WHERE operation_id=?

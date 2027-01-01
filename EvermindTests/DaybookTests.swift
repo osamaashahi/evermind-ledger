@@ -25,7 +25,47 @@ final class DaybookTests: XCTestCase {
         XCTAssertEqual(book.day(day).totals, [usd: .max, jpy: 500])
         let overflow = Daybook(LedgerSnapshot(currency: usd, purchases: rows + [row(1, usd)], pending: []))
         XCTAssertNil(overflow.day(day).totals)
+        XCTAssertNil(try XCTUnwrap(overflow.search("COFFEE")).totals)
         XCTAssertTrue(book.day("2026-12-29").entries.isEmpty)
+    }
+
+    func testSearchShowsMatchedDatesAndPendingButTotalsOnlyPaidMatches() throws {
+        let previous = "2026-12-29"
+        let jpy = LedgerCurrency(code: "JPY", scale: 0)
+        func row(_ item: String, _ amount: Int64, _ code: LedgerCurrency, _ date: String) -> Purchase {
+            Purchase(id: UUID(), lineID: UUID(), revision: 1, item: item,
+                     amountMinor: amount, currency: code, paidDay: date)
+        }
+        let rows = [
+            row("Oat milk", 450, usd, day), row("Egg", 225, usd, day),
+            row("Milk", 350, usd, previous), row("Milk", 250, jpy, previous),
+            row("Bread", 500, usd, "2026-12-27")
+        ]
+        let draft = PurchaseDraft(id: UUID(), item: "Soy milk", amount: "999", format: format, paidDay: day)
+        let index = Daybook(LedgerSnapshot(currency: usd, purchases: rows, pending: [draft]))
+        let result = try XCTUnwrap(index.search("  MILK  "))
+        XCTAssertEqual(result.days.map(\.id), [day, previous])
+        XCTAssertEqual(result.pending, 1)
+        XCTAssertEqual(result.days.first?.totals, [usd: 450])
+        XCTAssertEqual(result.totals, [usd: 800, jpy: 250])
+        XCTAssertEqual(index.search("soy")?.totals, [:])
+        XCTAssertEqual(index.search("eggs")?.totals, [usd: 225])
+        XCTAssertEqual(index.search("oat  mi")?.totals, [usd: 450])
+        XCTAssertEqual(index.search("tea")?.days.count, 0)
+        XCTAssertNil(index.search("   "))
+    }
+
+    func testRestoredExpenseOnlyShowsEditedWhenItsContentsChanged() {
+        let id = UUID()
+        func row(_ revision: Int64, quantity: String? = nil) -> Purchase {
+            Purchase(id: id, lineID: UUID(), revision: revision, item: "Milk",
+                     amountMinor: 405, currency: usd, paidDay: day, quantity: quantity)
+        }
+        let restored = row(3)
+        var snapshot = LedgerSnapshot(currency: usd, purchases: [restored], pending: [], editHistory: [id: [row(1)]])
+        XCTAssertFalse(Daybook.Entry.purchase(restored).wasEdited(in: snapshot))
+        snapshot.editHistory[id] = [row(1, quantity: "1 L"), row(2)]
+        XCTAssertTrue(Daybook.Entry.purchase(restored).wasEdited(in: snapshot))
     }
 
     func testTrendUsesOnlySameItemCurrencyAndMeasurement() {

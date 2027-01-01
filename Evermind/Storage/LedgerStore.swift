@@ -138,23 +138,78 @@ actor LedgerStore {
 
     private func change(_ original: Purchase, id: UUID, draft: PurchaseDraft?) throws -> LedgerSnapshot {
         try database.transaction {
-            let kind = draft == nil ? "void" : "edit"
-            if try isReplay(id: id, kind: kind, target: original.revision, draft: draft) {
-                return try readSnapshot()
+            try appendChange(original, id: id, draft: draft)
+            return try readSnapshot()
+        }
+    }
+
+    private func appendChange(_ original: Purchase, id: UUID, draft: PurchaseDraft?) throws {
+        let kind = draft == nil ? "void" : "edit"
+        if try isReplay(id: id, kind: kind, target: original.revision, draft: draft) { return }
+        let current = try database.rows(Self.activePurchases + " WHERE p.seq = ?",
+                                        [.integer(original.revision)], read: Self.purchase)
+        guard current.first == original else { throw LedgerError.conflict }
+        try receive(id: id, kind: kind, target: original.revision, draft: draft)
+        if let draft {
+            try save(draft, currency: original.currency, original: original)
+        } else {
+            try database.insert("""
+                INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day, code, scale)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """, [.id(id), .id(original.id), .integer(original.revision), .now,
+                      .text(original.paidDay), .text(original.currency.code), .integer(Int64(original.currency.scale))])
+        }
+    }
+
+    /// Reverse only the exact rows displayed in the save confirmation. A stale
+    /// price, edit, removal or completed card cancels the entire reversal.
+    func undoSave(_ purchases: [Purchase], pending: [ChatPart] = []) throws -> LedgerSnapshot {
+        guard !purchases.isEmpty || !pending.isEmpty,
+              Set(purchases.map(\.id)).count == purchases.count,
+              Set(pending.map(\.id)).count == pending.count else { throw LedgerError.conflict }
+        return try database.transaction {
+            for purchase in purchases {
+                try appendChange(purchase, id: UUID(), draft: nil)
             }
-            let current = try database.rows(Self.activePurchases + " WHERE p.seq = ?",
-                                            [.integer(original.revision)], read: Self.purchase)
-            guard current.first == original else { throw LedgerError.conflict }
-            try receive(id: id, kind: kind, target: original.revision, draft: draft)
-            if let draft {
-                try save(draft, currency: original.currency, original: original)
-            } else {
-                try database.insert("""
-                    INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day, code, scale)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """, [.id(id), .id(original.id), .integer(original.revision), .now,
-                          .text(original.paidDay), .text(original.currency.code), .integer(Int64(original.currency.scale))])
+            for (id, cards) in Dictionary(grouping: pending, by: \.messageID) {
+                guard let message = try messages(id).first, message.state == .posted
+                else { throw LedgerError.conflict }
+                for card in cards {
+                    guard card.needsPrice, message.parts.contains(card) else { throw LedgerError.conflict }
+                    try database.execute("UPDATE chat_parts SET discarded=1 WHERE id=?", [.id(card.id)])
+                }
             }
+            return try readSnapshot()
+        }
+    }
+
+    /// Append a restoration to this specific void. Keeping both revisions
+    /// preserves historical spending checkpoints and the payment's identity.
+    func restoreExpense(_ original: Purchase, removalID: UUID) throws -> LedgerSnapshot {
+        try database.transaction {
+            let removals = try database.rows("""
+                SELECT seq FROM revisions r WHERE r.operation_id=? AND r.payment_id=?
+                  AND r.replaces=? AND r.line_id IS NULL
+                  AND NOT EXISTS (SELECT 1 FROM revisions n WHERE n.replaces=r.seq)
+                """, [.id(removalID), .id(original.id), .integer(original.revision)]) { try $0.integer(0) }
+            guard let target = removals.first,
+                  let source = try readSource(for: original).first else { throw LedgerError.conflict }
+            let draft = PurchaseDraft(id: UUID(), item: source.draft.item, amount: source.draft.amount,
+                                      format: source.draft.format, paidDay: source.draft.paidDay,
+                                      quantity: source.draft.quantity)
+            try receive(id: draft.id, kind: "edit", target: target, draft: draft)
+            let sequence = try database.insert("""
+                INSERT INTO revisions(operation_id, payment_id, replaces, recorded_ms, paid_day,
+                                      code, scale, total_minor, line_id)
+                SELECT ?, payment_id, ?, ?, paid_day, code, scale, total_minor, line_id
+                FROM revisions WHERE seq=?
+                """, [.id(draft.id), .integer(target), .now, .integer(original.revision)])
+            try database.insert("""
+                INSERT INTO lines(revision, line_id, raw_label, item_key, amount_minor, quantity_decimal,
+                                  unit, quoted_minor, price_basis)
+                SELECT ?, line_id, raw_label, item_key, amount_minor, quantity_decimal,
+                       unit, quoted_minor, price_basis FROM lines WHERE revision=?
+                """, [.integer(sequence), .integer(original.revision)])
             return try readSnapshot()
         }
     }

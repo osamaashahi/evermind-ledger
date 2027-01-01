@@ -183,7 +183,7 @@ struct DaybookExpenseSheet: View {
                 DaybookSheetTitle(title: purchase == nil ? "New expense" : "Expense details")
                 date
                 inputs
-                if let purchase {
+                if let purchase, !unchanged {
                     original(purchase)
                 }
                 Button(title, action: commit)
@@ -214,8 +214,8 @@ struct DaybookExpenseSheet: View {
         .alert("Couldn’t save", isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
         )) { Button("OK", role: .cancel) {} } message: { Text(failure ?? "") }
-        .confirmationDialog("Undo this expense?", isPresented: $undo, titleVisibility: .visible) {
-            Button("Undo expense", role: .destructive) { commit(removing: true) }
+        .confirmationDialog("Remove this expense?", isPresented: $undo, titleVisibility: .visible) {
+            Button("Remove expense", role: .destructive) { commit(removing: true) }
         } message: { Text("This removes the expense from spending and keeps its history.") }
         .alert("Permanently erase this expense?", isPresented: $erasing, presenting: purchase) { item in
             Button("Cancel", role: .cancel) {}
@@ -344,16 +344,22 @@ struct DaybookExpenseSheet: View {
             .font(.subheadline.weight(.medium))
             .disabled(!unchanged)
         }
-        Button("View original entry and edits") { focus = nil; route = .source }
-            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
-            .accessibilityIdentifier("entrySource")
         Divider().overlay(Color.journalRule)
-        Button("Undo expense", role: .destructive) { focus = nil; undo = true }
-            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
-            .accessibilityIdentifier("undoExpense")
-        Button("Erase permanently…", role: .destructive) { focus = nil; erasing = true }
-            .font(.footnote).frame(minHeight: 44)
-            .accessibilityIdentifier("eraseExpense")
+        HStack {
+            Menu {
+                Button("View original entry and edits") { focus = nil; route = .source }
+                    .accessibilityIdentifier("entrySource")
+                Button("Erase permanently…", role: .destructive) { focus = nil; erasing = true }
+                    .accessibilityIdentifier("eraseExpense")
+            } label: {
+                Text("More").frame(minWidth: 44, minHeight: 44)
+            }
+            .accessibilityIdentifier("entryMore")
+            Spacer()
+            Button("Remove expense", role: .destructive) { focus = nil; undo = true }
+                .frame(minHeight: 44).accessibilityIdentifier("undoExpense")
+        }
+        .font(.subheadline.weight(.medium))
     }
 
     private func commit() { commit(removing: false) }
