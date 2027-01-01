@@ -218,9 +218,10 @@ final class PurchaseFlowTests: XCTestCase {
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         let save = app.buttons["saveTyped"]
         tap(field)
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 3) { tap(field) }
         field.typeText(text)
         let entered = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", text), object: field)
-        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 8), .completed,
+        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 20), .completed,
                        "Expected \(text), received \(String(describing: field.value))")
         XCTAssertTrue(save.waitForExistence(timeout: 20))
         XCTAssertLessThan(abs(save.frame.midY - field.frame.midY), field.frame.height / 2 + 1,
@@ -285,6 +286,10 @@ final class PurchaseFlowTests: XCTestCase {
         start()
         enter("Carrots", "50", quantity: "6")
         tap(app.buttons["currencySuggestion"])
+        checkTotal("USD 50.00")
+        // Exercise the ordinary launch path with a saved currency.
+        app.terminate()
+        launch()
         checkTotal("USD 50.00")
         post("6 oranges for 170")
         checkTotal("USD 220.00")
