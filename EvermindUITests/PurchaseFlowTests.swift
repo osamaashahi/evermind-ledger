@@ -766,8 +766,12 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(action.frame.minX, frame.minX - 1)
         XCTAssertLessThanOrEqual(action.frame.maxX, frame.maxX + 1)
         XCTAssertEqual(action.frame.midY, frame.midY, accuracy: 2)
-        XCTAssertEqual(tea.frame.minX, frame.minX, accuracy: 2)
-        XCTAssertEqual(tea.frame.height, frame.height, accuracy: 2)
+        // iOS exposes the full List cell while closed and the two inset
+        // buttons once open. Check that the text stays inside the cell and
+        // the purchase ends exactly where Delete begins.
+        XCTAssertGreaterThanOrEqual(tea.frame.minX, frame.minX - 1)
+        XCTAssertEqual(tea.frame.maxX, action.frame.minX, accuracy: 2)
+        XCTAssertEqual(tea.frame.midY, action.frame.midY, accuracy: 2)
         checkTotal("USD 65.00")
         tap(action)
         checkTotal("USD 40.00")
