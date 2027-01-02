@@ -84,7 +84,6 @@ struct EntryHistory: View {
 
     @ViewBuilder private func timeline(_ history: EntryHistoryPresentation) -> some View {
         HStack(spacing: 10) {
-            JournalEtching(category: purchase.category, item: purchase.item)
             Text(verbatim: purchase.itemWithVariety).font(.journal(.body))
             JournalLeader()
             Text(verbatim: purchase.price).font(.journal(.headline)).monospacedDigit()

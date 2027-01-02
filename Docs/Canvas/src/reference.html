@@ -84,7 +84,7 @@ alertBox=(t,msg,a,extra='')=>'<div class="alert"><div>'+head(t)+p(msg)+extra+r('
 milk=box([17,12,6,1].map(d=>line('Milk','Dec '+d+' · 4 L · West Market','920')).join('')),
 details=box(r('Item','Milk')+r('Amount','920 PKR')+r('Date','17 Dec 2026')+r('Quantity','4 L')+r('Unit price','230 PKR / L')),
 more=section('More details')+box(r('Shop/Brand','West Market')+r('Variety','Whole')+r('Category','Groceries  ›')),
-edit=hdr('Expense details','×')+'<div class="context"><div class="line">'+stampFor('Milk')+
+edit=hdr('Expense details','×')+'<div class="context"><div class="line">'+
  '<span><div class="mono">Previous purchase</div><small>Dec 12 · West Market</small></span><div><b>PKR 230 / L</b><small>Same unit price</small></div></div>'+
  '<nav><button data-see="historical">Price book  ›</button><button data-see="item">Trends  ›</button></nav></div>'+
  '<div class="edit-fields"><label>Item</label>'+input('Milk')+'<label>Amount (PKR)</label>'+input('920')+'</div>'+
@@ -97,7 +97,7 @@ priceRows=box(line('17 Dec','920 PKR for 4 L','230')+line('12 Dec','920 PKR for 
 login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span></h1>'+stampFor('other')+head(t)+p(desc)+cta(a)+(b?cta(b,'soft'):'')+'</div>',
 fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR'));
 const eventRow=(title,detail,time)=>'<div class="event"><b>'+title+'</b>'+detail+'<small>17 Dec 2026, '+time+' AM PKT</small></div>';
-const timeline=changed=>hdr('Entry history','<button aria-label="Close entry history" data-see="'+(changed?'correctedAmount':'edit')+'">×</button>')+'<div class="trail-head">'+stampFor('Milk')+(changed?'Milk':'Milk · Whole')+'<i></i><b>PKR '+(changed?'960':'920')+'</b></div><div style="padding-top:20px">'+
+const timeline=changed=>hdr('Entry history','<button aria-label="Close entry history" data-see="'+(changed?'correctedAmount':'edit')+'">×</button>')+'<div class="trail-head">'+(changed?'Milk':'Milk · Whole')+'<i></i><b>PKR '+(changed?'960':'920')+'</b></div><div style="padding-top:20px">'+
  (changed?eventRow('Updated','Paid &nbsp;<s>PKR 920</s> &nbsp;→&nbsp; PKR 960','9:45')+eventRow('Details added','Added quantity · 4 L<br>Added shop/brand · West Market','8:30'):'')+
  eventRow('Original entry',big(changed?'“Milk 920”':'“4 L Milk (Whole) 920 at West Market”'),'8:15')+'</div>';
 const sampleExpense=(detail,amount)=>fx+head('17 December')+box(line('Milk',detail,amount)+line('Ride','Transport','740'));

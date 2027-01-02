@@ -475,8 +475,6 @@ struct PurchaseComparison: View {
                 let comparisonLayout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
                     : AnyLayout(HStackLayout(spacing: 10))
                 comparisonLayout {
-                    JournalEtching(category: purchase.category, item: purchase.item, size: 31)
-                        .foregroundStyle(Color.journalBody)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Previous purchase").ledgerSectionLabel()
                         Text([priceDay(previous), previous.shop].compactMap { $0 }.joined(separator: " · "))
