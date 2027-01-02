@@ -46,13 +46,18 @@ for(const key of Object.keys(db))if(key>='2026-10-01')db[key]=[];
 const mapped=new Map();
 ledgerData.forEach((list,i)=>list.forEach(r=>{
  const key='2026-'+(i+10)+'-'+String(r.day).padStart(2,'0');
- db[key].push([r.label,r.paid,r.qty?r.qty+' '+stock[r.label][0]+' · West Market':cap(r.cat)]);
+ db[key].push([r.label,r.paid,r.qty?r.qty+' '+(r.label==='Bread'?'pcs':stock[r.label][0])+' · West Market':'']);
  mapped.set(r.label,r.cat)
 }));
 """+journal[journal.index('const sum=rows=>'):]
 journal=journal.replace('function classify(item){','function classify(item){if(mapped.has(item))return mapped.get(item);')
 journal=journal.replace('</script>',"""const frame=opt.get('frame');
-if(frame==='pendingDay'){db[today].push(['Milk',null,'Groceries']);render(false)}
+if(frame==='entries'){
+ db[today]=[['Apples',480,'2 kg · West Market'],['Oranges',360,'12 pcs'],['Milk',920,'4 L · West Market'],
+            ['Pocket money',740,''],['Eggs',null,'1 dozen · Free-range'],['Rice',1140,'3 kg · Basmati · Edited']];
+ render(false)
+}
+if(frame==='pendingDay'){db[today].push(['Milk',null,'2 L']);render(false)}
 if(frame==='date'||frame==='weeks')$('#date').click();
 if(['groups','fold'].includes(frame))$('#groupByCategory').click();
 if(frame==='fold')$('.grouped').open=true;

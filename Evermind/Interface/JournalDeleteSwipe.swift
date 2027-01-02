@@ -5,6 +5,7 @@ import UIKit
 /// wrap a long row, slide it intact so the list never jumps under a finger.
 private struct SwipeRowLayout: Layout {
     var travel: CGFloat
+    let clearance: CGFloat
 
     var animatableData: CGFloat {
         get { travel }
@@ -18,15 +19,18 @@ private struct SwipeRowLayout: Layout {
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let row = subviews[0]
         var inset: CGFloat = 0
-        if travel > 0, bounds.width > JournalSwipe.actionWidth {
-            let narrow = ProposedViewSize(width: bounds.width - JournalSwipe.actionWidth, height: nil)
+        // Edge-to-edge prices need a little breathing room beside Delete.
+        let reserved = JournalSwipe.actionWidth + clearance
+        let shift = travel + clearance * min(1, travel / JournalSwipe.actionWidth)
+        if travel > 0, bounds.width > reserved {
+            let narrow = ProposedViewSize(width: bounds.width - reserved, height: nil)
             let size = row.sizeThatFits(narrow)
-            if size.height <= bounds.height && size.width <= bounds.width - JournalSwipe.actionWidth {
-                inset = min(travel, JournalSwipe.actionWidth)
+            if size.height <= bounds.height && size.width <= bounds.width - reserved {
+                inset = min(shift, reserved)
             }
         }
         // SwiftUI mirrors layout coordinates for right-to-left interfaces.
-        row.place(at: CGPoint(x: bounds.minX - travel + inset, y: bounds.minY),
+        row.place(at: CGPoint(x: bounds.minX - shift + inset, y: bounds.minY),
                   proposal: ProposedViewSize(width: bounds.width - inset, height: bounds.height))
     }
 }
@@ -35,6 +39,7 @@ struct JournalDeleteSwipe: ViewModifier {
     let id: String
     @Binding var revealed: String?
     let pending: Bool
+    let clearance: CGFloat
     let delete: () -> Void
 
     @Environment(\.layoutDirection) private var direction
@@ -63,7 +68,7 @@ struct JournalDeleteSwipe: ViewModifier {
         let travel = swipe.distance(drag)
         let armed = swipe.target(drag) == .delete
         let tracking = !legacyIdle || translation != nil
-        let row = SwipeRowLayout(travel: travel) {
+        let row = SwipeRowLayout(travel: travel, clearance: clearance) {
             content.accessibilityAction(named: Text("Delete")) { delete() }
         }
             .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }

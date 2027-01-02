@@ -894,8 +894,13 @@ final class PurchaseFlowTests: XCTestCase {
         post("Bought 2L milk for 410 and bread for 150", expecting: "Save")
         XCTAssertFalse(app.buttons["confirmDraft"].exists)
         checkTotal("USD 560.00")
-        XCTAssertTrue(app.buttons["dayPurchase-milk"].exists)
-        XCTAssertTrue(app.buttons["dayPurchase-bread"].exists)
+        let milk = app.buttons["dayPurchase-milk"]
+        let bread = app.buttons["dayPurchase-bread"]
+        XCTAssertTrue(milk.waitForExistence(timeout: 10))
+        XCTAssertTrue(milk.label.contains("205.00 / L"), milk.label)
+        XCTAssertTrue(bread.exists)
+        XCTAssertFalse(bread.label.contains(" / "), bread.label)
+        capture("Daybook with and without a unit price")
         ask("How much did I pay for milk last time?")
         checkTotal("USD 410.00", id: "answerPaid")
         checkTotal("USD 205.00 / L", id: "answerUnitPrice")

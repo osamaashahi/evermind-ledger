@@ -541,8 +541,6 @@ struct LedgerScreen: View {
         ForEach(day.entries) { entry in
             let first = day.entries.first?.id == entry.id
             let last = day.entries.last?.id == entry.id
-            let panel = UnevenRoundedRectangle(topLeadingRadius: first ? 11 : 0, bottomLeadingRadius: last ? 11 : 0,
-                                              bottomTrailingRadius: last ? 11 : 0, topTrailingRadius: first ? 11 : 0)
             let recent = isHighlighted(entry)
             if page == .pending, case .missing(let message, let part) = entry, editingPrice == part.id,
                let currency = message.currency {
@@ -556,24 +554,41 @@ struct LedgerScreen: View {
                     .id(part.id)
                     .modifier(listRow(entry.id, in: day, filtered: filtered))
             } else {
-                rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
-                    // Keep the group outline, separators and highlight stationary.
+                let button = rowButton(entry, multipleCurrencies: (totals?.count ?? 2) > 1)
                     .modifier(JournalDeleteSwipe(id: entry.id, revealed: $revealedEntry,
-                                                 pending: entry.isPending, delete: { delete(entry) }))
-                    .background {
-                        panel.fill(recent ? Color.journalPale : Color.paper)
-                            .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
-                    }
-                    .clipShape(panel)
-                    .overlay(alignment: .bottom) {
-                        if !last { Color.journalRuleSoft.frame(height: 1).allowsHitTesting(false) }
-                    }
-                    .overlay {
-                        panel.strokeBorder(Color.journalRule)
-                            .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
-                            .clipped().allowsHitTesting(false)
-                    }
-                    .modifier(listRow(entry.id, in: day, filtered: filtered))
+                                                 pending: entry.isPending, clearance: page == .day ? 10 : 0,
+                                                 delete: { delete(entry) }))
+                if page == .day {
+                    button
+                        .background(recent ? Color.journalPale : Color.clear)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
+                        .clipped()
+                        .overlay(alignment: .top) {
+                            if first { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
+                        }
+                        .overlay(alignment: .bottom) {
+                            if last { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
+                        }
+                        .modifier(listRow(entry.id, in: day))
+                } else {
+                    let panel = UnevenRoundedRectangle(topLeadingRadius: first ? 11 : 0, bottomLeadingRadius: last ? 11 : 0,
+                                                      bottomTrailingRadius: last ? 11 : 0, topTrailingRadius: first ? 11 : 0)
+                    button
+                        .background {
+                            panel.fill(recent ? Color.journalPale : Color.paper)
+                                .animation(reduceMotion ? nil : .easeOut(duration: 0.32), value: recent)
+                        }
+                        .clipShape(panel)
+                        .overlay(alignment: .bottom) {
+                            if !last { Color.journalRuleSoft.frame(height: 1).allowsHitTesting(false) }
+                        }
+                        .overlay {
+                            panel.strokeBorder(Color.journalRule)
+                                .padding(.top, first ? 0 : -1).padding(.bottom, last ? 0 : -1)
+                                .clipped().allowsHitTesting(false)
+                        }
+                        .modifier(listRow(entry.id, in: day, filtered: filtered))
+                }
             }
         }
     }
@@ -593,10 +608,15 @@ struct LedgerScreen: View {
         return Button {
             if closing { revealedEntry = nil } else { open(entry) }
         } label: {
-            rowContent(entry, multipleCurrencies: multipleCurrencies)
-                .padding(.horizontal, 14).padding(.vertical, 5)
-                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-                .contentShape(Rectangle())
+            if page == .day {
+                DaybookEntryLabel(entry: entry, details: metadata(entry), action: actionLabel(entry),
+                                  multipleCurrencies: multipleCurrencies)
+            } else {
+                rowContent(entry, multipleCurrencies: multipleCurrencies)
+                    .padding(.horizontal, 14).padding(.vertical, 5)
+                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
         }
         .buttonStyle(.plain).multilineTextAlignment(.leading)
         .accessibilityIdentifier(identifier(entry))
@@ -685,7 +705,7 @@ struct LedgerScreen: View {
     private func metadata(_ entry: Daybook.Entry) -> String {
         var parts = [localizedQuantity(entry.quantity), entry.variety ?? "", entry.shop ?? ""].filter { !$0.isEmpty }
         if case .currency(let draft) = entry { parts.append(draft.amount) }
-        if let milliseconds = entry.recorded(in: snapshot) {
+        if page != .day, let milliseconds = entry.recorded(in: snapshot) {
             parts.append(Date(timeIntervalSince1970: Double(milliseconds) / 1000).formatted(date: .omitted, time: .shortened))
         }
         if entry.wasEdited(in: snapshot) { parts.append("Edited") }
@@ -795,6 +815,69 @@ private struct InlinePrice: View {
                 errorMessage = error.localizedDescription
                 focused = true
             }
+        }
+    }
+}
+
+/// Daybook keeps the total and the comparable rate on the same trailing edge.
+/// The timestamp is still available in All expenses and entry history.
+private struct DaybookEntryLabel: View {
+    let entry: Daybook.Entry
+    let details: String
+    let action: String
+    let multipleCurrencies: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var rate: LedgerUnitPrice? {
+        guard let purchase = entry.purchase, let unit = purchase.unitPrice,
+              !LedgerQuantity.isElectricity(purchase.item) || unit.per == "kWh" else { return nil }
+        return unit
+    }
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let line = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        VStack(alignment: .leading, spacing: 2) {
+            line {
+                Text(verbatim: entry.item)
+                    .font(.custom("EBGaramond-Medium", size: 17, relativeTo: .body))
+                    .lineLimit(stacked ? nil : 3)
+                if !stacked { JournalLeader() }
+                amount.layoutPriority(1)
+            }
+            if !details.isEmpty {
+                line {
+                    Text(verbatim: details)
+                        .lineLimit(stacked ? nil : 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if let rate {
+                        Text(verbatim: rate.bookLabel(showCurrency: multipleCurrencies))
+                            .monospacedDigit()
+                            .accessibilityLabel(Text(verbatim: rate.label))
+                            .layoutPriority(1)
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(Color.journalMuted)
+            }
+        }
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder private var amount: some View {
+        if let purchase = entry.purchase {
+            Text(verbatim: multipleCurrencies ? purchase.price : purchase.currency.journalAmount(purchase.amountMinor))
+                .font(.journal(.subheadline)).monospacedDigit()
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.7)
+                .accessibilityLabel(Text(verbatim: purchase.price))
+        } else {
+            Text(verbatim: action)
+                .font(.caption.weight(.medium)).foregroundStyle(Color.journalPending)
+                .padding(.vertical, 4).padding(.horizontal, 7)
+                .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.journalPendingBorder) }
         }
     }
 }

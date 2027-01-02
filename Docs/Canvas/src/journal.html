@@ -70,8 +70,16 @@ main::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
 .plot{position:relative;height:106px}
 .plot.weekly{height:119px}
 .plot.yearly button{font-size:clamp(10px,2.78vw,11px);letter-spacing:0}
-[data-interval=daily] .row{min-height:55px;padding-block:7px}
-[data-interval=daily] .detail{margin-top:2px}
+[data-interval=daily] #entryList>.rows{background:none;border:0;border-block:1px solid var(--rule);border-radius:0;padding-block:2px}
+[data-interval=daily] #entryList .swipe+.swipe{border:none}
+[data-interval=daily] #entryList .row{min-height:44px;padding:7px 0;padding-inline-end:min(10px,var(--travel,0px))}
+[data-interval=daily] #entryList .name{font:500 17px/1.15 Book;letter-spacing:0;overflow-wrap:anywhere}
+[data-interval=daily] #entryList .price{font-size:18px;font-weight:500;letter-spacing:0;white-space:nowrap}
+[data-interval=daily] #entryList .cost{font-size:12.5px;padding:4px 7px;white-space:nowrap}
+[data-interval=daily] #entryList .leader{transform:translateY(-3px)}
+.entry-notes{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.entry-notes span:first-child{overflow-wrap:anywhere}
+.entry-notes .unit-price{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .plot svg{height:72px;width:100%;overflow:visible;position:absolute;top:3px;left:0}
 .plot button{position:absolute;height:100%;top:0;align-items:center;justify-content:end;flex-direction:column;padding-bottom:5px;gap:2px;color:var(--muted);font-size:11px;letter-spacing:.3px;white-space:nowrap}
 .plot button[aria-current=true],.plot button:hover:not(:disabled),.plot button:focus-visible{color:var(--accent)}
@@ -1990,9 +1998,27 @@ function drillTo(key){
 }
 
 
-const lineItem=(name,price,detail)=>'<span class="copy"><span class="topline"><span class="name">'+esc(name)+'</span><span class="leader"></span>'+(price===null?'<span class="cost">Add price</span>':'<span class="price">'+fmt(price)+'</span>')+'</span><span class="detail">'+esc(detail)+'</span></span>';
-function row(k,r,i,all=false){
- const button='<button class="row" data-entry="'+k+'/'+i+'">'+lineItem(r[0],r[1],all?shorthand(k)+' · '+r[2]:r[2])+'</button>';
+function entryNotes(detail,price){
+ const notes=detail.split(' · ').filter(part=>!/^(\d{1,2}:\d{2} [AP]M|Just added)$/.test(part));
+ const quantity=notes[0]?.match(/^(\d+(?:\.\d+)?) (L|kg|pcs|dozen|kWh)$/);
+ let rate='';
+ if(price!=null&&quantity&&+quantity[1]>0){
+  const [,count,unit]=quantity;
+  const per=({pcs:'pc',dozen:'pc'})[unit]||unit;
+  const value=price/(count*(unit==='dozen'?12:1));
+  const formatted=value.toLocaleString('en-US',{maximumFractionDigits:2,roundingMode:'halfEven'});
+  rate='<span class="unit-price">'+formatted+' / '+per+'</span>';
+ }
+ const text=notes.join(' · ');
+ return text?'<span class="entry-notes"><span>'+esc(text)+'</span>'+rate+'</span>':''
+}
+function lineItem(name,price,detail,daily=false){
+ const amount=price===null?'<span class="cost">Add price</span>':'<span class="price">'+fmt(price)+'</span>';
+ const notes=daily?entryNotes(detail,price):'<span class="detail">'+esc(detail)+'</span>';
+ return '<span class="copy"><span class="topline"><span class="name">'+esc(name)+'</span><span class="leader"></span>'+amount+'</span>'+notes+'</span>'
+}
+function row(k,r,i,context="list"){
+ const button='<button class="row" data-entry="'+k+'/'+i+'">'+lineItem(r[0],r[1],context==='dated'?shorthand(k)+' · '+r[2]:r[2],context==='day')+'</button>';
  return '<div class="swipe">'+button+'<button class="erase" aria-label="Delete" aria-hidden="true" inert><span>__BIN__Delete</span></button></div>'
 }
 function groupRow(g){
@@ -2021,7 +2047,7 @@ function render(animate=true){
  }
  const daily=period==='daily';
  const heading=daily?'Entries':(period==='yearly'?'By month':'By day');
- const rows=daily?all.map((r,i)=>row(selected,r,i)):groups.filter(g=>g.rows.length).reverse().map(groupRow);
+ const rows=daily?all.map((r,i)=>row(selected,r,i,'day')):groups.filter(g=>g.rows.length).reverse().map(groupRow);
  const ledger=$('#ledger');
  ledger.dataset.interval=period;
  const pendingLink=pending?'<button class="link" data-action="pending">'+pending+' pending'+arrow+'</button>':'';
@@ -2354,7 +2380,7 @@ expensePage.oninput=e=>{
 };
 function expenses(pending){
  if(!pending){showExpenses(null);return}
- const body=Object.keys(db).reverse().flatMap(k=>db[k].map((r,i)=>r[1]!==null?'':row(k,r,i,true))).join('');
+ const body=Object.keys(db).reverse().flatMap(k=>db[k].map((r,i)=>r[1]!==null?'':row(k,r,i,'dated'))).join('');
  modal('Pending','<div class="rows">'+(body||'<p class="empty">All caught up.</p>')+'</div>');
 }
 function trends(){dlg.close();requestTrend('')}
@@ -2715,7 +2741,7 @@ function compare(){
  review+pace()+'<div class="sub"><h2>What changed</h2><small>'+caption(before)+' → '+caption(now)+'</small></div>'+
  (pending?'<p class="note">Pending prices excluded</p>':'')+
  (table||'<p class="empty">No confirmed expenses to compare.</p>'))+'<button class="link" id="receipt-list">View expenses ›</button></div>';
- const receipts=()=>modal(allLabel,[to,from].map((arr,i)=>'<h3 class="mono">'+caption(i?before:now)+'</h3><div class="rows">'+(arr.filter(t=>t.value).map(t=>row(t.k,db[t.k][t.i],t.i,true)).join('')||'<p class="empty">No payments recorded.</p>')+'</div>').join(''));
+ const receipts=()=>modal(allLabel,[to,from].map((arr,i)=>'<h3 class="mono">'+caption(i?before:now)+'</h3><div class="rows">'+(arr.filter(t=>t.value).map(t=>row(t.k,db[t.k][t.i],t.i,'dated')).join('')||'<p class="empty">No payments recorded.</p>')+'</div>').join(''));
  const chart=report.querySelector('.pace');
  if(chart){
   const dot=chart.querySelector('circle'),note=chart.previousElementSibling.querySelector('small'),legs=chart.nextElementSibling.children;

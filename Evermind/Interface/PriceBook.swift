@@ -419,7 +419,7 @@ private struct PriceReference: View {
     }
 }
 
-private extension LedgerUnitPrice {
+extension LedgerUnitPrice {
     func bookLabel(showCurrency: Bool) -> String {
         let number = formatted(minorPerUnit, compact: true)
         return showCurrency ? "\(number) \(currency.code) / \(per)" : "\(number) / \(per)"

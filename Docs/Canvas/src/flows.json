@@ -1,6 +1,6 @@
 [
  ["Daybook","Tap the sun or moon to choose a period",[
- ["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
+ ["daily","Daily"],["entries","Entries · unit prices"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
  ["By category","Switch from By day to By category, then expand Groceries",[
  ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
  ["Trends","Select a period and compare spending at the same point in time",[

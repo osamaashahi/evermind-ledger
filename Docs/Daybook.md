@@ -4,7 +4,7 @@ Daybook starts in Daily. Choose **By category** below the ridge to group the cur
 
 The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 
-- **Daily** shows seven consecutive days. Drag the ridge or weekday labels to select a day.
+- **Daily** shows seven consecutive days. Drag the ridge or weekday labels to select a day. In **Entries**, measured purchases show the Price book rate under the amount. A dozen eggs priced at 360 shows 30 per piece. Entries without a price or quantity omit the rate. Recording times remain in All expenses.
 - **Weekly** compares four week ranges using the device’s first weekday. A week spanning two months shows both months above the day numbers, such as **DEC–JAN** above **27–2**. Tap a range to see its days.
 - **Monthly** shows the days in a month. Scroll the month names to switch months.
 - **Yearly** shows twelve months. In Monthly and Yearly, drag the ridge to see an amount. Release to clear the preview. Tap a point to open its day or month.
