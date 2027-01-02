@@ -19,6 +19,8 @@
  ["menu","Daybook menu"],["pending","Pending","reference"],["price","Enter price","reference"],["pendingreview","Review entry","reference"]]],
  ["All expenses","Filter the ledger and inspect a purchase",[
  ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Edit expense","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
+ ["Expense history","Add a missing detail, then correct a saved amount",[
+ ["beforeDetails","Original expense","reference"],["addedDetails","Added details","reference"],["correctedAmount","Changed amount","reference"],["correctionHistory","Entry history","reference"]]],
  ["Ask","Ask about a purchase and trace the answer",[
  ["ask","Question"],["answer","Answer","reference"],["sources","Purchases","reference"],["source","Entry history","reference"],["gaps","Pending prices","reference"]]],
  ["Trend details","Choose a scope and inspect a comparison",[

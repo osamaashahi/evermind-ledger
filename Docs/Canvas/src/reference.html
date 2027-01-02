@@ -69,7 +69,14 @@ priceRows=box(line('17 Dec','920 PKR for 4 L','230')+line('12 Dec','920 PKR for 
 login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span></h1>'+stampFor('other')+head(t)+p(desc)+cta(a)+(b?cta(b,'soft'):'')+'</div>',
 fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR')),
 input=s=>'<div class="span">'+s+'</div>';
+const sampleExpense=(detail,amount)=>fx+head('17 December')+box(line('Milk',detail,amount)+line('Ride','Transport','740'));
 const screens={
+ beforeDetails:sampleExpense('8:15 AM','920'),
+ addedDetails:sampleExpense('4 L · West Market · 8:15 AM','920'),
+ correctedAmount:sampleExpense('4 L · West Market · 8:15 AM · Edited','960'),
+ correctionHistory:hdr('Entry history')+section('Included in spending')+
+  box(r('Item','Milk')+r('Shop/Brand','West Market')+r('Quantity','4 L')+r('Paid','960 PKR'))+
+  section('17 December')+box(r('Paid','920 → 960 PKR')+r('Added shop/brand','West Market')+r('Added quantity','4 L'))+section('Original entry')+big('“Milk 920”'),
  notes:'<div class="notes"><div id="editNote"><header><h2>Expense details</h2><button id="cancelNote">Cancel</button></header>'+
   box(r('Item','Pocket money')+r('Amount','2,000 PKR')+r('Date','18 Dec 2026'))+section('More details')+
   box(r('Quantity','Optional')+r('Shop/Brand','Optional')+r('Variety','Optional')+

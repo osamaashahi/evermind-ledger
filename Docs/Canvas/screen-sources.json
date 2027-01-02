@@ -16,6 +16,7 @@
   "Assets.xcassets/Etching-transport.imageset/Etching-transport.svg": "ff031d37b6f972259b4e888ce753ed893dcbce318a9d2d9a3eec0f10a0a9357d",
   "Assets.xcassets/Etching-utilities.imageset/Etching-utilities.svg": "6b188fbaa8738a41d1010723ad15a848e49a20a3203aad1735da28c34e44d135",
   "Core/AlpineProfile.swift": "77f02b956786441ecbb9f3e186584b1888296cb4690b4387402a825d0ce19e70",
+  "Core/Daybook.swift": "3a34bed345da1d80251b1624e615a478280eef3dadc35215d5e27b5ede8280e5",
   "Core/DaybookRidge.swift": "a3476767b183afb131dee97f52156be698139c9eb88440f152109e2d8c554fe3",
   "Core/ExpenseCategory.swift": "d77e14d8b7ce30a29c887dd9c6e0e46597297d01ea9930f1bdae17db0d98fd5f",
   "Core/JournalReview.swift": "9c1c976acd581a326153302a1602feee9f2b86ec93bd55bc60e02b219df8ecd5",

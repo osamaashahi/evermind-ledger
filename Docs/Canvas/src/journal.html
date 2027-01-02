@@ -2267,7 +2267,10 @@ function edit(k,i,fromDraft=false){
   e.preventDefault();
   if(!$('#name').value.trim())return;
   if(fromDraft){entryText.value='';entryText.oninput()}
-  db[k][i]=[$('#name').value.trim(),Number($('#price').value)||null,r?.[2]||'Just added'];
+  const name=$('#name').value.trim(),price=Number($('#price').value)||null;
+  const corrected=r&&(r[0]!==name||(r[1]!==null&&r[1]!==price));
+  const detail=r?.[2]||'Just added';
+  db[k][i]=[name,price,corrected&&!detail.endsWith(' · Edited')?detail+' · Edited':detail];
   dlg.close();render();sync();if(ledgerOnly)compare();
   if(parent!==window)parent.postMessage({entryDate:k,rows:db[k],demo:activeBook},'*');
  };

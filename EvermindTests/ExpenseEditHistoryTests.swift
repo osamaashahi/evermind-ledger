@@ -18,6 +18,34 @@ final class ExpenseEditHistoryTests: XCTestCase {
         PurchaseDraft(id: UUID(), item: item, amount: amount, format: format, paidDay: editedDay ?? day)
     }
 
+    func testDaybookOnlyMarksCorrectionsToExistingValues() {
+        let id = UUID()
+        func row(_ revision: Int64, amount: Int64 = 15000, quantity: String? = nil,
+                 shop: String? = nil, variety: String? = nil, category: ExpenseCategory? = nil) -> Purchase {
+            Purchase(id: id, lineID: UUID(), revision: revision, item: "Milk", amountMinor: amount,
+                     currency: usd, paidDay: day, quantity: quantity, categoryOverride: category,
+                     shop: shop, variety: variety)
+        }
+        func edited(_ current: Purchase, after history: [Purchase]) -> Bool {
+            let snapshot = LedgerSnapshot(currency: usd, purchases: [current], pending: [],
+                                          editHistory: [id: history])
+            return Daybook.Entry.purchase(current).wasEdited(in: snapshot)
+        }
+        let original = row(1)
+        let measured = row(2, quantity: "1 L")
+        let complete = row(3, quantity: "1 L", shop: "West", variety: "Whole")
+        XCTAssertFalse(edited(complete, after: [original, measured]))
+        XCTAssertFalse(edited(complete, after: [original]))
+        XCTAssertFalse(edited(row(2, category: original.category), after: [original]))
+        XCTAssertTrue(edited(row(2, category: .dining), after: [original]))
+        XCTAssertTrue(edited(row(2, amount: 16000, shop: "West"), after: [original]))
+        XCTAssertTrue(edited(row(3, quantity: "2 L"), after: [original, measured]))
+        XCTAssertTrue(edited(row(4, quantity: "1 L", shop: "West", variety: "Skim"), after: [complete]))
+        XCTAssertTrue(edited(row(4, quantity: "1 L", variety: "Whole"), after: [complete]))
+        // Removing a value and later filling it again still leaves a correction in history.
+        XCTAssertTrue(edited(row(4, quantity: "1 L"), after: [original, measured, row(3)]))
+    }
+
     func testDistinctEditsStayWithTheirPaymentAcrossRestartAndUndo() async throws {
         let url = location()
         let store = try LedgerStore(url: url)

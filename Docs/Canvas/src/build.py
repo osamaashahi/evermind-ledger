@@ -76,7 +76,7 @@ html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/'
 # A visible change can come from any SwiftUI file, including a new screen.
 # Review its linked examples before rebuilding and committing this manifest.
 inputs = [*app.glob('Interface/**/*.swift'), *app.glob('Assets.xcassets/Etching-*/**/*.svg'),
-          app/'EvermindApp.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
+          app/'EvermindApp.swift', app/'Core/Daybook.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
           app/'Core/DaybookRidge.swift', app/'Core/AlpineProfile.swift', app/'Core/ExpenseCategory.swift']
 review = out / 'screen-sources.json'
 canvas = out / 'Sumrise-Canvas.html'

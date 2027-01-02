@@ -86,6 +86,6 @@ final class ShopPriceTests: XCTestCase {
         prior.shop = current.shop
         prior.variety = nil
         snapshot.editHistory[current.id] = [prior]
-        XCTAssertTrue(Daybook.Entry.purchase(current).wasEdited(in: snapshot))
+        XCTAssertFalse(Daybook.Entry.purchase(current).wasEdited(in: snapshot))
     }
 }

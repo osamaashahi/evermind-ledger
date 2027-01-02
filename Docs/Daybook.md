@@ -83,6 +83,8 @@ Water tankers and water bills belong to **Utilities**. Bottled water belongs to 
 
 Enter “Electricity 17320” and add quantity “433” in the expense editor. Check for **433 kWh** at **40 per kWh**, with total 17,320. Older explicit “433 pcs” amounts stay as recorded. Replace the quantity with “433 kWh” to correct one. Unrelated counts such as six oranges still use pieces.
 
+Daybook shows **Edited** when a saved value was changed or cleared. Adding a missing quantity, Shop/Brand or variety alone leaves the row unmarked. Changing the displayed category counts as a correction. Once a correction has been made, the label stays with that expense.
+
 Open **Entry history** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
 
 ## Test everyday tasks

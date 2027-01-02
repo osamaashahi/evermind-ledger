@@ -72,13 +72,21 @@ struct Daybook {
 
         func wasEdited(in snapshot: LedgerSnapshot) -> Bool {
             guard let purchase, let history = snapshot.editHistory[purchase.id] else { return false }
-            // Undoing removal creates another revision with the same contents.
-            return history.contains { old in
-                old.item != purchase.item || old.quantity != purchase.quantity ||
-                old.amountMinor != purchase.amountMinor || old.currency != purchase.currency ||
-                old.paidDay != purchase.paidDay || old.shop != purchase.shop ||
-                old.variety != purchase.variety || old.categoryOverride != purchase.categoryOverride
+            // Completing a blank detail is not a correction. Walk adjacent
+            // revisions so later additions cannot hide a previous correction.
+            var newer = purchase
+            for old in history.reversed() {
+                if old.item != newer.item || old.paidDay != newer.paidDay ||
+                    old.amountMinor != newer.amountMinor || old.currency != newer.currency ||
+                    (old.quantity != nil && old.quantity != newer.quantity) ||
+                    (old.shop != nil && old.shop != newer.shop) ||
+                    (old.variety != nil && old.variety != newer.variety) ||
+                    (old.categoryOverride != newer.categoryOverride && old.category != newer.category) {
+                    return true
+                }
+                newer = old
             }
+            return false
         }
 
         func recorded(in snapshot: LedgerSnapshot) -> Int64? {
