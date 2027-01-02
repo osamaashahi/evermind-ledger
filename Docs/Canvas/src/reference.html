@@ -36,6 +36,16 @@ b{font:600 21px/1 Book}.line>span{flex:1}.line{min-height:60px}
 .alert{position:fixed;inset:0;display:grid;place-items:center;background:#0007;z-index:3;padding:35px}
 .alert>div{width:100%;background:var(--paper);padding:20px;border-radius:18px;text-align:center}
 .alert h3{padding-top:0}.alert .r{justify-content:center;border-top:1px solid var(--rule)}
+.notes label{display:block;padding:13px 13px 8px;border-top:1px solid var(--rule)}
+.notes label span{margin-left:6px;font-size:12px;color:var(--muted)}
+.notes textarea{display:block;border:0;background:transparent;resize:vertical;width:100%;min-height:76px;color:var(--body);font:15px/1.45 var(--sans);padding:0 13px 12px}
+.notes button{width:100%}
+.notes header button{color:var(--accent);width:auto;font-size:14px;min-height:44px}
+.notes .line{text-align:left}
+.notes .line b{margin-left:auto}
+.notes [hidden]{display:none}
+.notes input{width:100%;margin:8px 0}
+.notes .line:first-child,.notes .line.first{border-top:none}
 </style><body>
 <script>/*icons*/
 const k='__KEY__';
@@ -51,7 +61,7 @@ check=x=>'<div class="check '+(x?'on':'')+'"></div>',
 alertBox=(t,msg,a,extra='')=>'<div class="alert"><div>'+head(t)+p(msg)+extra+r('<span class="accent">'+a+'</span>')+r('Cancel')+'</div></div>',
 milk=box([17,12,6,1].map(d=>line('Milk','Dec '+d+' · 4 L · West Market','920')).join('')),
 details=box(r('Item','Milk')+r('Amount','920 PKR')+r('Date','17 Dec 2026')+r('Quantity','4 L')+r('Unit price','230 PKR / L')),
-more=section('More details')+box(r('Shop','West Market')+r('Variety','Whole')+r('Category','Groceries  ›')),
+more=section('More details')+box(r('Shop/Brand','West Market')+r('Variety','Whole')+r('Category','Groceries  ›')),
 edit=hdr('Edit expense','Cancel')+details+more+cta('Price history  ›','soft')+cta('Save changes')+cta('Delete expense','soft'),
 data=hdr('Journal data','‹ Settings')+section('On this iPhone')+box(cmd('Erase journal…'))+p('Removes all journal data from this iPhone. This cannot be undone.'),
 ask='How much did I spend on milk in December?',
@@ -60,6 +70,12 @@ login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span><
 fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR')),
 input=s=>'<div class="span">'+s+'</div>';
 const screens={
+ notes:'<div class="notes"><div id="editNote"><header><h2>Expense details</h2><button id="cancelNote">Cancel</button></header>'+
+  box(r('Item','Pocket money')+r('Amount','2,000 PKR')+r('Date','18 Dec 2026'))+section('More details')+
+  box(r('Quantity','Optional')+r('Shop/Brand','Optional')+r('Variety','Optional')+
+    '<label for="note">Notes<span>Optional</span></label><textarea id="note" rows="3" placeholder="Add a detail to remember…">For Aisha · December allowance. Sent by bank transfer.</textarea>')+
+  '<button id="saveNote" class="action">Save changes</button></div><div id="noteList" hidden>'+
+  fx+'<input type="search" id="noteSearch" class="span" aria-label="Search expenses and notes" placeholder="Search expenses and notes"><div id="matches">'+head('18 December')+box('<button class="line" id="openNote"><span>Pocket money</span><b>2,000</b></button>'+line('Ride','Transport','740')+line('Fruit & vegetables','Groceries','1,320'))+'</div><p id="none" hidden>No matching expenses.</p></div></div>',
  settings:hdr('Settings')+section('Appearance')+seg('System|Paper|Ink',document.documentElement.dataset.effective==='ink'?2:1)+'<div class="land" style="min-height:125px;margin:-8px 0 8px">'+head('Alpine')+'</div>'+box(r('Show Sundial',check(true)))+section('Daybook view')+seg('Daily|Weekly|Monthly|Yearly',0)+section('Your ledger')+box(r('Default currency','PKR')+cmd('Change currency')+r('Storage','This iPhone')+r('Journal data','›'))+section('Privacy')+box(r('Require Face ID',check(false)))+p('Lock Sumrise when you leave the app. You can also unlock with your iPhone passcode.'),
  currency:hdr('Choose currency','Cancel')+head('Default currency')+p('Choose a currency for your journal.')+input('Search currencies')+currency+cta('Use PKR'),
  changeCurrency:hdr('Change currency','Cancel')+section('Current default · PKR')+input('Search currencies')+currency+p('Existing expenses keep their original currency.'),
@@ -69,14 +85,14 @@ const screens={
  pending:hdr('Pending','‹ Daybook')+head('18 December')+box(line('Tea','Price needed','Add price')+line('Milk and eggs','Check details','Review'))+p('Only confirmed payments count toward your total.'),
  price:hdr('Enter price','Cancel')+head('How much was Tea?')+box(r('Amount','150')+r('Currency','PKR')+r('To record','PKR 150'))+section('Purchase')+box(r('Item','Tea')+r('Date','18 Dec 2026')+r('Quantity','1 cup'))+cta('Save price')+cta('Save and next','soft'),
  pendingreview:hdr('Review entry','Cancel')+big('“Milk and eggs”')+section('18 December')+box(r('Item','Milk')+r('Amount','Enter price'))+section('18 December')+box(r('Item','Eggs')+r('Amount','Enter price'))+p('Items without prices stay pending.')+cta('Save changes'),
- all:fx+input('Search expenses')+'<div class="inline">'+input('All dates ⌄')+input('All categories ⌄')+'</div>'+cmd('Choose items')+head('18 December')+box(line('Ride','Transport','740')+line('Fruit & vegetables','Groceries','1,320'))+head('17 December')+box(line('Milk','4 L · West Market','920'))+head('16 December')+box(line('Eating out','Dining','950'))+head('15 December')+box(line('Cleaning supplies','Household','850')),
+ all:fx+input('Search item, shop, brand or variety')+'<div class="inline">'+input('All dates ⌄')+input('All categories ⌄')+'</div>'+cmd('Choose items')+head('18 December')+box(line('Ride','Transport','740')+line('Fruit & vegetables','Groceries','1,320'))+head('17 December')+box(line('Milk','4 L · West Market','920'))+head('16 December')+box(line('Eating out','Dining','950'))+head('15 December')+box(line('Cleaning supplies','Household','850')),
  dates:hdr('Date range','Cancel')+section('Include purchases')+box(r('From','1 Dec 2026')+r('Through','18 Dec 2026'))+cta('Apply dates'),
  items:hdr('Choose items','Apply')+input('Search items')+section('Choose one or more')+box(['Bread','Cleaning supplies','Eating out','Eggs','Milk','Rice','Ride'].map(t=>r(t,t==='Milk'?'✓':'')).join(''))+p('Search to include a name that isn’t listed. Only matching expenses will count.'),
  filtered:fx+input('Milk')+'<div class="inline">'+input('1–18 Dec ⌄')+input('Groceries ⌄')+'</div>'+head('4 expenses')+money('3,680')+section('December 2026')+milk,
  edit,delete:edit+alertBox('Delete expense?','This also deletes its edits and linked records.','Delete expense'),
  source:hdr('Entry history')+section('Included in spending')+details+section('Original entry')+big('“4 L milk 920 at West Market”')+p('17 Dec 2026 · 8:15 AM')+cta('Edit expense'),
  historical:hdr('Milk')+land('Latest · PKR / L','230')+cta('Compare a new price')+section('Recent prices · PKR / L')+priceRows,
- compare:hdr('Compare Milk')+section('17 December · West Market')+box(line('4 L · Whole','920 PKR paid','230 / L'))+section('New purchase')+box(r('Amount','960')+r('Quantity','4')+r('Unit','L')+r('Shop','West Market'))+section('New unit price')+money('240')+p('10 PKR more per L than on 17 December.')+cta('Save purchase · PKR 960'),
+ compare:hdr('Compare Milk')+section('17 December · West Market')+box(line('4 L · Whole','920 PKR paid','230 / L'))+section('New purchase')+box(r('Amount','960')+r('Quantity','4')+r('Unit','L')+r('Shop/Brand','West Market'))+section('New unit price')+money('240')+p('10 PKR more per L than on 17 December.')+cta('Save purchase · PKR 960'),
  answer:hdr('Answer','Edit question')+big(ask)+land('1–18 Dec 2026','3,680')+head('Milk')+p('4 purchases · 16 L at 230 PKR / L')+milk+cta('View purchases','soft'),
  sources:hdr('Purchases')+section('Milk · 1–18 December')+milk+head('Total paid')+money('3,680')+cta('Price history','soft'),
  gaps:hdr('Missing prices')+p('Only confirmed payments count. These entries still need a price.')+box(line('Tea','18 Dec · Pending','Add price')),
@@ -86,5 +102,30 @@ const screens={
  unavailable:login('Sumrise unavailable','Your journal could not be opened on this iPhone.','Try again','Recovery help'),
  recovery:hdr('Recovery help')+head('Keep Sumrise installed')+p('Deleting the app removes the journal on this iPhone.')+head('Try opening it again')+p('Unlock your iPhone, check available storage and try opening Sumrise again. If needed, update the app.')
 };
-document.body.insertAdjacentHTML('beforeend',screens[k])
+document.body.insertAdjacentHTML('beforeend',screens[k]);
+if(k==='notes'){
+ const get=id=>document.getElementById(id);
+ const search=get('noteSearch');
+ search.oninput=()=>{
+  const term=search.value.trim().toLowerCase();
+  let any=false;
+  for(const row of get('matches').querySelectorAll('.line')){
+   const text=row.textContent+(row.id==='openNote'?' '+saved:'');
+   row.hidden=!text.toLowerCase().includes(term);
+   row.classList.toggle('first',!any&&!row.hidden);
+   if(!row.hidden)any=true
+  }
+  get('matches').hidden=!any;get('none').hidden=any
+ };
+ const showEditor=open=>{
+  get('editNote').hidden=!open;get('noteList').hidden=open;
+  if(!open){search.value='';search.oninput()}
+  window.scrollTo(0,0)
+ };
+ const note=get('note');
+ let saved=note.value;
+ get('saveNote').onclick=()=>{saved=note.value.trim();showEditor(false)};
+ get('cancelNote').onclick=()=>showEditor(false);
+ get('openNote').onclick=()=>{note.value=saved;showEditor(true)}
+}
 </script></body></html>

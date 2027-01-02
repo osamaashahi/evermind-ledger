@@ -906,13 +906,14 @@ final class PurchaseFlowTests: XCTestCase {
         let shop = app.textFields["shopInput"]
         let variety = app.textFields["varietyInput"]
         tap(shop)
+        XCTAssertEqual(shop.label, "Shop/Brand")
         shop.typeText("West Market")
         checkField(shop, value: "West Market")
         tap(variety)
         variety.typeText("Whole")
         checkField(variety, value: "Whole")
         if app.buttons["finishTyping"].exists { tap(app.buttons["finishTyping"]) }
-        capture("Optional shop and variety")
+        capture("Optional shop or brand and variety")
         tap(app.buttons["applyEdit"])
         checkTotal("USD 250.00")
         post("1 L Milk (Whole) 260 at Fresh Mart, 1 L Milk (Skim) 190 at East Market", expecting: "Save")
@@ -923,7 +924,7 @@ final class PurchaseFlowTests: XCTestCase {
         let whole = app.buttons.matching(NSPredicate(format: "identifier == 'dayPurchase-Milk' AND label CONTAINS 'Whole'")).firstMatch
         tap(whole)
         tap(app.buttons["entryPriceHistory"])
-        XCTAssertTrue(app.staticTexts["Last paid by shop · USD / L"].waitForExistence(timeout: 25))
+        XCTAssertTrue(app.staticTexts["Last paid by shop or brand · USD / L"].waitForExistence(timeout: 25))
         capture("Whole milk prices by shop")
         // Assert the receipt rows in the opened series, not the whole app.
         let history = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'priceHistoryRow-'"))

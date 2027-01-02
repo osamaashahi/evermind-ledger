@@ -25,7 +25,7 @@ function documentFor(t){
  const [key,,kind]=t;
  let html,scene=false;
  const variants={pace:'pace',review:'review',prices:'prices',omit:'review&omit',past:'review&month=last',change:'review&change',rice:'prices&rice',receipts:'prices&receipts'};
- if(kind==='reference'){html=assets.ref.replace('__KEY__',key).replace('__THEME__',theme);scene=['historical','answer','settings'].includes(key)}
+ if(kind==='reference'||key==='notes'){html=assets.ref.replace('__KEY__',key).replace('__THEME__',theme);scene=['historical','answer','settings'].includes(key)}
  else if(variants[key]){html=assets.trends.replace('__QUERY__','theme='+theme+'&view='+variants[key]);scene=variants[key].startsWith('review')}
  else{
   const report=['report','excluded','closed','scope','groceries','item','purchases'].includes(key);

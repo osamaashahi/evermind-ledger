@@ -329,7 +329,7 @@ struct LedgerScreen: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(Color.journalMuted)
                 .accessibilityHidden(true)
-            TextField("Search by item, shop or variety", text: $navigation.scope.text)
+            TextField("Search item, shop, brand or variety", text: $navigation.scope.text)
                 .focused(searchFocus)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .submitLabel(.search).onSubmit { searching = false }

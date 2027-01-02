@@ -440,7 +440,7 @@ private struct ReviewEntry: Identifiable, Equatable {
     var variety = ""
     var labelSummary: String {
         let labels = [shopLabel, varietyLabel].compactMap { $0 }
-        return labels.isEmpty ? "Shop & variety" : labels.joined(separator: " · ")
+        return labels.isEmpty ? "Shop/Brand & variety" : labels.joined(separator: " · ")
     }
     var shopLabel: String? { PurchaseDraft.trimmedLabel(shop) }
     var varietyLabel: String? { PurchaseDraft.trimmedLabel(variety) }

@@ -56,7 +56,7 @@ struct PriceRecords: View {
     var body: some View {
         let shops = series.latestByShop
         if shops.count > 1 {
-            section("Last paid by shop", records: shops)
+            section("Last paid by shop or brand", records: shops)
             let shown = Set(shops.map(\.id))
             let rest = series.records.filter { !shown.contains($0.id) }
             if !rest.isEmpty { section("Other purchases", records: rest) }
@@ -271,14 +271,14 @@ struct ComparePrice: View {
         .accessibilityIdentifier("priceVerdict")
         if canSave && !readOnly {
             HStack {
-                Text("Shop").font(.subheadline.weight(.medium))
+                Text("Shop/Brand").font(.subheadline.weight(.medium))
                 TextField("Optional", text: $shop)
                     .multilineTextAlignment(.trailing)
                     .focused($editing, equals: .shop)
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit { editing = nil }
-                    .accessibilityLabel("Shop")
+                    .accessibilityLabel("Shop/Brand")
                     .accessibilityIdentifier("offerShop")
             }
             .ledgerInput(focused: editing == .shop)

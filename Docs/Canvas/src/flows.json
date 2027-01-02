@@ -18,7 +18,7 @@
  ["Pending","Find an unfinished entry and supply its price",[
  ["menu","Daybook menu"],["pending","Pending","reference"],["price","Enter price","reference"],["pendingreview","Review entry","reference"]]],
  ["All expenses","Filter the ledger and inspect a purchase",[
- ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Edit expense","reference"],["delete","Delete prompt","reference"]]],
+ ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Edit expense","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
  ["Ask","Ask about a purchase and trace the answer",[
  ["ask","Question"],["answer","Answer","reference"],["sources","Purchases","reference"],["source","Entry history","reference"],["gaps","Pending prices","reference"]]],
  ["Trend details","Choose a scope and inspect a comparison",[

@@ -168,8 +168,8 @@ struct PurchaseLabelFields: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .bottom, spacing: 10))
         layout {
-            field("Shop", prompt: "Shop name", value: $shop, key: .shop)
-            field("Variety", prompt: "Type or brand", value: $variety, key: .variety)
+            field("Shop/Brand", prompt: "Shop or brand", value: $shop, key: .shop)
+            field("Variety", prompt: "Type or style", value: $variety, key: .variety)
         }
     }
 
@@ -283,7 +283,7 @@ struct DaybookExpenseSheet: View {
                 } else if focus == .shop {
                     let choices = matchingShops
                     if !choices.isEmpty {
-                        JournalSuggestionsBar(matches: choices, hint: "Fill shop name") { name in
+                        JournalSuggestionsBar(matches: choices, hint: "Fill shop or brand") { name in
                             input.shop = name
                             focus = .variety
                         }
@@ -402,7 +402,7 @@ struct DaybookExpenseSheet: View {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Label("More details", systemImage: "slider.horizontal.3").font(.subheadline)
-                    Text(details.isEmpty ? "Quantity, shop & variety" : details.joined(separator: " · "))
+                    Text(details.isEmpty ? "Quantity, shop/brand & variety" : details.joined(separator: " · "))
                         .font(.caption).foregroundStyle(Color.journalMuted)
                 }
                 Spacer()

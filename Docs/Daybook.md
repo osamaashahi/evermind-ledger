@@ -11,7 +11,7 @@ The Graphite ridge follows committed purchases. The crest uses square-root scali
 
 Moving the preview marker leaves draft dates alone. Focus the input to see the expense date when browsing a previous day or a longer period. An existing draft keeps its original date until you explicitly move it. Try changing the period with Reduce Motion enabled.
 
-Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
+Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
 The pending count on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
@@ -65,9 +65,9 @@ For this month, compare the same number of days in each month. The first figure 
 
 When a large payment has no match in the comparison period, try **Set aside for comparison**. The journal stays unchanged. Changing the period, currency or scope clears the adjustment. Choose a category and then a measured item to see **Price book**, its quantities, unit cost and price effects. **How calculated** explains the split.
 
-## Shops and varieties
+## Shops, brands and varieties
 
-In **New expense** or **Expense details**, tap **More details**. Both fields are optional. Enter a store or branch under **Shop**. Use **Variety** for a product type or brand, such as “Free-range” or “Whole”. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop or variety in **All expenses**.
+In **New expense** or **Expense details**, tap **More details**. Both fields are optional. Enter a store, branch or brand under **Shop/Brand**. Use **Variety** for a product type such as “Free-range” or “Whole”. Existing values stay in their original fields. Prices are still grouped by item and variety, then compared across shops or brands. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop, brand or variety in **All expenses**.
 
 Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open the Whole milk expense and choose **Price history** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
 

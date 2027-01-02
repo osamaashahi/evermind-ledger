@@ -47,7 +47,7 @@ struct EntryHistory: View {
                     } else if purchase.quantity == nil {
                         let receipts = LedgerPriceSeries.latestUnmeasuredByShop(for: purchase, in: ledger.snapshot)
                         if receipts.count > 1 {
-                            Text("Last paid by shop").ledgerSectionLabel()
+                            Text("Last paid by shop or brand").ledgerSectionLabel()
                             ForEach(receipts) { receipt in
                                 LabeledContent {
                                     Text(verbatim: receipt.price).monospacedDigit()
@@ -118,7 +118,7 @@ struct EntryHistory: View {
     private var summary: some View {
         Section {
             LabeledContent("Item", value: purchase.item)
-            if let shop = purchase.shop { LabeledContent("Shop", value: shop) }
+            if let shop = purchase.shop { LabeledContent("Shop/Brand", value: shop) }
             if let variety = purchase.variety { LabeledContent("Variety", value: variety) }
             LabeledContent("Category", value: purchase.category.title)
             if let quantity = purchase.quantity {
@@ -158,7 +158,7 @@ struct EntryHistory: View {
             labelChange("Quantity", from: old.quantity.map { localizedQuantity($0) },
                         to: new.quantity.map { localizedQuantity($0) })
         case .shop:
-            labelChange("Shop", from: old.shop, to: new.shop)
+            labelChange("Shop/Brand", from: old.shop, to: new.shop)
         case .variety:
             labelChange("Variety", from: old.variety, to: new.variety)
         case .day:

@@ -470,7 +470,7 @@ private struct TrendDetails: View {
             DisclosureGroup {
                 VStack(spacing: 8) {
                     LabeledContent("Category", value: purchase.category.title)
-                    if let shop = purchase.shop { LabeledContent("Shop", value: shop) }
+                    if let shop = purchase.shop { LabeledContent("Shop/Brand", value: shop) }
                     if let quantity = purchase.quantity {
                         LabeledContent("Quantity", value: localizedQuantity(quantity))
                     }

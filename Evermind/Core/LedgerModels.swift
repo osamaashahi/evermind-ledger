@@ -113,7 +113,7 @@ enum EntryError: LocalizedError {
         switch self {
         case .invalidItem: return "Enter an item name on one line."
         case .invalidDay: return "Choose a valid purchase date."
-        case .invalidLabel: return "Keep shop and variety on one line each, up to 80 characters."
+        case .invalidLabel: return "Keep Shop/Brand and Variety on one line each, up to 80 characters."
         case .invalidQuantity: return "Enter a whole count like 6 or a measurement like \(LedgerQuantity.examples())."
         }
     }

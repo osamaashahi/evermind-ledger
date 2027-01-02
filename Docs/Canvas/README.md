@@ -10,6 +10,8 @@ Open [Sumrise-Canvas.html](Sumrise-Canvas.html) in a modern browser. It works of
 - **Prototype** identifies existing interactive HTML. **App reference** identifies static HTML studies based on the Swift views on sumrise-journal-qa. These references illustrate the main user states and are approximate. They are not device captures. **Design option** identifies proposed changes. Screens can recur in multiple flows.
 - The journal and Trends share a fictional 18 December 2026 comparison. Tap the total to open the category sheet. Expand a category or drag the sheet by its title. In **Expense gestures**, compare the previous day with the focused input, then swipe an expense to reveal Delete. A full swipe removes the sample entry. Edits and deletions are temporary within each frame. Native authentication, persistence and model behaviour are outside this prototype.
 
+**All expenses → Optional notes** is a design option. Save the fictional pocket money note and search for “Aisha” in the sample list. The note is searchable, and its text appears only when you open the expense. This experiment lives only in the canvas.
+
 ## Add an option during review
 
 Click **+** beside the screen title. Name the new screen and choose a PNG, JPEG, WebP or an existing built-in screen. Pick an alternative or a next step. The new screen appears immediately to the right. Use the × on an addition to remove it. Screenshots retain their original colours in both themes.
