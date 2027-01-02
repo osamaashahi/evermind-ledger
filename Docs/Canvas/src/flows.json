@@ -19,8 +19,8 @@
  ["saved","Previous day"],["compose","Input active"],["swipe","Delete revealed"],["armed","Full swipe"]]],
  ["Pending","Find an unfinished entry and supply its price",[
  ["pendingDay","Pending count"],["pending","Pending","reference"],["price","Enter price","reference"],["pendingreview","Review entry","reference"]]],
- ["All expenses","Open the Daybook menu, filter the ledger and inspect a purchase",[
- ["menu","Daybook menu"], ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Expense details","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
+ ["All expenses","Tap the total for the selected period or use the menu to browse the journal",[
+ ["monthly","Tap the total"],["periodExpenses","December so far"],["menu","Daybook menu"], ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Expense details","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
  ["Expense details","Open a saved Milk entry and explore its prices, Trends or original receipt",[
  ["edit","Expense details","reference"],["historical","Price book","reference"],["item","Milk in Trends"],["entryOriginal","Entry history","reference"]]],
  ["Expense history","Add a missing detail, then correct a saved amount",[

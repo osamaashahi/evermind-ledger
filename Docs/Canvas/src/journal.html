@@ -977,6 +977,22 @@ dialog{max-width:100%}
 .metric span{flex:1;text-align:right}.metric span:first-child{flex:2;text-align:left}
 
 
+#expensePage{position:absolute;inset:0;z-index:8;padding:0 var(--gutter);background:var(--bg)}
+#expensePage:not([hidden]){display:flex;flex-direction:column}
+#expensePage .sub{min-height:46px}
+#expensePage>:not(#expenseList){flex-shrink:0}
+#expensePage .status{margin-inline:calc(-1 * var(--gutter))}
+#expensePage select,#expensePage input{border:1px solid var(--rule);border-radius:9px;padding:0 10px;height:43px;background:var(--paper);color:var(--body)}
+#expensePage select{font-size:13px}
+#expensePage #pickItem{max-width:40%;border:none;color:var(--accent);background:none;font-size:14px;padding:0}
+#expensePage .filters{display:grid;grid-template-columns:1.16fr 1fr;gap:7px;margin:7px 0}
+#expenseList{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:32px}
+#expenseList .mono{display:block;margin:15px 0 5px;color:var(--muted)}
+#expenseList .small{font-size:13px;color:var(--body);margin-top:4px}
+#compactAmount{display:none}
+#app header.past-summary>:is(h1,.sd-turn,#trail){display:none!important}
+#app header.past-summary #compactAmount{display:flex;font:19px Book,Georgia,serif;min-height:44px}
+@media(max-width:350px){#expensePage .filters{grid-template-columns:1fr}#expensePage input{font-size:14px}}
 /*ART*/</style>
 </head>
 <body>
@@ -986,11 +1002,11 @@ dialog{max-width:100%}
 <path d="M23 6Q32 -2 41 6L39 8Q32 2 25 8ZM26.5 9.4Q32 4.8 37.5 9.4L35.5 11.4Q32 8.6 28.5 11.4ZM29.7 12.8Q32 10.8 34.3 12.8L32 15.4Z"/>
 <rect x="47" y="2" width="24" height="12.5" rx="3.6" stroke="currentColor" stroke-width="1" fill="none" opacity=".65"/><rect x="48.8" y="3.8" width="20.4" height="8.9" rx="2"/><rect x="72.6" y="6" width="1.9" height="5" rx=".9"/>
 </svg></div>
-<header><button id="trail" hidden></button><h1>Sumrise<span class="accent">.</span></h1><button id="menu" aria-label="Daybook menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none"><circle cx="4.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/></svg></button></header>
+<header><button id="trail" hidden></button><button id="compactAmount" type="button"></button><h1>Sumrise<span class="accent">.</span></h1><button id="menu" aria-label="Daybook menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none"><circle cx="4.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/></svg></button></header>
 <main>
 <section id="hero" aria-label="Daybook total">
 <button id="date" class="mono" aria-haspopup="dialog"></button>
-<div id="total" role="group"><span id="amount"></span><span class="mono">PKR</span></div>
+<button id="total" type="button"><span id="amount"></span><span class="mono">PKR</span></button>
 </section>
 <div id="timeline" role="group"></div>
 <nav id="months" aria-label="Browse months" hidden>
@@ -1001,6 +1017,13 @@ dialog{max-width:100%}
 <div id="ledger"></div>
 </main>
 <footer><div id="expenseDate" hidden></div><div class="compose"><button class="add" aria-label="New expense" data-action="new"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><input class="new" id="entryText" autocapitalize="sentences" aria-label="Expense" placeholder="Log a purchase or ask…"><button id="sendDraft" aria-label="Review expense" hidden>↑</button><button class="ask" data-action="ask">Ask</button></div></footer>
+<section id="expensePage" aria-label="All expenses" hidden>
+ <div class="sub"><button id="expenseBack" class="link">‹ Sumrise</button></div>
+ <div class="sub"><h2>All expenses</h2><select id="pickItem" aria-label="Choose items"></select></div>
+ <input type="search" id="expenseQuery" aria-label="Search expenses" placeholder="Search item, shop, brand or variety">
+ <div class="filters"><select id="expensePeriod" aria-label="Dates"></select><select id="expenseCategory" aria-label="Category"></select></div>
+ <div id="expenseList"></div>
+</section>
 </div>
 <dialog aria-labelledby="sheet-title"><div class="sheet"></div></dialog>
 <script>
@@ -1990,7 +2013,7 @@ function render(animate=true){
 
  $('#date').innerHTML=title+chev;
  $('#amount').textContent=amount;$('#total').classList.toggle('huge',amount.length>9);$('#total').classList.toggle('long',amount.length>=7);
- $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR');
+ $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR. Show all expenses for this period');
  const previousSpan=root.dataset.period;
  refreshHeader();
 
@@ -2140,7 +2163,12 @@ function journalGroups(){
  body.innerHTML='<div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>';
  for(const b of body.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
 }
-$('main').onscroll=()=>$('header').classList.toggle('scrolled',$('main').scrollTop>8);
+$('main').onscroll=()=>{
+ const main=$('main'),header=$('header');
+ header.classList.toggle('scrolled',main.scrollTop>8);
+ header.classList.toggle('past-summary',$('#total').getBoundingClientRect().bottom<main.getBoundingClientRect().top);
+ $('#compactAmount').textContent=(period==='daily'?(selected===today?'Today':shorthand(selected)):cap(period))+' · PKR '+$('#amount').textContent
+};
 
 
 const dlg=$('dialog');
@@ -2161,7 +2189,8 @@ function eraseRow(el){
  const [k,i]=el.querySelector('[data-entry]').dataset.entry.split('/');
  db[k].splice(+i,1);
  render(false);
- if(dlg.open)expenses($('#sheet-title').textContent==='Pending')
+ if(!expensePage.hidden)refreshExpenses();
+ if(dlg.open && $('#sheet-title').textContent==='Pending')expenses(true)
 }
 document.addEventListener('pointerdown',e=>{
  const el=e.target.closest('.swipe');
@@ -2260,13 +2289,78 @@ function edit(k,i,fromDraft=false){
   const corrected=r&&(r[0]!==name||(r[1]!==null&&r[1]!==price));
   const detail=r?.[2]||'Just added';
   db[k][i]=[name,price,corrected&&!detail.endsWith(' · Edited')?detail+' · Edited':detail];
-  dlg.close();render();sync();if(ledgerOnly)compare();
+  dlg.close();render();sync();if(!expensePage.hidden)refreshExpenses();if(ledgerOnly)compare();
   if(parent!==window)parent.postMessage({entryDate:k,rows:db[k],demo:activeBook},'*');
  };
 }
+const expensePage=$('#expensePage'),expenseList=$('#expenseList'),expenseQuery=$('#expenseQuery'),
+ expensePeriod=$('#expensePeriod'),expenseCategory=$('#expenseCategory'),pickItem=$('#pickItem');
+expensePage.prepend($('.status').cloneNode(true));
+let expenseSource,menuFilters={dates:'all',category:'',item:'',text:'',scroll:0};
+function periodBounds(){
+ if(period==='daily')return [selected,selected];
+ const {groups}=snapshot(),last=period==='yearly'?selected.slice(0,4)+'-12-31':groups.at(-1).k;
+ return [groups[0].k,last>today?today:last]
+}
+function showExpenses(source){
+ if(dlg.open)dlg.close();
+ expenseSource=source;
+ const [start,end]=periodBounds(),week=offset(today,-6);
+ const dates=start===today&&end===today?'today':start===week&&end===today?'week':'period';
+ const state=source?{dates,category:'',item:'',text:'',scroll:0}:menuFilters;
+ expensePeriod.replaceChildren(new Option('All dates','all'),new Option('Today','today'),new Option('Last 7 days','week'));
+ if(state.dates==='period'){
+  const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  expensePeriod.add(new Option(format.formatRange(parse(start),parse(end)),'period'))
+ }
+ expensePeriod.value=state.dates;
+ expenseCategory.replaceChildren(new Option('All categories',''),...Object.keys(categories).map(c=>new Option(cap(c),c)));
+ expenseCategory.value=state.category;
+ const names=new Set(Object.values(db).flat().map(r=>r[0]));
+ pickItem.replaceChildren(new Option('Choose items',''),...[...names].sort().map(n=>new Option(n,n)));
+ pickItem.value=state.item;
+ expenseQuery.value=state.text;
+ for(const el of $('#app').children)if(el!==expensePage)el.inert=true;
+ expensePage.hidden=false;
+ refreshExpenses();expenseList.scrollTop=state.scroll;
+ $('#expenseBack').focus({preventScroll:true})
+}
+function refreshExpenses(){
+ const [start,end]=expensePeriod.value==='period'?periodBounds():[({week:offset(today,-6),today})[expensePeriod.value]||first,today];
+ const text=expenseQuery.value.trim().toLowerCase();
+ let paid=0,total=0,pending=0,html='';
+ for(const k of Object.keys(db).reverse()){
+  if(k<start||k>end)continue;
+  let rows='';
+  db[k].forEach((r,i)=>{
+   if(expenseCategory.value&&classify(r[0])!==expenseCategory.value)return;
+   if(pickItem.value&&r[0]!==pickItem.value)return;
+   if(text&&!(r[0]+' '+r[2]).toLowerCase().includes(text))return;
+   if(r[1]===null)pending++;else{paid++;total+=r[1]}
+   rows+=row(k,r,i)
+  });
+  if(rows)html+='<h3 class="mono">'+(k===today?'Today':label(k,{day:'numeric',month:'long',year:'numeric'}))+'</h3><div class="rows">'+rows+'</div>'
+ }
+ const summary=paid?'<span class="mono">'+paid+' paid</span><h2 id="expenseSum">PKR '+fmt(total)+'</h2>':'';
+ expenseList.innerHTML=summary+(pending?'<p class="small">'+pending+' pending · excluded from spending</p>':'')+(html||'<p class="empty">No matching expenses.</p>');
+}
+$('#total').onclick=$('#compactAmount').onclick=e=>showExpenses(e.currentTarget);
+$('#expenseBack').onclick=()=>{
+ if(!expenseSource)menuFilters={dates:expensePeriod.value,category:expenseCategory.value,item:pickItem.value,text:expenseQuery.value,scroll:expenseList.scrollTop};
+ expensePage.hidden=true;
+ for(const el of $('#app').children)el.inert=false;
+ (expenseSource||$('#menu')).focus({preventScroll:true})
+};
+expensePage.onkeydown=e=>{if(e.key==='Escape'&&!expenseQuery.value)$('#expenseBack').click()};
+expensePage.oninput=e=>{
+ if(e.target===expenseCategory)pickItem.value='';
+ if(e.target===pickItem)expenseCategory.value='';
+ refreshExpenses();expenseList.scrollTop=0
+};
 function expenses(pending){
- const body=Object.keys(db).reverse().flatMap(k=>db[k].map((r,i)=>pending&&r[1]!==null?'':row(k,r,i,true))).join('');
- modal(pending?'Pending':'All expenses','<div class="rows">'+(body||'<p class="empty">All caught up.</p>')+'</div>');
+ if(!pending){showExpenses(null);return}
+ const body=Object.keys(db).reverse().flatMap(k=>db[k].map((r,i)=>r[1]!==null?'':row(k,r,i,true))).join('');
+ modal('Pending','<div class="rows">'+(body||'<p class="empty">All caught up.</p>')+'</div>');
 }
 function trends(){dlg.close();requestTrend('')}
 function ask(){

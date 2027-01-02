@@ -9,6 +9,7 @@ enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
     case delete(Daybook.Entry)
     case inspect(String, DaybookPeriod)
+    case expenses(Daybook.Scope)
 }
 
 /// Keep the last visible entry on each screen while visiting another one.
@@ -19,6 +20,24 @@ struct JournalNavigation {
     var grouped = false
     var scope = Daybook.Scope()
     var matchPosition: Daybook.Position?
+
+    // A tap on the total is a temporary visit. Keep the menu's search and
+    // both scroll positions independent of the selected Daybook period.
+    private var savedBrowse: (scope: Daybook.Scope, list: Daybook.Position?, match: Daybook.Position?)?
+
+    mutating func beginPeriodVisit() {
+        savedBrowse = (scope, positions[.all], matchPosition)
+        positions[.all] = nil
+    }
+
+    mutating func finishPeriodVisit(today: String) {
+        guard let savedBrowse else { return }
+        scope = savedBrowse.scope
+        if scope.filter.period == .day { scope.filter.day = today }
+        positions[.all] = savedBrowse.list
+        matchPosition = savedBrowse.match
+        self.savedBrowse = nil
+    }
 
     func pastSummary(on selected: String) -> Bool {
         guard day == selected, let position = positions[.day] else { return false }

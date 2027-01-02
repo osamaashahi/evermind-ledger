@@ -45,6 +45,30 @@ final class DaybookPeriodTests: XCTestCase {
         XCTAssertEqual(point(0), .daily)
     }
 
+    func testTotalOpensOnlyTheDisplayedCalendarPeriod() throws {
+        let today = "2027-01-02"
+        func scope(_ period: DaybookPeriod, _ selected: String, start: Int = 2) -> Daybook.Scope {
+            period.window(in: empty, selected: selected, firstWeekday: start).expenseScope(today: today)
+        }
+        XCTAssertEqual(scope(.daily, today).filter.period, .day)
+        let yesterday = scope(.daily, "2027-01-01")
+        XCTAssertEqual(yesterday.filter.period, .range)
+        XCTAssertEqual(try yesterday.filter.query(), SpendingQuery(items: .all, from: "2027-01-01", until: today))
+        for (period, first, until) in [
+            (scope(.daily, today), today, "2027-01-03"),
+            (scope(.weekly, today), "2026-12-28", "2027-01-03"),
+            (scope(.weekly, today, start: 1), "2026-12-27", "2027-01-03"),
+            (scope(.weekly, "2026-12-18"), "2026-12-14", "2026-12-21"),
+            (scope(.monthly, "2024-02-19"), "2024-02-01", "2024-03-01"),
+            (scope(.monthly, today), "2027-01-01", "2027-01-03"),
+            (scope(.yearly, "2026-06-18"), "2026-01-01", "2027-01-01"),
+            (scope(.yearly, today), "2027-01-01", "2027-01-03")
+        ] {
+            XCTAssertTrue(period.text.isEmpty)
+            XCTAssertEqual(try period.filter.query(), SpendingQuery(items: .all, from: first, until: until))
+        }
+    }
+
     func testPeriodCycleAndNavigation() {
         var period = DaybookPeriod.daily
         for expected in [DaybookPeriod.weekly, .monthly, .yearly, .daily] {

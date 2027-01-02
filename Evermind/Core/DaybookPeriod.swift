@@ -58,6 +58,15 @@ enum DaybookPeriod: String, CaseIterable {
         let keys: [String]
         let summary: Daybook.Day
         let sections: [Daybook.Day]
+
+        func expenseScope(today: String) -> Daybook.Scope {
+            var filter = SpendingFilter(journalDay: first, today: today)
+            if first != last {
+                filter.period = .range
+                filter.last = min(last, today)
+            }
+            return Daybook.Scope(filter: filter)
+        }
     }
 
     func window(in index: Daybook, selected: String, firstWeekday: Int = Calendar.current.firstWeekday) -> Window {

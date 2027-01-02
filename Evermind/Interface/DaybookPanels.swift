@@ -32,7 +32,7 @@ struct JournalBar: View {
     let today: String
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let pending: Int
-    let compactTotal: String?
+    let compactTotal: (label: String, scope: Daybook.Scope)?
     let backTitle: String
     let back: () -> Void
     let perform: (JournalAction) -> Void
@@ -40,11 +40,15 @@ struct JournalBar: View {
     var body: some View {
         HStack(spacing: 0) {
             if let compactTotal {
-                Text(verbatim: compactTotal)
-                    .font(.journal(.headline)).monospacedDigit()
-                    .lineLimit(2).minimumScaleFactor(0.8)
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("compactDayTotal")
+                Button { perform(.expenses(compactTotal.scope)) } label: {
+                    Text(verbatim: compactTotal.label)
+                        .font(.journal(.headline)).monospacedDigit()
+                        .lineLimit(2).minimumScaleFactor(0.65)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("compactDayTotal")
+                .accessibilityHint("Show all expenses for this period")
             } else if page == .day {
                 (Text(EvermindApp.displayName) + Text(".").foregroundColor(.journalAccent))
                     .font(.journalItalic(.largeTitle)).tracking(-1.2)

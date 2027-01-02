@@ -67,6 +67,7 @@ if(frame==='swipe'||frame==='armed'){
 }
 if(frame==='dial'||frame==='dialHold')sundialPicker.open();
 if(frame==='dialHold')sundialPicker.preview(2);
+if(frame==='periodExpenses')$('#total').click();
 if(frame==='menu')$('#menu').click();
 if(frame==='excluded'){omitted=true;compare()}
 if(frame==='closed'){shown=4;compare()}

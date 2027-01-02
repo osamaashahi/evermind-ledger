@@ -29,7 +29,7 @@ function documentFor(t){
  else if(variants[key]){html=assets.trends.replace('__QUERY__','theme='+theme+'&view='+variants[key]);scene=variants[key].startsWith('review')}
  else{
   const report=['report','excluded','closed','scope','groceries','item','purchases'].includes(key);
-  const per=['weekly','weeks'].includes(key)?'weekly':['monthly','groups','month','fold','ask'].includes(key)?'monthly':key==='yearly'?'yearly':'daily';
+  const per=['weekly','weeks'].includes(key)?'weekly':['monthly','periodExpenses','groups','month','fold','ask'].includes(key)?'monthly':key==='yearly'?'yearly':'daily';
   const query='theme='+theme+'&frame='+key+'&period='+per+'&scale=sqrt&mobile'+(key==='empty'?'&demo=blank':'')+(['saved','compose'].includes(key)?'&saved':'')+(report?'&report':'');
   html=assets.journal.replace('PREVIEW_QUERY',query);scene=report;
  }

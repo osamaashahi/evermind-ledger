@@ -94,6 +94,9 @@ extension SpendingFilter {
         case .day: return dayLabel(day, today: "")
         case .range:
             if first == last { return dayLabel(first, today: "") }
+            if let start = PurchaseDay.date(first), let end = PurchaseDay.date(last), start < end {
+                return (start..<end).formatted(.interval.day().month(.abbreviated).year())
+            }
             return "\(dayLabel(first, today: "")) – \(dayLabel(last, today: ""))"
         }
     }

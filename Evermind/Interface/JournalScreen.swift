@@ -130,6 +130,9 @@ private struct JournalContent: View {
                 asking = false
             }
         }
+        .onChange(of: page) { _, destination in
+            if destination == .day { navigation.finishPeriodVisit(today: today) }
+        }
         .onChange(of: today) { _, day in
             if navigation.scope.filter.period == .day { navigation.scope.filter.day = day }
         }
@@ -557,15 +560,16 @@ private struct JournalContent: View {
         return { selectDay(day) }
     }
 
-    private func compactTotal(_ index: Daybook) -> String? {
+    private func compactTotal(_ index: Daybook) -> (label: String, scope: Daybook.Scope)? {
         guard page == .day, navigation.pastSummary(on: destinationDay) else { return nil }
         let window = period.window(in: index, selected: destinationDay)
         guard let totals = window.summary.totals, !totals.isEmpty else { return nil }
+        let scope = window.expenseScope(today: today)
         let date = period == .daily ? dayLabel(destinationDay, today: today) : period.rawValue
         guard totals.count == 1, let code = totals.keys.first, let amount = totals[code] else {
-            return date + " · Multiple currencies"
+            return (date + " · Multiple currencies", scope)
         }
-        return date + " · " + code.code + " " + code.journalAmount(amount)
+        return (date + " · " + code.code + " " + code.journalAmount(amount), scope)
     }
 
     private func journal(_ current: LedgerSnapshot) -> some View {
@@ -661,6 +665,9 @@ private struct JournalContent: View {
                 period = view
                 selectDay(key)
             }
+        case .expenses(let scope):
+            navigation.beginPeriodVisit()
+            showExpenses(scope)
         case .example(let text): fill(text)
         case .page(.message(let id)):
             if let message = ledger.snapshot?.messages.first(where: { $0.id == id }) {

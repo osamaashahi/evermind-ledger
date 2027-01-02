@@ -11,6 +11,8 @@ The Graphite ridge follows committed purchases. The crest uses square-root scali
 
 Moving the preview marker leaves draft dates alone. Focus the input to see the expense date when browsing a previous day or a longer period. An existing draft keeps its original date until you explicitly move it. Try changing the period with Reduce Motion enabled.
 
+Tap the total, including the smaller one after scrolling, to open **All expenses** for the selected day, calendar week, month or year. An ongoing period ends today. The list starts with all categories and a blank search. Pending entries are marked separately and excluded from the amount. Returning to Daybook preserves the selected view and leaves your menu search intact.
+
 Open **Trends** from the menu for monthly comparisons. Use **••• → All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
 The pending count beside the grouping controls on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
