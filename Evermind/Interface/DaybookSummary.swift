@@ -200,7 +200,7 @@ struct DaybookSummary: View {
     private var details: some View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             : AnyLayout(HStackLayout(spacing: 7))
-        layout {
+        return layout {
             Menu {
                 ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
                     Button {
