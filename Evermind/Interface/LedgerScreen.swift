@@ -568,7 +568,8 @@ struct LedgerScreen: View {
                             if first { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
                         }
                         .overlay(alignment: .bottom) {
-                            if last { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
+                            Color.journalRule.opacity(last ? 1 : 0.64)
+                                .frame(height: 1).allowsHitTesting(false)
                         }
                         .modifier(listRow(entry.id, in: day))
                 } else {
@@ -852,7 +853,7 @@ private struct DaybookEntryLabel: View {
         VStack(alignment: .leading, spacing: 2) {
             line {
                 Text(verbatim: entry.item)
-                    .font(.custom("EBGaramond-Medium", size: 17, relativeTo: .body))
+                    .font(.journal(.subheadline))
                     .lineLimit(stacked ? nil : 3)
                 if !stacked { JournalLeader() }
                 amount.layoutPriority(1)
@@ -869,7 +870,7 @@ private struct DaybookEntryLabel: View {
                             .layoutPriority(1)
                     }
                 }
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(Color.journalMuted)
             }
         }
@@ -881,12 +882,12 @@ private struct DaybookEntryLabel: View {
     @ViewBuilder private var amount: some View {
         if let purchase = entry.purchase {
             Text(verbatim: multipleCurrencies ? purchase.price : purchase.currency.journalAmount(purchase.amountMinor))
-                .font(.journal(.subheadline)).monospacedDigit()
+                .font(.journal(.callout)).monospacedDigit()
                 .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.7)
                 .accessibilityLabel(Text(verbatim: purchase.price))
         } else {
             Text(verbatim: action)
-                .font(.caption.weight(.medium)).foregroundStyle(Color.journalPending)
+                .font(.footnote.weight(.medium)).foregroundStyle(Color.journalPending)
                 .padding(.vertical, 4).padding(.horizontal, 7)
                 .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(Color.journalPendingBorder) }
         }

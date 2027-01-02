@@ -41,7 +41,7 @@
   "Interface/JournalScreen.swift": "4184d28ddd605351fb86e32b8470f2f44aa6f92f3398e4993de538067d5a7d54",
   "Interface/JournalShield.swift": "cfff60cd68348eb7f57567a747bc1fde88511e1d35a76b9a9c653b8a41f82d11",
   "Interface/JournalSuggestionsBar.swift": "691350f2e311a3684b7451a5dc9f73f862d364ed7dbdb6772af2cc79570ac959",
-  "Interface/LedgerScreen.swift": "ea4c1548e86f57552d24db19ddf4bbbe42601b7e326007043c26ca3a174388ff",
+  "Interface/LedgerScreen.swift": "e808d555873ecd5f97c4fb5cb61c7a5e41142f5716749c818eb20b8d43f8f01b",
   "Interface/PendingDetails.swift": "fed63345cf9d828f43468302419d8941751c8dd064d77c8dd79580f3740a28a1",
   "Interface/PeriodCalendar.swift": "4e7f7cf383ffa88f99366cb1631b966ac4a3018227160d26c4394476b0504d51",
   "Interface/PreviousPrice.swift": "31327cee6dc1052a8cdc2e13757372cdd90221d1a1637d26efaa79867e30610c",
