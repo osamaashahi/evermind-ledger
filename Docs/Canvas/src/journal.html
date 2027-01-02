@@ -935,9 +935,6 @@ dialog{max-width:100%}
 #scope{margin-left:auto;font-size:15px;max-width:56%;overflow-wrap:anywhere}
 .trend-page{overflow-y:auto;padding:0 var(--gutter) 28px;scrollbar-width:none}
 #report .scene{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:0 0 15px;text-align:left}
-.intervals{display:flex;gap:3px;padding-block:5px}
-.intervals button{flex:1;min-height:36px;font-size:14px;border-radius:22px;color:var(--body)}
-.intervals button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #report .scene b{font:clamp(38px,11.5vw,56px)/1.15 Book;letter-spacing:-1.5px;display:flex;gap:6px;align-items:baseline}
 .scene b small{font:12px Meta;letter-spacing:0}
 .scene .link{min-height:31px}
@@ -2027,6 +2024,10 @@ function groupRow(g){
  const detail=year?entries(rows.length)+' · '+daysFor(k.slice(0,7)).filter(d=>db[d].length).length+' active days':rows.slice(0,2).map(r=>r[0]).join(', ')+(rows.length>2?' +'+(rows.length-2):'');
  return '<button class="row" data-key="'+k+'">'+((period==='weekly'?k===today:g.active)?date.replace('-block"','-block accent"'):date)+lineItem(name,value,detail)+arrow+'</button>';
 }
+function positionSwitch(active){
+ active.parentNode.style.setProperty('--width',active.offsetWidth+'px');
+ active.parentNode.style.setProperty('--start',active.offsetLeft+'px')
+}
 let grouped=false;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
@@ -2057,9 +2058,7 @@ function render(animate=true){
   grouped=next;
   entries.setAttribute('aria-pressed',String(!grouped));
   category.setAttribute('aria-pressed',String(grouped));
-  const active=grouped?category:entries;
-  active.parentNode.style.setProperty('--width',active.offsetWidth+'px');
-  active.parentNode.style.setProperty('--start',active.offsetLeft+'px');
+  positionSwitch(grouped?category:entries);
   const body=$('#entryList');
   if(grouped)journalGroups();
   else if(daily&&selected===today&&isEmptyBook()){
@@ -2707,10 +2706,10 @@ function compare(){
  .sort((x,y)=>(y.old&&y.now?Math.abs(y.now-y.old):-1)-(x.old&&x.now?Math.abs(x.now-x.old):-1)||x.name.localeCompare(y.name));
  const hero=(!weekly&&!yearly&&isPartial?'1–'+limit+' ':'')+heading(now);
  const opts=periods.slice(1).map((key,i)=>'<option value="'+i+'" '+(i===shown?'selected':'')+'>'+heading(key)+'</option>').reverse().join('');
- const tabs='<div class="intervals">'+['weekly','monthly','yearly'].map(t=>'<button data-interval="'+t+'" aria-pressed="'+(t===trendInterval)+'">'+cap(t)+'</button>').join('')+'</div>';
+ const tabs='<div class="list-switch intervals" role="group" aria-label="Trend interval">'+['weekly','monthly','yearly'].map(t=>'<button data-interval="'+t+'" aria-pressed="'+(t===trendInterval)+'">'+cap(t)+'</button>').join('')+'</div>';
  const table=changes.map(({name,old,now},i)=>{
   const d=old&&now?signed(now-old):'—';
-  return '<button class="change" data-change="'+i+'">'+stampFor(filter||name.toLowerCase())+'<span><b>'+esc(name)+'</b><small>'+amountOrDash(old)+' → '+amountOrDash(now)+'</small></span><i></i><strong>'+d+'</strong>'+arrow+'</button>'
+  return '<button class="change" data-change="'+i+'">'+(filter?'':stampFor(name.toLowerCase()))+'<span><b>'+esc(name)+'</b><small>'+amountOrDash(old)+' → '+amountOrDash(now)+'</small></span><i></i><strong>'+d+'</strong>'+arrow+'</button>'
  }).join('');
  const pending=[...from,...to].some(r=>r.value===null);
  const allLabel=filter?(item||cap(filter)):'All spending';
@@ -2733,6 +2732,7 @@ function compare(){
     [['Paid (PKR)',fmt(previous),fmt(current)],['Quantity ('+unit+')',q0,q],['PKR / '+unit,prices[1],prices[2]]].map(([k,a,b])=>'<div class="metric"><span>'+k+'</span><span>'+a+'</span><span>'+b+'</span></div>').join('')+
    '<p class="note">Quantity effect '+signed(volume)+' · Unit cost effect '+signed(current-previous-volume)+' PKR</p>';
  }
+ const previousTabs=report.querySelector('.intervals');
  report.innerHTML='<header>'+(filter?'<button id="widen" aria-label="Back">'+icon('m15 5-7 7 7 7')+'</button>':'')+'<h2>'+esc(filter?allLabel:'Trends')+'</h2><button class="link" id="scope">'+(filter?'Filter':'All spending')+chev+'</button></header>'+
  '<div class="trend-page">'+tabs+'<label class="mono period-choice">'+hero+chev+'<select aria-label="Period">'+opts+'</select></label>'+
  (price?priceBook():'<button class="scene" id="open-rows"><b>'+amountOrDash(current)+' <small>PKR</small></b><span>'+(previous&&current?signed(current-previous)+' vs '+caption(before)+' ('+fmt(previous)+')':'No payments for '+caption(!current?now:before))+' ›</span></button>'+
@@ -2740,6 +2740,12 @@ function compare(){
  review+pace()+'<div class="sub"><h2>What changed</h2><small>'+caption(before)+' → '+caption(now)+'</small></div>'+
  (pending?'<p class="note">Pending prices excluded</p>':'')+
  (table||'<p class="empty">No confirmed expenses to compare.</p>'))+'<button class="link" id="receipt-list">View expenses ›</button></div>';
+ const picker=report.querySelector('.intervals');
+ if(previousTabs){
+  picker.style.cssText=previousTabs.style.cssText;
+  void picker.offsetWidth
+ }
+ positionSwitch(picker.querySelector('[aria-pressed=true]'));
  const receipts=()=>modal(allLabel,[to,from].map((arr,i)=>'<h3 class="mono">'+caption(i?before:now)+'</h3><div class="rows">'+(arr.filter(t=>t.value).map(t=>row(t.k,db[t.k][t.i],t.i,'dated')).join('')||'<p class="empty">No payments recorded.</p>')+'</div>').join(''));
  const chart=report.querySelector('.pace');
  if(chart){
@@ -2766,7 +2772,11 @@ function compare(){
   chart.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();focusPoint(active+(e.key==='ArrowLeft'?-1:1))}};
   focusPoint(active)
  }
- for(const tab of report.querySelectorAll('[data-interval]'))tab.onclick=()=>{if(tab.dataset.interval!==trendInterval){trendInterval=tab.dataset.interval;shown=5;compare()}};
+ for(const tab of picker.querySelectorAll('button'))tab.onclick=()=>{
+  if(tab.dataset.interval===trendInterval)return;
+  trendInterval=tab.dataset.interval;shown=5;compare();
+  report.querySelector('.intervals [aria-pressed=true]').focus({preventScroll:true})
+ };
  $('#receipt-list').onclick=receipts;
  $('.period-choice select').onchange=e=>{shown=+e.target.value;compare()};
 

@@ -29,7 +29,7 @@ function documentFor(t){
  else if(['widgets','comparisonStudy'].includes(key)){html=assets.concepts.replace('__THEME__',theme).replace('__CLASS__',key==='widgets'?'embedded widgets':'embedded');scene=key==='widgets'}
  else if(variants[key]){html=assets.trends.replace('__QUERY__','theme='+theme+'&view='+variants[key]);scene=variants[key].startsWith('review')}
  else{
-  const report=['report','weekReport','yearReport','closed','scope','groceries','item','purchases'].includes(key);
+  const report=['report','weekReport','yearReport','closed','scope','groceries','weeklyGroceries','item','purchases'].includes(key);
   const per=['weekly','weeks','crossWeek'].includes(key)?'weekly':['monthly','periodExpenses','groups','month','fold','ask'].includes(key)?'monthly':key==='yearly'?'yearly':'daily';
   const query='theme='+theme+'&frame='+key+'&period='+per+'&scale=sqrt&mobile'+(key==='empty'?'&demo=blank':'')+(['saved','compose'].includes(key)?'&saved':'')+(report?'&report':'');
   html=assets.journal.replace('PREVIEW_QUERY',query);scene=report;

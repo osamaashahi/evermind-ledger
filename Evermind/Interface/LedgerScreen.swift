@@ -72,7 +72,6 @@ struct LedgerScreen: View {
     @State private var searchResults: Daybook.Search?
     @State private var revealedEntry: String?
     @State private var expanded: JournalCategory.ID?
-    @Namespace private var groupingSelection
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -377,13 +376,13 @@ struct LedgerScreen: View {
             : AnyLayout(HStackLayout(spacing: 18))
         let chronological = period == .daily ? "Entries" : (period == .yearly ? "By month" : "By day")
         return layout {
-            HStack(spacing: 0) {
-                groupingButton(chronological, byCategory: false)
-                groupingButton("By category", byCategory: true)
+            JournalSwitch(options: [false, true], selection: navigation.grouped,
+                          title: { $0 ? "By category" : chronological },
+                          identifier: { $0 ? "groupByCategory" : "showEntries" }) { grouped in
+                revealedEntry = nil
+                expanded = nil
+                navigation.grouped = grouped
             }
-            .background { Capsule().fill(Color.journalPale).padding(.vertical, 5) }
-            .accessibilityElement(children: .contain)
-            .sensoryFeedback(.selection, trigger: navigation.grouped)
             if !stacked { Spacer(minLength: 0) }
             actions {
                 if day.pending > 0 {
@@ -409,34 +408,6 @@ struct LedgerScreen: View {
             }
         }
         .padding(.vertical, 6)
-    }
-
-    private func groupingButton(_ title: String, byCategory: Bool) -> some View {
-        let active = navigation.grouped == byCategory
-        return Button {
-            guard !active else { return }
-            revealedEntry = nil
-            expanded = nil
-            withAnimation(reduceMotion ? nil : .smooth(duration: 0.23)) {
-                navigation.grouped = byCategory
-            }
-        } label: {
-            Text(title)
-                .font(.footnote.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
-                .foregroundStyle(active ? Color.daybookInk : Color.journalBody)
-                .padding(.horizontal, 11).frame(minHeight: 44)
-                .background {
-                    if active {
-                        Capsule().fill(Color.paper)
-                            .overlay { Capsule().strokeBorder(Color.journalRule, lineWidth: 0.5) }
-                            .padding(.horizontal, 3).padding(.vertical, 8)
-                            .matchedGeometryEffect(id: "active", in: groupingSelection)
-                    }
-                }
-                .contentShape(Rectangle())
-        }
-        .accessibilityAddTraits(active ? .isSelected : [])
-        .accessibilityIdentifier(byCategory ? "groupByCategory" : "showEntries")
     }
 
     private var timelineHeading: some View {

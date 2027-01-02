@@ -10,7 +10,6 @@ struct TrendsView: View {
     @State private var scope = TrendScope.all
     @State private var periodIndex = 5
     @State private var interval = TrendInterval.monthly
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var overlay: Overlay?
     @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 42
 
@@ -175,30 +174,10 @@ struct TrendsView: View {
     }
 
     private var intervalPicker: some View {
-        HStack(spacing: 3) {
-            ForEach(TrendInterval.allCases, id: \.self) { option in
-                let active = interval == option
-                Button {
-                    guard !active else { return }
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.22)) {
-                        interval = option
-                        periodIndex = 5
-                    }
-                } label: {
-                    Text(option.rawValue)
-                        .font(.subheadline.weight(.medium))
-                        .lineLimit(1).minimumScaleFactor(0.74)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .foregroundStyle(active ? Color.conversation : Color.journalBody)
-                        .background {
-                            if active { Capsule().fill(Color.daybookInk).padding(.vertical, 4) }
-                        }
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("trendInterval-\(option.rawValue)")
-                .accessibilityAddTraits(active ? .isSelected : [])
-            }
+        JournalSwitch(options: TrendInterval.allCases, selection: interval,
+                      title: { $0.rawValue }, identifier: { "trendInterval-\($0.rawValue)" }) { option in
+            interval = option
+            periodIndex = 5
         }
     }
 
@@ -306,8 +285,8 @@ struct TrendsView: View {
         }
         return Button { scope = target } label: {
             HStack(spacing: 9) {
-                if let category = target.category {
-                    JournalEtching(category: category, item: target.title).foregroundStyle(Color.journalBody)
+                if case .category(let category) = target {
+                    JournalEtching(category: category).foregroundStyle(Color.journalBody)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 7) {

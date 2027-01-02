@@ -120,6 +120,52 @@ extension Font {
     }
 }
 
+/// Compact selector shared by Daybook grouping and the Trends interval.
+struct JournalSwitch<Option: Hashable>: View {
+    let options: [Option]
+    let selection: Option
+    let title: (Option) -> String
+    let identifier: (Option) -> String
+    let select: (Option) -> Void
+
+    @Namespace private var indicator
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(options, id: \.self) { option in
+                let active = option == selection
+                Button {
+                    guard !active else { return }
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.23)) {
+                        select(option)
+                    }
+                } label: {
+                    Text(verbatim: title(option))
+                        .font(.footnote.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
+                        .foregroundStyle(active ? Color.daybookInk : Color.journalBody)
+                        .padding(.horizontal, 11).padding(.vertical, 9).frame(minHeight: 44)
+                        .background {
+                            if active {
+                                Capsule().fill(Color.paper)
+                                    .overlay { Capsule().strokeBorder(Color.journalRule, lineWidth: 0.5) }
+                                    .padding(.horizontal, 3).padding(.vertical, 8)
+                                    .matchedGeometryEffect(id: "active", in: indicator)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(active ? .isSelected : [])
+                .accessibilityIdentifier(identifier(option))
+            }
+        }
+        .background { Capsule().fill(Color.journalPale).padding(.vertical, 5) }
+        .accessibilityElement(children: .contain)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+}
+
 struct JournalLeader: View {
     var body: some View {
         GeometryReader { space in

@@ -77,6 +77,7 @@ if(frame==='menu')$('#menu').click();
 if(frame==='weekReport'||frame==='yearReport'){trendInterval=frame==='weekReport'?'weekly':'yearly';compare()}
 if(frame==='closed'){shown=4;compare()}
 if(frame==='scope')$('#scope').click();
+if(frame==='weeklyGroceries'){trendInterval='weekly';filter='groceries';compare()}
 if(['groceries','item','purchases'].includes(frame)){filter='groceries';if(frame!=='groceries')item='Milk';compare();if(frame==='purchases')$('#open-rows').click()}
 if(frame==='ask'){ask();$('#term').value='Milk';}
 </script>""")

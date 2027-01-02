@@ -41,7 +41,7 @@
   "Interface/JournalScreen.swift": "4184d28ddd605351fb86e32b8470f2f44aa6f92f3398e4993de538067d5a7d54",
   "Interface/JournalShield.swift": "cfff60cd68348eb7f57567a747bc1fde88511e1d35a76b9a9c653b8a41f82d11",
   "Interface/JournalSuggestionsBar.swift": "691350f2e311a3684b7451a5dc9f73f862d364ed7dbdb6772af2cc79570ac959",
-  "Interface/LedgerScreen.swift": "e808d555873ecd5f97c4fb5cb61c7a5e41142f5716749c818eb20b8d43f8f01b",
+  "Interface/LedgerScreen.swift": "0d156ec8415f35e4cd62463515b805ea91bbf9cb6029073504e94c2eafd7cfcd",
   "Interface/PendingDetails.swift": "fed63345cf9d828f43468302419d8941751c8dd064d77c8dd79580f3740a28a1",
   "Interface/PeriodCalendar.swift": "4e7f7cf383ffa88f99366cb1631b966ac4a3018227160d26c4394476b0504d51",
   "Interface/PreviousPrice.swift": "31327cee6dc1052a8cdc2e13757372cdd90221d1a1637d26efaa79867e30610c",
@@ -51,7 +51,7 @@
   "Interface/SpendingResult.swift": "1d73c42428f93b4ae701d7ceac1418cde7ec883f1a96e9aa3c3d3e2ab2c0f315",
   "Interface/Sundial.swift": "30824e60fd21b210db6c810379c5e00a3f8c6a423ac725044717016d883bd525",
   "Interface/SundialPicker.swift": "2524c15e5d422965125605aadc50317e4f3bea637bf490c0247c416d7c45272f",
-  "Interface/Theme.swift": "a5debb813e83d498285ef68054e56db1794f1f0059c9b9c9c1c74716aa9bcaf3",
-  "Interface/TrendsView.swift": "fc85bb7b47b10995f0acbced77955f09f9aee375f833be3fe493866d3cccf166",
+  "Interface/Theme.swift": "369d799e92a662b9d86c0161db28fec0d86cc5ff8ea4770cb04a971ffd70811c",
+  "Interface/TrendsView.swift": "334291bd16080162fc357a33701f518eeba08423ad9c28d8256d5efd9b543968",
   "../SumriseWidget/SumriseWidget.swift": "c29b72037d0708126735b6b443323bc894a34de52cd0adeebb273ceca921e007"
 }

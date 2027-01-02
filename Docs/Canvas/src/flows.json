@@ -2,7 +2,7 @@
  ["Daybook","Tap the sun or moon to choose a period",[
  ["daily","Daily"],["entries","Entries · unit prices"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
  ["By category","Switch from By day to By category, then expand Groceries",[
- ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
+ ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"],["weeklyGroceries","Weekly items"]]],
  ["Trends","Select a period and compare spending at the same point in time",[
  ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Monthly review","Review the largest changes and compare completed months",[

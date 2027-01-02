@@ -166,7 +166,11 @@ final class PurchaseFlowTests: XCTestCase {
             if period != "Monthly" { capture("\(period) spending") }
         }
         tap(utilities)
-        tap(app.buttons["trendItem-Electricity"])
+        let electricity = app.buttons["trendItem-Electricity"]
+        XCTAssertTrue(electricity.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["trendInterval-Monthly"].isSelected)
+        capture("Utility items")
+        tap(electricity)
         XCTAssertTrue(app.buttons["trendReceipts"].waitForExistence(timeout: 25))
         capture("Electricity usage and average cost")
         tap(app.buttons["trendReceipts"])
