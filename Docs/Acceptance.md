@@ -55,8 +55,8 @@ Start each row in a new QA ledger. The first choice uses the device suggestion u
 
 | Action | What to verify |
 | --- | --- |
-| Save “Yogurt for 150”, choose a currency, ask about today, then edit the price to 180. Start a new chat and ask “How much did I spend today?” Search for yogurt, reopen the original chat and relaunch. | The new answer counts 180 once. The earlier answer and its read-only source retain 150. The original message still says 150. A thin diagonal crosses 150 beside the stronger 180. VoiceOver announces the change. At large text sizes both prices remain readable. |
-| Change the saved price again to 190, then rename the item. Tap the saved reply. | The chat shows 180 crossed out and 190 current. Expense history retains 150, 180 and 190. Only 190 counts. |
+| Save “Yogurt for 150”, choose a currency, ask about today, then edit the price to 180. Start a new chat and ask “How much did I spend today?” Search for yogurt, reopen the original chat and relaunch. | The new answer counts 180 once. The earlier answer and its read-only source retain 150. The original message still says 150. The change reads 150 → 180 with both amounts in plain text. VoiceOver announces the change. At large text sizes both prices remain readable. |
+| Change the saved price again to 190, then rename the item. Tap the saved reply. | The change reads 180 → 190. The latest price remains prominent. Expense history retains 150, 180 and 190. Only 190 counts. |
 | Send `Bread ?` in one chat. Start another and send `150`. | The other chat cannot apply the price to bread. Return to the first chat to resolve its pending item. |
 | Rename a chat. Leave unsent text in it, switch chats and return. Search by an earlier message. Relaunch. | Each chat keeps its own composer during switching. The name, sent messages and selection survive relaunch. The unsent text clears. |
 | On a device with a decimal point, send “Just spent 4.75 on a latte.” with networking disabled. | See **Suggested by Sumrise**, latte and 4.75. Edit, cancel and reopen. The same draft remains. No pending receipt or currency sheet until approval. Choose a two-decimal currency to save once. |
