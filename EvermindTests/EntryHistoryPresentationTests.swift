@@ -34,6 +34,7 @@ final class EntryHistoryPresentationTests: XCTestCase {
         let sources = try await store.source(for: XCTUnwrap(state.purchases.first))
         let history = try XCTUnwrap(EntryHistoryPresentation(sources))
         XCTAssertEqual(history.edits.map(\.fields), [[.variety], [.amount], [.shop], [.shop, .variety]])
+        XCTAssertEqual(history.edits.map(\.additionsOnly), [false, false, false, true])
         XCTAssertEqual(history.edits.first?.previous.variety, "Free range")
         XCTAssertEqual(history.edits.first?.source.purchase.shop, "East")
         XCTAssertNil(history.edits.first?.source.purchase.variety)

@@ -360,9 +360,9 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 590.00", id: "searchTotal-USD")
         tap(app.buttons["dayPurchase-Carrots"])
         tap(app.buttons["entryHistory"])
-        app.swipeUp()
         XCTAssertTrue(paid("USD 280.00").waitForExistence(timeout: 25))
         capture("05 Expense history")
+        tap(app.buttons["Close"])
         tap(app.buttons["Close"])
         checkTotal("USD 590.00", id: "searchTotal-USD")
     }
@@ -529,6 +529,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(change.waitForExistence(timeout: 15))
         XCTAssertFalse(paid("USD 17,320.00").exists)
         capture("Electricity change history")
+        tap(app.buttons["Close"])
         tap(app.buttons["Close"])
 
         post("Milk 10, Water tanker 3500", expecting: "Save")
@@ -756,8 +757,9 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 65.00")
         XCTAssertTrue(tea.waitForExistence(timeout: 10))
         let frame = tea.frame
-        dragLeft(on: tea, full: false)
         let action = app.buttons["swipeDeleteExpense"]
+        XCTAssertFalse(action.exists)
+        dragLeft(on: tea, full: false)
         capture("Delete stays inside the row")
         XCTAssertTrue(action.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertTrue(action.isHittable, action.debugDescription)
@@ -974,12 +976,14 @@ final class PurchaseFlowTests: XCTestCase {
         checkTotal("USD 710.00")
         tap(app.buttons.matching(identifier: "dayPurchase-Milk").firstMatch)
         tap(app.buttons["entryHistory"])
-        app.swipeUp()
-        XCTAssertTrue(app.staticTexts["Price history · USD / L"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["USD 300.00 for 1.5 L"].waitForExistence(timeout: 15))
-        XCTAssertTrue(app.staticTexts["USD 410.00 for 2 L"].waitForExistence(timeout: 15))
-        XCTAssertFalse(paid("USD 300.00").exists || paid("USD 410.00").exists)
-        capture("23 Inline history")
+        XCTAssertTrue(app.staticTexts["Original entry"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.staticTexts["Price history · USD / L"].exists)
+        capture("23 Entry timeline")
+        tap(app.buttons["Close"])
+        tap(app.buttons["entryTrends"])
+        XCTAssertTrue(app.buttons["trendsFilter"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Milk"].exists)
+        capture("24 Milk in Trends")
     }
 
     // Stable method names are also used as the workflow's required coverage

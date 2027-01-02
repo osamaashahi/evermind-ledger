@@ -16,7 +16,8 @@ def url(name):return 'data:image/png;base64,'+base64.b64encode((src/name).read_b
 def script(obj):return json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c')
 app = out.parents[1] / 'Evermind'
 bin_art = (app/'Assets.xcassets/Etching-delete.imageset/Etching-delete.svg').read_text().strip()
-journal=read('journal.html').replace('__BIN__',bin_art.replace('\n','').replace('#000000','currentColor'))
+bin_art=bin_art.replace('\n','').replace('#000000','currentColor')
+journal=read('journal.html').replace('__BIN__',bin_art)
 icons=journal[journal.index('const plates='):journal.index('function requestTrend(')]
 base=journal.split('<style>')[1].split('#app{')[0]
 fonts=base[:base.index(':root{')]
@@ -36,7 +37,8 @@ if(params.has('change'))$('#review .story').click();
 if(params.has('rice')){product='Rice';price()}
 if(params.has('receipts'))$('#receipts').click();
 </script>""")
-ref=read('reference.html').replace('/*base*/','__FONTS__'+base+'__ART__').replace('/*icons*/',icons)
+item_icons=trendjs[trendjs.index('Object.assign(plates,'):trendjs.index('function seal(')]
+ref=read('reference.html').replace('__BIN__',bin_art).replace('/*base*/','__FONTS__'+base+'__ART__').replace('/*icons*/',icons+item_icons)
 shared=trendjs[trendjs.index('const stock='):trendjs.index('const sum=')].replace('const db=','const ledgerData=')
 journal=journal.replace(fonts,'__FONTS__').replace('/*ART*/','__ART__ #report{--scene-img:var(--art)}').replace("today='2027-01-02'","today='2026-12-18'").replace("selected='2026-12-29'","selected=opt.has('saved')?'2026-12-17':today").replace('let shown=4','let shown=5')
 journal=journal[:journal.index('// Example week.')]+shared+"""
@@ -76,7 +78,7 @@ html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/'
 # A visible change can come from any SwiftUI file, including a new screen.
 # Review its linked examples before rebuilding and committing this manifest.
 inputs = [*app.glob('Interface/**/*.swift'), *app.glob('Assets.xcassets/Etching-*/**/*.svg'),
-          app/'EvermindApp.swift', app/'Core/Daybook.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
+          app/'EvermindApp.swift', app/'Core/Daybook.swift', app/'Core/EntryHistoryPresentation.swift', app/'Core/LedgerQuantity.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
           app/'Core/DaybookRidge.swift', app/'Core/AlpineProfile.swift', app/'Core/ExpenseCategory.swift']
 review = out / 'screen-sources.json'
 canvas = out / 'Sumrise-Canvas.html'

@@ -100,7 +100,7 @@ struct JournalActions: View {
                 .font(.callout)
                 .foregroundStyle(Color.daybookInk)
                 .lineLimit(1...(typeSize.isAccessibilitySize || heightClass == .compact ? 2 : 4))
-                .focused(focus).autocorrectionDisabled().textInputAutocapitalization(.never)
+                .focused(focus).autocorrectionDisabled().textInputAutocapitalization(.sentences)
                 // Return separates purchases. Only the inline arrow submits the list.
                 .submitLabel(.return)
                 .padding(.vertical, 10).frame(minHeight: 44)

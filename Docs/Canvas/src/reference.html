@@ -46,10 +46,31 @@ b{font:600 21px/1 Book}.line>span{flex:1}.line{min-height:60px}
 .notes [hidden]{display:none}
 .notes input{width:100%;margin:8px 0}
 .notes .line:first-child,.notes .line.first{border-top:none}
+.context{border-block:1px solid var(--rule);margin:12px 0 16px}
+.context .line{padding:9px 0;gap:12px}.context .mono{margin:0;font-size:11px}
+.context .line small{font-size:12px}.context .line>div:last-child{text-align:right}
+.context nav,.trail-head,.log-button{display:flex;align-items:center;justify-content:space-between}
+.context nav button{color:var(--accent);font-size:15px;min-height:44px}
+.log-button{width:100%;font:20px Book;border-bottom:1px solid var(--rule);min-height:49px;justify-content:start;gap:10px}
+.log-button span{margin-left:auto;color:var(--muted)}
+.inactive{opacity:.45}.remove{display:flex;gap:7px;align-items:center;margin-top:14px;font-size:15px;color:var(--accent)}.remove svg{width:21px;height:21px}
+.edit-fields .span{font-size:16px;padding:12px 13px;margin-bottom:13px}
+.edit-fields label{font-size:12px;font-weight:600;color:var(--body)}
+.rate{color:var(--accent);font-size:14px;margin-top:12px}
+.trail-head{padding:16px 0;border-bottom:1px solid var(--rule);gap:12px;font:20px Book}
+.trail-head i{border-bottom:1px dotted var(--leader);flex:1}
+.event{position:relative;padding:0 0 25px 25px;font-size:15px;color:var(--body);line-height:1.5}
+.event b{display:block;color:var(--ink);margin-bottom:6px}
+.event:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border:1.5px solid var(--accent);border-radius:50%;background:var(--accent)}
+.event:last-child:before{background:var(--bg)}
+.event:not(:last-child):after{content:"";position:absolute;left:4px;top:16px;bottom:-6px;width:1px;background:var(--rule)}
+.event .big{font-size:21px;margin:5px 0 8px}
+.event s{text-decoration-color:var(--accent)}
 </style><body>
 <script>/*icons*/
 const k='__KEY__';
 document.documentElement.dataset.effective='__THEME__';
+const input=s=>'<div class="span">'+s+'</div>';
 const hdr=(a,b='Done')=>`<header><h2>${a}</h2><span>${b}</span></header>`,
 section=s=>'<div class="mono">'+s+'</div>',box=s=>'<div class="group">'+s+'</div>',r=(a,b='')=>`<div class="r">${a}<span class="hint">${b}</span></div>`,
 p=t=>'<p>'+t+'</p>',cmd=s=>'<div class="cmd">'+s+'</div>',cta=(s,cl='action')=>'<div class="'+cl+'">'+s+'</div>',head=s=>'<h3>'+s+'</h3>',
@@ -62,21 +83,29 @@ alertBox=(t,msg,a,extra='')=>'<div class="alert"><div>'+head(t)+p(msg)+extra+r('
 milk=box([17,12,6,1].map(d=>line('Milk','Dec '+d+' · 4 L · West Market','920')).join('')),
 details=box(r('Item','Milk')+r('Amount','920 PKR')+r('Date','17 Dec 2026')+r('Quantity','4 L')+r('Unit price','230 PKR / L')),
 more=section('More details')+box(r('Shop/Brand','West Market')+r('Variety','Whole')+r('Category','Groceries  ›')),
-edit=hdr('Edit expense','Cancel')+details+more+cta('Price history  ›','soft')+cta('Save changes')+cta('Delete expense','soft'),
+edit=hdr('Expense details','×')+'<div class="context"><div class="line">'+stampFor('Milk')+
+ '<span><div class="mono">Previous purchase</div><small>Dec 12 · West Market</small></span><div><b>PKR 230 / L</b><small>Same unit price</small></div></div>'+
+ '<nav><button data-see="historical">Price book  ›</button><button data-see="item">Trends  ›</button></nav></div>'+
+ '<div class="edit-fields"><label>Item</label>'+input('Milk')+'<label>Amount (PKR)</label>'+input('920')+'</div>'+
+ box(r('Date','Thu, Dec 17  ⌄')+r('Category','Groceries  ⌄'))+
+ '<div style="margin-top:14px">'+box(line('More details','4 L · Whole · West Market','⌄'))+'</div><div class="rate">PKR 230 / L</div>'+
+ '<div class="inactive">'+cta('Save changes')+'</div><button class="log-button" data-see="entryOriginal"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg>Entry history<span>›</span></button><div class="remove">__BIN__Delete expense</div>',
 data=hdr('Journal data','‹ Settings')+section('On this iPhone')+box(cmd('Erase journal…'))+p('Removes all journal data from this iPhone. This cannot be undone.'),
 ask='How much did I spend on milk in December?',
 priceRows=box(line('17 Dec','920 PKR for 4 L','230')+line('12 Dec','920 PKR for 4 L','230')+line('6 Dec','920 PKR for 4 L','230')+line('24 Nov','840 PKR for 4 L','210')),
 login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span></h1>'+stampFor('other')+head(t)+p(desc)+cta(a)+(b?cta(b,'soft'):'')+'</div>',
-fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR')),
-input=s=>'<div class="span">'+s+'</div>';
+fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR'));
+const eventRow=(title,detail,time)=>'<div class="event"><b>'+title+'</b>'+detail+'<small>17 Dec 2026, '+time+' AM PKT</small></div>';
+const timeline=changed=>hdr('Entry history','×')+'<div class="trail-head">'+stampFor('Milk')+(changed?'Milk':'Milk · Whole')+'<i></i><b>PKR '+(changed?'960':'920')+'</b></div><div style="padding-top:20px">'+
+ (changed?eventRow('Updated','Paid &nbsp;<s>PKR 920</s> &nbsp;→&nbsp; PKR 960','9:45')+eventRow('Details added','Added quantity · 4 L<br>Added shop/brand · West Market','8:30'):'')+
+ eventRow('Original entry',big(changed?'“Milk 920”':'“4 L Milk (Whole) 920 at West Market”'),'8:15')+'</div>';
 const sampleExpense=(detail,amount)=>fx+head('17 December')+box(line('Milk',detail,amount)+line('Ride','Transport','740'));
 const screens={
  beforeDetails:sampleExpense('8:15 AM','920'),
  addedDetails:sampleExpense('4 L · West Market · 8:15 AM','920'),
  correctedAmount:sampleExpense('4 L · West Market · 8:15 AM · Edited','960'),
- correctionHistory:hdr('Entry history')+section('Included in spending')+
-  box(r('Item','Milk')+r('Shop/Brand','West Market')+r('Quantity','4 L')+r('Paid','960 PKR'))+
-  section('17 December')+box(r('Paid','920 → 960 PKR')+r('Added shop/brand','West Market')+r('Added quantity','4 L'))+section('Original entry')+big('“Milk 920”'),
+ correctionHistory:timeline(true),
+ entryOriginal:timeline(false),
  notes:'<div class="notes"><div id="editNote"><header><h2>Expense details</h2><button id="cancelNote">Cancel</button></header>'+
   box(r('Item','Pocket money')+r('Amount','2,000 PKR')+r('Date','18 Dec 2026'))+section('More details')+
   box(r('Quantity','Optional')+r('Shop/Brand','Optional')+r('Variety','Optional')+
@@ -110,6 +139,9 @@ const screens={
  recovery:hdr('Recovery help')+head('Keep Sumrise installed')+p('Deleting the app removes the journal on this iPhone.')+head('Try opening it again')+p('Unlock your iPhone, check available storage and try opening Sumrise again. If needed, update the app.')
 };
 document.body.insertAdjacentHTML('beforeend',screens[k]);
+if(k==='edit')for(const button of document.querySelectorAll('[data-see]')){
+ button.onclick=()=>parent.postMessage({entryScreen:button.dataset.see},'*')
+}
 if(k==='notes'){
  const get=id=>document.getElementById(id);
  const search=get('noteSearch');

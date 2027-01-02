@@ -68,29 +68,10 @@ struct JournalDeleteSwipe: ViewModifier {
         }
             .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }
             .overlay(alignment: .trailing) {
-                // Keep the artwork at its natural size throughout the reveal.
-                // Only the clipping edge tracks the finger.
-                Button(action: delete) {
-                    VStack(spacing: 1) {
-                        Image("Etching-delete").resizable().scaledToFit().frame(width: 24, height: 24)
-                        if rowSize.height >= 50 {
-                            Text("Delete").font(.journal(.footnote)).lineLimit(1).minimumScaleFactor(0.7)
-                        }
-                    }
-                    .foregroundStyle(armed ? Color.journalOnAction : Color.accentColor)
-                    .frame(width: max(JournalSwipe.actionWidth, travel), height: rowSize.height)
-                    .background(armed ? Color.journalAccent : Color.journalAccent.opacity(0.09))
-                    .overlay(alignment: .leading) { Color.journalAccent.opacity(0.35).frame(width: 1) }
-                    .contentShape(Rectangle())
+                if travel > 0 {
+                    deleteButton(travel: travel, armed: armed)
+                        .transition(.identity)
                 }
-                .buttonStyle(.plain)
-                .frame(width: travel, alignment: .leading)
-                .clipped()
-                .contentShape(Rectangle())
-                .allowsHitTesting(swipe.isOpen)
-                .accessibilityHidden(!swipe.isOpen)
-                .accessibilityLabel("Delete")
-                .accessibilityIdentifier(pending ? "swipeDeletePending" : "swipeDeleteExpense")
             }
             .contentShape(Rectangle())
             .sensoryFeedback(.impact(weight: .light), trigger: armed) { _, new in new }
@@ -122,6 +103,31 @@ struct JournalDeleteSwipe: ViewModifier {
                     finish(CGPoint(x: delta.width, y: delta.height))
                 })
         }
+    }
+
+    private func deleteButton(travel: CGFloat, armed: Bool) -> some View {
+        Button(action: delete) {
+            VStack(spacing: 1) {
+                Image("Etching-delete").resizable().scaledToFit().frame(width: 24, height: 24)
+                if rowSize.height >= 50 {
+                    Text("Delete").font(.journal(.footnote)).lineLimit(1).minimumScaleFactor(0.7)
+                }
+            }
+            .foregroundStyle(armed ? Color.journalOnAction : Color.accentColor)
+            .frame(width: max(JournalSwipe.actionWidth, travel), height: rowSize.height)
+            .background(armed ? Color.journalAccent : Color.journalAccent.opacity(0.09))
+            .overlay(alignment: .leading) { Color.journalAccent.opacity(0.35).frame(width: 1) }
+            // Clip the artwork inside the button so the accessible frame
+            // and the visible hit target always describe the same area.
+            .frame(width: travel, alignment: .leading)
+            .clipped()
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .allowsHitTesting(swipe.isOpen)
+        .accessibilityHidden(!swipe.isOpen)
+        .accessibilityLabel("Delete")
+        .accessibilityIdentifier(pending ? "swipeDeletePending" : "swipeDeleteExpense")
     }
 
     private func finish(_ delta: CGPoint) {

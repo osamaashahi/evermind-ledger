@@ -12,6 +12,26 @@ final class ShopPriceTests: XCTestCase {
                  currency: currency ?? pkr, paidDay: day, quantity: quantity, shop: shop, variety: variety)
     }
 
+    func testPreviousPurchaseIsRelativeToTheOpenedEntry() {
+        let earlier = row(1, "Milk", amount: 10000, quantity: "500 mL", shop: nil, variety: "Whole")
+        let other = row(2, "Milk", amount: 31000, quantity: "1 L", shop: nil, variety: "Skim")
+        let pack = row(3, "Milk", amount: 30000, quantity: "1 pack", shop: nil, variety: "Whole")
+        let unknown = row(4, "Milk", amount: 32000, quantity: nil, shop: nil, variety: "Whole")
+        let foreign = row(5, "Milk", amount: 400, quantity: "1 L", shop: nil, variety: "Whole",
+                          currency: LedgerCurrency(code: "USD", scale: 2))
+        let opened = row(6, "Milk", amount: 25000, quantity: "1 L", shop: "West", variety: "whole")
+        let latest = row(7, "Milk", amount: 26000, quantity: "1 L", shop: nil, variety: "Whole")
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [latest, opened, foreign, unknown, pack, other, earlier], pending: [])
+        func previous(_ receipt: Purchase) -> Purchase? {
+            let matches = LedgerPriceSeries.purchases(for: receipt, in: snapshot)
+            return LedgerPriceSeries.previousPurchase(before: receipt, in: matches)
+        }
+        XCTAssertEqual(previous(opened), earlier)
+        XCTAssertEqual(previous(latest), opened)
+        XCTAssertEqual(previous(unknown), pack)
+        XCTAssertNil(previous(earlier))
+    }
+
     func testMilkUsesLatestPerShopAndComparesEquivalentQuantities() throws {
         let old = row(1, "Milk", amount: 15_000, quantity: "1 L", shop: "Corner Shop", variety: "Whole")
         let south = row(2, "Milk", amount: 12_500, quantity: "500 mL", shop: "South", variety: "whole")

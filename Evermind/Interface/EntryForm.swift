@@ -202,14 +202,14 @@ struct DaybookExpenseSheet: View {
     @State private var saving = false
     @State private var failure: String?
     @State private var datePicker = false
-    @State private var historyExpanded = false
+    @State private var previous: Purchase?
+    @State private var hasOtherPurchases = false
     @State private var route: Route?
     @FocusState private var focus: EntryField?
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var size
 
     private enum Route: String, Identifiable {
-        case history, currency
+        case history, changes, trends, currency
         var id: String { rawValue }
     }
 
@@ -252,6 +252,12 @@ struct DaybookExpenseSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 DaybookSheetTitle(title: purchase == nil ? "New expense" : "Expense details")
+                if let purchase {
+                    PurchaseComparison(purchase: purchase, previous: previous,
+                                       hasOtherPurchases: hasOtherPurchases, unchanged: unchanged,
+                                       showPrices: { focus = nil; route = .history },
+                                       showTrends: { focus = nil; route = .trends })
+                }
                 inputs
                 if let purchase, let draft = try? input.draft(),
                    let newAmount = try? draft.minorUnits(in: purchase.currency), newAmount != purchase.amountMinor {
@@ -295,6 +301,11 @@ struct DaybookExpenseSheet: View {
         }
         .foregroundStyle(Color.daybookInk)
         .onChange(of: ledger.version, initial: true) { _, _ in
+            if let purchase, let snapshot = ledger.snapshot {
+                let receipts = LedgerPriceSeries.purchases(for: purchase, in: snapshot)
+                previous = LedgerPriceSeries.previousPurchase(before: purchase, in: receipts)
+                hasOtherPurchases = receipts.count > 1
+            }
             suggestions = ledger.snapshot.map(JournalSuggestions.init)
             var seen = Set<String>()
             shops = ledger.snapshot?.purchases.compactMap(\.shop).filter { seen.insert(ItemName.key($0)).inserted } ?? []
@@ -317,6 +328,15 @@ struct DaybookExpenseSheet: View {
                 case .currency: CurrencySheet(ledger: ledger)
                 case .history:
                     if let purchase { PriceHistory(ledger: ledger, purchase: purchase) }
+                case .changes:
+                    if let purchase { EntryHistory(ledger: ledger, purchase: purchase) }
+                case .trends:
+                    if let purchase, let snapshot = ledger.snapshot {
+                        let month = SpendingTrends.monthIndex(for: purchase.paidDay, today: PurchaseDay.key(.now))
+                        TrendsView(snapshot: snapshot, currency: purchase.currency,
+                                   initialScope: .item(purchase.category, purchase.item, purchase.variety),
+                                   initialMonth: month ?? 5)
+                    }
                 }
             }
             .modifier(PrivacyCover())
@@ -444,6 +464,7 @@ struct DaybookExpenseSheet: View {
                 .focused($focus, equals: key)
                 .keyboardType(key == .amount ? .decimalPad : .default)
                 .autocorrectionDisabled(key == .quantity)
+                .textInputAutocapitalization(key == .item ? .sentences : .never)
                 .submitLabel(key == .item ? .next : .done)
                 .onSubmit { focus = key == .item ? .amount : nil }
                 .accessibilityLabel(label)
@@ -470,34 +491,29 @@ struct DaybookExpenseSheet: View {
     }
 
     @ViewBuilder private func details(_ old: Purchase) -> some View {
-        if old.unitPrice != nil {
-            Button {
-                focus = nil
-                route = .history
-            } label: {
-                Label("Price history", systemImage: "chart.xyaxis.line").frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+        Button {
+            focus = nil
+            route = .changes
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "clock.arrow.circlepath").foregroundStyle(Color.journalBody)
+                Text("Entry history").font(.journal(.body))
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.journalMuted)
             }
-            .disabled(!unchanged)
-            .accessibilityIdentifier("entryPriceHistory")
+            .frame(minHeight: 48).contentShape(Rectangle())
+            .overlay(alignment: .bottom) { Color.journalRule.frame(height: 0.5) }
         }
-        Divider().overlay(Color.journalRule)
-        let actions = size.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(spacing: 16))
-        actions {
-            Button(historyExpanded ? "Hide entry history" : "Entry history") {
-                focus = nil
-                historyExpanded.toggle()
-            }
-            .frame(minHeight: 44).accessibilityIdentifier("entryHistory")
-            if !size.isAccessibilitySize { Spacer() }
-            Button("Delete expense", role: .destructive) { delete(old) }
-                .frame(minHeight: 44).accessibilityIdentifier("deleteExpense")
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("entryHistory")
+        Button(role: .destructive) { delete(old) } label: {
+            HStack(spacing: 8) {
+                Image("Etching-delete").resizable().scaledToFit().frame(width: 21, height: 21)
+                Text("Delete expense").font(.subheadline.weight(.medium))
+            }.foregroundStyle(Color.accentColor).frame(minHeight: 44)
         }
-        .font(.subheadline.weight(.medium))
-        if historyExpanded {
-            EntryHistory(ledger: ledger, purchase: old)
-        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("deleteExpense")
     }
 
     private func delete(_ item: Purchase) {

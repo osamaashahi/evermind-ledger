@@ -38,13 +38,36 @@ struct PriceHistory: View {
                     .buttonStyle(LedgerButtonStyle())
                     .padding(.top, 16)
                 PriceRecords(series: series) { inspecting = $0 }
+            } else if let current, let snapshot = ledger.snapshot, current.unitPrice == nil {
+                let rows = LedgerPriceSeries.purchases(for: current, in: snapshot)
+                Text("Purchase totals").ledgerSectionLabel()
+                Text("Add a quantity to compare unit prices.")
+                    .font(.footnote).foregroundStyle(Color.journalBody).padding(.vertical, 10)
+                LazyVStack(spacing: 0) {
+                    ForEach(rows) { row in
+                        Button { inspecting = row } label: {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(priceDay(row, year: true)).font(.journal(.body))
+                                    let detail = [localizedQuantity(row.quantity), row.shop ?? ""]
+                                        .filter { !$0.isEmpty }.joined(separator: " · ")
+                                    if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(Color.journalBody) }
+                                }
+                                Spacer()
+                                Text(row.price).font(.journal(.headline)).monospacedDigit()
+                                Image(systemName: "chevron.right").font(.caption)
+                            }.padding(.vertical, 10).frame(minHeight: 50).contentShape(Rectangle())
+                        }.buttonStyle(.plain)
+                        Divider()
+                    }
+                }
             } else {
                 Text("There are no matching purchases in your journal.").foregroundStyle(Color.journalBody)
             }
         }
         .sheet(item: $comparing) { ComparePrice(ledger: ledger, purchase: $0) }
         .sheet(item: $inspecting, onDismiss: {
-            if current?.unitPrice == nil { dismiss() }
+            if current == nil || (purchase.unitPrice != nil && current?.unitPrice == nil) { dismiss() }
         }) { DaybookExpenseSheet(ledger: ledger, purchase: $0) }
     }
 }
@@ -430,5 +453,77 @@ private struct PriceTrace: View {
         }
         .frame(height: 88)
         .accessibilityHidden(true)
+    }
+}
+
+/// A short comparison of saved purchases, separate from edits to one receipt.
+struct PurchaseComparison: View {
+    let purchase: Purchase
+    let previous: Purchase?
+    let hasOtherPurchases: Bool
+    let unchanged: Bool
+    let showPrices: () -> Void
+    let showTrends: () -> Void
+    @Environment(\.dynamicTypeSize) private var size
+
+    var body: some View {
+        let recent = SpendingTrends.monthIndex(for: purchase.paidDay, today: PurchaseDay.key(.now)) != nil
+        let layout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 12))
+        VStack(alignment: .leading, spacing: 0) {
+            if let previous {
+                let comparisonLayout = size.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                    : AnyLayout(HStackLayout(spacing: 10))
+                comparisonLayout {
+                    JournalEtching(category: purchase.category, item: purchase.item, size: 31)
+                        .foregroundStyle(Color.journalBody)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Previous purchase").ledgerSectionLabel()
+                        Text([priceDay(previous), previous.shop].compactMap { $0 }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(Color.journalBody)
+                    }
+                    if !size.isAccessibilitySize { Spacer(minLength: 0) }
+                    VStack(alignment: size.isAccessibilitySize ? .leading : .trailing, spacing: 4) {
+                        Text(verbatim: purchase.unitPrice == nil ? previous.price : (previous.unitPriceLabel ?? previous.price))
+                            .font(.journal(.headline)).monospacedDigit()
+                        if unchanged, let price = purchase.unitPrice, let prior = previous.unitPrice,
+                           let change = price.difference(from: prior) {
+                            let comparison = change == 0 ? "Same unit price" :
+                                "\(price.currency.code) \(price.formatted(change.magnitude, compact: true)) \(change < 0 ? "less" : "more") / \(price.per)"
+                            Text(comparison).font(.caption).foregroundStyle(Color.journalBody)
+                        } else {
+                            Text("Receipt total").font(.caption).foregroundStyle(Color.journalMuted)
+                                .opacity(purchase.unitPrice == nil ? 1 : 0)
+                                .accessibilityHidden(purchase.unitPrice != nil)
+                        }
+                    }
+                }
+                .padding(.vertical, 9)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("previousPurchase")
+            }
+            layout {
+                if purchase.unitPrice != nil || hasOtherPurchases {
+                    link(purchase.unitPrice == nil ? "Purchases" : "Price book", action: showPrices)
+                        .accessibilityIdentifier("entryPriceHistory")
+                    if !size.isAccessibilitySize { Spacer(minLength: 0) }
+                }
+                link(recent ? "Trends" : "Recent trends", action: showTrends)
+                    .accessibilityHint("Show monthly spending on \(purchase.itemWithVariety)")
+                    .accessibilityIdentifier("entryTrends")
+            }
+            .disabled(!unchanged)
+        }
+        .overlay(alignment: .top) { Color.journalRule.frame(height: 0.5) }
+        .overlay(alignment: .bottom) { Color.journalRule.frame(height: 0.5) }
+    }
+
+    private func link(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Text(title).font(.subheadline.weight(.medium))
+                Image(systemName: "chevron.right").font(.caption2)
+            }.frame(minHeight: 44).contentShape(Rectangle())
+        }.buttonStyle(.plain).foregroundStyle(Color.accentColor)
     }
 }

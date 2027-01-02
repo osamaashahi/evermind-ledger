@@ -69,9 +69,13 @@ When a large payment has no match in the comparison period, try **Set aside for 
 
 In **New expense** or **Expense details**, tap **More details**. Both fields are optional. Enter a store, branch or brand under **Shop/Brand**. Use **Variety** for a product type such as “Free-range” or “Whole”. Existing values stay in their original fields. Prices are still grouped by item and variety, then compared across shops or brands. A pending item has both fields under **Edit details**. Shop names stay in the journal and use no location permissions. Search by item, shop, brand or variety in **All expenses**.
 
-Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open the Whole milk expense and choose **Price history** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
+Try “1 L Milk (Whole) 250 at West Market” and “1 L Milk (Whole) 260 at Fresh Mart”. Open the Whole milk expense and choose **Price book** to compare the latest price per litre at each shop. Prices use the recorded date and currency. A different variety, such as “Skim”, has its own history. Untagged purchases are grouped separately. Ask “Is 1 L Milk (Whole) for 240 cheaper?” for a comparison with the last matching purchase.
 
-With no quantity, open **Entry history** on the expense to see receipt totals from different shops. Add a quantity to compare unit prices. For a shop name with digits or a more complex label, use the optional fields in the form.
+**Previous purchase** shows the last matching receipt before the one you opened. When both include compatible quantities, the difference compares prices per unit. Without a quantity, open **Purchases** to see matching receipts and their totals.
+
+Tap **Trends** in Expense details to see that item and variety for the purchase month. For entries outside the six-month window, **Recent trends** opens the current month.
+
+Add a quantity to compare unit prices. For a shop name with digits or a more complex label, use the optional fields in the form.
 
 ## Categories and edit history
 
@@ -85,7 +89,7 @@ Enter “Electricity 17320” and add quantity “433” in the expense editor. 
 
 Daybook shows **Edited** when a saved value was changed or cleared. Adding a missing quantity, Shop/Brand or variety alone leaves the row unmarked. Changing the displayed category counts as a correction. Once a correction has been made, the label stays with that expense.
 
-Open **Entry history** on an edited expense. Each change lists only the fields that changed. Expand **Original entry** to check the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
+Open **Entry history** for a timeline of this expense. Each update lists the fields that changed. **Details added** marks a save that only filled empty fields. **Original entry** shows the captured input. Prices per unit compare the same item and variety in compatible units and the same currency.
 
 ## Test everyday tasks
 
@@ -127,7 +131,7 @@ Use the Daybook input bar for purchases. A fully parsed list saves in one action
 ## Checks before a wider trial
 
 - Enter “Dragon fruit” as a new item and cancel the editor. Open the row in **Pending**. Check that the item is filled in and enter only the total.
-- Open an expense with a quantity and expand **Entry history**. Check the comparable prices and recorded entry together.
+- Open a measured expense. Check **Price book** for comparable prices, **Trends** for the item’s monthly spending and **Entry history** for the original receipt and its revisions.
 - Select a day in the calendar and check that it opens immediately. Enter an expense on an earlier day, check that day’s total and return to today. Ask “How much did I spend today?” while browsing an earlier day and verify the date.
 - Save an unpriced item, then long-press its row and delete it. Confirm that it leaves Pending and spending is unchanged.
 - Verify System, Warm paper and Dark ink. In each theme, check the sun or moon stays round and clear of the date and amount. Try a small iPhone, large accessibility text and VoiceOver. Check that the keyboard leaves the focused field and save action reachable.

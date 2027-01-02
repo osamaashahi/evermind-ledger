@@ -169,7 +169,15 @@ function closeInspector(){
 }
 function advance(dir){const ids=allIDs(),id=ids[ids.indexOf(focusID)+dir];if(id)inspect(id,id===otherID?focusID:otherID)}
 window.addEventListener('message',e=>{
- if(e.data?.explore===undefined||!focusID)return;
+ if(!focusID)return;
+ if(['historical','item','entryOriginal'].includes(e.data?.entryScreen)){
+  const index=$$('.screen iframe').findIndex(f=>f.contentWindow===e.source);
+  if(index<0)return;
+  const target=allIDs().find(id=>get(id)[0]===e.data.entryScreen);
+  if(index)inspect(focusID,target);else inspect(target,otherID);
+  return
+ }
+ if(e.data?.explore===undefined)return;
  const list=$$('.screen iframe'),idx=list.findIndex(f=>f.contentWindow===e.source);if(idx<0)return;
  const screenKey=e.data.explore?'groceries':'report';const id=allIDs().find(key=>get(key)[0]===screenKey&&!get(key)[3]);
  if(idx)inspect(focusID,id);else inspect(id,otherID);

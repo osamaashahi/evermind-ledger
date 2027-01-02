@@ -252,6 +252,23 @@ struct LedgerPriceSeries: Identifiable, Sendable {
         }
     }
 
+    /// Anchor comparisons to the opened receipt, including when it is an
+    /// older purchase. Without a measurement only compare receipt totals.
+    static func purchases(for purchase: Purchase, in snapshot: LedgerSnapshot) -> [Purchase] {
+        let name = ItemName.identity(purchase.item)
+        let variety = purchase.variety.map(ItemName.key)
+        let unit = purchase.unitPrice?.per
+        return newestFirst(in: snapshot) { row in
+            row.currency == purchase.currency && ItemName.identity(row.item) == name &&
+                row.variety.map(ItemName.key) == variety && (unit == nil || row.unitPrice?.per == unit)
+        }
+    }
+
+    static func previousPurchase(before purchase: Purchase, in rows: [Purchase]) -> Purchase? {
+        guard let index = rows.firstIndex(where: { $0.id == purchase.id }) else { return nil }
+        return rows.dropFirst(index + 1).first
+    }
+
     private static func newestFirst(in snapshot: LedgerSnapshot, where included: (Purchase) -> Bool) -> [Purchase] {
         // An edit increments a revision. It does not turn an older purchase
         // into the latest one when several were made on the same day.

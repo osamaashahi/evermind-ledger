@@ -27,7 +27,7 @@ struct SourceSheet: View {
     }
 }
 
-/// Share the recorded revisions between answer citations and the inline editor.
+/// Share the recorded revisions between answer citations and the entry timeline.
 struct EntryHistory: View {
     let ledger: LedgerSession
     let purchase: Purchase
@@ -39,28 +39,31 @@ struct EntryHistory: View {
     var body: some View {
         Group {
             if edit == nil {
-                VStack(alignment: .leading, spacing: 14) {
-                    revisions
-                    if let series = PriceHistory.series(for: purchase, in: ledger.snapshot),
-                       series.records.count > 1 {
-                        PriceRecords(series: series)
-                    } else if purchase.quantity == nil {
-                        let receipts = LedgerPriceSeries.latestUnmeasuredByShop(for: purchase, in: ledger.snapshot)
-                        if receipts.count > 1 {
-                            Text("Last paid by shop or brand").ledgerSectionLabel()
-                            ForEach(receipts) { receipt in
-                                LabeledContent {
-                                    Text(verbatim: receipt.price).monospacedDigit()
-                                } label: {
-                                    Text(verbatim: receipt.shop ?? "")
-                                    Text(dayLabel(receipt.paidDay, today: ""))
-                                }
+                VStack(spacing: 0) {
+                    DaybookSheetTitle(title: "Entry history")
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 0) {
+                            if ledger.snapshot == nil {
+                                Text("Unlock your iPhone to see this entry.")
+                            } else if let failure {
+                                Text(failure)
+                            } else if let history {
+                                timeline(history)
+                            } else {
+                                ProgressView("Checking entry…")
                             }
-                            Text("These are purchase totals. Add quantities to compare unit prices.")
-                                .font(.footnote).foregroundStyle(Color.journalBody)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.bottom, 22)
                     }
                 }
+                .frame(maxWidth: 620)
+                .padding(.horizontal, 21).padding(.top, 18)
+                .foregroundStyle(Color.daybookInk)
+                .presentationBackground(Color.conversation)
+                .presentationCornerRadius(25)
+                .presentationDragIndicator(.visible)
+                .presentationDetents([.medium, .large])
             } else {
                 List { revisions }
                     .ledgerList(historical ? "At the time" : "Expense history")
@@ -76,6 +79,47 @@ struct EntryHistory: View {
             } catch {
                 if !Task.isCancelled { failure = error.localizedDescription }
             }
+        }
+    }
+
+    @ViewBuilder private func timeline(_ history: EntryHistoryPresentation) -> some View {
+        HStack(spacing: 10) {
+            JournalEtching(category: purchase.category, item: purchase.item)
+            Text(verbatim: purchase.itemWithVariety).font(.journal(.body))
+            JournalLeader()
+            Text(verbatim: purchase.price).font(.journal(.headline)).monospacedDigit()
+        }
+        .padding(.vertical, 14)
+        .overlay(alignment: .bottom) { Color.journalRule.frame(height: 0.5) }
+        .padding(.bottom, 20)
+        ForEach(history.edits) { change in
+            event(change.additionsOnly ? "Details added" : "Updated", source: change.source) {
+                ForEach(change.fields, id: \.self) { field in
+                    difference(field, from: change.previous, to: change.source.purchase)
+                }
+            }
+        }
+        event("Original entry", source: history.original, original: true) {
+            originalDetails(history)
+        }
+    }
+
+    private func event<Content: View>(_ title: String, source: PurchaseSource, original: Bool = false,
+                                      @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.journal(.headline)).accessibilityAddTraits(.isHeader)
+            content().font(.subheadline).foregroundStyle(Color.journalBody)
+            timestamp(source)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, 25).padding(.bottom, 24)
+        .overlay(alignment: .topLeading) {
+            ZStack(alignment: .top) {
+                if !original { Color.journalRule.frame(width: 1).padding(.top, 12).padding(.bottom, -12) }
+                Circle().fill(original ? Color.conversation : Color.accentColor)
+                    .overlay(Circle().strokeBorder(Color.accentColor, lineWidth: 1.5))
+                    .frame(width: 10, height: 10).padding(.top, 7)
+            }.accessibilityHidden(true)
         }
     }
 
@@ -187,30 +231,35 @@ struct EntryHistory: View {
     }
 
     private func provenance(_ history: EntryHistoryPresentation) -> some View {
-        let original = history.original
-        return DisclosureGroup {
-            if let message = original.originalText {
-                evidence(message, identifier: "sourceMessage")
-            } else if original.replyText == nil {
-                LabeledContent("Amount entered", value: original.draft.amount)
-                    .monospacedDigit()
-                    .accessibilityIdentifier("entered-\(original.id)")
-            }
-            if let reply = original.replyText {
-                evidence(reply, title: "Price reply", identifier: "sourceReply")
-            }
-            if let earlier = original.priorDraft {
-                LabeledContent("Before price correction") { PreviousPrice(value: earlier.amount) }
-            }
-            ForEach(history.unchanged) { source in
-                LabeledContent("Saved without changes", value: recordedTime(source))
-                    .font(.footnote)
-            }
+        DisclosureGroup {
+            originalDetails(history)
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Original entry")
-                timestamp(original)
+                timestamp(history.original)
             }
+        }
+    }
+
+    @ViewBuilder private func originalDetails(_ history: EntryHistoryPresentation) -> some View {
+        let original = history.original
+        if let message = original.originalText {
+            evidence(message, identifier: "sourceMessage")
+        } else if original.replyText == nil {
+            if edit == nil { Text(verbatim: original.purchase.itemWithVariety).font(.journalItalic(.body)) }
+            LabeledContent("Amount entered", value: original.draft.amount)
+                .monospacedDigit()
+                .accessibilityIdentifier("entered-\(original.id)")
+        }
+        if let reply = original.replyText {
+            evidence(reply, title: "Price reply", identifier: "sourceReply")
+        }
+        if let earlier = original.priorDraft {
+            LabeledContent("Before price correction") { PreviousPrice(value: earlier.amount) }
+        }
+        ForEach(history.unchanged) { source in
+            LabeledContent("Saved without changes", value: recordedTime(source))
+                .font(.footnote)
         }
     }
 

@@ -1010,7 +1010,7 @@ dialog{max-width:100%}
 </nav>
 <div id="ledger"></div>
 </main>
-<footer><div id="expenseDate" hidden></div><div class="compose"><button class="add" aria-label="New expense" data-action="new"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><input class="new" id="entryText" aria-label="Expense" placeholder="Log a purchase or ask…"><button id="sendDraft" aria-label="Review expense" hidden>↑</button><button class="ask" data-action="ask">Ask</button></div></footer>
+<footer><div id="expenseDate" hidden></div><div class="compose"><button class="add" aria-label="New expense" data-action="new"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><input class="new" id="entryText" autocapitalize="sentences" aria-label="Expense" placeholder="Log a purchase or ask…"><button id="sendDraft" aria-label="Review expense" hidden>↑</button><button class="ask" data-action="ask">Ask</button></div></footer>
 </div>
 <dialog aria-labelledby="sheet-title"><div class="sheet"></div></dialog>
 <script>
@@ -1985,7 +1985,7 @@ function drillTo(key){
 const lineItem=(name,price,detail)=>'<span class="copy"><span class="topline"><span class="name">'+esc(name)+'</span><span class="leader"></span>'+(price===null?'<span class="cost">Add price</span>':'<span class="price">'+fmt(price)+'</span>')+'</span><span class="detail">'+esc(detail)+'</span></span>';
 function row(k,r,i,all=false){
  const button='<button class="row" data-entry="'+k+'/'+i+'">'+lineItem(r[0],r[1],all?shorthand(k)+' · '+r[2]:r[2])+'</button>';
- return '<div class="swipe">'+button+'<button class="erase" inert><span>__BIN__Delete</span></button></div>'
+ return '<div class="swipe">'+button+'<button class="erase" aria-label="Delete" aria-hidden="true" inert><span>__BIN__Delete</span></button></div>'
 }
 function groupRow(g){
  const {k,rows,value}=g,year=period==='yearly';
@@ -2166,7 +2166,9 @@ dlg.onpointerdown=e=>{
 function reveal(el,travel){
  el.style.setProperty('--travel',travel+'px');
  el.classList.toggle('armed',travel>=Math.max(el.offsetWidth*.68,120));
- el.querySelector('.erase').inert=travel<76
+ const action=el.querySelector('.erase');
+ action.inert=travel<76;
+ action.setAttribute('aria-hidden',String(action.inert))
 }
 function eraseRow(el){
  const [k,i]=el.querySelector('[data-entry]').dataset.entry.split('/');
@@ -2262,7 +2264,7 @@ $('#sendDraft').onclick=()=>{
 };
 function edit(k,i,fromDraft=false){
  const r=db[k][i];
- modal(r?'Expense':'New expense','<form><p>'+label(k,{dateStyle:'full'})+'</p><label>Item<input id="name" required maxlength="45" value="'+(r?esc(r[0]):'')+'"></label><label>Amount in PKR<input id="price" type="number" min="1" max="9999999" inputmode="numeric" value="'+(r?.[1]??'')+'" placeholder="Leave blank for pending"></label><button class="primary">Save</button></form>');
+ modal(r?'Expense':'New expense','<form><p>'+label(k,{dateStyle:'full'})+'</p><label>Item<input id="name" autocapitalize="sentences" required maxlength="45" value="'+(r?esc(r[0]):'')+'"></label><label>Amount in PKR<input id="price" type="number" min="1" max="9999999" inputmode="numeric" value="'+(r?.[1]??'')+'" placeholder="Leave blank for pending"></label><button class="primary">Save</button></form>');
  $('form').onsubmit=e=>{
   e.preventDefault();
   if(!$('#name').value.trim())return;

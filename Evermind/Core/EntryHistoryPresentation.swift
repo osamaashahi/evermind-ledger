@@ -8,6 +8,17 @@ struct EntryHistoryPresentation {
         let source: PurchaseSource
         let fields: [Field]
         var id: Int64 { source.id }
+
+        var additionsOnly: Bool {
+            fields.allSatisfy { field in
+                switch field {
+                case .quantity: previous.quantity == nil
+                case .shop: previous.shop == nil
+                case .variety: previous.variety == nil
+                default: false
+                }
+            }
+        }
     }
 
     let original: PurchaseSource

@@ -18,7 +18,9 @@
  ["Pending","Find an unfinished entry and supply its price",[
  ["menu","Daybook menu"],["pending","Pending","reference"],["price","Enter price","reference"],["pendingreview","Review entry","reference"]]],
  ["All expenses","Filter the ledger and inspect a purchase",[
- ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Edit expense","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
+ ["all","All expenses","reference"],["dates","Date range","reference"],["items","Choose items","reference"],["filtered","Filtered list","reference"],["edit","Expense details","reference"],["notes","Optional notes","option"],["delete","Delete prompt","reference"]]],
+ ["Expense details","Open a saved Milk entry and explore its prices, Trends or original receipt",[
+ ["edit","Expense details","reference"],["historical","Price book","reference"],["item","Milk in Trends"],["entryOriginal","Entry history","reference"]]],
  ["Expense history","Add a missing detail, then correct a saved amount",[
  ["beforeDetails","Original expense","reference"],["addedDetails","Added details","reference"],["correctedAmount","Changed amount","reference"],["correctionHistory","Entry history","reference"]]],
  ["Ask","Ask about a purchase and trace the answer",[
