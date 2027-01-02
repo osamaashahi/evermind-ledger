@@ -54,7 +54,7 @@ journal=journal.replace('function classify(item){','function classify(item){if(m
 journal=journal.replace('</script>',"""const frame=opt.get('frame');
 if(frame==='period')$('#period').click();
 if(frame==='date'||frame==='weeks')$('#date').click();
-if(['groups','fold'].includes(frame))journalGroups();
+if(['groups','fold'].includes(frame))$('#groupByCategory').click();
 if(frame==='fold')$('.grouped').open=true;
 if(frame==='compose'){
  if(window.frameElement?.inert){showExpenseDate();$('.compose').classList.add('focused')}

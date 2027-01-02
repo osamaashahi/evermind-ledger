@@ -85,12 +85,12 @@ struct DaybookSummary: View {
                     Spacer(minLength: 0)
                     if showSundial { dial(phase: phase, size: 76) }
                 }
-                totalButton(totals)
+                totalDisplay(totals)
             } else {
                 HStack(spacing: 4) {
                     VStack(alignment: .leading, spacing: 0) {
                         dateButton
-                        totalButton(totals)
+                        totalDisplay(totals)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if showSundial {
@@ -136,27 +136,26 @@ struct DaybookSummary: View {
             : "Day \(phase.yearDay) of \(phase.yearLength)")
     }
 
-    private func totalButton(_ totals: [LedgerCurrency: Int64]?) -> some View {
+    private func totalDisplay(_ totals: [LedgerCurrency: Int64]?) -> some View {
         let codes = totals?.keys.sorted { $0.code < $1.code } ?? []
-        return Button { perform(.sheet(.categories)) } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                if let totals {
-                    if totals.isEmpty {
-                        figure(0, currency: entryCurrency, compact: false)
-                    } else {
-                        ForEach(codes, id: \.code) { code in
-                            figure(totals[code, default: 0], currency: code, compact: codes.count > 1)
-                        }
+        return VStack(alignment: .leading, spacing: 2) {
+            if let totals {
+                if totals.isEmpty {
+                    figure(0, currency: entryCurrency, compact: false)
+                } else {
+                    ForEach(codes, id: \.code) { code in
+                        figure(totals[code, default: 0], currency: code, compact: codes.count > 1)
                     }
-                } else { Text("Total unavailable").font(.headline) }
-            }
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-            .contentShape(Rectangle())
+                }
+            } else { Text("Total unavailable").font(.headline) }
         }
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("dayTotal")
         .accessibilityLabel(Text(verbatim: spokenTotal(totals)))
         .accessibilityValue(period.rawValue)
-        .accessibilityHint("Show spending by category")
     }
 
     private func spokenTotal(_ totals: [LedgerCurrency: Int64]?) -> String {

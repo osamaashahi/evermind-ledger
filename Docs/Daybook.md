@@ -1,6 +1,6 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Tap the total or the compact total to open the **By category** bottom sheet. Close it or swipe down to return to the same position in Daybook. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
+Daybook starts in Daily. Choose **By category** below the ridge to group the current period in place. Switch back with **Entries** in Daily, **By day** in Weekly or Monthly, or **By month** in Yearly. The header and ridge stay in place. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
 
 The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 

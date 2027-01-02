@@ -1,8 +1,8 @@
 [
  ["Daybook","Switch the period under the total",[
  ["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
- ["By category","Tap the monthly total to open the sheet, then expand Groceries",[
- ["month","By day"],["groups","Bottom sheet"],["fold","Groceries"],["groceries","In Trends"]]],
+ ["By category","Switch from By day to By category, then expand Groceries",[
+ ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
  ["Trends","Review the month and compare the individual concepts",[
  ["report","Review & pace"],["pace","Pace","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Monthly review","Set aside a purchase or compare completed months",[

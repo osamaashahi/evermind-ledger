@@ -40,15 +40,11 @@ struct JournalBar: View {
     var body: some View {
         HStack(spacing: 0) {
             if let compactTotal {
-                Button { perform(.sheet(.categories)) } label: {
-                    Text(verbatim: compactTotal)
-                        .font(.journal(.headline)).monospacedDigit()
-                        .lineLimit(2).minimumScaleFactor(0.8)
-                        .frame(minHeight: 44)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("compactDayTotal")
-                .accessibilityHint("Show spending by category")
+                Text(verbatim: compactTotal)
+                    .font(.journal(.headline)).monospacedDigit()
+                    .lineLimit(2).minimumScaleFactor(0.8)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("compactDayTotal")
             } else if page == .day {
                 (Text(EvermindApp.displayName) + Text(".").foregroundColor(.journalAccent))
                     .font(.journalItalic(.largeTitle)).tracking(-1.2)

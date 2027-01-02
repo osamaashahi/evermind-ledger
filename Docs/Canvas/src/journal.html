@@ -50,7 +50,7 @@ main::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
 #hero button{text-shadow:0 0 4px var(--bg),0 0 6px var(--bg)}
 #date{color:var(--accent);height:44px}
 #date svg{width:15px;height:15px}
-#total{justify-content:start;align-items:baseline;min-height:56px;gap:9px;text-align:left}
+#total{display:inline-flex;justify-content:start;align-items:baseline;min-height:56px;gap:9px;text-align:left}
 #amount{font:clamp(43px,14.4vw,65px)/1.14 Book,Georgia,serif;letter-spacing:-1.8px;font-variant-numeric:tabular-nums}
 #total.long #amount{font-size:clamp(37px,12.4vw,54px)}
 #total .mono{font-size:14px;color:var(--body)}
@@ -876,19 +876,18 @@ dialog::backdrop{background:#1018106b}
 #app #hero #total .mono{display:inline-flex;align-items:center;gap:3px}
 #app #timeline .ridge-chart .value-pin{transition:none;pointer-events:none;display:flex;align-items:center;justify-content:center}
 #app #timeline .ridge-chart .ridge-scrub{cursor:ew-resize;-webkit-touch-callout:none}
-#app #hero #total:hover .mono{color:var(--accent)}
 .sheet .row .copy{flex:1}
 dialog{max-width:100%}
 @keyframes reveal{from{opacity:.2;transform:translateY(-4px)}}
 #app[hidden]{display:none}
-.categories:focus-visible,.categories .sheet:focus-visible{outline:none}
-.categories .sheet{height:50dvh}
-.categories.expanded .sheet{height:90dvh}
-.categories .bar{padding:15px 0 4px;touch-action:none}
-.categories .bar:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:5px;background:var(--muted);opacity:.55;border-radius:9px}
-.sheet-period{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 14px}
-.sheet-period .mono{color:var(--accent);margin:0}
-.sheet-period strong{font:600 21px Book;white-space:nowrap}
+.list-switch{display:inline-flex;align-items:center;position:relative;isolation:isolate;font:500 13px var(--sans)}
+.list-switch button{padding:0 11px;min-height:44px;white-space:nowrap;color:var(--body)}
+.list-switch button[aria-pressed=true]{color:var(--ink)}
+.list-switch:before,.list-switch:after{position:absolute;content:"";inset:5px 0;border-radius:25px;background:var(--pale);z-index:-2}
+.list-switch:after{inset:8px auto 8px 3px;width:calc(var(--width) - 6px);background:var(--paper);border:1px solid var(--rule);box-sizing:border-box;transform:translateX(var(--start));z-index:-1}
+#ledger .sub>.link{font-size:13px;white-space:nowrap;gap:3px}
+@media(max-width:355px){.list-switch button{padding-inline:8px}.list-switch,#ledger .sub>.link{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.list-switch:after{transition:transform .23s ease-out,width .23s ease-out}}
 #expenseDate:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--body);padding:0 3px 6px;pointer-events:auto}
 #expenseDate button{min-height:44px;color:var(--accent)}
 #entryText::placeholder{color:var(--muted)}
@@ -904,7 +903,6 @@ dialog{max-width:100%}
 .erase svg{width:24px;height:24px}
 .swipe.armed .erase{background:var(--accent);color:var(--bg)}
 @media(prefers-reduced-motion:no-preference){
- .categories .sheet{transition:height .28s ease-out}
  .swipe:not(.drag) .row{transition:transform .23s ease-out,width .23s ease-out}
  .swipe:not(.drag) .erase{transition:width .23s ease-out}
 }
@@ -999,7 +997,7 @@ dialog{max-width:100%}
 <main>
 <section id="hero" aria-label="Daybook total">
 <button id="date" class="mono" aria-haspopup="dialog"></button>
-<button id="total" aria-haspopup="dialog"><span id="amount"></span><span class="mono">PKR</span></button>
+<div id="total" role="group"><span id="amount"></span><span class="mono">PKR</span></div>
 <div class="meta"><button id="period"></button><span id="counts"></span></div>
 </section>
 <div id="timeline" role="group"></div>
@@ -1994,12 +1992,13 @@ function groupRow(g){
  const detail=year?entries(rows.length)+' · '+daysFor(k.slice(0,7)).filter(d=>db[d].length).length+' active days':rows.slice(0,2).map(r=>r[0]).join(', ')+(rows.length>2?' +'+(rows.length-2):'');
  return '<button class="row" data-key="'+k+'">'+((period==='weekly'?k===today:g.active)?date.replace('-block"','-block accent"'):date)+lineItem(name,value,detail)+arrow+'</button>';
 }
+let grouped=false;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
 
  $('#date').innerHTML=title+chev;
  $('#amount').textContent=amount;$('#total').classList.toggle('huge',amount.length>9);$('#total').classList.toggle('long',amount.length>=7);
- $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR. Show spending by category');
+ $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR');
  $('#period').innerHTML=cap(period)+chev;
  $('#period').setAttribute('aria-label',cap(period)+'. Choose period');
  $('#counts').innerHTML=(pending?'<button data-action="pending">'+pending+' pending'+arrow+'</button>':'');
@@ -2014,10 +2013,31 @@ function render(animate=true){
    $('#timeline').animate([{opacity:.12,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:290,easing:'ease-out'})
  }
  const daily=period==='daily';
- const heading=daily?(selected===today?'Today':weekday(selected,'long')):(period==='yearly'?'By month':'By day');
+ const heading=daily?'Entries':(period==='yearly'?'By month':'By day');
  const rows=daily?all.map((r,i)=>row(selected,r,i)):groups.filter(g=>g.rows.length).reverse().map(groupRow);
- $('#ledger').dataset.interval=period;
- $('#ledger').innerHTML='<div class="sub"><h2>'+heading+'</h2><button class="link" data-action="all">All expenses'+arrow+'</button></div><div class="rows">'+(rows.join('')||'<p class="empty">No expenses recorded.</p>')+'</div>';
+ const ledger=$('#ledger');
+ ledger.dataset.interval=period;
+ const shortcut=selected===today?'all':'today';
+ ledger.innerHTML='<div class="sub"><div class="list-switch" role="group" aria-label="Group expenses"><button id="showEntries">'+heading+'</button><button id="groupByCategory">By category</button></div><button class="link" data-action="'+shortcut+'">'+(shortcut==='all'?'All expenses':'Today')+arrow+'</button></div><div id="entryList"></div>';
+ const entries=$('#showEntries'),category=$('#groupByCategory');
+ function showList(next,transition){
+  grouped=next;
+  entries.setAttribute('aria-pressed',String(!grouped));
+  category.setAttribute('aria-pressed',String(grouped));
+  const active=grouped?category:entries;
+  active.parentNode.style.setProperty('--width',active.offsetWidth+'px');
+  active.parentNode.style.setProperty('--start',active.offsetLeft+'px');
+  const body=$('#entryList');
+  if(grouped)journalGroups();
+  else if(daily&&selected===today&&isEmptyBook()){
+   body.innerHTML='<div class="opening"><h2>Your first purchase</h2><p>Start with a name and an amount. Your spending will shape the ridge.</p><button class="primary" data-action="new">'+icon('M12 5v14M5 12h14')+'Add a purchase</button></div>';
+  }
+  else body.innerHTML='<div class="rows">'+(rows.join('')||'<p class="empty">No expenses recorded.</p>')+'</div>';
+  if(transition&&!reduce.matches)body.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})
+ }
+ entries.onclick=()=>{if(grouped)showList(false,true)};
+ category.onclick=()=>{if(!grouped)showList(true,true)};
+ showList(grouped,false);
  $('main').scrollTop=0;
  toggleCover();
  if(animate&&!reduce.matches){
@@ -2054,7 +2074,7 @@ let previousWidth=innerWidth;
 window.addEventListener('resize',()=>{if(previousWidth!==innerWidth){previousWidth=innerWidth;drawTimeline(snapshot().groups);displayMonthStrip()}});
 function choose(k,p){
  preferredDay=null;selected=k;period=p;render();sync();
- $('#total').focus({preventScroll:true});
+ $('#period').focus({preventScroll:true});
 }
 $('#period').onclick=()=>modal('Daybook view','<div class="rows">'+periods.map(t=>'<button class="row" data-select="'+t+'" aria-pressed="'+(t===period)+'">'+cap(t)+(t===period?icon('M4 12l5 5L20 6'):'')+'</button>').join('')+'</div>');
 // A short receipt for the period already in the header.
@@ -2128,41 +2148,20 @@ function journalGroups(){
   const receipts=items.map(t=>'<button class="line-item" data-entry="'+t.k+'/'+t.i+'"><span>'+esc(t.name)+'</span><small>'+esc(period==='daily'?t.detail.split(' · ').at(-1):shorthand(t.k))+'</small><strong>'+fmt(t.amount)+'</strong></button>').join('');
   return '<details class="grouped" name="group"><summary>'+stampFor(key)+'<span class="item-name">'+cap(key)+'</span><small class="fraction">'+pct+'%</small><i></i><strong>'+fmt(value)+'</strong>'+chev+'</summary><div class="fold"><button class="link follow" data-follow="'+key+'">See '+key+' in Trends'+arrow+'</button>'+receipts+'</div></details>'
  }).join('');
- const caption='<div class="sheet-period"><span class="mono">'+esc(snapshot().title)+'</span><strong>PKR '+fmt(total)+'</strong></div>';
- modal('By category',caption+'<div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>');
- for(const b of dlg.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
- for(const el of dlg.querySelectorAll('.grouped'))el.ontoggle=()=>{
-  if(!el.open)return;
-  dlg.classList.add('expanded');
-  const sheet=$('.sheet');
-  if(el.offsetTop>sheet.scrollTop+180)sheet.scrollTo({top:el.offsetTop-78,behavior:reduce.matches?'instant':'smooth'})
- }
+ const body=$('#entryList');
+ body.innerHTML='<div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>';
+ for(const b of body.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
 }
-$('#total').onclick=journalGroups;
-
 $('main').onscroll=()=>$('header').classList.toggle('scrolled',$('main').scrollTop>8);
 
 
 const dlg=$('dialog');
 function modal(title,body){
- dlg.classList.toggle('categories',title==='By category');
- dlg.classList.remove('expanded');
  $('.sheet').innerHTML='<div class="bar"><h2 id="sheet-title">'+esc(title)+'</h2><button class="icon" aria-label="Close" data-action="close">'+icon('M5 5l14 14M5 19 19 5')+'</button></div>'+body;
  $('.sheet').scrollTop=0;
  if(!dlg.open)dlg.showModal();
  else $('.sheet button').focus();
 }
-dlg.onpointerdown=e=>{
- const bar=e.target.closest('.categories .bar');
- if(!bar||e.target.closest('button'))return;
- const start=e.clientY;
- bar.setPointerCapture(e.pointerId);
- bar.onpointerup=end=>{
-  const dy=end.clientY-start;
-  if(dy>50&&!dlg.classList.contains('expanded'))dlg.close();
-  else if(Math.abs(dy)>35)dlg.classList.toggle('expanded',dy<0)
- }
-};
 function reveal(el,travel){
  el.style.setProperty('--travel',travel+'px');
  el.classList.toggle('armed',travel>=Math.max(el.offsetWidth*.68,120));
@@ -2327,9 +2326,6 @@ function toggleCover(){
  root.toggleAttribute('data-unwritten',empty);
  root.toggleAttribute('data-cover',cover);
  $('#total').toggleAttribute('data-partial',!empty&&rangeMode()&&monday(selected)===monday(today)&&today<offset(monday(today),6));
- if(empty){
-  $('#ledger').innerHTML='<div class="opening"><h2>Your first purchase</h2><p>Start with a name and an amount. Your spending will shape the ridge.</p><button class="primary" data-action="new">'+icon('M12 5v14M5 12h14')+'Add a purchase</button></div>';
- }
 }
 window.addEventListener('message',e=>{
  if(e.source!==parent||!e.data)return;

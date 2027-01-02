@@ -83,7 +83,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     private func checkTotal(_ expected: String, id: String = "dayTotal", timeout: TimeInterval = 30,
                             file: StaticString = #filePath, line: UInt = #line) {
-        let total = id == "dayTotal" ? app.buttons[id] : app.staticTexts[id]
+        let total = app.staticTexts[id]
         let matches = NSPredicate(format: "exists == true AND label == %@", expected)
         let check = XCTNSPredicateExpectation(predicate: matches, object: total)
         XCTAssertEqual(XCTWaiter.wait(for: [check], timeout: timeout), .completed,
@@ -143,7 +143,7 @@ final class PurchaseFlowTests: XCTestCase {
         launch()
         let unlock = app.buttons["unlockJournal"]
         XCTAssertTrue(unlock.waitForExistence(timeout: 20))
-        XCTAssertFalse(app.buttons["dayTotal"].exists)
+        XCTAssertFalse(app.staticTexts["dayTotal"].exists)
         XCTAssertFalse(app.buttons["daybookMenu"].exists)
         XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch.exists)
         capture("Locked journal")
@@ -170,13 +170,16 @@ final class PurchaseFlowTests: XCTestCase {
         start()
         post("Tea 25, Milk", expecting: "Save")
         checkTotal("USD 25.00")
-        let total = app.buttons["dayTotal"]
+        let total = app.staticTexts["dayTotal"]
         checkField(total, value: "Daily")
         let ridge = app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch
         XCTAssertTrue(ridge.waitForExistence(timeout: 10))
         tap(total)
-        XCTAssertTrue(app.staticTexts["By category"].waitForExistence(timeout: 10))
-        tap(app.buttons["Close"])
+        XCTAssertTrue(app.buttons["showEntries"].isSelected)
+        tap(app.buttons["groupByCategory"])
+        XCTAssertTrue(app.buttons["groupByCategory"].isSelected)
+        XCTAssertFalse(app.sheets.firstMatch.exists)
+        tap(app.buttons["showEntries"])
         checkField(total, value: "Daily")
         XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 10))
         for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
@@ -228,17 +231,17 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["daybookPeriod"])
         tap(app.buttons["Monthly"])
         tap(app.buttons["Done"])
-        checkField(app.buttons["dayTotal"], value: "Monthly")
+        checkField(app.staticTexts["dayTotal"], value: "Monthly")
         app.terminate()
         launch()
-        checkField(app.buttons["dayTotal"], value: "Monthly")
+        checkField(app.staticTexts["dayTotal"], value: "Monthly")
         XCTAssertFalse(app.buttons["daybookSundial"].exists)
         XCTAssertTrue(app.buttons["chooseDate"].exists)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch.exists)
         capture("Monthly without Sundial")
         tap(app.buttons["chooseDate"])
         tap(app.buttons["This month"])
-        checkField(app.buttons["dayTotal"], value: "Monthly")
+        checkField(app.staticTexts["dayTotal"], value: "Monthly")
         openMenuItem("settings", label: "Settings")
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         checkField(preview(system), value: "Sundial visible")
@@ -246,18 +249,20 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["daybookSundial"].waitForExistence(timeout: 15))
         tap(app.buttons["currentPeriod"])
         tap(app.buttons["Daily"])
-        checkField(app.buttons["dayTotal"], value: "Daily")
+        checkField(app.staticTexts["dayTotal"], value: "Daily")
     }
 
     func testCategoryOpensMatchingExpenses() {
         start()
         post("Milk 20, Bread 10, Taxi 50", expecting: "Save")
         checkTotal("USD 80.00")
-        tap(app.buttons["dayTotal"])
+        tap(app.buttons["groupByCategory"])
         tap(app.buttons["category-USD-groceries"])
         XCTAssertTrue(app.buttons["categoryTrends"].waitForExistence(timeout: 10))
         capture("Daybook by category")
-        tap(app.buttons["Close"])
+        checkTotal("USD 80.00")
+        tap(app.buttons["showEntries"])
+        XCTAssertTrue(app.buttons["dayPurchase-Milk"].waitForExistence(timeout: 10))
         tap(app.buttons["allEntries"])
         checkTotal("USD 80.00", id: "searchTotal-USD")
         tap(app.buttons["chooseCategory"])
@@ -766,11 +771,10 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(action.frame.minX, frame.minX - 1)
         XCTAssertLessThanOrEqual(action.frame.maxX, frame.maxX + 1)
         XCTAssertEqual(action.frame.midY, frame.midY, accuracy: 2)
-        // iOS exposes the full List cell while closed and the two inset
-        // buttons once open. Check that the text stays inside the cell and
-        // the purchase ends exactly where Delete begins.
+        // The purchase's accessibility frame includes its overlay. Check
+        // the actual Delete target and its tap, not a gap between AX frames.
         XCTAssertGreaterThanOrEqual(tea.frame.minX, frame.minX - 1)
-        XCTAssertEqual(tea.frame.maxX, action.frame.minX, accuracy: 2)
+        XCTAssertEqual(action.frame.width, 76, accuracy: 2)
         XCTAssertEqual(tea.frame.midY, action.frame.midY, accuracy: 2)
         checkTotal("USD 65.00")
         tap(action)
@@ -781,7 +785,7 @@ final class PurchaseFlowTests: XCTestCase {
 
     func testDaySwipeAndDraftDestination() {
         start()
-        let total = app.buttons["dayTotal"]
+        let total = app.staticTexts["dayTotal"]
         XCTAssertTrue(total.waitForExistence(timeout: 20))
         total.swipeRight()
         XCTAssertTrue(app.buttons["returnToday"].waitForExistence(timeout: 8))
@@ -1218,8 +1222,8 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.textFields["itemInput"].waitForExistence(timeout: 20))
         tap(app.buttons["Close"])
         app.open(URL(string: "sumrise://today")!)
-        XCTAssertTrue(app.buttons["dayTotal"].waitForExistence(timeout: 20))
-        checkField(app.buttons["dayTotal"], value: "Daily")
+        XCTAssertTrue(app.staticTexts["dayTotal"].waitForExistence(timeout: 20))
+        checkField(app.staticTexts["dayTotal"], value: "Daily")
         app.open(URL(string: "sumrise://ask")!)
         post("Tea 150", expecting: "Ask about spending", focused: true)
         XCTAssertTrue(app.buttons["editQuestion"].waitForExistence(timeout: 20))

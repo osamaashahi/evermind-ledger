@@ -16,6 +16,7 @@ enum JournalAction {
 struct JournalNavigation {
     fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
+    var grouped = false
     var scope = Daybook.Scope()
     var matchPosition: Daybook.Position?
 
@@ -50,6 +51,8 @@ struct LedgerScreen: View {
     }
     @State private var searchResults: Daybook.Search?
     @State private var revealedEntry: String?
+    @State private var expanded: JournalCategory.ID?
+    @Namespace private var groupingSelection
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -124,6 +127,7 @@ struct LedgerScreen: View {
                 if let id = savedPosition.target(in: days) { proxy.scrollTo(id, anchor: .top) }
             }
             .onChange(of: period) { _, _ in
+                expanded = nil
                 guard page == .day else { return }
                 navigation.positions[.day] = Daybook.Position("summary")
                 revealedEntry = nil
@@ -132,6 +136,7 @@ struct LedgerScreen: View {
                 }
             }
             .onChange(of: selected) {
+                expanded = nil
                 revealedEntry = nil
                 if page == .day {
                     navigation.day = selected
@@ -189,7 +194,11 @@ struct LedgerScreen: View {
             .buttonStyle(.plain)
             .modifier(listRow("summary"))
         sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
-        chronological(window)
+        if navigation.grouped {
+            categoryContent(day)
+        } else {
+            chronological(window)
+        }
         if day.pending == 0 && snapshot.pendingCount > 0 {
             Button("Pending · \(snapshot.pendingCount)") { perform(.page(.pending)) }
                 .font(.subheadline).frame(minHeight: 44)
@@ -210,6 +219,61 @@ struct LedgerScreen: View {
                 periodRow(group)
                     .modifier(listRow("subtotal-" + group.id))
             }
+        }
+    }
+
+    @ViewBuilder private func categoryContent(_ day: Daybook.Day) -> some View {
+        if let groups = JournalCategory.groups(in: day) {
+            let mixed = Set(groups.map { $0.id.currency }).count > 1
+            if groups.isEmpty {
+                Text(day.pending > 0 ? "No confirmed spending yet." : "No expenses in this period.")
+                    .font(.subheadline).foregroundStyle(Color.journalMuted)
+                    .padding(.vertical, 20).modifier(listRow("empty"))
+            }
+            ForEach(groups) { group in
+                let key = group.id
+                let name = key.category.title
+                let code = key.currency
+                let open = expanded == key
+                CategoryHeading(group: group, open: open, showCurrency: mixed) {
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.2)) {
+                        expanded = open ? nil : key
+                    }
+                }
+                .modifier(listRow("category-\(code.code)-\(key.category.rawValue)"))
+                if open {
+                    let month = SpendingTrends.monthIndex(for: selected, today: today)
+                    Button {
+                        perform(.sheet(.trends(.category(key.category), code, month ?? 5)))
+                    } label: {
+                        HStack {
+                            Text(month == nil ? "See recent \(name) in Trends" : "See \(name) in Trends")
+                            Image(systemName: "chevron.right").font(.caption2)
+                        }.font(.footnote).padding(.leading, 37).frame(minHeight: 44)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("categoryTrends")
+                    .modifier(listRow("categoryTrends"))
+                    ForEach(group.purchases) { purchase in
+                        Button { perform(.sheet(.edit(purchase))) } label: {
+                            HStack {
+                                Text(verbatim: purchase.itemWithVariety).font(.subheadline)
+                                    .multilineTextAlignment(.leading)
+                                Spacer(minLength: 2)
+                                Text(verbatim: stamp(purchase.paidDay)).font(.caption)
+                                    .foregroundStyle(Color.journalMuted)
+                                Text(verbatim: code.journalAmount(purchase.amountMinor))
+                                    .font(.journal(.subheadline)).monospacedDigit()
+                            }
+                            .frame(minHeight: 44).contentShape(Rectangle())
+                            .overlay(alignment: .top) { Color.journalRuleSoft.frame(height: 0.5) }
+                            .padding(.leading, 37)
+                        }.buttonStyle(.plain).modifier(listRow("paid-\(purchase.id)"))
+                    }
+                }
+            }
+        } else {
+            Text("Total unavailable").modifier(listRow("empty"))
         }
     }
 
@@ -286,11 +350,18 @@ struct LedgerScreen: View {
     }
 
     private func sectionHeading(_ day: Daybook.Day) -> some View {
-        HStack {
-            let heading = period == .daily ? (day.id == today ? "Today" : stamp(day.id))
-                : (period == .yearly ? "By month" : "By day")
-            Text(heading).font(.journal(.title2)).contentTransition(reduceMotion ? .identity : .opacity)
-            Spacer()
+        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 6))
+        let chronological = period == .daily ? "Entries" : (period == .yearly ? "By month" : "By day")
+        return layout {
+            HStack(spacing: 0) {
+                groupingButton(chronological, byCategory: false)
+                groupingButton("By category", byCategory: true)
+            }
+            .background { Capsule().fill(Color.journalPale).padding(.vertical, 5) }
+            .accessibilityElement(children: .contain)
+            .sensoryFeedback(.selection, trigger: navigation.grouped)
+            if typeSize < .xxLarge { Spacer(minLength: 0) }
             Button {
                 if day.id == today { perform(.page(.all)) }
                 else { perform(.day(today)) }
@@ -303,7 +374,35 @@ struct LedgerScreen: View {
             .foregroundStyle(Color.accentColor)
             .accessibilityIdentifier(day.id == today ? "allEntries" : "returnToday")
         }
-        .padding(.top, 3).padding(.bottom, 2)
+        .padding(.vertical, 6)
+    }
+
+    private func groupingButton(_ title: String, byCategory: Bool) -> some View {
+        let active = navigation.grouped == byCategory
+        return Button {
+            guard !active else { return }
+            revealedEntry = nil
+            expanded = nil
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.23)) {
+                navigation.grouped = byCategory
+            }
+        } label: {
+            Text(title)
+                .font(.footnote.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
+                .foregroundStyle(active ? Color.daybookInk : Color.journalBody)
+                .padding(.horizontal, 11).frame(minHeight: 44)
+                .background {
+                    if active {
+                        Capsule().fill(Color.paper)
+                            .overlay { Capsule().strokeBorder(Color.journalRule, lineWidth: 0.5) }
+                            .padding(.horizontal, 3).padding(.vertical, 8)
+                            .matchedGeometryEffect(id: "active", in: groupingSelection)
+                    }
+                }
+                .contentShape(Rectangle())
+        }
+        .accessibilityAddTraits(active ? .isSelected : [])
+        .accessibilityIdentifier(byCategory ? "groupByCategory" : "showEntries")
     }
 
     private var timelineHeading: some View {
