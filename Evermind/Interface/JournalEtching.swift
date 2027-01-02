@@ -190,14 +190,16 @@ private struct EtchedSegment: View, Animatable {
             let zoom = segment.scale(lift)
             var face = context
             face.translateBy(x: offset.x, y: offset.y)
-            face.scaleBy(x: 0.92 * zoom, y: 0.92 * zoom)
+            let drawingScale = CategoryRingLayout.plateScale * zoom
+            face.scaleBy(x: drawingScale, y: drawingScale)
             face.opacity = dim ? 0.73 : 1
             drawRim(in: face)
             engrave(segment.slice, in: face)
 
             let color = Color.categoryInk(segment.id.category)
-            let x = segment.direction.x * 60
-            let pin = CGPoint(x: x * zoom + offset.x, y: segment.direction.y * 60 * zoom + offset.y)
+            let x = segment.direction.x * CategoryRingLayout.pinRadius
+            let pin = CGPoint(x: x * zoom + offset.x,
+                              y: segment.direction.y * CategoryRingLayout.pinRadius * zoom + offset.y)
             let elbow = segment.side * max(64, abs(x) + 14)
             let lineY = segment.labelY / max(0.01, scale)
             var line = Path()
@@ -257,8 +259,9 @@ private struct EtchedSegment: View, Animatable {
             CGPoint(x: radius * sin(angle), y: -radius * cos(angle))
         }
         var hatch = Path(), shade = Path()
-        for i in 0..<204 {
-            let a = CGFloat(i) * 2 * .pi / 204
+        let count = 170 // Preserve the Soft prototype's hatch spacing at 132 pt.
+        for i in 0..<count {
+            let a = CGFloat(i) * 2 * .pi / CGFloat(count)
             let lean = 0.17 + 0.045 * sin(6 * a)
             let depth = 58 + 4 * sin(11 * a) + 2 * sin(CGFloat(i * 17))
             hatch.move(to: point(48, a))

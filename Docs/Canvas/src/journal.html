@@ -2185,14 +2185,14 @@ function categoryShare(value,total){
 function chartEmblem(){
  return '<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.6" stroke-width=".9"/><g transform="rotate(-90)" stroke-width="4.4"><circle r="7" stroke-dasharray="12 32"/><circle r="7" stroke-dasharray="0 14 16 14" opacity=".55"/><circle r="7" stroke-dasharray="0 32 10 2"/><circle r="7" stroke-dasharray=".75 1.35" stroke-width="3" stroke="var(--bg)"/></g></svg>'
 }
-function engraving(){
+function engraving(count=204){
  let marks='',hatch='',shade='';
  for(let i=0;i<60;i++){
   const star=i%15===0;
   marks+='<path transform="rotate('+i*6+')" '+(star?'fill="currentColor" stroke="none" d="M0 -77 -1 -81 -4 -82 -1 -83 0 -86 1 -83 4 -82 1 -81Z"':'d="M0 -79V-'+(i%5?81.5:84)+'"')+'/>'
  }
- for(let i=0;i<204;i++){
-  const a=i*2*Math.PI/204,lean=.17+.045*Math.sin(6*a),depth=58+4*Math.sin(11*a)+2*Math.sin(i*17);
+ for(let i=0;i<count;i++){
+  const a=i*2*Math.PI/count,lean=.17+.045*Math.sin(6*a),depth=58+4*Math.sin(11*a)+2*Math.sin(i*17);
   const pt=(r,t)=> (r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2)+' ';
   hatch+='M'+pt(48,a)+'Q'+pt(64,a+lean*.28)+pt(80,a+lean);
   shade+='M'+pt(48,a+.018)+'L'+pt(depth,a-.08)+'M'+pt(79,a)+'L'+pt(70+3*Math.sin(7*a),a-.05)

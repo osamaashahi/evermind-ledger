@@ -60,6 +60,11 @@ struct JournalCategory: Identifiable {
 /// Logical points relative to the center of the Daybook chart. The ring and
 /// its hit targets use the same angles, even for tiny, rounded shares.
 struct CategoryRingLayout {
+    // The engraving extends 86 units from the center to each compass tip.
+    static let diameter: CGFloat = 132
+    static let plateScale = diameter / 172
+    static let pinRadius = 65 * plateScale
+
     struct Segment: Identifiable {
         let slice: JournalCategory.Slice
         let direction: CGPoint
@@ -69,7 +74,7 @@ struct CategoryRingLayout {
         var whole: Bool { slice.start == 0 && slice.end == 1 }
 
         func offset(_ lift: CGFloat) -> CGPoint {
-            let distance: CGFloat = whole ? 0 : lift * 6.5
+            let distance: CGFloat = whole ? 0 : lift * 7 * CategoryRingLayout.plateScale
             return CGPoint(x: direction.x * distance, y: direction.y * distance)
         }
 
@@ -78,7 +83,9 @@ struct CategoryRingLayout {
         func contains(_ point: CGPoint, lifted: Bool) -> Bool {
             let shift = offset(lifted ? 1 : 0)
             let x = point.x - shift.x, y = point.y - shift.y
-            guard (39...83).contains(hypot(x, y)) else { return false }
+            // Keep the tap band 44 points wide independently of the engraved stroke.
+            let radius = 64 * CategoryRingLayout.plateScale * scale(lifted ? 1 : 0)
+            guard abs(hypot(x, y) - radius) <= 22 else { return false }
             let angle = Double(atan2(x, -y)) / (2 * .pi)
             let fraction = angle < 0 ? angle + 1 : angle
             return fraction >= slice.start && fraction < slice.end
@@ -97,13 +104,13 @@ struct CategoryRingLayout {
         // remaining labels before placing one, so crowded periods grow taller.
         let sides = Dictionary(grouping: items.indices) { items[$0].side }
         let spacing: CGFloat = 48
-        height = max(198, CGFloat(sides.values.map(\.count).max() ?? 0) * spacing + 8)
+        height = max(Self.diameter + 42, CGFloat(sides.values.map(\.count).max() ?? 0) * spacing + 8)
         for indices in sides.values {
             let ordered = indices.sorted { items[$0].direction.y < items[$1].direction.y }
             var top = -height / 2 + 23
             for (rank, index) in ordered.enumerated() {
                 let bottom = height / 2 - 23 - CGFloat(ordered.count - rank - 1) * spacing
-                let ideal = items[index].direction.y * 60 * 1.41
+                let ideal = items[index].direction.y * Self.pinRadius * 1.41
                 items[index].labelY = min(bottom, max(top, ideal))
                 top = items[index].labelY + spacing
             }

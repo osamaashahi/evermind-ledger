@@ -297,7 +297,7 @@ final class PurchaseFlowTests: XCTestCase {
         capture("Category chart")
         // The left side is Groceries (30 out of 80), starting clockwise at 12.
         ring.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .withOffset(CGVector(dx: -65, dy: 0)).tap()
+            .withOffset(CGVector(dx: -49, dy: 0)).tap()
         XCTAssertTrue(app.buttons["categoryTrends"].waitForExistence(timeout: 10))
         XCTAssertTrue(groceries.isSelected)
         checkField(app.buttons["category-USD-groceries"], value: "Expanded")

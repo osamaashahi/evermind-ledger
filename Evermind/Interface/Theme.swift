@@ -16,19 +16,20 @@ extension Color {
         })
     }
 
+    // Soft palette, pre-mixed in sRGB from 54% category color and 46% journal gray.
     static func categoryInk(_ category: ExpenseCategory) -> Color {
         switch category {
-        case .groceries: journalColor(paper: 0x4C7664, ink: 0xA4C6AC)
-        case .household: journalColor(paper: 0xA15E4C, ink: 0xD19880)
-        case .car: journalColor(paper: 0x795D49, ink: 0xB69A83)
-        case .utilities: journalColor(paper: 0x557792, ink: 0x97B7CE)
-        case .dining: journalColor(paper: 0x99752F, ink: 0xD4B574)
-        case .transport: journalColor(paper: 0x806389, ink: 0xB7A4C9)
-        case .health: journalColor(paper: 0x995B70, ink: 0xCE9BAA)
-        case .shopping: journalColor(paper: 0x866558, ink: 0xC5A597)
-        case .entertainment: journalColor(paper: 0xA06A47, ink: 0xD0A27E)
-        case .education: journalColor(paper: 0x787B40, ink: 0xB8BD8B)
-        case .other: journalColor(paper: 0x746D65, ink: 0xB4B2AC)
+        case .groceries: journalColor(paper: 0x687C6F, ink: 0x96AA99)
+        case .household: journalColor(paper: 0x956F62, ink: 0xAF9182)
+        case .car: journalColor(paper: 0x806F60, ink: 0xA09283)
+        case .utilities: journalColor(paper: 0x6C7D87, ink: 0x8FA1AC)
+        case .dining: journalColor(paper: 0x917C52, ink: 0xB0A07B)
+        case .transport: journalColor(paper: 0x847283, ink: 0xA097A9)
+        case .health: journalColor(paper: 0x916D75, ink: 0xAD9298)
+        case .shopping: journalColor(paper: 0x877368, ink: 0xA8988E)
+        case .entertainment: journalColor(paper: 0x95765F, ink: 0xAE9681)
+        case .education: journalColor(paper: 0x7F7F5B, ink: 0xA1A588)
+        case .other: journalColor(paper: 0x7D776F, ink: 0x9F9F99)
         }
     }
 

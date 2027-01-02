@@ -2,11 +2,13 @@
  ["Daybook","Tap the sun or moon to choose a period",[
  ["daily","Daily"],["entries","Entries · unit prices"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
  ["By category","Tap a segment or label to open its purchases. Use the ring button to hide the chart.",[
- ["month","By day"],["groups","By category · Etched"],["chartDetail","Selected segment"],["categoryChart","Chart hidden"],["fold","Groceries · chart hidden"],["groceries","In Trends"],["weeklyGroceries","Weekly items"]]],
+ ["month","By day"],["groups","By category · Soft Etched"],["chartDetail","Selected segment"],["categoryChart","Chart hidden"],["fold","Groceries · chart hidden"],["groceries","In Trends"],["weeklyGroceries","Weekly items"]]],
+ ["Etched · size and color","Compare Soft with the earlier Etched ring and the smaller Ash study",[
+ ["etchedSoftRing","Soft · 132 pt"],["etchedMutedRing","Earlier · 158 pt","option"],["etchedAshRing","Ash · 116 pt","option"]]],
  ["Rings · selected only","Tap a segment to lift it and show purchases. Tap again to clear.",[
  ["etchedMutedRingOnly","Etched · Muted","option"],["reliefMutedRingOnly","Relief · Muted","option"]]],
- ["Rings · full list","Compare muted Etched and Relief with every category listed",[
- ["etchedMutedRing","Etched · Muted"],["reliefMutedRing","Relief · Muted","option"]]],
+ ["Rings · full list","Compare Soft Etched and Relief with every category listed",[
+ ["etchedSoftRing","Etched · Soft"],["reliefMutedRing","Relief · Muted","option"]]],
  ["Trends","Select a period and compare spending at the same point in time",[
  ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Monthly review","Review the largest changes and compare completed months",[

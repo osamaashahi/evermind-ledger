@@ -1,10 +1,20 @@
 // The live Daybook and comparison frames share drawing and hit targets.
 function ringStudy(chart,groups,slices,rows,style,only){
- const pigment=i=>'var(--soft-'+rows[i].key+',var(--soft-other))';
+ // Scale the engraving independently of the labels and the hit area.
+ const variant=opt.get('frame');
+ const ash=variant==='etchedAshRing';
+ const soft=style==='etched'&&!only&&!ash&&variant!=='etchedMutedRing';
+ const size=ash?116/158:soft?132/158:1;
+ const pigment=i=>{
+  const base='var(--soft-'+rows[i].key+',var(--soft-other))';
+  if(size===1)return base;
+  const gray='color-mix(in srgb,var(--neutral) 55%,var(--bg))';
+  return 'color-mix(in srgb,'+base+' '+(ash?26:54)+'%,'+gray+')'
+ };
  const turn=2*Math.PI;
  const pt=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r];
  const pair=xy=>xy.map(v=>v.toFixed(2)).join(' ');
- const marks=style==='etched'?'<defs><g id="rim">'+engraving()+'</g></defs>':'';
+ const marks=style==='etched'?'<defs><g id="rim">'+engraving(Math.round(204*size))+'</g></defs>':'';
 
  function etched(lo,hi,i){
   // Split the frame between ticks so a boundary never cuts a compass star.
@@ -16,7 +26,7 @@ function ringStudy(chart,groups,slices,rows,style,only){
   const lines=etchedArc({...slices[i],ink:pigment(i)},i,21);
   // SVG masks don't limit pointer hit testing. Trace the arc for taps.
   const hit=slices.length===1?'<circle r="64"/>':'<path d="'+arc(64,lo,hi)+'"/>';
-  return {pin:60,face:'<g transform="scale(.92)" stroke-linecap="butt"><g pointer-events="none">'+rim+lines+'</g><g stroke="transparent" stroke-width="33">'+hit+'</g></g>'}
+  return {pin:60*size,face:'<g transform="scale('+.92*size+')" stroke-linecap="butt"><g pointer-events="none">'+rim+lines+'</g><g stroke="transparent" stroke-width="'+33/size+'">'+hit+'</g></g>'}
  }
 
  function relief(lo,hi,i){
@@ -49,7 +59,7 @@ function ringStudy(chart,groups,slices,rows,style,only){
   return {i,x,y,side:x<0?-1:1,face}
  });
  const sides=[-1,1].map(side=>data.filter(d=>d.side===side).sort((a,b)=>a.y-b.y));
- const height=Math.max(198,...sides.map(list=>list.length*48+8));
+ const height=Math.max(ash?160:soft?174:198,...sides.map(list=>list.length*48+8));
  for(const side of sides){
   // Preserve the order on each side and reserve a full tap target per label.
   let last=-Infinity;
@@ -110,7 +120,7 @@ function ringStudy(chart,groups,slices,rows,style,only){
     const t=reduce.matches?1:Math.min(1,Math.max(0,(now-then)/210));
     progress=start+(target-start)*(1-(1-t)**3);
     const scale=1+progress*.055;
-    const delta=parts.length===1?scale-1:progress*6.5/length;
+    const delta=parts.length===1?scale-1:progress*6.5*size/length;
     const dx=x*delta,dy=y*delta;
     const move='translate('+pair([dx,dy])+')';
     arc.setAttribute('transform',parts.length===1?'scale('+scale+')':move);

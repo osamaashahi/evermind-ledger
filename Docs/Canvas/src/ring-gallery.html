@@ -34,7 +34,7 @@ h2{width:min(var(--row),100% - 2 * var(--pad));margin:0 auto 12px;font:500 25px/
 .compact{display:none}
 h2 small{color:var(--dim);font:13px/1.4 Arial,sans-serif}
 .strip{display:flex;gap:var(--gap);padding:0 var(--pad) 10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--pad);scrollbar-width:thin;scrollbar-color:#465249 transparent}
-article{width:var(--w);flex:none;scroll-snap-align:start}
+article{width:var(--w);container-type:inline-size;flex:none;scroll-snap-align:start}
 article:first-child{margin-left:auto}
 article:last-child{margin-right:auto}
 article:nth-child(3){margin-left:var(--gap)}
@@ -42,6 +42,7 @@ article:nth-child(3){margin-left:var(--gap)}
 .label strong{font:500 21px Book;color:var(--ink)}
 .label span{margin-left:auto;display:flex;align-items:center;gap:6px}
 .label small{font:12px Meta,monospace;color:var(--accent)}
+@container(max-width:248px){.label{font-size:12px;gap:5px}.label strong{font-size:17px}}
 .screen{height:var(--h);overflow:hidden;border-radius:calc(var(--w)*.054);outline:1px solid #e7ddc51c;outline-offset:-1px;background:#191f1b}
 iframe{display:block;width:390px;height:844px;transform-origin:top left;transform:scale(var(--scale));border:0}
 footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--dim);font-size:13px}
@@ -62,6 +63,7 @@ footer a{color:var(--ink);text-underline-offset:4px}
  h2{display:block;font-size:22px}h2 small{display:block;margin-top:4px;font-size:12px}
  .strip{scroll-snap-type:x mandatory}article:nth-child(3){margin:0}
  nav a,.tools button{font-size:12px;padding:8px}
+ @media(max-width:370px){nav a,.tools button{padding:7px 5px;font-size:11px}}
 }
 </style>
 </head>
@@ -83,9 +85,24 @@ footer a{color:var(--ink);text-underline-offset:4px}
 <script>
 const root=document.documentElement, source=JSON.parse(document.querySelector('#journal').textContent);
 const options=__OPTIONS__;
+const sizes=options[0][0][0]==='etchedSoftRing';
 const strips=[...document.querySelectorAll('.strip')];
 const links=[...document.querySelectorAll('nav a')];
 const fit=document.querySelector('#fit'), actual=document.querySelector('#actual');
+if(sizes){
+ document.title='Sumrise · Etched sizes';
+ document.querySelector('h1').textContent='Etched rings';
+ const names=['Soft · 132 pt','Ash · 116 pt'];
+ links.forEach((link,i)=>{
+  link.textContent=names[i];
+  const title=strips[i].parentElement.querySelector('h2');
+  title.firstChild.textContent=i?'Ash ':'Soft ';
+  title.querySelector('.wide').textContent=i?
+   'A smaller, near-gray ring. Tap a category to compare the selected segment.':
+   'A smaller ring with less color. Tap a category to compare the selected segment.';
+  title.querySelector('.compact').textContent='Swipe to compare both sizes in Paper and Ink.';
+ });
+}
 let original=false;
 function layout(){
  const width=root.clientWidth,css=getComputedStyle(strips[0]);
@@ -108,6 +125,11 @@ function track(){
  links.forEach((a,i)=>a.setAttribute('aria-current',String(i===Number(lower))))
 }
 addEventListener('resize',()=>{layout();track()});
+matchMedia('(max-width:670px)').addEventListener('change',()=>{
+ // The sticky toolbar gains a row on phones. Keep its target in view.
+ if(scrollY<70)scrollTo(0,0);
+ else if(links[1].getAttribute('aria-current')==='true')document.querySelector('#full').scrollIntoView()
+});
 addEventListener('scroll',track,{passive:true});
 const symbols={
  paper:'<circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/>',
@@ -141,13 +163,15 @@ function connect(frame,strip){
   for(const peer of strip.querySelectorAll('iframe')){
    if(peer===frame)continue;
    const target=peer.contentDocument.querySelector('main');
-   if(target&&target.scrollHeight===main.scrollHeight&&target.scrollTop!==main.scrollTop)target.scrollTop=main.scrollTop
+   if(!target)continue;
+   const limit=target.scrollHeight-target.clientHeight;
+   if(target.scrollTop!==main.scrollTop&&main.scrollTop<=limit)target.scrollTop=main.scrollTop
   }
  },{passive:true})
 }
 strips.forEach((strip,row)=>{
  for(const theme of ['paper','ink'])for(const [key,title] of options[row]){
-  const name=title.split(' · ')[0],mode=theme==='ink'?'Ink':'Paper';
+  const name=sizes?title:title.split(' · ')[0],mode=theme==='ink'?'Ink':'Paper';
   const article=document.createElement('article');
   const number=String(frames.length+1).padStart(2,'0');
   article.innerHTML='<div class="label"><small>'+number+'</small><strong>'+name+'</strong><span><svg viewBox="0 0 20 20" aria-hidden="true">'+symbols[theme]+'</svg>'+mode+'</span></div><div class="screen"></div>';

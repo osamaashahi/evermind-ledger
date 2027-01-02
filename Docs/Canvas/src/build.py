@@ -8,6 +8,7 @@ import json
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true", help="Fail when the tracked canvas needs review or rebuilding")
 parser.add_argument('--ring-gallery', type=Path, help='Also export the interactive ring comparison')
+parser.add_argument('--etched-sizes', action='store_true', help='Compare smaller Etched rings in the gallery')
 args = parser.parse_args()
 
 src=Path(__file__).resolve().parent
@@ -91,6 +92,9 @@ assets=dict(fonts=fonts,art=art,journal=journal,ref=ref,trends=trends,concepts=c
 manifest=json.loads(read('flows.json'))
 if args.ring_gallery:
     options=[items for name,_,items in manifest if name.startswith('Rings · ')]
+    if args.etched_sizes:
+        soft,earlier,ash=next(items for name,_,items in manifest if name=='Etched · size and color')
+        options=[[soft,earlier],[ash,earlier]]
     gallery=(read('ring-gallery.html').replace('/*FONTS*/',fonts).replace('__OPTIONS__',script(options))
              .replace('__JOURNAL__',script(journal.replace('__FONTS__',fonts).replace('__ART__',''))))
     args.ring_gallery.write_text(gallery+'\n<!--'+licenses+'-->')

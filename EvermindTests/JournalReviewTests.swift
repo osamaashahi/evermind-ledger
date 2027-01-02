@@ -46,12 +46,12 @@ final class JournalReviewTests: XCTestCase {
         let groups = try XCTUnwrap(JournalCategory.groups(in: day))
         let layout = CategoryRingLayout(try XCTUnwrap(JournalCategory.rings(for: groups)[pkr]))
         XCTAssertEqual(layout.segments.count, entries.count)
-        XCTAssertGreaterThan(layout.height, 198)
+        XCTAssertGreaterThan(layout.height, 174)
         for side in Dictionary(grouping: layout.segments, by: \.side).values {
             let labels = side.sorted { $0.direction.y < $1.direction.y }
             for label in labels {
                 XCTAssertLessThanOrEqual(abs(label.labelY) + 22, layout.height / 2)
-                let point = CGPoint(x: label.direction.x * 60, y: label.direction.y * 60)
+                let point = CGPoint(x: label.direction.x * 50, y: label.direction.y * 50)
                 XCTAssertEqual(layout.hit(at: point, expanded: nil), label.id)
             }
             for (a, b) in zip(labels, labels.dropFirst()) {
@@ -66,11 +66,15 @@ final class JournalReviewTests: XCTestCase {
         let groups = try XCTUnwrap(JournalCategory.groups(in: day))
         let layout = CategoryRingLayout(try XCTUnwrap(JournalCategory.rings(for: groups)[pkr]))
         let selected = groups[0].id
-        XCTAssertEqual(layout.height, 198)
+        XCTAssertEqual(CategoryRingLayout.diameter, 132)
+        XCTAssertEqual(layout.height, 174)
+        XCTAssertEqual(layout.hit(at: CGPoint(x: 28, y: 0), expanded: nil), selected)
+        XCTAssertEqual(layout.hit(at: CGPoint(x: 71, y: 0), expanded: nil), selected)
+        XCTAssertNil(layout.hit(at: CGPoint(x: 25, y: 0), expanded: nil))
         XCTAssertNil(layout.hit(at: .zero, expanded: selected))
-        XCTAssertNil(layout.hit(at: CGPoint(x: 85, y: 0), expanded: nil))
-        XCTAssertEqual(layout.hit(at: CGPoint(x: 85, y: 0), expanded: selected), selected)
-        XCTAssertEqual(layout.hit(at: CGPoint(x: -60, y: 0), expanded: selected), groups[1].id)
+        XCTAssertNil(layout.hit(at: CGPoint(x: 74, y: 0), expanded: nil))
+        XCTAssertEqual(layout.hit(at: CGPoint(x: 74, y: 0), expanded: selected), selected)
+        XCTAssertEqual(layout.hit(at: CGPoint(x: -50, y: 0), expanded: selected), groups[1].id)
 
         let one = Daybook.Day(id: "one", entries: [.purchase(entries[0])])
         let single = try XCTUnwrap(JournalCategory.groups(in: one))
