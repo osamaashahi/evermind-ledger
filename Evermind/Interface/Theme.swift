@@ -19,8 +19,8 @@ extension Color {
     // Soft palette, pre-mixed in sRGB from 54% category color and 46% journal gray.
     static func categoryInk(_ category: ExpenseCategory) -> Color {
         switch category {
-        case .groceries: journalColor(paper: 0x687C6F, ink: 0x96AA99)
-        case .household: journalColor(paper: 0x956F62, ink: 0xAF9182)
+        case .groceries: chartSage
+        case .household: chartClay
         case .car: journalColor(paper: 0x806F60, ink: 0xA09283)
         case .utilities: journalColor(paper: 0x6C7D87, ink: 0x8FA1AC)
         case .dining: journalColor(paper: 0x917C52, ink: 0xB0A07B)
@@ -49,7 +49,10 @@ extension Color {
 
     // AccentColor in the asset catalog uses the brighter #E06B55 for small links.
     static let journalAccent = journalColor(paper: 0xA83A2A, ink: 0xD65A43)
-    static let trendGreen = journalColor(paper: 0x3D6457, ink: 0xA5BFAA)
+    static let chartSage = journalColor(paper: 0x687C6F, ink: 0x96AA99)
+    static let chartClay = journalColor(paper: 0x956F62, ink: 0xAF9182)
+    static let peakSealFill = journalColor(paper: 0xDCD9C7, ink: 0x2C3931)
+    static let peakSealInk = journalColor(paper: 0x384D42, ink: 0xD2D9D5)
     static let journalPending = journalColor(paper: 0x73591F, ink: 0xC9A452)
     static let journalPendingFill = journalColor(paper: 0xEFE4CA, ink: 0x29251A)
     static let journalPendingBorder = journalColor(paper: 0x8A6D2A, ink: 0xC9A452).opacity(0.46)

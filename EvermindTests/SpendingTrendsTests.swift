@@ -65,6 +65,55 @@ final class SpendingTrendsTests: XCTestCase {
         XCTAssertNil(leap.delta)
     }
 
+    func testAllSpendingIncludesWholeBaselineWhilePaceUsesMatchingDates() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2027-01-02", 200), paid("Taxi", "2027-01-01", 100, category: .transport),
+            paid("Rice", "2026-12-01", 125), paid("Milk", "2026-12-30", 900),
+            paid("Milk", "2026-01-01", 150), paid("Taxi", "2026-01-31", 700, category: .transport),
+            paid("Milk", "2026-01-02", 500, currency: usd)
+        ], pending: [])
+        let overview = try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr, fullBaseline: true)
+        XCTAssertEqual(overview.current.paid, 300)
+        XCTAssertEqual(overview.previous.paid, 1025)
+        XCTAssertEqual(overview.pace.last?.previous, 125)
+        let choices = try overview.comparisonOptions(in: snapshot, year: 2026)
+        XCTAssertEqual(choices.first?.paid, 1025)
+        XCTAssertEqual(choices.last?.paid, 850)
+        let custom = try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr,
+                                        comparisonStart: "2026-01-01", fullBaseline: true)
+        XCTAssertEqual(custom.previous.paid, 850)
+        XCTAssertEqual(custom.pace.last?.current, 300)
+        XCTAssertEqual(custom.pace.last?.previous, 150)
+        for row in custom.changes {
+            let category = try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr,
+                                              scope: row.scope, comparisonStart: custom.previous.start)
+            XCTAssertEqual(category.previous.paid, row.previous.paid)
+            XCTAssertEqual(category.current.paid, row.current.paid)
+        }
+        XCTAssertThrowsError(try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr,
+                                                comparisonStart: "2027-01-01"))
+    }
+
+    func testAllSpendingKeepsLeapDayAndCustomWeekTotalsSeparateFromPace() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2028-02-29", 210), paid("Rice", "2028-02-28", 80),
+            paid("Milk", "2027-02-28", 120), paid("Milk", "2027-03-01", 200),
+            paid("Milk", "2026-12-28", 55), paid("Milk", "2027-01-03", 100)
+        ], pending: [])
+        let year = try SpendingTrends(snapshot: snapshot, today: "2028-02-29", currency: pkr,
+                                      interval: .yearly, fullBaseline: true)
+        XCTAssertEqual(year.current.paid, 290)
+        XCTAssertEqual(year.previous.paid, 420)
+        XCTAssertEqual(year.pace.last?.day, "2028-02-28")
+        XCTAssertEqual(year.pace.last?.current, 80)
+        XCTAssertEqual(year.pace.last?.previous, 220)
+        let week = try SpendingTrends(snapshot: snapshot, today: "2028-02-29", currency: pkr,
+                                      interval: .weekly, firstWeekday: 2, comparisonStart: "2026-12-28")
+        XCTAssertEqual(week.previous.paid, 155)
+        XCTAssertEqual(week.pace.last?.previous, 55)
+        XCTAssertEqual(week.pace.last?.current, 290)
+    }
+
     func testCategoryUsesFullComparisonAndKeepsSelectedMonthThroughToday() throws {
         let snapshot = LedgerSnapshot(currency: pkr, purchases: [
             paid("Milk", "2027-01-02", 200), paid("Milk", "2027-01-03", 900),

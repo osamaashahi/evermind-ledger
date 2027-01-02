@@ -187,6 +187,7 @@ body:has(dialog[open]){overflow:hidden}
 .native .split.noPeak{padding-bottom:18px;border-bottom:1px solid var(--rule)}
 #receipts{color:var(--accent);min-height:44px;font-size:14px;width:100%}
 @media(max-width:355px){.native .rail button{font-size:12px}.native .pair .num{font-size:16px}}
+/*PEAK_STYLES*/
 </style>
 </head>
 <body>
@@ -205,6 +206,7 @@ body:has(dialog[open]){overflow:hidden}
 <dialog aria-labelledby="sheetName"></dialog>
 <script>
 const screen='__VIEW__',view=screen.startsWith('peaks')?'peaks':screen,$=s=>document.querySelector(s);
+/*PEAK_CONTROLS*/
 const native=view==='peaks';
 let showChart=screen!=='peaksOff',journal=null;
 const icon=d=>'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -265,8 +267,9 @@ function windowAt(index){
  for(const r of (journal?.records??db[state.category])){
   if(r.date<a||r.date>through)continue;
   records.push(r);total+=r.amount;daily[(r.date-a)/86400000]+=r.amount;
-  if(!items.has(r.name))items.set(r.name,{total:0,qty:0,unit:r.unit});
-  const item=items.get(r.name);item.total+=r.amount;item.qty+=r.qty;
+  const key=journal?.all?r.category:r.name;
+  if(!items.has(key))items.set(key,{total:0,qty:0,unit:r.unit});
+  const item=items.get(key);item.total+=r.amount;item.qty+=r.qty;
  }
  return {index,name,tiny,title,label,span,scope,partial,total,items,a,b,daily,records}
 }
@@ -335,7 +338,7 @@ function plot(a,b,rows){
 }
 function twinPeaks(a,b,top){
  // Both summits use the same baseline and vertical scale.
- const base=104;
+ const base=104,behind=screen==='peaksBehind';
  function peak(p,x,color,id){
   if(!p.total)return '';
   const h=89*p.total/top,y=base-h;
@@ -343,7 +346,11 @@ function twinPeaks(a,b,top){
   const random=()=>((seed=seed*16807%2147483647)/2147483647);
   let edge='',light='',shade='';
   for(let i=-70;i<=70;i++){
-   const t=i/70,f=Math.abs(t),px=x+t*118;
+   const t=i/70,f=Math.abs(t);
+   // Join the slopes just past the divider so neither peak crosses the
+   // other column's digits. Keep the linked baseline clear of the dates.
+   const run=behind?(id===1?(t<0?x:205-x):(t<0?x-205:115)):118;
+   const px=x+t*run;
    const fall=Math.pow(1-f,1.65);
    const py=base-h*(fall+Math.sin(Math.PI*f)*(.03*Math.sin(t*18+id)+.02*(random()-.5)));
    edge+=(i===-70?'M':'L')+px+' '+py;
@@ -356,10 +363,11 @@ function twinPeaks(a,b,top){
    '<g clip-path="url(#cut'+id+')"><path d="'+edge+'Z" fill="url(#hill'+id+')" stroke="none"/><path d="'+shade+'" opacity=".52" stroke-width="1.1"/><path d="'+light+'" stroke="var(--bg)" opacity=".63" stroke-width=".8"/></g>'+
    '<path d="'+edge+'" stroke-width="1.1"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="currentColor" stroke="var(--bg)" stroke-width="1.5"/></g>'
  }
- return '<svg preserveAspectRatio="none" viewBox="0 0 390 110" role="img" aria-label="Peak heights compare '+a.label+' and '+b.label+' on the same scale"><path d="M20 104H370" stroke="var(--leader)" stroke-dasharray="1 4"/>'+peak(b,286,rankInk(b.total,a.total),2)+peak(a,104,rankInk(a.total,b.total),1)+'</svg>'
+ return '<svg preserveAspectRatio="none" viewBox="0 0 390 110" role="img" aria-label="Peak heights compare '+a.label+' and '+b.label+' on the same scale"><path d="M20 104H370" stroke="var(--leader)" stroke-dasharray="1 4"/>'+peak(b,behind?340:286,rankInk(b.total,a.total),2)+peak(a,behind?151:104,rankInk(a.total,b.total),1)+'</svg>'
 }
 // The two drawings share the same scale, regardless of the date order.
 function rankInk(amount,other){
+ if(softPeaks&&amount&&other&&amount!==other)return amount>other?'var(--clay)':'var(--sage)';
  return !amount||!other||amount===other?'var(--muted)':amount>other?'var(--accent)':'var(--graph)'
 }
 function sunrise(a,b,top){
@@ -533,11 +541,73 @@ function rings(a,b,rows){
  return ring(a)+ring(b)
 }
 
+function spendingRows(a,b,rows){
+ const magnitude=({x,y})=>x&&y?Math.abs(x.total-y.total):-1;
+ rows.sort((l,r)=>magnitude(r)-magnitude(l)||l.name.localeCompare(r.name));
+ const title=name=>name[0].toUpperCase()+name.slice(1);
+ const prior=new Set(b.records.map(r=>r.name));
+ const review=a.total>b.total&&b.total&&a.records.length>1&&a.records
+  .filter(r=>!prior.has(r.name)&&r.amount>=(a.total-b.total)/3).sort((x,y)=>y.amount-x.amount)[0];
+ const highlight=review?'<div class="line overview">'+journal.icons[review.category]+'<span>'+review.name+'<small class="caption">'+short(review.date)+' · '+title(review.category)+'</small></span><b class="num">'+fmt(review.amount)+'</b></div>':'';
+ const pace=matchedPace(a,b)?'<button id="paceOpen">Pace '+arrow+'</button>':'';
+ const line=({name,x,y})=>{
+  const diff=x&&y?x.total-y.total:null;
+  const label=diff===null?'—':diff===0?'Same':(diff>0?'+':'−')+fmt(Math.abs(diff));
+  return '<button class="line overview" data-drill="'+name+'">'+journal.icons[name]+
+   '<span>'+title(name)+'<small class="caption">PKR '+(y?fmt(y.total):'—')+' → '+(x?fmt(x.total):'—')+'</small></span>'+
+   '<i class="leader"></i><b class="num '+(diff>0?'higher':'')+'">'+label+'</b>'+arrow+'</button>'
+ };
+ return highlight+'<div class="title overviewTitle"><h2>What changed</h2><span class="meta">PKR</span>'+pace+'</div>'+
+  (rows.map(line).join('')||'<p class="foot">No confirmed expenses in these periods. Select another period or currency.</p>')+
+  '<button id="receipts">View expenses ›</button>'
+}
+// Pace uses matching dates even when the header shows the full earlier period.
+function matchedPace(a,b){
+ if(!a.partial)return;
+ const end=dateOfLast(a);
+ const stop=p=>{
+  if(state.unit!=='year')return offset(p.a,Math.min(a.daily.length,b.daily.length)-1);
+  const lastDay=offset(date(year(b.a),end.getUTCMonth()+1,1),-1).getUTCDate();
+  return date(year(p.a),end.getUTCMonth(),Math.min(end.getUTCDate(),lastDay))
+ };
+ const series=p=>{
+  let sum=0;
+  return bins({...p,daily:p.daily.slice(0,1+(stop(p)-p.a)/86400000)}).map(n=>sum+=n)
+ };
+ const left=series(a),right=series(b);
+ if(left.length>1&&left.at(-1)&&right.at(-1))return {left,right,end:stop(a)}
+}
+function paceSheet(){
+ const a=windowAt(state.back),b=windowAt(compareIndex()),{left,right,end}=matchedPace(a,b);
+ const last=left.length-1,top=Math.max(left[last],right[last]);
+ const x=i=>10+330*i/last,y=v=>106-96*v/top;
+ const path=values=>values.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('');
+ sheet('Pace','<div class="title"><span class="meta">PKR</span><span id="through" class="caption"></span></div>'+
+  '<div class="paceGraph"><svg viewBox="0 0 350 115" preserveAspectRatio="none" aria-hidden="true"><path d="'+path(right)+'" stroke="var(--accent)" stroke-dasharray="4 3"/><path d="'+path(left)+'"/><g><path d="M0 0v112" opacity=".26"/><circle r="3"/><circle r="3" fill="var(--accent)"/></g></svg>'+
+  '<input type="range" min="0" max="'+last+'" value="'+last+'" aria-label="Compare running totals"></div>'+
+  '<div class="paceKey">'+column(a,b)+'<b></b></div><div class="paceKey previous">'+column(b,a)+'<b></b></div>'+
+  '<p class="foot">Both periods stop at the same point. Drag across the chart to compare running totals.</p>');
+ const input=$('.paceGraph input');
+ input.oninput=()=>{
+  const i=+input.value;
+  const day=i===last?end:state.unit==='year'?offset(date(year(a.a),i+1,1),-1):offset(a.a,i);
+  $('#through').textContent='Through '+short(day);
+  $('.paceGraph g').setAttribute('transform','translate('+x(i)+' 0)');
+  [left,right].forEach((values,k)=>{
+   dialog.querySelectorAll('circle')[k].setAttribute('cy',y(values[i]));
+   dialog.querySelectorAll('.paceKey b')[k].textContent=fmt(values[i])
+  });
+  input.setAttribute('aria-valuetext',short(day)+', '+fmt(left[i])+' vs '+fmt(right[i])+' PKR')
+ };
+ input.oninput()
+}
 function ledger(a,b,rows){
  const row=({name,x,y})=>'<button class="line pair" data-item="'+name+'"><span class="item">'+(view==='rings'?'<i class="swatch" style="background:'+pigment(name)+'"></i>':'')+name+'</span><span class="num">'+(x?fmt(x.total):'—')+'</span><span class="num">'+(y?fmt(y.total):'—')+'</span>'+arrow+'</button>';
  const artwork=plot(a,b,rows);
- const plotArea=native?'<div class="peakWrap '+(showChart?'':'off')+'"><div>'+artwork+'</div></div>':artwork;
- return split(a,b)+plotArea+'<div class="title"><h2>By item</h2><span class="meta">PKR</span></div>'+
+ const plotArea=native?'<div class="peakWrap '+(showChart?'':'off')+'" aria-hidden="'+(!showChart)+'"><div>'+artwork+'</div></div>':artwork;
+ const totals=screen==='peaksBehind'?'<div class="landscape">'+plotArea+split(a,b)+'</div>':split(a,b)+plotArea;
+ if(journal?.all)return totals+spendingRows(a,b,rows);
+ return totals+'<div class="title"><h2>By item</h2><span class="meta">PKR</span></div>'+
  '<div class="pair labels meta"><span>Item</span><span>'+column(a,b)+'</span><span>'+column(b,a)+'</span><span></span></div>'+
  '<div class="'+(a.total>=100000?'compact':'')+'">'+rows.map(row).join('')+'</div>'+
  '<p class="foot">'+(rows.length?'A dash means no purchase was recorded.':'No recorded expenses in either period.')+'</p>'+(native?'<button id="receipts">View expenses ›</button>':'')
@@ -606,7 +676,7 @@ if(native){
  const controls=document.createElement('div');
  controls.className='controls';
  $('header').append(controls); controls.append($('.rail'));
- controls.insertAdjacentHTML('beforeend','<button id="peaksButton" aria-label="Twin peaks chart" aria-pressed="'+showChart+'">'+icon('M1 16L7 6l3 5 4-8 6 13Z')+'</button>');
+ controls.insertAdjacentHTML('beforeend','<button id="peaksButton" aria-label="Twin peaks chart" aria-pressed="'+showChart+'"><span class="emblem">'+mountainMark+'</span></button>');
 }
 function showExpenses(){
  sheet(state.category,[windowAt(state.back),windowAt(compareIndex())].map(p=>'<h3 class="meta">'+p.label+'</h3>'+(p.records.map(r=>'<div class="line"><span>'+r.name+' · '+short(r.date)+'</span><b>'+fmt(r.amount)+'</b></div>').join('')||'<p>No expense recorded.</p>')).join(''))
@@ -630,7 +700,7 @@ function update(patch){
  state={...state,...patch};
  if(patch.unit||state.compare<=state.back)state.compare=null;
  render();
- if(window.parent!==window)parent.postMessage(journal?{journalInterval:state.unit,back:state.back}:{categoryDemo:state},'*')
+ if(window.parent!==window)parent.postMessage(journal?{journalInterval:state.unit,back:state.back,compare:state.compare}:{categoryDemo:state},'*')
 }
 function listButton(label,attrs,selected){return '<button class="line" '+attrs+' aria-pressed="'+selected+'">'+label+'</button>'}
 document.addEventListener('keydown',e=>{
@@ -646,10 +716,13 @@ document.addEventListener('click',e=>{
   showChart=!showChart;
   button.setAttribute('aria-pressed',showChart);
   $('.peakWrap').classList.toggle('off',!showChart);
+  $('.peakWrap').setAttribute('aria-hidden',String(!showChart));
   $('.split').classList.toggle('noPeak',!showChart);
   if(journal)parent.postMessage({chartVisible:showChart},'*');
   return
  }
+ if(d.drill)parent.postMessage({drill:d.drill},'*');
+ if(button.id==='paceOpen')paceSheet();
  if(button.id==='receipts')showExpenses();
  if(button.id==='back'||button.id==='dismiss'){
   if(journal)parent.postMessage({trendExit:button.id},'*');
@@ -675,11 +748,14 @@ window.addEventListener('message',e=>{
  if(e.data?.theme)document.documentElement.dataset.effective=e.data.theme;
  if(e.data?.journalTrend&&native&&window.parent!==window){
   journal=e.data.journalTrend;
-  state={...state,unit:journal.unit,category:journal.category,back:journal.back};
+  state={...state,unit:journal.unit,category:journal.category,back:journal.back,compare:journal.compare};
+  $('#back').hidden=journal.all;
   journal.records=journal.records.map(r=>({...r,date:new Date(r.date+'T00:00:00Z')}));
   showChart=journal.chart;
   $('#peaksButton').setAttribute('aria-pressed',showChart);
-  render();return
+  render();
+  if(journal.openPace)$('#paceOpen')?.click();
+  return
  }
  const p=e.data?.categoryDemo;
  if(p&&Object.hasOwn(catalog,p.category)&&['week','month','year'].includes(p.unit)&&[2,13].includes(p.day)&&Number.isInteger(p.back)&&p.back>=0&&p.back<=5&&(p.compare==null||Number.isInteger(p.compare)&&p.compare>p.back&&p.compare<=574)){state=p;render()}

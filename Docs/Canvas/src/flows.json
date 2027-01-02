@@ -9,10 +9,12 @@
  ["etchedMutedRingOnly","Etched · Muted","option"],["reliefMutedRingOnly","Relief · Muted","option"]]],
  ["Rings · full list","Compare Soft Etched and Relief with every category listed",[
  ["etchedSoftRing","Etched · Soft"],["reliefMutedRing","Relief · Muted","option"]]],
- ["Trends","Select a period and compare spending at the same point in time",[
- ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
+ ["Trends","Compare complete periods or open Pace to match elapsed dates",[
+ ["report","All spending · Monthly"],["weekReport","Weekly"],["yearReport","Yearly"],["paceSheet","Pace · matched dates"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Category trends","Tap the right period to change the comparison. Tap an item to check its price and quantity.",[
  ["category-peaks","Twin peaks"],["category-peaksOff","Chart hidden"],["category-peaksPicker","Compare with"],["category-peaksCustom","Same month last year"],["category-peaksWeek","Weekly"],["category-peaksYear","Yearly"]]],
+ ["Twin peaks · soft colors","Tap the mountain seal to hide or show the chart.",[
+ ["category-peaksBehind","03 · Behind totals","option"],["category-peaksLow","04 · Compact"]]],
  ["Category graph studies","Alternative charts for the same spending",[
  ["category-trace","Running totals","option"],["category-sunrise","Sunrise","option"],["category-stars","Star chart · drag a line","option"]]],
  ["Earlier Trends studies","Explore past spending or check unit prices",[

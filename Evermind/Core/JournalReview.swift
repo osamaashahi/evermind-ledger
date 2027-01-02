@@ -146,36 +146,39 @@ extension SpendingTrends {
     }
 
     var pace: [PacePoint] {
-        guard !comparesFullPeriods, selected.isPartial, !scope.isBill, delta != nil else { return [] }
+        guard scope == .all, selected.isPartial, let cutoff = paceCutoff,
+              current.purchases.contains(where: { $0.paidDay <= cutoff.current }),
+              previous.purchases.contains(where: { $0.paidDay <= cutoff.previous }) else { return [] }
         // A week has seven daily observations. A year has twelve monthly ones.
-        func keys(_ period: TrendPeriod) -> [String] {
+        func keys(_ period: TrendPeriod, through: String) -> [String] {
             if period.interval == .yearly {
-                let count = Int(period.end.dropFirst(5).prefix(2)) ?? 0
+                let count = Int(through.dropFirst(5).prefix(2)) ?? 0
                 return (0..<count).map { String(period.start.prefix(5)) + String(format: "%02d", $0 + 1) }
             }
             let limit = period.interval == .weekly ? 7 : 31
             return (0..<limit).compactMap { step in
-                guard let day = PurchaseDay.offset(period.start, by: step), day <= period.end else { return nil }
+                guard let day = PurchaseDay.offset(period.start, by: step), day <= through else { return nil }
                 return day
             }
         }
-        let dates = keys(current), prior = keys(previous)
+        let dates = keys(current, through: cutoff.current), prior = keys(previous, through: cutoff.previous)
         guard dates.count > 1, dates.count == prior.count else { return [] }
-        func running(_ period: TrendPeriod, _ keys: [String]) -> [Int64] {
+        func running(_ period: TrendPeriod, through: String, _ keys: [String]) -> [Int64] {
             let length = period.interval == .yearly ? 7 : 10
             var paid: [String: Int64] = [:]
-            for purchase in period.purchases {
+            for purchase in period.purchases where purchase.paidDay <= through {
                 paid[String(purchase.paidDay.prefix(length)), default: 0] += purchase.amountMinor
             }
             var total: Int64 = 0
             return keys.map { total += paid[$0, default: 0]; return total }
         }
-        let a = running(current, dates), b = running(previous, prior)
+        let a = running(current, through: cutoff.current, dates)
+        let b = running(previous, through: cutoff.previous, prior)
         return dates.indices.map { i in
             let date: String
             if current.interval == .yearly {
                 // The point includes the full month, up to the comparison cutoff.
-                date = i == dates.count - 1 ? current.end :
+                date = i == dates.count - 1 ? cutoff.current :
                     PurchaseDay.offset(dates[i + 1] + "-01", by: -1) ?? current.end
             } else {
                 date = dates[i]

@@ -23,7 +23,7 @@ struct TrendsView: View {
     }
 
     private enum Overlay: Int, Identifiable {
-        case filter, receipts, calculation, compare
+        case filter, receipts, calculation, compare, pace
         var id: Int { rawValue }
     }
 
@@ -34,7 +34,8 @@ struct TrendsView: View {
         let report = Result {
             try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope,
                                periodIndex: periodIndex, interval: interval,
-                               comparisonStart: scope.parent == .all ? comparisonStart : itemBaseline)
+                               comparisonStart: scope == .all || scope.parent == .all ? comparisonStart : itemBaseline,
+                               fullBaseline: scope == .all)
         }
         VStack(spacing: 0) {
             header
@@ -63,7 +64,9 @@ struct TrendsView: View {
                         overlay = nil
                     }
                 } else if case .success(let data) = report {
-                    if sheet == .compare {
+                    if sheet == .pace {
+                        paceSheet(data)
+                    } else if sheet == .compare {
                         TrendBaselinePicker(data: data, snapshot: snapshot) { start in
                             comparisonStart = start
                             overlay = nil
@@ -90,13 +93,13 @@ struct TrendsView: View {
                 .accessibilityLabel(parent == .all ? "Back to Trends" : "Back to \(parent.title)")
                 .accessibilityIdentifier("trendsBack")
             }
-            Text(verbatim: scope == .all ? "Trends" : scope.title)
+            Text(verbatim: scope.title)
                 .font(.journal(.title2)).lineLimit(2).minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             Button { overlay = .filter } label: {
                 HStack(spacing: 4) {
-                    Text(scope == .all ? "All spending" : "Filter")
+                    Text("Filter")
                     Image(systemName: "chevron.down").font(.caption2)
                 }
                 .font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
@@ -117,8 +120,11 @@ struct TrendsView: View {
 
     private func content(_ data: SpendingTrends) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            if case .category = scope {
-                CategoryTrendView(data: data, selectPeriod: { index in
+            if case .item = scope {
+                intervalPicker
+                itemReport(data)
+            } else {
+                TrendOverview(data: data, selectPeriod: { index in
                     select(index, in: data)
                 }, compare: {
                     overlay = .compare
@@ -128,9 +134,7 @@ struct TrendsView: View {
                 }) {
                     intervalPicker
                 }
-            } else {
-                intervalPicker
-                standardReport(data)
+                if scope == .all { allSpending(data) }
             }
             HStack {
                 Spacer(minLength: 0)
@@ -154,7 +158,7 @@ struct TrendsView: View {
         .padding(.horizontal, 20).padding(.bottom, 20)
     }
 
-    @ViewBuilder private func standardReport(_ data: SpendingTrends) -> some View {
+    @ViewBuilder private func itemReport(_ data: SpendingTrends) -> some View {
         periodPicker(data)
         if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
             priceHeading(data, category: category, name: name, rate: rate, unit: unit)
@@ -164,11 +168,6 @@ struct TrendsView: View {
         if !data.comparesFullPeriods, interval == .weekly, data.current.isPartial, let end = PurchaseDay.date(data.current.end) {
             Text("Both weeks through \(end.formatted(.dateTime.weekday(.wide)))")
                 .trendNote().padding(.bottom, 10)
-        }
-        if let purchase = data.reviewPurchase { review(purchase) }
-        if scope == .all {
-            let points = data.pace
-            if !points.isEmpty { TrendPace(points: points, data: data) }
         }
         Divider().overlay(Color.journalRule)
         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -188,9 +187,33 @@ struct TrendsView: View {
             Text("Partial comparison · \(data.current.pending + data.previous.pending) pending. Only confirmed payments count.")
                 .trendNote()
         }
-        if case .item = scope {
-            TrendComparison(data: data)
-        } else if data.changes.isEmpty {
+        TrendComparison(data: data)
+    }
+
+    @ViewBuilder private func allSpending(_ data: SpendingTrends) -> some View {
+        if let purchase = data.reviewPurchase { review(purchase) }
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text("What changed").font(.journal(.title3)).accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            Text(verbatim: code.code).font(.journalMeta(.caption)).foregroundStyle(Color.journalMuted)
+            if !data.pace.isEmpty {
+                Button { overlay = .pace } label: {
+                    HStack(spacing: 4) {
+                        Text("Pace")
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }
+                    .font(.subheadline).frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .foregroundStyle(Color.accentColor)
+                .accessibilityIdentifier("trendOpenPace")
+            }
+        }
+        .frame(minHeight: 48)
+        if data.current.pending + data.previous.pending > 0 {
+            Text("\(data.current.pending + data.previous.pending) pending. Only confirmed payments count.").trendNote()
+        }
+        Divider().overlay(Color.journalRule)
+        if data.changes.isEmpty {
             Text("No confirmed expenses in these periods. Select another period or currency.")
                 .trendNote()
         } else {
@@ -201,6 +224,22 @@ struct TrendsView: View {
                 }
             }
         }
+    }
+
+    private func paceSheet(_ data: SpendingTrends) -> some View {
+        let points = data.pace
+        return VStack(alignment: .leading, spacing: 12) {
+            DaybookSheetTitle(title: "Pace")
+            ScrollView {
+                if !points.isEmpty {
+                    TrendPace(points: points, data: data)
+                    Text("Both periods stop at the same point. Drag across the chart to compare running totals.")
+                        .trendNote()
+                }
+            }
+        }
+        .padding(.horizontal, 20).padding(.top, 13)
+        .presentationDetents([.medium, .large])
     }
 
     private func select(_ index: Int, in data: SpendingTrends) {
@@ -733,7 +772,7 @@ private struct TrendPace: View {
         VStack(spacing: 7) {
             Divider().overlay(Color.journalRule)
             HStack {
-                Text("Pace").font(.journal(.title3))
+                Text(verbatim: data.currency.code).font(.journalMeta(.caption))
                 Spacer()
                 if let date = PurchaseDay.date(sample.day) {
                     Text("Through \(date.formatted(.dateTime.month(.abbreviated).day()))")
@@ -751,10 +790,9 @@ private struct TrendPace: View {
                             index = Int((fraction * CGFloat(points.count - 1)).rounded())
                         })
             }.frame(height: 115)
-            HStack {
-                legend(data.current.interval == .weekly ? "This week" : data.current.shortLabel, sample.current, previous: false)
-                Spacer()
-                legend(data.previous.interval == .weekly ? "Last week" : data.previous.shortLabel, sample.previous, previous: true)
+            VStack(alignment: .leading, spacing: 8) {
+                legend(data.current.tableLabel(against: data.previous), sample.current, previous: false)
+                legend(data.previous.tableLabel(against: data.current), sample.previous, previous: true)
             }.font(.footnote).monospacedDigit()
         }
         .padding(.bottom, 14)

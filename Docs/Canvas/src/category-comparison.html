@@ -56,6 +56,14 @@ footer a{text-underline-offset:3px}
  article p{font-size:13px}
 }
 @media(max-width:370px){.jump button{font-size:11px}}
+body.peaks{--gap:clamp(20px,2vw,32px)}
+.peaks header{flex-wrap:wrap;gap:8px}
+.peaks .brand{gap:12px}
+.peaks h1{padding-left:12px}
+.peaks .actions{gap:6px}
+.peaks .actions button{padding-inline:10px}
+.peaks .hint{gap:6px;flex-wrap:wrap}
+@media(min-width:680px) and (max-width:940px){.peaks .jump{display:none}}
 </style>
 </head>
 <body>
@@ -66,23 +74,40 @@ footer a{text-underline-offset:3px}
 <nav aria-label="Scale"><button data-size="fit" aria-pressed="true">Fit</button><button data-size="actual" aria-pressed="false">1:1</button></nav>
 </div></header>
 <div class="hint"><span class="wide">Tap the right-hand period to compare with another. All four screens stay in sync.</span><span class="mobile">Tap the right-hand period to change it on all four screens.</span><strong class="wide" id="today">As of 2 January 2027</strong></div>
-<nav class="jump" aria-label="Choose a layout"><button aria-pressed="true">Peaks</button><button>Running totals</button><button>Sunrise</button><button>Star chart</button></nav>
-<main>
-<article><div class="label"><small>01</small><h2>Twin peaks</h2></div><p>The higher peak is orange.</p><div class="frame"></div></article>
-<article><div class="label"><small>02</small><h2>Running totals</h2></div><p>When did spending add up?</p><div class="frame"></div></article>
-<article><div class="label"><small>03</small><h2>Sunrise</h2></div><p>Each sun’s area shows the total.</p><div class="frame"></div></article>
-<article><div class="label"><small>04</small><h2>Star chart</h2></div><p>Drag along either line to explore.</p><div class="frame"></div></article>
-</main>
+<nav class="jump" aria-label="Choose a layout"></nav>
+<main></main>
+
 <footer><span>Fictional expenses · PKR · 2027</span><a href="canvas.html">Flow canvas</a></footer>
 <script id="template" type="application/json">__SOURCE__</script>
 <script>
-const root=document.documentElement;
+const root=document.documentElement,peaks='__STUDY__'==='peaks';
+const views=peaks?[
+ ['peaksBehind','03','Behind totals','The peaks sit behind the amounts.'],
+ ['peaksLow','04','Compact','A short ridge sits below the amounts.']
+]:[
+ ['peaks','01','Twin peaks','The higher peak is orange.'],
+ ['trace','02','Running totals','When did spending add up?'],
+ ['sunrise','03','Sunrise','Each sun’s area shows the total.'],
+ ['stars','04','Star chart','Drag along either line to explore.']
+];
+if(peaks){
+ document.body.classList.add('peaks');
+ document.title='Sumrise · Twin peaks';
+ document.querySelector('h1').textContent='Twin peaks';
+ document.querySelector('.hint .wide').textContent='Tap either mountain seal to hide or show its chart.';
+ document.querySelector('.hint .mobile').textContent='Tap the mountain seal to hide or show the chart.';
+}
+for(const [,number,title,description] of views){
+ document.querySelector('.jump').insertAdjacentHTML('beforeend','<button aria-pressed="'+(number===views[0][1])+'">'+title+'</button>');
+ document.querySelector('main').insertAdjacentHTML('beforeend','<article><div class="label"><small>'+number+'</small><h2>'+title+'</h2></div><p>'+description+'</p><div class="frame"></div></article>');
+}
 let theme='paper',actual=false,state={unit:'month',category:'Groceries',day:2,back:0};
 function layout(){
  const style=getComputedStyle(document.querySelector('main')),gap=parseFloat(style.columnGap),usable=root.clientWidth-2*parseFloat(style.paddingLeft);
- const width=actual?390:Math.floor(Math.min(390,usable,innerWidth>=941?Math.min((usable-3*gap)/4,Math.max(262,(innerHeight-212)*390/844)):390));
+ const gaps=(views.length-1)*gap,fitAll=innerWidth>=(peaks?680:941);
+ const width=actual?390:Math.floor(Math.min(390,usable,fitAll?Math.min((usable-gaps)/views.length,Math.max(peaks?308:262,(innerHeight-212)*390/844)):390));
  root.style.setProperty('--w',width+'px');root.style.setProperty('--h',width*844/390+'px');
- root.style.setProperty('--zoom',width/390);root.style.setProperty('--row',(width*4+3*gap)+'px')
+ root.style.setProperty('--zoom',width/390);root.style.setProperty('--row',(width*views.length+gaps)+'px')
 }
 layout();addEventListener('resize',layout);
 const source=JSON.parse(document.querySelector('#template').textContent);
@@ -92,7 +117,7 @@ for(const [i,node] of [...document.querySelectorAll('.frame')].entries()){
  const f=document.createElement('iframe');
  f.title=node.closest('article').querySelector('h2').textContent;
  f.onload=()=>send(f);
- f.srcdoc=source.replace('__VIEW__',['peaks','trace','sunrise','stars'][i]).replace('__THEME__',theme);
+ f.srcdoc=source.replace('__VIEW__',views[i][0]).replace('__THEME__',theme);
  node.append(f);frames.push(f)
 }
 addEventListener('message',e=>{

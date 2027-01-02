@@ -1,0 +1,61 @@
+/* Pigments from Soft Etched, retaining the high / low ordering. */
+.peakStudy{--sage:#687c6f;--clay:#956f62;--tint:#dcd9c7;--toggleInk:#384d42}
+:root[data-effective=ink] .peakStudy{--sage:#96aa99;--clay:#af9182;--tint:#2c3931;--toggleInk:#d2d9d5}
+.peakStudy .peakWrap{pointer-events:none}
+.peakStudy .peakWrap svg{transition:transform .28s ease,opacity .2s ease;transform-origin:50% 95%}
+.peakStudy .peakWrap.off svg{transform:scaleY(.75);opacity:0}
+.peakStudy #peaksButton{color:var(--toggleInk);flex:none;gap:0}
+.peakStudy #peaksButton svg{width:27px;height:23px;padding:0;border:0;background:none;fill:none;stroke:currentColor;stroke-width:1.35;border-radius:0;color:inherit}
+.peakStudy #peaksButton .hatch{stroke-width:.85}
+.peakStudy #peaksButton .sunMark{stroke:var(--clay);fill:var(--clay)}
+.peakStudy #peaksButton[aria-pressed=false]{color:var(--muted)}
+.peakStudy #peaksButton[aria-pressed=false] .hatch,.peakStudy #peaksButton[aria-pressed=false] .sunMark{opacity:0}
+.peakStudy #peaksButton .hatch,.peakStudy #peaksButton .sunMark{transition:opacity .2s ease}
+.emblem{position:relative;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;width:35px;height:35px;transition:background .18s,border-color .18s}
+[aria-pressed=true] .emblem{background:var(--tint);border-color:color-mix(in srgb,var(--sage) 52%,var(--bg))}
+.peakStudy #peaksButton .emblem svg{width:24px;height:21px}
+.peakStudy #peaksButton:hover .emblem{border-color:var(--sage)}
+.peakStudy .rail{flex:1;max-width:266px;min-width:0}
+.peakStudy .controls{gap:12px}
+@media(max-width:366px){.peakStudy .controls{gap:6px}.peakStudy .rail button{font-size:12px}}
+.peakStudy[data-peaks=peaksLow] .plot.peaks svg{height:70px}
+.peakStudy[data-peaks=peaksLow] .plot.peaks{margin-top:5px}
+.peakStudy[data-peaks=peaksLow] .title{margin-top:10px}
+.peakStudy[data-peaks=peaksLow] .noPeak+.peakWrap+.title{margin-top:16px}
+.peakStudy[data-peaks=peaksBehind] .landscape{position:relative;isolation:isolate;margin-top:10px;border-bottom:1px solid var(--rule)}
+.peakStudy .landscape .split{position:relative;z-index:1;margin:0;padding:0 0 31px;border:0;transition:padding-bottom .24s}
+.peakStudy .landscape .split.noPeak{padding-bottom:18px}
+.peakStudy .landscape .split button{position:relative;text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),0 0 12px var(--bg)}
+.peakStudy .landscape .split .caption{color:var(--body);position:relative;isolation:isolate;width:fit-content}
+.peakStudy .landscape .split .caption:before{content:"";position:absolute;inset:-3px -6px;z-index:-1;background:var(--bg);opacity:.58;filter:blur(5px)}
+.peakStudy .landscape .split .value{color:var(--ink)}
+.peakStudy .landscape .split button+button{border-color:color-mix(in srgb,var(--rule) 70%,transparent)}
+.peakStudy .landscape .peakWrap{position:absolute;inset:0;display:block;opacity:.63;z-index:0}
+.peakStudy .landscape .peakWrap.off{opacity:0}
+.peakStudy .landscape .plot.peaks{margin-top:0}
+.peakStudy .landscape .plot.peaks svg{height:91%;position:absolute;bottom:-3px;left:calc(0px - var(--gutter));width:calc(100% + 2 * var(--gutter))}
+.peakStudy .landscape .peakWrap>div{overflow:visible}
+.peakStudy .landscape .plot.peaks>svg>path{display:none}
+.peakStudy .landscape .plot.peaks>svg>g>g{opacity:.76}
+.native #back[hidden]{display:none}
+.overviewTitle h2{margin-right:auto}
+#paceOpen{min-height:44px;color:var(--accent);gap:4px;margin-left:8px}
+#paceOpen svg{width:12px}
+.line.overview{min-height:53px;gap:9px;font-size:16px}
+.overview .plate{width:27px;height:27px;stroke-width:1.7;color:var(--body)}
+div.overview{margin:10px 0 14px;border-bottom:1px solid var(--rule)}
+div.overview span{flex:1}
+.overview .caption{font-size:12px;display:block;margin-top:3px}
+.overview .leader{margin-top:18px;align-self:flex-start}
+.overview .num{font:600 19px Book;align-self:flex-start;margin-top:6px}
+.overview .higher{color:var(--accent)}
+.overview + #receipts{border-top:1px solid var(--rule)}
+.paceGraph{position:relative;margin:14px 0;cursor:ew-resize}
+.paceGraph svg{width:100%;height:115px;stroke-width:1.7}
+.paceGraph circle:first-of-type{fill:var(--ink)}
+.paceGraph input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:inherit}
+.paceGraph:has(:focus-visible){outline:1px solid var(--accent)}
+.paceKey{display:flex;align-items:center;font-size:13px;gap:6px;margin:8px 0}
+.paceKey:before{content:"";width:19px;border-top:2px solid}
+.paceKey.previous:before{border-top:2px dashed var(--accent)}
+.paceKey b{margin-left:auto}

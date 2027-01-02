@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The two totals, peaks, and item columns always read selected period first.
-struct CategoryTrendView<Intervals: View>: View {
+struct TrendOverview<Intervals: View>: View {
     let data: SpendingTrends
     let selectPeriod: (Int) -> Void
     let compare: () -> Void
@@ -25,13 +25,13 @@ struct CategoryTrendView<Intervals: View>: View {
             summary.padding(.top, 15)
             if showsPeaks {
                 TwinPeaks(left: data.current.paid, right: data.previous.paid)
-                    .frame(height: 109)
-                    .padding(.horizontal, -20).padding(.top, 10)
+                    .frame(height: 70)
+                    .padding(.horizontal, -20).padding(.top, 5)
                     .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .bottom)))
             } else {
                 Divider().overlay(Color.journalRule).padding(.top, 18)
             }
-            ledger
+            if data.scope != .all { ledger }
         }
         .buttonStyle(.plain)
     }
@@ -40,12 +40,7 @@ struct CategoryTrendView<Intervals: View>: View {
         Button {
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.23)) { showsPeaks.toggle() }
         } label: {
-            Image(systemName: showsPeaks ? "mountain.2.fill" : "mountain.2")
-                .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(showsPeaks ? Color.daybookInk : Color.journalMuted)
-                .frame(width: 34, height: 34)
-                .background(showsPeaks ? Color.chartBackground : Color.clear, in: Circle())
-                .overlay(Circle().stroke(Color.chartOutline, lineWidth: 1))
+            MountainSeal(active: showsPeaks)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .padding(.trailing, -5)
@@ -124,7 +119,7 @@ struct CategoryTrendView<Intervals: View>: View {
                 Text(verbatim: data.currency.code).font(.journalMeta(.caption))
                     .foregroundStyle(Color.journalMuted)
             }
-            .padding(.top, 16).padding(.bottom, 12)
+            .padding(.top, showsPeaks ? 10 : 16).padding(.bottom, 12)
             if data.current.pending + data.previous.pending > 0 {
                 Text("\(data.current.pending + data.previous.pending) pending. Only confirmed payments count.")
                     .font(.footnote).foregroundStyle(Color.journalBody).padding(.bottom, 10)
@@ -239,9 +234,9 @@ struct TrendBaselinePicker: View {
     }
     private var earliest: Int {
         let first = snapshot.purchases.lazy
-            .filter { $0.currency == data.currency && $0.category == data.scope.category }
+            .filter { $0.currency == data.currency && (data.scope == .all || $0.category == data.scope.category) }
             .compactMap { Int($0.paidDay.prefix(4)) }.min()
-        return max(1, min(first ?? latest, latest - 1))
+        return max(1, min(first ?? latest, latest - 1, Int(data.previous.shortYear) ?? latest))
     }
 
     var body: some View {
@@ -333,6 +328,48 @@ struct TrendBaselinePicker: View {
     }
 }
 
+private struct MountainSeal: View {
+    let active: Bool
+
+    var body: some View {
+        Canvas { context, _ in
+            let ink: Color = active ? .peakSealInk : .journalMuted
+            func lines(_ strokes: [[CGPoint]], width: CGFloat) {
+                var path = Path()
+                for stroke in strokes {
+                    guard let first = stroke.first else { continue }
+                    path.move(to: first)
+                    for point in stroke.dropFirst() { path.addLine(to: point) }
+                }
+                context.stroke(path, with: .color(ink),
+                               style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+            }
+            lines([
+                [CGPoint(x: 1.6, y: 18.5), CGPoint(x: 26.4, y: 18.5)],
+                [CGPoint(x: 2.6, y: 18), CGPoint(x: 6, y: 13), CGPoint(x: 9.4, y: 8.9), CGPoint(x: 13.8, y: 14.4)],
+                [CGPoint(x: 11, y: 18), CGPoint(x: 16.4, y: 9.9), CGPoint(x: 18.8, y: 5.5),
+                 CGPoint(x: 22.8, y: 12.6), CGPoint(x: 25.8, y: 18)]
+            ], width: 1.35)
+            if active {
+                lines([
+                    [CGPoint(x: 9.5, y: 9.5), CGPoint(x: 7.7, y: 15), CGPoint(x: 5.7, y: 18)],
+                    [CGPoint(x: 10.2, y: 11.3), CGPoint(x: 11.1, y: 14.7)],
+                    [CGPoint(x: 18.9, y: 6.2), CGPoint(x: 17.9, y: 11.6), CGPoint(x: 14.4, y: 17.8)],
+                    [CGPoint(x: 19, y: 9.2), CGPoint(x: 20.6, y: 14.2), CGPoint(x: 22.6, y: 18)],
+                    [CGPoint(x: 18.4, y: 13.1), CGPoint(x: 17.3, y: 17.7)]
+                ], width: 0.85)
+                context.fill(Path(ellipseIn: CGRect(x: 9.65, y: 2.55, width: 3.7, height: 3.7)), with: .color(.chartClay))
+            }
+        }
+        .frame(width: 28, height: 22)
+        .scaleEffect(24.0 / 28.0)
+        .frame(width: 35, height: 35)
+        .background(active ? Color.peakSealFill : Color.clear, in: Circle())
+        .overlay(Circle().stroke(active ? Color.chartSage.opacity(0.52) : Color.journalRule, lineWidth: 1))
+        .accessibilityHidden(true)
+    }
+}
+
 /// Shared scale with no artificial minimum. Empty periods keep their dash
 /// and never get a green peak implying that money was saved.
 private struct TwinPeaks: View {
@@ -342,7 +379,7 @@ private struct TwinPeaks: View {
 
     var body: some View {
         Canvas { context, size in
-            let base = size.height - 6
+            let base = size.height - 4
             let top = CGFloat(max(1, left ?? 0, right ?? 0))
             var line = Path()
             line.move(to: CGPoint(x: 20, y: base))
@@ -354,14 +391,14 @@ private struct TwinPeaks: View {
                 let other = index == 0 ? right : left
                 let color: Color
                 if let other, other != value {
-                    color = value > other ? .accentColor : .trendGreen
+                    color = value > other ? .chartClay : .chartSage
                 } else {
                     color = .journalMuted
                 }
                 let first = (index == 0) != (direction == .rightToLeft)
                 let center = size.width * (first ? 0.265 : 0.735)
                 draw(in: context, center: center, base: base, halfWidth: size.width * 0.30,
-                     height: (base - 15) * CGFloat(value) / top, color: color, seed: index + 1)
+                     height: (base - 9) * CGFloat(value) / top, color: color, seed: index + 1)
             }
         }
         .accessibilityHidden(true)

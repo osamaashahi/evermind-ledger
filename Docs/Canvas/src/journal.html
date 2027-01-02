@@ -2745,17 +2745,25 @@ function matching(m,limit){
 const paidTotal=items=>items.reduce((n,t)=>n+(t.value??0),0);
 const amountOrDash=n=>n?fmt(n):'—';
 const signed=n=>n===0?'No change':(n>0?'+':'−')+fmt(Math.abs(n));
-let trendInterval='monthly',showPeaks=true;
-function categoryReport(){
+let trendInterval='monthly',showPeaks=true,trendCompare=null,openPace=opt.get('frame')==='paceSheet';
+function scopePicker(){
+  const opts=[...new Set(series.slice(1).flatMap(k=>allFor(k).map(t=>t.cat)))].sort();
+  modal('Trends','<div class="rows">'+['',...opts].map(cat=>'<button class="row" data-filter="'+cat+'">'+(cat?cap(cat):'All spending')+(filter===cat?icon('m4 12 5 5 10-11'):'')+'</button>').join('')+'</div>');
+  for(const el of dlg.querySelectorAll('[data-filter]'))el.onclick=()=>{dlg.close();filter=el.dataset.filter;item='';compare()}
+ }
+function trendOverview(){
  const frame=document.createElement('iframe');
- frame.title='Category trends';
+ frame.title=filter?'Category trends':'All spending';
  frame.style='width:100%;height:100%;border:0';
  const records=Object.entries(db).flatMap(([date,items])=>items.flatMap(([name,amount,details])=>{
-  if(classify(name)!==filter||!amount)return [];
+  if((filter&&classify(name)!==filter)||!amount)return [];
   const quantity=details?.match(/^([0-9.]+) ([^ ·]+)/);
-  return [{date,name:esc(name),amount,qty:quantity?+quantity[1]:0,unit:quantity?.[2]}]
+  return [{date,name:esc(name),category:classify(name),amount,qty:quantity?+quantity[1]:0,unit:quantity?.[2]}]
  }));
- const data={records,today,category:cap(filter),unit:trendInterval.slice(0,-2),back:5-shown,chart:showPeaks};
+ const data={records,today,category:filter?cap(filter):'All spending',all:!filter,
+  icons:filter?{}:Object.fromEntries(Object.keys(plates).map(key=>[key,stampFor(key)])),
+  unit:trendInterval.slice(0,-2),back:5-shown,chart:showPeaks,compare:trendCompare,openPace};
+ openPace=false;
  frame.onload=()=>frame.contentWindow.postMessage({journalTrend:data,theme:document.documentElement.dataset.effective},'*');
  frame.srcdoc=parent.documentFor(['category-peaks']);
  report.replaceChildren(frame)
@@ -2766,15 +2774,16 @@ addEventListener('message',e=>{
  if(e.source===parent&&e.data?.theme){frame.contentWindow.postMessage({theme:e.data.theme},'*');return}
  if(e.source!==frame.contentWindow||!e.data)return;
  if(e.data.chartVisible!==undefined)showPeaks=e.data.chartVisible;
- if(e.data.journalInterval){trendInterval=e.data.journalInterval+'ly';shown=5-e.data.back}
+ if(e.data.journalInterval){trendInterval=e.data.journalInterval+'ly';shown=5-e.data.back;trendCompare=e.data.compare}
+ if(e.data.drill&&Object.hasOwn(plates,e.data.drill)){filter=e.data.drill;compare()}
  if(e.data.trendExit){
   if(e.data.trendExit==='dismiss'){parent.postMessage({trendExit:'dismiss'},'*');return}
-  filter='';compare();
-  if(e.data.trendExit==='filter')$('#scope').click()
+  if(e.data.trendExit==='filter'){scopePicker();return}
+  filter='';compare()
  }
 });
 function compare(){
- if(filter&&!item&&typeof parent.documentFor==='function'){categoryReport();return}
+ if(!item&&typeof parent.documentFor==='function'){trendOverview();return}
  const weekly=trendInterval==='weekly',yearly=trendInterval==='yearly';
  const isPartial=shown===5;
  const periods=weekly?range(7,i=>offset(monday(today),(i-6)*7)):yearly?range(7,i=>String(+today.slice(0,4)-6+i)):series;
@@ -2877,11 +2886,7 @@ function compare(){
  $('.period-choice select').onchange=e=>{shown=+e.target.value;compare()};
 
  $('#open-rows').onclick=receipts;
- $('#scope').onclick=()=>{
-  const opts=[...new Set(series.slice(1).flatMap(k=>allFor(k).map(t=>t.cat)))].sort();
-  modal('Trends','<div class="rows">'+['',...opts].map(cat=>'<button class="row" data-filter="'+cat+'">'+(cat?cap(cat):'All spending')+(filter===cat?icon('m4 12 5 5 10-11'):'')+'</button>').join('')+'</div>');
-  for(const el of dlg.querySelectorAll('[data-filter]'))el.onclick=()=>{dlg.close();filter=el.dataset.filter;item='';compare()}
- };
+ $('#scope').onclick=scopePicker;
  if(filter)$('#widen').onclick=()=>{if(item)item='';else filter='';compare()};
 
  for(const btn of report.querySelectorAll('[data-change]'))btn.onclick=()=>{
@@ -2898,7 +2903,7 @@ if(ledgerOnly){
   const v=e.data;
   if(v.explore!==undefined){
    if(dlg.open)dlg.close();
-   filter=v.explore;item='';
+   filter=v.explore;item='';trendCompare=null;
    trendInterval='monthly';const i=series.slice(1).indexOf(v.month);
    if(i>=0)shown=i;
    else shown=5;

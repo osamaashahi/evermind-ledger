@@ -157,7 +157,19 @@ final class PurchaseFlowTests: XCTestCase {
         openMenuItem("trends", label: "Trends")
         let utilities = app.buttons["trendCategory-utilities"]
         XCTAssertTrue(utilities.waitForExistence(timeout: 25))
+        let peaks = app.buttons["trendPeaksToggle"]
+        XCTAssertTrue(peaks.waitForExistence(timeout: 10))
+        if !peaks.isSelected { tap(peaks) }
         capture("Monthly spending")
+        tap(peaks)
+        XCTAssertFalse(peaks.isSelected)
+        let comparison = app.buttons["trendCompare"]
+        let lastMonth = comparison.label
+        tap(comparison)
+        tap(app.buttons["trendCompareLastYear"])
+        XCTAssertTrue(comparison.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(comparison.label, lastMonth)
+        capture("All spending with comparison")
         for period in ["Weekly", "Yearly", "Monthly"] {
             let button = app.buttons["trendInterval-\(period)"]
             tap(button)
@@ -169,9 +181,9 @@ final class PurchaseFlowTests: XCTestCase {
         let electricity = app.buttons["trendItem-Electricity"]
         XCTAssertTrue(electricity.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["trendInterval-Monthly"].isSelected)
-        let peaks = app.buttons["trendPeaksToggle"]
         XCTAssertTrue(peaks.waitForExistence(timeout: 10))
-        if !peaks.isSelected { tap(peaks) }
+        XCTAssertFalse(peaks.isSelected)
+        tap(peaks)
         capture("Utility items")
         tap(peaks)
         XCTAssertFalse(peaks.isSelected)

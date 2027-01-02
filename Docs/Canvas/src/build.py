@@ -9,6 +9,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true", help="Fail when the tracked canvas needs review or rebuilding")
 parser.add_argument('--ring-gallery', type=Path, help='Also export the interactive ring comparison')
 parser.add_argument('--etched-sizes', action='store_true', help='Compare smaller Etched rings in the gallery')
+parser.add_argument('--peaks-gallery', type=Path, help='Export Twin peaks color, layout and control studies')
 parser.add_argument('--category-gallery', type=Path, help='Export the category Trends comparison')
 args = parser.parse_args()
 
@@ -83,17 +84,22 @@ if(frame==='periodExpenses')$('#total').click();
 if(frame==='menu')$('#menu').click();
 if(frame==='weekReport'||frame==='yearReport'){trendInterval=frame==='weekReport'?'weekly':'yearly';compare()}
 if(frame==='closed'){shown=4;compare()}
-if(frame==='scope')$('#scope').click();
+if(frame==='scope')scopePicker();
 if(frame==='weeklyGroceries'){trendInterval='weekly';filter='groceries';compare()}
 if(['groceries','item','purchases'].includes(frame)){filter='groceries';if(frame!=='groceries')item='Milk';compare();if(frame==='purchases')$('#open-rows').click()}
 if(frame==='ask'){ask();$('#term').value='Milk';}
 </script>""")
 concepts=read('concepts.html').replace('_BASE_','__FONTS__'+base).replace('_ICONS_',icons).replace('_DATA_',trendjs[trendjs.index('const stock='):trendjs.index('const mast=')])
-category=read('category-trends.html').replace('/*BASE*/','__FONTS__'+base)
-if args.category_gallery:
+category=(read('category-trends.html').replace('/*BASE*/','__FONTS__'+base)
+          .replace('/*PEAK_STYLES*/',read('peak-studies.css'))
+          .replace('/*PEAK_CONTROLS*/',read('peak-studies.js')))
+for destination,study in [(args.category_gallery,'category'),(args.peaks_gallery,'peaks')]:
+    if not destination:
+        continue
     gallery=(read('category-comparison.html').replace('/*FONTS*/',fonts)
+             .replace('__STUDY__',study)
              .replace('__SOURCE__',script(category.replace('__FONTS__',fonts))))
-    args.category_gallery.write_text(gallery+'\n<!--'+licenses+'-->')
+    destination.write_text(gallery+'\n<!--'+licenses+'-->')
 assets=dict(category=category,fonts=fonts,art=art,journal=journal,ref=ref,trends=trends,concepts=concepts)
 manifest=json.loads(read('flows.json'))
 if args.ring_gallery:
