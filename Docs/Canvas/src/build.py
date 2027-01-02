@@ -33,8 +33,7 @@ trends=trends.replace('new URLSearchParams(location.search)',"new URLSearchParam
 main{display:block;max-width:none;margin:0;padding:0}
 main section.visible{display:block!important}
 article{height:100dvh;border-radius:0;box-shadow:none}
-</style>""").replace('</script>',"""if(params.has('omit'))$('#omit').click();
-if(params.has('change'))$('#review .story').click();
+</style>""").replace('</script>',"""if(params.has('change'))$('#review .story').click();
 if(params.has('rice')){product='Rice';price()}
 if(params.has('receipts'))$('#receipts').click();
 </script>""")
@@ -67,9 +66,9 @@ if(frame==='swipe'||frame==='armed'){
 }
 if(frame==='dial'||frame==='dialHold')sundialPicker.open();
 if(frame==='dialHold')sundialPicker.preview(2);
+if(frame==='crossWeek'){selected='2026-01-01';lastVisible=monday(selected);render(false)}
 if(frame==='periodExpenses')$('#total').click();
 if(frame==='menu')$('#menu').click();
-if(frame==='excluded'){omitted=true;compare()}
 if(frame==='closed'){shown=4;compare()}
 if(frame==='scope')$('#scope').click();
 if(['groceries','item','purchases'].includes(frame)){filter='groceries';if(frame!=='groceries')item='Milk';compare();if(frame==='purchases')$('#open-rows').click()}

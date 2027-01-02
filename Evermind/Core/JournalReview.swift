@@ -37,8 +37,7 @@ struct JournalCategory: Identifiable {
 }
 
 extension SpendingTrends {
-    /// Offer the experiment only for a substantial, unmatched payment. This is
-    /// a suggestion, not a classification of the purchase as non-recurring.
+    /// Highlight a substantial unmatched payment while keeping it in the totals.
     var reviewPurchase: Purchase? {
         guard scope == .all, current.pending == 0, previous.pending == 0,
               let delta, delta > 0, current.purchases.count > 1 else { return nil }

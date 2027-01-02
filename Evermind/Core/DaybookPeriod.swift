@@ -52,6 +52,7 @@ enum DaybookPeriod: String, CaseIterable {
     }
 
     struct Window {
+        let period: DaybookPeriod
         let first: String
         let last: String
         let leading: Int
@@ -63,7 +64,7 @@ enum DaybookPeriod: String, CaseIterable {
             var filter = SpendingFilter(journalDay: first, today: today)
             if first != last {
                 filter.period = .range
-                filter.last = min(last, today)
+                filter.last = period == .weekly ? last : min(last, today)
             }
             return Daybook.Scope(filter: filter)
         }
@@ -73,7 +74,7 @@ enum DaybookPeriod: String, CaseIterable {
         let calendar = Self.calendar(firstWeekday)
         guard self != .daily, let anchor = PurchaseDay.date(selected, zone: .gmt),
               let range = calendar.dateInterval(of: component, for: anchor) else {
-            return Window(first: selected, last: selected, leading: 0, keys: [selected],
+            return Window(period: self, first: selected, last: selected, leading: 0, keys: [selected],
                           summary: index.day(selected), sections: [])
         }
         let first = PurchaseDay.key(range.start, zone: .gmt)
@@ -92,7 +93,7 @@ enum DaybookPeriod: String, CaseIterable {
         } else {
             sections = days
         }
-        return Window(first: first, last: last, leading: leading, keys: keys,
+        return Window(period: self, first: first, last: last, leading: leading, keys: keys,
                       summary: Daybook.Day(id: selected, entries: entries), sections: sections)
     }
 }

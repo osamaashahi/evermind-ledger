@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A read-only view over the same journal snapshot as the day list. The
-/// optional comparison excludes one payment locally without editing the ledger.
+/// A read-only comparison of all confirmed payments in the selected scope.
 struct TrendsView: View {
     let snapshot: LedgerSnapshot
     let currency: LedgerCurrency
@@ -12,7 +11,6 @@ struct TrendsView: View {
     @State private var month = 5
     @State private var overlay: Overlay?
     @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 42
-    @State private var setAside: UUID?
 
     init(snapshot: LedgerSnapshot, currency: LedgerCurrency, initialScope: TrendScope = .all, initialMonth: Int = 5) {
         self.snapshot = snapshot
@@ -33,28 +31,17 @@ struct TrendsView: View {
         let report = Result {
             try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope, month: month)
         }
-        let candidate = (try? report.get())?.reviewPurchase
-        let adjusted = Result {
-            if let candidate, candidate.id == setAside {
-                return try SpendingTrends(snapshot: snapshot, today: today, currency: code,
-                                          scope: scope, month: month, excluding: candidate.id)
-            }
-            return try report.get()
-        }
         VStack(spacing: 0) {
             header
             ScrollView {
-                switch adjusted {
+                switch report {
                 case .success(let data):
-                    content(data, candidate: candidate)
+                    content(data)
                 case .failure(let error):
                     Text(error.localizedDescription).padding(20)
                 }
             }
             .id(scope)
-            .onChange(of: scope) { setAside = nil }
-            .onChange(of: month) { setAside = nil }
-            .onChange(of: code) { setAside = nil }
         }
         .frame(maxWidth: 620)
         .frame(maxWidth: .infinity)
@@ -69,7 +56,7 @@ struct TrendsView: View {
                         scope = target
                         overlay = nil
                     }
-                } else if case .success(let data) = adjusted {
+                } else if case .success(let data) = report {
                     TrendDetails(data: data, calculating: sheet == .calculation)
                 }
             }
@@ -115,7 +102,7 @@ struct TrendsView: View {
         .padding(.leading, 20).padding(.trailing, 10).padding(.top, 12).padding(.bottom, 3)
     }
 
-    private func content(_ data: SpendingTrends, candidate: Purchase?) -> some View {
+    private func content(_ data: SpendingTrends) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             monthPicker(data)
             if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
@@ -123,7 +110,7 @@ struct TrendsView: View {
             } else {
                 hero(data)
             }
-            if let candidate { review(data, purchase: candidate) }
+            if let purchase = data.reviewPurchase { review(purchase) }
             if scope == .all {
                 let points = data.pace
                 if !points.isEmpty { TrendPace(points: points, data: data) }
@@ -259,13 +246,9 @@ struct TrendsView: View {
         .accessibilityIdentifier("trendsTotal")
     }
 
-    private func review(_ data: SpendingTrends, purchase: Purchase) -> some View {
-        let excluded = setAside == purchase.id
-        let remaining = (data.delta ?? 0) - (excluded ? 0 : purchase.amountMinor)
-        let comparison = remaining == 0 ? "the same" :
-            "\(code.journalAmount(abs(remaining))) \(code.code) \(remaining > 0 ? "higher" : "lower")"
-        return VStack(alignment: .leading, spacing: 0) {
-            Text(excluded ? "One payment set aside" : "One payment stands out")
+    private func review(_ purchase: Purchase) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("One payment stands out")
                 .font(.journal(.title3)).padding(.vertical, 12)
             Divider().overlay(Color.journalRule)
             HStack(spacing: 10) {
@@ -279,13 +262,6 @@ struct TrendsView: View {
                 Text(verbatim: code.journalAmount(purchase.amountMinor)).font(.journal(.headline)).monospacedDigit()
             }.padding(.vertical, 10)
             Divider().overlay(Color.journalRule)
-            Toggle("Set aside for comparison", isOn: Binding(get: { excluded }, set: { setAside = $0 ? purchase.id : nil }))
-                .font(.subheadline).frame(minHeight: 48)
-                .accessibilityIdentifier("setAsidePurchase")
-            Text(verbatim: excluded ? "Your journal still includes this purchase." :
-                 "Without it, spending would be \(comparison) compared with \(data.previous.caption).")
-                .font(.journalItalic(.subheadline)).foregroundStyle(Color.journalBody)
-                .fixedSize(horizontal: false, vertical: true)
         }.padding(.bottom, 15)
     }
 

@@ -56,7 +56,8 @@ final class DaybookPeriodTests: XCTestCase {
         XCTAssertEqual(try yesterday.filter.query(), SpendingQuery(items: .all, from: "2027-01-01", until: today))
         for (period, first, until) in [
             (scope(.daily, today), today, "2027-01-03"),
-            (scope(.weekly, today), "2026-12-28", "2027-01-03"),
+            (scope(.weekly, today), "2026-12-28", "2027-01-04"),
+            (scope(.weekly, "2026-12-30", start: 1), "2026-12-27", "2027-01-03"),
             (scope(.weekly, today, start: 1), "2026-12-27", "2027-01-03"),
             (scope(.weekly, "2026-12-18"), "2026-12-14", "2026-12-21"),
             (scope(.monthly, "2024-02-19"), "2024-02-01", "2024-03-01"),

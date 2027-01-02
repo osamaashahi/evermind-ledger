@@ -24,7 +24,7 @@ final class JournalReviewTests: XCTestCase {
         XCTAssertNil(JournalCategory.groups(in: overflow))
     }
 
-    func testOmittingOnePaymentReconcilesTotalsCategoriesAndPaceWithoutEditingLedger() throws {
+    func testHighlightedPaymentRemainsInTotalsCategoriesReceiptsAndPace() throws {
         let repair = paid("Repair", 6800, "2026-12-12", category: .household)
         let snapshot = LedgerSnapshot(currency: pkr, purchases: [
             paid("Bread", 33150, "2026-11-02"), paid("Bread", 25000, "2026-11-20"),
@@ -38,11 +38,10 @@ final class JournalReviewTests: XCTestCase {
         XCTAssertEqual(original.pace[10].current, 0)
         XCTAssertEqual(original.pace[11].current, 6800)
         XCTAssertEqual(original.pace.last?.previous, 33150)
-        let reduced = try SpendingTrends(snapshot: snapshot, today: date, currency: pkr, excluding: repair.id)
-        XCTAssertEqual(reduced.delta, -430)
-        XCTAssertEqual(reduced.pace.last?.current, 32720)
-        XCTAssertEqual(reduced.changes.count, 1)
-        XCTAssertEqual(reduced.current.purchases.count, 1)
+        XCTAssertEqual(original.pace.last?.current, 39520)
+        XCTAssertEqual(original.changes.count, 2)
+        XCTAssertEqual(original.changes.first { $0.scope == .category(.household) }?.current.paid, 6800)
+        XCTAssertTrue(original.current.purchases.contains { $0.id == repair.id })
         XCTAssertEqual(snapshot.purchases.count, 5)
         XCTAssertEqual(original.selected.paid, 39520)
         XCTAssertTrue(try SpendingTrends(snapshot: snapshot, today: date, currency: pkr, month: 4).pace.isEmpty)

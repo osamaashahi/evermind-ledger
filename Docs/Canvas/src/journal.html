@@ -425,7 +425,6 @@ dialog::backdrop{background:#1018106b}
 #timeline .week .ridge-axis button span{white-space:nowrap;line-height:1.2;bottom:5px}
 #timeline .week .ridge-axis button b{font-size:19px;letter-spacing:-.3px;font-weight:400}
 #timeline .week .ridge-axis button[data-marked] b{font-weight:600}
-#timeline .week .ridge-axis .split{font:16px/1.07 Book;text-transform:none;text-align:center;color:inherit}
 #timeline .week .ridge-axis button:not(:disabled):hover{background:color-mix(in srgb,var(--graph) 8%,transparent)}
 #timeline .week .ridge-read{
  background:var(--ink);color:var(--bg);position:absolute;z-index:2;
@@ -502,7 +501,6 @@ dialog::backdrop{background:#1018106b}
 
 :root[data-header=sky] #hero .sr-sky>g:last-child{opacity:.47}
 :root[data-header=stamp] #hero .post{mask:radial-gradient(circle at 3px top,transparent 1.65px,#000 1.9px) top left/6.25% 100% repeat-x,radial-gradient(circle at 3px bottom,transparent 1.65px,#000 1.9px) bottom left/6.25% 100% repeat-x,radial-gradient(circle at left 3px,transparent 1.65px,#000 1.9px) left top/100% 5.55555% repeat-y,radial-gradient(circle at right 3px,transparent 1.65px,#000 1.9px) right top/100% 5.55555% repeat-y;mask-composite:intersect}
-#timeline .week .ridge-axis button .split{font-size:15px}
 #app #hero .meta{position:relative}
 @media(max-height:615px){:root[data-header=plain] #app #hero #amount{font-size:41px}:root[data-header=plain] #app #hero #total{min-height:44px}}
 :root[data-header=stamp] #hero #total.long #amount{font-size:clamp(32px,10.2vw,47px)}
@@ -966,11 +964,7 @@ dialog{max-width:100%}
 .change .plate{width:27px;height:27px}
 #report .change b{font:16px var(--sans)}
 .aside h3{font-size:23px;padding:12px 0}
-.aside label,.legend,.metric,.rate{display:flex;align-items:center;justify-content:space-between;font-size:15px;border-top:1px solid var(--rule);min-height:48px}
-.aside p{font:italic 18px/1.2 Book;color:var(--body);padding-bottom:15px}
-.aside input{appearance:none;background:var(--rule);border-radius:18px;width:39px;height:24px;padding:3px;cursor:pointer}
-.aside input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white}
-.aside input:checked{background:var(--accent)}.aside input:checked:before{transform:translateX(15px)}
+.legend,.metric,.rate{display:flex;align-items:center;justify-content:space-between;font-size:15px;border-top:1px solid var(--rule);min-height:48px}
 .pace{width:100%;height:auto}.legend{border:0;font-size:13px}
 .rate{flex-direction:row-reverse;width:100%;text-align:left;border:none;margin-bottom:16px}
 .rate h2{font-size:42px}.rate svg{width:89px;height:89px;padding:16px;border:1px dashed var(--gold);border-radius:50%}
@@ -1618,8 +1612,8 @@ function weeksVisible(){
 function axisText(g){
  if(!rangeMode())return weekday(g.k)+(period==='daily'?'<b>'+day(g.k)+'</b>':'');
  const end=offset(g.k,6);
- if(end.slice(0,7)!==g.k.slice(0,7))return '<i class="split">'+shorthand(g.k)+'<br>– '+shorthand(end)+'</i>';
- return month(g.k)+'<b>'+day(g.k)+'–'+day(end)+'</b>'
+ const months=month(g.k)+(end.slice(0,7)===g.k.slice(0,7)?'':'–'+month(end));
+ return months+'<b>'+day(g.k)+'–'+day(end)+'</b>'
 }
 function renderCompact(wrap,groups,attrs){
  const high=Math.max(1,...groups.map(g=>g.value));
@@ -2300,7 +2294,7 @@ let expenseSource,menuFilters={dates:'all',category:'',item:'',text:'',scroll:0}
 function periodBounds(){
  if(period==='daily')return [selected,selected];
  const {groups}=snapshot(),last=period==='yearly'?selected.slice(0,4)+'-12-31':groups.at(-1).k;
- return [groups[0].k,last>today?today:last]
+ return [groups[0].k,period!=='weekly'&&last>today?today:last]
 }
 function showExpenses(source){
  if(dlg.open)dlg.close();
@@ -2648,13 +2642,12 @@ const report=document.createElement("div");
 report.id="report";
 const ledgerOnly=opt.has('report');
 const series=monthKeys.slice(-7);
-let omitted=false;
 let shown=4,filter='',item='';
 function allFor(m,limit=31){
  return daysFor(m+'-').filter(k=>day(k)<=limit).reverse().flatMap(k=>db[k].map(([name,value,detail],i)=>({k,name,value,detail,i,cat:classify(name)})))
 }
 function matching(m,limit){
- return allFor(m,limit).filter(r=>!(omitted&&!filter&&shown===5&&r.name==='Washing machine repair')&&(!filter||filter===r.cat)&&(!item||item===r.name))
+ return allFor(m,limit).filter(r=>(!filter||filter===r.cat)&&(!item||item===r.name))
 }
 const paidTotal=items=>items.reduce((n,t)=>n+(t.value??0),0);
 const amountOrDash=n=>n?fmt(n):'—';
@@ -2687,8 +2680,7 @@ function compare(){
  const pending=[...from,...to].some(r=>r.value===null);
  const allLabel=filter?(item||cap(filter)):'All spending';
  const candidate=!filter&&shown===5?allFor(now).find(r=>r.name==='Washing machine repair'):null;
- const remaining=paidTotal(allFor(now))-previous-(candidate?.value||0);
- const review=candidate?'<div class="aside"><h3>'+(omitted?'One payment set aside':'One payment stands out')+'</h3><div class="change">'+stampFor('household')+'<span><b>Washing machine repair</b><small>12 Dec · Household</small></span><i></i><strong>'+fmt(candidate.value)+'</strong></div><label>Set aside for comparison<input id="exclude" type="checkbox" '+(omitted?'checked':'')+'></label><p>'+(omitted?'Your journal still includes this purchase.':'Without it, spending would be '+fmt(Math.abs(remaining))+' PKR '+(remaining<0?'lower':'higher')+' compared with '+caption(before)+'.')+'</p></div>':'';
+ const review=candidate?'<div class="aside"><h3>One payment stands out</h3><div class="change">'+stampFor('household')+'<span><b>Washing machine repair</b><small>12 Dec · Household</small></span><i></i><strong>'+fmt(candidate.value)+'</strong></div></div>':'';
  const pace=()=>{
   if(filter||!isPartial||!current||!previous)return '';
   const max=Math.max(current,previous);
@@ -2711,21 +2703,20 @@ function compare(){
  (table||'<p class="empty">No confirmed expenses to compare.</p>'))+'<button class="link" id="receipt-list">View expenses ›</button></div>';
  const receipts=()=>modal(allLabel,[to,from].map((arr,i)=>'<h3 class="mono">'+caption(i?before:now)+'</h3><div class="rows">'+(arr.filter(t=>t.value).map(t=>row(t.k,db[t.k][t.i],t.i,true)).join('')||'<p class="empty">No payments recorded.</p>')+'</div>').join(''));
  $('#receipt-list').onclick=receipts;
- $('.period-choice select').onchange=e=>{shown=+e.target.value;omitted=false;compare()};
- if($('#exclude'))$('#exclude').onchange=e=>{omitted=e.target.checked;compare()};
+ $('.period-choice select').onchange=e=>{shown=+e.target.value;compare()};
 
  $('#open-rows').onclick=receipts;
  $('#scope').onclick=()=>{
   const opts=[...new Set(series.slice(1).flatMap(k=>allFor(k).map(t=>t.cat)))].sort();
   modal('Trends','<div class="rows">'+['',...opts].map(cat=>'<button class="row" data-filter="'+cat+'">'+(cat?cap(cat):'All spending')+(filter===cat?icon('m4 12 5 5 10-11'):'')+'</button>').join('')+'</div>');
-  for(const el of dlg.querySelectorAll('[data-filter]'))el.onclick=()=>{dlg.close();omitted=false;filter=el.dataset.filter;item='';compare()}
+  for(const el of dlg.querySelectorAll('[data-filter]'))el.onclick=()=>{dlg.close();filter=el.dataset.filter;item='';compare()}
  };
  if(filter)$('#widen').onclick=()=>{if(item)item='';else filter='';compare()};
 
  for(const btn of report.querySelectorAll('[data-change]'))btn.onclick=()=>{
   const chosen=changes[+btn.dataset.change].name;
   if(item)return receipts();
-  omitted=false;if(filter)item=chosen;else filter=chosen.toLowerCase();
+  if(filter)item=chosen;else filter=chosen.toLowerCase();
   compare()
  }
 }

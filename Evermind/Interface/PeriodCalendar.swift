@@ -262,13 +262,10 @@ struct RidgeTimeline: View {
         case .weekly:
             if let end = PurchaseDay.date(point.end) {
                 let lastDay = end.formatted(.dateTime.day())
-                if point.key.prefix(7) == point.end.prefix(7) {
-                    Text(month).font(.journalMeta(.caption2)).textCase(.uppercase)
-                    Text(day + "–" + lastDay).font(.journal(.callout))
-                } else {
-                    Text(date.formatted(.dateTime.month(.abbreviated).day())).font(.journal(.footnote))
-                    Text("– " + end.formatted(.dateTime.month(.abbreviated).day())).font(.journal(.footnote))
-                }
+                let months = point.key.prefix(7) == point.end.prefix(7)
+                    ? month : month + "–" + end.formatted(.dateTime.month(.abbreviated))
+                Text(months).font(.journalMeta(.caption2)).textCase(.uppercase)
+                Text(day + "–" + lastDay).font(.journal(.callout))
             }
         case .monthly: Text(day).font(.journalMeta(.caption2))
         case .yearly: Text(month).font(.journalMeta(.caption2)).textCase(.uppercase)

@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const params=new URLSearchParams(location.search);
-let m=params.get("month")==="last"?1:2, omit=false, product="Milk", v=Math.max(0,['pace','review','prices'].indexOf(params.get('view')));
+let m=params.get("month")==="last"?1:2, product="Milk", v=Math.max(0,['pace','review','prices'].indexOf(params.get('view')));
 if(params.get('theme')==='paper')document.documentElement.dataset.effective='paper';
 const names=['October','November','December'],short=names.map(n=>n.slice(0,3));
 const cap=s=>s[0].toUpperCase()+s.slice(1), fmt=n=>n.toLocaleString('en-US'), diff=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
@@ -50,7 +50,6 @@ function show(a,heading,content){
 }
 const catRows=(a,b)=>buckets(a,b).map(({cat,left,right,delta})=>`<button class="row" data-cat="${cat}">${stampFor(cat)}<span>${cap(cat)}<small>${fmt(right)} → ${fmt(left)}</small></span><i></i><strong>${diff(delta)}</strong>${arrow}</button>`).join('');
 const special=()=>m===2?'Washing machine repair':'Dental visit';
-const keep=r=>!omit||r.label!==special();
 const holder=(id,body)=>{$(id).innerHTML='<div class="page">'+body+'</div>'};
 
 function chart(){
@@ -108,11 +107,9 @@ function pace(){
  update(end())
 }
 function review(){
- const all=rows(m),a=all.filter(keep),b=rows(m-1),purchase=all.find(r=>r.label===special());
- const over=sum(a)-sum(b),without=sum(all)-purchase.paid-sum(b),item=m===2?'repair':'visit';
+ const a=rows(m),b=rows(m-1),purchase=a.find(r=>r.label===special());
+ const over=sum(a)-sum(b);
  const insight=m===2?'One repair accounts for the entire increase.':'A dental visit explains nearly half the increase.';
- const alternate=m===2?'Without the repair, spending fell slightly.':'Dining out drove most of the remaining increase.';
- const change= n=>fmt(Math.abs(n))+' PKR '+(n>0?'more':'less');
  const notes=m===2?[
  ['transport','One more ride','Five rides cost 4,270 PKR, up from 2,990 PKR for four.'],
  ['dining','Fewer meals out','You ate out six times instead of seven and spent 870 PKR less.']
@@ -122,21 +119,18 @@ function review(){
  ];
  const noteRows=notes.map(([cat,headline,body])=>`<button class="story" data-cat="${cat}">${stampFor(cat)}<span>${headline}<small>${body}</small></span>${arrow}</button>`).join('');
  holder('#review',mast('Trends')+`<div class="landscape">
- <div class="mono">${omit?'Without the '+item:'vs '+range(m-1)}</div>
+ <div class="mono">${'vs '+range(m-1)}</div>
  <div class="number">${diff(over)}<span>PKR</span></div>
  <button class="link" data-inspect>${fmt(sum(a))} vs ${fmt(sum(b))} ${arrow}</button>
  </div>
  <div class="inset">
- <h3 class="headline">${omit?alternate:insight}</h3>
+ <h3 class="headline">${insight}</h3>
  <button data-purchase class="expense">${stampFor(purchase.cat)}<span>${purchase.label}<small>${purchase.day} ${names[m]} · ${cap(purchase.cat)}</small></span><strong>${fmt(purchase.paid)}</strong>${arrow}</button>
- <button id="omit" role="switch" aria-checked="${omit}">Set aside for comparison <span></span></button>
- <p class="explain">${omit?'Your journal still includes the '+fmt(purchase.paid)+' PKR '+item+'.':'Without it, spending would be '+change(without)+(m===2?' than at this point in November.':' than in October.')}</p>
  ${title('Elsewhere',short[m-1]+' → '+short[m])}
  ${noteRows}
  </div>`);
- $('#omit').onclick=()=>{const y=$('#review .page').scrollTop;omit=!omit;review();$('#review .page').scrollTop=y;$('#omit').focus({preventScroll:true})};
  $('[data-inspect]').onclick=()=>show($('#review'),'Comparison',entryList(a,b));
- $('[data-purchase]').onclick=()=>show($('#review'),cap(purchase.cat),entryList(all.filter(r=>r.cat===purchase.cat),b.filter(r=>r.cat===purchase.cat)));
+ $('[data-purchase]').onclick=()=>show($('#review'),cap(purchase.cat),entryList(a.filter(r=>r.cat===purchase.cat),b.filter(r=>r.cat===purchase.cat)));
 }
 
 Object.assign(plates,{
@@ -185,7 +179,7 @@ function reflect(){
  $$('section').forEach((el,i)=>el.classList.toggle('visible',i===v));
 }
 function refresh(){pace();review();price();reflect()}
-function period(value){m=+value;omit=false;refresh()}
+function period(value){m=+value;refresh()}
 document.addEventListener('change',e=>{if(e.target.matches('select'))period(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')e.target.closest('article')?.querySelector('.back')?.click()});
 document.addEventListener('click',e=>{

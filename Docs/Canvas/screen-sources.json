@@ -20,9 +20,9 @@
   "Core/DaybookRidge.swift": "a3476767b183afb131dee97f52156be698139c9eb88440f152109e2d8c554fe3",
   "Core/EntryHistoryPresentation.swift": "1b6664d6284064105d2e62fbda39b0677848a44597984b7377d3014ee6cad244",
   "Core/ExpenseCategory.swift": "d77e14d8b7ce30a29c887dd9c6e0e46597297d01ea9930f1bdae17db0d98fd5f",
-  "Core/JournalReview.swift": "9c1c976acd581a326153302a1602feee9f2b86ec93bd55bc60e02b219df8ecd5",
+  "Core/JournalReview.swift": "6298fb483078e38e1f814ca01966d3b266696d5ea0c544181031e19571c824db",
   "Core/LedgerQuantity.swift": "cc06230a88d9252aee84138620f93cf0f745615918f95788b2253e2e0a8e0f3b",
-  "Core/SpendingTrends.swift": "12ce3074773b039eca65415bc813eeda07690b6d3f1865b75eec7d1121be3e21",
+  "Core/SpendingTrends.swift": "e96ae7b5a18a3c28ed84a7b4ef1a710755f26289e3ac809d7d9fa7cae14624c2",
   "EvermindApp.swift": "bba99de38d3ada5d576d4995636ccd2e301c7bd18d1580b275c79db301b78744",
   "Interface/AlpineRidge.swift": "b6a1b66844106cf4b5c57de7641dc17ae4ceb98286c467749731b81dea0184f9",
   "Interface/ConversationSheets.swift": "7f4ca9fc70fd6c1aedd2bb4b1fd2b9e9766dd290177221e684f48d2db83fab77",
@@ -43,7 +43,7 @@
   "Interface/JournalSuggestionsBar.swift": "691350f2e311a3684b7451a5dc9f73f862d364ed7dbdb6772af2cc79570ac959",
   "Interface/LedgerScreen.swift": "54a8d19b31cce2633626413ae86acbe506522beea92673838d73e8209dc37ccf",
   "Interface/PendingDetails.swift": "fed63345cf9d828f43468302419d8941751c8dd064d77c8dd79580f3740a28a1",
-  "Interface/PeriodCalendar.swift": "8010bc3db723c8cb73e34b6a1d1b559be782c72d5965625c323630fb4d16de41",
+  "Interface/PeriodCalendar.swift": "4e7f7cf383ffa88f99366cb1631b966ac4a3018227160d26c4394476b0504d51",
   "Interface/PreviousPrice.swift": "31327cee6dc1052a8cdc2e13757372cdd90221d1a1637d26efaa79867e30610c",
   "Interface/PriceBook.swift": "2c38f50000d54113830d12a02f6202059db0fdd8338d76739809dd675211fb40",
   "Interface/ReviewSheets.swift": "ef117f7de282df45280b603ecb2f0d536a367d021c46de894f72777bc24f20bd",
@@ -52,5 +52,5 @@
   "Interface/Sundial.swift": "30824e60fd21b210db6c810379c5e00a3f8c6a423ac725044717016d883bd525",
   "Interface/SundialPicker.swift": "2524c15e5d422965125605aadc50317e4f3bea637bf490c0247c416d7c45272f",
   "Interface/Theme.swift": "a5debb813e83d498285ef68054e56db1794f1f0059c9b9c9c1c74716aa9bcaf3",
-  "Interface/TrendsView.swift": "fd26ec0f6e5d3c4b3fc58c5e6601d48e79b648c89914ff07d1edccc07f81dc72"
+  "Interface/TrendsView.swift": "e69e60840f7ce150486e60087f8c23a685349cd63cef0c517fc7e24f4f75440e"
 }

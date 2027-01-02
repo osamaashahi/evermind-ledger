@@ -39,7 +39,7 @@ header svg,.link svg,.product .mono svg{width:14px;height:14px}
 .key b{font:21px Book;color:var(--ink)}
 .key div:before{content:'';width:21px;border-bottom:2px solid var(--ink)}
 .key div+div:before{border-bottom:2px dashed var(--accent)}
-.heading,.row,.expense,#omit{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);width:100%;gap:10px;text-align:left}
+.heading,.row,.expense{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);width:100%;gap:10px;text-align:left}
 .heading{min-height:56px}
 .heading h3{font:25px/1.12 Book;letter-spacing:-.4px}
 small{font-size:12.5px;color:var(--muted)}
@@ -60,11 +60,6 @@ strong{font:600 21px/1 Book;flex:none;font-variant-numeric:tabular-nums}
 .headline{font:clamp(26px,7.7cqw,36px)/1.08 Book;letter-spacing:-.6px;padding:21px 0;text-wrap:pretty}
 .expense{min-height:76px;gap:8px}
 .expense span{flex:1;font-size:5.1cqw}
-#omit{min-height:56px;font-size:15px}
-#omit span{width:42px;height:25px;border:1px solid var(--leader);border-radius:18px;display:flex;align-items:center;padding:3px;background:var(--pale)}
-#omit span:before{content:"";width:17px;height:17px;background:var(--body);border-radius:100%;transition:transform .18s}
-#omit[aria-checked=true] span{background:var(--accent);border-color:transparent}
-#omit[aria-checked=true] span:before{transform:translateX(17px);background:var(--bg)}
 .explain,.note,.reason p{font:19px/1.28 Book;letter-spacing:-.15px;color:var(--body);text-wrap:pretty}
 .explain{font-style:italic;font-size:20px;padding:0 0 21px}
 .note{padding:0 0 14px}

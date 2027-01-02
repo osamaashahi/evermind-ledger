@@ -5,14 +5,14 @@
  ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
  ["Trends","Review the month and compare the individual concepts",[
  ["report","Review & pace"],["pace","Pace","option"],["review","Review","option"],["prices","Price book","option"]]],
- ["Monthly review","Set aside a purchase or compare completed months",[
- ["report","This month"],["excluded","Without repair"],["closed","Last month"],["change","Transport entries","option"]]],
+ ["Monthly review","Review the largest changes and compare completed months",[
+ ["report","This month"],["closed","Last month"],["change","Transport entries","option"]]],
  ["Price changes","Compare one item across purchases",[
  ["historical","Price history","reference"],["compare","Compare price","reference"],["item","Unit cost"],["receipts","Purchases","option"],["rice","Another item","option"]]],
  ["Sundial","Hold the sun or moon, swipe up or down and release to switch",[
  ["daily","At rest"],["dial","Unfold the dial"],["dialHold","Slide to preview"],["monthly","Release and return"]]],
  ["Browse dates","Tap the date or return to today",[
- ["saved","Return to today"],["date","Date picker"],["weeks","Week ranges"]]],
+ ["saved","Return to today"],["date","Date picker"],["weeks","Week ranges"],["crossWeek","Across New Year"]]],
  ["Log a purchase","Start a journal and confirm a sample expense",[
  ["empty","Empty journal"],["currency","Default currency","reference"],["new","New expense","reference"],["suggest","Suggested expense","reference"],["draft","Review items","reference"],["saved","Saved entry"]]],
  ["Expense gestures","Focus a previous day’s input or swipe left on an expense",[

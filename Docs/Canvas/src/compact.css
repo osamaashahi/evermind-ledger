@@ -17,7 +17,6 @@ header label,.mono{font-size:11px}
 .plate{height:27px;width:27px}
 .row em{font-size:13px}
 .headline{font:24px/1.14 Book;letter-spacing:-.3px;padding:16px 0}
-#omit{min-height:48px;font-size:var(--secondary)}
 .explain{font:italic 18px/1.25 Book;padding:3px 0 17px}
 .story{padding:12px 0;gap:8px}
 .story small{color:var(--muted);margin-top:5px}
