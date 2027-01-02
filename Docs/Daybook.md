@@ -1,15 +1,15 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Tap the total to cycle **Daily → Weekly → Monthly → Yearly → Daily**. Tap the period name to choose a view directly. The compact total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
+Daybook starts in Daily. Tap the total or the compact total to switch between entries and **By category**. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
 
-The Graphite ridge follows committed purchases. The crest meets each recorded total, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
+The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 
 - **Daily** shows seven consecutive days. Drag the ridge or weekday labels to select a day.
 - **Weekly** compares four week ranges using the device’s first weekday. Tap a range to see its days.
 - **Monthly** shows the days in a month. Scroll the month names to switch months.
-- **Yearly** shows twelve months. In Monthly and Yearly, drag the ridge to see an amount. Tap that amount to open its day or month.
+- **Yearly** shows twelve months. In Monthly and Yearly, drag the ridge to see an amount. Release to clear the preview. Tap a point to open its day or month.
 
-Moving the preview marker leaves draft dates alone. A new expense uses the displayed expense date, and an existing draft keeps its own date. Repeat the period cycle with Reduce Motion enabled.
+Moving the preview marker leaves draft dates alone. A new expense uses the displayed expense date, and an existing draft keeps its own date. Try changing the period with Reduce Motion enabled.
 
 Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
@@ -59,9 +59,11 @@ When you add a familiar purchase without a quantity, saving proceeds without int
 
 ## Trends
 
-Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The chart stays in one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
+Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The comparison uses one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
 
-For this month, compare the same number of days in each month. The main total still covers every payment to date. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
+For this month, compare the same number of days in each month. The first figure shows the difference when both periods have payments. The receipts retain the full selected month. Pace compares cumulative confirmed spending over matching days during an ongoing month. Drag across the lines to compare dates. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
+
+When a large payment has no match in the comparison period, try **Set aside for comparison**. The journal stays unchanged. Changing the period, currency or scope clears the adjustment. Choose a category and then a measured item to see **Price book**, its quantities, unit cost and price effects. **How calculated** explains the split.
 
 ## Shops and varieties
 

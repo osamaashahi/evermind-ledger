@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A read-only view over the same journal snapshot as the day list. The
-/// selected bar always shows the whole recorded amount for that month.
+/// optional comparison excludes one payment locally without editing the ledger.
 struct TrendsView: View {
     let snapshot: LedgerSnapshot
     let currency: LedgerCurrency
@@ -11,7 +11,15 @@ struct TrendsView: View {
     @State private var scope = TrendScope.all
     @State private var month = 5
     @State private var overlay: Overlay?
-    @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 48
+    @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 42
+    @State private var setAside: UUID?
+
+    init(snapshot: LedgerSnapshot, currency: LedgerCurrency, initialScope: TrendScope = .all, initialMonth: Int = 5) {
+        self.snapshot = snapshot
+        self.currency = currency
+        _scope = State(initialValue: initialScope)
+        _month = State(initialValue: initialMonth)
+    }
 
     private enum Overlay: Int, Identifiable {
         case filter, receipts, calculation
@@ -21,21 +29,32 @@ struct TrendsView: View {
     private var code: LedgerCurrency { chosenCurrency ?? currency }
 
     var body: some View {
+        let today = PurchaseDay.key(.now)
         let report = Result {
-            try SpendingTrends(snapshot: snapshot, today: PurchaseDay.key(.now),
-                               currency: code, scope: scope, month: month)
+            try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope, month: month)
+        }
+        let candidate = (try? report.get())?.reviewPurchase
+        let adjusted = Result {
+            if let candidate, candidate.id == setAside {
+                return try SpendingTrends(snapshot: snapshot, today: today, currency: code,
+                                          scope: scope, month: month, excluding: candidate.id)
+            }
+            return try report.get()
         }
         VStack(spacing: 0) {
             header
             ScrollView {
-                switch report {
+                switch adjusted {
                 case .success(let data):
-                    content(data)
+                    content(data, candidate: candidate)
                 case .failure(let error):
                     Text(error.localizedDescription).padding(20)
                 }
             }
             .id(scope)
+            .onChange(of: scope) { setAside = nil }
+            .onChange(of: month) { setAside = nil }
+            .onChange(of: code) { setAside = nil }
         }
         .frame(maxWidth: 620)
         .frame(maxWidth: .infinity)
@@ -50,7 +69,7 @@ struct TrendsView: View {
                         scope = target
                         overlay = nil
                     }
-                } else if case .success(let data) = report {
+                } else if case .success(let data) = adjusted {
                     TrendDetails(data: data, calculating: sheet == .calculation)
                 }
             }
@@ -72,7 +91,7 @@ struct TrendsView: View {
                 .accessibilityIdentifier("trendsBack")
             }
             Text(verbatim: scope == .all ? "Trends" : scope.title)
-                .font(.journal(.title)).lineLimit(2).minimumScaleFactor(0.7)
+                .font(.journal(.title2)).lineLimit(2).minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             Button { overlay = .filter } label: {
@@ -96,22 +115,29 @@ struct TrendsView: View {
         .padding(.leading, 20).padding(.trailing, 10).padding(.top, 12).padding(.bottom, 3)
     }
 
-    private func content(_ data: SpendingTrends) -> some View {
+    private func content(_ data: SpendingTrends, candidate: Purchase?) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            hero(data)
-            Divider().overlay(Color.journalRule)
-            TrendChart(data: data, month: $month)
-                .padding(.top, 12).padding(.bottom, 7)
+            monthPicker(data)
+            if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
+                priceHeading(data, category: category, name: name, rate: rate, unit: unit)
+            } else {
+                hero(data)
+            }
+            if let candidate { review(data, purchase: candidate) }
+            if scope == .all {
+                let points = data.pace
+                if !points.isEmpty { TrendPace(points: points, data: data) }
+            }
             Divider().overlay(Color.journalRule)
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("What changed").font(.journal(.title2)).accessibilityAddTraits(.isHeader)
+                Text(data.breakdown == nil ? "What changed" : "Why it changed").font(.journal(.title3)).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 Text(verbatim: "\(data.previous.caption) → \(data.current.caption)")
                     .foregroundStyle(Color.journalMuted).font(.caption).multilineTextAlignment(.trailing)
             }
             .frame(minHeight: 49)
-            if data.current.end != data.selected.end {
-                Text("The total above includes \(data.selected.caption). The comparison uses the same number of days in both months.")
+            if data.current.end != data.selected.end, let paid = data.selected.paid {
+                Text("\(data.selected.caption) total: \(code.journalAmount(paid)) \(code.code). Changes compare the same number of days in both months.")
                     .trendNote()
             }
             if data.current.pending > 0 || data.previous.pending > 0 {
@@ -153,54 +179,114 @@ struct TrendsView: View {
         .padding(.horizontal, 20).padding(.bottom, 20)
     }
 
+    private func monthPicker(_ data: SpendingTrends) -> some View {
+        Menu {
+            ForEach(Array(data.months.indices.reversed()), id: \.self) { index in
+                let period = data.months[index]
+                Button {
+                    month = index
+                } label: {
+                    if month == index { Label(period.heading, systemImage: "checkmark") }
+                    else { Text(period.heading) }
+                }
+                .accessibilityIdentifier("trendMonth-\(period.start.prefix(7))")
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Text(verbatim: data.selected.heading).font(.journalMeta(.caption)).textCase(.uppercase)
+                Image(systemName: "chevron.down").font(.caption2)
+            }.frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("trendPeriod")
+    }
+
+    private func priceHeading(_ data: SpendingTrends, category: ExpenseCategory, name: String,
+                              rate: Decimal, unit: String) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Price book").font(.journalMeta(.caption2)).textCase(.uppercase)
+                    .foregroundStyle(Color.journalBody)
+                Text(verbatim: data.rateText(rate))
+                    .font(.custom("EBGaramond-Medium", fixedSize: totalSize))
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.45)
+                Text(verbatim: "\(code.code) / \(unit)").font(.subheadline)
+            }
+            Spacer(minLength: 0)
+            if !size.isAccessibilitySize {
+                JournalEtching(category: category, item: name, size: 53)
+                    .frame(width: 89, height: 89)
+                    .overlay { Circle().stroke(Color.journalPending, lineWidth: 0.75) }
+                    .overlay { Circle().inset(by: 5).stroke(Color.journalPending, style: StrokeStyle(lineWidth: 3, dash: [0.75, 3])) }
+            }
+        }
+        .padding(.bottom, 16)
+    }
+
     private func hero(_ data: SpendingTrends) -> some View {
         let period = data.selected
-        let count = period.purchases.count
-        let amount = period.paid.map { code.journalAmount($0) } ?? "—"
+        let amount = data.delta.map { code.signedTrend($0) } ?? period.paid.map { code.journalAmount($0) } ?? "—"
         let compact = amount.count > 8 || size.isAccessibilitySize
         return Button { overlay = .receipts } label: {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(verbatim: period.heading)
-                    .font(.journalMeta(.caption)).textCase(.uppercase).tracking(0.7)
-                    .foregroundStyle(Color.journalBody)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: data.delta == nil ? "Paid" : "vs \(data.previous.caption)")
+                    .font(.journalMeta(.caption2)).textCase(.uppercase)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(verbatim: amount)
                         .font(.custom("EBGaramond-Medium", fixedSize: totalSize))
-                        .tracking(-1.5).lineLimit(1).minimumScaleFactor(0.35)
-                    Text(code.code).font(.journalMeta(.footnote)).fixedSize()
-                }
-                .monospacedDigit()
-                if let delta = data.delta {
-                    HStack(spacing: 5) {
-                        Text(verbatim: delta == 0 ? "No change" : "\(code.signedTrend(delta)) \(code.code)")
-                            .foregroundStyle(trendColor(delta)).fontWeight(.semibold)
-                        Text(verbatim: "vs \(data.previous.caption)").foregroundStyle(Color.journalBody)
-                    }
-                    .font(.footnote)
+                        .tracking(-1).lineLimit(1).minimumScaleFactor(0.4)
+                    Text(code.code).font(.journalMeta(.caption)).fixedSize()
+                }.monospacedDigit()
+                if let paid = data.current.paid, let previous = data.previous.paid {
+                    HStack(spacing: 4) {
+                        Text(verbatim: "\(code.journalAmount(paid)) vs \(code.journalAmount(previous))")
+                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Color.accentColor)
+                    }.font(.footnote)
                 } else {
-                    Text(data.missingMessage).font(.footnote).foregroundStyle(Color.journalBody)
+                    Text(verbatim: data.missingMessage).font(.footnote)
                 }
-                HStack(spacing: 4) {
-                    Text(scope.isBill ? (count == 1 ? "1 bill" : "\(count) bills")
-                         : (count == 1 ? "1 expense" : "\(count) expenses"))
-                    if period.pending > 0 { Text("· \(period.pending) pending") }
-                    Image(systemName: "chevron.right").font(.caption2)
-                }
-                .font(.caption).foregroundStyle(Color.journalBody).padding(.top, 5)
             }
             .multilineTextAlignment(.leading)
             .shadow(color: .conversation, radius: 3)
-            .padding(.vertical, 8)
-            .frame(minHeight: 155)
+            .frame(minHeight: 140)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background {
-                JournalLandscape().padding(.horizontal, -20).opacity(compact ? 0.22 : 1)
+                JournalLandscape().padding(.horizontal, -20).opacity(compact ? 0.18 : 1)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint("View the payments behind this total")
+        .accessibilityHint("View the payments behind this comparison")
         .accessibilityIdentifier("trendsTotal")
+    }
+
+    private func review(_ data: SpendingTrends, purchase: Purchase) -> some View {
+        let excluded = setAside == purchase.id
+        let remaining = (data.delta ?? 0) - (excluded ? 0 : purchase.amountMinor)
+        let comparison = remaining == 0 ? "the same" :
+            "\(code.journalAmount(abs(remaining))) \(code.code) \(remaining > 0 ? "higher" : "lower")"
+        return VStack(alignment: .leading, spacing: 0) {
+            Text(excluded ? "One payment set aside" : "One payment stands out")
+                .font(.journal(.title3)).padding(.vertical, 12)
+            Divider().overlay(Color.journalRule)
+            HStack(spacing: 10) {
+                JournalEtching(category: purchase.category)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: purchase.itemWithVariety).font(.callout)
+                    Text(verbatim: dayLabel(purchase.paidDay, today: "") + " · " + purchase.category.title)
+                        .foregroundStyle(Color.journalMuted).font(.footnote)
+                }
+                Spacer(minLength: 0)
+                Text(verbatim: code.journalAmount(purchase.amountMinor)).font(.journal(.headline)).monospacedDigit()
+            }.padding(.vertical, 10)
+            Divider().overlay(Color.journalRule)
+            Toggle("Set aside for comparison", isOn: Binding(get: { excluded }, set: { setAside = $0 ? purchase.id : nil }))
+                .font(.subheadline).frame(minHeight: 48)
+                .accessibilityIdentifier("setAsidePurchase")
+            Text(verbatim: excluded ? "Your journal still includes this purchase." :
+                 "Without it, spending would be \(comparison) compared with \(data.previous.caption).")
+                .font(.journalItalic(.subheadline)).foregroundStyle(Color.journalBody)
+                .fixedSize(horizontal: false, vertical: true)
+        }.padding(.bottom, 15)
     }
 
     private func changeRow(_ change: TrendChange) -> some View {
@@ -215,10 +301,13 @@ struct TrendsView: View {
             identifier = "trendItem-\(label)"
         }
         return Button { scope = target } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: 9) {
+                if let category = target.category {
+                    JournalEtching(category: category, item: target.title).foregroundStyle(Color.journalBody)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 7) {
-                        Text(verbatim: label).font(.body).multilineTextAlignment(.leading)
+                        Text(verbatim: label).font(.callout).multilineTextAlignment(.leading)
                         JournalLeader()
                         Text(verbatim: change.delta.map { $0 == 0 ? "Same" : code.signedTrend($0) } ?? "—")
                             .font(.journal(.headline)).foregroundStyle(trendColor(change.delta))
@@ -238,147 +327,7 @@ struct TrendsView: View {
     }
 }
 
-// MARK: - Monthly chart
-
-private enum TrendMeasure: Hashable { case paid, quantity, rate }
-
-private struct TrendChart: View {
-    let data: SpendingTrends
-    @Binding var month: Int
-    @State private var choice = TrendMeasure.paid
-    @Environment(\.layoutDirection) private var direction
-    @GestureState private var scrubbing = false
-    private var measure: TrendMeasure { data.unit == nil ? .paid : choice }
-
-    var body: some View {
-        let values = data.months.map { value($0) }
-        let peak = values.compactMap { $0 }.max() ?? 1
-        VStack(spacing: 8) {
-            if let unit = data.unit {
-                Picker("Measure", selection: $choice) {
-                    Text("Paid").tag(TrendMeasure.paid)
-                    Text(data.scope.isElectricity ? "Usage" : "Quantity").tag(TrendMeasure.quantity)
-                    Text("\(data.currency.code) / \(unit)").tag(TrendMeasure.rate)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("trendMetric")
-            } else {
-                HStack {
-                    Text("Monthly spending").font(.journal(.title3))
-                    Spacer(minLength: 4)
-                    if let last = data.months.last, last.isPartial {
-                        hatch.frame(width: 11, height: 11)
-                        Text("\(last.shortMonth) to date").font(.caption).foregroundStyle(Color.journalMuted)
-                    }
-                }
-            }
-            GeometryReader { proxy in
-                HStack(alignment: .bottom, spacing: 0) {
-                    ForEach(data.months.indices, id: \.self) { i in
-                        bar(data.months[i], index: i, number: values[i], peak: peak)
-                    }
-                }
-                .frame(height: proxy.size.height, alignment: .bottom)
-                .contentShape(Rectangle())
-                .simultaneousGesture(DragGesture(minimumDistance: 10)
-                    .updating($scrubbing) { value, active, _ in
-                        active = abs(value.translation.width) > abs(value.translation.height)
-                    }
-                    .onChanged { value in
-                        guard abs(value.translation.width) > abs(value.translation.height),
-                              proxy.size.width > 0, !data.months.isEmpty else { return }
-                        let fraction = min(1, max(0, value.location.x / proxy.size.width))
-                        let position = direction == .rightToLeft ? 1 - fraction : fraction
-                        let index = min(data.months.count - 1, Int(position * CGFloat(data.months.count)))
-                        if index != month { month = index }
-                    })
-            }
-            .frame(height: 166)
-            .sensoryFeedback(.selection, trigger: month)
-            if let unit = data.unit, let last = data.months.last {
-                HStack {
-                    Text(verbatim: axis(unit))
-                    Spacer()
-                    if last.isPartial {
-                        Text(verbatim: data.scope.isBill && last.paid == nil
-                             ? "\(last.shortMonth) · No bill yet" : last.caption)
-                    }
-                }
-                .font(.caption).foregroundStyle(Color.journalMuted)
-            }
-        }
-    }
-
-    private var hatch: some View {
-        Canvas { context, bounds in
-            var path = Path()
-            for x in stride(from: -bounds.height, to: bounds.width, by: 6) {
-                path.move(to: CGPoint(x: x, y: bounds.height))
-                path.addLine(to: CGPoint(x: x + bounds.height, y: 0))
-            }
-            context.stroke(path, with: .color(.journalBody), lineWidth: 1.2)
-        }
-        .clipped()
-    }
-
-    private func axis(_ unit: String) -> String {
-        switch measure {
-        case .paid: return "Paid in \(data.currency.code)"
-        case .quantity: return (data.scope.isElectricity ? "Usage" : "Quantity") + " in \(unit)"
-        case .rate: return "Average cost per \(unit)"
-        }
-    }
-
-    private func value(_ period: TrendPeriod) -> Decimal? {
-        switch measure {
-        case .paid: return period.paid.map { Decimal($0) }
-        case .quantity: return period.quantity
-        case .rate: return period.rate
-        }
-    }
-
-    private func bar(_ period: TrendPeriod, index: Int, number: Decimal?, peak: Decimal) -> some View {
-        let active = index == month
-        let fraction = peak > 0 ? NSDecimalNumber(decimal: (number ?? 0) / peak).doubleValue : 0
-        let label = data.display(period, measure: measure)
-        let amount = number == nil ? "No record" : "\(label) \(axis(data.unit ?? ""))"
-        return Button { if !scrubbing { month = index } } label: {
-            VStack(spacing: 0) {
-                Spacer(minLength: 0)
-                Text(verbatim: label)
-                    .font(.journalMeta(.caption2)).lineLimit(1).minimumScaleFactor(0.63)
-                    .foregroundStyle(active ? Color.daybookInk : Color.journalBody)
-                    .padding(.bottom, 4)
-                Group {
-                    if number == nil {
-                        Rectangle().fill(Color.journalLeader)
-                    } else if period.isPartial {
-                        hatch.overlay(Rectangle().stroke(active ? Color.daybookInk : Color.clear))
-                    } else {
-                        Rectangle().fill(active ? Color.daybookInk : Color.daybookInk.opacity(0.4))
-                    }
-                }
-                .frame(maxWidth: 36)
-                .frame(height: number == nil ? 1 : max(2, CGFloat(fraction) * 106))
-                .clipShape(UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4))
-                Rectangle().fill(Color.journalLeader).frame(height: 0.75)
-                Text(verbatim: period.shortMonth)
-                    .font(.caption).fontWeight(active ? .semibold : .regular)
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                    .foregroundStyle(active ? Color.daybookInk : Color.journalMuted)
-                    .frame(height: 26)
-                Circle().fill(active ? Color.accentColor : Color.clear).frame(width: 4, height: 4)
-            }
-            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(period.heading), \(amount)")
-        .accessibilityAddTraits(active ? .isSelected : [])
-        .accessibilityIdentifier("trendMonth-\(period.start.prefix(7))")
-    }
-}
+private enum TrendMeasure { case paid, quantity, rate }
 
 // MARK: - Why the total changed
 
@@ -389,7 +338,7 @@ private struct TrendComparison: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: explanation)
-                .font(.journalItalic(.title3))
+                .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.bottom, 12)
             if !size.isAccessibilitySize {
@@ -409,6 +358,10 @@ private struct TrendComparison: View {
                 line("\(data.currency.code) / \(unit)", .rate)
             }
             Divider().overlay(Color.journalRule)
+            if let split = data.breakdown {
+                Text(verbatim: "Quantity effect: \(data.currency.signedTrend(split.usage)) · Unit cost effect: \(data.currency.signedTrend(split.cost)) \(data.currency.code)")
+                    .trendNote()
+            }
         }
     }
 
@@ -717,5 +670,108 @@ private extension Text {
     func trendNote() -> some View {
         self.font(.footnote).foregroundStyle(Color.journalBody)
             .fixedSize(horizontal: false, vertical: true).padding(.vertical, 6)
+    }
+}
+
+/// Both curves start on the first of the month and stop at the same civil day.
+private struct TrendPace: View {
+    let points: [SpendingTrends.PacePoint]
+    let data: SpendingTrends
+    @GestureState private var scrub: Int?
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.layoutDirection) private var direction
+
+    private var active: Int { min(scrub ?? points.count - 1, points.count - 1) }
+
+    var body: some View {
+        let sample = points[active]
+        VStack(spacing: 7) {
+            Divider().overlay(Color.journalRule)
+            HStack {
+                Text("Pace").font(.journal(.title3))
+                Spacer()
+                Text("Through day \(sample.id)").font(.caption).foregroundStyle(Color.journalMuted)
+            }
+            GeometryReader { proxy in
+                Canvas { context, size in draw(&context, size) }
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(DragGesture(minimumDistance: 4)
+                        .updating($scrub) { value, index, _ in
+                            guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                            let x = direction == .rightToLeft ? proxy.size.width - value.location.x : value.location.x
+                            let fraction = min(1, max(0, (x - 10) / max(1, proxy.size.width - 20)))
+                            index = Int((fraction * CGFloat(points.count - 1)).rounded())
+                        })
+            }.frame(height: 115)
+            HStack {
+                legend(data.current.shortMonth, sample.current, previous: false)
+                Spacer()
+                legend(data.previous.shortMonth, sample.previous, previous: true)
+            }.font(.footnote).monospacedDigit()
+        }
+        .padding(.bottom, 14)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("trendPace")
+    }
+
+    private func legend(_ month: String, _ value: Int64, previous: Bool) -> some View {
+        HStack(spacing: 5) {
+            Path { path in
+                path.move(to: CGPoint(x: 0, y: 1))
+                path.addLine(to: CGPoint(x: 19, y: 1))
+            }
+            .stroke(previous ? Color.journalAccent : Color.daybookInk,
+                    style: StrokeStyle(lineWidth: 1.6, dash: previous ? [4, 3] : []))
+            .frame(width: 19, height: 2)
+            Text(verbatim: month + " " + data.currency.journalAmount(value))
+        }
+    }
+
+    private func draw(_ context: inout GraphicsContext, _ size: CGSize) {
+        guard let last = points.last else { return }
+        let maxPaid = CGFloat(max(1, max(last.current, last.previous)))
+        func position(_ i: Int, _ previous: Bool) -> CGPoint {
+            let amount = previous ? points[i].previous : points[i].current
+            let x = 10 + (size.width - 20) * CGFloat(i) / CGFloat(max(1, points.count - 1))
+            return CGPoint(x: direction == .rightToLeft ? size.width - x : x,
+                           y: size.height - 11 - CGFloat(amount) / maxPaid * (size.height - 23))
+        }
+        for previous in [false, true] {
+            var path = Path()
+            path.move(to: position(0, previous))
+            for i in points.indices.dropFirst() {
+                let a = position(i - 1, previous), b = position(i, previous)
+                let mid = (a.x + b.x) / 2
+                path.addCurve(to: b, control1: CGPoint(x: mid, y: a.y), control2: CGPoint(x: mid, y: b.y))
+            }
+            if !previous {
+                var fill = path
+                fill.addLine(to: CGPoint(x: position(points.count - 1, false).x, y: size.height))
+                fill.addLine(to: CGPoint(x: position(0, false).x, y: size.height))
+                fill.closeSubpath()
+                var ink = context
+                ink.clip(to: fill)
+                var marks = Path()
+                for x in stride(from: CGFloat.zero, to: size.width + size.height, by: 4) {
+                    marks.move(to: CGPoint(x: x, y: 0))
+                    marks.addLine(to: CGPoint(x: x - size.height, y: size.height))
+                }
+                ink.stroke(marks, with: .color(.journalBody.opacity(0.32)), lineWidth: 0.65)
+            }
+            context.stroke(path, with: .color(previous ? Color.journalAccent : Color.daybookInk),
+                           style: StrokeStyle(lineWidth: 1.7, lineCap: .round, dash: previous ? [4, 4] : []))
+        }
+        let pin = position(active, false)
+        let disk = CGRect(x: pin.x - 7, y: pin.y - 7, width: 14, height: 14)
+        if scheme == .dark {
+            let phase = LunarPhase(day: String(data.current.start.prefix(8)) + String(format: "%02d", active + 1))
+            context.fill(Path(ellipseIn: disk), with: .color(.conversation))
+            context.fill(MoonPhaseShape(fraction: phase.fraction, waxing: phase.waxing).path(in: disk),
+                         with: .color(.daybookInk))
+            context.stroke(Path(ellipseIn: disk), with: .color(.daybookInk), lineWidth: 1)
+        } else {
+            context.fill(Path(ellipseIn: disk), with: .color(.journalAccent))
+            context.stroke(Path(ellipseIn: disk), with: .color(.conversation), lineWidth: 1.5)
+        }
     }
 }

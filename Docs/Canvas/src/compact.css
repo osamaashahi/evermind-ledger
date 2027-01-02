@@ -1,0 +1,32 @@
+/* Match the list, detail and price hierarchy of Daybook. */
+article{--entry:16px;--detail:13px;--amount:21px;--section:22px;--display:42px;--secondary:14px}
+header{height:56px}
+header h2{font-size:27px;letter-spacing:-.5px}
+header label,.mono{font-size:11px}
+#totals{padding-top:10px}
+.number,.landscape .number{font:var(--display)/1.12 Book;letter-spacing:-1.2px;gap:7px}
+.number span,.landscape .number span{font:13px var(--sans)}
+.key{padding:9px 0 16px}
+.key b,.entries b{font-size:18px}
+.heading h3,.entries h3{font-size:var(--section)}
+.heading{min-height:47px}
+.row,.expense{min-height:55px;padding:8px 0;gap:8px}
+.row span,.expense span,.story span,.metric span{font:var(--entry)/1.2 var(--sans);letter-spacing:-.15px}
+.row small,.expense small,.story small{font:var(--detail)/1.3 var(--sans);margin-top:2px;padding:0}
+.row strong,.expense strong{font:600 var(--amount)/1.13 Book}
+.plate{height:27px;width:27px}
+.row em{font-size:13px}
+.headline{font:24px/1.14 Book;letter-spacing:-.3px;padding:16px 0}
+#omit{min-height:48px;font-size:var(--secondary)}
+.explain{font:italic 18px/1.25 Book;padding:3px 0 17px}
+.story{padding:12px 0;gap:8px}
+.story small{color:var(--muted);margin-top:5px}
+.product{min-height:0;padding:10px 0 18px}
+.seal{width:99px;height:99px}
+.item{font-size:40px;letter-spacing:-1.1px}
+.unit,.reason p{font:var(--secondary)/1.43 var(--sans)}
+.reason small,.metric b{font:19px Book}
+.metric.labels>*{font:11px Meta}
+.metric{padding:9px 0}
+.panel header h3,.choose-title{font:22px Book}
+@container(max-width:350px){.number,.landscape .number{font-size:36px}.row strong,.expense strong{font-size:18px}.metric b{font-size:17px}.metric span{font-size:14px}header h2{font-size:25px}}

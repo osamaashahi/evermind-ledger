@@ -16,7 +16,8 @@ struct AlpineProfile {
         samples = fractions.enumerated().map { index, value in
             guard stride > 0, let value, value.isFinite else { return nil }
             return CGPoint(x: Self.inset + (CGFloat(index) + 0.5) * stride,
-                           y: Self.baseline - CGFloat(min(1, max(0, value))) * Self.relief)
+                           // Compress outliers for display only. Preserve the raw fractions for comparisons.
+                           y: Self.baseline - CGFloat(min(1, max(0, value)).squareRoot()) * Self.relief)
         }
     }
 

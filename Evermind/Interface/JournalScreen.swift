@@ -216,10 +216,10 @@ private struct JournalContent: View {
             case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
             case .compare(let purchase, let offer, let readOnly):
                 ComparePrice(ledger: ledger, purchase: purchase, offer: offer, readOnly: readOnly)
-            case .trends:
+            case let .trends(scope, preferred, month):
                 if let snapshot = ledger.snapshot,
-                   let currency = snapshot.currency ?? snapshot.purchases.first?.currency ?? ledger.entryCurrency() {
-                    TrendsView(snapshot: snapshot, currency: currency)
+                   let currency = preferred ?? snapshot.currency ?? snapshot.purchases.first?.currency ?? ledger.entryCurrency() {
+                    TrendsView(snapshot: snapshot, currency: currency, initialScope: scope, initialMonth: month)
                 } else {
                     VStack {
                         DaybookSheetTitle(title: "Trends")
@@ -653,8 +653,8 @@ private struct JournalContent: View {
 
     private func perform(_ action: JournalAction) {
         switch action {
-        case .cyclePeriod:
-            withAnimation(reduceMotion ? nil : .smooth(duration: 0.36)) { period = period.next }
+        case .toggleGrouping:
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.24)) { navigation.grouped.toggle() }
         case .inspect(let key, let view):
             if key != destinationDay { receipt = nil }
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {

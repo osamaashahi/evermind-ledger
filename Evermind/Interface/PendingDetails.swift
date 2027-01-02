@@ -1,7 +1,8 @@
 import SwiftUI
 
 enum ConversationSheet: Identifiable {
-    case currency, about, trends, manual, dates, items
+    case currency, about, manual, dates, items
+    case trends(TrendScope, LedgerCurrency?, Int)
     case compare(Purchase, PurchaseDraft, readOnly: Bool)
     case suggestedExpense(ChatInput, String)
     case history(Purchase)

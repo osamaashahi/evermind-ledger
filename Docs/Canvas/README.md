@@ -1,0 +1,31 @@
+# Sumrise screen flows
+
+Open [Sumrise-Canvas.html](Sumrise-Canvas.html) in a modern browser. It works offline with the included sample data. Building from source also creates **Sumrise-Trends-Compact.html**, which compares the three revised concepts at the same drawing size.
+
+## Inspect
+
+- **Canvas** shows the frames in each task. Drag horizontally or use the arrows. **Map** shows a shorter index of the same flows.
+- Click a screen to inspect it. Select **1:1** for the full 390 × 844 CSS pixel layout, or switch back to fit. Compare opens two screens with independent selectors. On narrow phones swipe across the frame labels to see the second screen.
+- Press / to search, + or − to zoom the canvas, 0 to fit, and Esc to go back. In inspection use the previous and next controls or arrow keys while the toolbar has focus.
+- **Prototype** identifies existing interactive HTML. **App reference** identifies static HTML studies based on the Swift views on sumrise-journal-qa. These references illustrate the main user states and are approximate. They are not device captures. **Design option** identifies proposed changes. Screens can recur in multiple flows.
+- The journal and Trends share a fictional 18 December 2026 comparison. Receipt edits in a live frame are temporary. Native authentication, persistence, deletion and model behaviour are outside this prototype.
+
+## Add an option during review
+
+Click **+** beside the screen title. Name the new screen and choose a PNG, JPEG, WebP or an existing built-in screen. Pick an alternative or a next step. The new screen appears immediately to the right. Use the × on an addition to remove it. Screenshots retain their original colours in both themes.
+
+Use **Save HTML** to download a standalone copy with your arrangement, images and theme. Opening this copy restores the additions. New frames remain local to the current tab until saved. The downloaded file includes any imported images, so use fictional data for files intended for sharing.
+
+## Source workflow
+
+Run `python3 src/build.py` from this directory. Python 3.10 or newer is recommended. The build reads local assets and writes the two offline HTML documents. No package install or web server is needed.
+
+Commit the reviewed source, `screen-sources.json` and `Sumrise-Canvas.html` together. Verify with `python3 src/build.py --check`. The source fingerprints flag changes to SwiftUI files, category artwork and related calculations. Review the affected flows and edit their HTML before rebuilding. The check cannot judge visual fidelity. A saved browser copy is independent of a build from source. Save it separately to avoid overwriting your review.
+
+- `src/flows.json` defines the order, the action for each flow and its list of screens. A screen uses `["key", "title"]`, optionally followed by `"reference"` or `"option"`. Reuse a key anywhere in this list.
+- To add a static screen, add a key to `screens` in `src/reference.html` and place that key beside the original in `src/flows.json` with type `"reference"`.
+- For interactive variants, see `documentFor` in `src/canvas.js`, which selects the initial state of a self-contained journal or Trends frame. Update the relevant state and add the new key to the flow. `src/build.py` aligns the comparison dates and shared purchases.
+- `src/compact.css` adjusts the Trends type hierarchy, row height, spacing and icon sizes. `src/trends.js` includes the fixture and the additional grocery illustrations. `src/journal.html` carries the embedded typefaces and original category illustrations. Both font licenses are included in the build.
+- The canvas shell and inspection controls live in `src/shell.html`, `src/canvas.css` and `src/canvas.js`.
+
+Check the changed row in Ink and Paper, at 1:1 and on a narrow screen. Compare against Daybook and confirm that the category totals still match before committing a change.

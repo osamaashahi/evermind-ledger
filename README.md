@@ -1,6 +1,6 @@
 # Sumrise
 
-A private iPhone spending journal built with SwiftUI and system SQLite. Tap the **Daybook** total to cycle through Daily, Weekly, Monthly and Yearly. The current view is saved in **Settings → Daybook view**. Open **All expenses** to filter by date, category, item or shop. **Trends** shows monthly comparisons. Drag the Alpine ridge to explore spending. **Settings → Appearance → Show Sundial** controls the large sun or moon beside the total. The ridge and moon phase are calculated on device.
+A private iPhone spending journal built with SwiftUI and system SQLite. Tap the **Daybook** total to group entries by category. Use the period menu below it for Daily, Weekly, Monthly or Yearly. The current view is saved in **Settings → Daybook view**. Open **All expenses** to filter by date, category, item or shop. **Trends** shows monthly comparisons. Drag the Alpine ridge to explore spending. **Settings → Appearance → Show Sundial** controls the large sun or moon beside the total. The ridge and moon phase are calculated on device.
 
 - **Settings → Privacy → Require Face ID** or **Require Touch ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id-and-touch-id).
 - The [Home Screen widget](Docs/Daybook.md#home-screen-widget) opens the expense form. Its medium size also opens today’s spending and Ask. Spending data stays in the app.
@@ -13,6 +13,8 @@ A private iPhone spending journal built with SwiftUI and system SQLite. Tap the 
 - Tap a measured purchase and open **Price history** to compare an offer. **Pending** accepts a price inline for an item with a confirmed currency.
 
 Use fictional expenses for this QA build. There is no backup, restore or export in this build. The journal is excluded from device backups. Removing the app or erasing the journal permanently removes local data. The schema remains at version 9.
+
+[Screen flows and design options](Docs/Canvas/README.md) · [Offline canvas](Docs/Canvas/Sumrise-Canvas.html)
 
 ## Run on an iPhone or Simulator
 

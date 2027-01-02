@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Sumrise reference</title>
+<style>/*base*/
+body{overflow:auto;padding:0 21px 32px;scrollbar-width:none}
+body::-webkit-scrollbar{display:none}
+header,header span,.r,.big,.line,.cmd,.money,.inline{display:flex;align-items:center;gap:9px}
+header{height:63px;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:1}
+header h2{font-size:26px}
+header span,.link,.cmd{font-size:14px;color:var(--accent)}
+h3{padding:22px 0 10px;font:22px Book}
+p{font:14px/1.43 var(--sans);color:var(--body);margin:12px 0}
+.group{background:var(--paper);border-radius:13px;border:1px solid var(--rule);overflow:hidden}
+.r,.cmd,.line{min-height:49px;padding:10px 13px;justify-content:space-between;font-size:16px}
+.r+.r,.cmd+.cmd,.r+.cmd,.line+.line{border-top:1px solid var(--rule)}
+.hint{color:var(--muted);font-size:14px}.mono{margin:25px 0 9px;color:var(--body);font-size:11px}
+small{display:block;font:13px/1.35 var(--sans);color:var(--muted);margin-top:3px}
+b{font:600 21px/1 Book}.line>span{flex:1}.line{min-height:60px}
+.action,.soft{padding:13px 15px;text-align:center;border-radius:12px;font:15px var(--sans);margin-top:18px;background:var(--ink);color:var(--bg)}
+.soft{background:var(--paper);border:1px solid var(--rule);color:var(--accent)}
+.seg{display:flex;gap:3px;padding:4px;background:var(--pale);border-radius:10px;margin:5px 0 14px}
+.seg span{flex:1;padding:9px 0;font-size:14px;text-align:center;color:var(--body)}
+.seg .sel{background:var(--paper);border-radius:7px;color:var(--ink);box-shadow:0 1px 3px #0001}
+.land{background:var(--art) center center/100% auto no-repeat;min-height:150px;margin-inline:-21px;display:flex;flex-direction:column;justify-content:center;padding-left:21px}
+.land .mono{margin:0 0 3px}
+.money{font:42px Book;letter-spacing:-1px;align-items:baseline}
+.money small{letter-spacing:0}.big{font:italic 24px/1.2 Book;margin:15px 0}
+.check{width:40px;height:24px;border-radius:44px;background:var(--leader);padding:3px}
+.check:after{content:"";display:block;background:white;border-radius:50%;width:18px;height:18px}
+.check.on{background:var(--accent)}.check.on:after{margin-left:auto}
+.c{text-align:center;padding:155px 18px 0}
+.c h1{font-size:48px;margin-bottom:50px}
+.c .plate{width:60px;height:60px;margin:auto;color:var(--gold);stroke-width:1.3}
+.c .soft,.c .action{width:85%;margin-inline:auto}
+.plate{width:27px;height:27px;stroke-width:1.5}
+.span{background:var(--paper);border:1px solid var(--rule);padding:12px 10px;margin:6px 0;border-radius:10px;font-size:14px;color:var(--body)}
+.inline{justify-content:space-between}.inline .span{flex:1;text-align:center}
+.alert{position:fixed;inset:0;display:grid;place-items:center;background:#0007;z-index:3;padding:35px}
+.alert>div{width:100%;background:var(--paper);padding:20px;border-radius:18px;text-align:center}
+.alert h3{padding-top:0}.alert .r{justify-content:center;border-top:1px solid var(--rule)}
+</style><body>
+<script>/*icons*/
+const k='__KEY__';
+document.documentElement.dataset.effective='__THEME__';
+const hdr=(a,b='Done')=>`<header><h2>${a}</h2><span>${b}</span></header>`,
+section=s=>'<div class="mono">'+s+'</div>',box=s=>'<div class="group">'+s+'</div>',r=(a,b='')=>`<div class="r">${a}<span class="hint">${b}</span></div>`,
+p=t=>'<p>'+t+'</p>',cmd=s=>'<div class="cmd">'+s+'</div>',cta=(s,cl='action')=>'<div class="'+cl+'">'+s+'</div>',head=s=>'<h3>'+s+'</h3>',
+line=(a,b,c,ic='')=>`<div class="line">${ic?stampFor(ic):''}<span>${a}<small>${b}</small></span><b>${c}</b></div>`,
+seg=(ls,i)=>'<div class="seg">'+ls.split('|').map((s,j)=>'<span class="'+(i===j?'sel':'')+'">'+s+'</span>').join('')+'</div>',
+big=t=>'<div class="big">'+t+'</div>',money=n=>'<div class="money">'+n+' <small>PKR</small></div>',
+land=(t,val)=>'<div class="land">'+section(t)+money(val)+'</div>',
+check=x=>'<div class="check '+(x?'on':'')+'"></div>',
+alertBox=(t,msg,a,extra='')=>'<div class="alert"><div>'+head(t)+p(msg)+extra+r('<span class="accent">'+a+'</span>')+r('Cancel')+'</div></div>',
+milk=box([17,12,6,1].map(d=>line('Milk','Dec '+d+' · 4 L · West Market','920')).join('')),
+details=box(r('Item','Milk')+r('Amount','920 PKR')+r('Date','17 Dec 2026')+r('Quantity','4 L')+r('Unit price','230 PKR / L')),
+more=section('More details')+box(r('Shop','West Market')+r('Variety','Whole')+r('Category','Groceries  ›')),
+edit=hdr('Edit expense','Cancel')+details+more+cta('Price history  ›','soft')+cta('Save changes')+cta('Delete expense','soft'),
+data=hdr('Journal data','‹ Settings')+section('On this iPhone')+box(cmd('Erase journal…'))+p('Removes all journal data from this iPhone. This cannot be undone.'),
+ask='How much did I spend on milk in December?',
+priceRows=box(line('17 Dec','920 PKR for 4 L','230')+line('12 Dec','920 PKR for 4 L','230')+line('6 Dec','920 PKR for 4 L','230')+line('24 Nov','840 PKR for 4 L','210')),
+login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span></h1>'+stampFor('other')+head(t)+p(desc)+cta(a)+(b?cta(b,'soft'):'')+'</div>',
+fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR')),
+input=s=>'<div class="span">'+s+'</div>';
+const screens={
+ settings:hdr('Settings')+section('Appearance')+seg('System|Paper|Ink',document.documentElement.dataset.effective==='ink'?2:1)+'<div class="land" style="min-height:125px;margin:-8px 0 8px">'+head('Alpine')+'</div>'+box(r('Show Sundial',check(true)))+section('Daybook view')+seg('Daily|Weekly|Monthly|Yearly',0)+section('Your ledger')+box(r('Default currency','PKR')+cmd('Change currency')+r('Storage','This iPhone')+r('Journal data','›'))+section('Privacy')+box(r('Require Face ID',check(false)))+p('Lock Sumrise when you leave the app. You can also unlock with your iPhone passcode.'),
+ currency:hdr('Choose currency','Cancel')+head('Default currency')+p('Choose a currency for your journal.')+input('Search currencies')+currency+cta('Use PKR'),
+ changeCurrency:hdr('Change currency','Cancel')+section('Current default · PKR')+input('Search currencies')+currency+p('Existing expenses keep their original currency.'),
+ new:hdr('New expense','Cancel')+section('Purchase')+box(r('Item','Milk')+r('Amount','920 PKR')+r('Date','17 Dec 2026')+r('Quantity','4 L'))+more+cta('Save expense'),
+ suggest:hdr('Check expense','Cancel')+big('“4 L milk 920 at West Market”')+details+more+cta('Save expense'),
+ draft:hdr('Check details','Cancel')+big('“Milk 920 and bread 360”')+section('Item 1')+box(r('Item','Milk')+r('Amount','920 PKR')+r('Quantity','4 L'))+section('Item 2')+box(r('Item','Bread')+r('Amount','360 PKR')+r('Quantity','2 loaves'))+cta('Save expenses'),
+ pending:hdr('Pending','‹ Daybook')+head('18 December')+box(line('Tea','Price needed','Add price')+line('Milk and eggs','Check details','Review'))+p('Only confirmed payments count toward your total.'),
+ price:hdr('Enter price','Cancel')+head('How much was Tea?')+box(r('Amount','150')+r('Currency','PKR')+r('To record','PKR 150'))+section('Purchase')+box(r('Item','Tea')+r('Date','18 Dec 2026')+r('Quantity','1 cup'))+cta('Save price')+cta('Save and next','soft'),
+ pendingreview:hdr('Review entry','Cancel')+big('“Milk and eggs”')+section('18 December')+box(r('Item','Milk')+r('Amount','Enter price'))+section('18 December')+box(r('Item','Eggs')+r('Amount','Enter price'))+p('Items without prices stay pending.')+cta('Save changes'),
+ all:fx+input('Search expenses')+'<div class="inline">'+input('All dates ⌄')+input('All categories ⌄')+'</div>'+cmd('Choose items')+head('18 December')+box(line('Ride','Transport','740')+line('Fruit & vegetables','Groceries','1,320'))+head('17 December')+box(line('Milk','4 L · West Market','920'))+head('16 December')+box(line('Eating out','Dining','950'))+head('15 December')+box(line('Cleaning supplies','Household','850')),
+ dates:hdr('Date range','Cancel')+section('Include purchases')+box(r('From','1 Dec 2026')+r('Through','18 Dec 2026'))+cta('Apply dates'),
+ items:hdr('Choose items','Apply')+input('Search items')+section('Choose one or more')+box(['Bread','Cleaning supplies','Eating out','Eggs','Milk','Rice','Ride'].map(t=>r(t,t==='Milk'?'✓':'')).join(''))+p('Search to include a name that isn’t listed. Only matching expenses will count.'),
+ filtered:fx+input('Milk')+'<div class="inline">'+input('1–18 Dec ⌄')+input('Groceries ⌄')+'</div>'+head('4 expenses')+money('3,680')+section('December 2026')+milk,
+ edit,delete:edit+alertBox('Delete expense?','This also deletes its edits and linked records.','Delete expense'),
+ source:hdr('Entry history')+section('Included in spending')+details+section('Original entry')+big('“4 L milk 920 at West Market”')+p('17 Dec 2026 · 8:15 AM')+cta('Edit expense'),
+ historical:hdr('Milk')+land('Latest · PKR / L','230')+cta('Compare a new price')+section('Recent prices · PKR / L')+priceRows,
+ compare:hdr('Compare Milk')+section('17 December · West Market')+box(line('4 L · Whole','920 PKR paid','230 / L'))+section('New purchase')+box(r('Amount','960')+r('Quantity','4')+r('Unit','L')+r('Shop','West Market'))+section('New unit price')+money('240')+p('10 PKR more per L than on 17 December.')+cta('Save purchase · PKR 960'),
+ answer:hdr('Answer','Edit question')+big(ask)+land('1–18 Dec 2026','3,680')+head('Milk')+p('4 purchases · 16 L at 230 PKR / L')+milk+cta('View purchases','soft'),
+ sources:hdr('Purchases')+section('Milk · 1–18 December')+milk+head('Total paid')+money('3,680')+cta('Price history','soft'),
+ gaps:hdr('Missing prices')+p('Only confirmed payments count. These entries still need a price.')+box(line('Tea','18 Dec · Pending','Add price')),
+ calculation:hdr('How calculated')+head('Average cost')+p('We divide the total paid by the total quantity after converting compatible units. Each variety is compared separately.')+box(line('November','2,520 PKR · 12 L','210 / L')+line('December','3,680 PKR · 16 L','230 / L'))+head('Comparison dates')+box(r('December','1–18 Dec')+r('November','1–18 Nov'))+p('Only confirmed payments count.'),
+ data,erase:data+alertBox('Erase this journal?','This deletes all expenses, edits, pending items, drafts and older records. This cannot be undone.','Erase permanently',input('Type ERASE')),
+ lock:login('Journal locked','Use Face ID or your iPhone passcode to open Sumrise.','Unlock'),
+ unavailable:login('Sumrise unavailable','Your journal could not be opened on this iPhone.','Try again','Recovery help'),
+ recovery:hdr('Recovery help')+head('Keep Sumrise installed')+p('Deleting the app removes the journal on this iPhone.')+head('Try opening it again')+p('Unlock your iPhone, check available storage and try opening Sumrise again. If needed, update the app.')
+};
+document.body.insertAdjacentHTML('beforeend',screens[k])
+</script></body></html>

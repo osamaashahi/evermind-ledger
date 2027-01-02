@@ -174,27 +174,28 @@ final class PurchaseFlowTests: XCTestCase {
         checkField(total, value: "Daily")
         let ridge = app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch
         XCTAssertTrue(ridge.waitForExistence(timeout: 10))
+        tap(total)
+        XCTAssertTrue(app.buttons["showEntries"].waitForExistence(timeout: 10))
+        checkField(total, value: "Daily")
+        tap(total)
+        XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 10))
         for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
-            tap(total)
+            tap(app.buttons["currentPeriod"])
+            tap(app.buttons[period])
             checkField(total, value: period)
             checkTotal("USD 25.00")
             XCTAssertTrue(app.buttons["pendingCount"].exists)
             XCTAssertTrue(ridge.waitForExistence(timeout: 10))
             capture("Daybook \(period)")
             if period == "Monthly" {
-                // Only the first day is guaranteed to have elapsed. Align with
-                // its tick even when the chart bleeds beyond the list row.
-                let first = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'periodCell-'")).firstMatch
-                XCTAssertTrue(first.waitForExistence(timeout: 10))
-                ridge.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
-                    .withOffset(CGVector(dx: first.frame.midX - ridge.frame.minX, dy: 0)).tap()
-                XCTAssertTrue(app.buttons["ridgeReadout"].waitForExistence(timeout: 10))
-                tap(app.buttons["clearRidgePreview"])
+                ridge.swipeLeft()
+                XCTAssertFalse(app.buttons["clearRidgePreview"].exists)
                 checkField(total, value: "Monthly")
                 XCTAssertTrue(app.buttons["pendingCount"].waitForExistence(timeout: 10))
             }
         }
-        tap(total)
+        tap(app.buttons["currentPeriod"])
+        tap(app.buttons["Weekly"])
         checkField(total, value: "Weekly")
         tap(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'subtotal-'")).firstMatch)
         checkField(total, value: "Daily")
@@ -243,8 +244,8 @@ final class PurchaseFlowTests: XCTestCase {
         checkField(preview(system), value: "Sundial visible")
         tap(app.buttons["Done"])
         XCTAssertTrue(app.buttons["daybookSundial"].waitForExistence(timeout: 15))
-        tap(app.buttons["dayTotal"])
-        tap(app.buttons["dayTotal"])
+        tap(app.buttons["currentPeriod"])
+        tap(app.buttons["Daily"])
         checkField(app.buttons["dayTotal"], value: "Daily")
     }
 
@@ -252,6 +253,11 @@ final class PurchaseFlowTests: XCTestCase {
         start()
         post("Milk 20, Bread 10, Taxi 50", expecting: "Save")
         checkTotal("USD 80.00")
+        tap(app.buttons["dayTotal"])
+        tap(app.buttons["category-USD-groceries"])
+        XCTAssertTrue(app.buttons["categoryTrends"].waitForExistence(timeout: 10))
+        capture("Daybook by category")
+        tap(app.buttons["dayTotal"])
         tap(app.buttons["allEntries"])
         checkTotal("USD 80.00", id: "searchTotal-USD")
         tap(app.buttons["chooseCategory"])

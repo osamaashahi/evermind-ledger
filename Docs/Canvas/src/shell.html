@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sumrise · Screen flows</title><style>/*CSS*/</style><!--LICENSES--></head>
+<body>
+<header id="toolbar">
+ <div class="brand"><button id="navToggle" aria-label="Toggle flows" title="Toggle flows" data-i="sidebar"></button><b>Sumrise<span>.</span></b></div>
+ <div id="layout" class="pair"><button id="boardMode"><i data-i="board"></i>Canvas</button><button id="mapMode"><i data-i="map"></i>Map</button></div>
+ <div class="spacer"></div>
+ <div class="pair" id="theme"><button data-theme="ink"><i data-i="moon"></i>Ink</button><button data-theme="paper"><i data-i="sun"></i>Paper</button></div>
+ <div class="zoom"><button id="minus" title="Zoom out (−)" aria-label="Zoom out" data-i="minus"></button><button id="fit" title="Fit to window (0)"></button><button id="plus" title="Zoom in (+)" aria-label="Zoom in" data-i="plus"></button></div>
+ <button id="download" class="primary" title="Download a standalone HTML copy with all your options" aria-label="Save HTML"><i data-i="save"></i><span>Save HTML</span></button>
+</header>
+<div class="workspace">
+ <aside><div class="finding"><i data-i="search"></i><input id="search" type="search" placeholder="Find a screen" aria-label="Search screens"><kbd>/</kbd></div>
+ <div id="counts"></div><nav></nav>
+ <div class="key"><span>Prototype</span><span>App reference</span><span>Design option</span></div>
+ <button class="help" id="help"><i data-i="help"></i>Canvas guide <kbd>?</kbd></button>
+ </aside>
+ <div id="veil"></div>
+ <main aria-label="Screen flows" tabindex="0"></main>
+</div>
+<div id="inspector" hidden>
+ <div class="inspect-head">
+ <button id="close" title="Back to canvas (Esc)"><i data-i="back"></i><span>Back</span></button>
+ <select id="first" aria-label="Inspect screen"></select><button id="previous" data-i="back" aria-label="Previous screen"></button><button id="next" data-i="next" aria-label="Next screen"></button>
+ <div class="spacer"></div><button id="actual" aria-label="Actual size" title="Actual size (1)">1:1</button><button id="reset" data-i="reset" title="Reset example" aria-label="Reset example"></button>
+ <button id="colour" aria-label="Change appearance"></button>
+ <button id="compare" aria-label="Compare screens"><i data-i="compare"></i>Compare</button>
+ </div>
+ <div class="inspect-grid"></div>
+</div>
+<dialog id="add"><form>
+ <div class="modal-head"><h2>Add beside</h2><button type="button" data-close data-i="close" aria-label="Cancel"></button></div>
+ <p id="target"></p>
+ <label>Screen name<input type="text" id="name" required maxlength="54" placeholder="e.g. Review with a shorter headline"></label>
+ <label>Source<select id="source"></select></label>
+ <label id="upload">Screenshot<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+ <label>Relationship<select id="kind"><option value="option">Alternative design</option><option value="step">Next step in this flow</option></select></label>
+ <p>Changes stay in this tab. Use <b>Save HTML</b> to keep a copy with your additions.</p>
+ <button class="primary">Add screen</button>
+</form></dialog>
+<dialog id="guide"><div class="modal-head"><h2>Canvas guide</h2><button data-close data-i="close" aria-label="Close"></button></div>
+<p>Each row follows one task. Arrows show the next step. Dotted links mark alternatives. Drag across a row or use its arrows. The map shows every flow at once.</p>
+<p><b>Open a screen</b> to inspect it. Choose Compare to place any two screens side by side. Prototype edits reset when you leave inspection.</p>
+<p><b>App references</b> are static HTML interpretations of the QA branch. Prototypes and design options use sample purchases. Screens are drawn at 390 × 844. Zoom scales the entire frame. Choose <b>1:1</b> in inspection for the actual CSS size.</p>
+<p><b>Use +</b> beside a title to insert a screenshot or reuse an existing screen. Save HTML downloads a new offline canvas. Only the arrangement, added screens and appearance are saved.</p>
+<p><kbd>/</kbd> Search &nbsp; <kbd>−</kbd> <kbd>+</kbd> Zoom &nbsp; <kbd>0</kbd> Fit &nbsp; <kbd>Esc</kbd> Back</p>
+</dialog>
+<div id="status" role="status"></div>
+<script type="application/json" id="flows">/*FLOWS*/</script>
+<script type="application/json" id="artifacts">/*ASSETS*/</script>
+<script>/*MAIN*/</script>
+</body></html>

@@ -1,0 +1,88 @@
+"""Build both offline documents using only Python's standard library."""
+from pathlib import Path
+import argparse
+import base64
+import hashlib
+import json
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--check", action="store_true", help="Fail when the tracked canvas needs review or rebuilding")
+args = parser.parse_args()
+
+src=Path(__file__).resolve().parent
+out=src.parent
+def read(name): return (src/name).read_text()
+def url(name):return 'data:image/png;base64,'+base64.b64encode((src/name).read_bytes()).decode()
+def script(obj):return json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c')
+journal=read('journal.html')
+icons=journal[journal.index('const plates='):journal.index('function requestTrend(')]
+base=journal.split('<style>')[1].split('#app{')[0]
+fonts=base[:base.index(':root{')]
+base=base[len(fonts):]
+art=''.join(':root[data-effective='+x+']{--art:url('+url(x+'.png')+')}' for x in ['ink','paper'])
+licenses='\n'.join(p.read_text() for p in sorted(src.glob('OFL*.txt')))
+trendjs=read('trends.js')
+trends=read('trends-shell.html').replace('/*base*/','__FONTS__'+base+'__ART__').replace('/*icons*/',icons).replace('/*css*/',read('trends.css')+read('compact.css')).replace('/*js*/',trendjs)
+if not args.check:
+    (out/'Sumrise-Trends-Compact.html').write_text(trends.replace('__FONTS__',fonts).replace('__ART__',art).replace('<!--LICENSES-->','<!--'+licenses+'-->'))
+trends=trends.replace('new URLSearchParams(location.search)',"new URLSearchParams('__QUERY__')").replace('</style>',"""nav,.switch,footer,section>h2,section>p,main section{display:none!important}
+main{display:block;max-width:none;margin:0;padding:0}
+main section.visible{display:block!important}
+article{height:100dvh;border-radius:0;box-shadow:none}
+</style>""").replace('</script>',"""if(params.has('omit'))$('#omit').click();
+if(params.has('change'))$('#review .story').click();
+if(params.has('rice')){product='Rice';price()}
+if(params.has('receipts'))$('#receipts').click();
+</script>""")
+ref=read('reference.html').replace('/*base*/','__FONTS__'+base+'__ART__').replace('/*icons*/',icons)
+shared=trendjs[trendjs.index('const stock='):trendjs.index('const sum=')].replace('const db=','const ledgerData=')
+journal=journal.replace(fonts,'__FONTS__').replace('/*ART*/','__ART__ #report{--scene-img:var(--art)}').replace("today='2027-01-02'","today='2026-12-18'").replace("selected='2026-12-29'","selected=opt.has('saved')?'2026-12-17':today").replace('let shown=4','let shown=5')
+journal=journal[:journal.index('// Example week.')]+shared+"""
+for(const key of Object.keys(db))if(key>='2026-10-01')db[key]=[];
+const mapped=new Map();
+ledgerData.forEach((list,i)=>list.forEach(r=>{
+ const key='2026-'+(i+10)+'-'+String(r.day).padStart(2,'0');
+ db[key].push([r.label,r.paid,r.qty?r.qty+' '+stock[r.label][0]+' · West Market':cap(r.cat)]);
+ mapped.set(r.label,r.cat)
+}));
+"""+journal[journal.index('const sum=rows=>'):]
+journal=journal.replace('function classify(item){','function classify(item){if(mapped.has(item))return mapped.get(item);')
+journal=journal.replace('</script>',"""const frame=opt.get('frame');
+if(frame==='period')$('#period').click();
+if(frame==='date'||frame==='weeks')$('#date').click();
+if(frame==='fold'){const a=$('details');a.open=true}
+if(frame==='nodial')$('.dial-button').style.display='none';
+if(frame==='menu')$('#menu').click();
+if(frame==='excluded'){omitted=true;compare()}
+if(frame==='closed'){shown=4;compare()}
+if(frame==='scope')$('#scope').click();
+if(['groceries','item','purchases'].includes(frame)){filter='groceries';if(frame!=='groceries')item='Milk';compare();if(frame==='purchases')$('#open-rows').click()}
+if(frame==='ask'){ask();$('#term').value='Milk';}
+</script>""")
+assets=dict(fonts=fonts,art=art,journal=journal,ref=ref,trends=trends)
+manifest=json.loads(read('flows.json'))
+html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/',read('canvas.js')).replace('/*FLOWS*/',script(manifest)).replace('/*ASSETS*/',script(assets)).replace('<!--LICENSES-->','<!--'+licenses+'-->')
+# A visible change can come from any SwiftUI file, including a new screen.
+# Review its linked examples before rebuilding and committing this manifest.
+app = out.parents[1] / 'Evermind'
+inputs = [*app.glob('Interface/**/*.swift'), *app.glob('Assets.xcassets/Etching-*/**/*.svg'),
+          app/'EvermindApp.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
+          app/'Core/DaybookRidge.swift', app/'Core/AlpineProfile.swift', app/'Core/ExpenseCategory.swift']
+review = out / 'screen-sources.json'
+canvas = out / 'Sumrise-Canvas.html'
+if app.is_dir():
+    current = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)}
+    if args.check:
+        saved = json.loads(review.read_text())
+        changed = sorted(k for k in current.keys() | saved.keys() if current.get(k) != saved.get(k))
+        if changed:
+            raise SystemExit("Review these screens in Docs/Canvas and rebuild with python3 Docs/Canvas/src/build.py:\n" +
+                             "\n".join(changed))
+    else:
+        review.write_text(json.dumps(current, indent=2) + "\n")
+if args.check:
+    if not canvas.is_file() or canvas.read_text() != html:
+        raise SystemExit("The offline canvas is stale. Run python3 Docs/Canvas/src/build.py")
+else:
+    canvas.write_text(html)
+print(len(manifest),'flows,',sum(len(f[2]) for f in manifest),'frames')

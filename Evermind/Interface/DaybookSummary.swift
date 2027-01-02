@@ -7,6 +7,7 @@ struct DaybookSummary: View {
     let selected: String
     let today: String
     let entryCurrency: LedgerCurrency?
+    let grouped: Bool
     let perform: (JournalAction) -> Void
 
     @AppStorage("daybookShowSundial") private var showSundial = true
@@ -29,7 +30,7 @@ struct DaybookSummary: View {
         let day = point?.day ?? selected
         let phase = LunarPhase(day: day)
         VStack(alignment: .leading, spacing: 0) {
-            header(phase: phase, point: point)
+            header(phase: phase)
                 .contentShape(Rectangle())
                 .modifier(DaySwipe { delta in
                     let forward = direction == .rightToLeft ? delta > 0 : delta < 0
@@ -75,7 +76,7 @@ struct DaybookSummary: View {
     }
 
     @ViewBuilder
-    private func header(phase: LunarPhase, point: DaybookRidge.Point?) -> some View {
+    private func header(phase: LunarPhase) -> some View {
         let totals = window.summary.totals
         let stacked = typeSize.isAccessibilitySize || (totals?.count ?? 0) > 1
         VStack(alignment: .leading, spacing: 0) {
@@ -100,7 +101,7 @@ struct DaybookSummary: View {
                     }
                 }
             }
-            details(point)
+            details
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, 4)
@@ -138,7 +139,7 @@ struct DaybookSummary: View {
 
     private func totalButton(_ totals: [LedgerCurrency: Int64]?) -> some View {
         let codes = totals?.keys.sorted { $0.code < $1.code } ?? []
-        return Button { perform(.cyclePeriod) } label: {
+        return Button { perform(.toggleGrouping) } label: {
             VStack(alignment: .leading, spacing: 2) {
                 if let totals {
                     if totals.isEmpty {
@@ -156,7 +157,7 @@ struct DaybookSummary: View {
         .accessibilityIdentifier("dayTotal")
         .accessibilityLabel(Text(verbatim: spokenTotal(totals)))
         .accessibilityValue(period.rawValue)
-        .accessibilityHint("Switch to \(period.next.rawValue.lowercased()) view")
+        .accessibilityHint(grouped ? "Show entries in date order" : "Group by category")
     }
 
     private func spokenTotal(_ totals: [LedgerCurrency: Int64]?) -> String {
@@ -182,7 +183,11 @@ struct DaybookSummary: View {
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: amount)
                 .accessibilityIdentifier("todayAmount")
             if let currency {
-                Text(currency.code).font(.journalMeta(.caption)).fixedSize()
+                HStack(spacing: 4) {
+                    Text(currency.code).font(.journalMeta(.caption))
+                    Image(systemName: grouped ? "chevron.up" : "chevron.down")
+                        .font(.caption2).foregroundStyle(Color.accentColor)
+                }.fixedSize()
             }
             if period == .weekly && window.last > today && text.count <= 5 && !compact && !large {
                 Text("so far").font(.journalItalic(.footnote)).foregroundStyle(Color.journalMuted)
@@ -192,76 +197,39 @@ struct DaybookSummary: View {
         .foregroundStyle(Color.daybookInk)
     }
 
-    @ViewBuilder
-    private func details(_ point: DaybookRidge.Point?) -> some View {
-        if let point, preview != nil {
-            HStack(spacing: 4) {
-                Button { choose(point) } label: {
-                    HStack(spacing: 5) {
-                        Text(point.caption(for: period)).textCase(.uppercase)
-                            .font(.journalMeta(.caption2)).foregroundStyle(Color.accentColor)
-                        Text(point.valueLabel).font(.journal(.subheadline)).monospacedDigit()
-                        Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Color.accentColor)
+    private var details: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 7))
+        layout {
+            Menu {
+                ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
+                    Button {
+                        if view != period { perform(.inspect(selected, view)) }
+                    } label: {
+                        if view == period { Label(view.rawValue, systemImage: "checkmark") }
+                        else { Text(view.rawValue) }
                     }
-                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.7)
-                    .frame(minHeight: 44)
                 }
-                .accessibilityIdentifier("ridgeReadout")
-                .accessibilityHint(period == .yearly ? "Open month" : "Open \(period == .weekly ? "week" : "day")")
-                Button { preview = nil } label: {
-                    Image(systemName: "xmark").font(.footnote)
-                        .frame(width: 44, height: 44).contentShape(Rectangle())
+            } label: {
+                HStack(spacing: 4) {
+                    Text(period.rawValue).font(.journal(.subheadline))
+                    Image(systemName: "chevron.down").font(.caption2).foregroundStyle(Color.accentColor)
                 }
-                .accessibilityLabel("Close amount preview")
-                .accessibilityIdentifier("clearRidgePreview")
+                .frame(minHeight: 44)
             }
-            .accessibilityAction(.escape) { preview = nil }
-        } else {
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-                : AnyLayout(HStackLayout(spacing: 7))
-            layout {
-                Menu {
-                    ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
-                        Button {
-                            if view != period { perform(.inspect(selected, view)) }
-                        } label: {
-                            if view == period { Label(view.rawValue, systemImage: "checkmark") }
-                            else { Text(view.rawValue) }
-                        }
-                    }
-                } label: {
-                    HStack(spacing: 4) {
-                        Text(period.rawValue).font(.journal(.subheadline))
-                        Image(systemName: "chevron.down").font(.caption2).foregroundStyle(Color.accentColor)
-                    }
-                    .frame(minHeight: 44)
-                }
-                .accessibilityIdentifier("currentPeriod")
+            .accessibilityIdentifier("currentPeriod")
+            if window.summary.pending > 0 {
                 if !typeSize.isAccessibilitySize { Color.journalRule.frame(width: 1, height: 13) }
-                counts
-            }
-            .font(.footnote)
-        }
-    }
-
-    private var counts: some View {
-        let count = window.summary.entries.count
-        let pending = window.summary.pending
-        return HStack(spacing: 4) {
-            Text(count == 1 ? "1 entry" : "\(count) entries").foregroundStyle(Color.journalBody)
-            if pending > 0 {
-                Text("·").foregroundStyle(Color.journalBody)
                 Button { perform(.page(.pending)) } label: {
                     HStack(spacing: 2) {
-                        Text("\(pending) pending")
-                        Image(systemName: "chevron.right").font(.caption2).accessibilityHidden(true)
-                    }
-                    .frame(minHeight: 44)
+                        Text("\(window.summary.pending) pending")
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }.frame(minHeight: 44)
                 }
                 .foregroundStyle(Color.journalPending)
                 .accessibilityIdentifier("pendingCount")
             }
         }
-        .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.78)
+        .font(.footnote)
     }
 }

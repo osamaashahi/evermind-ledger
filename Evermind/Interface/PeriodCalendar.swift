@@ -77,6 +77,7 @@ struct RidgeTimeline: View {
     @State private var isHorizontal: Bool?
 
     private var points: [DaybookRidge.Point] { ridge.points }
+
     private var shortPeriod: Bool { period == .daily || period == .weekly }
     private var selectionColor: Color { scheme == .dark ? .daybookInk : .journalAccent }
 
@@ -112,9 +113,17 @@ struct RidgeTimeline: View {
             ZStack {
                 AlpineRidge(fractions: values, active: rtl ? points.count - 1 - active : active, phase: phase)
                 scrubArea(proxy)
+                if preview != nil {
+                    let index = rtl ? points.count - 1 - active : active
+                    let profile = AlpineProfile(fractions: values, width: proxy.size.width)
+                    if let pin = profile.samples[index] {
+                        readout(point, pin: pin, width: proxy.size.width)
+                    }
+                }
             }
         }
         .frame(height: 86)
+        .padding(.top, 20)
         .padding(.horizontal, -AlpineProfile.inset)
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("daybookRidge")
@@ -125,13 +134,30 @@ struct RidgeTimeline: View {
             if points.indices.contains(next), !points[next].future { preview = next }
         }
         .accessibilityAction { choose(point) }
+        .accessibilityAction(.escape) { preview = nil }
         .accessibilityHint("Adjust to explore, then double tap to open.")
+    }
+
+    private func readout(_ point: DaybookRidge.Point, pin: CGPoint, width: CGFloat) -> some View {
+        let labelWidth = min(width - 8, (point.group.totals?.count ?? 0) > 1 ? 240 : 144)
+        let center = min(width - labelWidth / 2 - 4, max(labelWidth / 2 + 4, pin.x))
+        // SwiftUI mirrors positioning in RTL. The profile already uses physical coordinates.
+        return Text(verbatim: point.valueLabel)
+            .font(.journal(.subheadline)).monospacedDigit()
+            .lineLimit(1).minimumScaleFactor(0.55)
+            .padding(.horizontal, 6).padding(.vertical, 2)
+            .background(.thinMaterial, in: Capsule())
+            .frame(width: labelWidth)
+            .position(x: direction == .rightToLeft ? width - center : center, y: pin.y - 26)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .transaction { $0.animation = nil }
     }
 
     @ViewBuilder private func scrubArea(_ proxy: GeometryProxy) -> some View {
         let width = proxy.size.width
         let area = Color.clear.contentShape(Rectangle())
-            .onTapGesture { location in track(x: location.x, width: width, final: true) }
+            .onTapGesture { location in track(x: location.x, width: width, final: true, tap: true) }
         if #available(iOS 18, *) {
             area.gesture(HorizontalJournalPan { pan in
                 switch pan.state {
@@ -154,20 +180,22 @@ struct RidgeTimeline: View {
                     if isHorizontal == true { track(x: value.location.x, width: width, final: true) }
                     isHorizontal = nil
                 })
-                .onChange(of: dragging) { if !dragging { isHorizontal = nil } }
+                .onChange(of: dragging) { if !dragging { isHorizontal = nil; preview = nil } }
         }
     }
 
-    private func track(x: CGFloat, width: CGFloat, final: Bool) {
+    private func track(x: CGFloat, width: CGFloat, final: Bool, tap: Bool = false) {
         let offset = (direction == .rightToLeft ? width - x : x) - AlpineProfile.inset
         let span = max(1, width - 2 * AlpineProfile.inset)
         let i = min(points.count - 1, max(0, Int(offset / span * CGFloat(points.count))))
         guard points.indices.contains(i), !points[i].future else {
-            if final { preview = nil }
+            preview = nil
             return
         }
-        if final && shortPeriod { choose(points[i]) }
-        else if preview != i { preview = i }
+        if final {
+            preview = nil
+            if tap || shortPeriod { choose(points[i]) }
+        } else if preview != i { preview = i }
     }
 
     private func labels(_ indices: [Int]) -> some View {

@@ -11,6 +11,7 @@ case "$*" in
 esac
 unset EVERMIND_RUN_INTERPRETATION_PROBE EVERMIND_RUN_EVALUATION
 swift --version
+python3 -BS Docs/Canvas/src/build.py --check
 python3 -BS Scripts/check-v13.py
 swiftc -frontend -parse Evermind/EvermindApp.swift Evermind/Interface/*.swift EvermindUITests/*.swift SumriseWidget/*.swift
 log=$(mktemp)
@@ -26,6 +27,7 @@ suites=(
   ExpenseCategoryTests CategorySpendingTests ElectricityQuantityTests EntryHistoryPresentationTests
   JournalIntentTests JournalSwipeTests WeekdayDialTests ShopEntryTests ShopPriceTests ShopStorageTests
   GroceryRecallTests QuantityReminderTests BackupMergeTests SpendingTrendsTests DaybookPeriodTests
+  JournalReviewTests DaybookRidgeTests AlpineProfileTests
 )
 if [[ $mode == quick ]]; then
   filter=$(IFS='|'; echo "${suites[*]}")

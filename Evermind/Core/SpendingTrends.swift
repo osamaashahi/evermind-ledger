@@ -160,7 +160,7 @@ struct SpendingTrends: Sendable {
     let breakdown: TrendBreakdown?
 
     init(snapshot: LedgerSnapshot, today: String, currency: LedgerCurrency,
-         scope: TrendScope = .all, month: Int = 5) throws {
+         scope: TrendScope = .all, month: Int = 5, excluding: UUID? = nil) throws {
         guard (0..<6).contains(month), PurchaseDay.date(today, zone: .gmt) != nil,
               let first = PurchaseDay.date(String(today.prefix(8)) + "01", zone: .gmt),
               let day = Int(today.suffix(2)) else { throw SpendingError.invalidRange }
@@ -169,7 +169,7 @@ struct SpendingTrends: Sendable {
         self.month = month
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .gmt
-        // A seventh, hidden month supplies the baseline for the first bar.
+        // A seventh, hidden month supplies the baseline for the first month.
         let windows = try (-6...0).map { offset -> TrendMonth in
             guard let date = calendar.date(byAdding: .month, value: offset, to: first)
             else { throw SpendingError.invalidRange }
@@ -179,6 +179,7 @@ struct SpendingTrends: Sendable {
         let range = windows[0].start...today
         let key = scope.id
         let entries = Self.entries(in: snapshot, currency: currency, range: range).filter {
+            if let excluding, $0.purchase?.id == excluding { return false }
             switch scope {
             case .all: return true
             case .category: return $0.scope.category == scope.category
