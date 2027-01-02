@@ -22,7 +22,9 @@ struct JournalScreen: View {
 private struct JournalContent: View {
     let ledger: LedgerSession
     @Binding var composers: ChatComposers
-    @AppStorage("daybookPeriod") private var period = DaybookPeriod.daily
+    @AppStorage("daybookPeriod") private var preferredPeriod = DaybookPeriod.daily
+    @State private var showingWidgetDay = false
+    private var period: DaybookPeriod { showingWidgetDay ? .daily : preferredPeriod }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var page: JournalPage
     @Binding var selectedDay: String?
@@ -130,6 +132,7 @@ private struct JournalContent: View {
                 asking = false
             }
         }
+        .onChange(of: preferredPeriod) { showingWidgetDay = false }
         .onChange(of: page) { _, destination in
             if destination == .day { navigation.finishPeriodVisit(today: today) }
         }
@@ -277,7 +280,7 @@ private struct JournalContent: View {
             selectDay(now)
             present(.manual)
         case .today:
-            period = .daily
+            showingWidgetDay = true
             selectDay(now)
         case .ask:
             if case .message = page { back() }
@@ -662,7 +665,8 @@ private struct JournalContent: View {
         case .inspect(let key, let view):
             if key != destinationDay { receipt = nil }
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {
-                period = view
+                showingWidgetDay = false
+                preferredPeriod = view
                 selectDay(key)
             }
         case .expenses(let scope):

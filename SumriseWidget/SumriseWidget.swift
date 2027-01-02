@@ -20,79 +20,114 @@ private struct Days: TimelineProvider {
     }
 }
 
-/// No shared container. This extension has no access to the journal or its lock.
+// Only the civil date and the original dial drawing are shared with the app.
+extension Color {
+    static var conversation: Color {
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0.094, green: 0.118, blue: 0.106, alpha: 1)
+            : UIColor(red: 0.929, green: 0.894, blue: 0.827, alpha: 1) })
+    }
+
+    static var journalAccent: Color { .accentColor }
+}
+
 private struct ShortcutView: View {
     let day: JournalDay
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.colorScheme) private var scheme
-    private var paper: Color {
-        scheme == .dark ? Color(red: 0.094, green: 0.118, blue: 0.106) : Color(red: 0.929, green: 0.894, blue: 0.827)
-    }
+
     private var ink: Color {
         scheme == .dark ? Color(red: 0.929, green: 0.894, blue: 0.827) : Color(red: 0.122, green: 0.165, blue: 0.133)
     }
 
+    private let addURL = URL(string: "sumrise://new")!
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            (Text("Sumrise").italic() + Text(".").foregroundColor(Color.accentColor))
-                .font(.system(.title2, design: .serif, weight: .medium))
-            Text(day.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
-                .textCase(.uppercase)
-                .font(.system(.caption2, design: .monospaced, weight: .medium))
-                .tracking(0.6).padding(.top, 2)
-            Spacer(minLength: 4)
-            if family == .systemSmall {
-                newExpense
-            } else {
-                HStack(spacing: 8) {
-                    Link(destination: URL(string: "sumrise://new")!) { newExpense }
-                    Link(destination: URL(string: "sumrise://today")!) {
-                        Text("Today").frame(maxWidth: .infinity, minHeight: 36)
-                            .background(paper, in: Capsule())
-                            .overlay { Capsule().strokeBorder(ink.opacity(0.35)) }
-                            .accessibilityLabel("Today’s spending")
-                    }
-                    Link(destination: URL(string: "sumrise://ask")!) {
-                        Text("Ask").frame(maxWidth: .infinity, minHeight: 36)
-                            .background(paper, in: Capsule())
-                            .overlay { Capsule().strokeBorder(ink.opacity(0.35)) }
-                            .accessibilityLabel("Ask about spending")
-                    }
-                }
-                .font(.subheadline.weight(.semibold))
+        Group {
+            switch family {
+            case .accessoryCircular:
+                Image(systemName: "plus").font(.title2.weight(.medium))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(AccessoryWidgetBackground())
+                    .accessibilityLabel("New expense")
+            case .systemMedium: daybook
+            default: quickEntry
             }
         }
-        .foregroundStyle(ink)
-        .lineLimit(1).minimumScaleFactor(0.7)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        // The medium widget has three explicit links. A tap outside them
-        // opens the journal without requesting a new expense.
-        .widgetURL(family == .systemSmall ? URL(string: "sumrise://new") : nil)
-        .containerBackground(for: .widget) {
-            ZStack {
-                paper
-                Image("Rakaposhi").resizable().scaledToFit()
-                    .frame(maxWidth: .infinity)
-                    .offset(y: family == .systemSmall ? 4 : 0)
-                    .accessibilityHidden(true)
-            }
-        }
+        .foregroundStyle(renderingMode == .fullColor ? ink : Color.primary)
+        .lineLimit(1).minimumScaleFactor(0.74)
+        .widgetURL(family == .systemMedium ? nil : addURL)
+        .containerBackground(for: .widget) { Color.conversation }
+    }
+
+    private var date: some View {
+        Text(day.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
+            .textCase(.uppercase)
+            .font(.system(.caption2, design: .monospaced, weight: .medium))
+            .tracking(0.5)
     }
 
     private var newExpense: some View {
-        Label("Expense", systemImage: "plus")
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 12).frame(minHeight: 36)
-            // System tint can flatten an opaque fill and its label into one
-            // color. Outline the same capsule in accented or vibrant mode.
-            .foregroundStyle(renderingMode == .fullColor ? paper : ink)
-            .background {
-                if renderingMode == .fullColor { Capsule().fill(ink) }
-                else { Capsule().strokeBorder(ink) }
+        Label {
+            Text("Expense")
+        } icon: {
+            Image(systemName: "plus").font(.callout).foregroundStyle(Color.accentColor).widgetAccentable()
+        }
+        .font(.system(.headline, design: .serif, weight: .medium))
+        .accessibilityLabel("New expense")
+    }
+
+    private var quickEntry: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            date
+            Sundial(day: PurchaseDay.key(day.date))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+            newExpense
+        }
+        .padding(14)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var daybook: some View {
+        VStack(spacing: 0) {
+            Link(destination: URL(string: "sumrise://today")!) {
+                VStack(alignment: .leading, spacing: 3) {
+                    (Text("Sumrise").italic() + Text(".").foregroundColor(Color.accentColor))
+                        .font(.system(.title2, design: .serif, weight: .medium))
+                    date
+                }
+                .padding(.horizontal, 16).padding(.top, 13)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(alignment: .trailing) {
+                    if renderingMode == .fullColor {
+                        GeometryReader { geometry in
+                            Image("Rakaposhi").resizable().scaledToFit()
+                                .frame(width: geometry.size.width * 0.83, height: geometry.size.height, alignment: .bottomTrailing)
+                                .frame(maxWidth: .infinity, alignment: .trailing)
+                                .accessibilityHidden(true)
+                        }
+                    } else {
+                        Sundial(day: PurchaseDay.key(day.date)).padding(6)
+                    }
+                }
+                .contentShape(Rectangle())
             }
-            .widgetAccentable()
-            .accessibilityLabel("New expense")
+            .accessibilityLabel("Today’s spending")
+            Divider()
+            HStack(spacing: 0) {
+                Link(destination: addURL) {
+                    newExpense.frame(maxWidth: .infinity, minHeight: 48)
+                }
+                Divider().frame(height: 21)
+                Link(destination: URL(string: "sumrise://ask")!) {
+                    Text("Ask").font(.system(.headline, design: .serif, weight: .medium))
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .accessibilityLabel("Ask about spending")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
@@ -104,6 +139,7 @@ struct SumriseWidget: Widget {
         }
         .configurationDisplayName("Sumrise")
         .description("Add an expense, check today’s spending or ask a question.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular])
     }
 }

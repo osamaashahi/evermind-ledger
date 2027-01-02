@@ -18,7 +18,50 @@ final class SpendingTrendsTests: XCTestCase {
     private func trends(_ rows: [Purchase], scope: TrendScope = .all, month: Int = 5,
                         today: String = "2027-07-12") throws -> SpendingTrends {
         let snapshot = LedgerSnapshot(currency: pkr, purchases: rows, pending: [])
-        return try SpendingTrends(snapshot: snapshot, today: today, currency: pkr, scope: scope, month: month)
+        return try SpendingTrends(snapshot: snapshot, today: today, currency: pkr, scope: scope, periodIndex: month)
+    }
+
+    func testWeeklyTrendsKeepFullWeekLabelsAndMatchWeekdaysAcrossNewYear() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2026-12-21", 110), paid("Milk", "2026-12-26", 990),
+            paid("Milk", "2026-12-28", 125), paid("Rice", "2027-01-01", 50),
+            paid("Rice", "2027-01-02", 900)
+        ], pending: [])
+        let report = try SpendingTrends(snapshot: snapshot, today: "2027-01-01", currency: pkr,
+                                        interval: .weekly, firstWeekday: 2)
+        XCTAssertEqual(report.selected.start, "2026-12-28")
+        XCTAssertEqual(report.selected.last, "2027-01-03")
+        XCTAssertEqual(report.current.paid, 175)
+        XCTAssertEqual(report.previous.end, "2026-12-25")
+        XCTAssertEqual(report.delta, 65)
+        XCTAssertEqual(report.pace.map(\.current), [125, 125, 125, 125, 175])
+        XCTAssertEqual(report.pace.last?.previous, 110)
+        let closed = try SpendingTrends(snapshot: snapshot, today: "2027-01-01", currency: pkr,
+                                        periodIndex: 4, interval: .weekly, firstWeekday: 1)
+        XCTAssertEqual(closed.current.start, "2026-12-20")
+        XCTAssertEqual(closed.current.paid, 1100)
+        XCTAssertTrue(closed.pace.isEmpty)
+    }
+
+    func testYearlyPaceComparesCalendarMonthsAcrossLeapYear() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2027-01-04", 100), paid("Milk", "2027-02-28", 100),
+            paid("Milk", "2027-03-05", 300), paid("Milk", "2027-03-06", 900),
+            paid("Milk", "2028-02-29", 220), paid("Milk", "2028-03-05", 350)
+        ], pending: [])
+        let report = try SpendingTrends(snapshot: snapshot, today: "2028-03-05", currency: pkr,
+                                        scope: .category(.groceries), interval: .yearly)
+        XCTAssertEqual(report.current.start, "2028-01-01")
+        XCTAssertEqual(report.previous.end, "2027-03-05")
+        XCTAssertEqual(report.pace.map(\.current), [0, 220, 570])
+        XCTAssertEqual(report.pace.map(\.previous), [100, 200, 500])
+        XCTAssertEqual(report.delta, 70)
+        XCTAssertEqual(report.changes.first?.delta, 70)
+        let leap = try SpendingTrends(snapshot: snapshot, today: "2028-02-29", currency: pkr, interval: .yearly)
+        XCTAssertEqual(leap.previous.end, "2027-02-28")
+        XCTAssertEqual(leap.current.end, "2028-02-28")
+        XCTAssertEqual(leap.selected.paid, 220)
+        XCTAssertNil(leap.delta)
     }
 
     func testSixBarsUsePaymentDatesAndMatchedDaysWithSeparateFullMonthBaseline() throws {
@@ -26,9 +69,9 @@ final class SpendingTrendsTests: XCTestCase {
                     paid("Tea", "2027-06-12", 300), paid("Tea", "2027-06-13", 400),
                     paid("Tea", "2027-07-12", 500), paid("Tea", "2027-07-13", 800)]
         let report = try trends(rows)
-        XCTAssertEqual(report.months.map(\.start), ["2027-02-01", "2027-03-01", "2027-04-01",
+        XCTAssertEqual(report.periods.map(\.start), ["2027-02-01", "2027-03-01", "2027-04-01",
                                                    "2027-05-01", "2027-06-01", "2027-07-01"])
-        XCTAssertEqual(report.months.map(\.paid), [200, nil, nil, nil, 700, 500])
+        XCTAssertEqual(report.periods.map(\.paid), [200, nil, nil, nil, 700, 500])
         XCTAssertTrue(report.selected.isPartial)
         XCTAssertEqual(report.current.purchases, [rows[4]])
         XCTAssertEqual(report.previous.end, "2027-06-12")
@@ -44,7 +87,7 @@ final class SpendingTrendsTests: XCTestCase {
     func testShorterLeapMonthLimitsComparisonWithoutHidingPaidAmount() throws {
         let report = try trends([paid("Tea", "2028-02-29", 100), paid("Tea", "2028-03-29", 300),
                                  paid("Tea", "2028-03-30", 500)], today: "2028-03-30")
-        XCTAssertEqual(report.months.first?.start, "2027-10-01")
+        XCTAssertEqual(report.periods.first?.start, "2027-10-01")
         XCTAssertEqual(report.selected.paid, 800)
         XCTAssertEqual(report.current.paid, 300)
         XCTAssertEqual(report.current.end, "2028-03-29")

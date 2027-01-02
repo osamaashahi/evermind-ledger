@@ -69,12 +69,14 @@ if(frame==='dialHold')sundialPicker.preview(2);
 if(frame==='crossWeek'){selected='2026-01-01';lastVisible=monday(selected);render(false)}
 if(frame==='periodExpenses')$('#total').click();
 if(frame==='menu')$('#menu').click();
+if(frame==='weekReport'||frame==='yearReport'){trendInterval=frame==='weekReport'?'weekly':'yearly';compare()}
 if(frame==='closed'){shown=4;compare()}
 if(frame==='scope')$('#scope').click();
 if(['groceries','item','purchases'].includes(frame)){filter='groceries';if(frame!=='groceries')item='Milk';compare();if(frame==='purchases')$('#open-rows').click()}
 if(frame==='ask'){ask();$('#term').value='Milk';}
 </script>""")
-assets=dict(fonts=fonts,art=art,journal=journal,ref=ref,trends=trends)
+concepts=read('concepts.html').replace('_BASE_','__FONTS__'+base).replace('_ICONS_',icons).replace('_DATA_',trendjs[trendjs.index('const stock='):trendjs.index('const mast=')])
+assets=dict(fonts=fonts,art=art,journal=journal,ref=ref,trends=trends,concepts=concepts)
 manifest=json.loads(read('flows.json'))
 html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/',read('canvas.js')).replace('/*FLOWS*/',script(manifest)).replace('/*ASSETS*/',script(assets)).replace('<!--LICENSES-->','<!--'+licenses+'-->')
 # A visible change can come from any SwiftUI file, including a new screen.
@@ -86,6 +88,7 @@ review = out / 'screen-sources.json'
 canvas = out / 'Sumrise-Canvas.html'
 if app.is_dir():
     current = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)}
+    current['../SumriseWidget/SumriseWidget.swift'] = hashlib.sha256((app.parent/'SumriseWidget/SumriseWidget.swift').read_bytes()).hexdigest()
     if args.check:
         saved = json.loads(review.read_text())
         changed = sorted(k for k in current.keys() | saved.keys() if current.get(k) != saved.get(k))

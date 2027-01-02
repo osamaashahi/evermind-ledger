@@ -924,7 +924,10 @@ dialog{max-width:100%}
 #widen{margin-left:-10px;min-width:36px;height:44px}
 #scope{margin-left:auto;font-size:15px;max-width:56%;overflow-wrap:anywhere}
 .trend-page{overflow-y:auto;padding:0 var(--gutter) 28px;scrollbar-width:none}
-#report .scene{display:flex;width:calc(100% + 2 * var(--gutter));flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;margin-inline:calc(-1 * var(--gutter));min-height:clamp(143px,41vw,205px);padding:4px var(--gutter);background:var(--scene-img) center right/100% auto no-repeat;box-shadow:none;text-shadow:0 0 5px var(--bg),0 0 5px var(--bg)}
+#report .scene{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:0 0 15px;text-align:left}
+.intervals{display:flex;gap:3px;padding-block:5px}
+.intervals button{flex:1;min-height:36px;font-size:14px;border-radius:22px;color:var(--body)}
+.intervals button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #report .scene b{font:clamp(38px,11.5vw,56px)/1.15 Book;letter-spacing:-1.5px;display:flex;gap:6px;align-items:baseline}
 .scene b small{font:12px Meta;letter-spacing:0}
 .scene .link{min-height:31px}
@@ -953,7 +956,6 @@ dialog{max-width:100%}
 .follow{min-height:44px}
 
 #report header h2{font-size:26px}
-#report .scene{min-height:140px}
 #report .scene b{font-size:42px}
 #report .period-choice{display:flex;align-items:center;gap:5px;position:relative;color:var(--accent);min-height:44px}
 .period-choice select{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
@@ -963,9 +965,8 @@ dialog{max-width:100%}
 #report .change{min-height:55px}
 .change .plate{width:27px;height:27px}
 #report .change b{font:16px var(--sans)}
-.aside h3{font-size:23px;padding:12px 0}
 .legend,.metric,.rate{display:flex;align-items:center;justify-content:space-between;font-size:15px;border-top:1px solid var(--rule);min-height:48px}
-.pace{width:100%;height:auto}.legend{border:0;font-size:13px}
+.pace{width:100%;height:auto;touch-action:pan-y;cursor:ew-resize}.legend{border:0;font-size:13px}
 .rate{flex-direction:row-reverse;width:100%;text-align:left;border:none;margin-bottom:16px}
 .rate h2{font-size:42px}.rate svg{width:89px;height:89px;padding:16px;border:1px dashed var(--gold);border-radius:50%}
 .metric span{flex:1;text-align:right}.metric span:first-child{flex:2;text-align:left}
@@ -2652,13 +2653,21 @@ function matching(m,limit){
 const paidTotal=items=>items.reduce((n,t)=>n+(t.value??0),0);
 const amountOrDash=n=>n?fmt(n):'—';
 const signed=n=>n===0?'No change':(n>0?'+':'−')+fmt(Math.abs(n));
+let trendInterval='monthly';
 function compare(){
- const now=series[shown+1],before=series[shown];
- const isPartial=shown===5,limit=isPartial?day(today):31;
- const current=paidTotal(matching(now));
- const from=matching(before,limit),to=matching(now,limit),previous=paidTotal(from);
- const monthName=k=>month(k+'-01');
- const caption=k=>monthName(k)+(isPartial?' 1–'+limit:'');
+ const weekly=trendInterval==='weekly',yearly=trendInterval==='yearly';
+ const isPartial=shown===5;
+ const periods=weekly?range(7,i=>offset(monday(today),(i-6)*7)):yearly?range(7,i=>String(+today.slice(0,4)-6+i)):series;
+ const now=periods[shown+1],before=periods[shown];
+ const limit=weekly?(isPartial?1+Math.round((parse(today)-parse(monday(today)))/864e5):7):yearly?(isPartial?+today.slice(5,7):12):isPartial?day(today):31;
+ const expensesFor=key=>{
+  if(!weekly&&!yearly)return matching(key,limit);
+  const start=weekly?key:key+'-01-01',end=weekly?offset(key,limit-1):key+(isPartial?today.slice(4):'-12-31');
+  return Object.keys(db).filter(k=>k>=start&&k<=end).reverse().flatMap(k=>db[k].map(([name,value,detail],i)=>({k,name,value,detail,i,cat:classify(name)}))).filter(r=>(!filter||filter===r.cat)&&(!item||item===r.name))
+ };
+ const from=expensesFor(before),to=expensesFor(now),current=paidTotal(to),previous=paidTotal(from);
+ const caption=k=>weekly?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).formatRange(parse(k),parse(offset(k,6))):yearly?k:month(k+'-01')+(isPartial?' 1–'+limit:'');
+ const heading=k=>weekly?weekText(k):yearly?k+(isPartial&&k===now?' · through '+shorthand(today):''):month(k+'-01','long')+' '+k.slice(0,4);
  const rows=records=>{
   const m=new Map();
   for(const t of records)if(t.value){
@@ -2671,23 +2680,27 @@ function compare(){
  const keys=[...new Set([...a.keys(),...b.keys()])];
  const changes=keys.map(name=>({name,old:a.get(name),now:b.get(name)}))
  .sort((x,y)=>(y.old&&y.now?Math.abs(y.now-y.old):-1)-(x.old&&x.now?Math.abs(x.now-x.old):-1)||x.name.localeCompare(y.name));
- const hero=(isPartial?('1–'+limit+' '):'')+month(now+'-01','long')+' '+now.slice(0,4);
- const opts=series.slice(1).map((key,i)=>'<option value="'+i+'" '+(i===shown?'selected':'')+'>'+month(key+'-01','long')+' '+key.slice(0,4)+'</option>').reverse().join('');
+ const hero=(!weekly&&!yearly&&isPartial?'1–'+limit+' ':'')+heading(now);
+ const opts=periods.slice(1).map((key,i)=>'<option value="'+i+'" '+(i===shown?'selected':'')+'>'+heading(key)+'</option>').reverse().join('');
+ const tabs='<div class="intervals">'+['weekly','monthly','yearly'].map(t=>'<button data-interval="'+t+'" aria-pressed="'+(t===trendInterval)+'">'+cap(t)+'</button>').join('')+'</div>';
  const table=changes.map(({name,old,now},i)=>{
   const d=old&&now?signed(now-old):'—';
   return '<button class="change" data-change="'+i+'">'+stampFor(filter||name.toLowerCase())+'<span><b>'+esc(name)+'</b><small>'+amountOrDash(old)+' → '+amountOrDash(now)+'</small></span><i></i><strong>'+d+'</strong>'+arrow+'</button>'
  }).join('');
  const pending=[...from,...to].some(r=>r.value===null);
  const allLabel=filter?(item||cap(filter)):'All spending';
- const candidate=!filter&&shown===5?allFor(now).find(r=>r.name==='Washing machine repair'):null;
- const review=candidate?'<div class="aside"><h3>One payment stands out</h3><div class="change">'+stampFor('household')+'<span><b>Washing machine repair</b><small>12 Dec · Household</small></span><i></i><strong>'+fmt(candidate.value)+'</strong></div></div>':'';
+ const candidate=!filter&&!yearly&&!weekly&&shown===5?to.find(r=>r.name==='Washing machine repair'):null;
+ const review=candidate?'<div class="aside"><div class="change">'+stampFor('household')+'<span><b>Washing machine repair</b><small>12 Dec · Household</small></span><i></i><strong>'+fmt(candidate.value)+'</strong></div></div>':'';
+ const bucket=t=>weekly?(parse(t.k).getUTCDay()+6)%7:yearly?+t.k.slice(5,7)-1:day(t.k)-1;
+ const progress=(arr,i)=>paidTotal(arr.filter(r=>bucket(r)<=i));
  const pace=()=>{
-  if(filter||!isPartial||!current||!previous)return '';
+  if(filter||!isPartial||!current||!previous||limit<2)return '';
   const max=Math.max(current,previous);
-  const path=arr=>range(limit,i=>[10+i*310/(limit-1),108-96*paidTotal(arr.filter(r=>day(r.k)<=i+1))/max].join(',')).join(' ');
-  return '<div class="sub"><h2>Pace</h2><small>Through day '+limit+'</small></div><svg viewBox="0 0 330 117" class="pace"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke-width=".5" d="M0 4 4 0"/></pattern></defs><polygon points="10,110 '+path(to)+' 320,110" stroke="none" fill="url(#hatch)" opacity=".36"/><polyline points="'+path(to)+'"/><polyline points="'+path(from)+'" stroke="var(--accent)" stroke-dasharray="4 4"/><circle cx="320" cy="'+(108-96*current/max)+'" r="6" fill="var(--gold)"/></svg><div class="legend"><span>— Dec '+fmt(current)+'</span><span>┄ Nov '+fmt(previous)+'</span></div>'
+  const path=arr=>range(limit,i=>[10+i*310/(limit-1),108-96*progress(arr,i)/max].join(' ')).join(' ');
+  const legend=k=>weekly?(k===now?'This week':'Last week'):yearly?k:month(k+'-01');
+  return '<div class="sub"><h2>Pace</h2><small>Through '+shorthand(today)+'</small></div><svg viewBox="0 0 330 117" class="pace"><defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke-width=".5" d="M0 4 4 0"/></pattern></defs><polygon points="10,110 '+path(to)+' 320,110" stroke="none" fill="url(#hatch)" opacity=".36"/><polyline points="'+path(to)+'"/><polyline points="'+path(from)+'" stroke="var(--accent)" stroke-dasharray="4 4"/><circle cx="320" cy="'+(108-96*current/max)+'" r="6" fill="var(--gold)"/></svg><div class="legend"><span>— '+legend(now)+' '+fmt(current)+'</span><span>┄ '+legend(before)+' '+fmt(previous)+'</span></div>'
  };
- const price=stock[item]&&shown===5&&previous&&current;
+ const price=!weekly&&!yearly&&stock[item]&&shown===5&&previous&&current;
  function priceBook(){
   const [unit,prices]=stock[item],q=current/prices[2],q0=previous/prices[1];
   const volume=Math.round((q-q0)*(prices[1]+prices[2])/2);
@@ -2696,12 +2709,39 @@ function compare(){
    '<p class="note">Quantity effect '+signed(volume)+' · Unit cost effect '+signed(current-previous-volume)+' PKR</p>';
  }
  report.innerHTML='<header>'+(filter?'<button id="widen" aria-label="Back">'+icon('m15 5-7 7 7 7')+'</button>':'')+'<h2>'+esc(filter?allLabel:'Trends')+'</h2><button class="link" id="scope">'+(filter?'Filter':'All spending')+chev+'</button></header>'+
- '<div class="trend-page"><label class="mono period-choice">'+hero+chev+'<select aria-label="Month">'+opts+'</select></label>'+
- (price?priceBook():'<button class="scene" id="open-rows"><span class="mono">'+(previous&&current?'vs '+caption(before):'Paid')+'</span><b>'+(previous&&current?signed(current-previous):amountOrDash(current))+' <small>PKR</small></b><span>'+amountOrDash(current)+' vs '+amountOrDash(previous)+' ›</span></button>'+
+ '<div class="trend-page">'+tabs+'<label class="mono period-choice">'+hero+chev+'<select aria-label="Period">'+opts+'</select></label>'+
+ (price?priceBook():'<button class="scene" id="open-rows"><b>'+amountOrDash(current)+' <small>PKR</small></b><span>'+(previous&&current?signed(current-previous)+' vs '+caption(before)+' ('+fmt(previous)+')':'No payments for '+caption(!current?now:before))+' ›</span></button>'+
+ (weekly&&isPartial?'<p class="note">Both weeks through '+weekday(today,'long')+'</p>':'')+
  review+pace()+'<div class="sub"><h2>What changed</h2><small>'+caption(before)+' → '+caption(now)+'</small></div>'+
  (pending?'<p class="note">Pending prices excluded</p>':'')+
  (table||'<p class="empty">No confirmed expenses to compare.</p>'))+'<button class="link" id="receipt-list">View expenses ›</button></div>';
  const receipts=()=>modal(allLabel,[to,from].map((arr,i)=>'<h3 class="mono">'+caption(i?before:now)+'</h3><div class="rows">'+(arr.filter(t=>t.value).map(t=>row(t.k,db[t.k][t.i],t.i,true)).join('')||'<p class="empty">No payments recorded.</p>')+'</div>').join(''));
+ const chart=report.querySelector('.pace');
+ if(chart){
+  const dot=chart.querySelector('circle'),note=chart.previousElementSibling.querySelector('small'),legs=chart.nextElementSibling.children;
+  let active=limit-1;
+  function focusPoint(i){
+   active=Math.max(0,Math.min(i,limit-1));
+   const value=progress(to,active),prior=progress(from,active);
+   const date=yearly?(active===limit-1?today:now+'-'+String(active+1).padStart(2,'0')+'-01'):offset(weekly?now:now+'-01',active);
+   note.textContent='Through '+(yearly&&active!==limit-1?month(date):shorthand(date));
+   legs[0].textContent='— '+(weekly?'This week':yearly?now:month(now+'-01'))+' '+fmt(value);
+   legs[1].textContent='┄ '+(weekly?'Last week':yearly?before:month(before+'-01'))+' '+fmt(prior);
+   dot.setAttribute('cx',10+310*active/(limit-1));
+   dot.setAttribute('cy',108-96*value/Math.max(current,previous));
+   chart.setAttribute('aria-valuenow',active+1);
+   chart.setAttribute('aria-valuetext',note.textContent+', '+fmt(value)+' vs '+fmt(prior)+' PKR')
+  }
+  chart.setAttribute('tabindex',0);chart.setAttribute('role','slider');chart.setAttribute('aria-label','Pace');
+  chart.setAttribute('aria-valuemin',1);chart.setAttribute('aria-valuemax',limit);
+  const follow=e=>{const rect=chart.getBoundingClientRect();focusPoint(Math.round(((e.clientX-rect.left)*330/rect.width-10)*(limit-1)/310))};
+  chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);follow(e)};
+  chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))follow(e)};
+  chart.onlostpointercapture=chart.onblur=()=>focusPoint(limit-1);
+  chart.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();focusPoint(active+(e.key==='ArrowLeft'?-1:1))}};
+  focusPoint(active)
+ }
+ for(const tab of report.querySelectorAll('[data-interval]'))tab.onclick=()=>{if(tab.dataset.interval!==trendInterval){trendInterval=tab.dataset.interval;shown=5;compare()}};
  $('#receipt-list').onclick=receipts;
  $('.period-choice select').onchange=e=>{shown=+e.target.value;compare()};
 
@@ -2728,7 +2768,7 @@ if(ledgerOnly){
   if(v.explore!==undefined){
    if(dlg.open)dlg.close();
    filter=v.explore;item='';
-   const i=series.slice(1).indexOf(v.month);
+   trendInterval='monthly';const i=series.slice(1).indexOf(v.month);
    if(i>=0)shown=i;
    else shown=5;
    compare()

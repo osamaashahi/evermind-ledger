@@ -8,7 +8,9 @@ struct TrendsView: View {
     @Environment(\.dynamicTypeSize) private var size
     @State private var chosenCurrency: LedgerCurrency?
     @State private var scope = TrendScope.all
-    @State private var month = 5
+    @State private var periodIndex = 5
+    @State private var interval = TrendInterval.monthly
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var overlay: Overlay?
     @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 42
 
@@ -16,7 +18,7 @@ struct TrendsView: View {
         self.snapshot = snapshot
         self.currency = currency
         _scope = State(initialValue: initialScope)
-        _month = State(initialValue: initialMonth)
+        _periodIndex = State(initialValue: initialMonth)
     }
 
     private enum Overlay: Int, Identifiable {
@@ -29,7 +31,8 @@ struct TrendsView: View {
     var body: some View {
         let today = PurchaseDay.key(.now)
         let report = Result {
-            try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope, month: month)
+            try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope,
+                               periodIndex: periodIndex, interval: interval)
         }
         VStack(spacing: 0) {
             header
@@ -104,11 +107,16 @@ struct TrendsView: View {
 
     private func content(_ data: SpendingTrends) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            monthPicker(data)
+            intervalPicker
+            periodPicker(data)
             if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
                 priceHeading(data, category: category, name: name, rate: rate, unit: unit)
             } else {
                 hero(data)
+            }
+            if interval == .weekly, data.current.isPartial, let end = PurchaseDay.date(data.current.end) {
+                Text("Both weeks through \(end.formatted(.dateTime.weekday(.wide)))")
+                    .trendNote().padding(.bottom, 10)
             }
             if let purchase = data.reviewPurchase { review(purchase) }
             if scope == .all {
@@ -124,7 +132,7 @@ struct TrendsView: View {
             }
             .frame(minHeight: 49)
             if data.current.end != data.selected.end, let paid = data.selected.paid {
-                Text("\(data.selected.caption) total: \(code.journalAmount(paid)) \(code.code). Changes compare the same number of days in both months.")
+                Text("\(data.selected.caption) total: \(code.journalAmount(paid)) \(code.code). Changes use the latest matching date in both periods.")
                     .trendNote()
             }
             if data.current.pending > 0 || data.previous.pending > 0 {
@@ -134,7 +142,7 @@ struct TrendsView: View {
             if case .item = scope {
                 TrendComparison(data: data)
             } else if data.changes.isEmpty {
-                Text("No confirmed expenses in these periods. Select another month or currency.")
+                Text("No confirmed expenses in these periods. Select another period or currency.")
                     .trendNote()
             } else {
                 LazyVStack(spacing: 0) {
@@ -166,17 +174,45 @@ struct TrendsView: View {
         .padding(.horizontal, 20).padding(.bottom, 20)
     }
 
-    private func monthPicker(_ data: SpendingTrends) -> some View {
-        Menu {
-            ForEach(Array(data.months.indices.reversed()), id: \.self) { index in
-                let period = data.months[index]
+    private var intervalPicker: some View {
+        HStack(spacing: 3) {
+            ForEach(TrendInterval.allCases, id: \.self) { option in
+                let active = interval == option
                 Button {
-                    month = index
+                    guard !active else { return }
+                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.22)) {
+                        interval = option
+                        periodIndex = 5
+                    }
                 } label: {
-                    if month == index { Label(period.heading, systemImage: "checkmark") }
+                    Text(option.rawValue)
+                        .font(.subheadline.weight(.medium))
+                        .lineLimit(1).minimumScaleFactor(0.74)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .foregroundStyle(active ? Color.conversation : Color.journalBody)
+                        .background {
+                            if active { Capsule().fill(Color.daybookInk).padding(.vertical, 4) }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("trendInterval-\(option.rawValue)")
+                .accessibilityAddTraits(active ? .isSelected : [])
+            }
+        }
+    }
+
+    private func periodPicker(_ data: SpendingTrends) -> some View {
+        Menu {
+            ForEach(Array(data.periods.indices.reversed()), id: \.self) { index in
+                let period = data.periods[index]
+                Button {
+                    periodIndex = index
+                } label: {
+                    if periodIndex == index { Label(period.heading, systemImage: "checkmark") }
                     else { Text(period.heading) }
                 }
-                .accessibilityIdentifier("trendMonth-\(period.start.prefix(7))")
+                .accessibilityIdentifier("trendPeriod-\(period.start)")
             }
         } label: {
             HStack(spacing: 5) {
@@ -210,35 +246,29 @@ struct TrendsView: View {
     }
 
     private func hero(_ data: SpendingTrends) -> some View {
-        let period = data.selected
-        let amount = data.delta.map { code.signedTrend($0) } ?? period.paid.map { code.journalAmount($0) } ?? "—"
-        let compact = amount.count > 8 || size.isAccessibilitySize
+        let amount = data.current.paid.map { code.journalAmount($0) } ?? "—"
         return Button { overlay = .receipts } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(verbatim: data.delta == nil ? "Paid" : "vs \(data.previous.caption)")
-                    .font(.journalMeta(.caption2)).textCase(.uppercase)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(verbatim: amount)
                         .font(.custom("EBGaramond-Medium", fixedSize: totalSize))
                         .tracking(-1).lineLimit(1).minimumScaleFactor(0.4)
                     Text(code.code).font(.journalMeta(.caption)).fixedSize()
                 }.monospacedDigit()
-                if let paid = data.current.paid, let previous = data.previous.paid {
-                    HStack(spacing: 4) {
-                        Text(verbatim: "\(code.journalAmount(paid)) vs \(code.journalAmount(previous))")
+                if let difference = data.delta, let previous = data.previous.paid {
+                    let change = difference == 0 ? "No change" : code.signedTrend(difference)
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
+                        Text(verbatim: change).fontWeight(.semibold).foregroundStyle(trendColor(difference))
+                        Text(verbatim: "vs \(data.previous.caption) (\(code.journalAmount(previous)))")
                         Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Color.accentColor)
-                    }.font(.footnote)
+                    }.font(.subheadline)
                 } else {
                     Text(verbatim: data.missingMessage).font(.footnote)
                 }
             }
             .multilineTextAlignment(.leading)
-            .shadow(color: .conversation, radius: 3)
-            .frame(minHeight: 140)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                JournalLandscape().padding(.horizontal, -20).opacity(compact ? 0.18 : 1)
-            }
+            .padding(.bottom, 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -248,8 +278,6 @@ struct TrendsView: View {
 
     private func review(_ purchase: Purchase) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("One payment stands out")
-                .font(.journal(.title3)).padding(.vertical, 12)
             Divider().overlay(Color.journalRule)
             HStack(spacing: 10) {
                 JournalEtching(category: purchase.category)
@@ -320,8 +348,8 @@ private struct TrendComparison: View {
             if !size.isAccessibilitySize {
                 HStack {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                    cell(data.previous.shortMonth)
-                    cell(data.current.shortMonth)
+                    cell(data.previous.shortLabel)
+                    cell(data.current.shortLabel)
                     cell("Change")
                 }
                 .font(.journalMeta(.caption2)).textCase(.uppercase)
@@ -377,8 +405,8 @@ private struct TrendComparison: View {
             if size.isAccessibilitySize || max(from.count, to.count, change.count) > 9 {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: title).fontWeight(.medium)
-                    LabeledContent(data.previous.shortMonth, value: from)
-                    LabeledContent(data.current.shortMonth, value: to)
+                    LabeledContent(data.previous.shortLabel, value: from)
+                    LabeledContent(data.current.shortLabel, value: to)
                     LabeledContent("Change", value: change)
                 }
             } else {
@@ -505,14 +533,14 @@ private struct TrendDetails: View {
             Text("We need confirmed amounts and comparable quantities in both periods to explain how much of the change came from quantity and average cost.")
         }
         if data.scope.isElectricity {
-            Text("Average cost includes taxes and fixed fees in the bill. It may differ from the tariff. Usage comparisons require one bill with kWh in each month.")
+            Text("Average cost includes taxes and fixed fees in the bill. It may differ from the tariff. Usage comparisons require one bill with kWh in each period.")
                 .padding(.top, 12)
         }
         Text("Comparison dates").font(.journal(.title3)).padding(.top, 18)
         Text(verbatim: data.previous.heading + " → " + data.current.heading).padding(.top, 6)
-        Text(data.scope.isBill
+        Text(data.scope.isBill && data.selected.interval == .monthly
              ? "Bills use their payment date. The previous month is shown in full because payment dates can vary. Check that both bills cover similar periods."
-             : "An unfinished month is compared with the same days of the previous month. Missing entries are left blank.")
+             : "An unfinished period is compared through the same weekday or calendar date in the previous period. Missing payments are left blank.")
             .padding(.top, 12)
     }
 }
@@ -574,15 +602,34 @@ private struct TrendBrowser: View {
 // MARK: - Shared presentation
 
 private extension TrendPeriod {
-    var shortMonth: String {
-        PurchaseDay.date(start)?.formatted(.dateTime.month(.abbreviated)) ?? String(start.prefix(7))
+    var shortLabel: String {
+        guard let date = PurchaseDay.date(start) else { return start }
+        switch interval {
+        case .weekly: return date.formatted(.dateTime.month(.abbreviated).day())
+        case .monthly: return date.formatted(.dateTime.month(.abbreviated))
+        case .yearly: return String(start.prefix(4))
+        }
     }
 
-    var caption: String { prefixDays + shortMonth }
+    var caption: String {
+        switch interval {
+        case .weekly:
+            guard let first = PurchaseDay.date(start), let final = PurchaseDay.date(last) else { return start }
+            return (first..<final).formatted(.interval.day().month(.abbreviated))
+        case .monthly: return prefixDays + shortLabel
+        case .yearly: return shortLabel
+        }
+    }
 
     var heading: String {
         guard let date = PurchaseDay.date(start) else { return start }
-        return prefixDays + date.formatted(.dateTime.month(.wide).year())
+        switch interval {
+        case .weekly: return DaybookPeriod.weekRange(start, last)
+        case .monthly: return prefixDays + date.formatted(.dateTime.month(.wide).year())
+        case .yearly:
+            guard isPartial, let through = PurchaseDay.date(end) else { return shortLabel }
+            return shortLabel + " · through " + through.formatted(.dateTime.month(.abbreviated).day())
+        }
     }
 
     private var prefixDays: String {
@@ -649,7 +696,7 @@ private extension Text {
     }
 }
 
-/// Both curves start on the first of the month and stop at the same civil day.
+/// Cumulative amounts by day for weeks and months, by month for years.
 private struct TrendPace: View {
     let points: [SpendingTrends.PacePoint]
     let data: SpendingTrends
@@ -666,7 +713,10 @@ private struct TrendPace: View {
             HStack {
                 Text("Pace").font(.journal(.title3))
                 Spacer()
-                Text("Through day \(sample.id)").font(.caption).foregroundStyle(Color.journalMuted)
+                if let date = PurchaseDay.date(sample.day) {
+                    Text("Through \(date.formatted(.dateTime.month(.abbreviated).day()))")
+                        .font(.caption).foregroundStyle(Color.journalMuted)
+                }
             }
             GeometryReader { proxy in
                 Canvas { context, size in draw(&context, size) }
@@ -680,9 +730,9 @@ private struct TrendPace: View {
                         })
             }.frame(height: 115)
             HStack {
-                legend(data.current.shortMonth, sample.current, previous: false)
+                legend(data.current.interval == .weekly ? "This week" : data.current.shortLabel, sample.current, previous: false)
                 Spacer()
-                legend(data.previous.shortMonth, sample.previous, previous: true)
+                legend(data.previous.interval == .weekly ? "Last week" : data.previous.shortLabel, sample.previous, previous: true)
             }.font(.footnote).monospacedDigit()
         }
         .padding(.bottom, 14)
@@ -740,7 +790,7 @@ private struct TrendPace: View {
         let pin = position(active, false)
         let disk = CGRect(x: pin.x - 7, y: pin.y - 7, width: 14, height: 14)
         if scheme == .dark {
-            let phase = LunarPhase(day: String(data.current.start.prefix(8)) + String(format: "%02d", active + 1))
+            let phase = LunarPhase(day: points[active].day)
             context.fill(Path(ellipseIn: disk), with: .color(.conversation))
             context.fill(MoonPhaseShape(fraction: phase.fraction, waxing: phase.waxing).path(in: disk),
                          with: .color(.daybookInk))

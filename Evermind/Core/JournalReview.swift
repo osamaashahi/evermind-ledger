@@ -50,26 +50,39 @@ extension SpendingTrends {
 
     struct PacePoint: Identifiable {
         let id: Int
+        let day: String
         let current: Int64
         let previous: Int64
     }
 
     var pace: [PacePoint] {
-        guard selected.isPartial, !scope.isBill, delta != nil,
-              let count = Int(current.end.suffix(2)), count > 1,
-              previous.end.suffix(2) == current.end.suffix(2) else { return [] }
-        func running(_ period: TrendPeriod) -> [Int64] {
-            var amounts = [Int64](repeating: 0, count: count)
-            for p in period.purchases {
-                if let d = Int(p.paidDay.suffix(2)), (1...count).contains(d) {
-                    amounts[d - 1] += p.amountMinor
-                }
+        guard selected.isPartial, !scope.isBill, delta != nil else { return [] }
+        // A week has seven daily observations. A year has twelve monthly ones.
+        func keys(_ period: TrendPeriod) -> [String] {
+            if period.interval == .yearly {
+                let count = Int(period.end.dropFirst(5).prefix(2)) ?? 0
+                return (0..<count).map { String(period.start.prefix(5)) + String(format: "%02d", $0 + 1) }
             }
-            for i in 1..<count { amounts[i] += amounts[i - 1] }
-            return amounts
+            let limit = period.interval == .weekly ? 7 : 31
+            return (0..<limit).compactMap { PurchaseDay.offset(period.start, by: $0) }.prefix { $0 <= period.end }.map { $0 }
         }
-        let a = running(current), b = running(previous)
-        return a.indices.map { PacePoint(id: $0 + 1, current: a[$0], previous: b[$0]) }
+        let dates = keys(current), prior = keys(previous)
+        guard dates.count > 1, dates.count == prior.count else { return [] }
+        func running(_ period: TrendPeriod, _ keys: [String]) -> [Int64] {
+            let length = period.interval == .yearly ? 7 : 10
+            var paid: [String: Int64] = [:]
+            for purchase in period.purchases {
+                paid[String(purchase.paidDay.prefix(length)), default: 0] += purchase.amountMinor
+            }
+            var total: Int64 = 0
+            return keys.map { total += paid[$0, default: 0]; return total }
+        }
+        let a = running(current, dates), b = running(previous, prior)
+        return dates.indices.map { i in
+            let key = dates[i]
+            let date = current.interval == .yearly ? (i == dates.count - 1 ? current.end : key + "-01") : key
+            return PacePoint(id: i + 1, day: date, current: a[i], previous: b[i])
+        }
     }
 
     static func monthIndex(for day: String, today: String) -> Int? {

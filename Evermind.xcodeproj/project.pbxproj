@@ -16,6 +16,9 @@
 			isa = PBXBuildFile;
 			fileRef = E10000000000000000000093 /* Assets.xcassets */;
 		};
+		E100000000000000000000B0 /* PurchaseDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E100000000000000000000C0 /* PurchaseDay.swift */; };
+		E100000000000000000000B1 /* LunarPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E100000000000000000000C1 /* LunarPhase.swift */; };
+		E100000000000000000000B2 /* Sundial.swift in Sources */ = {isa = PBXBuildFile; fileRef = E100000000000000000000C2 /* Sundial.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -74,6 +77,9 @@
 			path = Evermind/Assets.xcassets;
 			sourceTree = SOURCE_ROOT;
 		};
+		E100000000000000000000C0 /* PurchaseDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PurchaseDay.swift; path = Evermind/Core/PurchaseDay.swift; sourceTree = SOURCE_ROOT; };
+		E100000000000000000000C1 /* LunarPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LunarPhase.swift; path = Evermind/Core/LunarPhase.swift; sourceTree = SOURCE_ROOT; };
+		E100000000000000000000C2 /* Sundial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Sundial.swift; path = Evermind/Interface/Sundial.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -134,6 +140,9 @@
 		E10000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				E100000000000000000000C0 /* PurchaseDay.swift */,
+				E100000000000000000000C1 /* LunarPhase.swift */,
+				E100000000000000000000C2 /* Sundial.swift */,
 				E10000000000000000000093 /* Assets.xcassets */,
 				E10000000000000000000092 /* SumriseWidget */,
 				E10000000000000000000004 /* Evermind */,
@@ -344,7 +353,11 @@
 		E100000000000000000000A1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (
+				E100000000000000000000B2 /* Sundial.swift in Sources */,
+				E100000000000000000000B1 /* LunarPhase.swift in Sources */,
+				E100000000000000000000B0 /* PurchaseDay.swift in Sources */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */

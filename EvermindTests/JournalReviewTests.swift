@@ -44,7 +44,7 @@ final class JournalReviewTests: XCTestCase {
         XCTAssertTrue(original.current.purchases.contains { $0.id == repair.id })
         XCTAssertEqual(snapshot.purchases.count, 5)
         XCTAssertEqual(original.selected.paid, 39520)
-        XCTAssertTrue(try SpendingTrends(snapshot: snapshot, today: date, currency: pkr, month: 4).pace.isEmpty)
+        XCTAssertTrue(try SpendingTrends(snapshot: snapshot, today: date, currency: pkr, periodIndex: 4).pace.isEmpty)
     }
 
     func testNoSpeculativeInsightForRepeatsOrMissingBaseline() throws {

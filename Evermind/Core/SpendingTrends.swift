@@ -53,28 +53,44 @@ private struct TrendEntry {
     let purchase: Purchase?
 }
 
-private struct TrendMonth {
+enum TrendInterval: String, CaseIterable, Sendable {
+    case weekly = "Weekly", monthly = "Monthly", yearly = "Yearly"
+
+    fileprivate var component: Calendar.Component {
+        switch self {
+        case .weekly: .weekOfYear
+        case .monthly: .month
+        case .yearly: .year
+        }
+    }
+}
+
+private struct TrendWindow {
+    let interval: TrendInterval
     let start: String
-    let days: Int
-    let through: Int
+    let last: String
+    let through: String
 
-    init(_ date: Date, calendar: Calendar, cutoff: Int? = nil) throws {
-        start = PurchaseDay.key(date, zone: .gmt)
-        guard let count = calendar.range(of: .day, in: .month, for: date)?.count,
-              calendar.component(.era, from: date) == 1 else { throw SpendingError.invalidRange }
-        days = count
-        through = min(cutoff ?? count, count)
+    init(_ date: Date, interval: TrendInterval, calendar: Calendar, today: String) throws {
+        guard let span = calendar.dateInterval(of: interval.component, for: date),
+              calendar.component(.era, from: span.start) == 1,
+              let end = calendar.date(byAdding: .day, value: -1, to: span.end)
+        else { throw SpendingError.invalidRange }
+        self.interval = interval
+        start = PurchaseDay.key(span.start, zone: .gmt)
+        last = PurchaseDay.key(end, zone: .gmt)
+        through = min(last, today)
     }
 
-    func end(_ limit: Int? = nil) -> String {
-        String(start.prefix(8)) + String(format: "%02d", min(through, limit ?? through))
-    }
+    func end(_ limit: String?) -> String { min(through, limit ?? through) }
 }
 
 struct TrendPeriod: Identifiable, Sendable {
     let start: String
     let end: String
-    let isPartial: Bool
+    let interval: TrendInterval
+    let last: String
+    var isPartial: Bool { end < last }
     let purchases: [Purchase]
     let pending: Int
     let paid: Int64?
@@ -82,11 +98,12 @@ struct TrendPeriod: Identifiable, Sendable {
     let rate: Decimal?
     var id: String { start }
 
-    fileprivate init(_ month: TrendMonth, limit: Int? = nil, entries: [TrendEntry],
+    fileprivate init(_ window: TrendWindow, limit: String? = nil, entries: [TrendEntry],
                      unit: String? = nil, bill: Bool = false) throws {
-        start = month.start
-        end = month.end(limit)
-        isPartial = min(limit ?? month.through, month.through) < month.days
+        start = window.start
+        end = window.end(limit)
+        last = window.last
+        interval = window.interval
         let dates = start...end
         let matches = entries.filter { dates.contains($0.day) }
         purchases = matches.compactMap(\.purchase)
@@ -149,9 +166,9 @@ struct TrendBreakdown: Sendable {
 struct SpendingTrends: Sendable {
     let currency: LedgerCurrency
     let scope: TrendScope
-    let month: Int
-    let months: [TrendPeriod]
-    var selected: TrendPeriod { months[month] }
+    let periodIndex: Int
+    let periods: [TrendPeriod]
+    var selected: TrendPeriod { periods[periodIndex] }
     let current: TrendPeriod
     let previous: TrendPeriod
     var delta: Int64? { current.difference(from: previous) }
@@ -160,22 +177,23 @@ struct SpendingTrends: Sendable {
     let breakdown: TrendBreakdown?
 
     init(snapshot: LedgerSnapshot, today: String, currency: LedgerCurrency,
-         scope: TrendScope = .all, month: Int = 5) throws {
-        guard (0..<6).contains(month), PurchaseDay.date(today, zone: .gmt) != nil,
-              let first = PurchaseDay.date(String(today.prefix(8)) + "01", zone: .gmt),
-              let day = Int(today.suffix(2)) else { throw SpendingError.invalidRange }
+         scope: TrendScope = .all, periodIndex: Int = 5, interval: TrendInterval = .monthly,
+         firstWeekday: Int = Calendar.current.firstWeekday) throws {
+        guard (0..<6).contains(periodIndex), let anchor = PurchaseDay.date(today, zone: .gmt)
+        else { throw SpendingError.invalidRange }
         self.currency = currency
         self.scope = scope
-        self.month = month
+        self.periodIndex = periodIndex
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .gmt
-        // A seventh, hidden month supplies the baseline for the first month.
-        let windows = try (-6...0).map { offset -> TrendMonth in
-            guard let date = calendar.date(byAdding: .month, value: offset, to: first)
+        calendar.firstWeekday = firstWeekday
+        // One extra period supplies the baseline for the oldest selection.
+        let windows = try (-6...0).map { offset -> TrendWindow in
+            guard let date = calendar.date(byAdding: interval.component, value: offset, to: anchor)
             else { throw SpendingError.invalidRange }
-            return try TrendMonth(date, calendar: calendar, cutoff: offset == 0 ? day : nil)
+            return try TrendWindow(date, interval: interval, calendar: calendar, today: today)
         }
-        let selectedMonth = windows[month + 1], previousMonth = windows[month]
+        let selectedWindow = windows[periodIndex + 1], priorWindow = windows[periodIndex]
         let range = windows[0].start...today
         let key = scope.id
         let entries = Self.entries(in: snapshot, currency: currency, range: range).filter {
@@ -185,17 +203,24 @@ struct SpendingTrends: Sendable {
             case .item: return $0.scope.id == key
             }
         }
-        // Bills are discrete payments that may arrive on different dates. A bill
-        // paid on the 18th remains visible when the next month is only 12 days old.
-        let cutoff = month == 5 && !scope.isBill ? min(day, previousMonth.days) : nil
-        let now = selectedMonth.start...selectedMonth.end(cutoff)
-        let before = previousMonth.start...previousMonth.end(cutoff)
+        // Shift by a calendar unit so weeks align by weekday and years by
+        // month and day. Shift back to handle a shorter comparison month.
+        var currentLimit: String?
+        var previousLimit: String?
+        if periodIndex == 5, !(scope.isBill && interval == .monthly),
+           let prior = calendar.date(byAdding: interval.component, value: -1, to: anchor),
+           let matched = calendar.date(byAdding: interval.component, value: 1, to: prior) {
+            previousLimit = PurchaseDay.key(prior, zone: .gmt)
+            currentLimit = PurchaseDay.key(matched, zone: .gmt)
+        }
+        let now = selectedWindow.start...selectedWindow.end(currentLimit)
+        let before = priorWindow.start...priorWindow.end(previousLimit)
         let compared = entries.filter { now.contains($0.day) || before.contains($0.day) }
         let measure = Self.unit(for: scope, in: compared.isEmpty ? entries : compared)
         unit = measure
-        months = try windows.dropFirst().map { try TrendPeriod($0, entries: entries, unit: measure, bill: scope.isBill) }
-        current = try TrendPeriod(selectedMonth, limit: cutoff, entries: entries, unit: measure, bill: scope.isBill)
-        previous = try TrendPeriod(previousMonth, limit: cutoff, entries: entries, unit: measure, bill: scope.isBill)
+        periods = try windows.dropFirst().map { try TrendPeriod($0, entries: entries, unit: measure, bill: scope.isBill) }
+        current = try TrendPeriod(selectedWindow, limit: currentLimit, entries: entries, unit: measure, bill: scope.isBill)
+        previous = try TrendPeriod(priorWindow, limit: previousLimit, entries: entries, unit: measure, bill: scope.isBill)
         breakdown = TrendBreakdown(current: current, previous: previous)
 
         if case .item = scope {
@@ -207,8 +232,8 @@ struct SpendingTrends: Sendable {
             changes = try groups.map { key, values in
                 let label = scope == .all ? key : values[0].scope
                 return TrendChange(scope: label,
-                    current: try TrendPeriod(selectedMonth, limit: cutoff, entries: values),
-                    previous: try TrendPeriod(previousMonth, limit: cutoff, entries: values))
+                    current: try TrendPeriod(selectedWindow, limit: currentLimit, entries: values),
+                    previous: try TrendPeriod(priorWindow, limit: previousLimit, entries: values))
             }.sorted {
                 let a = $0.delta.map(abs) ?? -1, b = $1.delta.map(abs) ?? -1
                 return a == b ? $0.scope.title.localizedStandardCompare($1.scope.title) == .orderedAscending : a > b

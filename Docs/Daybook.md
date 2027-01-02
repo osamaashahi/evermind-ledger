@@ -13,7 +13,7 @@ Moving the preview marker leaves draft dates alone. Focus the input to see the e
 
 Tap the total, including the smaller one after scrolling, to open **All expenses** for the selected day, calendar week, month or year. Weekly shows all seven dates even when the week is still in progress. Ongoing months and years run through today. The list starts with all categories and a blank search. Pending entries are marked separately and excluded from the amount. Returning to Daybook preserves the selected view and leaves your menu search intact.
 
-Open **Trends** from the menu for monthly comparisons. Use **••• → All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
+Open **Trends** from the menu for weekly, monthly and yearly comparisons. Use **••• → All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
 The pending count beside the grouping controls on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
@@ -51,7 +51,7 @@ This release uses schema 9. Older builds may not open an upgraded journal.
 
 ## Home Screen widget
 
-Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. The small widget opens a new expense. The medium widget adds **Today** and **Ask**. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
+Run Sumrise once. Long press the Home Screen, choose **Edit → Add Widget**, and search for **Sumrise**. Tap the small Sundial widget anywhere to open a new expense. On the medium widget, tap the mountain for today’s entries or choose **Expense** or **Ask** below it. Opening today leaves the saved Daybook preference intact. In the Lock Screen editor, add the circular Sumrise **+** shortcut to start an expense after unlocking. Check both system appearances and try each link with the app closed and with app lock enabled. Check tinted appearance, the medium widget background and a link opened during an unsaved edit. Opening a link must never submit a draft or interrupt an open sheet. The widget only shows the date, artwork and shortcuts. All spending and questions stay inside the app. It uses no App Groups, iCloud or network service.
 
 ## Repeat quantities and item totals
 
@@ -61,9 +61,11 @@ When you add a familiar purchase without a quantity, saving proceeds without int
 
 ## Trends
 
-Open **Sumrise menu → Trends** to browse six months of payments. Select a month and then a category or item. The comparison uses one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
+Open **Sumrise menu → Trends**. Monthly opens first. Choose **Weekly**, **Monthly** or **Yearly**, then tap the date to select one of the six most recent periods. Choose a category or item to see its breakdown. The comparison uses one currency. Tap the filter to change currency or find a specific item. Open the receipts to check the underlying purchases.
 
-For this month, compare the same number of days in each month. The first figure shows the difference when both periods have payments. The receipts retain the full selected month. Pace compares cumulative confirmed spending over matching days during an ongoing month. Drag across the lines to compare dates. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
+Weekly labels always span seven days, starting on the device’s first weekday. An ongoing week compares through the same weekday last week. Monthly and Yearly compare through the same calendar date, using the last common date for a shorter month. Earlier periods compare in full. The first figure shows the total for the comparison dates. Tap it for receipts, including the full selected period when a shorter baseline limits the comparison.
+
+**Pace** shows cumulative confirmed spending for an ongoing period with payments on both sides and at least two points. Drag across the lines to compare days within a week or month, or months within a year. Release to return to the latest amount. Individual bills use the previous billing payment month because the payment date can move. A missing bill is shown as missing. Only comparable quantities can explain an increase through usage and average cost. For example, a PKR 450 bill for 45 kWh and a PKR 1,000 bill for 100 kWh both average PKR 10 per kWh. Fees and taxes may be included. Repeated bills, missing quantities or incompatible units limit the comparison.
 
 A large payment with no match in the comparison period may be highlighted. It remains part of the total, category, pace and receipts. Choose a category and then a measured item to see **Price book**, its quantities, unit cost and price effects. **How calculated** explains the split.
 

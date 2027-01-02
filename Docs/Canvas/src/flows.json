@@ -3,8 +3,8 @@
  ["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
  ["By category","Switch from By day to By category, then expand Groceries",[
  ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
- ["Trends","Review the month and compare the individual concepts",[
- ["report","Review & pace"],["pace","Pace","option"],["review","Review","option"],["prices","Price book","option"]]],
+ ["Trends","Select a period and compare spending at the same point in time",[
+ ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Monthly review","Review the largest changes and compare completed months",[
  ["report","This month"],["closed","Last month"],["change","Transport entries","option"]]],
  ["Price changes","Compare one item across purchases",[
@@ -32,5 +32,7 @@
  ["Settings","Change appearance and manage local data",[
  ["menu","Daybook menu"],["settings","Settings","reference"],["changeCurrency","Change currency","reference"],["data","Journal data","reference"],["erase","Erase prompt","reference"]]],
  ["Access & recovery","Review the locked and unavailable states",[
- ["lock","Locked","reference"],["unavailable","Unavailable","reference"],["recovery","Recovery help","reference"]]]
+ ["lock","Locked","reference"],["unavailable","Unavailable","reference"],["recovery","Recovery help","reference"]]],
+ ["Widgets","Tap the small widget, the mountain, an action or the Lock Screen shortcut",[
+ ["widgets","Home & Lock Screen"],["new","New expense","reference"],["daily","Today"],["ask","Ask"]]]
 ]
