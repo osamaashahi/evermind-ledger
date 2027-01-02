@@ -53,6 +53,7 @@ final class SpendingTrendsTests: XCTestCase {
                                         scope: .category(.groceries), interval: .yearly)
         XCTAssertEqual(report.current.start, "2028-01-01")
         XCTAssertEqual(report.previous.end, "2027-03-05")
+        XCTAssertEqual(report.pace.map(\.day), ["2028-01-31", "2028-02-29", "2028-03-05"])
         XCTAssertEqual(report.pace.map(\.current), [0, 220, 570])
         XCTAssertEqual(report.pace.map(\.previous), [100, 200, 500])
         XCTAssertEqual(report.delta, 70)

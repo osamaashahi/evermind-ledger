@@ -64,7 +64,10 @@ extension SpendingTrends {
                 return (0..<count).map { String(period.start.prefix(5)) + String(format: "%02d", $0 + 1) }
             }
             let limit = period.interval == .weekly ? 7 : 31
-            return (0..<limit).compactMap { PurchaseDay.offset(period.start, by: $0) }.prefix { $0 <= period.end }.map { $0 }
+            return (0..<limit).compactMap { step in
+                guard let day = PurchaseDay.offset(period.start, by: step), day <= period.end else { return nil }
+                return day
+            }
         }
         let dates = keys(current), prior = keys(previous)
         guard dates.count > 1, dates.count == prior.count else { return [] }
@@ -79,8 +82,14 @@ extension SpendingTrends {
         }
         let a = running(current, dates), b = running(previous, prior)
         return dates.indices.map { i in
-            let key = dates[i]
-            let date = current.interval == .yearly ? (i == dates.count - 1 ? current.end : key + "-01") : key
+            let date: String
+            if current.interval == .yearly {
+                // The point includes the full month, up to the comparison cutoff.
+                date = i == dates.count - 1 ? current.end :
+                    PurchaseDay.offset(dates[i + 1] + "-01", by: -1) ?? current.end
+            } else {
+                date = dates[i]
+            }
             return PacePoint(id: i + 1, day: date, current: a[i], previous: b[i])
         }
     }

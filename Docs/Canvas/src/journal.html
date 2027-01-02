@@ -2723,8 +2723,8 @@ function compare(){
   function focusPoint(i){
    active=Math.max(0,Math.min(i,limit-1));
    const value=progress(to,active),prior=progress(from,active);
-   const date=yearly?(active===limit-1?today:now+'-'+String(active+1).padStart(2,'0')+'-01'):offset(weekly?now:now+'-01',active);
-   note.textContent='Through '+(yearly&&active!==limit-1?month(date):shorthand(date));
+   const date=yearly?(active===limit-1?today:offset(now+'-'+String(active+2).padStart(2,'0')+'-01',-1)):offset(weekly?now:now+'-01',active);
+   note.textContent='Through '+shorthand(date);
    legs[0].textContent='— '+(weekly?'This week':yearly?now:month(now+'-01'))+' '+fmt(value);
    legs[1].textContent='┄ '+(weekly?'Last week':yearly?before:month(before+'-01'))+' '+fmt(prior);
    dot.setAttribute('cx',10+310*active/(limit-1));

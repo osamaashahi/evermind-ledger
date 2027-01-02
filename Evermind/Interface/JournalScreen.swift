@@ -54,7 +54,7 @@ private struct JournalContent: View {
     @FocusState private var searching: Bool
     @Environment(\.scenePhase) private var phase
 
-    var body: some View {
+    private var journalWithObservers: some View {
         Group {
             if let current = ledger.snapshot {
                 journal(current)
@@ -149,56 +149,60 @@ private struct JournalContent: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             today = PurchaseDay.key(Date())
         }
-        .sheet(item: $sheet, onDismiss: {
-            selectedPrice = nil
-            if let text = editingQuestion {
-                editingQuestion = nil
-                asking = true
-                fill(text)
-            } else { showQueuedChoice() }
-        }) { destination in
-            sheetContent(destination)
-                .tint(.accentColor)
-                .presentationBackground(Color.conversation)
-                .modifier(PrivacyCover())
-        }
-        .alert("Couldn’t finish", isPresented: Binding(
-            get: { notice != nil }, set: { if !$0 { notice = nil } }
-        )) {
-            Button("OK", role: .cancel) {}
-        } message: { Text(notice ?? "") }
-        .confirmationDialog("What would you like to do?", isPresented: Binding(
-            get: { intentChoice != nil }, set: { if !$0 { intentChoice = nil } }
-        ), titleVisibility: .visible, presenting: intentChoice) { input in
-            Button("Search spending") {
-                guard let snapshot = ledger.snapshot else { return }
-                composers.finish(input, succeeded: true)
-                lookup(input.text, in: snapshot, format: input.format)
+    }
+
+    var body: some View {
+        journalWithObservers
+            .sheet(item: $sheet, onDismiss: {
+                selectedPrice = nil
+                if let text = editingQuestion {
+                    editingQuestion = nil
+                    asking = true
+                    fill(text)
+                } else { showQueuedChoice() }
+            }) { destination in
+                sheetContent(destination)
+                    .tint(.accentColor)
+                    .presentationBackground(Color.conversation)
+                    .modifier(PrivacyCover())
             }
-            Button("Add expense") {
-                guard let snapshot = ledger.snapshot else { return }
-                let item = JournalIntent.expenseName(input, known: suggestions?.labels ?? snapshot.knownNames)
-                present(.suggestedExpense(input, item))
+            .alert("Couldn’t finish", isPresented: Binding(
+                get: { notice != nil }, set: { if !$0 { notice = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(notice ?? "") }
+            .confirmationDialog("What would you like to do?", isPresented: Binding(
+                get: { intentChoice != nil }, set: { if !$0 { intentChoice = nil } }
+            ), titleVisibility: .visible, presenting: intentChoice) { input in
+                Button("Search spending") {
+                    guard let snapshot = ledger.snapshot else { return }
+                    composers.finish(input, succeeded: true)
+                    lookup(input.text, in: snapshot, format: input.format)
+                }
+                Button("Add expense") {
+                    guard let snapshot = ledger.snapshot else { return }
+                    let item = JournalIntent.expenseName(input, known: suggestions?.labels ?? snapshot.knownNames)
+                    present(.suggestedExpense(input, item))
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: { input in
+                Text(verbatim: input.text)
             }
-            Button("Cancel", role: .cancel) {}
-        } message: { input in
-            Text(verbatim: input.text)
-        }
-        .confirmationDialog("Which item needs this price?", isPresented: Binding(
-            get: { priceInput != nil }, set: { if !$0 { priceInput = nil } }
-        ), titleVisibility: .visible, presenting: priceInput) { input in
-            if let snapshot = ledger.snapshot {
-                ForEach(snapshot.waitingForPrice) { part in
-                    if let entry = snapshot.messages.first(where: { $0.id == part.messageID }) {
-                        Button(priceLabel(part, entry: entry, snapshot: snapshot)) {
-                            selectedPrice = (part.id, input)
-                            present(.price(entry, part, input))
+            .confirmationDialog("Which item needs this price?", isPresented: Binding(
+                get: { priceInput != nil }, set: { if !$0 { priceInput = nil } }
+            ), titleVisibility: .visible, presenting: priceInput) { input in
+                if let snapshot = ledger.snapshot {
+                    ForEach(snapshot.waitingForPrice) { part in
+                        if let entry = snapshot.messages.first(where: { $0.id == part.messageID }) {
+                            Button(priceLabel(part, entry: entry, snapshot: snapshot)) {
+                                selectedPrice = (part.id, input)
+                                present(.price(entry, part, input))
+                            }
                         }
                     }
                 }
+                Button("Cancel", role: .cancel) {}
             }
-            Button("Cancel", role: .cancel) {}
-        }
     }
 
     @ViewBuilder private func sheetContent(_ destination: ConversationSheet) -> some View {
@@ -229,7 +233,7 @@ private struct JournalContent: View {
                 } else {
                     VStack {
                         DaybookSheetTitle(title: "Trends")
-                        Text("Choose a currency and save an expense to see monthly trends.")
+                        Text("Choose a currency and save an expense to see spending trends.")
                         Spacer()
                     }.padding(20)
                 }
