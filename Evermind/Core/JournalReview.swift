@@ -146,7 +146,7 @@ extension SpendingTrends {
     }
 
     var pace: [PacePoint] {
-        guard selected.isPartial, !scope.isBill, delta != nil else { return [] }
+        guard !comparesFullPeriods, selected.isPartial, !scope.isBill, delta != nil else { return [] }
         // A week has seven daily observations. A year has twelve monthly ones.
         func keys(_ period: TrendPeriod) -> [String] {
             if period.interval == .yearly {

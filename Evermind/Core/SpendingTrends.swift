@@ -56,6 +56,14 @@ private struct TrendEntry {
 enum TrendInterval: String, CaseIterable, Sendable {
     case weekly = "Weekly", monthly = "Monthly", yearly = "Yearly"
 
+    var noun: String {
+        switch self {
+        case .weekly: return "week"
+        case .monthly: return "month"
+        case .yearly: return "year"
+        }
+    }
+
     fileprivate var component: Calendar.Component {
         switch self {
         case .weekly: .weekOfYear
@@ -171,6 +179,7 @@ struct SpendingTrends: Sendable {
     var selected: TrendPeriod { periods[periodIndex] }
     let current: TrendPeriod
     let previous: TrendPeriod
+    let comparesFullPeriods: Bool
     var delta: Int64? { current.difference(from: previous) }
     let unit: String?
     let changes: [TrendChange]
@@ -178,7 +187,7 @@ struct SpendingTrends: Sendable {
 
     init(snapshot: LedgerSnapshot, today: String, currency: LedgerCurrency,
          scope: TrendScope = .all, periodIndex: Int = 5, interval: TrendInterval = .monthly,
-         firstWeekday: Int = Calendar.current.firstWeekday) throws {
+         firstWeekday: Int = Calendar.current.firstWeekday, comparisonStart: String? = nil) throws {
         guard (0..<6).contains(periodIndex), let anchor = PurchaseDay.date(today, zone: .gmt)
         else { throw SpendingError.invalidRange }
         self.currency = currency
@@ -193,8 +202,22 @@ struct SpendingTrends: Sendable {
             else { throw SpendingError.invalidRange }
             return try TrendWindow(date, interval: interval, calendar: calendar, today: today)
         }
-        let selectedWindow = windows[periodIndex + 1], priorWindow = windows[periodIndex]
-        let range = windows[0].start...today
+        let selectedWindow = windows[periodIndex + 1]
+        var priorWindow = windows[periodIndex]
+        // A category and any item opened from it use the same full baseline.
+        // The overall Pace report and standalone price book retain matched dates.
+        comparesFullPeriods = scope.parent == .all || comparisonStart != nil
+        if let comparisonStart {
+            guard scope != .all, let date = PurchaseDay.date(comparisonStart, zone: .gmt) else {
+                throw SpendingError.invalidRange
+            }
+            let custom = try TrendWindow(date, interval: interval, calendar: calendar, today: today)
+            guard custom.start == comparisonStart, custom.last < selectedWindow.start else {
+                throw SpendingError.invalidRange
+            }
+            priorWindow = custom
+        }
+        let range = min(windows[0].start, priorWindow.start)...today
         let key = scope.id
         let entries = Self.entries(in: snapshot, currency: currency, range: range).filter {
             switch scope {
@@ -207,7 +230,7 @@ struct SpendingTrends: Sendable {
         // month and day. Shift back to handle a shorter comparison month.
         var currentLimit: String?
         var previousLimit: String?
-        if periodIndex == 5, !(scope.isBill && interval == .monthly),
+        if !comparesFullPeriods, periodIndex == 5, !(scope.isBill && interval == .monthly),
            let prior = calendar.date(byAdding: interval.component, value: -1, to: anchor),
            let matched = calendar.date(byAdding: interval.component, value: 1, to: prior) {
             previousLimit = PurchaseDay.key(prior, zone: .gmt)
@@ -235,10 +258,56 @@ struct SpendingTrends: Sendable {
                     current: try TrendPeriod(selectedWindow, limit: currentLimit, entries: values),
                     previous: try TrendPeriod(priorWindow, limit: previousLimit, entries: values))
             }.sorted {
+                if scope != .all {
+                    let a = $0.current.paid ?? -1, b = $1.current.paid ?? -1
+                    if a != b { return a > b }
+                    let c = $0.previous.paid ?? -1, d = $1.previous.paid ?? -1
+                    if c != d { return c > d }
+                    return $0.scope.title.localizedStandardCompare($1.scope.title) == .orderedAscending
+                }
                 let a = $0.delta.map(abs) ?? -1, b = $1.delta.map(abs) ?? -1
                 return a == b ? $0.scope.title.localizedStandardCompare($1.scope.title) == .orderedAscending : a > b
             }
         }
+    }
+
+    /// Browse one page of completed weeks or months at a time. Weeks belong
+    /// to the year of their final day, even when they begin in December.
+    func comparisonOptions(in snapshot: LedgerSnapshot, year: Int,
+                           firstWeekday: Int = Calendar.current.firstWeekday) throws -> [TrendPeriod] {
+        guard case let .category(category) = scope, (1...9999).contains(year),
+              let priorDay = PurchaseDay.offset(current.start, by: -1) else { throw SpendingError.invalidRange }
+        let interval = current.interval
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        calendar.firstWeekday = firstWeekday
+        let upper = interval == .yearly ? priorDay : min(priorDay, String(format: "%04d-12-31", year))
+        guard let anchor = PurchaseDay.date(upper, zone: .gmt) else { throw SpendingError.invalidRange }
+        let oldest = snapshot.purchases.lazy.filter { $0.currency == currency && $0.category == category }
+            .compactMap { Int($0.paidDay.prefix(4)) }.min() ?? year
+        let limit = interval == .yearly ? max(6, calendar.component(.year, from: anchor) - oldest + 1) : 54
+        var options = [TrendWindow]()
+        for step in 0..<limit {
+            guard let day = calendar.date(byAdding: interval.component, value: -step, to: anchor),
+                  calendar.component(.era, from: day) == 1 else { break }
+            let window = try TrendWindow(day, interval: interval, calendar: calendar, today: priorDay)
+            if window.last > upper { continue }
+            if interval != .yearly && Int(window.last.prefix(4)) != year { break }
+            options.append(window)
+        }
+        guard let first = options.last else { return [] }
+        let rows = Self.entries(in: snapshot, currency: currency, range: first.start...upper)
+            .filter { $0.scope.category == category }
+        // Partition once so an older account doesn't rescan every receipt for each week.
+        let buckets = Dictionary(grouping: rows) { row -> String in
+            switch interval {
+            case .yearly: return String(row.day.prefix(4)) + "-01-01"
+            case .monthly: return String(row.day.prefix(7)) + "-01"
+            case .weekly:
+                return options.first { $0.start <= row.day }?.start ?? ""
+            }
+        }
+        return try options.map { try TrendPeriod($0, entries: buckets[$0.start, default: []]) }
     }
 
     static func currencies(in snapshot: LedgerSnapshot) -> [LedgerCurrency] {

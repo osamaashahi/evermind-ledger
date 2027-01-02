@@ -11,6 +11,12 @@
  ["etchedSoftRing","Etched · Soft"],["reliefMutedRing","Relief · Muted","option"]]],
  ["Trends","Select a period and compare spending at the same point in time",[
  ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
+ ["Category trends","Tap the right period to change the comparison. Tap an item to check its price and quantity.",[
+ ["category-peaks","Twin peaks"],["category-peaksOff","Chart hidden"],["category-peaksPicker","Compare with"],["category-peaksCustom","Same month last year"],["category-peaksWeek","Weekly"],["category-peaksYear","Yearly"]]],
+ ["Category graph studies","Alternative charts for the same spending",[
+ ["category-trace","Running totals","option"],["category-sunrise","Sunrise","option"],["category-stars","Star chart · drag a line","option"]]],
+ ["Earlier Trends studies","Explore past spending or check unit prices",[
+ ["category-ledger","Side by side","option"],["category-rings","Item mix","option"],["category-history","History","option"],["category-prices","Price check","option"]]],
  ["Monthly review","Review the largest changes and compare completed months",[
  ["report","This month"],["closed","Last month"],["change","Transport entries","option"]]],
  ["Price changes","Compare one item across purchases",[

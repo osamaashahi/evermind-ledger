@@ -49,6 +49,7 @@ extension Color {
 
     // AccentColor in the asset catalog uses the brighter #E06B55 for small links.
     static let journalAccent = journalColor(paper: 0xA83A2A, ink: 0xD65A43)
+    static let trendGreen = journalColor(paper: 0x3D6457, ink: 0xA5BFAA)
     static let journalPending = journalColor(paper: 0x73591F, ink: 0xC9A452)
     static let journalPendingFill = journalColor(paper: 0xEFE4CA, ink: 0x29251A)
     static let journalPendingBorder = journalColor(paper: 0x8A6D2A, ink: 0xC9A452).opacity(0.46)

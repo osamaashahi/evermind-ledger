@@ -11,6 +11,8 @@ struct TrendsView: View {
     @State private var periodIndex = 5
     @State private var interval = TrendInterval.monthly
     @State private var overlay: Overlay?
+    @State private var comparisonStart: String?
+    @State private var itemBaseline: String?
     @ScaledMetric(relativeTo: .largeTitle) private var totalSize: CGFloat = 42
 
     init(snapshot: LedgerSnapshot, currency: LedgerCurrency, initialScope: TrendScope = .all, initialMonth: Int = 5) {
@@ -21,7 +23,7 @@ struct TrendsView: View {
     }
 
     private enum Overlay: Int, Identifiable {
-        case filter, receipts, calculation
+        case filter, receipts, calculation, compare
         var id: Int { rawValue }
     }
 
@@ -31,7 +33,8 @@ struct TrendsView: View {
         let today = PurchaseDay.key(.now)
         let report = Result {
             try SpendingTrends(snapshot: snapshot, today: today, currency: code, scope: scope,
-                               periodIndex: periodIndex, interval: interval)
+                               periodIndex: periodIndex, interval: interval,
+                               comparisonStart: scope.parent == .all ? comparisonStart : itemBaseline)
         }
         VStack(spacing: 0) {
             header
@@ -55,11 +58,19 @@ struct TrendsView: View {
                 if sheet == .filter {
                     TrendBrowser(snapshot: snapshot, currency: code, scope: scope) { currency, target in
                         chosenCurrency = currency
+                        itemBaseline = nil
                         scope = target
                         overlay = nil
                     }
                 } else if case .success(let data) = report {
-                    TrendDetails(data: data, calculating: sheet == .calculation)
+                    if sheet == .compare {
+                        TrendBaselinePicker(data: data, snapshot: snapshot) { start in
+                            comparisonStart = start
+                            overlay = nil
+                        }
+                    } else {
+                        TrendDetails(data: data, calculating: sheet == .calculation)
+                    }
                 }
             }
             .foregroundStyle(Color.daybookInk)
@@ -72,7 +83,7 @@ struct TrendsView: View {
     private var header: some View {
         HStack(spacing: 7) {
             if let parent = scope.parent {
-                Button { scope = parent } label: {
+                Button { itemBaseline = nil; scope = parent } label: {
                     Image(systemName: "chevron.left").frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .padding(.leading, -12).padding(.trailing, -8)
@@ -106,50 +117,20 @@ struct TrendsView: View {
 
     private func content(_ data: SpendingTrends) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            intervalPicker
-            periodPicker(data)
-            if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
-                priceHeading(data, category: category, name: name, rate: rate, unit: unit)
-            } else {
-                hero(data)
-            }
-            if interval == .weekly, data.current.isPartial, let end = PurchaseDay.date(data.current.end) {
-                Text("Both weeks through \(end.formatted(.dateTime.weekday(.wide)))")
-                    .trendNote().padding(.bottom, 10)
-            }
-            if let purchase = data.reviewPurchase { review(purchase) }
-            if scope == .all {
-                let points = data.pace
-                if !points.isEmpty { TrendPace(points: points, data: data) }
-            }
-            Divider().overlay(Color.journalRule)
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(data.breakdown == nil ? "What changed" : "Why it changed").font(.journal(.title3)).accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 0)
-                Text(verbatim: "\(data.previous.caption) → \(data.current.caption)")
-                    .foregroundStyle(Color.journalMuted).font(.caption).multilineTextAlignment(.trailing)
-            }
-            .frame(minHeight: 49)
-            if data.current.end != data.selected.end, let paid = data.selected.paid {
-                Text("\(data.selected.caption) total: \(code.journalAmount(paid)) \(code.code). Changes use the latest matching date in both periods.")
-                    .trendNote()
-            }
-            if data.current.pending > 0 || data.previous.pending > 0 {
-                Text("Partial comparison · \(data.current.pending + data.previous.pending) pending. Only confirmed payments count.")
-                    .trendNote()
-            }
-            if case .item = scope {
-                TrendComparison(data: data)
-            } else if data.changes.isEmpty {
-                Text("No confirmed expenses in these periods. Select another period or currency.")
-                    .trendNote()
-            } else {
-                LazyVStack(spacing: 0) {
-                    ForEach(data.changes) { change in
-                        changeRow(change)
-                        Divider().overlay(Color.journalRuleSoft)
-                    }
+            if case .category = scope {
+                CategoryTrendView(data: data, selectPeriod: { index in
+                    select(index, in: data)
+                }, compare: {
+                    overlay = .compare
+                }, selectItem: { target in
+                    itemBaseline = data.previous.start
+                    scope = target
+                }) {
+                    intervalPicker
                 }
+            } else {
+                intervalPicker
+                standardReport(data)
             }
             HStack {
                 Spacer(minLength: 0)
@@ -173,9 +154,68 @@ struct TrendsView: View {
         .padding(.horizontal, 20).padding(.bottom, 20)
     }
 
+    @ViewBuilder private func standardReport(_ data: SpendingTrends) -> some View {
+        periodPicker(data)
+        if case .item(let category, let name, _) = scope, let rate = data.current.rate, let unit = data.unit {
+            priceHeading(data, category: category, name: name, rate: rate, unit: unit)
+        } else {
+            hero(data)
+        }
+        if !data.comparesFullPeriods, interval == .weekly, data.current.isPartial, let end = PurchaseDay.date(data.current.end) {
+            Text("Both weeks through \(end.formatted(.dateTime.weekday(.wide)))")
+                .trendNote().padding(.bottom, 10)
+        }
+        if let purchase = data.reviewPurchase { review(purchase) }
+        if scope == .all {
+            let points = data.pace
+            if !points.isEmpty { TrendPace(points: points, data: data) }
+        }
+        Divider().overlay(Color.journalRule)
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(data.breakdown == nil ? "What changed" : "Why it changed").font(.journal(.title3)).accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            Text(verbatim: data.comparesFullPeriods
+                 ? "\(data.previous.heading) → \(data.current.heading)"
+                 : "\(data.previous.caption) → \(data.current.caption)")
+                .foregroundStyle(Color.journalMuted).font(.caption).multilineTextAlignment(.trailing)
+        }
+        .frame(minHeight: 49)
+        if data.current.end != data.selected.end, let paid = data.selected.paid {
+            Text("\(data.selected.caption) total: \(code.journalAmount(paid)) \(code.code). Changes use the latest matching date in both periods.")
+                .trendNote()
+        }
+        if data.current.pending > 0 || data.previous.pending > 0 {
+            Text("Partial comparison · \(data.current.pending + data.previous.pending) pending. Only confirmed payments count.")
+                .trendNote()
+        }
+        if case .item = scope {
+            TrendComparison(data: data)
+        } else if data.changes.isEmpty {
+            Text("No confirmed expenses in these periods. Select another period or currency.")
+                .trendNote()
+        } else {
+            LazyVStack(spacing: 0) {
+                ForEach(data.changes) { change in
+                    changeRow(change)
+                    Divider().overlay(Color.journalRuleSoft)
+                }
+            }
+        }
+    }
+
+    private func select(_ index: Int, in data: SpendingTrends) {
+        if let comparisonStart, comparisonStart >= data.periods[index].start {
+            self.comparisonStart = nil
+        }
+        itemBaseline = nil
+        periodIndex = index
+    }
+
     private var intervalPicker: some View {
         JournalSwitch(options: TrendInterval.allCases, selection: interval,
                       title: { $0.rawValue }, identifier: { "trendInterval-\($0.rawValue)" }) { option in
+            comparisonStart = nil
+            itemBaseline = nil
             interval = option
             periodIndex = 5
         }
@@ -186,7 +226,7 @@ struct TrendsView: View {
             ForEach(Array(data.periods.indices.reversed()), id: \.self) { index in
                 let period = data.periods[index]
                 Button {
-                    periodIndex = index
+                    select(index, in: data)
                 } label: {
                     if periodIndex == index { Label(period.heading, systemImage: "checkmark") }
                     else { Text(period.heading) }
@@ -225,6 +265,7 @@ struct TrendsView: View {
     }
 
     private func hero(_ data: SpendingTrends) -> some View {
+        let priorLabel = data.comparesFullPeriods ? data.previous.heading : data.previous.caption
         let amount = data.current.paid.map { code.journalAmount($0) } ?? "—"
         return Button { overlay = .receipts } label: {
             VStack(alignment: .leading, spacing: 6) {
@@ -238,7 +279,7 @@ struct TrendsView: View {
                     let change = difference == 0 ? "No change" : code.signedTrend(difference)
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text(verbatim: change).fontWeight(.semibold).foregroundStyle(trendColor(difference))
-                        Text(verbatim: "vs \(data.previous.caption) (\(code.journalAmount(previous)))")
+                        Text(verbatim: "vs \(priorLabel) (\(code.journalAmount(previous)))")
                         Image(systemName: "chevron.right").font(.caption2).foregroundStyle(Color.accentColor)
                     }.font(.subheadline)
                 } else {
@@ -327,8 +368,8 @@ private struct TrendComparison: View {
             if !size.isAccessibilitySize {
                 HStack {
                     Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                    cell(data.previous.shortLabel)
-                    cell(data.current.shortLabel)
+                    cell(data.previous.tableLabel(against: data.current))
+                    cell(data.current.tableLabel(against: data.previous))
                     cell("Change")
                 }
                 .font(.journalMeta(.caption2)).textCase(.uppercase)
@@ -384,8 +425,8 @@ private struct TrendComparison: View {
             if size.isAccessibilitySize || max(from.count, to.count, change.count) > 9 {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: title).fontWeight(.medium)
-                    LabeledContent(data.previous.shortLabel, value: from)
-                    LabeledContent(data.current.shortLabel, value: to)
+                    LabeledContent(data.previous.heading, value: from)
+                    LabeledContent(data.current.heading, value: to)
                     LabeledContent("Change", value: change)
                 }
             } else {
@@ -517,7 +558,9 @@ private struct TrendDetails: View {
         }
         Text("Comparison dates").font(.journal(.title3)).padding(.top, 18)
         Text(verbatim: data.previous.heading + " → " + data.current.heading).padding(.top, 6)
-        Text(data.scope.isBill && data.selected.interval == .monthly
+        Text(data.comparesFullPeriods
+             ? "The selected period includes confirmed payments through its last recorded date. The comparison covers the full earlier period."
+             : data.scope.isBill && data.selected.interval == .monthly
              ? "Bills use their payment date. The previous month is shown in full because payment dates can vary. Check that both bills cover similar periods."
              : "An unfinished period is compared through the same weekday or calendar date in the previous period. Missing payments are left blank.")
             .padding(.top, 12)
@@ -580,7 +623,7 @@ private struct TrendBrowser: View {
 
 // MARK: - Shared presentation
 
-private extension TrendPeriod {
+extension TrendPeriod {
     var shortLabel: String {
         guard let date = PurchaseDay.date(start) else { return start }
         switch interval {

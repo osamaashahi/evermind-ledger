@@ -27,6 +27,7 @@ function documentFor(t){
  const variants={pace:'pace',review:'review',prices:'prices',past:'review&month=last',change:'review&change',rice:'prices&rice',receipts:'prices&receipts'};
  if(kind==='reference'||key==='notes'){html=assets.ref.replace('__KEY__',key).replace('__THEME__',theme);scene=['historical','answer','settings'].includes(key)}
  else if(['widgets','comparisonStudy'].includes(key)){html=assets.concepts.replace('__THEME__',theme).replace('__CLASS__',key==='widgets'?'embedded widgets':'embedded');scene=key==='widgets'}
+ else if(key.startsWith('category-'))html=assets.category.replace('__THEME__',theme).replace('__VIEW__',key.slice(9))
  else if(variants[key]){html=assets.trends.replace('__QUERY__','theme='+theme+'&view='+variants[key]);scene=variants[key].startsWith('review')}
  else{
   const report=['report','weekReport','yearReport','closed','scope','groceries','weeklyGroceries','item','purchases'].includes(key);
@@ -176,6 +177,14 @@ window.addEventListener('message',e=>{
   if(index<0)return;
   const target=allIDs().find(id=>get(id)[0]===e.data.entryScreen);
   if(index)inspect(focusID,target);else inspect(target,otherID);
+  return
+ }
+ if(e.data?.trendExit){
+  const i=$$('.screen iframe').findIndex(f=>f.contentWindow===e.source);
+  if(i<0)return;
+  if(e.data.trendExit==='dismiss'){closeInspector();return}
+  const target=allIDs().find(id=>get(id)[0]==='report');
+  if(i)inspect(focusID,target);else inspect(target,otherID);
   return
  }
  if(e.data?.explore===undefined)return;

@@ -2745,8 +2745,36 @@ function matching(m,limit){
 const paidTotal=items=>items.reduce((n,t)=>n+(t.value??0),0);
 const amountOrDash=n=>n?fmt(n):'—';
 const signed=n=>n===0?'No change':(n>0?'+':'−')+fmt(Math.abs(n));
-let trendInterval='monthly';
+let trendInterval='monthly',showPeaks=true;
+function categoryReport(){
+ const frame=document.createElement('iframe');
+ frame.title='Category trends';
+ frame.style='width:100%;height:100%;border:0';
+ const records=Object.entries(db).flatMap(([date,items])=>items.flatMap(([name,amount,details])=>{
+  if(classify(name)!==filter||!amount)return [];
+  const quantity=details?.match(/^([0-9.]+) ([^ ·]+)/);
+  return [{date,name:esc(name),amount,qty:quantity?+quantity[1]:0,unit:quantity?.[2]}]
+ }));
+ const data={records,today,category:cap(filter),unit:trendInterval.slice(0,-2),back:5-shown,chart:showPeaks};
+ frame.onload=()=>frame.contentWindow.postMessage({journalTrend:data,theme:document.documentElement.dataset.effective},'*');
+ frame.srcdoc=parent.documentFor(['category-peaks']);
+ report.replaceChildren(frame)
+}
+addEventListener('message',e=>{
+ const frame=report.querySelector('iframe');
+ if(!frame)return;
+ if(e.source===parent&&e.data?.theme){frame.contentWindow.postMessage({theme:e.data.theme},'*');return}
+ if(e.source!==frame.contentWindow||!e.data)return;
+ if(e.data.chartVisible!==undefined)showPeaks=e.data.chartVisible;
+ if(e.data.journalInterval){trendInterval=e.data.journalInterval+'ly';shown=5-e.data.back}
+ if(e.data.trendExit){
+  if(e.data.trendExit==='dismiss'){parent.postMessage({trendExit:'dismiss'},'*');return}
+  filter='';compare();
+  if(e.data.trendExit==='filter')$('#scope').click()
+ }
+});
 function compare(){
+ if(filter&&!item&&typeof parent.documentFor==='function'){categoryReport();return}
  const weekly=trendInterval==='weekly',yearly=trendInterval==='yearly';
  const isPartial=shown===5;
  const periods=weekly?range(7,i=>offset(monday(today),(i-6)*7)):yearly?range(7,i=>String(+today.slice(0,4)-6+i)):series;

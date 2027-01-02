@@ -169,7 +169,21 @@ final class PurchaseFlowTests: XCTestCase {
         let electricity = app.buttons["trendItem-Electricity"]
         XCTAssertTrue(electricity.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["trendInterval-Monthly"].isSelected)
+        let peaks = app.buttons["trendPeaksToggle"]
+        XCTAssertTrue(peaks.waitForExistence(timeout: 10))
+        if !peaks.isSelected { tap(peaks) }
         capture("Utility items")
+        tap(peaks)
+        XCTAssertFalse(peaks.isSelected)
+        XCTAssertTrue(electricity.exists)
+        tap(app.buttons["trendCompare"])
+        capture("Choose comparison month")
+        tap(app.buttons["trendCompareLastYear"])
+        XCTAssertTrue(peaks.waitForExistence(timeout: 10))
+        XCTAssertFalse(peaks.isSelected)
+        capture("Custom comparison without peaks")
+        tap(peaks)
+        XCTAssertTrue(peaks.isSelected)
         tap(electricity)
         XCTAssertTrue(app.buttons["trendReceipts"].waitForExistence(timeout: 25))
         capture("Electricity usage and average cost")

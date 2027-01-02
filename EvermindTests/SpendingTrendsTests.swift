@@ -50,7 +50,7 @@ final class SpendingTrendsTests: XCTestCase {
             paid("Milk", "2028-02-29", 220), paid("Milk", "2028-03-05", 350)
         ], pending: [])
         let report = try SpendingTrends(snapshot: snapshot, today: "2028-03-05", currency: pkr,
-                                        scope: .category(.groceries), interval: .yearly)
+                                        interval: .yearly)
         XCTAssertEqual(report.current.start, "2028-01-01")
         XCTAssertEqual(report.previous.end, "2027-03-05")
         XCTAssertEqual(report.pace.map(\.day), ["2028-01-31", "2028-02-29", "2028-03-05"])
@@ -63,6 +63,59 @@ final class SpendingTrendsTests: XCTestCase {
         XCTAssertEqual(leap.current.end, "2028-02-28")
         XCTAssertEqual(leap.selected.paid, 220)
         XCTAssertNil(leap.delta)
+    }
+
+    func testCategoryUsesFullComparisonAndKeepsSelectedMonthThroughToday() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2027-01-02", 200), paid("Milk", "2027-01-03", 900),
+            paid("Milk", "2026-12-31", 700), paid("Tea", "2026-12-08", 600, category: .groceries),
+            paid("Milk", "2026-01-31", 500, "1 L"), paid("Milk", "2026-01-23", 100, currency: usd),
+            paid("Milk", "2026-01-10", 100, category: .other)
+        ], pending: [])
+        let report = try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr, scope: .category(.groceries))
+        XCTAssertEqual(report.current.paid, 200)
+        XCTAssertEqual(report.previous.end, "2026-12-31")
+        XCTAssertEqual(report.previous.paid, 1300)
+        XCTAssertEqual(report.changes.map(\.previous.paid), [700, 600])
+        XCTAssertNil(report.changes.last?.current.paid)
+        XCTAssertTrue(report.pace.isEmpty)
+        let options = try report.comparisonOptions(in: snapshot, year: 2026)
+        XCTAssertEqual(options.count, 12)
+        XCTAssertEqual(options.first?.paid, 1300)
+        XCTAssertEqual(options.last?.paid, 500)
+        for scope in [TrendScope.category(.groceries), milk] {
+            let custom = try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr,
+                                            scope: scope, comparisonStart: "2026-01-01")
+            XCTAssertEqual(custom.previous.paid, 500)
+            XCTAssertEqual(custom.current.paid, 200)
+            XCTAssertEqual(custom.previous.end, "2026-01-31")
+        }
+        for invalid in ["2026-12-02", "2027-01-01", "2028-01-01", "bad"] {
+            XCTAssertThrowsError(try SpendingTrends(snapshot: snapshot, today: "2027-01-02", currency: pkr,
+                                                    scope: .category(.groceries), comparisonStart: invalid))
+        }
+    }
+
+    func testCategoryWeeksAcrossYearsAndLeapYearComparison() throws {
+        let snapshot = LedgerSnapshot(currency: pkr, purchases: [
+            paid("Milk", "2027-01-03", 120), paid("Milk", "2027-01-04", 90),
+            paid("Milk", "2027-12-31", 40), paid("Milk", "2028-02-29", 220)
+        ], pending: [])
+        let week = try SpendingTrends(snapshot: snapshot, today: "2027-01-05", currency: pkr,
+                                      scope: .category(.groceries), interval: .weekly, firstWeekday: 2)
+        XCTAssertEqual(week.previous.start, "2026-12-28")
+        XCTAssertEqual(week.previous.end, "2027-01-03")
+        XCTAssertEqual(week.previous.paid, 120)
+        let options = try week.comparisonOptions(in: snapshot, year: 2027, firstWeekday: 2)
+        XCTAssertEqual(options.map(\.paid), [120])
+        let prior = try week.comparisonOptions(in: snapshot, year: 2026, firstWeekday: 2)
+        XCTAssertEqual(prior.first?.end, "2026-12-27")
+        let year = try SpendingTrends(snapshot: snapshot, today: "2028-02-29", currency: pkr,
+                                      scope: .category(.groceries), interval: .yearly)
+        XCTAssertEqual(year.current.paid, 220)
+        XCTAssertEqual(year.previous.paid, 250)
+        XCTAssertEqual(year.previous.end, "2027-12-31")
+        XCTAssertEqual(try year.comparisonOptions(in: snapshot, year: 2027).first?.paid, 250)
     }
 
     func testSixBarsUsePaymentDatesAndMatchedDaysWithSeparateFullMonthBaseline() throws {
