@@ -3,6 +3,7 @@ import SwiftUI
 struct DaybookSheetTitle: View {
     let title: String
     var editQuestion: (() -> Void)? = nil
+    var closeLabel = "Close"
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         HStack(spacing: 12) {
@@ -18,7 +19,7 @@ struct DaybookSheetTitle: View {
                 Image(systemName: "xmark").font(.body.weight(.medium))
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }
-            .buttonStyle(.plain).accessibilityLabel("Close")
+            .buttonStyle(.plain).accessibilityLabel(closeLabel)
         }
         .foregroundStyle(Color.daybookInk)
     }

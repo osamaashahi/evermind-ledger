@@ -5,6 +5,7 @@ body::-webkit-scrollbar{display:none}
 header,header span,.r,.big,.line,.cmd,.money,.inline{display:flex;align-items:center;gap:9px}
 header{height:63px;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:1}
 header h2{font-size:26px}
+header button[aria-label]{min-width:44px;min-height:44px;font-size:20px;color:var(--ink)}
 header span,.link,.cmd{font-size:14px;color:var(--accent)}
 h3{padding:22px 0 10px;font:22px Book}
 p{font:14px/1.43 var(--sans);color:var(--body);margin:12px 0}
@@ -96,7 +97,7 @@ priceRows=box(line('17 Dec','920 PKR for 4 L','230')+line('12 Dec','920 PKR for 
 login=(t,desc,a,b='')=>'<div class="c"><h1>Sumrise<span class="accent">.</span></h1>'+stampFor('other')+head(t)+p(desc)+cta(a)+(b?cta(b,'soft'):'')+'</div>',
 fx=hdr('All expenses','‹ Daybook'),currency=box(r('Pakistani rupee','PKR  ✓')+r('US dollar','USD')+r('Euro','EUR')+r('British pound','GBP')+r('UAE dirham','AED')+r('Indian rupee','INR'));
 const eventRow=(title,detail,time)=>'<div class="event"><b>'+title+'</b>'+detail+'<small>17 Dec 2026, '+time+' AM PKT</small></div>';
-const timeline=changed=>hdr('Entry history','×')+'<div class="trail-head">'+stampFor('Milk')+(changed?'Milk':'Milk · Whole')+'<i></i><b>PKR '+(changed?'960':'920')+'</b></div><div style="padding-top:20px">'+
+const timeline=changed=>hdr('Entry history','<button aria-label="Close entry history" data-see="'+(changed?'correctedAmount':'edit')+'">×</button>')+'<div class="trail-head">'+stampFor('Milk')+(changed?'Milk':'Milk · Whole')+'<i></i><b>PKR '+(changed?'960':'920')+'</b></div><div style="padding-top:20px">'+
  (changed?eventRow('Updated','Paid &nbsp;<s>PKR 920</s> &nbsp;→&nbsp; PKR 960','9:45')+eventRow('Details added','Added quantity · 4 L<br>Added shop/brand · West Market','8:30'):'')+
  eventRow('Original entry',big(changed?'“Milk 920”':'“4 L Milk (Whole) 920 at West Market”'),'8:15')+'</div>';
 const sampleExpense=(detail,amount)=>fx+head('17 December')+box(line('Milk',detail,amount)+line('Ride','Transport','740'));
@@ -139,7 +140,7 @@ const screens={
  recovery:hdr('Recovery help')+head('Keep Sumrise installed')+p('Deleting the app removes the journal on this iPhone.')+head('Try opening it again')+p('Unlock your iPhone, check available storage and try opening Sumrise again. If needed, update the app.')
 };
 document.body.insertAdjacentHTML('beforeend',screens[k]);
-if(k==='edit')for(const button of document.querySelectorAll('[data-see]')){
+for(const button of document.querySelectorAll('[data-see]')){
  button.onclick=()=>parent.postMessage({entryScreen:button.dataset.see},'*')
 }
 if(k==='notes'){

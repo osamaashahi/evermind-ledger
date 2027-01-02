@@ -40,7 +40,7 @@ struct EntryHistory: View {
         Group {
             if edit == nil {
                 VStack(spacing: 0) {
-                    DaybookSheetTitle(title: "Entry history")
+                    DaybookSheetTitle(title: "Entry history", closeLabel: "Close entry history")
                     ScrollView {
                         VStack(alignment: .leading, spacing: 0) {
                             if ledger.snapshot == nil {

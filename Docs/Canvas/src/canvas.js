@@ -170,7 +170,7 @@ function closeInspector(){
 function advance(dir){const ids=allIDs(),id=ids[ids.indexOf(focusID)+dir];if(id)inspect(id,id===otherID?focusID:otherID)}
 window.addEventListener('message',e=>{
  if(!focusID)return;
- if(['historical','item','entryOriginal'].includes(e.data?.entryScreen)){
+ if(['historical','item','entryOriginal','edit','correctedAmount'].includes(e.data?.entryScreen)){
   const index=$$('.screen iframe').findIndex(f=>f.contentWindow===e.source);
   if(index<0)return;
   const target=allIDs().find(id=>get(id)[0]===e.data.entryScreen);

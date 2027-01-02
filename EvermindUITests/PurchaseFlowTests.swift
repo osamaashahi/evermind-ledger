@@ -362,7 +362,7 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["entryHistory"])
         XCTAssertTrue(paid("USD 280.00").waitForExistence(timeout: 25))
         capture("05 Expense history")
-        tap(app.buttons["Close"])
+        tap(app.buttons["Close entry history"])
         tap(app.buttons["Close"])
         checkTotal("USD 590.00", id: "searchTotal-USD")
     }
@@ -529,7 +529,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(change.waitForExistence(timeout: 15))
         XCTAssertFalse(paid("USD 17,320.00").exists)
         capture("Electricity change history")
-        tap(app.buttons["Close"])
+        tap(app.buttons["Close entry history"])
         tap(app.buttons["Close"])
 
         post("Milk 10, Water tanker 3500", expecting: "Save")
@@ -983,7 +983,7 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Original entry"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.staticTexts["Price history · USD / L"].exists)
         capture("23 Entry timeline")
-        tap(app.buttons["Close"])
+        tap(app.buttons["Close entry history"])
         tap(app.buttons["entryTrends"])
         XCTAssertTrue(app.buttons["trendsFilter"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["Milk"].exists)
