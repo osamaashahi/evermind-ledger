@@ -568,8 +568,7 @@ struct LedgerScreen: View {
                             if first { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
                         }
                         .overlay(alignment: .bottom) {
-                            Color.journalRule.opacity(last ? 1 : 0.64)
-                                .frame(height: 1).allowsHitTesting(false)
+                            if last { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
                         }
                         .modifier(listRow(entry.id, in: day))
                 } else {
@@ -848,31 +847,33 @@ private struct DaybookEntryLabel: View {
 
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
-        let columns = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
-        columns {
-            VStack(alignment: .leading, spacing: 2) {
+        let line = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        VStack(alignment: .leading, spacing: 2) {
+            line {
                 Text(verbatim: entry.item)
                     .font(.custom("EBGaramond-Medium", size: 17, relativeTo: .body))
-                    .tracking(-0.12)
                     .lineLimit(stacked ? nil : 3)
-                if !details.characters.isEmpty {
-                    Text(details).font(.caption).foregroundStyle(Color.journalMuted)
+                if !stacked { JournalLeader() }
+                amount.layoutPriority(1)
+            }
+            if !details.characters.isEmpty {
+                line {
+                    Text(details)
                         .lineLimit(stacked ? nil : 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if let rate {
+                        Text(verbatim: rate.bookLabel(showCurrency: multipleCurrencies))
+                            .monospacedDigit()
+                            .accessibilityLabel(Text(verbatim: rate.label))
+                            .layoutPriority(1)
+                    }
                 }
+                .font(.caption)
+                .foregroundStyle(Color.journalMuted)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            VStack(alignment: stacked ? .leading : .trailing, spacing: 2) {
-                amount
-                if let rate {
-                    Text(verbatim: rate.bookLabel(showCurrency: multipleCurrencies))
-                        .font(.caption).monospacedDigit().foregroundStyle(Color.journalMuted)
-                        .accessibilityLabel(Text(verbatim: rate.label))
-                }
-            }
-            .layoutPriority(1)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 7)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
     }
