@@ -18,20 +18,24 @@ extension Color {
 
     static func categoryInk(_ category: ExpenseCategory) -> Color {
         switch category {
-        case .groceries: journalColor(paper: 0x356854, ink: 0x91BEA2)
-        case .household: journalColor(paper: 0xAB4935, ink: 0xE68168)
-        case .car: journalColor(paper: 0x7B5946, ink: 0xC69B83)
-        case .utilities: journalColor(paper: 0x506884, ink: 0x91B4D8)
-        case .dining: journalColor(paper: 0xA07126, ink: 0xD7AD60)
-        case .transport: journalColor(paper: 0x387786, ink: 0x6DB8BC)
-        case .health: journalColor(paper: 0x944E68, ink: 0xE398AE)
-        case .shopping: journalColor(paper: 0x72608C, ink: 0xB6A1D3)
-        case .entertainment: journalColor(paper: 0xAD6235, ink: 0xE6A372)
-        case .education: journalColor(paper: 0x727937, ink: 0xC1C979)
-        case .other: journalColor(paper: 0x716D65, ink: 0xB5B2AA)
+        case .groceries: journalColor(paper: 0x4C7664, ink: 0xA4C6AC)
+        case .household: journalColor(paper: 0xA15E4C, ink: 0xD19880)
+        case .car: journalColor(paper: 0x795D49, ink: 0xB69A83)
+        case .utilities: journalColor(paper: 0x557792, ink: 0x97B7CE)
+        case .dining: journalColor(paper: 0x99752F, ink: 0xD4B574)
+        case .transport: journalColor(paper: 0x806389, ink: 0xB7A4C9)
+        case .health: journalColor(paper: 0x995B70, ink: 0xCE9BAA)
+        case .shopping: journalColor(paper: 0x866558, ink: 0xC5A597)
+        case .entertainment: journalColor(paper: 0xA06A47, ink: 0xD0A27E)
+        case .education: journalColor(paper: 0x787B40, ink: 0xB8BD8B)
+        case .other: journalColor(paper: 0x746D65, ink: 0xB4B2AC)
         }
     }
 
+    static let chartBackground = journalColor(paper: 0xE4D9C3, ink: 0x303936)
+    static let chartOutline = journalColor(paper: 0xE4D9C3, ink: 0x526059)
+    static let chartSilver = Color(uiColor: UIColor(journalRGB: 0xD2D9D5))
+    static let chartText = journalColor(paper: 0x353433, ink: 0xE0DFD9)
     static let conversation = journalColor(paper: 0xEDE4D3, ink: 0x181E1B)
     static let paper = journalColor(paper: 0xF4ECDC, ink: 0x202823)
     static let journalPale = journalColor(paper: 0xE4D9C3, ink: 0x2A342E)

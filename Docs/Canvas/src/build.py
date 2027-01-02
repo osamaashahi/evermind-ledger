@@ -1,4 +1,4 @@
-"""Build both offline documents using only Python's standard library."""
+"""Build the offline canvas, Trends and optional ring gallery with the standard library."""
 from pathlib import Path
 import argparse
 import base64
@@ -7,6 +7,7 @@ import json
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true", help="Fail when the tracked canvas needs review or rebuilding")
+parser.add_argument('--ring-gallery', type=Path, help='Also export the interactive ring comparison')
 args = parser.parse_args()
 
 src=Path(__file__).resolve().parent
@@ -51,7 +52,8 @@ ledgerData.forEach((list,i)=>list.forEach(r=>{
 }));
 """+journal[journal.index('const sum=rows=>'):]
 journal=journal.replace('function classify(item){','function classify(item){if(mapped.has(item))return mapped.get(item);')
-journal=journal.replace('</script>',"""const frame=opt.get('frame');
+journal=journal.replace('</style>', read('ring-studies.css')+'</style>').replace('</script>',read('ring-studies.js')+'</script>')
+journal=journal.replace('</script>', """const frame=opt.get('frame');
 if(frame==='entries'){
  db[today]=[['Apples',480,'2 kg · West Market'],['Oranges',360,'12 pcs'],['Milk',920,'4 L · West Market'],
             ['Pocket money',740,''],['Eggs',null,'1 dozen · Free-range'],['Rice',1140,'3 kg · Basmati · Edited']];
@@ -59,8 +61,9 @@ if(frame==='entries'){
 }
 if(frame==='pendingDay'){db[today].push(['Milk',null,'2 L']);render(false)}
 if(frame==='date'||frame==='weeks')$('#date').click();
-if(['groups','fold','categoryChart','chartDetail'].includes(frame))$('#groupByCategory').click();
-if(['categoryChart','chartDetail'].includes(frame))$('#categoryChartToggle').click();
+const ringStudyFrame=/Ring(Only)?$/.test(frame);
+if(ringStudyFrame||['groups','fold','categoryChart','chartDetail'].includes(frame))$('#groupByCategory').click();
+if(['categoryChart','fold'].includes(frame))$('#categoryChartToggle').click();
 if(frame==='chartDetail')$('.grouped:nth-of-type(2)').open=true;
 if(frame==='fold')$('.grouped').open=true;
 if(frame==='compose'){
@@ -86,6 +89,11 @@ if(frame==='ask'){ask();$('#term').value='Milk';}
 concepts=read('concepts.html').replace('_BASE_','__FONTS__'+base).replace('_ICONS_',icons).replace('_DATA_',trendjs[trendjs.index('const stock='):trendjs.index('const mast=')])
 assets=dict(fonts=fonts,art=art,journal=journal,ref=ref,trends=trends,concepts=concepts)
 manifest=json.loads(read('flows.json'))
+if args.ring_gallery:
+    options=[items for name,_,items in manifest if name.startswith('Rings · ')]
+    gallery=(read('ring-gallery.html').replace('/*FONTS*/',fonts).replace('__OPTIONS__',script(options))
+             .replace('__JOURNAL__',script(journal.replace('__FONTS__',fonts).replace('__ART__',''))))
+    args.ring_gallery.write_text(gallery+'\n<!--'+licenses+'-->')
 html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/',read('canvas.js')).replace('/*FLOWS*/',script(manifest)).replace('/*ASSETS*/',script(assets)).replace('<!--LICENSES-->','<!--'+licenses+'-->')
 # A visible change can come from any SwiftUI file, including a new screen.
 # Review its linked examples before rebuilding and committing this manifest.

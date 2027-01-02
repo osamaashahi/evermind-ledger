@@ -18,7 +18,7 @@ struct JournalNavigation {
     fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
     var grouped = false
-    var showsCategoryChart = false
+    var showsCategoryChart = true
     var scope = Daybook.Scope()
     var matchPosition: Daybook.Position?
 
@@ -390,7 +390,8 @@ struct LedgerScreen: View {
         } label: {
             CategoryChartEmblem(active: visible)
                 .frame(width: 34, height: 34)
-                .background(visible ? Color.journalPale : Color.clear, in: Circle())
+                .background(visible ? Color.chartBackground : Color.clear, in: Circle())
+                .overlay(Circle().stroke(visible ? Color.chartOutline : Color.clear, lineWidth: 1))
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .accessibilityLabel("Category chart")

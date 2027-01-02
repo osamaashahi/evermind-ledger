@@ -880,32 +880,6 @@ dialog{max-width:100%}
 #app[hidden]{display:none}
 .list-actions{display:flex;gap:18px;margin-left:auto}
 #ledger .sub{flex-wrap:wrap}
-:root{
- --ring-groceries:#356854;
- --ring-household:#ab4935;
- --ring-car:#7b5946;
- --ring-utilities:#506884;
- --ring-dining:#a07126;
- --ring-transport:#387786;
- --ring-health:#944e68;
- --ring-shopping:#72608c;
- --ring-entertainment:#ad6235;
- --ring-education:#727937;
- --ring-other:#716d65;
-}
-:root[data-effective=ink]{
- --ring-groceries:#91bea2;
- --ring-household:#e68168;
- --ring-car:#c69b83;
- --ring-utilities:#91b4d8;
- --ring-dining:#d7ad60;
- --ring-transport:#6db8bc;
- --ring-health:#e398ae;
- --ring-shopping:#b6a1d3;
- --ring-entertainment:#e6a372;
- --ring-education:#c1c979;
- --ring-other:#b5b2aa;
-}
 #categoryChartToggle[hidden]{display:none}
 #categoryChartToggle:not([hidden]){display:grid;place-items:center;width:44px;height:44px;color:var(--body)}
 #categoryChartToggle[aria-pressed=true]{color:var(--accent);background:radial-gradient(circle,var(--pale) 16.5px,transparent 17.5px)}
@@ -913,10 +887,8 @@ dialog{max-width:100%}
 #ledger .sub:has(.list-actions button+button) .list-actions{order:1;width:100%}
 #ledger .sub:has(.list-actions button+button) #categoryChartToggle{margin-left:auto}
 @media(max-width:355px){#ledger .sub:has(#categoryChartToggle:not([hidden])) .list-actions:not(:empty){order:1;width:100%;margin:0}}
-#categoryRing{width:172px;height:172px;position:relative;margin:2px auto 12px;display:grid;place-content:center;justify-items:center}
-#categoryRing svg{position:absolute;inset:0;width:100%;height:100%;stroke-linecap:butt;cursor:pointer}
-#categoryRing b{font:500 38px/1.05 Book;font-variant-numeric:tabular-nums}
-#categoryRing span{font:500 13px var(--sans)}
+#categoryRing{position:relative}
+#categoryRing svg{position:absolute;inset:0;width:100%;height:100%}
 .category-dot{display:none}
 .charting .grouped summary .plate{display:none}
 .charting .category-dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 9px 0 8px;background:var(--slice)}
@@ -2070,7 +2042,7 @@ function positionSwitch(active){
  active.parentNode.style.setProperty('--width',active.offsetWidth+'px');
  active.parentNode.style.setProperty('--start',active.offsetLeft+'px')
 }
-let grouped=false,showCategoryChart=false;
+let grouped=false,showCategoryChart=true;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
 
@@ -2227,38 +2199,24 @@ function engraving(){
  }
  return '<defs><g id="hatching"><path d="'+hatch+'" stroke-width="1.1"/><path d="'+shade+'" stroke-width=".65"/></g></defs><g color="var(--muted)" stroke-width=".65" opacity=".8"><circle r="79"/><circle r="49" opacity=".65"/>'+marks+'</g>'
 }
+function etchedArc({start,end,gap,ink},i,width){
+   const arc=(w,attrs)=>'<circle r="64" transform="rotate(-90)" pathLength="1" stroke-width="'+w+'" stroke-dasharray="'+(end-start-2*gap)+' 1" stroke-dashoffset="'+(-start-gap)+'" '+attrs+'/>';
+   return '<g style="color:'+ink+'"><mask id="cut'+i+'" maskUnits="userSpaceOnUse" x="-86" y="-86" width="172" height="172">'+arc(width,'stroke="white"')+'</mask><g mask="url(#cut'+i+')">'+arc(width,'opacity=".17"')+'<use href="#hatching"/><circle r="'+(64-width/2)+'" stroke-width="3"/><circle r="'+(64+width/2)+'" stroke-width="3"/><circle r="'+(61+width/2)+'" stroke-width=".8"/></g></g>'
+}
 function categoryChart(body,rows,total){
  const button=$('#categoryChartToggle'),groups=[...body.querySelectorAll('.grouped')];
  button.hidden=false;
  const chart=document.createElement('div');
- chart.id='categoryRing';chart.setAttribute('role','img');
- const plate=engraving();
+ chart.id='categoryRing';
+ const study=/^(etched|relief)MutedRing(Only)?$/.exec(opt.get('frame'));
  let sum=0;
- const slices=rows.map(({value,key})=>{
+ const slices=rows.map(({value})=>{
   const start=sum/total;
   sum+=value;
   const end=sum/total,gap=rows.length===1?0:Math.min(.0025,(end-start)/6);
-  return {start,end,gap,ink:'var(--ring-'+key+',var(--ring-other))'}
+  return {start,end,gap}
  });
- function draw(){
-  const selected=groups.findIndex(g=>g.open),index=Math.max(selected,0);
-  const {value,key}=rows[index],pct=categoryShare(value,total);
-  const arcs=slices.map(({start,end,gap,ink},i)=>{
-   groups[i].style.setProperty('--slice',ink);
-   const width=i===selected?27:21;
-   const arc=(w,attrs)=>'<circle r="64" transform="rotate(-90)" pathLength="1" stroke-width="'+w+'" stroke-dasharray="'+(end-start-2*gap)+' 1" stroke-dashoffset="'+(-start-gap)+'" '+attrs+'/>';
-   return '<g style="color:'+ink+'"><mask id="cut'+i+'" maskUnits="userSpaceOnUse" x="-86" y="-86" width="172" height="172">'+arc(width,'stroke="white"')+'</mask><g mask="url(#cut'+i+')">'+arc(width,'opacity=".17"')+'<use href="#hatching"/><circle r="'+(64-width/2)+'" stroke-width="3"/><circle r="'+(64+width/2)+'" stroke-width="3"/><circle r="'+(61+width/2)+'" stroke-width=".8"/></g></g>'
-  }).join('');
-  chart.innerHTML='<svg viewBox="-86 -86 172 172" aria-hidden="true">'+plate+arcs+'</svg><b>'+pct+'</b><span style="color:'+slices[index].ink+'">'+cap(key)+'</span>';
-  chart.setAttribute('aria-label','Category chart, PKR, '+cap(key)+', '+chart.querySelector('b').textContent)
- }
- chart.onclick=e=>{
-  const rect=chart.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
-  const radius=Math.hypot(dx,dy)/rect.width;
-  if(radius<42/172||radius>.5)return;
-  const turn=(Math.atan2(dx,-dy)/(Math.PI*2)+1)%1;
-  groups[slices.findIndex(s=>turn<s.end)].querySelector('summary').click()
- };
+ const draw=ringStudy(chart,groups,slices,rows,study?.[1]||'etched',!!study?.[2]);
  function update(){
   button.setAttribute('aria-pressed',String(showCategoryChart));
   body.classList.toggle('charting',showCategoryChart);

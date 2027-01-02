@@ -38,6 +38,49 @@ final class JournalReviewTests: XCTestCase {
         XCTAssertTrue(JournalCategory.rings(for: []).isEmpty)
     }
 
+    func testRingLabelsStayOrderedAndSeparatedOnCrowdedSides() throws {
+        let entries = ExpenseCategory.allCases.enumerated().map { index, category in
+            paid(category.title, index == 0 ? 100_000 : Int64(index), category: category)
+        }
+        let day = Daybook.Day(id: "period", entries: entries.map(Daybook.Entry.purchase))
+        let groups = try XCTUnwrap(JournalCategory.groups(in: day))
+        let layout = CategoryRingLayout(try XCTUnwrap(JournalCategory.rings(for: groups)[pkr]))
+        XCTAssertEqual(layout.segments.count, entries.count)
+        XCTAssertGreaterThan(layout.height, 198)
+        for side in Dictionary(grouping: layout.segments, by: \.side).values {
+            let labels = side.sorted { $0.direction.y < $1.direction.y }
+            for label in labels {
+                XCTAssertLessThanOrEqual(abs(label.labelY) + 22, layout.height / 2)
+                let point = CGPoint(x: label.direction.x * 60, y: label.direction.y * 60)
+                XCTAssertEqual(layout.hit(at: point, expanded: nil), label.id)
+            }
+            for (a, b) in zip(labels, labels.dropFirst()) {
+                XCTAssertGreaterThanOrEqual(b.labelY - a.labelY, 48)
+            }
+        }
+    }
+
+    func testRingLiftTracksTapsWithoutFillingTheCenter() throws {
+        let entries = [paid("Milk", 100), paid("Taxi", 100, category: .transport)]
+        let day = Daybook.Day(id: "period", entries: entries.map(Daybook.Entry.purchase))
+        let groups = try XCTUnwrap(JournalCategory.groups(in: day))
+        let layout = CategoryRingLayout(try XCTUnwrap(JournalCategory.rings(for: groups)[pkr]))
+        let selected = groups[0].id
+        XCTAssertEqual(layout.height, 198)
+        XCTAssertNil(layout.hit(at: .zero, expanded: selected))
+        XCTAssertNil(layout.hit(at: CGPoint(x: 85, y: 0), expanded: nil))
+        XCTAssertEqual(layout.hit(at: CGPoint(x: 85, y: 0), expanded: selected), selected)
+        XCTAssertEqual(layout.hit(at: CGPoint(x: -60, y: 0), expanded: selected), groups[1].id)
+
+        let one = Daybook.Day(id: "one", entries: [.purchase(entries[0])])
+        let single = try XCTUnwrap(JournalCategory.groups(in: one))
+        let circle = CategoryRingLayout(try XCTUnwrap(JournalCategory.rings(for: single)[pkr]))
+        let segment = try XCTUnwrap(circle.segments.first)
+        XCTAssertEqual(segment.offset(1), .zero)
+        XCTAssertGreaterThan(segment.scale(1), 1)
+        XCTAssertEqual(circle.hit(at: CGPoint(x: 0, y: -65), expanded: segment.id), segment.id)
+    }
+
     func testHighlightedPaymentRemainsInTotalsCategoriesReceiptsAndPace() throws {
         let repair = paid("Repair", 6800, "2026-12-12", category: .household)
         let snapshot = LedgerSnapshot(currency: pkr, purchases: [

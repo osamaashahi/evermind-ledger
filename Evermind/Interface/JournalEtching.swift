@@ -74,11 +74,12 @@ struct CategoryHeading: View {
 /// A small version of the divided ring stays legible in the grouping row.
 struct CategoryChartEmblem: View {
     let active: Bool
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Canvas { context, _ in
             context.translateBy(x: 12, y: 12)
-            let ink: Color = active ? .accentColor : .journalBody
+            let ink: Color = active ? (scheme == .dark ? .chartSilver : .accentColor) : .journalBody
             let rim = Path(ellipseIn: CGRect(x: -10.6, y: -10.6, width: 21.2, height: 21.2))
             context.stroke(rim, with: .color(ink), lineWidth: 0.9)
             context.rotate(by: .degrees(-90))
@@ -86,7 +87,7 @@ struct CategoryChartEmblem: View {
             context.stroke(ring, with: .color(ink), style: StrokeStyle(lineWidth: 4.4, dash: [12, 20, 10, 2]))
             context.stroke(ring, with: .color(ink.opacity(0.55)),
                            style: StrokeStyle(lineWidth: 4.4, dash: [16, 28], dashPhase: 30))
-            context.stroke(ring, with: .color(active ? .journalPale : .conversation),
+            context.stroke(ring, with: .color(active ? .chartBackground : .conversation),
                            style: StrokeStyle(lineWidth: 3, dash: [0.75, 1.35]))
         }
         .frame(width: 24, height: 24)
@@ -99,43 +100,114 @@ struct CategoryRing: View {
     let showCurrency: Bool
     let toggle: (JournalCategory.ID) -> Void
 
-    private let radius: CGFloat = 86
+    var body: some View {
+        if let currency = slices.first?.id.currency {
+            let layout = CategoryRingLayout(slices)
+            VStack(spacing: 6) {
+                if showCurrency {
+                    Text(currency.code).font(.journalMeta(.footnote)).foregroundStyle(Color.journalMuted)
+                }
+                GeometryReader { proxy in
+                    let scale = min(1, proxy.size.width / 346)
+                    let center = CGPoint(x: proxy.size.width / 2, y: proxy.size.height / 2)
+                    ZStack {
+                        ZStack {
+                            ForEach(layout.segments) { segment in
+                                EtchedSegment(segment: segment, scale: scale,
+                                              dim: expanded?.currency == currency && expanded != segment.id,
+                                              lift: expanded == segment.id ? 1 : 0)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture(coordinateSpace: .local) { point in
+                            guard scale > 0 else { return }
+                            let local = CGPoint(x: (point.x - center.x) / scale, y: (point.y - center.y) / scale)
+                            if let key = layout.hit(at: local, expanded: expanded) { toggle(key) }
+                        }
+                        .accessibilityHidden(true)
+                        ForEach(layout.segments) { segment in
+                            label(segment, scale: scale)
+                                .position(x: center.x + segment.side * 132 * scale,
+                                          y: center.y + segment.labelY)
+                        }
+                    }
+                }
+                .frame(height: layout.height)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Category chart, \(currency.code)")
+                .accessibilityIdentifier("categoryRing-\(currency.code)")
+            }
+            .frame(maxWidth: 388)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 14).padding(.bottom, 8)
+        }
+    }
+
+    private func label(_ segment: CategoryRingLayout.Segment, scale: CGFloat) -> some View {
+        let group = segment.slice.group
+        let id = group.id
+        let selected = expanded == id
+        let amount = id.currency.journalAmount(group.amount)
+        return Button { toggle(id) } label: {
+            VStack(alignment: segment.side < 0 ? .leading : .trailing, spacing: 1) {
+                Text(id.category.title).font(.footnote.weight(selected ? .bold : .medium))
+                Text(verbatim: amount)
+                    .font(.custom("EBGaramond-SemiBold", size: 19, relativeTo: .callout))
+                    .monospacedDigit()
+            }
+            .foregroundStyle(Color.chartText)
+            .lineLimit(1).minimumScaleFactor(0.55)
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            .frame(width: 79 * scale, height: 44, alignment: segment.side < 0 ? .leading : .trailing)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(id.category.title)
+        .accessibilityValue("\(id.currency.code) \(amount), \(group.share)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("categoryLabel-\(id.currency.code)-\(id.category.rawValue)")
+    }
+}
+
+/// One animation drives the engraving, its rim, and the connector's inner
+/// endpoint. The label and elbow stay fixed when the selection changes.
+private struct EtchedSegment: View, Animatable {
+    let segment: CategoryRingLayout.Segment
+    let scale: CGFloat
+    let dim: Bool
+    var lift: CGFloat
+
+    var animatableData: CGFloat {
+        get { lift }
+        set { lift = newValue }
+    }
 
     var body: some View {
-        if let focus = slices.first(where: { $0.id == expanded }) ?? slices.first {
-            ZStack {
-                Canvas { context, _ in
-                    context.translateBy(x: radius, y: radius)
-                    drawRim(in: context)
-                    for slice in slices { engrave(slice, in: context) }
-                }
-                VStack(spacing: 0) {
-                    if showCurrency {
-                        Text(focus.id.currency.code).font(.caption2).foregroundStyle(Color.journalMuted)
-                    }
-                    Text(focus.group.share).font(.journal(.largeTitle)).monospacedDigit()
-                    Text(focus.id.category.title).font(.footnote.weight(.medium))
-                        .foregroundStyle(Color.categoryInk(focus.id.category))
-                }
-                .lineLimit(1).minimumScaleFactor(0.65).frame(width: 96)
-                .dynamicTypeSize(...DynamicTypeSize.xLarge)
-            }
-            .frame(width: radius * 2, height: radius * 2)
-            .contentShape(Circle())
-            .onTapGesture(coordinateSpace: .local) { point in
-                let dx = point.x - radius, dy = point.y - radius
-                guard hypot(dx, dy) >= 42 else { return }
-                let turns = Double(atan2(dx, -dy)) / (2 * .pi)
-                let fraction = turns < 0 ? turns + 1 : turns
-                if let hit = slices.first(where: { fraction < $0.end }) { toggle(hit.id) }
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Category chart, \(focus.id.currency.code)")
-            .accessibilityValue("\(focus.id.category.title), \(focus.group.share)")
-            .accessibilityHint("Use the category rows below to explore spending.")
-            .accessibilityIdentifier("categoryRing-\(focus.id.currency.code)")
-            .frame(maxWidth: .infinity)
-            .padding(.top, 2).padding(.bottom, 12)
+        Canvas { context, size in
+            context.translateBy(x: size.width / 2, y: size.height / 2)
+            context.scaleBy(x: scale, y: scale)
+            let offset = segment.offset(lift)
+            let zoom = segment.scale(lift)
+            var face = context
+            face.translateBy(x: offset.x, y: offset.y)
+            face.scaleBy(x: 0.92 * zoom, y: 0.92 * zoom)
+            face.opacity = dim ? 0.73 : 1
+            drawRim(in: face)
+            engrave(segment.slice, in: face)
+
+            let color = Color.categoryInk(segment.id.category)
+            let x = segment.direction.x * 60
+            let pin = CGPoint(x: x * zoom + offset.x, y: segment.direction.y * 60 * zoom + offset.y)
+            let elbow = segment.side * max(64, abs(x) + 14)
+            let lineY = segment.labelY / max(0.01, scale)
+            var line = Path()
+            line.move(to: pin)
+            line.addLine(to: CGPoint(x: elbow, y: lineY))
+            line.addLine(to: CGPoint(x: 99 * segment.side, y: lineY))
+            context.stroke(line, with: .color(color), lineWidth: 0.85 + 0.5 * lift)
+            context.translateBy(x: pin.x, y: pin.y)
+            context.fill(Self.circle(2.7), with: .color(.conversation))
+            context.fill(Self.circle(1.8), with: .color(color))
         }
     }
 
@@ -146,6 +218,16 @@ struct CategoryRing: View {
     private func drawRim(in base: GraphicsContext) {
         var context = base
         let ink = GraphicsContext.Shading.color(Color.journalMuted.opacity(0.8))
+        // Split between ticks so the lifted slice never cuts a compass star.
+        let first = Int(ceil(segment.slice.start * 60))
+        let last = Int(ceil(segment.slice.end * 60))
+        guard first < last else { return }
+        var wedge = Path()
+        wedge.move(to: .zero)
+        wedge.addArc(center: .zero, radius: 90, startAngle: .degrees(Double(first * 6 - 93)),
+                     endAngle: .degrees(Double(last * 6 - 93)), clockwise: false)
+        wedge.closeSubpath()
+        if last - first < 60 { context.clip(to: wedge) }
         context.stroke(Self.circle(79), with: ink, lineWidth: 0.65)
         context.stroke(Self.circle(49), with: .color(.journalMuted.opacity(0.52)), lineWidth: 0.65)
         var star = Path()
@@ -154,7 +236,8 @@ struct CategoryRing: View {
             star.addLine(to: CGPoint(x: CGFloat(x), y: CGFloat(y)))
         }
         star.closeSubpath()
-        for i in 0..<60 {
+        context.rotate(by: .degrees(Double(first * 6)))
+        for i in first..<last {
             if i.isMultiple(of: 15) {
                 context.fill(star, with: ink)
             } else {
@@ -192,9 +275,9 @@ struct CategoryRing: View {
         var context = base
         let color = Color.categoryInk(slice.id.category)
         let ink = GraphicsContext.Shading.color(color)
-        let width: CGFloat = expanded == slice.id ? 27 : 21
+        let width: CGFloat = 21
         var arc = Path()
-        if slices.count == 1 {
+        if segment.whole {
             arc = Self.circle(64)
         } else {
             let gap = min(0.0025, (slice.end - slice.start) / 6)

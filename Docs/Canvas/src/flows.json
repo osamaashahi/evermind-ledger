@@ -1,8 +1,12 @@
 [
  ["Daybook","Tap the sun or moon to choose a period",[
  ["daily","Daily"],["entries","Entries · unit prices"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
- ["By category","Tap the chart and select a slice to open its purchases",[
- ["month","By day"],["groups","By category"],["categoryChart","Etched ring"],["chartDetail","Select a slice"],["fold","Groceries"],["groceries","In Trends"],["weeklyGroceries","Weekly items"]]],
+ ["By category","Tap a segment or label to open its purchases. Use the ring button to hide the chart.",[
+ ["month","By day"],["groups","By category · Etched"],["chartDetail","Selected segment"],["categoryChart","Chart hidden"],["fold","Groceries · chart hidden"],["groceries","In Trends"],["weeklyGroceries","Weekly items"]]],
+ ["Rings · selected only","Tap a segment to lift it and show purchases. Tap again to clear.",[
+ ["etchedMutedRingOnly","Etched · Muted","option"],["reliefMutedRingOnly","Relief · Muted","option"]]],
+ ["Rings · full list","Compare muted Etched and Relief with every category listed",[
+ ["etchedMutedRing","Etched · Muted"],["reliefMutedRing","Relief · Muted","option"]]],
  ["Trends","Select a period and compare spending at the same point in time",[
  ["report","Monthly pace"],["weekReport","Weekly pace"],["yearReport","Yearly pace"],["comparisonStudy","Category summary","option"],["pace","Pace study","option"],["review","Review","option"],["prices","Price book","option"]]],
  ["Monthly review","Review the largest changes and compare completed months",[

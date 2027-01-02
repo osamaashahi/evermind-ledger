@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumrise · Muted rings</title>
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--ink:#eee7d8;--dim:#b2b7ae;--line:#373e38;--accent:#e98466;--gap:clamp(12px,1.15vw,22px);--pad:clamp(14px,2vw,40px);--head:66px}
+*{box-sizing:border-box}
+body{margin:0;background:#111613;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#111613;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions,h2,.label,.tools,footer{display:flex;align-items:center}
+.bar,footer{margin:auto;max-width:1720px;padding-inline:var(--pad);justify-content:space-between;gap:12px}
+.bar{height:var(--head)}
+.brand{gap:18px;white-space:nowrap}
+.brand i{font:italic 34px/1 Book}
+.brand b{color:var(--accent)}
+h1{font:500 21px Book;border-left:1px solid var(--line);padding-left:18px;margin:0}
+nav,.tools{gap:3px;border-radius:30px;padding:3px;background:#1a201c;border:1px solid var(--line)}
+.actions{gap:15px}
+button,a,select{font:500 13px/1.2 Arial,sans-serif;color:var(--dim);cursor:pointer;white-space:nowrap}
+button,nav a{font:500 13px/1.2 Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:none;border:none;padding:9px 14px;border-radius:24px;text-decoration:none}
+button[aria-pressed=true],nav a[aria-current=true]{background:#343d36;color:var(--ink)}
+button:hover,a:hover,select:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools button{padding-inline:12px;min-width:52px}
+.actions>button{padding:9px 3px}
+svg{width:16px;height:16px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5;fill:none}
+section{scroll-margin-top:var(--head);padding:15px 0 24px}
+section+section{border-top:1px solid var(--line);padding-top:21px}
+section:last-child{min-height:calc(100svh - var(--head))}
+h2{width:min(var(--row),100% - 2 * var(--pad));margin:0 auto 12px;font:500 25px/1.16 Book;gap:14px}
+.compact{display:none}
+h2 small{color:var(--dim);font:13px/1.4 Arial,sans-serif}
+.strip{display:flex;gap:var(--gap);padding:0 var(--pad) 10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--pad);scrollbar-width:thin;scrollbar-color:#465249 transparent}
+article{width:var(--w);flex:none;scroll-snap-align:start}
+article:first-child{margin-left:auto}
+article:last-child{margin-right:auto}
+article:nth-child(3){margin-left:var(--gap)}
+.label{height:25px;gap:8px;color:var(--dim);font-size:13px;margin:0 3px 8px}
+.label strong{font:500 21px Book;color:var(--ink)}
+.label span{margin-left:auto;display:flex;align-items:center;gap:6px}
+.label small{font:12px Meta,monospace;color:var(--accent)}
+.screen{height:var(--h);overflow:hidden;border-radius:calc(var(--w)*.054);outline:1px solid #e7ddc51c;outline-offset:-1px;background:#191f1b}
+iframe{display:block;width:390px;height:844px;transform-origin:top left;transform:scale(var(--scale));border:0}
+footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--dim);font-size:13px}
+footer a{color:var(--ink);text-underline-offset:4px}
+@media(max-width:959px){
+ h2 small.wide{display:none}.compact{display:block}
+}
+@media(max-width:880px){
+ .brand{gap:10px}h1{font-size:18px;padding-left:10px}.brand i{font-size:27px}
+ .actions{gap:10px}nav a,.tools button{padding:9px}.tools button{min-width:40px}
+}
+@media(max-width:670px){
+ :root{--head:96px}
+ .bar{height:var(--head);display:grid;grid-template-columns:1fr auto;gap:2px;padding-block:5px}
+ .actions{display:contents}
+ .actions>button{grid-column:2;grid-row:1;justify-self:end}
+ nav{justify-self:start}.tools{justify-self:end}
+ h2{display:block;font-size:22px}h2 small{display:block;margin-top:4px;font-size:12px}
+ .strip{scroll-snap-type:x mandatory}article:nth-child(3){margin:0}
+ nav a,.tools button{font-size:12px;padding:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><i>Sumrise<b>.</b></i><h1>Muted rings</h1></div>
+<nav aria-label="Jump to layout"><a href="#selected" aria-current="true">Selected only</a><a href="#full">Full list</a></nav>
+<div class="actions">
+<div class="tools" role="group" aria-label="Screen scale"><button id="fit" aria-pressed="true">Fit</button><button id="actual" aria-pressed="false" title="Original 390 × 844 size">1:1</button></div>
+<button id="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v5h5M3.4 8a7 7 0 1 1 1 6"/></svg>Reset</button>
+</div>
+</div></header>
+<main>
+<section id="selected"><h2>Selected only <small class="compact">Swipe across to compare. Tap a category to show purchases.</small><small class="wide">Tap a segment to lift it and see its purchases across all screens. Tap again to clear.</small></h2><div class="strip"></div></section>
+<section id="full"><h2>Full list <small class="compact">Swipe across to compare. Scroll down for all categories.</small><small class="wide">All categories stay visible below the ring. Scroll inside a screen to compare them.</small></h2><div class="strip"></div></section>
+</main>
+<footer><span>Daybook · 390 × 844</span><a href="canvas.html">Flow canvas ↗</a></footer>
+<script id="journal" type="application/json">__JOURNAL__</script>
+<script>
+const root=document.documentElement, source=JSON.parse(document.querySelector('#journal').textContent);
+const options=__OPTIONS__;
+const strips=[...document.querySelectorAll('.strip')];
+const links=[...document.querySelectorAll('nav a')];
+const fit=document.querySelector('#fit'), actual=document.querySelector('#actual');
+let original=false;
+function layout(){
+ const width=root.clientWidth,css=getComputedStyle(strips[0]);
+ const available=width-2*parseFloat(css.paddingLeft), gap=parseFloat(css.gap);
+ const columns=width>=960?4:width>=610?2:1;
+ const across=(available-(columns===4?4:columns-1)*gap)/columns;
+ const vertical=columns===4?Math.max(218,(innerHeight-184)*390/844):390;
+ const size=original?390:Math.floor(Math.min(390,across,vertical));
+ root.style.setProperty('--scale',size/390);
+ root.style.setProperty('--w',size+'px');
+ root.style.setProperty('--h',size*844/390+'px');
+ root.style.setProperty('--row',(4*size+4*gap)+'px');
+ fit.setAttribute('aria-pressed',!original);actual.setAttribute('aria-pressed',original)
+}
+fit.onclick=()=>{original=false;layout();track()};
+actual.onclick=()=>{original=true;layout();track()};
+layout();
+function track(){
+ const lower=document.querySelector('#full').getBoundingClientRect().top<Math.min(innerHeight*.46,430);
+ links.forEach((a,i)=>a.setAttribute('aria-current',String(i===Number(lower))))
+}
+addEventListener('resize',()=>{layout();track()});
+addEventListener('scroll',track,{passive:true});
+const symbols={
+ paper:'<circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/>',
+ ink:'<path d="M17 13A8 8 0 0 1 7 3a8 8 0 1 0 10 10Z"/>'
+};
+const frames=[];
+let selected='';
+function applySelection(doc){
+ for(const group of doc.querySelectorAll('.grouped')){
+  group.open=!!selected&&group.querySelector('[data-follow]').dataset.follow===selected
+ }
+}
+function connect(frame,strip){
+ const doc=frame.contentDocument;
+ applySelection(doc);
+ // A slice activates its own summary, including when using the keyboard.
+ doc.addEventListener('click',event=>{
+  const summary=event.target.closest('.grouped summary');
+  if(summary){
+   const group=summary.closest('.grouped');
+   selected=group.open?'':group.querySelector('[data-follow]').dataset.follow;
+   for(const other of frames)if(other!==frame)applySelection(other.contentDocument)
+  }
+  const button=event.target.closest('#categoryChartToggle,#showEntries,#groupByCategory');
+  if(button&&event.isTrusted){
+   for(const other of frames)if(other!==frame)other.contentDocument.getElementById(button.id)?.click()
+  }
+ },true);
+ const main=doc.querySelector('main');
+ main.addEventListener('scroll',()=>{
+  for(const peer of strip.querySelectorAll('iframe')){
+   if(peer===frame)continue;
+   const target=peer.contentDocument.querySelector('main');
+   if(target&&target.scrollHeight===main.scrollHeight&&target.scrollTop!==main.scrollTop)target.scrollTop=main.scrollTop
+  }
+ },{passive:true})
+}
+strips.forEach((strip,row)=>{
+ for(const theme of ['paper','ink'])for(const [key,title] of options[row]){
+  const name=title.split(' · ')[0],mode=theme==='ink'?'Ink':'Paper';
+  const article=document.createElement('article');
+  const number=String(frames.length+1).padStart(2,'0');
+  article.innerHTML='<div class="label"><small>'+number+'</small><strong>'+name+'</strong><span><svg viewBox="0 0 20 20" aria-hidden="true">'+symbols[theme]+'</svg>'+mode+'</span></div><div class="screen"></div>';
+  const f=document.createElement('iframe');
+  f.title=number+' · '+title+' · '+mode+' · '+links[row].textContent;
+  f.onload=()=>connect(f,strip);
+  f.srcdoc=source.replace('PREVIEW_QUERY','theme='+theme+'&frame='+key+'&period=monthly&scale=sqrt&mobile');
+  frames.push(f);article.lastElementChild.append(f);strip.append(article)
+ }
+ strip.addEventListener('scroll',()=>{
+  const peer=strips[1-row];
+  if(peer.scrollLeft!==strip.scrollLeft)peer.scrollLeft=strip.scrollLeft
+ },{passive:true})
+});
+track();
+document.querySelector('#reset').onclick=()=>{
+ selected='';
+ for(const f of frames)f.srcdoc=f.srcdoc;
+ for(const strip of strips)strip.scrollLeft=0
+};
+</script>
+</body></html>

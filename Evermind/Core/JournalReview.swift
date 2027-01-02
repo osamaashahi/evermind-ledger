@@ -57,6 +57,68 @@ struct JournalCategory: Identifiable {
     }
 }
 
+/// Logical points relative to the center of the Daybook chart. The ring and
+/// its hit targets use the same angles, even for tiny, rounded shares.
+struct CategoryRingLayout {
+    struct Segment: Identifiable {
+        let slice: JournalCategory.Slice
+        let direction: CGPoint
+        var labelY: CGFloat = 0
+        var id: JournalCategory.ID { slice.id }
+        var side: CGFloat { direction.x < 0 ? -1 : 1 }
+        var whole: Bool { slice.start == 0 && slice.end == 1 }
+
+        func offset(_ lift: CGFloat) -> CGPoint {
+            let distance: CGFloat = whole ? 0 : lift * 6.5
+            return CGPoint(x: direction.x * distance, y: direction.y * distance)
+        }
+
+        func scale(_ lift: CGFloat) -> CGFloat { whole ? 1 + 0.055 * lift : 1 }
+
+        func contains(_ point: CGPoint, lifted: Bool) -> Bool {
+            let shift = offset(lifted ? 1 : 0)
+            let x = point.x - shift.x, y = point.y - shift.y
+            guard (39...83).contains(hypot(x, y)) else { return false }
+            let angle = Double(atan2(x, -y)) / (2 * .pi)
+            let fraction = angle < 0 ? angle + 1 : angle
+            return fraction >= slice.start && fraction < slice.end
+        }
+    }
+
+    let segments: [Segment]
+    let height: CGFloat
+
+    init(_ slices: [JournalCategory.Slice]) {
+        var items = slices.map { slice in
+            let angle = CGFloat((slice.start + slice.end) * .pi)
+            return Segment(slice: slice, direction: CGPoint(x: sin(angle), y: -cos(angle)))
+        }
+        // Keep labels in angular order on each side. Reserve room for all
+        // remaining labels before placing one, so crowded periods grow taller.
+        let sides = Dictionary(grouping: items.indices) { items[$0].side }
+        let spacing: CGFloat = 48
+        height = max(198, CGFloat(sides.values.map(\.count).max() ?? 0) * spacing + 8)
+        for indices in sides.values {
+            let ordered = indices.sorted { items[$0].direction.y < items[$1].direction.y }
+            var top = -height / 2 + 23
+            for (rank, index) in ordered.enumerated() {
+                let bottom = height / 2 - 23 - CGFloat(ordered.count - rank - 1) * spacing
+                let ideal = items[index].direction.y * 60 * 1.41
+                items[index].labelY = min(bottom, max(top, ideal))
+                top = items[index].labelY + spacing
+            }
+        }
+        segments = items
+    }
+
+    func hit(at point: CGPoint, expanded: JournalCategory.ID?) -> JournalCategory.ID? {
+        if let lifted = segments.first(where: { $0.id == expanded }), lifted.contains(point, lifted: true) {
+            return lifted.id
+        }
+        return segments.first { $0.id != expanded && $0.contains(point, lifted: false) }?.id
+    }
+}
+
 extension SpendingTrends {
     /// Highlight a substantial unmatched payment while keeping it in the totals.
     var reviewPurchase: Purchase? {

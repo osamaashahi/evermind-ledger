@@ -1,0 +1,42 @@
+:root{--neutral:#353433}
+:root[data-effective=ink]{--neutral:#e0dfd9}
+#categoryRing.study-ring{display:block;width:100%;height:auto;max-width:388px;margin:14px auto 8px;color:var(--neutral)}
+#categoryRing.study-ring>svg{stroke-linecap:round;stroke-width:1;cursor:default}
+.study-ring [data-slice]{cursor:pointer}
+.study-ring .callout text{fill:currentColor;stroke:none;font:500 13px var(--sans)}
+.study-ring .callout text.price{font:600 19px Book;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.study-ring .picked .ring-arc{opacity:1}
+.study-ring .picked .callout path{stroke-width:1.35}
+.study-ring .picked .callout text:first-of-type{font-weight:700}
+@media(prefers-reduced-motion:no-preference){.study-ring .ring-arc{transition:opacity .2s ease-out}}
+.study-ring [data-slice]:focus{outline:none}
+.study-ring [data-slice]:focus-visible rect{stroke:var(--accent);stroke-width:1;rx:6}
+.charting .only-selection .grouped:not(.chosen){display:none}
+.charting .only-selection .chosen{border-bottom:0}
+.charting .only-selection .chosen[open] .fold{display:flex;flex-direction:column;margin:0;padding:0;border:0}
+.charting .only-selection .chosen .follow{order:1;align-self:start}
+.charting .only-selection .chosen .line-item{padding-right:0;border-top:1px dotted var(--rule)}
+.charting .only-selection .chosen summary{min-height:49px}
+
+.charting .only-selection:not(:has(.chosen)){display:none}
+:root[data-effective=ink] #categoryChartToggle[aria-pressed=true]{
+ color:#d2d9d5;background:radial-gradient(circle,#303936 16px,#526059 16.5px,transparent 17.5px)
+}
+/* Category pigments stay fixed when amounts change or the rows reorder. */
+:root{
+ --soft-groceries:#4c7664;--soft-household:#a15e4c;--soft-utilities:#557792;
+ --soft-dining:#99752f;--soft-transport:#806389;--soft-health:#995b70;
+ --soft-car:#795d49;--soft-shopping:#866558;--soft-entertainment:#a06a47;
+ --soft-education:#787b40;--soft-other:#746d65
+}
+:root[data-effective=ink]{
+ --soft-groceries:#a4c6ac;--soft-household:#d19880;--soft-utilities:#97b7ce;
+ --soft-dining:#d4b574;--soft-transport:#b7a4c9;--soft-health:#ce9baa;
+ --soft-car:#b69a83;--soft-shopping:#c5a597;--soft-entertainment:#d0a27e;
+ --soft-education:#b8bd8b;--soft-other:#b4b2ac
+}
+.study-ring .ring-arc{color:var(--pigment)}
+.study-ring .callout circle{fill:var(--pigment)}
+.study-ring .callout path{stroke:color-mix(in srgb,var(--pigment) 70%,currentColor)}
+.study-ring .picked .callout path{stroke:var(--pigment)}
+.study-ring .unpicked .ring-arc{opacity:.73}
