@@ -878,8 +878,24 @@ dialog::backdrop{background:#1018106b}
 dialog{max-width:100%}
 @keyframes reveal{from{opacity:.2;transform:translateY(-4px)}}
 #app[hidden]{display:none}
-.list-actions{display:flex;gap:18px}
-#ledger .sub:has(.list-actions button+button){flex-direction:column;align-items:start;gap:0}
+.list-actions{display:flex;gap:18px;margin-left:auto}
+#ledger .sub{flex-wrap:wrap}
+#categoryChartToggle[hidden]{display:none}
+#categoryChartToggle:not([hidden]){display:grid;place-items:center;width:44px;height:44px;color:var(--body)}
+#categoryChartToggle[aria-pressed=true]{color:var(--accent);background:radial-gradient(circle,var(--pale) 16.5px,transparent 17.5px)}
+#categoryChartToggle svg{width:23px;height:23px;stroke-linecap:butt}
+#ledger .sub:has(.list-actions button+button) .list-actions{order:1;width:100%}
+#ledger .sub:has(.list-actions button+button) #categoryChartToggle{margin-left:auto}
+@media(max-width:355px){#ledger .sub:has(#categoryChartToggle:not([hidden])) .list-actions:not(:empty){order:1;width:100%;margin:0}}
+#categoryRing{width:172px;height:172px;position:relative;margin:2px auto 12px;display:grid;place-content:center;justify-items:center}
+#categoryRing svg{position:absolute;inset:0;width:100%;height:100%;stroke-linecap:butt;cursor:pointer}
+#categoryRing b{font:500 38px/1.05 Book;font-variant-numeric:tabular-nums}
+#categoryRing span{font:500 13px var(--sans)}
+.category-dot{display:none}
+.charting .grouped summary .plate{display:none}
+.charting .category-dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 9px 0 8px;background:var(--slice)}
+.charting .fold{padding-left:37px}
+#ledger .sub:has(.list-actions button+button){row-gap:0}
 .list-actions [data-action=pending]{color:var(--gold)}
 .list-switch{display:inline-flex;align-items:center;position:relative;isolation:isolate;font:500 13px var(--sans)}
 .list-switch button{padding:0 11px;min-height:44px;white-space:nowrap;color:var(--body)}
@@ -2028,7 +2044,7 @@ function positionSwitch(active){
  active.parentNode.style.setProperty('--width',active.offsetWidth+'px');
  active.parentNode.style.setProperty('--start',active.offsetLeft+'px')
 }
-let grouped=false;
+let grouped=false,showCategoryChart=false;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
 
@@ -2052,7 +2068,7 @@ function render(animate=true){
  ledger.dataset.interval=period;
  const pendingLink=pending?'<button class="link" data-action="pending">'+pending+' pending'+arrow+'</button>':'';
  const todayLink=selected===today?'':'<button class="link" data-action="returnToday">Today'+arrow+'</button>';
- ledger.innerHTML='<div class="sub"><div class="list-switch" role="group" aria-label="Group expenses"><button id="showEntries">'+heading+'</button><button id="groupByCategory">By category</button></div><div class="list-actions">'+pendingLink+todayLink+'</div></div><div id="entryList"></div>';
+ ledger.innerHTML='<div class="sub"><div class="list-switch" role="group" aria-label="Group expenses"><button id="showEntries">'+heading+'</button><button id="groupByCategory">By category</button></div><div class="list-actions">'+pendingLink+todayLink+'</div><button id="categoryChartToggle" hidden aria-label="Category chart">'+chartEmblem()+'</button></div><div id="entryList"></div>';
  const entries=$('#showEntries'),category=$('#groupByCategory');
  function showList(next,transition){
   grouped=next;
@@ -2060,6 +2076,8 @@ function render(animate=true){
   category.setAttribute('aria-pressed',String(grouped));
   positionSwitch(grouped?category:entries);
   const body=$('#entryList');
+  body.classList.remove('charting');
+  $('#categoryChartToggle').hidden=true;
   if(grouped)journalGroups();
   else if(daily&&selected===today&&isEmptyBook()){
    body.innerHTML='<div class="opening"><h2>Your first purchase</h2><p>Start with a name and an amount. Your spending will shape the ridge.</p><button class="primary" data-action="new">'+icon('M12 5v14M5 12h14')+'Add a purchase</button></div>';
@@ -2161,6 +2179,79 @@ const stampFor=name=>'<svg class="plate" viewBox="0 0 40 40" aria-hidden="true">
 function requestTrend(scope){
  parent.postMessage({explore:scope,month:selected.slice(0,7)},'*')
 }
+const categoryInks={
+ groceries:['#356854','#91bea2'],household:['#ab4935','#e68168'],car:['#7b5946','#c69b83'],
+ utilities:['#506884','#91b4d8'],dining:['#a07126','#d7ad60'],transport:['#387786','#6db8bc'],
+ health:['#944e68','#e398ae'],shopping:['#72608c','#b6a1d3'],entertainment:['#ad6235','#e6a372'],
+ education:['#727937','#c1c979'],other:['#716d65','#b5b2aa']
+};
+function categoryShare(value,total){
+ if(value===total)return '100%';
+ const pct=Math.round(value*100/total);
+ return pct===0?'&lt;1%':pct===100?'&gt;99%':pct+'%'
+}
+function chartEmblem(){
+ return '<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.6" stroke-width=".9"/><g transform="rotate(-90)" stroke-width="4.4"><circle r="7" stroke-dasharray="12 32"/><circle r="7" stroke-dasharray="0 14 16 14" opacity=".55"/><circle r="7" stroke-dasharray="0 32 10 2"/><circle r="7" stroke-dasharray=".75 1.35" stroke-width="3" stroke="var(--bg)"/></g></svg>'
+}
+function engraving(){
+ let marks='',hatch='',shade='';
+ for(let i=0;i<60;i++){
+  const star=i%15===0;
+  marks+='<path transform="rotate('+i*6+')" '+(star?'fill="currentColor" stroke="none" d="M0 -77 -1 -81 -4 -82 -1 -83 0 -86 1 -83 4 -82 1 -81Z"':'d="M0 -79V-'+(i%5?81.5:84)+'"')+'/>'
+ }
+ for(let i=0;i<204;i++){
+  const a=i*2*Math.PI/204,lean=.17+.045*Math.sin(6*a),depth=58+4*Math.sin(11*a)+2*Math.sin(i*17);
+  const pt=(r,t)=> (r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2)+' ';
+  hatch+='M'+pt(48,a)+'Q'+pt(64,a+lean*.28)+pt(80,a+lean);
+  shade+='M'+pt(48,a+.018)+'L'+pt(depth,a-.08)+'M'+pt(79,a)+'L'+pt(70+3*Math.sin(7*a),a-.05)
+ }
+ return '<defs><g id="hatching"><path d="'+hatch+'" stroke-width="1.1"/><path d="'+shade+'" stroke-width=".65"/></g></defs><g color="var(--muted)" stroke-width=".65" opacity=".8"><circle r="79"/><circle r="49" opacity=".65"/>'+marks+'</g>'
+}
+function categoryChart(body,rows,total){
+ const button=$('#categoryChartToggle'),groups=[...body.querySelectorAll('.grouped')];
+ button.hidden=false;
+ const chart=document.createElement('div');
+ chart.id='categoryRing';chart.setAttribute('role','img');
+ const plate=engraving();
+ let sum=0;
+ const slices=rows.map(({value,key})=>{
+  const start=sum/total;
+  sum+=value;
+  const end=sum/total,gap=rows.length===1?0:Math.min(.0025,(end-start)/6);
+  return {start,end,gap,ink:categoryInks[key]||categoryInks.other}
+ });
+ function draw(){
+  const selected=groups.findIndex(g=>g.open),index=Math.max(selected,0);
+  const {value,key}=rows[index],pct=categoryShare(value,total);
+  const mode=Number(document.documentElement.dataset.effective==='ink');
+  const arcs=slices.map(({start,end,gap,ink},i)=>{
+   groups[i].style.setProperty('--slice',ink[mode]);
+   const width=i===selected?27:21;
+   const arc=(w,attrs)=>'<circle r="64" transform="rotate(-90)" pathLength="1" stroke-width="'+w+'" stroke-dasharray="'+(end-start-2*gap)+' 1" stroke-dashoffset="'+(-start-gap)+'" '+attrs+'/>';
+   return '<g color="'+ink[mode]+'"><mask id="cut'+i+'" maskUnits="userSpaceOnUse" x="-86" y="-86" width="172" height="172">'+arc(width,'stroke="white"')+'</mask><g mask="url(#cut'+i+')">'+arc(width,'opacity=".17"')+'<use href="#hatching"/><circle r="'+(64-width/2)+'" stroke-width="3"/><circle r="'+(64+width/2)+'" stroke-width="3"/><circle r="'+(61+width/2)+'" stroke-width=".8"/></g></g>'
+  }).join('');
+  chart.innerHTML='<svg viewBox="-86 -86 172 172" aria-hidden="true">'+plate+arcs+'</svg><b>'+pct+'</b><span style="color:'+slices[index].ink[mode]+'">'+cap(key)+'</span>';
+  chart.setAttribute('aria-label','Category chart, PKR, '+cap(key)+', '+chart.querySelector('b').textContent)
+ }
+ chart.onclick=e=>{
+  const rect=chart.getBoundingClientRect(),dx=e.clientX-rect.left-rect.width/2,dy=e.clientY-rect.top-rect.height/2;
+  const radius=Math.hypot(dx,dy)/rect.width;
+  if(radius<42/172||radius>.5)return;
+  const turn=(Math.atan2(dx,-dy)/(Math.PI*2)+1)%1;
+  groups[slices.findIndex(s=>turn<s.end)].querySelector('summary').click()
+ };
+ function update(){
+  button.setAttribute('aria-pressed',String(showCategoryChart));
+  body.classList.toggle('charting',showCategoryChart);
+  if(showCategoryChart){body.prepend(chart);draw()}else chart.remove()
+ }
+ groups.forEach(g=>g.ontoggle=()=>{if(showCategoryChart)draw()});
+ button.onclick=()=>{
+  showCategoryChart=!showCategoryChart;update();
+  if(!reduce.matches)body.animate([{opacity:.45,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'})
+ };
+ update()
+}
 function journalGroups(){
  const items=periodPurchases(),buckets=new Map();
  let total=0;
@@ -2173,13 +2264,13 @@ function journalGroups(){
  }
  const rows=[...buckets.values()].sort((a,b)=>b.value-a.value);
  const list=rows.map(({key,value,items})=>{
-  const part=100*value/total;
-  const pct=part<1?'&lt;1':part<100&&part>99?'&gt;99':Math.round(part);
+  const pct=categoryShare(value,total);
   const receipts=items.map(t=>'<button class="line-item" data-entry="'+t.k+'/'+t.i+'"><span>'+esc(t.name)+'</span><small>'+esc(period==='daily'?t.detail.split(' · ').at(-1):shorthand(t.k))+'</small><strong>'+fmt(t.amount)+'</strong></button>').join('');
-  return '<details class="grouped" name="group"><summary>'+stampFor(key)+'<span class="item-name">'+cap(key)+'</span><small class="fraction">'+pct+'%</small><i></i><strong>'+fmt(value)+'</strong>'+chev+'</summary><div class="fold"><button class="link follow" data-follow="'+key+'">See '+key+' in Trends'+arrow+'</button>'+receipts+'</div></details>'
+  return '<details class="grouped" name="group"><summary><span class="category-dot"></span>'+stampFor(key)+'<span class="item-name">'+cap(key)+'</span><small class="fraction">'+pct+'</small><i></i><strong>'+fmt(value)+'</strong>'+chev+'</summary><div class="fold"><button class="link follow" data-follow="'+key+'">See '+key+' in Trends'+arrow+'</button>'+receipts+'</div></details>'
  }).join('');
  const body=$('#entryList');
  body.innerHTML='<div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>';
+ if(total>0)categoryChart(body,rows,total);
  for(const b of body.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
 }
 $('main').onscroll=()=>{

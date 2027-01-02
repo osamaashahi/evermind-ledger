@@ -20,8 +20,22 @@ final class JournalReviewTests: XCTestCase {
         XCTAssertEqual(groups.map(\.amount), [300, 100, 500])
         XCTAssertEqual(groups.map(\.share), ["75%", "25%", "100%"])
         XCTAssertEqual(groups.flatMap(\.purchases).count, entries.count)
+        let rings = JournalCategory.rings(for: groups)
+        XCTAssertEqual(rings[pkr]?.map(\.start), [0, 0.75])
+        XCTAssertEqual(rings[pkr]?.map(\.end), [0.75, 1])
+        XCTAssertEqual(rings[usd]?.map(\.end), [1])
         let overflow = Daybook.Day(id: "period", entries: [.purchase(paid("Bread", .max)), .purchase(entries[0])])
         XCTAssertNil(JournalCategory.groups(in: overflow))
+    }
+
+    func testRingKeepsTinySharesAndSkipsEmptyDays() throws {
+        let entries = [paid("Bread", 999), paid("Taxi", 1, category: .transport)]
+        let day = Daybook.Day(id: "period", entries: entries.map(Daybook.Entry.purchase))
+        let groups = try XCTUnwrap(JournalCategory.groups(in: day))
+        let slices = try XCTUnwrap(JournalCategory.rings(for: groups)[pkr])
+        XCTAssertEqual(slices.map(\.end), [0.999, 1])
+        XCTAssertEqual(slices.map(\.group.share), [">99%", "<1%"])
+        XCTAssertTrue(JournalCategory.rings(for: []).isEmpty)
     }
 
     func testHighlightedPaymentRemainsInTotalsCategoriesReceiptsAndPace() throws {

@@ -12,6 +12,8 @@ Open [Sumrise-Canvas.html](Sumrise-Canvas.html) in a modern browser. It works of
 
 In **Daybook → Entries · unit prices**, a light rule separates purchases. The 18 px item name and 19 px amount share a dotted line, with 13 px details and unit prices below. Check the faded Edited label on Rice and the single-line Pocket money payment. Change Milk from 920 to 960 to see the rate change from 230 to 240 per litre. Adding a price of 360 for a dozen eggs shows 30 per piece. The other Daybook frames use the shared journal.
 
+In **By category**, tap the ring on the right to show or hide the etched spending chart. Tap a segment or expand its matching row to see the share and purchases. The largest category appears in the center by default.
+
 In **Trends**, the Weekly, Monthly and Yearly switch shares the Daybook grouping control. Category rows carry illustrations. Select Groceries to see item rows without icons, or open **By category → Weekly items**. Drag across Pace to inspect cumulative spending and tap the total to check receipts. The separate **Category summary** option preserves the early concept and uses illustrative annual figures. In **Widgets**, tap the Sundial, mountain, Expense, Ask or circular plus to preview each destination. Inspect the adjacent frames for the corresponding app screens.
 
 In the **Expense details** reference, use the Price book, Trends and Entry history links to open the corresponding frames. **Expense history** compares additions and corrections.

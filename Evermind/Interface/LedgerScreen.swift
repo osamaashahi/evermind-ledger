@@ -18,6 +18,7 @@ struct JournalNavigation {
     fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
     var grouped = false
+    var showsCategoryChart = false
     var scope = Daybook.Scope()
     var matchPosition: Daybook.Position?
 
@@ -212,9 +213,11 @@ struct LedgerScreen: View {
                        today: today, entryCurrency: entryCurrency, perform: perform)
             .buttonStyle(.plain)
             .modifier(listRow("summary"))
-        sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
+        let categories = navigation.grouped ? JournalCategory.groups(in: day) : nil
+        sectionHeading(day, hasChart: categories?.isEmpty == false)
+            .buttonStyle(.plain).modifier(listRow("dayHeading"))
         if navigation.grouped {
-            categoryContent(day)
+            categoryContent(day, groups: categories)
         } else {
             chronological(window)
         }
@@ -241,9 +244,16 @@ struct LedgerScreen: View {
         }
     }
 
-    @ViewBuilder private func categoryContent(_ day: Daybook.Day) -> some View {
-        if let groups = JournalCategory.groups(in: day) {
+    private func toggleCategory(_ key: JournalCategory.ID) {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.2)) {
+            expanded = expanded == key ? nil : key
+        }
+    }
+
+    @ViewBuilder private func categoryContent(_ day: Daybook.Day, groups: [JournalCategory]?) -> some View {
+        if let groups {
             let mixed = Set(groups.map { $0.id.currency }).count > 1
+            let rings = navigation.showsCategoryChart ? JournalCategory.rings(for: groups) : [:]
             if groups.isEmpty {
                 Text(day.pending > 0 ? "No confirmed spending yet." : "No expenses in this period.")
                     .font(.subheadline).foregroundStyle(Color.journalMuted)
@@ -254,10 +264,13 @@ struct LedgerScreen: View {
                 let name = key.category.title
                 let code = key.currency
                 let open = expanded == key
-                CategoryHeading(group: group, open: open, showCurrency: mixed) {
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.2)) {
-                        expanded = open ? nil : key
-                    }
+                if let slices = rings[code], slices.first?.id == key {
+                    CategoryRing(slices: slices, expanded: expanded, showCurrency: mixed, toggle: toggleCategory)
+                        .modifier(listRow("categoryRing-\(code.code)"))
+                }
+                CategoryHeading(group: group, open: open, showCurrency: mixed,
+                                chartVisible: navigation.showsCategoryChart) {
+                    toggleCategory(key)
                 }
                 .modifier(listRow("category-\(code.code)-\(key.category.rawValue)"))
                 if open {
@@ -368,43 +381,71 @@ struct LedgerScreen: View {
         return key.prefix(4) == today.prefix(4) ? date.formatted(style) : date.formatted(style.year())
     }
 
-    private func sectionHeading(_ day: Daybook.Day) -> some View {
-        let stacked = typeSize >= .xxLarge || (day.pending > 0 && day.id != today)
-        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(spacing: 6))
+    private var chartToggle: some View {
+        let visible = navigation.showsCategoryChart
+        return Button {
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.23)) {
+                navigation.showsCategoryChart.toggle()
+            }
+        } label: {
+            CategoryChartEmblem(active: visible)
+                .frame(width: 34, height: 34)
+                .background(visible ? Color.journalPale : Color.clear, in: Circle())
+                .frame(width: 44, height: 44).contentShape(Rectangle())
+        }
+        .accessibilityLabel("Category chart")
+        .accessibilityValue(visible ? "On" : "Off")
+        .accessibilityAddTraits(visible ? .isSelected : [])
+        .accessibilityIdentifier("categoryChartToggle")
+    }
+
+    private func sectionHeading(_ day: Daybook.Day, hasChart: Bool) -> some View {
         let actions = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             : AnyLayout(HStackLayout(spacing: 18))
         let chronological = period == .daily ? "Entries" : (period == .yearly ? "By month" : "By day")
-        return layout {
-            JournalSwitch(options: [false, true], selection: navigation.grouped,
-                          title: { $0 ? "By category" : chronological },
-                          identifier: { $0 ? "groupByCategory" : "showEntries" }) { grouped in
-                revealedEntry = nil
-                expanded = nil
-                navigation.grouped = grouped
+        let grouping = JournalSwitch(options: [false, true], selection: navigation.grouped,
+                                     title: { $0 ? "By category" : chronological },
+                                     identifier: { $0 ? "groupByCategory" : "showEntries" }) { grouped in
+            revealedEntry = nil
+            expanded = nil
+            navigation.grouped = grouped
+        }
+        let links = actions {
+            if day.pending > 0 {
+                Button { perform(.page(.pending)) } label: {
+                    HStack(spacing: 2) {
+                        Text("\(day.pending) pending")
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }.font(.footnote).frame(minHeight: 44)
+                }
+                .foregroundStyle(Color.journalPending)
+                .accessibilityIdentifier("pendingCount")
             }
-            if !stacked { Spacer(minLength: 0) }
-            actions {
-                if day.pending > 0 {
-                    Button { perform(.page(.pending)) } label: {
-                        HStack(spacing: 2) {
-                            Text("\(day.pending) pending")
-                            Image(systemName: "chevron.right").font(.caption2)
-                        }.font(.footnote).frame(minHeight: 44)
-                    }
-                    .foregroundStyle(Color.journalPending)
-                    .accessibilityIdentifier("pendingCount")
+            if day.id != today {
+                Button { perform(.day(today)) } label: {
+                    HStack(spacing: 5) {
+                        Text("Today")
+                        Image(systemName: "chevron.right").font(.caption2)
+                    }.font(.footnote.weight(.medium)).frame(minHeight: 44)
                 }
-                if day.id != today {
-                    Button { perform(.day(today)) } label: {
-                        HStack(spacing: 5) {
-                            Text("Today")
-                            Image(systemName: "chevron.right").font(.caption2)
-                        }.font(.footnote.weight(.medium)).frame(minHeight: 44)
-                    }
-                    .foregroundStyle(Color.accentColor)
-                    .accessibilityIdentifier("returnToday")
+                .foregroundStyle(Color.accentColor)
+                .accessibilityIdentifier("returnToday")
+            }
+        }
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) {
+                grouping
+                Spacer(minLength: 0)
+                links
+                if hasChart { chartToggle }
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 0) {
+                    grouping
+                    Spacer(minLength: 0)
+                    if hasChart { chartToggle }
                 }
+                links
             }
         }
         .padding(.vertical, 6)

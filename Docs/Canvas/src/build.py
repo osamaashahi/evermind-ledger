@@ -59,7 +59,9 @@ if(frame==='entries'){
 }
 if(frame==='pendingDay'){db[today].push(['Milk',null,'2 L']);render(false)}
 if(frame==='date'||frame==='weeks')$('#date').click();
-if(['groups','fold'].includes(frame))$('#groupByCategory').click();
+if(['groups','fold','categoryChart','chartDetail'].includes(frame))$('#groupByCategory').click();
+if(['categoryChart','chartDetail'].includes(frame))$('#categoryChartToggle').click();
+if(frame==='chartDetail')$('.grouped:nth-of-type(2)').open=true;
 if(frame==='fold')$('.grouped').open=true;
 if(frame==='compose'){
  if(window.frameElement?.inert){showExpenseDate();$('.compose').classList.add('focused')}

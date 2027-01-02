@@ -16,6 +16,22 @@ extension Color {
         })
     }
 
+    static func categoryInk(_ category: ExpenseCategory) -> Color {
+        switch category {
+        case .groceries: journalColor(paper: 0x356854, ink: 0x91BEA2)
+        case .household: journalColor(paper: 0xAB4935, ink: 0xE68168)
+        case .car: journalColor(paper: 0x7B5946, ink: 0xC69B83)
+        case .utilities: journalColor(paper: 0x506884, ink: 0x91B4D8)
+        case .dining: journalColor(paper: 0xA07126, ink: 0xD7AD60)
+        case .transport: journalColor(paper: 0x387786, ink: 0x6DB8BC)
+        case .health: journalColor(paper: 0x944E68, ink: 0xE398AE)
+        case .shopping: journalColor(paper: 0x72608C, ink: 0xB6A1D3)
+        case .entertainment: journalColor(paper: 0xAD6235, ink: 0xE6A372)
+        case .education: journalColor(paper: 0x727937, ink: 0xC1C979)
+        case .other: journalColor(paper: 0x716D65, ink: 0xB5B2AA)
+        }
+    }
+
     static let conversation = journalColor(paper: 0xEDE4D3, ink: 0x181E1B)
     static let paper = journalColor(paper: 0xF4ECDC, ink: 0x202823)
     static let journalPale = journalColor(paper: 0xE4D9C3, ink: 0x2A342E)

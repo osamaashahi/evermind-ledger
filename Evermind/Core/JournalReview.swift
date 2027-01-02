@@ -19,6 +19,27 @@ struct JournalCategory: Identifiable {
         return value == 100 ? ">99%" : "\(value)%"
     }
 
+    struct Slice: Identifiable {
+        let group: JournalCategory
+        let start: Double
+        let end: Double
+        var id: JournalCategory.ID { group.id }
+    }
+
+    /// Build a separate clockwise scale for each currency. Derive endpoints
+    /// from cumulative minor units so rounded labels never size the segments.
+    static func rings(for groups: [Self]) -> [LedgerCurrency: [Slice]] {
+        Dictionary(grouping: groups, by: \.id.currency).mapValues { rows in
+            var running: Int64 = 0
+            return rows.compactMap { row in
+                guard row.total > 0, row.amount > 0 else { return nil }
+                let start = Double(running) / Double(row.total)
+                running += row.amount
+                return Slice(group: row, start: start, end: Double(running) / Double(row.total))
+            }
+        }
+    }
+
     static func groups(in day: Daybook.Day) -> [Self]? {
         guard let totals = day.totals else { return nil }
         let groups = Dictionary(grouping: day.entries.compactMap(\.purchase)) {
