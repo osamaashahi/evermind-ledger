@@ -64,6 +64,7 @@ struct LedgerScreen: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorSchemeContrast) private var contrast
     private var searching: Bool {
         get { searchFocus.wrappedValue }
         nonmutating set { searchFocus.wrappedValue = newValue }
@@ -567,7 +568,8 @@ struct LedgerScreen: View {
                             if first { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
                         }
                         .overlay(alignment: .bottom) {
-                            if last { Color.journalRule.frame(height: 1).allowsHitTesting(false) }
+                            Color.journalRule.opacity(last ? 1 : 0.64)
+                                .frame(height: 1).allowsHitTesting(false)
                         }
                         .modifier(listRow(entry.id, in: day))
                 } else {
@@ -609,7 +611,7 @@ struct LedgerScreen: View {
             if closing { revealedEntry = nil } else { open(entry) }
         } label: {
             if page == .day {
-                DaybookEntryLabel(entry: entry, details: metadata(entry), action: actionLabel(entry),
+                DaybookEntryLabel(entry: entry, details: entryDetails(entry), action: actionLabel(entry),
                                   multipleCurrencies: multipleCurrencies)
             } else {
                 rowContent(entry, multipleCurrencies: multipleCurrencies)
@@ -652,8 +654,8 @@ struct LedgerScreen: View {
     @ViewBuilder private func rowContent(_ entry: Daybook.Entry, multipleCurrencies: Bool) -> some View {
         let name = Text(verbatim: entry.item).font(.callout.weight(.medium))
             .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
-        let info = metadata(entry)
-        let note = Text(verbatim: info).font(.caption).foregroundStyle(Color.journalMuted)
+        let info = entryDetails(entry)
+        let note = Text(info).font(.caption).foregroundStyle(Color.journalMuted)
             .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
         if case .purchase(let purchase) = entry {
             let value = multipleCurrencies ? purchase.price : purchase.currency.journalAmount(purchase.amountMinor)
@@ -671,7 +673,7 @@ struct LedgerScreen: View {
                         price.layoutPriority(1)
                     }
                 }
-                if !info.isEmpty { note }
+                if !info.characters.isEmpty { note }
             }
         } else {
             let layout = typeSize.isAccessibilitySize
@@ -680,7 +682,7 @@ struct LedgerScreen: View {
             layout {
                 VStack(alignment: .leading, spacing: 3) {
                     name
-                    if !info.isEmpty { note }
+                    if !info.characters.isEmpty { note }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(actionLabel(entry)).font(.caption.weight(.medium))
@@ -708,8 +710,18 @@ struct LedgerScreen: View {
         if page != .day, let milliseconds = entry.recorded(in: snapshot) {
             parts.append(Date(timeIntervalSince1970: Double(milliseconds) / 1000).formatted(date: .omitted, time: .shortened))
         }
-        if entry.wasEdited(in: snapshot) { parts.append("Edited") }
         return parts.joined(separator: " · ")
+    }
+
+    private func entryDetails(_ entry: Daybook.Entry) -> AttributedString {
+        var details = AttributedString(metadata(entry))
+        if entry.wasEdited(in: snapshot) {
+            if !details.characters.isEmpty { details.append(AttributedString(" · ")) }
+            var edited = AttributedString("Edited")
+            edited.foregroundColor = contrast == .increased ? Color.daybookInk : Color.journalMuted.opacity(0.78)
+            details.append(edited)
+        }
+        return details
     }
 
     private func actionLabel(_ entry: Daybook.Entry) -> String {
@@ -823,7 +835,7 @@ private struct InlinePrice: View {
 /// The timestamp is still available in All expenses and entry history.
 private struct DaybookEntryLabel: View {
     let entry: Daybook.Entry
-    let details: String
+    let details: AttributedString
     let action: String
     let multipleCurrencies: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -836,33 +848,31 @@ private struct DaybookEntryLabel: View {
 
     var body: some View {
         let stacked = typeSize.isAccessibilitySize
-        let line = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
-        VStack(alignment: .leading, spacing: 2) {
-            line {
+        let columns = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        columns {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: entry.item)
                     .font(.custom("EBGaramond-Medium", size: 17, relativeTo: .body))
+                    .tracking(-0.12)
                     .lineLimit(stacked ? nil : 3)
-                if !stacked { JournalLeader() }
-                amount.layoutPriority(1)
-            }
-            if !details.isEmpty {
-                line {
-                    Text(verbatim: details)
+                if !details.characters.isEmpty {
+                    Text(details).font(.caption).foregroundStyle(Color.journalMuted)
                         .lineLimit(stacked ? nil : 2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    if let rate {
-                        Text(verbatim: rate.bookLabel(showCurrency: multipleCurrencies))
-                            .monospacedDigit()
-                            .accessibilityLabel(Text(verbatim: rate.label))
-                            .layoutPriority(1)
-                    }
                 }
-                .font(.caption)
-                .foregroundStyle(Color.journalMuted)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: stacked ? .leading : .trailing, spacing: 2) {
+                amount
+                if let rate {
+                    Text(verbatim: rate.bookLabel(showCurrency: multipleCurrencies))
+                        .font(.caption).monospacedDigit().foregroundStyle(Color.journalMuted)
+                        .accessibilityLabel(Text(verbatim: rate.label))
+                }
+            }
+            .layoutPriority(1)
         }
-        .padding(.vertical, 7)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
     }

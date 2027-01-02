@@ -67,6 +67,8 @@ b{font:600 21px/1 Book}.line>span{flex:1}.line{min-height:60px}
 .event:not(:last-child):after{content:"";position:absolute;left:4px;top:16px;bottom:-6px;width:1px;background:var(--rule)}
 .event .big{font-size:21px;margin:5px 0 8px}
 .event s{text-decoration-color:var(--accent)}
+.edited{opacity:.78}
+@media(prefers-contrast:more){.edited{opacity:1;color:var(--ink)}}
 </style><body>
 <script>/*icons*/
 const k='__KEY__';
@@ -104,7 +106,7 @@ const sampleExpense=(detail,amount)=>fx+head('17 December')+box(line('Milk',deta
 const screens={
  beforeDetails:sampleExpense('8:15 AM','920'),
  addedDetails:sampleExpense('4 L · West Market · 8:15 AM','920'),
- correctedAmount:sampleExpense('4 L · West Market · 8:15 AM · Edited','960'),
+ correctedAmount:sampleExpense('4 L · West Market · 8:15 AM · <span class="edited">Edited</span>','960'),
  correctionHistory:timeline(true),
  entryOriginal:timeline(false),
  notes:'<div class="notes"><div id="editNote"><header><h2>Expense details</h2><button id="cancelNote">Cancel</button></header>'+
