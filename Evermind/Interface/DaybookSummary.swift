@@ -7,7 +7,6 @@ struct DaybookSummary: View {
     let selected: String
     let today: String
     let entryCurrency: LedgerCurrency?
-    let grouped: Bool
     let perform: (JournalAction) -> Void
 
     @AppStorage("daybookShowSundial") private var showSundial = true
@@ -139,7 +138,7 @@ struct DaybookSummary: View {
 
     private func totalButton(_ totals: [LedgerCurrency: Int64]?) -> some View {
         let codes = totals?.keys.sorted { $0.code < $1.code } ?? []
-        return Button { perform(.toggleGrouping) } label: {
+        return Button { perform(.sheet(.categories)) } label: {
             VStack(alignment: .leading, spacing: 2) {
                 if let totals {
                     if totals.isEmpty {
@@ -157,7 +156,7 @@ struct DaybookSummary: View {
         .accessibilityIdentifier("dayTotal")
         .accessibilityLabel(Text(verbatim: spokenTotal(totals)))
         .accessibilityValue(period.rawValue)
-        .accessibilityHint(grouped ? "Show entries in date order" : "Group by category")
+        .accessibilityHint("Show spending by category")
     }
 
     private func spokenTotal(_ totals: [LedgerCurrency: Int64]?) -> String {
@@ -183,11 +182,7 @@ struct DaybookSummary: View {
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: amount)
                 .accessibilityIdentifier("todayAmount")
             if let currency {
-                HStack(spacing: 4) {
-                    Text(currency.code).font(.journalMeta(.caption))
-                    Image(systemName: grouped ? "chevron.up" : "chevron.down")
-                        .font(.caption2).foregroundStyle(Color.accentColor)
-                }.fixedSize()
+                Text(currency.code).font(.journalMeta(.caption)).fixedSize()
             }
             if period == .weekly && window.last > today && text.count <= 5 && !compact && !large {
                 Text("so far").font(.journalItalic(.footnote)).foregroundStyle(Color.journalMuted)

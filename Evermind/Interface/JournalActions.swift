@@ -29,7 +29,7 @@ struct JournalActions: View {
         let shape = RoundedRectangle(cornerRadius: 15, style: .continuous)
 
         VStack(spacing: 0) {
-            if intent == .expense && showsExpenseDate { expenseDate }
+            if focus.wrappedValue && intent == .expense && showsExpenseDate { expenseDate }
             composer(ready: ready, label: label, shape: shape)
         }
         .buttonStyle(.plain)
@@ -58,7 +58,7 @@ struct JournalActions: View {
                 .foregroundStyle(Color.journalBody)
                 .accessibilityIdentifier("composerDate")
             Spacer()
-            if input.day != destinationDay && !focus.wrappedValue {
+            if input.day != destinationDay {
                 Button("Move to \(dayLabel(destinationDay, today: today))", action: moveDraft)
                     .foregroundStyle(Color.accentColor).frame(minHeight: 44)
                     .accessibilityIdentifier("moveDraft")
@@ -66,11 +66,9 @@ struct JournalActions: View {
         }
         .font(.footnote.weight(.medium))
         .padding(.bottom, 5)
-        .overlay {
-            if focus.wrappedValue {
-                Color.clear.contentShape(Rectangle()).onTapGesture { focus.wrappedValue = false }
-                    .accessibilityHidden(true)
-            }
+        .background {
+            Color.clear.contentShape(Rectangle()).onTapGesture { focus.wrappedValue = false }
+                .accessibilityHidden(true)
         }
     }
 

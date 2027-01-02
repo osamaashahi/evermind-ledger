@@ -175,9 +175,9 @@ final class PurchaseFlowTests: XCTestCase {
         let ridge = app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch
         XCTAssertTrue(ridge.waitForExistence(timeout: 10))
         tap(total)
-        XCTAssertTrue(app.buttons["showEntries"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["By category"].waitForExistence(timeout: 10))
+        tap(app.buttons["Close"])
         checkField(total, value: "Daily")
-        tap(total)
         XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 10))
         for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
             tap(app.buttons["currentPeriod"])
@@ -257,7 +257,7 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["category-USD-groceries"])
         XCTAssertTrue(app.buttons["categoryTrends"].waitForExistence(timeout: 10))
         capture("Daybook by category")
-        tap(app.buttons["dayTotal"])
+        tap(app.buttons["Close"])
         tap(app.buttons["allEntries"])
         checkTotal("USD 80.00", id: "searchTotal-USD")
         tap(app.buttons["chooseCategory"])
@@ -764,6 +764,8 @@ final class PurchaseFlowTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(action.frame.minX, frame.minX - 1)
         XCTAssertLessThanOrEqual(action.frame.maxX, frame.maxX + 1)
         XCTAssertEqual(action.frame.midY, frame.midY, accuracy: 2)
+        XCTAssertEqual(tea.frame.minX, frame.minX, accuracy: 2)
+        XCTAssertEqual(tea.frame.height, frame.height, accuracy: 2)
         checkTotal("USD 65.00")
         tap(action)
         checkTotal("USD 40.00")
@@ -778,13 +780,19 @@ final class PurchaseFlowTests: XCTestCase {
         total.swipeRight()
         XCTAssertTrue(app.buttons["returnToday"].waitForExistence(timeout: 8))
         let date = app.staticTexts["composerDate"]
-        XCTAssertTrue(date.exists)
-        let earlier = date.label
+        XCTAssertFalse(date.exists)
         let field = app.descendants(matching: .any).matching(identifier: "expenseInput").firstMatch
         tap(field)
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
+        let earlier = date.label
         field.typeText("Milk 250")
         total.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let hidden = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: date)
+        XCTAssertEqual(XCTWaiter.wait(for: [hidden], timeout: 5), .completed)
         tap(app.buttons["returnToday"])
+        XCTAssertFalse(date.exists)
+        tap(field)
+        XCTAssertTrue(date.waitForExistence(timeout: 5))
         XCTAssertEqual(date.label, earlier)
         checkField(field, value: "Milk 250")
         tap(app.buttons["moveDraft"])

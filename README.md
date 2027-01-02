@@ -1,6 +1,6 @@
 # Sumrise
 
-A private iPhone spending journal built with SwiftUI and system SQLite. Tap the **Daybook** total to group entries by category. Use the period menu below it for Daily, Weekly, Monthly or Yearly. The current view is saved in **Settings → Daybook view**. Open **All expenses** to filter by date, category, item or shop. **Trends** shows monthly comparisons. Drag the Alpine ridge to explore spending. **Settings → Appearance → Show Sundial** controls the large sun or moon beside the total. The ridge and moon phase are calculated on device.
+A private iPhone spending journal built with SwiftUI and system SQLite. Tap the **Daybook** total to open the **By category** bottom sheet. Use the period menu below it for Daily, Weekly, Monthly or Yearly. The current view is saved in **Settings → Daybook view**. Open **All expenses** to filter by date, category, item or shop. **Trends** shows monthly comparisons. Drag the Alpine ridge to explore spending. **Settings → Appearance → Show Sundial** controls the large sun or moon beside the total. The ridge and moon phase are calculated on device.
 
 - **Settings → Privacy → Require Face ID** or **Require Touch ID** optionally locks the app on launch and after backgrounding. See the [iPhone checks](Docs/Daybook.md#face-id-and-touch-id).
 - The [Home Screen widget](Docs/Daybook.md#home-screen-widget) opens the expense form. Its medium size also opens today’s spending and Ask. Spending data stays in the app.

@@ -8,7 +8,7 @@ Open [Sumrise-Canvas.html](Sumrise-Canvas.html) in a modern browser. It works of
 - Click a screen to inspect it. Select **1:1** for the full 390 × 844 CSS pixel layout, or switch back to fit. Compare opens two screens with independent selectors. On narrow phones swipe across the frame labels to see the second screen.
 - Press / to search, + or − to zoom the canvas, 0 to fit, and Esc to go back. In inspection use the previous and next controls or arrow keys while the toolbar has focus.
 - **Prototype** identifies existing interactive HTML. **App reference** identifies static HTML studies based on the Swift views on sumrise-journal-qa. These references illustrate the main user states and are approximate. They are not device captures. **Design option** identifies proposed changes. Screens can recur in multiple flows.
-- The journal and Trends share a fictional 18 December 2026 comparison. Receipt edits in a live frame are temporary. Native authentication, persistence, deletion and model behaviour are outside this prototype.
+- The journal and Trends share a fictional 18 December 2026 comparison. Tap the total to open the category sheet. Expand a category or drag the sheet by its title. In **Expense gestures**, compare the previous day with the focused input, then swipe an expense to reveal Delete. A full swipe removes the sample entry. Edits and deletions are temporary within each frame. Native authentication, persistence and model behaviour are outside this prototype.
 
 ## Add an option during review
 
@@ -18,7 +18,7 @@ Use **Save HTML** to download a standalone copy with your arrangement, images an
 
 ## Source workflow
 
-Run `python3 src/build.py` from this directory. Python 3.10 or newer is recommended. The build reads local assets and writes the two offline HTML documents. No package install or web server is needed.
+Run `python3 src/build.py` from this directory. Python 3.10 or newer is recommended. The build reads local assets, including the delete icon from the app’s asset catalog, and writes the two offline HTML documents. No package install or web server is needed.
 
 Commit the reviewed source, `screen-sources.json` and `Sumrise-Canvas.html` together. Verify with `python3 src/build.py --check`. The source fingerprints flag changes to SwiftUI files, category artwork and related calculations. Review the affected flows and edit their HTML before rebuilding. The check cannot judge visual fidelity. A saved browser copy is independent of a build from source. Save it separately to avoid overwriting your review.
 

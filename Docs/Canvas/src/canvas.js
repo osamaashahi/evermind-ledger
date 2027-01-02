@@ -30,7 +30,7 @@ function documentFor(t){
  else{
   const report=['report','excluded','closed','scope','groceries','item','purchases'].includes(key);
   const per=['weekly','weeks'].includes(key)?'weekly':['monthly','groups','month','fold','ask'].includes(key)?'monthly':key==='yearly'?'yearly':'daily';
-  const query='theme='+theme+'&frame='+key+'&period='+per+'&scale=sqrt&mobile'+(key==='empty'?'&demo=blank':'')+(key==='saved'?'&saved':'')+(['groups','fold'].includes(key)?'':'&entries')+(report?'&report':'');
+  const query='theme='+theme+'&frame='+key+'&period='+per+'&scale=sqrt&mobile'+(key==='empty'?'&demo=blank':'')+(['saved','compose'].includes(key)?'&saved':'')+(report?'&report':'');
   html=assets.journal.replace('PREVIEW_QUERY',query);scene=report;
  }
  return html.replace('__FONTS__',assets.fonts).replace('__ART__',scene?assets.art:'');

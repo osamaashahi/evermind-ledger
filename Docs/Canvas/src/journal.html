@@ -107,7 +107,7 @@ main::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
 footer{position:absolute;inset:auto 0 0;padding:20px 15px 36px;background:linear-gradient(transparent,var(--bg) 25%);pointer-events:none}
 .compose{pointer-events:auto;display:flex;align-items:center;gap:5px;padding:4px;background:var(--paper);border:1px solid var(--rule);border-radius:15px;box-shadow:0 5px 12px #19150d14}
 .compose button{min-height:44px;border-radius:10px}
-.compose .new{flex:1;justify-content:start;padding:0 3px;color:var(--muted);font-size:16px;white-space:nowrap}
+.compose .new{flex:1;padding:0 3px;height:44px;color:var(--ink);font-size:16px;white-space:nowrap}
 .compose .add,.compose .ask{background:var(--pale);min-width:41px;padding:0 10px}
 footer::after{content:"";position:absolute;width:134px;height:5px;border-radius:4px;bottom:10px;left:50%;transform:translateX(-50%);background:var(--ink)}
 dialog{width:min(100%,490px);margin:auto auto 0;padding:0;border:none;border-radius:24px 24px 0 0;color:inherit;background:var(--bg);max-height:94dvh;overflow:hidden}
@@ -874,7 +874,6 @@ dialog::backdrop{background:#1018106b}
 }
 #app #hero .meta #counts:empty{display:none}
 #app #hero #total .mono{display:inline-flex;align-items:center;gap:3px}
-#total .mono svg{width:12px;height:12px;stroke-width:2;align-self:center;color:var(--accent)}
 #app #timeline .ridge-chart .value-pin{transition:none;pointer-events:none;display:flex;align-items:center;justify-content:center}
 #app #timeline .ridge-chart .ridge-scrub{cursor:ew-resize;-webkit-touch-callout:none}
 #app #hero #total:hover .mono{color:var(--accent)}
@@ -882,9 +881,33 @@ dialog::backdrop{background:#1018106b}
 dialog{max-width:100%}
 @keyframes reveal{from{opacity:.2;transform:translateY(-4px)}}
 #app[hidden]{display:none}
-#app #hero #total .mono svg{transform:rotate(90deg)}
-#app #hero #total[aria-pressed=true] .mono svg{transform:rotate(-90deg)}
-#app #hero #total[aria-pressed=true] .mono{color:var(--accent)}
+.categories:focus-visible,.categories .sheet:focus-visible{outline:none}
+.categories .sheet{height:50dvh}
+.categories.expanded .sheet{height:90dvh}
+.categories .bar{padding:15px 0 4px;touch-action:none}
+.categories .bar:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:5px;background:var(--muted);opacity:.55;border-radius:9px}
+.sheet-period{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 0 14px}
+.sheet-period .mono{color:var(--accent);margin:0}
+.sheet-period strong{font:600 21px Book;white-space:nowrap}
+#expenseDate:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--body);padding:0 3px 6px;pointer-events:auto}
+#expenseDate button{min-height:44px;color:var(--accent)}
+#entryText::placeholder{color:var(--muted)}
+#entryText:focus{outline:0}
+.compose:is(:focus-within,.focused){border-color:var(--accent)}
+.compose button[hidden]{display:none}
+#sendDraft{background:var(--ink);color:var(--bg);border-radius:50%;width:40px;min-height:40px;font-size:23px}
+.swipe{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
+.swipe+.swipe{border-top:1px solid var(--rule)}
+.swipe .row{width:calc(100% - min(76px,var(--travel,0px)));transform:translateX(min(0px,calc(76px - var(--travel,0px))))}
+.swipe .erase{position:absolute;right:0;top:0;height:100%;width:var(--travel,0px);justify-content:start;overflow:hidden;background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+.erase span{display:flex;min-width:76px;flex:1;align-items:center;flex-direction:column;gap:1px;font:16px/1 Book;border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent);height:100%;justify-content:center}
+.erase svg{width:24px;height:24px}
+.swipe.armed .erase{background:var(--accent);color:var(--bg)}
+@media(prefers-reduced-motion:no-preference){
+ .categories .sheet{transition:height .28s ease-out}
+ .swipe:not(.drag) .row{transition:transform .23s ease-out,width .23s ease-out}
+ .swipe:not(.drag) .erase{transition:width .23s ease-out}
+}
 .register{border-block:1px solid var(--rule)}
 .grouped{border-bottom:1px solid var(--rule)}
 .grouped:last-child{border:none}
@@ -976,7 +999,7 @@ dialog{max-width:100%}
 <main>
 <section id="hero" aria-label="Daybook total">
 <button id="date" class="mono" aria-haspopup="dialog"></button>
-<button id="total"><span id="amount"></span><span class="mono">PKR<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></button>
+<button id="total" aria-haspopup="dialog"><span id="amount"></span><span class="mono">PKR</span></button>
 <div class="meta"><button id="period"></button><span id="counts"></span></div>
 </section>
 <div id="timeline" role="group"></div>
@@ -987,7 +1010,7 @@ dialog{max-width:100%}
 </nav>
 <div id="ledger"></div>
 </main>
-<footer><div class="compose"><button class="add" aria-label="New expense" data-action="new"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><button class="new" data-action="new">Log a purchase or ask…</button><button class="ask" data-action="ask">Ask</button></div></footer>
+<footer><div id="expenseDate" hidden></div><div class="compose"><button class="add" aria-label="New expense" data-action="new"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button><input class="new" id="entryText" aria-label="Expense" placeholder="Log a purchase or ask…"><button id="sendDraft" aria-label="Review expense" hidden>↑</button><button class="ask" data-action="ask">Ask</button></div></footer>
 </div>
 <dialog aria-labelledby="sheet-title"><div class="sheet"></div></dialog>
 <script>
@@ -999,7 +1022,7 @@ const opt=new URLSearchParams('PREVIEW_QUERY');
 let period=periods.includes(opt.get('period'))?opt.get('period'):'daily';
 let theme=themes.includes(opt.get('theme'))?opt.get('theme'):'ink';
 const today='2027-01-02', first='2025-01-01';
-let selected='2026-12-29',grouped=!opt.has('entries');
+let selected='2026-12-29';
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
 const arrow=icon('m9 5 7 7-7 7'),chev=icon('m5 9 7 7 7-7'),cycle=icon('M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6');
@@ -1960,7 +1983,10 @@ function drillTo(key){
 
 
 const lineItem=(name,price,detail)=>'<span class="copy"><span class="topline"><span class="name">'+esc(name)+'</span><span class="leader"></span>'+(price===null?'<span class="cost">Add price</span>':'<span class="price">'+fmt(price)+'</span>')+'</span><span class="detail">'+esc(detail)+'</span></span>';
-const row=(k,r,i,all=false)=>'<button class="row" data-entry="'+k+'/'+i+'">'+lineItem(r[0],r[1],all?shorthand(k)+' · '+r[2]:r[2])+'</button>';
+function row(k,r,i,all=false){
+ const button='<button class="row" data-entry="'+k+'/'+i+'">'+lineItem(r[0],r[1],all?shorthand(k)+' · '+r[2]:r[2])+'</button>';
+ return '<div class="swipe">'+button+'<button class="erase" inert><span>__BIN__Delete</span></button></div>'
+}
 function groupRow(g){
  const {k,rows,value}=g,year=period==='yearly';
  const date=year?'<span class="month-block">'+k.slice(5,7)+'</span>':'<span class="date-block"><small>'+month(k)+'</small>'+day(k)+'</span>';
@@ -1973,8 +1999,7 @@ function render(animate=true){
 
  $('#date').innerHTML=title+chev;
  $('#amount').textContent=amount;$('#total').classList.toggle('huge',amount.length>9);$('#total').classList.toggle('long',amount.length>=7);
- $('#total').setAttribute('aria-pressed',String(grouped));
- $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR. '+(grouped?'Return to journal':'Group by category'));
+ $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR. Show spending by category');
  $('#period').innerHTML=cap(period)+chev;
  $('#period').setAttribute('aria-label',cap(period)+'. Choose period');
  $('#counts').innerHTML=(pending?'<button data-action="pending">'+pending+' pending'+arrow+'</button>':'');
@@ -1992,8 +2017,7 @@ function render(animate=true){
  const heading=daily?(selected===today?'Today':weekday(selected,'long')):(period==='yearly'?'By month':'By day');
  const rows=daily?all.map((r,i)=>row(selected,r,i)):groups.filter(g=>g.rows.length).reverse().map(groupRow);
  $('#ledger').dataset.interval=period;
- if(grouped)journalGroups();
- else $('#ledger').innerHTML='<div class="sub"><h2>'+heading+'</h2><button class="link" data-action="all">All expenses'+arrow+'</button></div><div class="rows">'+(rows.join('')||'<p class="empty">No expenses recorded.</p>')+'</div>';
+ $('#ledger').innerHTML='<div class="sub"><h2>'+heading+'</h2><button class="link" data-action="all">All expenses'+arrow+'</button></div><div class="rows">'+(rows.join('')||'<p class="empty">No expenses recorded.</p>')+'</div>';
  $('main').scrollTop=0;
  toggleCover();
  if(animate&&!reduce.matches){
@@ -2001,7 +2025,7 @@ function render(animate=true){
   moving.forEach((sel,i)=>$(sel).animate([{opacity:.2,transform:'translateY('+(i===0?9:i>=3?12:4)+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:300+i*18,delay:i>=3?45:0,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'}));
  }
 }
-function sync(){if(parent!==window)parent.postMessage({period,theme,date:selected,grouped},'*')}
+function sync(){if(parent!==window)parent.postMessage({period,theme,date:selected},'*')}
 function appearance(){
  document.documentElement.dataset.effective=theme==='system'?(dark.matches?'ink':'paper'):theme;
  updateSundial();
@@ -2104,38 +2128,90 @@ function journalGroups(){
   const receipts=items.map(t=>'<button class="line-item" data-entry="'+t.k+'/'+t.i+'"><span>'+esc(t.name)+'</span><small>'+esc(period==='daily'?t.detail.split(' · ').at(-1):shorthand(t.k))+'</small><strong>'+fmt(t.amount)+'</strong></button>').join('');
   return '<details class="grouped" name="group"><summary>'+stampFor(key)+'<span class="item-name">'+cap(key)+'</span><small class="fraction">'+pct+'%</small><i></i><strong>'+fmt(value)+'</strong>'+chev+'</summary><div class="fold"><button class="link follow" data-follow="'+key+'">See '+key+' in Trends'+arrow+'</button>'+receipts+'</div></details>'
  }).join('');
- const title={daily:'Entries',weekly:'By day',monthly:'By day',yearly:'By month'}[period];
- const ledger=$('#ledger');
- ledger.innerHTML='<div class="sub"><h2>By category</h2><button class="link" id="chrono">'+title+arrow+'</button></div><div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>';
- $('#chrono').onclick=flipGrouping;
- for(const b of ledger.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
- for(const el of ledger.querySelectorAll('.grouped'))el.ontoggle=()=>{
+ const caption='<div class="sheet-period"><span class="mono">'+esc(snapshot().title)+'</span><strong>PKR '+fmt(total)+'</strong></div>';
+ modal('By category',caption+'<div class="register">'+(list||'<p class="empty">'+(items.length?'No confirmed spending yet.':'No expenses recorded.')+'</p>')+'</div>');
+ for(const b of dlg.querySelectorAll('[data-follow]'))b.onclick=()=>requestTrend(b.dataset.follow);
+ for(const el of dlg.querySelectorAll('.grouped'))el.ontoggle=()=>{
   if(!el.open)return;
-  const r=el.getBoundingClientRect(),space=r.bottom-$('footer .compose').getBoundingClientRect().top+12;
-  const distance=r.top-$('main').getBoundingClientRect().top;
-  if(space>0||distance<0)$('main').scrollBy({top:Math.min(distance,Math.max(0,space)),behavior:reduce.matches?'instant':'smooth'})
+  dlg.classList.add('expanded');
+  const sheet=$('.sheet');
+  if(el.offsetTop>sheet.scrollTop+180)sheet.scrollTo({top:el.offsetTop-78,behavior:reduce.matches?'instant':'smooth'})
  }
 }
-function flipGrouping(){
- grouped=!grouped;sync();
- render(false);
- if(!reduce.matches)$('#ledger').animate([{opacity:.12,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
- $('#total').focus({preventScroll:true})
-}
-$('#total').onclick=flipGrouping;
-$('#total').setAttribute('aria-controls','ledger');
-
+$('#total').onclick=journalGroups;
 
 $('main').onscroll=()=>$('header').classList.toggle('scrolled',$('main').scrollTop>8);
 
 
 const dlg=$('dialog');
 function modal(title,body){
+ dlg.classList.toggle('categories',title==='By category');
+ dlg.classList.remove('expanded');
  $('.sheet').innerHTML='<div class="bar"><h2 id="sheet-title">'+esc(title)+'</h2><button class="icon" aria-label="Close" data-action="close">'+icon('M5 5l14 14M5 19 19 5')+'</button></div>'+body;
  $('.sheet').scrollTop=0;
  if(!dlg.open)dlg.showModal();
  else $('.sheet button').focus();
 }
+dlg.onpointerdown=e=>{
+ const bar=e.target.closest('.categories .bar');
+ if(!bar||e.target.closest('button'))return;
+ const start=e.clientY;
+ bar.setPointerCapture(e.pointerId);
+ bar.onpointerup=end=>{
+  const dy=end.clientY-start;
+  if(dy>50&&!dlg.classList.contains('expanded'))dlg.close();
+  else if(Math.abs(dy)>35)dlg.classList.toggle('expanded',dy<0)
+ }
+};
+function reveal(el,travel){
+ el.style.setProperty('--travel',travel+'px');
+ el.classList.toggle('armed',travel>=Math.max(el.offsetWidth*.68,120));
+ el.querySelector('.erase').inert=travel<76
+}
+function eraseRow(el){
+ const [k,i]=el.querySelector('[data-entry]').dataset.entry.split('/');
+ db[k].splice(+i,1);
+ render(false);
+ if(dlg.open)expenses($('#sheet-title').textContent==='Pending')
+}
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.swipe');
+ for(const other of document.querySelectorAll('.swipe[style]'))if(other!==el)reveal(other,0);
+ if(!el||!e.isPrimary||e.button!==0)return;
+ const start=parseFloat(el.style.getPropertyValue('--travel'))||0;
+ let moving=false,travel=start;
+ el.onpointermove=ev=>{
+  const dx=e.clientX-ev.clientX,dy=e.clientY-ev.clientY;
+  if(!moving){
+   if(Math.hypot(dx,dy)<8)return;
+   if(Math.abs(dx)<=1.5*Math.abs(dy)){finish();return}
+   moving=true;
+   el.classList.add('drag');
+   el.setPointerCapture(e.pointerId)
+  }
+  travel=Math.max(0,Math.min(el.offsetWidth,start+dx));
+  reveal(el,travel)
+ };
+ function finish(){
+  el.onpointermove=el.onpointerup=el.onpointercancel=null;
+  el.classList.remove('drag')
+ }
+ el.onpointercancel=()=>{finish();reveal(el,start)};
+ el.onpointerup=()=>{
+  finish();
+  if(!moving)return;
+  if(el.classList.contains('armed'))eraseRow(el);
+  else reveal(el,travel>=38?76:0)
+ }
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('.swipe');
+ if(!el)return;
+ if(e.target.closest('.erase'))eraseRow(el);
+ else if(e.target.closest('.row')&&parseFloat(el.style.getPropertyValue('--travel'))>0){
+  e.stopPropagation();reveal(el,0)
+ }
+},true);
 const menuRow=(action,name)=>'<button class="row" data-action="'+action+'">'+name+arrow+'</button>';
 $('#menu').onclick=()=>modal('Daybook','<div class="rows">'+menuRow('all','All expenses')+menuRow('trends','Trends')+menuRow('pending','Pending')+menuRow('settings','Settings')+'</div>');
 $('#date').onclick=()=>{
@@ -2154,12 +2230,43 @@ function settings(){
  appearance();
  showPlate($('#preview'),dialDate())
 }
-function edit(k,i){
+const entryText=$('#entryText'),dateNote=$('#expenseDate');
+let draftDay;
+function showExpenseDate(){
+ const day=draftDay||selected;
+ dateNote.hidden=period==='daily'&&day===today&&day===selected;
+ dateNote.textContent='Expense date · '+(day===today?'Today':label(day,{dateStyle:'medium'}));
+ if(day!==selected){
+  const move=document.createElement('button');
+  move.textContent='Move to '+(selected===today?'Today':shorthand(selected));
+  move.onpointerdown=e=>e.preventDefault();
+  move.onclick=()=>{draftDay=selected;entryText.focus();showExpenseDate()};
+  dateNote.append(move)
+ }
+}
+entryText.onfocus=showExpenseDate;
+entryText.onblur=()=>{dateNote.hidden=true};
+entryText.oninput=()=>{
+ const filled=!!entryText.value.trim();
+ draftDay=filled?(draftDay||selected):null;
+ $('.compose .ask').hidden=filled;
+ $('#sendDraft').hidden=!filled;
+ if(entryText===document.activeElement)showExpenseDate()
+};
+$('#sendDraft').onclick=()=>{
+ const k=draftDay||selected;
+ edit(k,db[k].length,true);
+ const match=entryText.value.trim().match(/^(.*?)\s+(\d+)$/);
+ $('#name').value=match?match[1]:entryText.value.trim();
+ $('#price').value=match?match[2]:''
+};
+function edit(k,i,fromDraft=false){
  const r=db[k][i];
  modal(r?'Expense':'New expense','<form><p>'+label(k,{dateStyle:'full'})+'</p><label>Item<input id="name" required maxlength="45" value="'+(r?esc(r[0]):'')+'"></label><label>Amount in PKR<input id="price" type="number" min="1" max="9999999" inputmode="numeric" value="'+(r?.[1]??'')+'" placeholder="Leave blank for pending"></label><button class="primary">Save</button></form>');
  $('form').onsubmit=e=>{
   e.preventDefault();
   if(!$('#name').value.trim())return;
+  if(fromDraft){entryText.value='';entryText.oninput()}
   db[k][i]=[$('#name').value.trim(),Number($('#price').value)||null,r?.[2]||'Just added'];
   dlg.close();render();sync();if(ledgerOnly)compare();
   if(parent!==window)parent.postMessage({entryDate:k,rows:db[k],demo:activeBook},'*');
@@ -2567,7 +2674,6 @@ document.fonts.ready.then(()=>{
 addEventListener('message',e=>{
  if(e.source!==parent||!e.data)return;
  const t=$('#timeline');
- if(e.data.toggleGrouping){if(dlg.open)dlg.close();flipGrouping()}
  if(e.data.mobile!=null)document.body.classList.toggle("embedded",e.data.mobile);
  if(e.data.cancelReplay)t.cancelReplay?.()
 });

@@ -1,6 +1,6 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Tap the total or the compact total to switch between entries and **By category**. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
+Daybook starts in Daily. Tap the total or the compact total to open the **By category** bottom sheet. Close it or swipe down to return to the same position in Daybook. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
 
 The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 
@@ -9,7 +9,7 @@ The Graphite ridge follows committed purchases. The crest uses square-root scali
 - **Monthly** shows the days in a month. Scroll the month names to switch months.
 - **Yearly** shows twelve months. In Monthly and Yearly, drag the ridge to see an amount. Release to clear the preview. Tap a point to open its day or month.
 
-Moving the preview marker leaves draft dates alone. A new expense uses the displayed expense date, and an existing draft keeps its own date. Try changing the period with Reduce Motion enabled.
+Moving the preview marker leaves draft dates alone. Focus the input to see the expense date when browsing a previous day or a longer period. An existing draft keeps its original date until you explicitly move it. Try changing the period with Reduce Motion enabled.
 
 Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
@@ -101,9 +101,9 @@ The **Ledger checks** GitHub workflow accepts an empty test name for all suites.
 - Paste a list with a purchase on each line. Check the saved and pending counts. Use **Pending** to add missing amounts. With currency set and several unpriced items, **Save & next** advances to another item. **Save price** closes the sheet.
 - Start typing, tap a date or menu button once and check that only the keyboard closes. The next tap should work. Dragging the journal should lower the keyboard interactively.
 - Drag left over the seven weekdays. The current total and entries should change together before you lift your finger. Drag right to return toward today. Check haptic ticks on a physical iPhone with system haptics enabled. Tapping a date should still work.
-- Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the draft still shows its original day. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
+- Swipe right on the landscape for the previous day. Type a draft, dismiss the keyboard and return to today. Check the date is hidden. Tap the input again and verify the original day appears. Use **Move to Today** to change it explicitly. A question about today always refers to the actual date.
 - In **All expenses**, search for an item. Only matching paid amounts contribute to each currency total. Open and close a result, clear the search and check the previous list position.
-- In Daybook, All expenses, search results or Pending, swipe a row partway left and tap **Delete**. Only the row contents should move. Check that the row border and surrounding list stay put. A full swipe deletes immediately. A short swipe alone leaves the row and total unchanged. Long-pressing a row also offers deletion. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
+- In Daybook, All expenses, search results or Pending, swipe a row partway left and tap **Delete**. The etched bin should slide into view against a soft accent tint. Only the row contents should move. Check that the row border and surrounding list stay put. A full swipe deletes immediately. A short swipe alone leaves the row and total unchanged. Long-pressing a row also offers deletion. Verify deletion is permanent, including edits and linked records, and that other items in the same purchase list remain.
 
 ## Try a first day
 

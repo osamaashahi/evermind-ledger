@@ -212,6 +212,13 @@ private struct JournalContent: View {
                         SpendingResult(ledger: ledger, query: query, question: text, showExpenses: showExpenses) { edit(text) }
                     }.padding(20)
                 }
+            case .categories:
+                if let snapshot = ledger.snapshot {
+                    let selected = selectedDay ?? today
+                    let window = period.window(in: daybook ?? Daybook(snapshot), selected: selected)
+                    CategorySheet(day: window.summary, title: period.title(for: window, today: today),
+                                  selected: selected, today: today, present: present)
+                }
             case .dates: JournalCalendar(period: period, selected: selectedDay ?? today, today: today) { sheet = nil; perform(.day($0)) }
             case .history(let purchase): PriceHistory(ledger: ledger, purchase: purchase)
             case .compare(let purchase, let offer, let readOnly):
@@ -653,8 +660,6 @@ private struct JournalContent: View {
 
     private func perform(_ action: JournalAction) {
         switch action {
-        case .toggleGrouping:
-            withAnimation(reduceMotion ? nil : .smooth(duration: 0.24)) { navigation.grouped.toggle() }
         case .inspect(let key, let view):
             if key != destinationDay { receipt = nil }
             withAnimation(reduceMotion ? nil : .smooth(duration: 0.32)) {

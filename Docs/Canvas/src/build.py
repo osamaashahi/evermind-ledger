@@ -14,7 +14,9 @@ out=src.parent
 def read(name): return (src/name).read_text()
 def url(name):return 'data:image/png;base64,'+base64.b64encode((src/name).read_bytes()).decode()
 def script(obj):return json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c')
-journal=read('journal.html')
+app = out.parents[1] / 'Evermind'
+bin_art = (app/'Assets.xcassets/Etching-delete.imageset/Etching-delete.svg').read_text().strip()
+journal=read('journal.html').replace('__BIN__',bin_art.replace('\n','').replace('#000000','currentColor'))
 icons=journal[journal.index('const plates='):journal.index('function requestTrend(')]
 base=journal.split('<style>')[1].split('#app{')[0]
 fonts=base[:base.index(':root{')]
@@ -50,7 +52,16 @@ journal=journal.replace('function classify(item){','function classify(item){if(m
 journal=journal.replace('</script>',"""const frame=opt.get('frame');
 if(frame==='period')$('#period').click();
 if(frame==='date'||frame==='weeks')$('#date').click();
-if(frame==='fold'){const a=$('details');a.open=true}
+if(['groups','fold'].includes(frame))journalGroups();
+if(frame==='fold')$('.grouped').open=true;
+if(frame==='compose'){
+ if(window.frameElement?.inert){showExpenseDate();$('.compose').classList.add('focused')}
+ else $('#entryText').focus()
+}
+if(frame==='swipe'||frame==='armed'){
+ const target=$('.swipe');
+ reveal(target,frame==='armed'?target.offsetWidth*0.74:76);
+}
 if(frame==='nodial')$('.dial-button').style.display='none';
 if(frame==='menu')$('#menu').click();
 if(frame==='excluded'){omitted=true;compare()}
@@ -64,7 +75,6 @@ manifest=json.loads(read('flows.json'))
 html=read('shell.html').replace('/*CSS*/',read('canvas.css')).replace('/*MAIN*/',read('canvas.js')).replace('/*FLOWS*/',script(manifest)).replace('/*ASSETS*/',script(assets)).replace('<!--LICENSES-->','<!--'+licenses+'-->')
 # A visible change can come from any SwiftUI file, including a new screen.
 # Review its linked examples before rebuilding and committing this manifest.
-app = out.parents[1] / 'Evermind'
 inputs = [*app.glob('Interface/**/*.swift'), *app.glob('Assets.xcassets/Etching-*/**/*.svg'),
           app/'EvermindApp.swift', app/'Core/JournalReview.swift', app/'Core/SpendingTrends.swift',
           app/'Core/DaybookRidge.swift', app/'Core/AlpineProfile.swift', app/'Core/ExpenseCategory.swift']

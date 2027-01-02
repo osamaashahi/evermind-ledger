@@ -1,8 +1,36 @@
 import SwiftUI
 import UIKit
 
-/// A native List swipe translates the entire cell. Here only the entry
-/// button moves, inside the existing clipping shape and fixed border.
+/// Use the space between the name and price first. If narrowing would
+/// wrap a long row, slide it intact so the list never jumps under a finger.
+private struct SwipeRowLayout: Layout {
+    var travel: CGFloat
+
+    var animatableData: CGFloat {
+        get { travel }
+        set { travel = newValue }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews[0].sizeThatFits(proposal)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let row = subviews[0]
+        var inset: CGFloat = 0
+        if travel > 0, bounds.width > JournalSwipe.actionWidth {
+            let narrow = ProposedViewSize(width: bounds.width - JournalSwipe.actionWidth, height: nil)
+            let size = row.sizeThatFits(narrow)
+            if size.height <= bounds.height && size.width <= bounds.width - JournalSwipe.actionWidth {
+                inset = min(travel, JournalSwipe.actionWidth)
+            }
+        }
+        // SwiftUI mirrors layout coordinates for right-to-left interfaces.
+        row.place(at: CGPoint(x: bounds.minX - travel + inset, y: bounds.minY),
+                  proposal: ProposedViewSize(width: bounds.width - inset, height: bounds.height))
+    }
+}
+
 struct JournalDeleteSwipe: ViewModifier {
     let id: String
     @Binding var revealed: String?
@@ -21,44 +49,57 @@ struct JournalDeleteSwipe: ViewModifier {
         JournalSwipe(width: rowSize.width, isOpen: revealed == id, rightToLeft: direction == .rightToLeft)
     }
 
-    private var distance: CGFloat {
-        if case .horizontal(let x) = legacyDrag { return swipe.distance(x) }
-        return swipe.distance(translation ?? 0)
+    private var drag: CGFloat {
+        if case .horizontal(let x) = legacyDrag { return x }
+        return translation ?? 0
+    }
+
+    private var legacyIdle: Bool {
+        if case .idle = legacyDrag { return true }
+        return false
     }
 
     func body(content: Content) -> some View {
-        let travel = distance
-        // Keep the moving button's context menu separate from the stationary
-        // action. Closed rows have no hidden, zero-width buttons in the list.
-        let row = ZStack(alignment: .trailing) {
-            content
-                .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }
-                .accessibilityAction(named: Text("Delete")) { delete() }
-                .offset(x: swipe.rightToLeft ? travel : -travel)
-            if travel > 0 {
+        let travel = swipe.distance(drag)
+        let armed = swipe.target(drag) == .delete
+        let tracking = !legacyIdle || translation != nil
+        let row = SwipeRowLayout(travel: travel) {
+            content.accessibilityAction(named: Text("Delete")) { delete() }
+        }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { rowSize = $0 }
+            .overlay(alignment: .trailing) {
+                // Keep the artwork at its natural size throughout the reveal.
+                // Only the clipping edge tracks the finger.
                 Button(action: delete) {
-                    Image(systemName: "trash")
-                        .font(.system(size: 20, weight: .medium))
-                        .foregroundStyle(.white)
-                        .frame(width: travel, height: rowSize.height)
-                        .background(Color.red)
-                        .clipped()
-                        .contentShape(Rectangle())
+                    VStack(spacing: 1) {
+                        Image("Etching-delete").resizable().scaledToFit().frame(width: 24, height: 24)
+                        if rowSize.height >= 50 {
+                            Text("Delete").font(.journal(.footnote)).lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                    }
+                    .foregroundStyle(armed ? Color.journalOnAction : Color.accentColor)
+                    .frame(width: max(JournalSwipe.actionWidth, travel), height: rowSize.height)
+                    .background(armed ? Color.journalAccent : Color.journalAccent.opacity(0.09))
+                    .overlay(alignment: .leading) { Color.journalAccent.opacity(0.35).frame(width: 1) }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .frame(width: travel, alignment: .leading)
+                .clipped()
+                .contentShape(Rectangle())
                 .allowsHitTesting(swipe.isOpen)
                 .accessibilityHidden(!swipe.isOpen)
                 .accessibilityLabel("Delete")
                 .accessibilityIdentifier(pending ? "swipeDeletePending" : "swipeDeleteExpense")
-                .transition(.identity)
             }
-        }
-        .contentShape(Rectangle())
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: swipe.isOpen)
-        .onDisappear {
-            translation = nil
-            if revealed == id { revealed = nil }
-        }
+            .contentShape(Rectangle())
+            .sensoryFeedback(.impact(weight: .light), trigger: armed) { _, new in new }
+            .animation(reduceMotion ? nil : .smooth(duration: 0.23), value: swipe.isOpen)
+            .animation(reduceMotion || tracking ? nil : .smooth(duration: 0.23), value: tracking)
+            .onDisappear {
+                translation = nil
+                if revealed == id { revealed = nil }
+            }
 
         if #available(iOS 18.0, *) {
             row.gesture(JournalRowPan(changed: { translation = $0 }, ended: finish))

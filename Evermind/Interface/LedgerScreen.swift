@@ -8,7 +8,7 @@ enum JournalPage: Hashable {
 enum JournalAction {
     case page(JournalPage), sheet(ConversationSheet), example(String), day(String), change(LedgerSession.Change)
     case delete(Daybook.Entry)
-    case toggleGrouping, inspect(String, DaybookPeriod)
+    case inspect(String, DaybookPeriod)
 }
 
 /// Keep the last visible entry on each screen while visiting another one.
@@ -16,7 +16,6 @@ enum JournalAction {
 struct JournalNavigation {
     fileprivate var positions: [JournalPage: Daybook.Position] = [:]
     fileprivate var day: String?
-    var grouped = false
     var scope = Daybook.Scope()
     var matchPosition: Daybook.Position?
 
@@ -51,7 +50,6 @@ struct LedgerScreen: View {
     }
     @State private var searchResults: Daybook.Search?
     @State private var revealedEntry: String?
-    @State private var expanded: JournalCategory.ID?
 
     // Rebuild the day index after a committed change, never on each keystroke.
     var body: some View {
@@ -125,14 +123,7 @@ struct LedgerScreen: View {
                 }
                 if let id = savedPosition.target(in: days) { proxy.scrollTo(id, anchor: .top) }
             }
-            .onChange(of: navigation.grouped) {
-                expanded = nil
-                revealedEntry = nil
-                navigation.positions[.day] = Daybook.Position("summary")
-                proxy.scrollTo("summary", anchor: .top)
-            }
             .onChange(of: period) { _, _ in
-                expanded = nil
                 guard page == .day else { return }
                 navigation.positions[.day] = Daybook.Position("summary")
                 revealedEntry = nil
@@ -141,7 +132,6 @@ struct LedgerScreen: View {
                 }
             }
             .onChange(of: selected) {
-                expanded = nil
                 revealedEntry = nil
                 if page == .day {
                     navigation.day = selected
@@ -195,15 +185,11 @@ struct LedgerScreen: View {
         let day = window.summary
         let ridge = DaybookRidge(period: period, index: index, window: window, selected: selected, today: today)
         DaybookSummary(period: period, window: window, ridge: ridge, selected: selected,
-                       today: today, entryCurrency: entryCurrency, grouped: navigation.grouped, perform: perform)
+                       today: today, entryCurrency: entryCurrency, perform: perform)
             .buttonStyle(.plain)
             .modifier(listRow("summary"))
-        if navigation.grouped {
-            categoryContent(day)
-        } else {
-            sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
-            chronological(window)
-        }
+        sectionHeading(day).buttonStyle(.plain).modifier(listRow("dayHeading"))
+        chronological(window)
         if day.pending == 0 && snapshot.pendingCount > 0 {
             Button("Pending · \(snapshot.pendingCount)") { perform(.page(.pending)) }
                 .font(.subheadline).frame(minHeight: 44)
@@ -224,73 +210,6 @@ struct LedgerScreen: View {
                 periodRow(group)
                     .modifier(listRow("subtotal-" + group.id))
             }
-        }
-    }
-
-    @ViewBuilder private func categoryContent(_ day: Daybook.Day) -> some View {
-        HStack {
-            Text("By category").font(.journal(.title2))
-            Spacer()
-            Button { perform(.toggleGrouping) } label: {
-                HStack(spacing: 5) {
-                    Text(period == .daily ? "Entries" : period == .yearly ? "By month" : "By day")
-                    Image(systemName: "chevron.right").font(.caption2)
-                }.font(.footnote.weight(.medium)).frame(minHeight: 44)
-            }
-            .buttonStyle(.plain).foregroundStyle(Color.accentColor)
-            .accessibilityIdentifier("showEntries")
-        }.modifier(listRow("dayHeading"))
-        if let groups = JournalCategory.groups(in: day) {
-            let mixed = Set(groups.map { $0.id.currency }).count > 1
-            if groups.isEmpty {
-                Text(day.pending > 0 ? "No confirmed spending yet." : "No expenses in this period.")
-                    .font(.subheadline).foregroundStyle(Color.journalMuted)
-                    .padding(.vertical, 20).modifier(listRow("empty"))
-            }
-            ForEach(groups) { group in
-                let key = group.id
-                let name = key.category.title
-                let code = key.currency
-                let open = expanded == key
-                CategoryHeading(group: group, open: open, showCurrency: mixed) {
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.2)) {
-                        expanded = open ? nil : key
-                    }
-                }
-                .modifier(listRow("category-\(code.code)-\(key.category.rawValue)"))
-                if open {
-                    let month = SpendingTrends.monthIndex(for: selected, today: today)
-                    Button {
-                        perform(.sheet(.trends(.category(key.category), code, month ?? 5)))
-                    } label: {
-                        HStack {
-                            Text(month == nil ? "See recent \(name) in Trends" : "See \(name) in Trends")
-                            Image(systemName: "chevron.right").font(.caption2)
-                        }.font(.footnote).padding(.leading, 37).frame(minHeight: 44)
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("categoryTrends")
-                    .modifier(listRow("categoryTrends"))
-                    ForEach(group.purchases) { purchase in
-                        Button { perform(.sheet(.edit(purchase))) } label: {
-                            HStack {
-                                Text(verbatim: purchase.itemWithVariety).font(.subheadline)
-                                    .multilineTextAlignment(.leading)
-                                Spacer(minLength: 2)
-                                Text(verbatim: stamp(purchase.paidDay)).font(.caption)
-                                    .foregroundStyle(Color.journalMuted)
-                                Text(verbatim: code.journalAmount(purchase.amountMinor))
-                                    .font(.journal(.subheadline)).monospacedDigit()
-                            }
-                            .frame(minHeight: 44).contentShape(Rectangle())
-                            .overlay(alignment: .top) { Color.journalRuleSoft.frame(height: 0.5) }
-                            .padding(.leading, 37)
-                        }.buttonStyle(.plain).modifier(listRow("paid-\(purchase.id)"))
-                    }
-                }
-            }
-        } else {
-            Text("Total unavailable").modifier(listRow("empty"))
         }
     }
 
