@@ -7,7 +7,32 @@ const sundialPicker=(()=>{
  shade.innerHTML='<div role="dialog" aria-modal="true" aria-label="Daybook view" class="orbit"></div>';
  document.body.append(shade);
  const panel=shade.firstChild;
- let active,drag,closing,held=false;
+ let active,drag,held=false;
+ // The artwork travels independently of the paper and never fades out.
+ function transformDial(opening){
+  const orb=panel.querySelector('.orb'),surface=panel.querySelector('.paper'),scale=panel.querySelector('.scale');
+  const source=dial.getBoundingClientRect(),box=panel.getBoundingClientRect();
+  const x=source.left+source.width/2-box.left-1;
+  const y=source.top+source.height/2-box.top-1;
+  const shift='translate('+(x-panel.clientWidth*.76)+'px,'+(y-panel.clientHeight*.375)+'px)';
+  const duration=reduce.matches?0:opening?240:180;
+  const effects=[];
+  function move(node,closed,opened){
+   const frames=opening?[closed,opened]:[opened,closed];
+   // Reverse a quick tap or interrupted hold from its displayed position.
+   if(node.getAnimations().length){
+    const now=getComputedStyle(node);
+    frames[0]=Object.fromEntries(Object.keys(closed).map(k=>[k,now[k]]));
+    node.getAnimations().forEach(a=>a.cancel())
+   }
+   effects.push(node.animate(frames,{duration,easing:'cubic-bezier(.22,.75,.25,1)',fill:'both'}));
+  }
+  move(orb,{transform:shift+' scale('+source.width/orb.offsetWidth+')'},{transform:'none'});
+  move(surface,{left:(x-source.width/2)+'px',top:(y-source.height/2)+'px',width:source.width+'px',height:source.height+'px',borderRadius:source.width/2+'px',borderColor:'transparent'},
+       {left:'0px',top:'0px',width:'100%',height:'100%',borderRadius:'17px',borderColor:'var(--rule)'});
+  move(scale,{transform:shift+' scale('+source.width/panel.clientWidth+')',opacity:0},{transform:'none',opacity:1});
+  return effects
+ }
  const ticks=range(61,n=>{
   const a=(n-30)*Math.PI/105;
   const pt=r=>[275-r*Math.cos(a),120+r*Math.sin(a)].map(x=>x.toFixed(2)).join(' ');
@@ -26,19 +51,21 @@ const sundialPicker=(()=>{
   panel.querySelector('output').innerHTML='<b>'+fmt(sum(entries))+' <small>PKR</small></b><span>'+caption+'</span>'
  }
  function open(focus=false){
-  clearTimeout(closing);
-  panel.innerHTML='<svg class="arc" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">'+
+  panel.innerHTML='<div class="paper"></div><div class="scale"><svg class="arc" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">'+
    '<path d="M191 15 A134 134 0 0 0 191 225" stroke-dasharray="1 4"/><path class="limb" pathLength="1" d="M185 7 A144 144 0 0 0 185 233"/><path d="'+ticks+'"/>'+
-   '<g class="needle"><path d="M142 120h38"/><path d="M141 120l7-3v6z" fill="currentColor"/></g></svg>'+
+   '<g class="needle"><circle cx="131" cy="120" r="8" fill="none"/><path d="M143 120h38"/><path d="M141 120l7-3v6z" fill="currentColor"/></g></svg>'+
    periods.map((p,n)=>{
     const a=angles[n]*Math.PI/180;
     return '<button data-index="'+n+'" style="left:'+((275-144*Math.cos(a))/3.6)+'%;top:'+((120+144*Math.sin(a))/2.4)+'%;--n:'+n+'">'+cap(p)+'</button>'
-   }).join('')+'<button class="orb" aria-label="Close period picker"></button><output aria-live="polite"></output>';
+   }).join('')+'<output aria-live="polite"></output></div><button class="orb" aria-label="Close period picker"></button>';
   const orb=panel.querySelector('.orb');
   showPlate(orb,dialDate(),'orbit');orb.lastElementChild.remove();
   active=null;preview(periods.indexOf(period));
   shade.hidden=false;shade.classList.remove('leaving');
   panel.style.top=Math.min(innerHeight-panel.offsetHeight-6,$('header').getBoundingClientRect().bottom)+'px';
+  const opening=transformDial(true);
+  opening[0].onfinish=()=>opening.forEach(a=>a.cancel());
+  dial.classList.add('lifted');
   dial.setAttribute('aria-expanded','true');app.inert=true;
   if(focus)panel.querySelector('[aria-pressed=true]').focus({preventScroll:true})
  }
@@ -50,12 +77,18 @@ const sundialPicker=(()=>{
   dial.setAttribute('aria-expanded','false');
   if(focus)dial.focus({preventScroll:true});
   if(commit)update(periods[active],null);
-  closing=setTimeout(()=>{shade.hidden=true;panel.replaceChildren()},reduce.matches?0:160)
+  const orb=panel.querySelector('.orb');
+  if(commit)turnPlate(orb.firstChild,dialDate(),true);
+  const closing=transformDial(false);
+  closing[0].onfinish=()=>{
+   if(panel.querySelector('.orb')!==orb)return;
+   shade.hidden=true;panel.replaceChildren();dial.classList.remove('lifted')
+  }
  }
  function start(e,within){
   if(!e.isPrimary||e.button!==0||drag)return;
   held=false;
-  const g=drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:within?active:periods.indexOf(period),absolute:!!e.target.closest('[data-index]'),ready:within};
+  const g=drag={onArc:false,id:e.pointerId,x:e.clientX,y:e.clientY,base:within?active:periods.indexOf(period),absolute:!!e.target.closest('[data-index]'),ready:within};
   if(!within)g.timer=setTimeout(()=>{held=g.ready=true;open()},280)
  }
  function move(e){
@@ -69,8 +102,14 @@ const sundialPicker=(()=>{
   if(x<panel.offsetWidth*.55)drag.absolute=true;
   if(!drag.absolute&&Math.abs(dy)<9&&!drag.moved)return;
   drag.moved=true;
-  const h=y/panel.offsetHeight;
-  preview(drag.absolute?(h<.247?0:h<.5?1:h<.753?2:3):drag.base+Math.round(dy/29))
+  const margin=drag.absolute&&!drag.onArc?0:3;
+  drag.onArc=drag.absolute;
+  const position=drag.absolute?y:dy;
+  const boundary=n=>drag.absolute?panel.offsetHeight*[.247,.5,.753][n]:(n-drag.base+.5)*29;
+  let n=active;
+  while(n<periods.length-1&&position>boundary(n)+margin)n++;
+  while(n>0&&position<boundary(n-1)-margin)n--;
+  preview(n)
  }
  function finish(e){
   if(!drag||e.pointerId!==drag.id)return;

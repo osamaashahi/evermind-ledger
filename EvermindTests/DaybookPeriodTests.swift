@@ -20,6 +20,31 @@ final class DaybookPeriodTests: XCTestCase {
         }
     }
 
+    func testSundialScrubDoesNotFlutterAtPeriodBoundaries() {
+        let panel = CGRect(x: 20, y: 100, width: 350, height: 220)
+        var scrub = SundialScrub(.daily)
+        func drag(_ distance: CGFloat) -> DaybookPeriod {
+            scrub.update(translation: distance, location: CGPoint(x: 280, y: 180 + distance), panel: panel)
+        }
+        XCTAssertEqual(drag(16), .daily)
+        XCTAssertEqual(drag(19), .weekly)
+        XCTAssertEqual(drag(13), .weekly)
+        XCTAssertEqual(drag(10), .daily)
+        XCTAssertEqual(drag(97), .yearly)
+        XCTAssertEqual(drag(-97), .daily)
+
+        func point(_ y: CGFloat) -> DaybookPeriod {
+            scrub.update(translation: 0, location: CGPoint(x: 100, y: y), panel: panel)
+        }
+        XCTAssertEqual(point(211), .monthly)
+        XCTAssertEqual(point(208), .monthly)
+        XCTAssertEqual(point(206), .weekly)
+        XCTAssertEqual(point(212), .weekly)
+        XCTAssertEqual(point(214), .monthly)
+        XCTAssertEqual(point(500), .yearly)
+        XCTAssertEqual(point(0), .daily)
+    }
+
     func testPeriodCycleAndNavigation() {
         var period = DaybookPeriod.daily
         for expected in [DaybookPeriod.weekly, .monthly, .yearly, .daily] {

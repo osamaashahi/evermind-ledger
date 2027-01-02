@@ -2,37 +2,38 @@
 :root[data-header=sundial] #app #hero{min-height:123px;padding-block:2px 6px}
 :root[data-header=sundial] #app #hero .dial-button{top:53%;width:min(30vw,116px)}
 .dial-button,.dial-button *,.orbit,.orbit *{touch-action:none!important;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.dial-button.lifted{opacity:0}
 .orbit-shade{position:fixed;inset:0;z-index:101;background:#121b1519;overscroll-behavior:contain}
+:root .orbit-shade.leaving{background:transparent!important;pointer-events:none}
 .orbit-shade[hidden]{display:none}
 :root[data-effective=ink] .orbit-shade{background:#02080544}
-.orbit{position:absolute;right:max(var(--gutter),calc(50% - 220px));width:calc(100% - 2 * var(--gutter));max-width:360px;height:clamp(198px,56vw,220px);isolation:isolate;overflow:hidden;border-radius:17px;border:1px solid var(--rule);box-shadow:0 6px 22px #10191117;background:var(--bg);color:var(--ink);transform-origin:76% 39%}
+.orbit{position:absolute;right:max(var(--gutter),calc(50% - 220px));width:calc(100% - 2 * var(--gutter));max-width:360px;height:clamp(198px,56vw,220px);isolation:isolate;border:1px solid transparent;color:var(--ink)}
+.orbit .paper,.orbit .scale{isolation:isolate;position:absolute;inset:0;transform-origin:76% 37.5%}
+.orbit .paper{border-radius:17px;border:1px solid var(--rule);box-shadow:0 6px 22px #10191117;background:var(--bg)}
 .orbit .arc{position:absolute;inset:0;width:100%;height:100%;stroke:var(--gold);stroke-width:1;z-index:-1}
 .orbit .arc>path{opacity:.64}
 .orbit .needle{color:var(--accent);stroke:currentColor;stroke-width:1.25;transform-origin:275px 120px}
-.orbit .orb{position:absolute;width:min(40%,140px);aspect-ratio:1;right:4%;top:39%;transform:translateY(-50%);border-radius:50%}
+.orbit .orb{position:absolute;width:min(40%,140px);aspect-ratio:1;left:76%;top:37.5%;translate:-50% -50%;border-radius:50%}
 .orbit .orb .sd-plate{width:100%;height:100%;color:#aa5029;stroke:none;overflow:visible}
 .orb .sd-night,:root[data-effective=ink] .orb .sd-day{display:none}
 :root[data-effective=ink] .orb .sd-night{display:inline}
 :root[data-effective=ink] .orbit .orb .sd-plate{color:#dec28a}
-.orbit [data-index]{position:absolute;transform:translate(-94%,-50%);justify-content:end;gap:11px;width:100px;height:44px;font:19px Book}
+.orbit [data-index]{position:absolute;transform:translate(-95%,-50%);justify-content:end;gap:11px;width:100px;height:44px;font:19px Book}
 .orbit [data-index]:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
 .orbit [aria-pressed=true]{color:var(--accent)}
-.orbit [aria-pressed=true]:after{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent)}
+.orbit [aria-pressed=true]:after{background:var(--accent);border-color:var(--accent)}
 .orbit output{position:absolute;bottom:5%;right:0;width:48%;text-align:center;font-size:11.5px;line-height:1.3;color:var(--muted);pointer-events:none}
 .orbit output b{font:600 20px/1.13 Book;display:block;color:var(--ink);font-variant-numeric:tabular-nums}
 .orbit output small{font:10px Meta}
 @media(max-width:355px){.orbit [data-index]{font-size:16px;gap:8px}.orbit output{font-size:10.5px}}
 @media(prefers-reduced-motion:no-preference){
- .orbit-shade{transition:opacity .15s}
- .orbit{animation:unfold .28s cubic-bezier(.16,.84,.3,1);transition:scale .15s ease-in}
- .orbit-shade.leaving{opacity:0;pointer-events:none}
- .leaving .orbit{scale:.91}
- .orbit [data-index]{animation:arrive .21s calc(var(--n)*.024s) backwards ease-out;transition:color .14s}
- .orbit [data-index]:after{transition:box-shadow .16s,background .14s}
- .orbit .limb{stroke-dasharray:1;animation:trace .34s ease-out}
- .orbit output b{animation:arrive .12s ease-out}
- .orbit .needle{transition:transform .17s cubic-bezier(.2,.86,.3,1)}
- @keyframes unfold{from{opacity:.25;scale:.82}}
+ .orbit-shade{transition:background-color .18s ease-out}
+ .orb .sd-hand{transition:transform .34s cubic-bezier(.25,.85,.25,1)}
+ .orbit [data-index]{animation:arrive .14s calc(var(--n)*.016s) backwards ease-out;transition:color .16s}
+ .orbit [data-index]:after{transition:background .16s,border-color .16s}
+ .orbit .limb{stroke-dasharray:1;animation:trace .22s ease-out}
+ .orbit output b,.orbit output span{animation:arrive .16s ease-out}
+ .orbit .needle{transition:transform .16s cubic-bezier(.2,.86,.3,1)}
  @keyframes trace{from{stroke-dashoffset:1}}
  @keyframes arrive{from{opacity:0;translate:0 3px}}
 }

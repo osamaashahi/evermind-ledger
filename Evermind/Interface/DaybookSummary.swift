@@ -115,6 +115,11 @@ struct DaybookSummary: View {
     private func dial(phase: LunarPhase, size: CGFloat) -> some View {
         Sundial(phase: phase, scrubbing: preview != nil)
             .frame(width: size, height: size)
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { picker.source = $0 }
+            .onChange(of: phase, initial: true) { _, target in picker.returning(to: target) }
+            // Keep the original UIKit touch target alive throughout a hold.
+            .opacity(picker.phase == nil ? 1 : 0)
+            .animation(nil, value: picker.phase != nil)
             .overlay {
                 SundialControl(picker: picker, period: period, phase: phase) { target in
                     if target != period { perform(.inspect(selected, target)) }

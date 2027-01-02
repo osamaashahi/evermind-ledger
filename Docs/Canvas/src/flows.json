@@ -10,7 +10,7 @@
  ["Price changes","Compare one item across purchases",[
  ["historical","Price history","reference"],["compare","Compare price","reference"],["item","Unit cost"],["receipts","Purchases","option"],["rice","Another item","option"]]],
  ["Sundial","Hold the sun or moon, swipe up or down and release to switch",[
- ["daily","At rest"],["dial","Tap to open"],["dialHold","Hold and slide"],["monthly","Release"]]],
+ ["daily","At rest"],["dial","Unfold the dial"],["dialHold","Slide to preview"],["monthly","Release and return"]]],
  ["Browse dates","Tap the date or return to today",[
  ["saved","Return to today"],["date","Date picker"],["weeks","Week ranges"]]],
  ["Log a purchase","Start a journal and confirm a sample expense",[

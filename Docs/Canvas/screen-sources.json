@@ -27,7 +27,7 @@
   "Interface/AlpineRidge.swift": "b6a1b66844106cf4b5c57de7641dc17ae4ceb98286c467749731b81dea0184f9",
   "Interface/ConversationSheets.swift": "7f4ca9fc70fd6c1aedd2bb4b1fd2b9e9766dd290177221e684f48d2db83fab77",
   "Interface/DaybookPanels.swift": "c919d7da60579d23248fca0b06360aada5ab11312e41e8d77019539f901b0d41",
-  "Interface/DaybookSummary.swift": "297db83740654aef59f199bcf41b4266875b0667229be9a2723ca4d7b4663949",
+  "Interface/DaybookSummary.swift": "56e59f2326500865cc7c9658c6e597106a979dcb0dd5b5820634b8416492e565",
   "Interface/DeviceAuthentication.swift": "a915698e3e2ee444e15c04c507dad3a6c73aa0e0add9e1c6ed6a96cfef9749cb",
   "Interface/EntryForm.swift": "58744cc0f763c05c4ee5b078ca52fca2ab4c697232da825be9b3b8fc2e5a7502",
   "Interface/ExpenseChanges.swift": "4c51f2a8c80cce51c20edee58d5e91758853e2bdccb4bbb2328d82b27736d35f",
@@ -50,7 +50,7 @@
   "Interface/SourceSheet.swift": "cce21891f6f021f82acce1b5aad365af5bf9bc4397c689dc741472bfe2a05f24",
   "Interface/SpendingResult.swift": "1d73c42428f93b4ae701d7ceac1418cde7ec883f1a96e9aa3c3d3e2ab2c0f315",
   "Interface/Sundial.swift": "30824e60fd21b210db6c810379c5e00a3f8c6a423ac725044717016d883bd525",
-  "Interface/SundialPicker.swift": "5072df9f485fc7a45ae8847c1342ae5de102c54d5320e74d90e8f2949a1a6def",
+  "Interface/SundialPicker.swift": "2524c15e5d422965125605aadc50317e4f3bea637bf490c0247c416d7c45272f",
   "Interface/Theme.swift": "a5debb813e83d498285ef68054e56db1794f1f0059c9b9c9c1c74716aa9bcaf3",
   "Interface/TrendsView.swift": "fd26ec0f6e5d3c4b3fc58c5e6601d48e79b648c89914ff07d1edccc07f81dc72"
 }
