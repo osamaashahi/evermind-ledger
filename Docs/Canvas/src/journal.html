@@ -862,12 +862,7 @@ dialog::backdrop{background:#1018106b}
  body.embedded footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
  body.embedded main{padding-bottom:90px}
 }
-#app #hero .periods{display:grid;grid-template-columns:repeat(4,1fr);position:relative;width:100%;z-index:3}
-#app #hero .periods button{height:44px;font:18px/1 Book;color:var(--muted);text-shadow:none}
-#app #hero .periods button[aria-pressed=true]{color:var(--ink)}
-.periods:after{content:"";height:2px;width:22px;border-radius:2px;background:var(--accent);position:absolute;bottom:5px;left:calc(12.5% - 11px + var(--offset));pointer-events:none}
-@media(prefers-reduced-motion:no-preference){.periods:after{transition:left .32s cubic-bezier(.25,.85,.25,1)}}
-@media(max-width:350px){#app #hero .periods button{font-size:16px}}
+/*SUNDIAL_PICKER_STYLE*/
 #app #hero #total .mono{display:inline-flex;align-items:center;gap:3px}
 #app #timeline .ridge-chart .value-pin{transition:none;pointer-events:none;display:flex;align-items:center;justify-content:center}
 #app #timeline .ridge-chart .ridge-scrub{cursor:ew-resize;-webkit-touch-callout:none}
@@ -996,7 +991,6 @@ dialog{max-width:100%}
 <section id="hero" aria-label="Daybook total">
 <button id="date" class="mono" aria-haspopup="dialog"></button>
 <div id="total" role="group"><span id="amount"></span><span class="mono">PKR</span></div>
-<div class="periods" role="group" aria-label="Daybook view"></div>
 </section>
 <div id="timeline" role="group"></div>
 <nav id="months" aria-label="Browse months" hidden>
@@ -1990,8 +1984,6 @@ function groupRow(g){
  const detail=year?entries(rows.length)+' · '+daysFor(k.slice(0,7)).filter(d=>db[d].length).length+' active days':rows.slice(0,2).map(r=>r[0]).join(', ')+(rows.length>2?' +'+(rows.length-2):'');
  return '<button class="row" data-key="'+k+'">'+((period==='weekly'?k===today:g.active)?date.replace('-block"','-block accent"'):date)+lineItem(name,value,detail)+arrow+'</button>';
 }
-const periodPicker=$('.periods');
-periodPicker.innerHTML=periods.map(p=>'<button data-choice="'+p+'">'+cap(p)+'</button>').join('');
 let grouped=false;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
@@ -1999,8 +1991,6 @@ function render(animate=true){
  $('#date').innerHTML=title+chev;
  $('#amount').textContent=amount;$('#total').classList.toggle('huge',amount.length>9);$('#total').classList.toggle('long',amount.length>=7);
  $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR');
- periodPicker.style.setProperty('--offset',periods.indexOf(period)*25+'%');
- for(const tab of periodPicker.children)tab.setAttribute('aria-pressed',String(tab.dataset.choice===period));
  const previousSpan=root.dataset.period;
  refreshHeader();
 
@@ -2074,7 +2064,6 @@ let previousWidth=innerWidth;
 window.addEventListener('resize',()=>{if(previousWidth!==innerWidth){previousWidth=innerWidth;drawTimeline(snapshot().groups);displayMonthStrip()}});
 function choose(k,p){
  preferredDay=null;selected=k;period=p;render();sync();
- periodPicker.querySelector('[aria-pressed=true]').focus({preventScroll:true});
 }
 // A short receipt for the period already in the header.
 const categories = {"groceries": ["groceries", "grocery", "supermarket", "grocery store", "kiryana", "rashan", "ration", "milk", "milk powder", "dairy", "bread", "egg", "eggs", "yogurt", "yoghurt", "curd", "cheese", "butter", "ghee", "rice", "flour", "wheat", "oats", "cereal", "pasta", "oil", "cooking oil", "olive oil", "sugar", "salt", "spices", "honey", "jam", "dal", "daal", "lentils", "chickpeas", "beans", "meat", "chicken", "beef", "mutton", "fish", "fruit", "fruits", "vegetable", "vegetables", "veggies", "onion", "onions", "potato", "potatoes", "tomato", "tomatoes", "carrot", "carrots", "cucumber", "cucumbers", "garlic", "ginger", "spinach", "orange", "oranges", "banana", "bananas", "apple", "apples", "mango", "mangoes", "mangos", "lemon", "lemons", "lime", "limes", "pear", "pears", "avocado", "avocados", "grapes", "berries", "water", "juice", "snacks", "biscuits", "tea bag", "tea bags", "tea leaves", "coffee beans", "ground coffee", "doodh", "dudh", "dahi", "anda", "anday", "ande", "atta", "aata", "chawal", "cheeni", "sabzi", "sabziyan", "aloo", "pyaaz", "pyaz", "tamatar", "gosht", "roti", "naan", "دودھ", "دہی", "انڈے", "آٹا", "چاول", "سبزی", "گوشت"], "household": ["household", "rent", "mortgage", "laundry", "dry cleaning", "cleaning", "cleaner", "detergent", "soap", "shampoo", "toothpaste", "tissues", "toilet paper", "dish soap", "mop", "broom", "furniture", "sofa", "mattress", "bedding", "coffee table", "coffee maker", "tea kettle", "plumber", "electrician", "plumbing", "home repair", "home insurance", "house help", "maid", "water tank", "water tanks", "water filter", "water filters", "water pump", "water heater", "water dispenser", "کرایہ", "کِرایہ", "صابن"], "car": ["car", "cars", "fuel", "petrol", "gasoline", "diesel", "cng", "gas station", "gas for car", "car gas", "gas tank", "gas pump", "petrol pump", "pso", "parking", "toll", "tolls", "m tag", "mtag", "mechanic", "tyre", "tyres", "tire", "tires", "oil change", "engine oil", "motor oil", "car wash", "car service", "car repair", "car insurance", "car battery", "car rent", "car rental", "گاڑی", "پٹرول", "پیٹرول", "ڈیزل"], "utilities": ["utilities", "utility bill", "utility bills", "electricity", "electric bill", "electric bills", "water tanker", "water tankers", "tanker water", "water supply tanker", "water supply tankers", "water truck", "water trucks", "water bowser", "water bowsers", "pani tanker", "paani tanker", "pani ka tanker", "paani ka tanker", "پانی کا ٹینکر", "پانی ٹینکر", "power bill", "power bills", "water bill", "water bills", "water supply", "gas bill", "gas bills", "natural gas", "gas cylinder", "sui gas", "heating bill", "sewer", "internet", "wifi", "wi fi", "broadband", "phone bill", "phone bills", "mobile bill", "mobile bills", "mobile data", "mobile load", "phone recharge", "mobile recharge", "cable bill", "landline", "bijli", "wapda", "k electric", "ke bill", "lesco", "iesco", "mepco", "fesco", "pesco", "sngpl", "ssgc", "ptcl", "nayatel", "stormfiber", "بجلی", "گیس بل", "گیس کا بل", "پانی کا بل", "انٹرنیٹ"], "dining": ["dining", "restaurant", "restaurants", "cafe", "coffee", "chai", "tea", "milk tea", "latte", "cappuccino", "espresso", "breakfast", "brunch", "lunch", "dinner", "takeaway", "takeout", "take out", "food delivery", "pizza", "burger", "burgers", "chicken burger", "fried chicken", "biryani", "chicken biryani", "beef biryani", "karahi", "chicken karahi", "mutton karahi", "kebab", "kabab", "shawarma", "dhaba", "samosa", "foodpanda", "food panda", "uber eats", "doordash", "starbucks", "mcdonalds", "mcdonald s", "kfc", "چائے", "بریانی", "کھانا"], "transport": ["transport", "transportation", "taxi", "taxis", "cab", "cabs", "bus", "buses", "train", "trains", "metro", "subway", "tram", "railway", "airfare", "flight", "flights", "bus pass", "train ticket", "bus fare", "school bus", "uber", "lyft", "careem", "bykea", "indrive", "in drive", "yango", "rickshaw", "rikshaw", "metrobus", "ٹیکسی", "رکشہ", "بس"], "health": ["health", "doctor", "dentist", "dental", "hospital", "clinic", "pharmacy", "medicine", "medicines", "medication", "prescription", "medical", "health insurance", "lab test", "blood test", "therapy", "gym", "vitamin", "vitamins", "panadol", "paracetamol", "ibuprofen", "dawai", "دوائی", "ڈاکٹر"], "shopping": ["shopping", "clothing", "clothes", "shirt", "shirts", "tshirt", "tshirts", "jeans", "trousers", "dress", "dresses", "shoes", "sneakers", "jacket", "kurta", "shalwar", "kameez", "bag", "bags", "watch", "apple watch", "apple store", "electronics", "laptop", "iphone", "headphones", "charger", "phone case", "daraz", "جوتے", "کپڑے"], "entertainment": ["entertainment", "cinema", "movie", "movies", "theatre", "theater", "concert", "concerts", "game", "games", "gaming", "netflix", "spotify", "apple music", "prime video", "youtube premium", "disney plus", "playstation", "xbox", "فلم", "سینما"], "education": ["education", "school", "university", "college", "tuition", "tutor", "school fees", "school uniform", "course", "courses", "textbook", "textbooks", "book", "books", "stationery", "notebook", "notebooks", "exam fee", "exam fees", "اسکول", "سکول", "کتاب", "کتابیں"]};
@@ -2303,8 +2292,8 @@ document.addEventListener('click',e=>{
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()});
 let startX,startY;
-hero.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
-hero.addEventListener('touchend',e=>{
+hero.addEventListener('touchstart',e=>{if(e.target.closest(".dial-button"))return;startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
+hero.addEventListener('touchend',e=>{if(e.target.closest('.dial-button'))return;
  const delta=startX-e.changedTouches[0].clientX;
  if(Math.abs(delta)<52||Math.abs(delta)<Math.abs(startY-e.changedTouches[0].clientY))return;
  e.preventDefault();
@@ -2447,7 +2436,6 @@ function mountSundial(){
  dial.setAttribute('aria-haspopup','dialog');
  dial.innerHTML=chart;
  el.append(dial);
- dial.onclick=()=>$('#date').click();
  dial.querySelector('.sd-plate').setAttribute('aria-hidden','true');
 
  window.addEventListener('resize',fitType)
@@ -2509,11 +2497,11 @@ function updateSundial(){
  plate.dataset.sdLast=id;
  plate.dataset.date=k;
  const {date,info,detail}=turnPlate(plate,k,true);
- plate.parentNode.setAttribute('aria-label','Choose a date. '+[date,info,detail].join(', '));
+ plate.parentNode.setAttribute('aria-label','Choose period. Hold and swipe vertically, or tap. '+[date,info,detail].join(', '));
  const sample=$('#preview.sd-sample');
  if(sample)showPlate(sample,k);
 }
-function showPlate(box,k){
+function showPlate(box,k,prefix='detail'){
  if(headerType!=='sundial'){box.remove();return}
  const plate=$('#hero .sd-plate').cloneNode(true);
  for(const el of plate.querySelectorAll('[id]')){
@@ -2521,10 +2509,10 @@ function showPlate(box,k){
   for(const node of plate.querySelectorAll('[fill],[href],[clip-path]')){
    for(const tag of ['fill','href','clip-path']){
     const v=node.getAttribute(tag);
-    if(v?.includes('#'+id))node.setAttribute(tag,v.replace('#'+id,'#detail'+id))
+    if(v?.includes('#'+id))node.setAttribute(tag,v.replace('#'+id,'#'+prefix+id))
    }
   }
-  el.id='detail'+id
+  el.id=prefix+id
  }
  const {date,info,detail}=turnPlate(plate,k,false);
  box.replaceChildren(plate);
@@ -2667,6 +2655,7 @@ if(ledgerOnly){
 if(headerType==='sundial')mountSundial();
 if(headerType==='water')mountWater();
 appearance();render(false);sync();
+/*SUNDIAL_PICKER*/
 
 document.fonts.ready.then(()=>{
  fitType();

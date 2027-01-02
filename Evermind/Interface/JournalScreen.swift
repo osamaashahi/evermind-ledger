@@ -647,6 +647,8 @@ private struct JournalContent: View {
             }
         }
         .frame(maxWidth: 660)
+        .modifier(SundialMenu(index: index, selected: selectedDay ?? today, today: today,
+                              period: period, page: page, perform: perform))
         .frame(maxWidth: .infinity)
         .background(Color.conversation.ignoresSafeArea())
     }

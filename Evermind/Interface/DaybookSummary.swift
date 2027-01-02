@@ -9,14 +9,12 @@ struct DaybookSummary: View {
     let entryCurrency: LedgerCurrency?
     let perform: (JournalAction) -> Void
 
-    @AppStorage("daybookShowSundial") private var showSundial = true
+    @Environment(SundialPicker.self) private var picker
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.colorScheme) private var scheme
     @Environment(\.layoutDirection) private var direction
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 64
     @State private var preview: Int?
-    @Namespace private var periodSelection
 
     private var active: Int {
         if let preview, ridge.points.indices.contains(preview), !ridge.points[preview].future {
@@ -31,12 +29,6 @@ struct DaybookSummary: View {
         let phase = LunarPhase(day: day)
         VStack(alignment: .leading, spacing: 0) {
             header(phase: phase)
-                .contentShape(Rectangle())
-                .modifier(DaySwipe { delta in
-                    let forward = direction == .rightToLeft ? delta > 0 : delta < 0
-                    guard let key = period.adjacent(to: selected, forward: forward, today: today) else { return }
-                    move(to: key)
-                })
             if point != nil {
                 RidgeTimeline(period: period, ridge: ridge, selected: selected, today: today,
                               active: active, phase: phase, preview: $preview,
@@ -84,7 +76,7 @@ struct DaybookSummary: View {
                 HStack(spacing: 8) {
                     dateButton
                     Spacer(minLength: 0)
-                    if showSundial { dial(phase: phase, size: 76) }
+                    dial(phase: phase, size: 76)
                 }
                 totalDisplay(totals)
             } else {
@@ -94,17 +86,12 @@ struct DaybookSummary: View {
                         totalDisplay(totals)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    if showSundial {
-                        dial(phase: phase, size: 112)
-                            .offset(y: 6)
-                            .transition(reduceMotion ? .identity : .opacity)
-                    }
+                    dial(phase: phase, size: 112).offset(y: 6)
                 }
             }
-            periodPicker
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.bottom, 4)
+        .padding(.bottom, 10)
     }
 
     private var dateButton: some View {
@@ -126,15 +113,13 @@ struct DaybookSummary: View {
     }
 
     private func dial(phase: LunarPhase, size: CGFloat) -> some View {
-        Button { perform(.sheet(.dates)) } label: {
-            Sundial(phase: phase, scrubbing: preview != nil).frame(width: size, height: size).contentShape(Circle())
-        }
-        .accessibilityIdentifier("daybookSundial")
-        .accessibilityHidden(false)
-        .accessibilityLabel("Choose date")
-        .accessibilityValue(scheme == .dark
-            ? "\(phase.name), \(phase.percent)% illuminated"
-            : "Day \(phase.yearDay) of \(phase.yearLength)")
+        Sundial(phase: phase, scrubbing: preview != nil)
+            .frame(width: size, height: size)
+            .overlay {
+                SundialControl(picker: picker, period: period, phase: phase) { target in
+                    if target != period { perform(.inspect(selected, target)) }
+                }
+            }
     }
 
     private func totalDisplay(_ totals: [LedgerCurrency: Int64]?) -> some View {
@@ -152,6 +137,12 @@ struct DaybookSummary: View {
         }
         .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
         .contentShape(Rectangle())
+        .modifier(DaySwipe { delta in
+            let forward = direction == .rightToLeft ? delta > 0 : delta < 0
+            if let key = period.adjacent(to: selected, forward: forward, today: today) {
+                move(to: key)
+            }
+        })
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isStaticText)
         .accessibilityIdentifier("dayTotal")
@@ -190,36 +181,5 @@ struct DaybookSummary: View {
             }
         }
         .foregroundStyle(Color.daybookInk)
-    }
-
-    private var periodPicker: some View {
-        let count = typeSize >= .accessibility3 ? 1 : (typeSize >= .xxLarge ? 2 : 4)
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: count)
-        return LazyVGrid(columns: columns, spacing: 0) {
-            ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
-                let active = view == period
-                Button {
-                    if !active { perform(.inspect(selected, view)) }
-                } label: {
-                    Text(view.rawValue)
-                        .font(.journal(.subheadline))
-                        .foregroundStyle(active ? Color.daybookInk : Color.journalMuted)
-                        .lineLimit(1).minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .overlay(alignment: .bottom) {
-                            if active {
-                                Capsule().fill(Color.accentColor)
-                                    .frame(width: 22, height: 2)
-                                    .matchedGeometryEffect(id: "period", in: periodSelection)
-                                    .padding(.bottom, 5)
-                            }
-                        }
-                        .contentShape(Rectangle())
-                }
-                .accessibilityAddTraits(active ? .isSelected : [])
-                .accessibilityIdentifier("period-\(view.rawValue)")
-            }
-        }
-        .accessibilityElement(children: .contain)
     }
 }

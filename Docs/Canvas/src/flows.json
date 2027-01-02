@@ -1,5 +1,5 @@
 [
- ["Daybook","Tap Daily, Weekly, Monthly or Yearly under the total",[
+ ["Daybook","Tap the sun or moon to choose a period",[
  ["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"],["yearly","Yearly"]]],
  ["By category","Switch from By day to By category, then expand Groceries",[
  ["month","By day"],["groups","By category"],["fold","Groceries"],["groceries","In Trends"]]],
@@ -9,8 +9,10 @@
  ["report","This month"],["excluded","Without repair"],["closed","Last month"],["change","Transport entries","option"]]],
  ["Price changes","Compare one item across purchases",[
  ["historical","Price history","reference"],["compare","Compare price","reference"],["item","Unit cost"],["receipts","Purchases","option"],["rice","Another item","option"]]],
- ["Browse dates","Tap the date or Sundial, or return to today",[
- ["saved","Return to today"],["date","Date picker"],["weeks","Week ranges"],["nodial","Sundial hidden"]]],
+ ["Sundial","Hold the sun or moon, swipe up or down and release to switch",[
+ ["daily","At rest"],["dial","Tap to open"],["dialHold","Hold and slide"],["monthly","Release"]]],
+ ["Browse dates","Tap the date or return to today",[
+ ["saved","Return to today"],["date","Date picker"],["weeks","Week ranges"]]],
  ["Log a purchase","Start a journal and confirm a sample expense",[
  ["empty","Empty journal"],["currency","Default currency","reference"],["new","New expense","reference"],["suggest","Suggested expense","reference"],["draft","Review items","reference"],["saved","Saved entry"]]],
  ["Expense gestures","Focus a previous day’s input or swipe left on an expense",[

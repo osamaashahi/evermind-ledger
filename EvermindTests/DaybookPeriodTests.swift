@@ -4,6 +4,22 @@ import XCTest
 final class DaybookPeriodTests: XCTestCase {
     private let empty = Daybook(LedgerSnapshot(currency: nil, purchases: [], pending: []))
 
+    func testSundialScrubPreviewsRelativeStepsAndFollowsTheArc() {
+        let panel = CGRect(x: 20, y: 100, width: 350, height: 220)
+        var scrub = SundialScrub(.weekly)
+        let dial = CGPoint(x: 280, y: 180)
+        XCTAssertEqual(scrub.update(translation: 3, location: dial, panel: panel), .weekly)
+        XCTAssertFalse(scrub.moved)
+        XCTAssertEqual(scrub.update(translation: 32, location: dial, panel: panel), .monthly)
+        XCTAssertTrue(scrub.moved)
+        XCTAssertEqual(scrub.update(translation: 100, location: dial, panel: panel), .yearly)
+        XCTAssertEqual(scrub.update(translation: -100, location: dial, panel: panel), .daily)
+        for (i, period) in DaybookPeriod.allCases.enumerated() {
+            let location = CGPoint(x: 130, y: 127 + 55 * i)
+            XCTAssertEqual(scrub.update(translation: 0, location: location, panel: panel), period)
+        }
+    }
+
     func testPeriodCycleAndNavigation() {
         var period = DaybookPeriod.daily
         for expected in [DaybookPeriod.weekly, .monthly, .yearly, .daily] {

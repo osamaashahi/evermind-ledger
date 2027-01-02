@@ -18,6 +18,7 @@ app = out.parents[1] / 'Evermind'
 bin_art = (app/'Assets.xcassets/Etching-delete.imageset/Etching-delete.svg').read_text().strip()
 bin_art=bin_art.replace('\n','').replace('#000000','currentColor')
 journal=read('journal.html').replace('__BIN__',bin_art)
+journal=journal.replace('/*SUNDIAL_PICKER_STYLE*/',read('sundial-picker.css')).replace('/*SUNDIAL_PICKER*/',read('sundial-picker.js'))
 icons=journal[journal.index('const plates='):journal.index('function requestTrend(')]
 base=journal.split('<style>')[1].split('#app{')[0]
 fonts=base[:base.index(':root{')]
@@ -64,7 +65,8 @@ if(frame==='swipe'||frame==='armed'){
  const target=$('.swipe');
  reveal(target,frame==='armed'?target.offsetWidth*0.74:76);
 }
-if(frame==='nodial')$('.dial-button').style.display='none';
+if(frame==='dial'||frame==='dialHold')sundialPicker.open();
+if(frame==='dialHold')sundialPicker.preview(2);
 if(frame==='menu')$('#menu').click();
 if(frame==='excluded'){omitted=true;compare()}
 if(frame==='closed'){shown=4;compare()}

@@ -172,30 +172,25 @@ struct CurrencySheet: View {
 }
 
 private struct AppearancePreview: View {
-    let showSundial: Bool
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         let day = PurchaseDay.key(Date())
         VStack(alignment: .trailing, spacing: 0) {
-            if showSundial {
-                Sundial(day: day)
-                    .frame(width: 82, height: 82)
-                    .padding(.trailing, 18)
-            }
+            Sundial(day: day)
+                .frame(width: 82, height: 82)
+                .padding(.trailing, 18)
             AlpineRidge(fractions: [0.15, 0, 0.38, 0.42, 1, 0.27, 0.65],
                         active: 6, phase: LunarPhase(day: day))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityHidden(false)
         .accessibilityLabel(scheme == .dark ? "Alpine in Ink" : "Alpine in Paper")
-        .accessibilityValue(showSundial ? "Sundial visible" : "Sundial hidden")
         .accessibilityIdentifier(scheme == .dark ? "preview-Ink" : "preview-Paper")
     }
 }
 
 struct AboutSheet: View {
-    @AppStorage("daybookShowSundial") private var showSundial = true
     @AppStorage("daybookPeriod") private var period = DaybookPeriod.daily
     @AppStorage("daybookAppearance") private var appearance = DaybookAppearance.defaultMode
     @Environment(JournalLock.self) private var lock
@@ -216,10 +211,7 @@ struct AboutSheet: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("appearance")
-                    Toggle("Show Sundial", isOn: $showSundial)
-                        .accessibilityHint("Shows the sun or moon beside the Daybook total.")
-                        .accessibilityIdentifier("showSundial")
-                    AppearancePreview(showSundial: showSundial)
+                    AppearancePreview()
                         .id(appearance)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.conversation)

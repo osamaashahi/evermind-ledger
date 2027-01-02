@@ -182,13 +182,21 @@ final class PurchaseFlowTests: XCTestCase {
         tap(app.buttons["showEntries"])
         checkField(total, value: "Daily")
         XCTAssertTrue(app.buttons["dayPurchase-Tea"].waitForExistence(timeout: 10))
+        let dial = app.buttons["daybookSundial"]
+        XCTAssertTrue(dial.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["period-Daily"].exists)
+        tap(dial)
         XCTAssertTrue(app.buttons["period-Daily"].isSelected)
+        capture("Sundial period picker")
+        tap(app.buttons["closeSundial"])
+        checkField(total, value: "Daily")
         XCTAssertFalse(app.buttons["All expenses"].exists)
         for period in ["Weekly", "Monthly", "Yearly", "Daily"] {
+            tap(dial)
             let option = app.buttons["period-\(period)"]
             tap(option)
-            XCTAssertTrue(option.isSelected)
             checkField(total, value: period)
+            XCTAssertFalse(option.exists)
             checkTotal("USD 25.00")
             XCTAssertTrue(app.buttons["pendingCount"].exists)
             XCTAssertTrue(ridge.waitForExistence(timeout: 10))
@@ -200,7 +208,9 @@ final class PurchaseFlowTests: XCTestCase {
                 XCTAssertTrue(app.buttons["pendingCount"].waitForExistence(timeout: 10))
             }
         }
-        tap(app.buttons["period-Weekly"])
+        let center = dial.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        center.press(forDuration: 0.55, thenDragTo: center.withOffset(CGVector(dx: 0, dy: 30)),
+                     withVelocity: .slow, thenHoldForDuration: 0.25)
         checkField(total, value: "Weekly")
         tap(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'subtotal-'")).firstMatch)
         checkField(total, value: "Daily")
@@ -226,10 +236,8 @@ final class PurchaseFlowTests: XCTestCase {
             tap(theme.buttons["System"])
             XCTAssertTrue(preview(system).waitForExistence(timeout: 12), "System should restore the device appearance")
         }
-        let toggle = app.switches["showSundial"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10))
-        if toggle.value as? String != "0" { toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap() }
-        checkField(preview(system), value: "Sundial hidden")
+        XCTAssertFalse(app.switches["showSundial"].exists)
+        XCTAssertFalse(app.staticTexts["Show Sundial"].exists)
         tap(app.buttons["daybookPeriod"])
         tap(app.buttons["Monthly"])
         tap(app.buttons["Done"])
@@ -237,18 +245,15 @@ final class PurchaseFlowTests: XCTestCase {
         app.terminate()
         launch()
         checkField(app.staticTexts["dayTotal"], value: "Monthly")
-        XCTAssertFalse(app.buttons["daybookSundial"].exists)
+        XCTAssertTrue(app.buttons["daybookSundial"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["chooseDate"].exists)
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "daybookRidge").firstMatch.exists)
-        capture("Monthly without Sundial")
+        capture("Monthly with Sundial")
         tap(app.buttons["chooseDate"])
         tap(app.buttons["This month"])
         checkField(app.staticTexts["dayTotal"], value: "Monthly")
-        openMenuItem("settings", label: "Settings")
-        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
-        checkField(preview(system), value: "Sundial visible")
-        tap(app.buttons["Done"])
-        XCTAssertTrue(app.buttons["daybookSundial"].waitForExistence(timeout: 15))
+        tap(app.buttons["daybookSundial"])
+        XCTAssertTrue(app.buttons["period-Monthly"].isSelected)
         tap(app.buttons["period-Daily"])
         checkField(app.staticTexts["dayTotal"], value: "Daily")
     }

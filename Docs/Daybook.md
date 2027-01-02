@@ -1,6 +1,6 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Choose **By category** below the ridge to group the current period in place. Switch back with **Entries** in Daily, **By day** in Weekly or Monthly, or **By month** in Yearly. The header and ridge stay in place. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. Tap Daily, Weekly, Monthly or Yearly under the total. The underline moves to the selected view, which also updates **Settings → Daybook view**. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
+Daybook starts in Daily. Choose **By category** below the ridge to group the current period in place. Switch back with **Entries** in Daily, **By day** in Weekly or Monthly, or **By month** in Yearly. The header and ridge stay in place. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. Tap the Sundial to choose Daily, Weekly, Monthly or Yearly. The selected period also updates **Settings → Daybook view**. Use the top arrows or swipe the total to move one period. Tap the date to open the calendar.
 
 The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 
@@ -19,7 +19,7 @@ The pending count beside the grouping controls on Daybook is for the selected pe
 
 Daybook starts in **System** unless you have already chosen an appearance. Switch between **Ink**, **Paper** and **System** under **Settings → Appearance**. Check the scene without dismissing Settings. With the iPhone in Light mode, choose Ink and then System. Expect Paper. In Dark mode, switch from Paper to System and expect Ink. With System selected, switch the iPhone appearance while Settings is open and verify the scene updates. The Daybook uses a sun in Paper and an approximate local-noon moon phase in Ink. Weekly uses the last day of the week and Yearly the last day of the selected month, capped at today. The small ridge marker and the Sundial share the same date.
 
-Turn off **Settings → Appearance → Show Sundial**. Verify that the preview updates, then relaunch. The large dial should stay hidden, the small marker should remain, and tapping the date should still open the picker. Turn the switch back on and check both themes.
+The Sundial is always visible. Tap the sun or moon to open the period picker and tap an option to select it. Tap the dial again or outside the picker to dismiss it. Alternatively, hold the dial and slide up for shorter periods or down for longer ones. The amount and date range preview the highlighted period. Release to select it. The selected date and grouping stay the same. Check the transition in both themes and with Reduce Motion enabled.
 
 The app bundles its illustrations and typefaces. Journal headings and amounts use EB Garamond. Dates use Evermind Mono, a renamed subset of IBM Plex Mono. Both licenses are included in the JournalFonts folder. An iOS unit test checks font registration and the aspect ratios of the two landscape images.
 
