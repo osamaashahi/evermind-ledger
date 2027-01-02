@@ -16,6 +16,7 @@ struct DaybookSummary: View {
     @Environment(\.layoutDirection) private var direction
     @ScaledMetric(relativeTo: .largeTitle) private var amountSize: CGFloat = 64
     @State private var preview: Int?
+    @Namespace private var periodSelection
 
     private var active: Int {
         if let preview, ridge.points.indices.contains(preview), !ridge.points[preview].future {
@@ -95,12 +96,12 @@ struct DaybookSummary: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if showSundial {
                         dial(phase: phase, size: 112)
-                            .offset(y: 16)
+                            .offset(y: 6)
                             .transition(reduceMotion ? .identity : .opacity)
                     }
                 }
             }
-            details
+            periodPicker
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, 4)
@@ -191,39 +192,34 @@ struct DaybookSummary: View {
         .foregroundStyle(Color.daybookInk)
     }
 
-    private var details: some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            : AnyLayout(HStackLayout(spacing: 7))
-        return layout {
-            Menu {
-                ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
-                    Button {
-                        if view != period { perform(.inspect(selected, view)) }
-                    } label: {
-                        if view == period { Label(view.rawValue, systemImage: "checkmark") }
-                        else { Text(view.rawValue) }
-                    }
+    private var periodPicker: some View {
+        let count = typeSize >= .accessibility3 ? 1 : (typeSize >= .xxLarge ? 2 : 4)
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: count)
+        return LazyVGrid(columns: columns, spacing: 0) {
+            ForEach(DaybookPeriod.allCases, id: \.rawValue) { view in
+                let active = view == period
+                Button {
+                    if !active { perform(.inspect(selected, view)) }
+                } label: {
+                    Text(view.rawValue)
+                        .font(.journal(.subheadline))
+                        .foregroundStyle(active ? Color.daybookInk : Color.journalMuted)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .overlay(alignment: .bottom) {
+                            if active {
+                                Capsule().fill(Color.accentColor)
+                                    .frame(width: 22, height: 2)
+                                    .matchedGeometryEffect(id: "period", in: periodSelection)
+                                    .padding(.bottom, 5)
+                            }
+                        }
+                        .contentShape(Rectangle())
                 }
-            } label: {
-                HStack(spacing: 4) {
-                    Text(period.rawValue).font(.journal(.subheadline))
-                    Image(systemName: "chevron.down").font(.caption2).foregroundStyle(Color.accentColor)
-                }
-                .frame(minHeight: 44)
-            }
-            .accessibilityIdentifier("currentPeriod")
-            if window.summary.pending > 0 {
-                if !typeSize.isAccessibilitySize { Color.journalRule.frame(width: 1, height: 13) }
-                Button { perform(.page(.pending)) } label: {
-                    HStack(spacing: 2) {
-                        Text("\(window.summary.pending) pending")
-                        Image(systemName: "chevron.right").font(.caption2)
-                    }.frame(minHeight: 44)
-                }
-                .foregroundStyle(Color.journalPending)
-                .accessibilityIdentifier("pendingCount")
+                .accessibilityAddTraits(active ? .isSelected : [])
+                .accessibilityIdentifier("period-\(view.rawValue)")
             }
         }
-        .font(.footnote)
+        .accessibilityElement(children: .contain)
     }
 }

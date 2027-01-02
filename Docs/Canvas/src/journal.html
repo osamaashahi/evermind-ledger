@@ -56,8 +56,6 @@ main::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none}
 #total .mono{font-size:14px;color:var(--body)}
 .meta{gap:7px;font-size:14px;color:var(--body);text-shadow:0 0 5px var(--bg)}
 .meta button{height:44px}
-#period{font-weight:500;color:var(--accent)}
-#period svg{width:15px;height:15px}
 #counts{display:flex;align-items:center;gap:7px;font-size:13px}
 #counts button{color:var(--gold);font-weight:600;gap:0}
 #counts svg,.row>svg,.link svg{width:14px;height:14px;stroke-width:2}
@@ -582,8 +580,6 @@ dialog::backdrop{background:#1018106b}
 :root[data-header=water] #app #hero .periodBar{position:relative;z-index:1;height:39px}
 :root[data-header=water] #hero #date{letter-spacing:.67px}
 :root[data-header=water] #hero .walk{display:none}
-:root[data-header=water] #hero #period{height:44px;order:5;margin-left:auto;font:18px Book;color:var(--body)}
-:root[data-header=water] #hero #period svg{width:15px;color:var(--accent)}
 :root[data-header=water] #hero #total{position:relative;z-index:1;min-height:56px;align-items:baseline}
 :root[data-header=water] #hero #total #amount{font-size:clamp(49px,17vw,74px);letter-spacing:-.04em;line-height:.99}
 :root[data-header=water] #hero #total.long #amount{font-size:clamp(40px,13.9vw,61px)}
@@ -622,7 +618,6 @@ dialog::backdrop{background:#1018106b}
 }
 @media(max-width:354px){
  :root[data-header=water] #hero #date.longRange{font-size:10px}
- :root[data-header=water] #hero #period{font-size:16px}
 }
 
 
@@ -646,7 +641,6 @@ dialog::backdrop{background:#1018106b}
  padding-bottom:18px;justify-content:start
 }
 :root[data-cover] #app #hero #total{margin-top:18px}
-:root[data-cover] #app #hero #period{background:var(--bg);padding-left:3px}
 :root[data-cover] #app #hero #counts{text-shadow:0 0 2px var(--bg)}
 :root[data-unwritten] #ledger{margin-top:14px;border-top:1px solid var(--rule)}
 .opening{padding:28px 0 15px}
@@ -664,7 +658,7 @@ dialog::backdrop{background:#1018106b}
 :root[data-header=sundial] #app #trail{font:17px/1.05 Book;text-align:left;min-width:0;flex:1;overflow-wrap:anywhere}
 :root[data-header=sundial] #app #trail svg{width:15px;height:15px}
 :root[data-header=sundial] #hero .dial-button{
- position:absolute;right:calc(var(--gutter) - 5px);width:clamp(96px,31.25vw,148px);aspect-ratio:1;top:48%;
+ position:absolute;right:calc(var(--gutter) - 5px);width:clamp(96px,29vw,118px);aspect-ratio:1;top:39%;
  transform:translateY(-50%);border-radius:50%;z-index:2;touch-action:manipulation
 }
 :root[data-header=sundial] #app #hero .dial-button .sd-plate,.sd-sample .sd-plate{
@@ -688,8 +682,6 @@ dialog::backdrop{background:#1018106b}
 :root[data-header=sundial] #app #hero #total.sd-stack .mono{font-size:11px}
 :root[data-header=sundial] #app #hero .meta{height:44px;gap:11px;white-space:nowrap}
 :root[data-header=sundial] #app #hero .meta button{height:44px}
-:root[data-header=sundial] #app #hero #period{color:var(--ink);font:18px/1 Book;gap:4px}
-:root[data-header=sundial] #app #hero #period svg{color:var(--accent);width:14px}
 :root[data-header=sundial] #app #hero #counts{gap:6px;font-size:13px}
 :root[data-header=sundial] #app #hero #counts:before{content:"";width:1px;height:14px;background:var(--rule);margin-right:5px}
 :root[data-header=sundial] #app #hero #counts button{font-size:13px;font-weight:500}
@@ -712,7 +704,6 @@ dialog::backdrop{background:#1018106b}
  :root[data-header=sundial] #app #hero #counts,
  :root[data-header=sundial] #app #hero #counts button{font-size:12px;gap:4px}
  :root[data-header=sundial] #app #hero #counts:before{margin-right:2px}
- :root[data-header=sundial] #app #hero #period{font-size:16px;gap:1px}
  :root[data-header=sundial] #app #hero #total{gap:5px}
  :root[data-header=sundial] #app #hero .dial-button{right:6px;width:30vw}
  :root[data-header=sundial] #app #timeline .week .ridge-read{font-size:11px;gap:4px}
@@ -739,7 +730,6 @@ dialog::backdrop{background:#1018106b}
 :root[data-header=sundial][data-span=monthly] #app #hero #counts:before{margin-right:1px}
 @media(max-width:352px){
  :root[data-header=sundial][data-span=monthly] #app #hero #counts:before{display:none}
- :root[data-header=sundial][data-span=monthly] #app #hero #period{font-size:15px}
  :root[data-header=sundial][data-span=monthly] #app #hero .meta{gap:4px}
 }
 
@@ -872,7 +862,12 @@ dialog::backdrop{background:#1018106b}
  body.embedded footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
  body.embedded main{padding-bottom:90px}
 }
-#app #hero .meta #counts:empty{display:none}
+#app #hero .periods{display:grid;grid-template-columns:repeat(4,1fr);position:relative;width:100%;z-index:3}
+#app #hero .periods button{height:44px;font:18px/1 Book;color:var(--muted);text-shadow:none}
+#app #hero .periods button[aria-pressed=true]{color:var(--ink)}
+.periods:after{content:"";height:2px;width:22px;border-radius:2px;background:var(--accent);position:absolute;bottom:5px;left:calc(12.5% - 11px + var(--offset));pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.periods:after{transition:left .32s cubic-bezier(.25,.85,.25,1)}}
+@media(max-width:350px){#app #hero .periods button{font-size:16px}}
 #app #hero #total .mono{display:inline-flex;align-items:center;gap:3px}
 #app #timeline .ridge-chart .value-pin{transition:none;pointer-events:none;display:flex;align-items:center;justify-content:center}
 #app #timeline .ridge-chart .ridge-scrub{cursor:ew-resize;-webkit-touch-callout:none}
@@ -880,13 +875,16 @@ dialog::backdrop{background:#1018106b}
 dialog{max-width:100%}
 @keyframes reveal{from{opacity:.2;transform:translateY(-4px)}}
 #app[hidden]{display:none}
+.list-actions{display:flex;gap:18px}
+#ledger .sub:has(.list-actions button+button){flex-direction:column;align-items:start;gap:0}
+.list-actions [data-action=pending]{color:var(--gold)}
 .list-switch{display:inline-flex;align-items:center;position:relative;isolation:isolate;font:500 13px var(--sans)}
 .list-switch button{padding:0 11px;min-height:44px;white-space:nowrap;color:var(--body)}
 .list-switch button[aria-pressed=true]{color:var(--ink)}
 .list-switch:before,.list-switch:after{position:absolute;content:"";inset:5px 0;border-radius:25px;background:var(--pale);z-index:-2}
 .list-switch:after{inset:8px auto 8px 3px;width:calc(var(--width) - 6px);background:var(--paper);border:1px solid var(--rule);box-sizing:border-box;transform:translateX(var(--start));z-index:-1}
-#ledger .sub>.link{font-size:13px;white-space:nowrap;gap:3px}
-@media(max-width:355px){.list-switch button{padding-inline:8px}.list-switch,#ledger .sub>.link{font-size:12px}}
+#ledger .sub .link{font-size:13px;white-space:nowrap;gap:3px}
+@media(max-width:355px){.list-switch button{padding-inline:8px}.list-switch,#ledger .sub .link{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.list-switch:after{transition:transform .23s ease-out,width .23s ease-out}}
 #expenseDate:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--body);padding:0 3px 6px;pointer-events:auto}
 #expenseDate button{min-height:44px;color:var(--accent)}
@@ -998,7 +996,7 @@ dialog{max-width:100%}
 <section id="hero" aria-label="Daybook total">
 <button id="date" class="mono" aria-haspopup="dialog"></button>
 <div id="total" role="group"><span id="amount"></span><span class="mono">PKR</span></div>
-<div class="meta"><button id="period"></button><span id="counts"></span></div>
+<div class="periods" role="group" aria-label="Daybook view"></div>
 </section>
 <div id="timeline" role="group"></div>
 <nav id="months" aria-label="Browse months" hidden>
@@ -1992,6 +1990,8 @@ function groupRow(g){
  const detail=year?entries(rows.length)+' · '+daysFor(k.slice(0,7)).filter(d=>db[d].length).length+' active days':rows.slice(0,2).map(r=>r[0]).join(', ')+(rows.length>2?' +'+(rows.length-2):'');
  return '<button class="row" data-key="'+k+'">'+((period==='weekly'?k===today:g.active)?date.replace('-block"','-block accent"'):date)+lineItem(name,value,detail)+arrow+'</button>';
 }
+const periodPicker=$('.periods');
+periodPicker.innerHTML=periods.map(p=>'<button data-choice="'+p+'">'+cap(p)+'</button>').join('');
 let grouped=false;
 function render(animate=true){
  const {groups,title,all}=snapshot(),amount=fmt(sum(all)),pending=all.filter(r=>r[1]===null).length;
@@ -1999,9 +1999,8 @@ function render(animate=true){
  $('#date').innerHTML=title+chev;
  $('#amount').textContent=amount;$('#total').classList.toggle('huge',amount.length>9);$('#total').classList.toggle('long',amount.length>=7);
  $('#total').setAttribute('aria-label',cap(period)+' total '+amount+' PKR');
- $('#period').innerHTML=cap(period)+chev;
- $('#period').setAttribute('aria-label',cap(period)+'. Choose period');
- $('#counts').innerHTML=(pending?'<button data-action="pending">'+pending+' pending'+arrow+'</button>':'');
+ periodPicker.style.setProperty('--offset',periods.indexOf(period)*25+'%');
+ for(const tab of periodPicker.children)tab.setAttribute('aria-pressed',String(tab.dataset.choice===period));
  const previousSpan=root.dataset.period;
  refreshHeader();
 
@@ -2017,8 +2016,9 @@ function render(animate=true){
  const rows=daily?all.map((r,i)=>row(selected,r,i)):groups.filter(g=>g.rows.length).reverse().map(groupRow);
  const ledger=$('#ledger');
  ledger.dataset.interval=period;
- const shortcut=selected===today?'all':'today';
- ledger.innerHTML='<div class="sub"><div class="list-switch" role="group" aria-label="Group expenses"><button id="showEntries">'+heading+'</button><button id="groupByCategory">By category</button></div><button class="link" data-action="'+shortcut+'">'+(shortcut==='all'?'All expenses':'Today')+arrow+'</button></div><div id="entryList"></div>';
+ const pendingLink=pending?'<button class="link" data-action="pending">'+pending+' pending'+arrow+'</button>':'';
+ const todayLink=selected===today?'':'<button class="link" data-action="returnToday">Today'+arrow+'</button>';
+ ledger.innerHTML='<div class="sub"><div class="list-switch" role="group" aria-label="Group expenses"><button id="showEntries">'+heading+'</button><button id="groupByCategory">By category</button></div><div class="list-actions">'+pendingLink+todayLink+'</div></div><div id="entryList"></div>';
  const entries=$('#showEntries'),category=$('#groupByCategory');
  function showList(next,transition){
   grouped=next;
@@ -2041,7 +2041,7 @@ function render(animate=true){
  $('main').scrollTop=0;
  toggleCover();
  if(animate&&!reduce.matches){
-  const moving=period==='daily'||period==='weekly'?['#amount','#date','#period','#ledger']:['#amount','#date','#period','#timeline','#ledger'];
+  const moving=period==='daily'||period==='weekly'?['#amount','#date','#ledger']:['#amount','#date','#timeline','#ledger'];
   moving.forEach((sel,i)=>$(sel).animate([{opacity:.2,transform:'translateY('+(i===0?9:i>=3?12:4)+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:300+i*18,delay:i>=3?45:0,fill:'backwards',easing:'cubic-bezier(.2,.75,.25,1)'}));
  }
 }
@@ -2074,9 +2074,8 @@ let previousWidth=innerWidth;
 window.addEventListener('resize',()=>{if(previousWidth!==innerWidth){previousWidth=innerWidth;drawTimeline(snapshot().groups);displayMonthStrip()}});
 function choose(k,p){
  preferredDay=null;selected=k;period=p;render();sync();
- $('#period').focus({preventScroll:true});
+ periodPicker.querySelector('[aria-pressed=true]').focus({preventScroll:true});
 }
-$('#period').onclick=()=>modal('Daybook view','<div class="rows">'+periods.map(t=>'<button class="row" data-select="'+t+'" aria-pressed="'+(t===period)+'">'+cap(t)+(t===period?icon('M4 12l5 5L20 6'):'')+'</button>').join('')+'</div>');
 // A short receipt for the period already in the header.
 const categories = {"groceries": ["groceries", "grocery", "supermarket", "grocery store", "kiryana", "rashan", "ration", "milk", "milk powder", "dairy", "bread", "egg", "eggs", "yogurt", "yoghurt", "curd", "cheese", "butter", "ghee", "rice", "flour", "wheat", "oats", "cereal", "pasta", "oil", "cooking oil", "olive oil", "sugar", "salt", "spices", "honey", "jam", "dal", "daal", "lentils", "chickpeas", "beans", "meat", "chicken", "beef", "mutton", "fish", "fruit", "fruits", "vegetable", "vegetables", "veggies", "onion", "onions", "potato", "potatoes", "tomato", "tomatoes", "carrot", "carrots", "cucumber", "cucumbers", "garlic", "ginger", "spinach", "orange", "oranges", "banana", "bananas", "apple", "apples", "mango", "mangoes", "mangos", "lemon", "lemons", "lime", "limes", "pear", "pears", "avocado", "avocados", "grapes", "berries", "water", "juice", "snacks", "biscuits", "tea bag", "tea bags", "tea leaves", "coffee beans", "ground coffee", "doodh", "dudh", "dahi", "anda", "anday", "ande", "atta", "aata", "chawal", "cheeni", "sabzi", "sabziyan", "aloo", "pyaaz", "pyaz", "tamatar", "gosht", "roti", "naan", "دودھ", "دہی", "انڈے", "آٹا", "چاول", "سبزی", "گوشت"], "household": ["household", "rent", "mortgage", "laundry", "dry cleaning", "cleaning", "cleaner", "detergent", "soap", "shampoo", "toothpaste", "tissues", "toilet paper", "dish soap", "mop", "broom", "furniture", "sofa", "mattress", "bedding", "coffee table", "coffee maker", "tea kettle", "plumber", "electrician", "plumbing", "home repair", "home insurance", "house help", "maid", "water tank", "water tanks", "water filter", "water filters", "water pump", "water heater", "water dispenser", "کرایہ", "کِرایہ", "صابن"], "car": ["car", "cars", "fuel", "petrol", "gasoline", "diesel", "cng", "gas station", "gas for car", "car gas", "gas tank", "gas pump", "petrol pump", "pso", "parking", "toll", "tolls", "m tag", "mtag", "mechanic", "tyre", "tyres", "tire", "tires", "oil change", "engine oil", "motor oil", "car wash", "car service", "car repair", "car insurance", "car battery", "car rent", "car rental", "گاڑی", "پٹرول", "پیٹرول", "ڈیزل"], "utilities": ["utilities", "utility bill", "utility bills", "electricity", "electric bill", "electric bills", "water tanker", "water tankers", "tanker water", "water supply tanker", "water supply tankers", "water truck", "water trucks", "water bowser", "water bowsers", "pani tanker", "paani tanker", "pani ka tanker", "paani ka tanker", "پانی کا ٹینکر", "پانی ٹینکر", "power bill", "power bills", "water bill", "water bills", "water supply", "gas bill", "gas bills", "natural gas", "gas cylinder", "sui gas", "heating bill", "sewer", "internet", "wifi", "wi fi", "broadband", "phone bill", "phone bills", "mobile bill", "mobile bills", "mobile data", "mobile load", "phone recharge", "mobile recharge", "cable bill", "landline", "bijli", "wapda", "k electric", "ke bill", "lesco", "iesco", "mepco", "fesco", "pesco", "sngpl", "ssgc", "ptcl", "nayatel", "stormfiber", "بجلی", "گیس بل", "گیس کا بل", "پانی کا بل", "انٹرنیٹ"], "dining": ["dining", "restaurant", "restaurants", "cafe", "coffee", "chai", "tea", "milk tea", "latte", "cappuccino", "espresso", "breakfast", "brunch", "lunch", "dinner", "takeaway", "takeout", "take out", "food delivery", "pizza", "burger", "burgers", "chicken burger", "fried chicken", "biryani", "chicken biryani", "beef biryani", "karahi", "chicken karahi", "mutton karahi", "kebab", "kabab", "shawarma", "dhaba", "samosa", "foodpanda", "food panda", "uber eats", "doordash", "starbucks", "mcdonalds", "mcdonald s", "kfc", "چائے", "بریانی", "کھانا"], "transport": ["transport", "transportation", "taxi", "taxis", "cab", "cabs", "bus", "buses", "train", "trains", "metro", "subway", "tram", "railway", "airfare", "flight", "flights", "bus pass", "train ticket", "bus fare", "school bus", "uber", "lyft", "careem", "bykea", "indrive", "in drive", "yango", "rickshaw", "rikshaw", "metrobus", "ٹیکسی", "رکشہ", "بس"], "health": ["health", "doctor", "dentist", "dental", "hospital", "clinic", "pharmacy", "medicine", "medicines", "medication", "prescription", "medical", "health insurance", "lab test", "blood test", "therapy", "gym", "vitamin", "vitamins", "panadol", "paracetamol", "ibuprofen", "dawai", "دوائی", "ڈاکٹر"], "shopping": ["shopping", "clothing", "clothes", "shirt", "shirts", "tshirt", "tshirts", "jeans", "trousers", "dress", "dresses", "shoes", "sneakers", "jacket", "kurta", "shalwar", "kameez", "bag", "bags", "watch", "apple watch", "apple store", "electronics", "laptop", "iphone", "headphones", "charger", "phone case", "daraz", "جوتے", "کپڑے"], "entertainment": ["entertainment", "cinema", "movie", "movies", "theatre", "theater", "concert", "concerts", "game", "games", "gaming", "netflix", "spotify", "apple music", "prime video", "youtube premium", "disney plus", "playstation", "xbox", "فلم", "سینما"], "education": ["education", "school", "university", "college", "tuition", "tutor", "school fees", "school uniform", "course", "courses", "textbook", "textbooks", "book", "books", "stationery", "notebook", "notebooks", "exam fee", "exam fees", "اسکول", "سکول", "کتاب", "کتابیں"]};
 const vocabulary = new Map(Object.entries(categories).flatMap(([name,terms])=>terms.map(t=>[t,name])));
@@ -2289,11 +2288,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||b.disabled)return;
  const {action,choice,key,entry,month}=b.dataset;
- if(b.dataset.select){dlg.close();update(b.dataset.select,null);return}
  if(choice){update(choice,choice);return}
  if(key){if(rangeMode()&&b.hasAttribute('data-at'))pickWeek(key);else drillTo(key)}
  if(entry){const [k,i]=entry.split('/');edit(k,+i)}
  if(month){dlg.close();choose(month.startsWith(today.slice(0,7))?today:month,'monthly')}
+ if(action==='returnToday'){historyStack.length=0;choose(today,period)}
  if(action==='today'){historyStack.length=0;dlg.close();choose(today,'daily')}
  if(action==='close')dlg.close();
  if(action==='settings')settings();

@@ -350,8 +350,11 @@ struct LedgerScreen: View {
     }
 
     private func sectionHeading(_ day: Daybook.Day) -> some View {
-        let layout = typeSize >= .xxLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+        let stacked = typeSize >= .xxLarge || (day.pending > 0 && day.id != today)
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             : AnyLayout(HStackLayout(spacing: 6))
+        let actions = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 18))
         let chronological = period == .daily ? "Entries" : (period == .yearly ? "By month" : "By day")
         return layout {
             HStack(spacing: 0) {
@@ -361,18 +364,29 @@ struct LedgerScreen: View {
             .background { Capsule().fill(Color.journalPale).padding(.vertical, 5) }
             .accessibilityElement(children: .contain)
             .sensoryFeedback(.selection, trigger: navigation.grouped)
-            if typeSize < .xxLarge { Spacer(minLength: 0) }
-            Button {
-                if day.id == today { perform(.page(.all)) }
-                else { perform(.day(today)) }
-            } label: {
-                HStack(spacing: 5) {
-                    Text(day.id == today ? "All expenses" : "Today")
-                    Image(systemName: "chevron.right").font(.caption2)
-                }.font(.footnote.weight(.medium)).frame(minHeight: 44)
+            if !stacked { Spacer(minLength: 0) }
+            actions {
+                if day.pending > 0 {
+                    Button { perform(.page(.pending)) } label: {
+                        HStack(spacing: 2) {
+                            Text("\(day.pending) pending")
+                            Image(systemName: "chevron.right").font(.caption2)
+                        }.font(.footnote).frame(minHeight: 44)
+                    }
+                    .foregroundStyle(Color.journalPending)
+                    .accessibilityIdentifier("pendingCount")
+                }
+                if day.id != today {
+                    Button { perform(.day(today)) } label: {
+                        HStack(spacing: 5) {
+                            Text("Today")
+                            Image(systemName: "chevron.right").font(.caption2)
+                        }.font(.footnote.weight(.medium)).frame(minHeight: 44)
+                    }
+                    .foregroundStyle(Color.accentColor)
+                    .accessibilityIdentifier("returnToday")
+                }
             }
-            .foregroundStyle(Color.accentColor)
-            .accessibilityIdentifier(day.id == today ? "allEntries" : "returnToday")
         }
         .padding(.vertical, 6)
     }

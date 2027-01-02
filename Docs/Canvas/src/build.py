@@ -52,7 +52,7 @@ ledgerData.forEach((list,i)=>list.forEach(r=>{
 """+journal[journal.index('const sum=rows=>'):]
 journal=journal.replace('function classify(item){','function classify(item){if(mapped.has(item))return mapped.get(item);')
 journal=journal.replace('</script>',"""const frame=opt.get('frame');
-if(frame==='period')$('#period').click();
+if(frame==='pendingDay'){db[today].push(['Milk',null,'Groceries']);render(false)}
 if(frame==='date'||frame==='weeks')$('#date').click();
 if(['groups','fold'].includes(frame))$('#groupByCategory').click();
 if(frame==='fold')$('.grouped').open=true;

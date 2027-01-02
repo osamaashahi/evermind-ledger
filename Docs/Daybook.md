@@ -1,6 +1,6 @@
 # Sumrise for iPhone
 
-Daybook starts in Daily. Choose **By category** below the ridge to group the current period in place. Switch back with **Entries** in Daily, **By day** in Weekly or Monthly, or **By month** in Yearly. The header and ridge stay in place. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. The period menu below the total and **Settings → Daybook view** change the same saved preference. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
+Daybook starts in Daily. Choose **By category** below the ridge to group the current period in place. Switch back with **Entries** in Daily, **By day** in Weekly or Monthly, or **By month** in Yearly. The header and ridge stay in place. Expand a category for purchases and a shortcut to Trends. Shares use confirmed spending within each currency. Tap Daily, Weekly, Monthly or Yearly under the total. The underline moves to the selected view, which also updates **Settings → Daybook view**. Use the top arrows or swipe the total to move one period. Tap the date or Sundial to open the picker.
 
 The Graphite ridge follows committed purchases. The crest uses square-root scaling to keep small payments visible beside large ones, and empty future dates have no mountain. Pending prices count as entries only. A period with multiple currencies shows separate totals and a flat timeline so amounts in different currencies are never ranked together.
 
@@ -11,9 +11,9 @@ The Graphite ridge follows committed purchases. The crest uses square-root scali
 
 Moving the preview marker leaves draft dates alone. Focus the input to see the expense date when browsing a previous day or a longer period. An existing draft keeps its original date until you explicitly move it. Try changing the period with Reduce Motion enabled.
 
-Open **Trends** from the menu for monthly comparisons. Use **All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
+Open **Trends** from the menu for monthly comparisons. Use **••• → All expenses** to search by item, shop, brand or variety and apply date, item or category filters. **View expenses** on an answer opens this list with the corresponding scope.
 
-The pending count on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
+The pending count beside the grouping controls on Daybook is for the selected period. **Pending** covers all dates. Tap an unpriced row to enter its price inline or choose **Edit details**. Items needing a currency or review keep their separate confirmation steps.
 
 ## Ink and Paper
 
